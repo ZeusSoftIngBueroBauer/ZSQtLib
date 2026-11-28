@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_GraphObjElectricityCapacitor_h
 
 #include "ZSDrawGraphObjElectricity.h"
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 
 namespace ZS::Draw
 {
@@ -40,21 +41,36 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjCapacitor : public CGraphObjElectricity
 /*
-CnctPt1 Plates  CnctPt2
-          |D|
-+--+      |i|      +--+
-|  |------|e|------|  |  <-- CnctLine (hidden below plates and dielectric medium)
-+--+      |l|      +--+
-          |e|
+                  Plates
+                    |D|
+              Wire1 |i| Wire2
+    CnctPt1 X-------|e|-------X CnctPt2
+                    |l|
+                    |e|
 *******************************************************************************/
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjCapacitor"; }
 public: // type definitions and constants
-    static const QSize c_sizInitial;
+    static CPhysValRect initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
+        CPhysValSize physValSize(*i_pDrawingScene);
+        if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(60.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(10.0, Units.Length.px));
+        }
+        else {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(12.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(3.0, Units.Length.mm));
+        }
+        CPhysValPoint physValPointCenter(*i_pDrawingScene);
+        physValPointCenter.setX(physValSize.width().getVal() / 2.0);
+        physValPointCenter.setY(physValSize.height().getVal() / 2.0);
+        CPhysValRect physValRect(*i_pDrawingScene);
+        physValRect.setSize(physValSize);
+        physValRect.setCenter(physValPointCenter);
+        return physValRect;
+    }
 public: // ctors and dtor
     CGraphObjCapacitor(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjCapacitor();
@@ -80,13 +96,14 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjLine* m_pLinCnct;
-    CGraphObjRect* m_pRctDielectric;
-    CGraphObjLine* m_pLinPlate1;
-    CGraphObjLine* m_pLinPlate2;
-    CGraphObjConnectionPoint* m_pCnctPt1;
-    CGraphObjConnectionPoint* m_pCnctPt2;
-    double m_fCapacitance_F; // Farad = C/V = Coulomb/Volt
+    CGraphObjRect* m_pGraphObjRectDielectric = nullptr;
+    CGraphObjLine* m_pGraphObjLinePlate1 = nullptr;
+    CGraphObjLine* m_pGraphObjLinePlate2 = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire1 = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire2 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
+    double m_fCapacitance_F = 1.0; // Farad = C/V = Coulomb/Volt
 
 }; // class CGraphObjCapacitor
 

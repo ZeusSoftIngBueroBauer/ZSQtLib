@@ -335,6 +335,33 @@ CTest::~CTest()
     delete m_pPhysValRectTopGroup;
     m_pPhysValRectTopGroup = nullptr;
 
+    delete m_pPhysValRectElectricityCapacitor1;
+    m_pPhysValRectElectricityCapacitor1 = nullptr;
+    delete m_pPhysValRectElectricityCapacitor2;
+    m_pPhysValRectElectricityCapacitor2 = nullptr;
+    delete m_pPhysValRectElectricityCapacitor3;
+    m_pPhysValRectElectricityCapacitor3 = nullptr;
+    delete m_pPhysValRectElectricityCapacitor4;
+    m_pPhysValRectElectricityCapacitor4 = nullptr;
+
+    delete m_pPhysValRectElectricityDiode1;
+    m_pPhysValRectElectricityDiode1 = nullptr;
+    delete m_pPhysValRectElectricityDiode2;
+    m_pPhysValRectElectricityDiode2 = nullptr;
+    delete m_pPhysValRectElectricityDiode3;
+    m_pPhysValRectElectricityDiode3 = nullptr;
+    delete m_pPhysValRectElectricityDiode4;
+    m_pPhysValRectElectricityDiode4 = nullptr;
+
+    delete m_pPhysValRectElectricityInductor1;
+    m_pPhysValRectElectricityInductor1 = nullptr;
+    delete m_pPhysValRectElectricityInductor2;
+    m_pPhysValRectElectricityInductor2 = nullptr;
+    delete m_pPhysValRectElectricityInductor3;
+    m_pPhysValRectElectricityInductor3 = nullptr;
+    delete m_pPhysValRectElectricityInductor4;
+    m_pPhysValRectElectricityInductor4 = nullptr;
+
     delete m_pPhysValRectElectricityResistor1;
     m_pPhysValRectElectricityResistor1 = nullptr;
     delete m_pPhysValRectElectricityResistor2;
@@ -343,6 +370,33 @@ CTest::~CTest()
     m_pPhysValRectElectricityResistor3 = nullptr;
     delete m_pPhysValRectElectricityResistor4;
     m_pPhysValRectElectricityResistor4 = nullptr;
+
+    delete m_pPhysValRectElectricitySwitch1;
+    m_pPhysValRectElectricitySwitch1 = nullptr;
+    delete m_pPhysValRectElectricitySwitch2;
+    m_pPhysValRectElectricitySwitch2 = nullptr;
+    delete m_pPhysValRectElectricitySwitch3;
+    m_pPhysValRectElectricitySwitch3 = nullptr;
+    delete m_pPhysValRectElectricitySwitch4;
+    m_pPhysValRectElectricitySwitch4 = nullptr;
+
+    delete m_pPhysValRectElectricityTransistor1;
+    m_pPhysValRectElectricityTransistor1 = nullptr;
+    delete m_pPhysValRectElectricityTransistor2;
+    m_pPhysValRectElectricityTransistor2 = nullptr;
+    delete m_pPhysValRectElectricityTransistor3;
+    m_pPhysValRectElectricityTransistor3 = nullptr;
+    delete m_pPhysValRectElectricityTransistor4;
+    m_pPhysValRectElectricityTransistor4 = nullptr;
+
+    delete m_pPhysValRectElectricityVoltageSource1;
+    m_pPhysValRectElectricityVoltageSource1 = nullptr;
+    delete m_pPhysValRectElectricityVoltageSource2;
+    m_pPhysValRectElectricityVoltageSource2 = nullptr;
+    delete m_pPhysValRectElectricityVoltageSource3;
+    m_pPhysValRectElectricityVoltageSource3 = nullptr;
+    delete m_pPhysValRectElectricityVoltageSource4;
+    m_pPhysValRectElectricityVoltageSource4 = nullptr;
 
     delete m_pPhysValPolygonConnectionLineR1P2R2P1;
     m_pPhysValPolygonConnectionLineR1P2R2P1 = nullptr;
@@ -487,11 +541,41 @@ void CTest::setMainWindow( CMainWindow* i_pMainWindow )
 
     // Plugin Electricity
     //-------------------
+    m_pPhysValRectElectricityCapacitor1 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityCapacitor2 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityCapacitor3 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityCapacitor4 = new CPhysValRect(*m_pDrawingScene);
+
+    m_pPhysValRectElectricityDiode1 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityDiode2 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityDiode3 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityDiode4 = new CPhysValRect(*m_pDrawingScene);
+
+    m_pPhysValRectElectricityInductor1 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityInductor2 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityInductor3 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityInductor4 = new CPhysValRect(*m_pDrawingScene);
+
     m_pPhysValRectElectricityResistor1 = new CPhysValRect(*m_pDrawingScene);
     m_pPhysValRectElectricityResistor2 = new CPhysValRect(*m_pDrawingScene);
     m_pPhysValRectElectricityResistor3 = new CPhysValRect(*m_pDrawingScene);
     m_pPhysValRectElectricityResistor4 = new CPhysValRect(*m_pDrawingScene);
     m_pPhysValPolygonConnectionLineR1P2R2P1 = new CPhysValPolygon(*m_pDrawingScene);
+
+    m_pPhysValRectElectricitySwitch1 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricitySwitch2 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricitySwitch3 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricitySwitch4 = new CPhysValRect(*m_pDrawingScene);
+
+    m_pPhysValRectElectricityTransistor1 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityTransistor2 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityTransistor3 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityTransistor4 = new CPhysValRect(*m_pDrawingScene);
+
+    m_pPhysValRectElectricityVoltageSource1 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityVoltageSource2 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityVoltageSource3 = new CPhysValRect(*m_pDrawingScene);
+    m_pPhysValRectElectricityVoltageSource4 = new CPhysValRect(*m_pDrawingScene);
 
     CDrawGridSettings gridSettings;
     gridSettings.setLinesVisible(true);
@@ -1605,7 +1689,7 @@ void CTest::createTestGroupPrepareScene(
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Prepare Scene",
         /* pTSGrpParent */ i_pTestStepGroupParent );
 
-    QSize sizeMainWindow(1800, 840);
+    QSize sizeMainWindow(2000, 846);
     QString strMainWindowInfo = "{" + qSize2Str(sizeMainWindow) + " px}";
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -7207,6 +7291,33 @@ void CTest::initObjectCoors()
     *m_pPhysValRectTopGroup = CPhysValRect(*m_pDrawingScene);
     m_physValAngleTopGroup = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
+    m_ptPosElectricityCapacitor1 = QPointF();
+    *m_pPhysValRectElectricityCapacitor1 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityCapacitor2 = QPointF();
+    *m_pPhysValRectElectricityCapacitor2 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityCapacitor3 = QPointF();
+    *m_pPhysValRectElectricityCapacitor3 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityCapacitor4 = QPointF();
+    *m_pPhysValRectElectricityCapacitor4 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosElectricityDiode1 = QPointF();
+    *m_pPhysValRectElectricityDiode1 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityDiode2 = QPointF();
+    *m_pPhysValRectElectricityDiode2 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityDiode3 = QPointF();
+    *m_pPhysValRectElectricityDiode3 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityDiode4 = QPointF();
+    *m_pPhysValRectElectricityDiode4 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosElectricityInductor1 = QPointF();
+    *m_pPhysValRectElectricityInductor1 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityInductor2 = QPointF();
+    *m_pPhysValRectElectricityInductor2 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityInductor3 = QPointF();
+    *m_pPhysValRectElectricityInductor3 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityInductor4 = QPointF();
+    *m_pPhysValRectElectricityInductor4 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityResistor1 = QPointF();
     *m_pPhysValRectElectricityResistor1 = CPhysValRect(*m_pDrawingScene);
     m_ptPosElectricityResistor2 = QPointF();
@@ -7215,6 +7326,33 @@ void CTest::initObjectCoors()
     *m_pPhysValRectElectricityResistor3 = CPhysValRect(*m_pDrawingScene);
     m_ptPosElectricityResistor4 = QPointF();
     *m_pPhysValRectElectricityResistor4 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosElectricitySwitch1 = QPointF();
+    *m_pPhysValRectElectricitySwitch1 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricitySwitch2 = QPointF();
+    *m_pPhysValRectElectricitySwitch2 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricitySwitch3 = QPointF();
+    *m_pPhysValRectElectricitySwitch3 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricitySwitch4 = QPointF();
+    *m_pPhysValRectElectricitySwitch4 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosElectricityTransistor1 = QPointF();
+    *m_pPhysValRectElectricityTransistor1 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityTransistor2 = QPointF();
+    *m_pPhysValRectElectricityTransistor2 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityTransistor3 = QPointF();
+    *m_pPhysValRectElectricityTransistor3 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityTransistor4 = QPointF();
+    *m_pPhysValRectElectricityTransistor4 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosElectricityVoltageSource1 = QPointF();
+    *m_pPhysValRectElectricityVoltageSource1 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityVoltageSource2 = QPointF();
+    *m_pPhysValRectElectricityVoltageSource2 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityVoltageSource3 = QPointF();
+    *m_pPhysValRectElectricityVoltageSource3 = CPhysValRect(*m_pDrawingScene);
+    m_ptPosElectricityVoltageSource4 = QPointF();
+    *m_pPhysValRectElectricityVoltageSource4 = CPhysValRect(*m_pDrawingScene);
 
     m_polygonConnectionLineR1P2R2P1 = QPolygonF();
     *m_pPhysValPolygonConnectionLineR1P2R2P1 = CPhysValPolygon(*m_pDrawingScene);

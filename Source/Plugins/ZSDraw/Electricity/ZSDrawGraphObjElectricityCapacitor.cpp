@@ -24,34 +24,15 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtGui/QBitmap>
-#include <QtGui/qevent.h>
-#include <QtGui/QPainter>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsSceneEvent>
-#include <QtGui/QStyleOption>
-#else
-#include <QtWidgets/QGraphicsSceneEvent>
-#include <QtWidgets/QStyleOption>
-#endif
-
 #include "Electricity/ZSDrawGraphObjElectricityCapacitor.h"
 #include "Electricity/ZSDrawWdgtFormatGraphObjsElectricityCapacitor.h"
 
-#include "ZSDraw/Common/ZSDrawAux.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
-#include "ZSSys/ZSSysErrCode.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysMath.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
@@ -70,12 +51,6 @@ class CGraphObjCapacitor : public CGraphObjElectricity
 *******************************************************************************/
 
 /*==============================================================================
-public: // type definitions and constants
-==============================================================================*/
-
-const QSize CGraphObjCapacitor::c_sizInitial(24.0, 24.0);
-
-/*==============================================================================
 protected: // class members
 ==============================================================================*/
 
@@ -92,46 +67,45 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     CGraphObjElectricity(
         /* pDrawingScene */ i_pDrawingScene,
         /* strType       */ "Capacitor",
-        /* strObjName    */ i_strObjName.isEmpty() ? "C" + QString::number(s_iInstCount) : i_strObjName),
-    m_pLinCnct(nullptr),
-    m_pRctDielectric(nullptr),
-    m_pLinPlate1(nullptr),
-    m_pLinPlate2(nullptr),
-    m_pCnctPt1(nullptr),
-    m_pCnctPt2(nullptr),
-    m_fCapacitance_F(1.0)
+        /* strObjName    */ i_strObjName.isEmpty() ? "C" + QString::number(s_iInstCount) : i_strObjName)
 {
     // Just incremented by the ctor but not decremented by the dtor.
     // Used to create a unique name for newly created objects of this type.
     s_iInstCount++;
 
-    QString strAddTrcInfo;
+    createTraceAdminObjs(TrcAdminNameSpace(), ClassName());
 
-    createTraceAdminObjs("ZS::Draw::Drawing::GraphObjs::Plugins::Electricity", ClassName());
-
+    QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "DrawingScene: " + pointer2Str(i_pDrawingScene) + ", ObjName: " + i_strObjName;
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
-    setFlags( QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges );
+    setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable
+           | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges);
 
     /*
-    CnctPt1 Plates  CnctPt2
-              | |
-    +--+      | |      +--+
-    |  |------| |------|  |  <-- CnctLine (hidden below plates and dielectric medium)
-    +--+      | |      +--+
-              | |
+                  Plates
+                    |D|
+              Wire1 |i| Wire2
+    CnctPt1 X-------|e|-------X CnctPt2
+                    |l|
+                    |e|
     */
 
-    // Please note that before adding graphic items to groups they must have
-    // been added to the drawing scene. Otherwise their coordinates will not
-    // be mapped correctly to the new parent.
+    // A unique name must be assigned to the group.
+    QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
+    QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
+    CGraphObj* pGraphObjWithSameKey = i_pDrawingScene->getGraphObj(strObjKey);
+    if ((pGraphObjWithSameKey != nullptr) && (pGraphObjWithSameKey != this)) {
+        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(this);
+        setName(strObjName);
+    }
 
     // Before adding the items to the drawing scene they will be created in their
     // own coordinate system starting at (0.0/0.0). After adding the items to the
@@ -139,26 +113,25 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
 
-    // The alignments will be adjusted in the order they are added. The order
-    // takes effect on the result. Usually the size should be adjusted before
-    // the positions to get relative adjustments working as expected.
+    CPhysValRect physValRect = initialSize(m_pDrawingScene);
+    QRectF rctBounding = physValRect.toQRectF(Units.Length.px);
+    double fDielectricWidth = rctBounding.width() / 8.0;
+    QRectF rctDielectric(rctBounding.center().x() - fDielectricWidth/2.0, rctBounding.top(), fDielectricWidth, rctBounding.height());
+    CPhysValRect physValRectDielectric(*m_pDrawingScene, rctDielectric.topLeft(), rctDielectric.size());
 
-    QRectF rctBounding( QPointF(0.0,0.0), c_sizInitial );
-    double fCnctPtWidth = 5.0;
-    double fBodyWidth = rctBounding.width()/8.0;
-    QRectF rctBody( rctBounding.center().x()-fBodyWidth/2.0, rctBounding.top(), fBodyWidth, rctBounding.height() );
-    QRectF rctCnctPt1( rctBounding.left(), rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
-    QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
+    //QRectF rctCnctPt1( rctBounding.left(), rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
+    //QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
 
-    //SGraphObjAlignment alignment;
+    // The group will be added to the drawing scene at position (0, 0) right after creating the group.
+    // By adding child objects to the group the group will map the shape point coordinates of the child
+    // to the group coordinates and will try to resize the group so that the newly added object fits into
+    // the group. In order for the group to map the coordinates of the new child object, the group must
+    // already have gotten its final size.
+    setRect(physValRect);
 
-    // Draw settings for group item
-    //-----------------------------
+    m_pDrawingScene->addGraphObj(this);
 
-    //m_drawSettings.setAttributesAreUsed( true, EDrawAttributePenMin, EDrawAttributePenCount );
-    ////m_drawSettings.setAttributesAreUsed( true, EDrawAttributeLineStyleMin, EDrawAttributeLineStyleCount );
-    //m_drawSettings.setAttributesAreUsed( true, EDrawAttributeFillMin, EDrawAttributeFillCount );
-
+    // Draw settings for the capacitor group.
     m_drawSettings.setPenColor(Qt::black);
     m_drawSettings.setPenWidth(1);
     m_drawSettings.setLineStyle(ELineStyle::SolidLine);
@@ -166,19 +139,31 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     m_drawSettings.setFillStyle(EFillStyle::SolidPattern);
 
     // Draw settings for elements
-    //---------------------------
-
     CDrawSettings drawSettingsLine(EGraphObjTypeLine);
-
-    //drawSettingsLine.setAttributesAreUsed( false, EDrawAttributeLineRecordTypeMin, EDrawAttributeLineRecordTypeCount );
-    //drawSettingsLine.setAttributesAreUsed( false, EDrawAttributeLineEndStyleMin, EDrawAttributeLineEndStyleCount );
-
     CDrawSettings drawSettingsDielectric(EGraphObjTypeRect);
-
     drawSettingsDielectric.setFillStyle(EFillStyle::SolidPattern);
     drawSettingsDielectric.setLineStyle(ELineStyle::NoLine);
-
     CDrawSettings drawSettingsCnctPt(EGraphObjTypeConnectionPoint);
+
+    CObjFactory* pObjFactoryRect =
+        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeRect);
+    CObjFactory* pObjFactoryLine =
+        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
+
+    m_pGraphObjRectDielectric = dynamic_cast<CGraphObjRect*>(
+        pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectDielectric.topLeft()));
+    m_pGraphObjRectDielectric->setName("Body");
+    m_pDrawingScene->addGraphObj(m_pGraphObjRectDielectric, this);
+    m_pGraphObjRectDielectric->setRect(physValRectDielectric);
+
+    m_pGraphObjLineWire1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLineWire1->setName("WireP1");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
+    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectDielectric.leftCenter()));
+    m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLineWire2->setName("WireP2");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
+    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRect.rightCenter(), physValRectDielectric.rightCenter()));
 
 #ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
     // Connection Line
@@ -327,15 +312,12 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     //updateToolTip();
 
 #endif
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CGraphObjCapacitor::~CGraphObjCapacitor()
 //------------------------------------------------------------------------------
 {
-    m_bDtorInProgress = true;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -343,16 +325,9 @@ CGraphObjCapacitor::~CGraphObjCapacitor()
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
 
+    m_bDtorInProgress = true;
     emit_aboutToBeDestroyed();
-
-    m_pLinCnct = nullptr;
-    m_pRctDielectric = nullptr;
-    m_pLinPlate1 = nullptr;
-    m_pLinPlate2 = nullptr;
-    m_pCnctPt1 = nullptr;
-    m_pCnctPt2 = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -362,27 +337,21 @@ public: // instance methods
 void CGraphObjCapacitor::setCapacitance( double i_fCapacitance_F )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strAddTrcInfo = "Capacitance:" + QString::number(i_fCapacitance_F) + " F";
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Capacitance:" + QString::number(i_fCapacitance_F) + " F";
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "setCapacitance",
-        /* strAddInfo   */ strAddTrcInfo );
-
-    if( m_fCapacitance_F != i_fCapacitance_F )
-    {
+        /* strAddInfo   */ strMthInArgs);
+    if (m_fCapacitance_F != i_fCapacitance_F) {
         m_fCapacitance_F = i_fCapacitance_F;
-
         //setDescription(QString::number(m_fCapacitance_F) + " F");
     }
-} // setCapacitance
+}
 
 /*==============================================================================
 public: // instance methods
@@ -417,24 +386,16 @@ public: // must overridables of base class CGraphObj
 CGraphObj* CGraphObjCapacitor::clone()
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal))
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "clone",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ "" );
 
     CGraphObjCapacitor* pGraphObj = nullptr;
-
     return pGraphObj;
-
-} // clone
+}
 
 /*==============================================================================
 public: // overridables of base class CGraphObj
@@ -446,20 +407,15 @@ void CGraphObjCapacitor::openFormatGraphObjsDialog()
 {
     CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene,this);
 
-    QIcon   icon;
+    QIcon icon;
     QPixmap pxm(":/ZS/Draw/Electricity/Capacitor16x16.bmp");
-
     pxm.setMask(pxm.createHeuristicMask());
     icon.addPixmap(pxm);
 
     CWdgtFormatGraphObjsCapacitor* pWdgt = new CWdgtFormatGraphObjsCapacitor(m_pDrawingScene,this);
-
     pDlgFormatGraphObjs->addWidget( icon, "Capacitor", pWdgt );
-
     pDlgFormatGraphObjs->setCurrentWidget("Capacitor");
-
     pDlgFormatGraphObjs->exec();
-
     delete pDlgFormatGraphObjs;
     pDlgFormatGraphObjs = nullptr;
 }
@@ -483,26 +439,26 @@ void CGraphObjCapacitor::onDrawSettingsChanged(const CDrawSettings& i_drawSettin
         /* strMethod    */ "onDrawSettingsChanged",
         /* strAddInfo   */ strMthInArgs );
 
-    CDrawSettings drawSettingsLine = m_pLinCnct->drawSettings();
+    //CDrawSettings drawSettingsLine = m_pLinCnct->drawSettings();
 
-    drawSettingsLine.setPenColor(m_drawSettings.penColor());
-    drawSettingsLine.setPenWidth(m_drawSettings.penWidth());
-    drawSettingsLine.setLineStyle(m_drawSettings.lineStyle());
+    //drawSettingsLine.setPenColor(m_drawSettings.penColor());
+    //drawSettingsLine.setPenWidth(m_drawSettings.penWidth());
+    //drawSettingsLine.setLineStyle(m_drawSettings.lineStyle());
 
-    m_pLinCnct->setDrawSettings(drawSettingsLine);
+    //m_pLinCnct->setDrawSettings(drawSettingsLine);
 
-    CDrawSettings drawSettingsDielectric = m_pRctDielectric->drawSettings();
+    //CDrawSettings drawSettingsDielectric = m_pRctDielectric->drawSettings();
 
-    drawSettingsDielectric.setPenColor(m_drawSettings.penColor());
-    drawSettingsDielectric.setPenWidth(m_drawSettings.penWidth());
-    drawSettingsDielectric.setLineStyle(m_drawSettings.lineStyle());
-    drawSettingsDielectric.setFillColor(m_drawSettings.fillColor());
-    //drawSettingsDielectric.setFillStyle(m_drawSettings.fillStyle()); keep SolidPattern
+    //drawSettingsDielectric.setPenColor(m_drawSettings.penColor());
+    //drawSettingsDielectric.setPenWidth(m_drawSettings.penWidth());
+    //drawSettingsDielectric.setLineStyle(m_drawSettings.lineStyle());
+    //drawSettingsDielectric.setFillColor(m_drawSettings.fillColor());
+    ////drawSettingsDielectric.setFillStyle(m_drawSettings.fillStyle()); keep SolidPattern
 
-    m_pRctDielectric->setDrawSettings(drawSettingsDielectric);
+    //m_pRctDielectric->setDrawSettings(drawSettingsDielectric);
 
-    m_pLinPlate1->setDrawSettings(drawSettingsLine);
-    m_pLinPlate2->setDrawSettings(drawSettingsLine);
+    //m_pLinPlate1->setDrawSettings(drawSettingsLine);
+    //m_pLinPlate2->setDrawSettings(drawSettingsLine);
 
     //CDrawSettings drawSettingsCnctPt = m_pCnctPt1->drawSettings();
 
@@ -514,55 +470,4 @@ void CGraphObjCapacitor::onDrawSettingsChanged(const CDrawSettings& i_drawSettin
 
     //m_pCnctPt1->setDrawSettings(drawSettingsCnctPt);
     //m_pCnctPt2->setDrawSettings(drawSettingsCnctPt);
-
-} // onDrawSettingsChanged
-
-/*==============================================================================
-protected: // overridables of base class CGraphObj
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CGraphObjCapacitor::updateToolTip()
-////------------------------------------------------------------------------------
-//{
-//    QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(this);
-//
-//    if( pGraphicsItem != nullptr )
-//    {
-//        QString strNodeSeparator = CDrawingScene::getGraphObjNameNodeSeparator();
-//        QPointF ptPos;
-//
-//        m_strToolTip  = "ObjName:\t" + name();
-//        m_strToolTip += "\nObjId:\t\t" + keyInTree();
-//
-//        m_strToolTip += "Capacitance:\t" + QString::number(m_fCapacitance_F) + " F";
-//
-//        // "scenePos" returns mapToScene(0,0). This is NOT equivalent to the
-//        // position of the item's top left corner before applying the rotation
-//        // transformation matrix but includes the transformation. What we want
-//        // (or what I want) is the position of the item before rotating the item
-//        // around the rotation origin point. In contrary it looks like "pos"
-//        // always returns the top left corner before rotating the object.
-//
-//        if( pGraphicsItem->parentItem() != nullptr )
-//        {
-//            ptPos = pGraphicsItem->pos();
-//            m_strToolTip += "\nPos:\t\t" + point2Str(ptPos);
-//        }
-//        else
-//        {
-//            ptPos = pGraphicsItem->pos(); // don't use "scenePos" here (see comment above)
-//            m_strToolTip += "\nPos:\t\t" + point2Str(ptPos);
-//        }
-//
-//#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-//        m_strToolTip += "\nSize:\t\t" + size2Str(getSize());
-//        m_strToolTip += "\nRotation:\t" + QString::number(m_fRotAngleCurr_deg,'f',1) + " " + ZS::System::Math::c_chSymbolDegree;
-//#endif
-//        m_strToolTip += "\nZValue:\t\t" + QString::number(pGraphicsItem->zValue());
-//
-//        pGraphicsItem->setToolTip(m_strToolTip);
-//
-//    } // if( pGraphicsItem != nullptr )
-//
-//} // updateToolTip
+}

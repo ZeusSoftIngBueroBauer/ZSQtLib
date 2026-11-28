@@ -27,35 +27,15 @@ may result in using the software modules.
 #include "Electricity/ZSDrawGraphObjElectricityResistor.h"
 #include "Electricity/ZSDrawWdgtFormatGraphObjsElectricityResistor.h"
 
-#include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
-#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSSys/ZSSysAux.h"
-#include "ZSSys/ZSSysErrCode.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysMath.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
-
-#include <QtGui/QBitmap>
-#include <QtGui/qevent.h>
-#include <QtGui/QPainter>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsSceneEvent>
-#include <QtGui/QStyleOption>
-#else
-#include <QtWidgets/QGraphicsSceneEvent>
-#include <QtWidgets/QStyleOption>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -93,7 +73,7 @@ CGraphObjResistor::CGraphObjResistor(
     // Used to create a unique name for newly created objects of this type.
     s_iInstCount++;
 
-    createTraceAdminObjs("ZS::Draw::Drawing::GraphObjs::Plugins::Electricity", ClassName());
+    createTraceAdminObjs(TrcAdminNameSpace(), ClassName());
 
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -106,16 +86,26 @@ CGraphObjResistor::CGraphObjResistor(
         /* strMethod    */ "ctor",
         /* strAddInfo   */ strMthInArgs );
 
-    setFlags(QGraphicsItem::ItemIsMovable|QGraphicsItem::ItemIsSelectable|QGraphicsItem::ItemIsFocusable|QGraphicsItem::ItemSendsGeometryChanges);
+    setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable
+           | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges);
 
     /*
                           Body
                        +--------+
-                 Line1 |        | Line2
+                 Wire1 |        | Wire2
     CnctPt1 X----------X        X----------X CnctPt2
                        |        |
                        +--------+
     */
+
+    // A unique name must be assigned to the group.
+    QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
+    QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
+    CGraphObj* pGraphObjWithSameKey = i_pDrawingScene->getGraphObj(strObjKey);
+    if ((pGraphObjWithSameKey != nullptr) && (pGraphObjWithSameKey != this)) {
+        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(this);
+        setName(strObjName);
+    }
 
     // Before adding the items to the drawing scene they will be created in their
     // own coordinate system starting at (0.0/0.0). After adding the items to the
@@ -136,24 +126,14 @@ CGraphObjResistor::CGraphObjResistor(
     // already have gotten its final size.
     setRect(physValRect);
 
-    // Also a unique name must be assigned to the group.
-    QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
-    QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
-    CGraphObj* pGraphObjWithSameKey = i_pDrawingScene->getGraphObj(strObjKey);
-    if ((pGraphObjWithSameKey != nullptr) && (pGraphObjWithSameKey != this)) {
-        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(this);
-        setName(strObjName);
-    }
     m_pDrawingScene->addGraphObj(this);
 
-    QList<CGraphObj*> arpGraphObjs;
+    m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
     CObjFactory* pObjFactoryRect =
         CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeRect);
     CObjFactory* pObjFactoryLine =
         CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
-
-    m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
     m_pGraphObjRectBody = dynamic_cast<CGraphObjRect*>(
         pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectBody.topLeft()));
@@ -161,14 +141,14 @@ CGraphObjResistor::CGraphObjResistor(
     m_pDrawingScene->addGraphObj(m_pGraphObjRectBody, this);
     m_pGraphObjRectBody->setRect(physValRectBody);
 
-    m_pGraphObjLine1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
-    m_pGraphObjLine1->setName("WireP1");
-    m_pDrawingScene->addGraphObj(m_pGraphObjLine1, this);
-    m_pGraphObjLine1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectBody.leftCenter()));
-    m_pGraphObjLine2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
-    m_pGraphObjLine2->setName("WireP2");
-    m_pDrawingScene->addGraphObj(m_pGraphObjLine2, this);
-    m_pGraphObjLine2->setLine(CPhysValLine(physValRect.rightCenter(), physValRectBody.rightCenter()));
+    m_pGraphObjLineWire1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLineWire1->setName("WireP1");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
+    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectBody.leftCenter()));
+    m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLineWire2->setName("WireP2");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
+    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRect.rightCenter(), physValRectBody.rightCenter()));
 
     QString strGraphObjNameCnctPt1 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::LeftCenter);
     m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);
@@ -184,8 +164,6 @@ CGraphObjResistor::CGraphObjResistor(
 CGraphObjResistor::~CGraphObjResistor()
 //------------------------------------------------------------------------------
 {
-    m_bDtorInProgress = true;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -193,6 +171,7 @@ CGraphObjResistor::~CGraphObjResistor()
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
 
+    m_bDtorInProgress = true;
     emit_aboutToBeDestroyed();
 }
 
@@ -204,16 +183,16 @@ public: // instance methods
 void CGraphObjResistor::setResistance( double i_fResistance_Ohm )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
-        strAddTrcInfo = "Resistance:" + QString::number(i_fResistance_Ohm) + " Ohm";
+        strMthInArgs = "Resistance:" + QString::number(i_fResistance_Ohm) + " Ohm";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "setResistance",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
     if (m_fResistance_Ohm != i_fResistance_Ohm) {
         m_fResistance_Ohm = i_fResistance_Ohm;
         //setDescription(QString::number(m_fResistance_Ohm) + " Ohm");

@@ -43,15 +43,13 @@ class CGraphObjResistor : public CGraphObjElectricity
 /*
                           Body
                        +--------+
-                 Line1 |        | Line2
+                 Wire1 |        | Wire2
     CnctPt1 X----------X        X----------X CnctPt2
                        |        |
                        +--------+
 *******************************************************************************/
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjResistor"; }
     static CPhysValRect initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
@@ -98,10 +96,10 @@ public: // class members
     static qint64 s_iInstCount;
 protected: // instance members
     CGraphObjRect* m_pGraphObjRectBody = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire1 = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire2 = nullptr;
     CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
     CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
-    CGraphObjLine* m_pGraphObjLine1 = nullptr;
-    CGraphObjLine* m_pGraphObjLine2 = nullptr;
     double m_fResistance_Ohm = 1000.0;
 
 }; // class CGraphObjResistor

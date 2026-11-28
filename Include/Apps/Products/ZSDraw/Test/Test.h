@@ -131,7 +131,13 @@ class QPainterPath;
 
 #define TEST_ADD_OBJECTS_PLUGINS 1
 #define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY 1
-#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_CAPACITORS 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_DIODES 0
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_INDUCTORS 0
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS 0
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_SWITCHES 0
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_TRANSISTORS 0
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_VOLTAGESOURCES 0
 
 #define TEST_DRAW_OBJECTS_STANDARDSHAPES 0
 #define TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES 0
@@ -162,9 +168,15 @@ class QPainterPath;
 #define TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES_SMALLPLUSSIGN 0
 #define TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES_BIGPLUSSIGN 0
 
-#define TEST_DRAW_OBJECTS_PLUGINS 1
-#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY 1
-#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS 1
+#define TEST_DRAW_OBJECTS_PLUGINS 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_CAPACITORS 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_DIODES 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_INDUCTORS 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_SWITCHES 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_TRANSISTORS 0
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_VOLTAGESOURCES 0
 
 #else // TEST_ALL
 
@@ -247,7 +259,13 @@ class QPainterPath;
 
 #define TEST_ADD_OBJECTS_PLUGINS 1
 #define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_CAPACITORS 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_DIODES 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_INDUCTORS 1
 #define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_SWITCHES 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_TRANSISTORS 1
+#define TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_VOLTAGESOURCES 1
 
 #define TEST_DRAW_OBJECTS_STANDARDSHAPES 1
 #define TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES 1
@@ -280,7 +298,13 @@ class QPainterPath;
 
 #define TEST_DRAW_OBJECTS_PLUGINS 1
 #define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_CAPACITORS 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_DIODES 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_INDUCTORS 1
 #define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_SWITCHES 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_TRANSISTORS 1
+#define TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_VOLTAGESOURCES 1
 
 #endif // TEST_ALL
 
@@ -428,12 +452,42 @@ public: // type definition and constants
     const QString c_strGraphObjNamePolygons = "Polygons";
     const QString c_strGraphObjNameGroupConnectionPointsPt1Pt2 = "ConnectionPointsPt1Pt2";
     const QString c_strGraphObjNameGroupRect1Rect2 = "Rect1Rect2";
+    // Electricity::Capacitors
+    const QString c_strGraphObjNameElectricityCapacitor1 = "C-1";
+    const QString c_strGraphObjNameElectricityCapacitor2 = "C-2";
+    const QString c_strGraphObjNameElectricityCapacitor3 = "C-3";
+    const QString c_strGraphObjNameElectricityCapacitor4 = "C-4";
+    // Electricity::Diodes
+    const QString c_strGraphObjNameElectricityDiode1 = "D-1";
+    const QString c_strGraphObjNameElectricityDiode2 = "D-2";
+    const QString c_strGraphObjNameElectricityDiode3 = "D-3";
+    const QString c_strGraphObjNameElectricityDiode4 = "D-4";
+    // Electricity::Inductors
+    const QString c_strGraphObjNameElectricityInductor1 = "L-1";
+    const QString c_strGraphObjNameElectricityInductor2 = "L-2";
+    const QString c_strGraphObjNameElectricityInductor3 = "L-3";
+    const QString c_strGraphObjNameElectricityInductor4 = "L-4";
     // Electricity::Resistors
     const QString c_strGraphObjNameElectricityResistor1 = "R-1";
     const QString c_strGraphObjNameElectricityResistor2 = "R-2";
     const QString c_strGraphObjNameElectricityResistor3 = "R-3";
     const QString c_strGraphObjNameElectricityResistor4 = "R-4";
     const QString c_strGraphObjNameConnectionLineR1P1R2P1 = "CnctLine-R1.P1-R2.P2";
+    // Electricity::Switchs
+    const QString c_strGraphObjNameElectricitySwitch1 = "S-1";
+    const QString c_strGraphObjNameElectricitySwitch2 = "S-2";
+    const QString c_strGraphObjNameElectricitySwitch3 = "S-3";
+    const QString c_strGraphObjNameElectricitySwitch4 = "S-4";
+    // Electricity::Transistors
+    const QString c_strGraphObjNameElectricityTransistor1 = "T-1";
+    const QString c_strGraphObjNameElectricityTransistor2 = "T-2";
+    const QString c_strGraphObjNameElectricityTransistor3 = "T-3";
+    const QString c_strGraphObjNameElectricityTransistor4 = "T-4";
+    // Electricity::VolltageSources
+    const QString c_strGraphObjNameElectricityVolltageSource1 = "V-1";
+    const QString c_strGraphObjNameElectricityVolltageSource2 = "V-2";
+    const QString c_strGraphObjNameElectricityVolltageSource3 = "V-3";
+    const QString c_strGraphObjNameElectricityVolltageSource4 = "V-4";
 public: // ctors and dtor
     CTest();
     ~CTest();
@@ -511,7 +565,13 @@ protected: // instance methods
     void createTestGroupAddStandardShapesAllGroups(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupAddStandardShapesAllGroupsModifications(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupAddPluginElectricityShapes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
-    void createTestGroupAddPluginElectricityShapesResistor(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesCapacitors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesDiodes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesInductors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesResistors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesSwitches(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesTransistors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginElectricityShapesVoltageSources(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawShapes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawStandardShapesLinesSmallPlusSign(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
@@ -550,7 +610,13 @@ protected: // instance methods
     void createTestGroupDrawStandardShapesGroupLinesBigPlusSign(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawStandardShapesGroupLinesBigPlusSignModifications(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawPluginElectricityShapes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
-    void createTestGroupDrawPluginElectricityShapesResistor(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesCapacitors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesDiodes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesInductors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesResistors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesSwitches(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesTransistors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginElectricityShapesVoltageSources(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
 protected slots:
     void doTestStepGetLineEndArrowPolygons(ZS::Test::CTestStep* i_pTestStep);
     void doTestStepGetLineFromPolar(ZS::Test::CTestStep* i_pTestStep);
@@ -990,6 +1056,36 @@ protected: // instance members
     ZS::Draw::CPhysValRect* m_pPhysValRectTopGroup = nullptr;
     ZS::PhysVal::CPhysVal m_physValAngleTopGroup;
 
+    // Electricity::Capacitor
+    QPointF m_ptPosElectricityCapacitor1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityCapacitor1 = nullptr;
+    QPointF m_ptPosElectricityCapacitor2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityCapacitor2 = nullptr;
+    QPointF m_ptPosElectricityCapacitor3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityCapacitor3 = nullptr;
+    QPointF m_ptPosElectricityCapacitor4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityCapacitor4 = nullptr;
+
+    // Electricity::Diode
+    QPointF m_ptPosElectricityDiode1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityDiode1 = nullptr;
+    QPointF m_ptPosElectricityDiode2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityDiode2 = nullptr;
+    QPointF m_ptPosElectricityDiode3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityDiode3 = nullptr;
+    QPointF m_ptPosElectricityDiode4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityDiode4 = nullptr;
+
+    // Electricity::Inductor
+    QPointF m_ptPosElectricityInductor1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityInductor1 = nullptr;
+    QPointF m_ptPosElectricityInductor2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityInductor2 = nullptr;
+    QPointF m_ptPosElectricityInductor3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityInductor3 = nullptr;
+    QPointF m_ptPosElectricityInductor4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityInductor4 = nullptr;
+
     // Electricity::Resistor
     QPointF m_ptPosElectricityResistor1;
     ZS::Draw::CPhysValRect* m_pPhysValRectElectricityResistor1 = nullptr;
@@ -1001,6 +1097,36 @@ protected: // instance members
     ZS::Draw::CPhysValRect* m_pPhysValRectElectricityResistor4 = nullptr;
     QPolygonF m_polygonConnectionLineR1P2R2P1;
     ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineR1P2R2P1 = nullptr;
+
+    // Electricity::Switch
+    QPointF m_ptPosElectricitySwitch1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricitySwitch1 = nullptr;
+    QPointF m_ptPosElectricitySwitch2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricitySwitch2 = nullptr;
+    QPointF m_ptPosElectricitySwitch3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricitySwitch3 = nullptr;
+    QPointF m_ptPosElectricitySwitch4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricitySwitch4 = nullptr;
+
+    // Electricity::Transistor
+    QPointF m_ptPosElectricityTransistor1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityTransistor1 = nullptr;
+    QPointF m_ptPosElectricityTransistor2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityTransistor2 = nullptr;
+    QPointF m_ptPosElectricityTransistor3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityTransistor3 = nullptr;
+    QPointF m_ptPosElectricityTransistor4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityTransistor4 = nullptr;
+
+    // Electricity::VoltageSource
+    QPointF m_ptPosElectricityVoltageSource1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityVoltageSource1 = nullptr;
+    QPointF m_ptPosElectricityVoltageSource2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityVoltageSource2 = nullptr;
+    QPointF m_ptPosElectricityVoltageSource3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityVoltageSource3 = nullptr;
+    QPointF m_ptPosElectricityVoltageSource4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectElectricityVoltageSource4 = nullptr;
 
     /*!< Pointer to trace admin object. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObjDrawTestSteps;

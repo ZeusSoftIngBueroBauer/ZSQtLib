@@ -50,7 +50,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryResistor::CObjFactoryResistor( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), "Resistor", i_pxmToolIcon )
+    CObjFactoryElectricity(ClassName(), "Resistor", i_pxmToolIcon)
 {
 }
 

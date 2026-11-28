@@ -76,13 +76,31 @@ void CTest::createTestGroupDrawPluginElectricityShapes(ZS::Test::CTestStepGroup*
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Electricity",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_CAPACITORS == 1
+    createTestGroupAddPluginElectricityShapesCapacitors(pGrpAddPluginElectricityShapes);
+#endif
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_DIODES == 1
+    createTestGroupAddPluginElectricityShapesDiodes(pGrpAddPluginElectricityShapes);
+#endif
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_INDUCTORS == 1
+    createTestGroupAddPluginElectricityShapesInductors(pGrpAddPluginElectricityShapes);
+#endif
 #if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS == 1
-    createTestGroupDrawPluginElectricityShapesResistor(pGrpAddPluginElectricityShapes);
+    createTestGroupAddPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
+#endif
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_SWITCHES == 1
+    createTestGroupAddPluginElectricityShapesSwitches(pGrpAddPluginElectricityShapes);
+#endif
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_TRANSISTORS == 1
+    createTestGroupAddPluginElectricityShapesTransistors(pGrpAddPluginElectricityShapes);
+#endif
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_VOLTAGESOURCES == 1
+    createTestGroupAddPluginElectricityShapesVoltageSources(pGrpAddPluginElectricityShapes);
 #endif
 }
 
 //------------------------------------------------------------------------------
-void CTest::createTestGroupDrawPluginElectricityShapesResistor(
+void CTest::createTestGroupDrawPluginElectricityShapesResistors(
     ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
 //------------------------------------------------------------------------------
 {
@@ -93,7 +111,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistor(
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesResistor",
+        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesResistors",
         /* strAddInfo   */ strMthInArgs );
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();

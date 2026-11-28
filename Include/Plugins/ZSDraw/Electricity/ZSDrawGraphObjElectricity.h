@@ -40,6 +40,8 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjElectricity"; }
+protected: // class Methods
+    static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::GraphObjs::Plugins::Electricity"; }
 public: // class members
     /*! Group name of the factories to create the standard shapes (Line, Point, Rect, etc).
         The group name together with the type as string of the graphical objects must be unique
