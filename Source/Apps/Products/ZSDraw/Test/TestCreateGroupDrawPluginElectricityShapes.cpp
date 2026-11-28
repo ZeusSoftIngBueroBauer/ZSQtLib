@@ -76,7 +76,7 @@ void CTest::createTestGroupDrawPluginElectricityShapes(ZS::Test::CTestStepGroup*
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Electricity",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
-#if TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS == 1
+#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS == 1
     createTestGroupDrawPluginElectricityShapesResistor(pGrpAddPluginElectricityShapes);
 #endif
 }
@@ -246,16 +246,16 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistor(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // R1
     m_ptPosElectricityResistor1 = QPointF(-100.0, 0.0);
-    m_pPhysValRectElectricityResistor1->setCenter(
-        CPhysValPoint(*m_pDrawingScene, QPointF(30.0, 5.0), Units.Length.px));
+    QPointF ptCenterResistor1 = bUnitPixel ? QPointF(30.0, 5.0) : QPointF(6.0, 1.5);
+    m_pPhysValRectElectricityResistor1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterResistor1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityResistor1,
         m_ptPosElectricityResistor1, *m_pPhysValRectElectricityResistor1,
         false, iResultValuesPrecision));
     // R2
     m_ptPosElectricityResistor2 = QPointF(100.0, 0.0);
-    m_pPhysValRectElectricityResistor2->setCenter(
-        CPhysValPoint(*m_pDrawingScene, QPointF(230.0, 5.0), Units.Length.px));
+    QPointF ptCenterResistor2 = bUnitPixel ? QPointF(230.0, 5.0) : QPointF(206.0, 1.5);
+    m_pPhysValRectElectricityResistor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterResistor2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityResistor2,
         m_ptPosElectricityResistor2, *m_pPhysValRectElectricityResistor2,

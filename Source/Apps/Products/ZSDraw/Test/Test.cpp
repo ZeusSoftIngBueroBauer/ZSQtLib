@@ -4768,7 +4768,7 @@ void CTest::doTestStepDrawGraphObjPolygon(ZS::Test::CTestStep* i_pTestStep)
         QStringList strlstResultValues;
         // Also for EGraphObjTypePolyline a CGraphObjPolygon object is created (the type can be changed during runtime).
         QString strKeyInTreeCreated = pIdxTree->buildKeyInTreeStr(
-            strEntryType, graphObjType2Str(EGraphObjTypePolygon) + QString::number(CGraphObjPolygon::s_iInstCount-1));
+            strEntryType, strGraphObjType + QString::number(CGraphObjPolygon::s_iInstCount-1));
         CGraphObjPolygon* pGraphObjPolygon = dynamic_cast<CGraphObjPolygon*>(m_pDrawingScene->getGraphObj(strKeyInTreeCreated));
         if (pGraphObjPolygon != nullptr) {
             pGraphObjPolygon->rename(strGraphObjName);

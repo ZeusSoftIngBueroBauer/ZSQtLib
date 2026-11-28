@@ -75,8 +75,7 @@ CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
     m_pTree = i_pTest->getTestStepIdxTree();
 
     // The root entry will neither be added to the list nor to the map of tree entries.
-    if( m_entryType != CIdxTreeEntry::EEntryType::Root )
-    {
+    if (m_entryType != CIdxTreeEntry::EEntryType::Root) {
         m_pTree->add(this, i_pTSGrpParent);
     }
 }

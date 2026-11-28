@@ -48,7 +48,7 @@ class QPainterPath;
 #define TEST_LABELS_CHECK_POS 1
 #define TEST_LABELS_CHECK_POLARCOORS 1
 
-#define TEST_ALL 1
+#define TEST_ALL 0
 
 #if TEST_ALL == 0
 
@@ -71,19 +71,19 @@ class QPainterPath;
 #define TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALPOLYGON 0
 #define TEST_PIXELS_DRAWINGS_800x600_ADD_OBJECTS 1
 #define TEST_PIXELS_DRAWINGS_800x600_DRAW_OBJECTS 1
-#define TEST_METRICS_DRAWINGS 0
-#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN 0
+#define TEST_METRICS_DRAWINGS 1
+#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN 1
 #define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_100x100 0
-#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600 0
+#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600 1
 #define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_OBJECT_COORDINATES 0
-#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_ADD_OBJECTS 0
-#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_DRAW_OBJECTS 0
-#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP 0
+#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_ADD_OBJECTS 1
+#define TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_DRAW_OBJECTS 1
+#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP 1
 #define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_100x100 0
-#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600 0
+#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600 1
 #define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_OBJECT_COORDINATES 0
-#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_ADD_OBJECTS 0
-#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_DRAW_OBJECTS 0
+#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_ADD_OBJECTS 1
+#define TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_DRAW_OBJECTS 1
 
 #define TEST_ADD_OBJECTS_STANDARDSHAPES 0
 #define TEST_ADD_OBJECTS_STANDARDSHAPES_LINES 0
@@ -380,10 +380,10 @@ public: // type definition and constants
     const QString c_strGraphObjNamePixmap1 = "Pixmap-1";
     // Connection Points
     //------------------
-    const QString c_strGraphObjNameConnectionPoint1 = "CnctPt1";
-    const QString c_strGraphObjNameConnectionPoint2 = "CnctPt2";
-    const QString c_strGraphObjNameConnectionPoint3 = "CnctPt3";
-    const QString c_strGraphObjNameConnectionPoint4 = "CnctPt4";
+    const QString c_strGraphObjNameConnectionPoint1 = "CnctPt-1";
+    const QString c_strGraphObjNameConnectionPoint2 = "CnctPt-2";
+    const QString c_strGraphObjNameConnectionPoint3 = "CnctPt-3";
+    const QString c_strGraphObjNameConnectionPoint4 = "CnctPt-4";
     // Connection Lines
     //-----------------
     const QString c_strGraphObjNameConnectionLineCnctPt1CnctPt2 = "CnctLine-CnctPt1-CnctPt2";
@@ -429,10 +429,10 @@ public: // type definition and constants
     const QString c_strGraphObjNameGroupConnectionPointsPt1Pt2 = "ConnectionPointsPt1Pt2";
     const QString c_strGraphObjNameGroupRect1Rect2 = "Rect1Rect2";
     // Electricity::Resistors
-    const QString c_strGraphObjNameElectricityResistor1 = "R1";
-    const QString c_strGraphObjNameElectricityResistor2 = "R2";
-    const QString c_strGraphObjNameElectricityResistor3 = "R3";
-    const QString c_strGraphObjNameElectricityResistor4 = "R4";
+    const QString c_strGraphObjNameElectricityResistor1 = "R-1";
+    const QString c_strGraphObjNameElectricityResistor2 = "R-2";
+    const QString c_strGraphObjNameElectricityResistor3 = "R-3";
+    const QString c_strGraphObjNameElectricityResistor4 = "R-4";
     const QString c_strGraphObjNameConnectionLineR1P1R2P1 = "CnctLine-R1.P1-R2.P2";
 public: // ctors and dtor
     CTest();

@@ -461,7 +461,6 @@ SErrResultInfo CTest::readExpectedTestResults(
             errResultInfo.setAddErrInfoDscr(i_strAbsFilePath);
         }
     }
-
     if (!errResultInfo.isErrorResult()) {
         QTextStream in(&file);
         QString line;
@@ -469,7 +468,6 @@ SErrResultInfo CTest::readExpectedTestResults(
             o_strlstExpectedResults << line;
         }
     }
-
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(errResultInfo);
     }
@@ -497,32 +495,23 @@ CEnumTestResult CTest::getTestResult() const
 //------------------------------------------------------------------------------
 {
     CEnumTestResult result = ETestResult::Undefined;
-
-    QVector<CIdxTreeEntry*> arTreeEntries = m_pIdxTree->treeEntriesVec();
-
-    for( const auto& pIdxTreeEntry : arTreeEntries )
-    {
-        if( pIdxTreeEntry->isLeave())
-        {
-            CTestStep* pTestStep = dynamic_cast<CTestStep*>(pIdxTreeEntry);
-
-            if( pTestStep->isEnabled() )
-            {
-                if( pTestStep->getTestResult() == ETestResult::TestFailed )
-                {
+    QVector<CIdxTreeEntry*> arpTreeEntries = m_pIdxTree->treeEntriesVec();
+    for (const CIdxTreeEntry* pIdxTreeEntry : arpTreeEntries) {
+        if (pIdxTreeEntry->isLeave()) {
+            const CTestStep* pTestStep = dynamic_cast<const CTestStep*>(pIdxTreeEntry);
+            if (pTestStep->isEnabled()) {
+                if (pTestStep->getTestResult() == ETestResult::TestFailed) {
                     result = ETestResult::TestFailed;
                     break;
                 }
-                else if( pTestStep->getTestResult() == ETestResult::TestPassed )
-                {
+                else if (pTestStep->getTestResult() == ETestResult::TestPassed) {
                     result = ETestResult::TestPassed;
                 }
             }
         }
     }
     return result;
-
-} // getTestResult
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Returns the total test duration in seconds.
@@ -556,19 +545,14 @@ int CTest::getTotalNumberOfTestSteps() const
 //------------------------------------------------------------------------------
 {
     int iTotalNumberOfTestSteps = 0;
-
-    QVector<CIdxTreeEntry*> arTreeEntries = m_pIdxTree->treeEntriesVec();
-
-    for( const auto& pIdxTreeEntry : arTreeEntries )
-    {
-        if( pIdxTreeEntry->isLeave())
-        {
+    QVector<CIdxTreeEntry*> arpTreeEntries = m_pIdxTree->treeEntriesVec();
+    for (const CIdxTreeEntry* pIdxTreeEntry : arpTreeEntries) {
+        if (pIdxTreeEntry->isLeave()) {
             iTotalNumberOfTestSteps++;
         }
     }
     return iTotalNumberOfTestSteps;
-
-} // getTotalNumberOfTestSteps
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Returns the total number of failed test steps at the time the method
@@ -587,26 +571,19 @@ int CTest::getNumberOfFailedTestSteps() const
 {
     int iNumberOfFailedTestSteps = 0;
 
-    QVector<CIdxTreeEntry*> arTreeEntries = m_pIdxTree->treeEntriesVec();
-
-    for( const auto& pIdxTreeEntry : arTreeEntries )
-    {
-        if( pIdxTreeEntry->isLeave())
-        {
-            CTestStep* pTestStep = dynamic_cast<CTestStep*>(pIdxTreeEntry);
-
-            if( pTestStep->isEnabled() )
-            {
-                if( pTestStep->getTestResult() == ETestResult::TestFailed )
-                {
+    QVector<CIdxTreeEntry*> arpTreeEntries = m_pIdxTree->treeEntriesVec();
+    for (const CIdxTreeEntry* pIdxTreeEntry : arpTreeEntries) {
+        if (pIdxTreeEntry->isLeave()) {
+            const CTestStep* pTestStep = dynamic_cast<const CTestStep*>(pIdxTreeEntry);
+            if (pTestStep->isEnabled()) {
+                if (pTestStep->getTestResult() == ETestResult::TestFailed) {
                     iNumberOfFailedTestSteps++;
                 }
             }
         }
     }
     return iNumberOfFailedTestSteps;
-
-} // getNumberOfFailedTestSteps
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Returns the total number of passed test steps at the time the method
@@ -624,27 +601,19 @@ int CTest::getNumberOfPassedTestSteps() const
 //------------------------------------------------------------------------------
 {
     int iNumberOfPassedTestSteps = 0;
-
-    QVector<CIdxTreeEntry*> arTreeEntries = m_pIdxTree->treeEntriesVec();
-
-    for( const auto& pIdxTreeEntry : arTreeEntries )
-    {
-        if( pIdxTreeEntry->isLeave())
-        {
-            CTestStep* pTestStep = dynamic_cast<CTestStep*>(pIdxTreeEntry);
-
-            if( pTestStep->isEnabled() )
-            {
-                if( pTestStep->getTestResult() == ETestResult::TestPassed )
-                {
+        QVector<CIdxTreeEntry*> arpTreeEntries = m_pIdxTree->treeEntriesVec();
+    for (const CIdxTreeEntry* pIdxTreeEntry : arpTreeEntries) {
+        if (pIdxTreeEntry->isLeave()) {
+            const CTestStep* pTestStep = dynamic_cast<const CTestStep*>(pIdxTreeEntry);
+            if (pTestStep->isEnabled()) {
+                if (pTestStep->getTestResult() == ETestResult::TestPassed) {
                     iNumberOfPassedTestSteps++;
                 }
             }
         }
     }
     return iNumberOfPassedTestSteps;
-
-} // getNumberOfPassedTestSteps
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Returns the total number of disabled test steps at the time the method
@@ -660,24 +629,17 @@ int CTest::getNumberOfDisabledTestSteps() const
 //------------------------------------------------------------------------------
 {
     int iNumberOfDisabledTestSteps = 0;
-
-    QVector<CIdxTreeEntry*> arTreeEntries = m_pIdxTree->treeEntriesVec();
-
-    for( const auto& pIdxTreeEntry : arTreeEntries )
-    {
-        if( pIdxTreeEntry->isLeave())
-        {
-            CTestStep* pTestStep = dynamic_cast<CTestStep*>(pIdxTreeEntry);
-
-            if( !pTestStep->isEnabled() )
-            {
+        QVector<CIdxTreeEntry*> arpTreeEntries = m_pIdxTree->treeEntriesVec();
+    for (const CIdxTreeEntry* pIdxTreeEntry : arpTreeEntries) {
+        if (pIdxTreeEntry->isLeave()) {
+            const CTestStep* pTestStep = dynamic_cast<const CTestStep*>(pIdxTreeEntry);
+            if (!pTestStep->isEnabled()) {
                 iNumberOfDisabledTestSteps++;
             }
         }
     }
     return iNumberOfDisabledTestSteps;
-
-} // getNumberOfDisabledTestSteps
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Returns the number of test runs (how many times the test has been started).
@@ -713,13 +675,10 @@ SErrResultInfo CTest::saveTestResults( const QString& i_strAbsFilePath, bool i_b
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "AbsFilePath: " + i_strAbsFilePath;
-        strMthInArgs += ", ReportAllResults: " + bool2Str(i_bReportAllExpectedResults);
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "AbsFilePath: " + i_strAbsFilePath +
+            ", ReportAllResults: " + bool2Str(i_bReportAllExpectedResults);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -727,43 +686,30 @@ SErrResultInfo CTest::saveTestResults( const QString& i_strAbsFilePath, bool i_b
         /* strMthInArgs */ strMthInArgs );
 
     SErrResultInfo errResultInfo(NameSpace(), ClassName(), objectName(), "saveTestResults");
-
     QString strAbsFilePath = i_strAbsFilePath;
-
-    if( strAbsFilePath.isEmpty() )
-    {
+    if (strAbsFilePath.isEmpty()) {
         strAbsFilePath = m_strTestResultsAbsFilePath;
     }
-
     QFile file;
-
-    if( strAbsFilePath.isEmpty() )
-    {
+    if (strAbsFilePath.isEmpty()) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultInvalidFileName);
     }
     else
     {
         QFileInfo fileInfo(strAbsFilePath);
-        QDir      dir = fileInfo.absoluteDir();
-
-        if( !dir.exists() )
-        {
+        QDir dir = fileInfo.absoluteDir();
+        if (!dir.exists()) {
             dir.mkpath(dir.absolutePath());
         }
-
         file.setFileName(strAbsFilePath);
-
-        if( !file.open(QIODevice::WriteOnly) )
-        {
+        if (!file.open(QIODevice::WriteOnly)) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultFileOpenForWrite);
             errResultInfo.setAddErrInfoDscr(strAbsFilePath);
         }
     }
-
-    if( !errResultInfo.isErrorResult() )
-    {
+    if (!errResultInfo.isErrorResult()) {
         double fTestDuration_s = 0.0;
         int iTotalNumberOfTestSteps = 0;
         int iNumberOfFailedTestSteps = 0;
@@ -775,43 +721,30 @@ SErrResultInfo CTest::saveTestResults( const QString& i_strAbsFilePath, bool i_b
         fTestDuration_s = pRootEntry->getTestDurationInSec();
 
         QVector<CIdxTreeEntry*> arTreeEntries = m_pIdxTree->treeEntriesVec();
-        for( const auto& pIdxTreeEntry : arTreeEntries )
-        {
-            if( pIdxTreeEntry->isLeave())
-            {
-                CTestStep* pTestStep = dynamic_cast<CTestStep*>(pIdxTreeEntry);
-
+        for (const CIdxTreeEntry* pIdxTreeEntry : arTreeEntries) {
+            if (pIdxTreeEntry->isLeave()) {
+                const CTestStep* pTestStep = dynamic_cast<const CTestStep*>(pIdxTreeEntry);
                 iTotalNumberOfTestSteps++;
-
-                if( pTestStep->isEnabled() )
-                {
-                    if( pTestStep->getTestResult() == ETestResult::Undefined )
-                    {
+                if (pTestStep->isEnabled()) {
+                    if (pTestStep->getTestResult() == ETestResult::Undefined) {
                     }
-                    else if( pTestStep->getTestResult() == ETestResult::TestFailed )
-                    {
+                    else if (pTestStep->getTestResult() == ETestResult::TestFailed) {
                         iNumberOfFailedTestSteps++;
                     }
-                    else if( pTestStep->getTestResult() == ETestResult::TestPassed )
-                    {
+                    else if (pTestStep->getTestResult() == ETestResult::TestPassed) {
                         iNumberOfPassedTestSteps++;
                     }
-                    else if( pTestStep->getTestResult() == ETestResult::TestSkipped )
-                    {
+                    else if (pTestStep->getTestResult() == ETestResult::TestSkipped) {
                         iNumberOfSkippedTestSteps++;
                     }
                 }
-                else
-                {
+                else {
                     iNumberOfDisabledTestSteps++;
                 }
             }
         }
-
         QTextStream out(&file);
-
         QString strHeadLine = "Test: " + objectName();
-
         out << strHeadLine << "\n";
         for( int idxChar = 0; idxChar < strHeadLine.length(); ++idxChar ) {
             out << "=";
@@ -828,80 +761,74 @@ SErrResultInfo CTest::saveTestResults( const QString& i_strAbsFilePath, bool i_b
         out << "\n\n";
 
         QString strIndent;
-
-        for( auto itIdxTree = m_pIdxTree->begin(); itIdxTree != m_pIdxTree->end(); ++itIdxTree )
-        {
+        for (auto itIdxTree = m_pIdxTree->begin(); itIdxTree != m_pIdxTree->end(); ++itIdxTree) {
             CIdxTreeEntry* pTreeEntry = *itIdxTree;
-
-            if( pTreeEntry->isBranch() )
-            {
+            if (pTreeEntry->isBranch()) {
                 CTestStepGroup* pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTreeEntry);
                 strIndent = "";
-                while( !pTestStepGroup->parentBranch()->isRoot() )
-                {
+                while (!pTestStepGroup->parentBranch()->isRoot()) {
                     strIndent += "  ";
                     pTestStepGroup =  dynamic_cast<CTestStepGroup*>(pTestStepGroup->parentBranch());
                 }
                 strHeadLine = "Group: " + pTestStepGroup->name();
                 out << strIndent << strHeadLine << "\n";
                 out << strIndent;
-                for( int idxChar = 0; idxChar < strHeadLine.length(); ++idxChar ) {
+                for (int idxChar = 0; idxChar < strHeadLine.length(); ++idxChar) {
                     out << "-";
                 }
                 out << "\n\n";
                 out << "Duration: " << QString::number(pTestStepGroup->getTestDurationInSec(), 'f', 1) << " s\n\n";
                 strIndent += "  ";
             }
-            else if( pTreeEntry->isLeave() )
-            {
+            else if (pTreeEntry->isLeave()) {
                 CTestStep* pTestStep = dynamic_cast<CTestStep*>(pTreeEntry);
                 strHeadLine = "TestStep: " + pTestStep->name();
                 out << strIndent << strHeadLine << "\n";
                 out << strIndent;
-                for( int idxChar = 0; idxChar < strHeadLine.length(); ++idxChar ) {
+                for (int idxChar = 0; idxChar < strHeadLine.length(); ++idxChar) {
                     out << "-";
                 }
                 out << "\n\n";
-                if( pTestStep->isEnabled() )
+                if (pTestStep->isEnabled())
                 {
-                    if( pTestStep->getOperation().length() > 0 ) {
+                    if (pTestStep->getOperation().length() > 0) {
                         out << strIndent << "Operation: " << pTestStep->getOperation() << "\n";
                     }
-                    if( pTestStep->getDescription().length() > 0 ) {
+                    if (pTestStep->getDescription().length() > 0) {
                         out << strIndent << "Description: " << pTestStep->getDescription() << "\n";
                     }
                     QStringList strlstConfigValueKeys = pTestStep->getConfigValueKeys();
-                    if( strlstConfigValueKeys.size() > 0 ) {
+                    if (strlstConfigValueKeys.size() > 0) {
                         strHeadLine = strIndent + "Config Values:";
                         out << strIndent << "Config Values:" << "\n";
-                        for( const auto& strKey : strlstConfigValueKeys ) {
+                        for (const auto& strKey : strlstConfigValueKeys) {
                             out << strIndent << "  " << strKey << ": " << pTestStep->getConfigValue(strKey).toString() << "\n";
                         }
                     }
                     out << strIndent << "Duration: " << QString::number(pTestStep->getTestDurationInSec(), 'f', 1) << " s\n\n";
                     out << strIndent << "Result: " << pTestStep->getTestResult().toString() << "\n\n";
                     bool bShowResults = i_bReportAllExpectedResults || (pTestStep->getTestResult() == ETestResult::TestFailed);
-                    if( bShowResults ) {
+                    if (bShowResults) {
                         QStringList strlstExpectedValues = pTestStep->getExpectedValues();
                         QStringList strlstResultValues = pTestStep->getResultValues();
-                        if( strlstExpectedValues.size() > 0 || strlstResultValues.size() > 0 ) {
+                        if (strlstExpectedValues.size() > 0 || strlstResultValues.size() > 0) {
                             out << strIndent << "Expected Result Values" << "\n";
                             out << strIndent << "Actual Result Values" << "\n\n";
                             int idxResult = 0;
                             for( ; idxResult < strlstExpectedValues.size(); ++idxResult ) {
                                 bool bEqual = false;
-                                if( idxResult < strlstResultValues.size() ) {
+                                if (idxResult < strlstResultValues.size()) {
                                     if( strlstExpectedValues[idxResult] == strlstResultValues[idxResult] ) {
                                         bEqual = true;
                                     }
                                 }
-                                if( bEqual ) {
+                                if (bEqual) {
                                     out << "  " + strIndent;
                                 } else {
                                     out << "! " << strIndent;
                                 }
                                 out << QString::number(idxResult) << ": " << strlstExpectedValues[idxResult] << "\n";
-                                if( bEqual ) {
+                                if (bEqual) {
                                     out << "  " + strIndent;
                                 } else {
                                     out << "! " << strIndent;
@@ -914,13 +841,13 @@ SErrResultInfo CTest::saveTestResults( const QString& i_strAbsFilePath, bool i_b
                             }
                             for( ; idxResult < strlstResultValues.size(); ++idxResult ) {
                                 bool bEqual = false;
-                                if( bEqual ) {
+                                if (bEqual) {
                                     out << "  " + strIndent;
                                 } else {
                                     out << "! " << strIndent;
                                 }
                                 out << QString::number(idxResult) << ":\n";
-                                if( bEqual ) {
+                                if (bEqual) {
                                     out << "  " + strIndent;
                                 } else {
                                     out << "! " << strIndent;
@@ -934,15 +861,11 @@ SErrResultInfo CTest::saveTestResults( const QString& i_strAbsFilePath, bool i_b
             }
         }
     }
-
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(errResultInfo);
     }
-
     return errResultInfo;
-
-} // saveTestResults
+}
 
 /*==============================================================================
 protected slots:
@@ -960,54 +883,37 @@ void CTest::doTestStep()
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "doTestStep",
         /* strAddInfo   */ "" );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo  = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
     m_bDoTestStepPending = false;
-
-    if( m_pTestStepCurr != nullptr )
-    {
+    if (m_pTestStepCurr != nullptr) {
         m_pTestStepCurr->doTestStep();
     }
-
-    if( m_pTestStepCurr != nullptr )
-    {
-        if( m_pTestStepCurr->isFinished() )
-        {
+    if (m_pTestStepCurr != nullptr) {
+        if (m_pTestStepCurr->isFinished()) {
             onCurrentTestStepFinished(m_pTestStepCurr);
         }
-        else // if( !m_pTestStepCurr->isFinished() )
-        {
+        else {
             QObject::connect(
                 m_pTestStepCurr, &CTestStep::testStepFinished,
                 this, &CTest::onCurrentTestStepFinished);
         }
-    } // if( m_pTestStepCurr != nullptr )
-
-    else // if( m_pTestStepCurr == nullptr )
-    {
-        if( m_state == ETestState::Running ) // not Paused or already Stopped
-        {
+    }
+    else {
+        if (m_state == ETestState::Running) { // not Paused or already Stopped
             stop();
         }
     }
-
-} // doTestStep
+}
 
 //------------------------------------------------------------------------------
 /*! This slot method is triggered if the current test step has been finished.
@@ -1020,36 +926,27 @@ void CTest::onCurrentTestStepFinished( CTestStep* i_pTestStep )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = QString(i_pTestStep == nullptr ? "nullptr" : i_pTestStep->path());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onCurrentTestStepFinished",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
-    if( i_pTestStep == nullptr )
-    {
+    if (i_pTestStep == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-    if( i_pTestStep != m_pTestStepCurr )
-    {
+    if (i_pTestStep != m_pTestStepCurr) {
         throw CException(__FILE__, __LINE__, EResultInvalidMethodCall, "i_pTestStep != m_pTestStepCurr");
     }
-
-    if( !i_pTestStep->isFinished() )
-    {
+    if (!i_pTestStep->isFinished()) {
         throw CException(__FILE__, __LINE__, EResultInvalidMethodCall, "!i_pTestStep->isFinished()");
     }
 
@@ -1057,28 +954,21 @@ void CTest::onCurrentTestStepFinished( CTestStep* i_pTestStep )
         m_pTestStepCurr, &CTestStep::testStepFinished,
         this, &CTest::onCurrentTestStepFinished);
 
-    if( m_state == ETestState::Running ) // not Paused or Stopped
-    {
-        if( m_runMode == ERunMode::Continuous )
-        {
+    if (m_state == ETestState::Running) { // not Paused or Stopped
+        if (m_runMode == ERunMode::Continuous) {
             CTestStep* pTestStepNext = getNextTestStep(m_pTestStepCurr);
-
-            if( pTestStepNext != nullptr && pTestStepNext->isBreakpointSet() )
-            {
+            if (pTestStepNext != nullptr && pTestStepNext->isBreakpointSet()) {
                 pause();
             }
-            else
-            {
+            else {
                 triggerNextTestStep();
             }
         }
-        else if( m_runMode == ERunMode::SingleStep )
-        {
+        else if (m_runMode == ERunMode::SingleStep) {
             pause();
         }
     }
-
-} // onCurrentTestStepFinished
+}
 
 /*==============================================================================
 protected: // instance methods
@@ -1089,64 +979,50 @@ void CTest::setState( const CEnumTestState& i_state )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = "State: " + i_state.toString();
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "setState",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
-    if( m_state != i_state )
-    {
+    if (m_state != i_state) {
         m_state = i_state;
         emit stateChanged(m_state);
     }
-
-} // setState
+}
 
 //------------------------------------------------------------------------------
 void CTest::setRunMode( const CEnumRunMode& i_runMode )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = "RunMode: " + i_runMode.toString();
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "setRunMode",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo  = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
-    if( m_runMode != i_runMode )
-    {
+    if (m_runMode != i_runMode) {
         m_runMode = i_runMode;
         emit runModeChanged(m_runMode);
     }
-
-} // setRunMode
+}
 
 /*==============================================================================
 protected: // instance methods
@@ -1180,30 +1056,23 @@ void CTest::setCurrentTestStep( CTestStep* i_pTestStep )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = "Step: " + QString(i_pTestStep == nullptr ? "nullptr" : i_pTestStep->path());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "setCurrentTestStep",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
         strAddTrcInfo  = "State: " + m_state.toString();
         strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
     m_pTestStepCurr = i_pTestStep;
-
     emit currentTestStepChanged(m_pTestStepCurr);
-
-} // setCurrentTestStep
+}
 
 /*==============================================================================
 protected: // instance methods
@@ -1223,41 +1092,31 @@ CTestStep* CTest::getNextTestStep( CTestStep* i_pTestStepCurr )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = "TestStepCurr: " + QString(i_pTestStepCurr == nullptr ? "nullptr" : i_pTestStepCurr->path());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "getNextTestStep",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo  = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
-    CIdxTreeEntry* pTreeEntryParent   = nullptr;
+    CIdxTreeEntry* pTreeEntryParent = nullptr;
     CIdxTreeEntry* pTreeEntryFinished = nullptr;
-
-    if( i_pTestStepCurr == nullptr )
-    {
+    if (i_pTestStepCurr == nullptr) {
         pTreeEntryParent = m_pIdxTree->root();
     }
-    else // if( i_pTestStepCurr != nullptr )
-    {
+    else  {
         pTreeEntryFinished = i_pTestStepCurr;
         pTreeEntryParent = pTreeEntryFinished->parentBranch();
     }
-
     return getNextTestStep(pTreeEntryParent, pTreeEntryFinished);
-
-} // getNextTestStep
+}
 
 //------------------------------------------------------------------------------
 /*! Returns the next test step to be executed depending on the currently finished
@@ -1279,92 +1138,66 @@ CTestStep* CTest::getNextTestStep(
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strAddTrcInfo  = "TreeEntryParent: " + QString(i_pTreeEntryParent == nullptr ? "nullptr" : i_pTreeEntryParent->path());
-        strAddTrcInfo += ", TreeEntryFinished: " + QString(i_pTreeEntryFinished == nullptr ? "nullptr" : i_pTreeEntryFinished->name());
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strAddTrcInfo = "TreeEntryParent: " + QString(i_pTreeEntryParent == nullptr ? "nullptr" : i_pTreeEntryParent->path()) +
+            ", TreeEntryFinished: " + QString(i_pTreeEntryFinished == nullptr ? "nullptr" : i_pTreeEntryFinished->name());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "getNextTestStep",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
-    CTestStep*      pTestStep      = nullptr;
+    CTestStep* pTestStep = nullptr;
     CTestStepGroup* pTestStepGroup = nullptr;
 
     // No parent: no next test step.
-    if( i_pTreeEntryParent != nullptr )
-    {
+    if (i_pTreeEntryParent != nullptr) {
         int iTreeEntryFinishedRowIdx = -1;
-
         // Initially started: no finished test step.
-        if( i_pTreeEntryFinished != nullptr )
-        {
+        if (i_pTreeEntryFinished != nullptr) {
             iTreeEntryFinishedRowIdx = i_pTreeEntryFinished->indexInParentBranch();
         }
-
         // Not last entry in parent branch ...
-        if( (iTreeEntryFinishedRowIdx + 1) < i_pTreeEntryParent->count() )
-        {
-            CIdxTreeEntry* pTreeEntryChild;
-            int            idxChild;
-
-            for( idxChild = (iTreeEntryFinishedRowIdx + 1); idxChild < i_pTreeEntryParent->count(); idxChild++ )
-            {
-                pTreeEntryChild = i_pTreeEntryParent->at(idxChild);
-
+        if ((iTreeEntryFinishedRowIdx + 1) < i_pTreeEntryParent->count()) {
+            for (int idxChild = (iTreeEntryFinishedRowIdx + 1); idxChild < i_pTreeEntryParent->count(); idxChild++) {
+                CIdxTreeEntry* pTreeEntryChild = i_pTreeEntryParent->at(idxChild);
                 // Leave entry ..
-                if( pTreeEntryChild->isLeave() )
-                {
+                if (pTreeEntryChild->isLeave()) {
                     // .. next test step to be executed is this leave entry if the entry is enabled.
                     pTestStep = dynamic_cast<CTestStep*>(pTreeEntryChild);
-
-                    if( !pTestStep->isEnabled() )
-                    {
+                    if (!pTestStep->isEnabled()) {
                         // If not enabled continue search in current group.
                         pTestStep = nullptr;
                     }
                 }
                 // Group entry ..
-                else
-                {
+                else {
                     // .. next test step to be executed is this leave entry if the entry is enabled.
                     pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTreeEntryChild);
-
-                    if( pTestStepGroup->isEnabled() )
-                    {
+                    if (pTestStepGroup->isEnabled()) {
                         // .. get first step to be executed in child group.
                         pTestStep = getNextTestStep(pTreeEntryChild, nullptr);
                     }
                 }
-                if( pTestStep != nullptr )
-                {
+                if (pTestStep != nullptr) {
                     break;
                 }
-            } // for( idxChild = (iTreeEntryFinishedRowIdx+1); idxChild < pTreeEntry->getChildCount(); idxChild++ )
-        } // if( (iTreeEntryFinishedRowIdx+1) < i_pTreeEntryParent->count() )
-
+            }
+        }
         // Last entry in parent branch ...
-        else // if( (iTreeEntryFinishedRowIdx + 1) >= i_pTreeEntryParent->count() )
-        {
+        else {
             // One level up to parent branch and search next step to be executed.
             pTestStep = getNextTestStep(i_pTreeEntryParent->parentBranch(), i_pTreeEntryParent);
         }
-    } // if( i_pTreeEntryParent != nullptr )
-
+    }
     return pTestStep;
-
-} // getNextTestStep
+}
 
 /*==============================================================================
 protected: // overridables
@@ -1380,39 +1213,28 @@ void CTest::triggerDoTestStep( int i_iInterval_ms )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = "Interval: " + QString::number(i_iInterval_ms);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "triggerDoTestStep",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
     // If the next step has already been triggered ..
-    if( !m_bDoTestStepPending )
-    {
+    if (!m_bDoTestStepPending) {
         m_bDoTestStepPending = true;
-
         int iInterval_ms = i_iInterval_ms;
-
-        if( iInterval_ms < 0.0 )
-        {
+        if (iInterval_ms < 0.0) {
             iInterval_ms = m_iTestStepInterval_ms;
         }
-
-        if( iInterval_ms <= 0.0 )
-        {
+        if (iInterval_ms <= 0.0) {
             CMsgReqContinue* pMsgReq = new CMsgReqContinue(
                 /* pObjSender       */ this,
                 /* pObjReceiver     */ this,
@@ -1421,59 +1243,45 @@ void CTest::triggerDoTestStep( int i_iInterval_ms )
                 /* iMsgId           */ -1 );
             POST_OR_DELETE_MESSAGE(pMsgReq, &mthTracer);
         }
-        else
-        {
+        else {
             QTimer::singleShot( iInterval_ms, this, SLOT(doTestStep()) );
         }
-    } // if( !m_bDoTestStepPending )
-
-} // triggerDoTestStep
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTest::triggerNextTestStep( int i_iInterval_ms )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strAddTrcInfo = "Interval: " + QString::number(i_iInterval_ms);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "triggerNextTestStep",
         /* strAddInfo   */ strAddTrcInfo );
-
-    if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-    {
-        strAddTrcInfo  = "State: " + m_state.toString();
-        strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+        strAddTrcInfo = "State: " + m_state.toString() +
+            ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
         mthTracer.trace(strAddTrcInfo);
     }
 
     CTestStep* pTestStep = getNextTestStep(m_pTestStepCurr);
-
     setCurrentTestStep(pTestStep);
-
-    if( m_pTestStepCurr != nullptr )
-    {
+    if (m_pTestStepCurr != nullptr) {
         triggerDoTestStep(i_iInterval_ms);
     }
-    else
-    {
-        if( m_state == ETestState::Running ) // not Paused or already Stopped
-        {
+    else {
+        if (m_state == ETestState::Running) { // not Paused or already Stopped
             stop();
-
             onTestFinished();
-
             CEnumTestResult testResult = getTestResult();
             emit testFinished(testResult);
         }
     }
-} // triggerNextTestStep
+}
 
 /*==============================================================================
 protected: // overridables of inherited class QObject (state machine)
@@ -1489,44 +1297,32 @@ bool CTest::event( QEvent* i_pMsg )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
     CMsg* pMsg = dynamic_cast<CMsg*>(i_pMsg);
-
-    if( pMsg != nullptr )
-    {
+    if (pMsg != nullptr) {
         bEventHandled = true;
-
         QString strAddTrcInfo;
-
         if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
         {
             int iAddTrcInfoDetails = m_pTrcAdminObj->getMethodCallsTraceDetailLevel() >= EMethodTraceDetailLevel::ArgsDetailed ? 1 : 0;
             strAddTrcInfo = "Msg { " + pMsg->getAddTrcInfoStr(iAddTrcInfoDetails) + " }";
         }
-
         CMethodTracer mthTracer(
             /* pAdminObj    */ m_pTrcAdminObj,
             /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
             /* strMethod    */ "event",
             /* strAddInfo   */ strAddTrcInfo );
-
-        if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed) )
-        {
-            strAddTrcInfo  = "State: " + m_state.toString();
-            strAddTrcInfo += ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
+        if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+            strAddTrcInfo = "State: " + m_state.toString() +
+                ", TestStepCurr: " + QString(m_pTestStepCurr == nullptr ? "nullptr" : m_pTestStepCurr->path());
             mthTracer.trace(strAddTrcInfo);
         }
 
-        if( pMsg->getMsgType() == EBaseMsgTypeReqContinue )
-        {
+        if (pMsg->getMsgType() == EBaseMsgTypeReqContinue) {
             doTestStep();
         }
-    } // if( pMsg != nullptr )
-
-    if( !bEventHandled )
-    {
+    }
+    if (!bEventHandled) {
         bEventHandled = QObject::event(i_pMsg);
     }
     return bEventHandled;
-
-} // event
+}

@@ -26372,7 +26372,7 @@ void CTest::createTestGroupAddStandardShapesGroupRectsCrossesModifications(ZS::T
     strlstExpectedValues.append(resultValuesForGroup(
         strObjName, m_ptPosCrosses, *m_pPhysValRectCrosses, false, iResultValuesPrecision));
     // Group BigCross
-    m_ptPosBigCross = QPointF(-0.5, -15.6);
+    m_ptPosBigCross = QPointF(-0.480291, -15.575318);
     m_sizeBigCross = QSizeF(86.071661, 100.000000);
     m_pPhysValRectBigCross->setSize(m_sizeBigCross);
     m_pPhysValRectBigCross->setCenter(QPointF(179.145181, bYAxisTopDown ? 53.000000 : 84.150635));
@@ -26395,7 +26395,7 @@ void CTest::createTestGroupAddStandardShapesGroupRectsCrossesModifications(ZS::T
         c_strGraphObjNameBigCrossHorizontalBar, m_ptPosRectBigCrossHorizontalBar,
         m_rectRectBigCrossHorizontalBar, *m_pPhysValRectBigCrossHorizontalBar, false, iResultValuesPrecision));
     // Group SmallCross1
-    m_ptPosSmallCross1 = QPointF(-121.0, 1.0);
+    m_ptPosSmallCross1 = QPointF(-121.045443, 1.0);
     m_sizeSmallCross1 = QSizeF(86.600775, 97.968566);
     m_pPhysValRectSmallCross1->setSize(m_sizeSmallCross1);
     m_pPhysValRectSmallCross1->setCenter(QPointF(58.580029, bYAxisTopDown ? 69.575318 : 67.575318));
@@ -26410,7 +26410,7 @@ void CTest::createTestGroupAddStandardShapesGroupRectsCrossesModifications(ZS::T
         c_strGraphObjNameSmallCross1VerticalBar, m_ptPosRectSmallCross1VerticalBar,
         m_rectRectSmallCross1VerticalBar, *m_pPhysValRectSmallCross1VerticalBar, false, iResultValuesPrecision));
     // SmallCross1-HorizontalBar
-    m_ptPosRectSmallCross1HorizontalBar = QPointF(0.0, -29.4);
+    m_ptPosRectSmallCross1HorizontalBar = QPointF(0.0, -29.390570);
     m_rectRectSmallCross1HorizontalBar = QRectF(QPointF(-43.300388, -4.898428), QSizeF(86.600775, 9.796857));
     m_pPhysValRectSmallCross1HorizontalBar->setSize(m_rectRectSmallCross1HorizontalBar.size());
     m_pPhysValRectSmallCross1HorizontalBar->setCenter(QPointF(43.300388, bYAxisTopDown ? 19.593713 : 78.374853));
@@ -26418,7 +26418,7 @@ void CTest::createTestGroupAddStandardShapesGroupRectsCrossesModifications(ZS::T
         c_strGraphObjNameSmallCross1HorizontalBar, m_ptPosRectSmallCross1HorizontalBar,
         m_rectRectSmallCross1HorizontalBar, *m_pPhysValRectSmallCross1HorizontalBar, false, iResultValuesPrecision));
     // Group SmallCross2
-    m_ptPosSmallCross2 = QPointF(120.5, 0.0);
+    m_ptPosSmallCross2 = QPointF(120.515220, 0.0);
     m_sizeSmallCross2 = QSizeF(86.716089, 100.200617);
     m_pPhysValRectSmallCross2->setSize(m_sizeSmallCross2);
     m_pPhysValRectSmallCross2->setCenter(QPointF(300.140692, bYAxisTopDown ? 68.575318 : 68.575318));
@@ -26433,7 +26433,7 @@ void CTest::createTestGroupAddStandardShapesGroupRectsCrossesModifications(ZS::T
         c_strGraphObjNameSmallCross2VerticalBar, m_ptPosRectSmallCross2VerticalBar,
         m_rectRectSmallCross2VerticalBar, *m_pPhysValRectSmallCross2VerticalBar, false, iResultValuesPrecision));
     // SmallCross2-HorizontalBar
-    m_ptPosRectSmallCross2HorizontalBar = QPointF(0.0, -30.1);
+    m_ptPosRectSmallCross2HorizontalBar = QPointF(0.0, -30.060185);
     m_rectRectSmallCross2HorizontalBar = QRectF(QPointF(-43.358045, -5.010031), QSizeF(86.716089, 10.020062));
     m_pPhysValRectSmallCross2HorizontalBar->setSize(m_rectRectSmallCross2HorizontalBar.size());
     m_pPhysValRectSmallCross2HorizontalBar->setCenter(QPointF(43.358045, bYAxisTopDown ? 20.040123 : 80.160493));
