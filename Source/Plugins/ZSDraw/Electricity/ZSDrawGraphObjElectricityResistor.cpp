@@ -91,10 +91,8 @@ CGraphObjResistor::CGraphObjResistor(
 
     /*
                           Body
-                       +--------+
-                 Wire1 |        | Wire2
+               Wire1   +--------+   Wire2
     CnctPt1 X----------X        X----------X CnctPt2
-                       |        |
                        +--------+
     */
 
@@ -113,8 +111,9 @@ CGraphObjResistor::CGraphObjResistor(
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
 
-    CPhysValRect physValRect = initialSize(m_pDrawingScene);
-    QRectF rctBounding = physValRect.toQRectF(Units.Length.px);
+    CPhysValSize physValSize = initialSize(m_pDrawingScene);
+    QRectF rctBounding(QPointF(0.0, 0.0), physValSize.toQSizeF(Units.Length.px));
+    CPhysValRect physValRect(*m_pDrawingScene, rctBounding);
     double fBodyWidth = rctBounding.width() / 3.0;
     QRectF rctBody(rctBounding.center().x() - fBodyWidth/2.0, rctBounding.top(), fBodyWidth, rctBounding.height());
     CPhysValRect physValRectBody(*m_pDrawingScene, rctBody.topLeft(), rctBody.size());
@@ -145,6 +144,7 @@ CGraphObjResistor::CGraphObjResistor(
     m_pGraphObjLineWire1->setName("WireP1");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
     m_pGraphObjLineWire1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectBody.leftCenter()));
+
     m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire2->setName("WireP2");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
@@ -154,6 +154,7 @@ CGraphObjResistor::CGraphObjResistor(
     m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);
     m_pGraphObjCnctPt1->setName("P1");
     m_pGraphObjCnctPt1->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
+
     QString strGraphObjNameCnctPt2 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::RightCenter);
     m_pGraphObjCnctPt2 = getConnectionPoint(strGraphObjNameCnctPt2);
     m_pGraphObjCnctPt2->setName("P2");

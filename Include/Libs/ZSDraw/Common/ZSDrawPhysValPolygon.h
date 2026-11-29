@@ -70,8 +70,8 @@ public: // dtor
     virtual ~CPhysValPolygon();
 public: // operators
     CPhysValPolygon& operator = (const QPolygonF& i_polygon);
-public: // must overridable operators of base class CPhysValShape
-    CPhysValShape& operator = (const CPhysValShape& i_physValPolygonOther) override;
+//public: // must overridable operators of base class CPhysValShape
+//    CPhysValShape& operator = (const CPhysValShape& i_physValPolygonOther) override;
 public: // must overridables of base class CPhysValShape
     bool operator == (const CPhysValShape& i_physValPolygonOther) const override;
     bool operator != (const CPhysValShape& i_physValPolygonOther) const override;

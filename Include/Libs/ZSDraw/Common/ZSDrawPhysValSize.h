@@ -77,8 +77,8 @@ public: // dtor
 public: // operators
     CPhysValSize& operator = (const QSizeF& i_size);
     CPhysValSize& operator = (const QString& i_strValOther);
-public: // must overridable operators of base class CPhysValShape
-    CPhysValShape& operator = (const CPhysValShape& i_physValSizeOther) override;
+//public: // must overridable operators of base class CPhysValShape
+//    CPhysValShape& operator = (const CPhysValShape& i_physValSizeOther) override;
 public: // must overridables of base class CPhysValShape
     bool operator == (const CPhysValShape& i_physValSizeOther) const override;
     bool operator != (const CPhysValShape& i_physValSizeOther) const override;

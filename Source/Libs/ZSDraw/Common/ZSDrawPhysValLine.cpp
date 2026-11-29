@@ -187,16 +187,16 @@ CPhysValLine& CPhysValLine::operator = ( const QLineF& i_line )
 public: // must overridable operators of base class CPhysValShape
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-CPhysValShape& CPhysValLine::operator = ( const CPhysValShape& i_physValLineOther )
-//------------------------------------------------------------------------------
-{
-    const CPhysValLine& physValLineOther = dynamic_cast<const CPhysValLine&>(i_physValLineOther);
-    m_bYAxisTopDown = physValLineOther.m_bYAxisTopDown;
-    m_unit = physValLineOther.m_unit;
-    m_line = physValLineOther.m_line;
-    return *this;
-}
+////------------------------------------------------------------------------------
+//CPhysValShape& CPhysValLine::operator = ( const CPhysValShape& i_physValLineOther )
+////------------------------------------------------------------------------------
+//{
+//    const CPhysValLine& physValLineOther = dynamic_cast<const CPhysValLine&>(i_physValLineOther);
+//    m_bYAxisTopDown = physValLineOther.m_bYAxisTopDown;
+//    m_unit = physValLineOther.m_unit;
+//    m_line = physValLineOther.m_line;
+//    return *this;
+//}
 
 /*==============================================================================
 public: // must overridable operators of base class CPhysValShape

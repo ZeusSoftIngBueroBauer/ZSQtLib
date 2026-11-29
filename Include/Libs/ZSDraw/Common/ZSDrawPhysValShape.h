@@ -56,8 +56,8 @@ public: // copy ctor
     CPhysValShape(const CPhysValShape& i_physValShapeOther);
 public: // dtor
     virtual ~CPhysValShape();
-public: // must overridable operators
-    virtual CPhysValShape& operator = (const CPhysValShape& i_physValShapeOther) = 0;
+//public: // must overridable operators
+//    virtual CPhysValShape& operator = (const CPhysValShape& i_physValShapeOther) = 0;
 public: // must overridable operators
     virtual bool operator == (const CPhysValShape& i_physValShapeOther) const = 0;
     virtual bool operator != (const CPhysValShape& i_physValShapeOther) const = 0;

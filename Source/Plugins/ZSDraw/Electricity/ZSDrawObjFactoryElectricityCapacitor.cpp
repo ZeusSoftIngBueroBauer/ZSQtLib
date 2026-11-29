@@ -132,5 +132,6 @@ CGraphObj* CObjFactoryCapacitor::createGraphObj(
     }
     // Don't set the passed draw settings. The plugin object uses its own settings.
     //pGraphObj->setDrawSettings(drawSettings);
+    pGraphObj->setPosition(i_physValPoint);
     return pGraphObj;
 }

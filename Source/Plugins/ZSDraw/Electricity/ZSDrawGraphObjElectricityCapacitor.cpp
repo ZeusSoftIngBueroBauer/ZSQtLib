@@ -113,8 +113,9 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
 
-    CPhysValRect physValRect = initialSize(m_pDrawingScene);
-    QRectF rctBounding = physValRect.toQRectF(Units.Length.px);
+    CPhysValSize physValSize = initialSize(m_pDrawingScene);
+    QRectF rctBounding(QPointF(0.0, 0.0), physValSize.toQSizeF(Units.Length.px));
+    CPhysValRect physValRect(*m_pDrawingScene, rctBounding);
     double fDielectricWidth = rctBounding.width() / 8.0;
     QRectF rctDielectric(rctBounding.center().x() - fDielectricWidth/2.0, rctBounding.top(), fDielectricWidth, rctBounding.height());
     CPhysValRect physValRectDielectric(*m_pDrawingScene, rctDielectric.topLeft(), rctDielectric.size());
@@ -132,17 +133,15 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     m_pDrawingScene->addGraphObj(this);
 
     // Draw settings for the capacitor group.
-    m_drawSettings.setPenColor(Qt::black);
-    m_drawSettings.setPenWidth(1);
-    m_drawSettings.setLineStyle(ELineStyle::SolidLine);
-    m_drawSettings.setFillColor(Qt::white);
-    m_drawSettings.setFillStyle(EFillStyle::SolidPattern);
+    m_drawSettings.setLineStyle(ELineStyle::NoLine);
+    //m_drawSettings.setPenColor(Qt::black);
+    //m_drawSettings.setPenWidth(1);
+    //m_drawSettings.setLineStyle(ELineStyle::SolidLine);
+    //m_drawSettings.setFillColor(Qt::white);
+    //m_drawSettings.setFillStyle(EFillStyle::SolidPattern);
 
     // Draw settings for elements
     CDrawSettings drawSettingsLine(EGraphObjTypeLine);
-    CDrawSettings drawSettingsDielectric(EGraphObjTypeRect);
-    drawSettingsDielectric.setFillStyle(EFillStyle::SolidPattern);
-    drawSettingsDielectric.setLineStyle(ELineStyle::NoLine);
     CDrawSettings drawSettingsCnctPt(EGraphObjTypeConnectionPoint);
 
     CObjFactory* pObjFactoryRect =
@@ -156,162 +155,41 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     m_pDrawingScene->addGraphObj(m_pGraphObjRectDielectric, this);
     m_pGraphObjRectDielectric->setRect(physValRectDielectric);
 
+    CDrawSettings drawSettingsDielectric(EGraphObjTypeRect);
+    drawSettingsDielectric.setFillStyle(EFillStyle::SolidPattern);
+    drawSettingsDielectric.setFillColor(Qt::lightGray);
+    drawSettingsDielectric.setLineStyle(ELineStyle::NoLine);
+    m_pGraphObjRectDielectric->setDrawSettings(drawSettingsDielectric);
+
+    m_pGraphObjLinePlate1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLinePlate1->setName("Plate1");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLinePlate1, this);
+    m_pGraphObjLinePlate1->setLine(CPhysValLine(physValRectDielectric.topLeft(), physValRectDielectric.bottomLeft()));
+
+    m_pGraphObjLinePlate2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLinePlate2->setName("Plate2");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLinePlate2, this);
+    m_pGraphObjLinePlate2->setLine(CPhysValLine(physValRectDielectric.topRight(), physValRectDielectric.bottomRight()));
+
     m_pGraphObjLineWire1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire1->setName("WireP1");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
     m_pGraphObjLineWire1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectDielectric.leftCenter()));
+
     m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire2->setName("WireP2");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
     m_pGraphObjLineWire2->setLine(CPhysValLine(physValRect.rightCenter(), physValRectDielectric.rightCenter()));
 
-#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-    // Connection Line
-    //----------------
+    QString strGraphObjNameCnctPt1 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::LeftCenter);
+    m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);
+    m_pGraphObjCnctPt1->setName("P1");
+    m_pGraphObjCnctPt1->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
 
-    m_pLinCnct = new CGraphObjLine(
-        m_pDrawingScene, drawSettingsLine, "CnctLine",
-        QPointF(0.0, 0.0), QPointF(0.0, 0.0));
-
-    m_pLinCnct->setLine( QLineF( QPointF(0.0,0.0), QPointF(rctBounding.right(),0.0) ) );
-    m_pDrawingScene->addGraphObj(m_pLinCnct);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pLinCnct);
-    m_pLinCnct->setPos( QPointF(0.0,rctCnctPt1.center().y()) );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pLinCnct);
-
-    //alignment = SGraphObjAlignment( EAlignmentRefWidth, EAlignmentRefWidth, false, 1.0 );
-    //m_pLinCnct->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::Left, EAlignmentRef::Left, true, 0.0 );
-    //m_pLinCnct->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    //m_pLinCnct->addAlignment(alignment);
-
-    // Dielectric Medium
-    //------------------
-
-    m_pRctDielectric = new CGraphObjRect(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsDielectric,
-        /* strObjName    */ "Dielectric" );
-
-    m_pRctDielectric->setRect( 0.0, 0.0, rctBody.width(), rctBody.height() );
-    m_pDrawingScene->addGraphObj(m_pRctDielectric);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pRctDielectric);
-    m_pRctDielectric->setPos( rctBody.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pRctDielectric);
-
-    //alignment = SGraphObjAlignment( EAlignmentRefHeight, EAlignmentRefHeight, false, rctBody.height()/rctBounding.height() );
-    //m_pRctDielectric->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::Left, EAlignmentRef::HCenter, true, -2.0 );
-    //m_pRctDielectric->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::Right, EAlignmentRef::HCenter, true, 2.0 );
-    //m_pRctDielectric->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    //m_pRctDielectric->addAlignment(alignment);
-
-    // Plate 1
-    //----------------
-
-    m_pLinPlate1 = new CGraphObjLine(
-        m_pDrawingScene, drawSettingsLine, "Plate1",
-        QPointF(0.0,0.0), QPointF(0.0,0.0));
-
-    m_pLinPlate1->setLine( QLineF( QPointF(0.0, 0.0), QPointF(0.0,rctBody.height()) ) );
-    m_pDrawingScene->addGraphObj(m_pLinPlate1);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pLinPlate1);
-    m_pLinPlate1->setPos( rctBody.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pLinPlate1);
-
-    //alignment = SGraphObjAlignment( EAlignmentRefHeight, EAlignmentRefHeight, false, 1.0 );
-    //m_pLinPlate1->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::HCenter, EAlignmentRef::HCenter, true, -2.0 );
-    //m_pLinPlate1->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    //m_pLinPlate1->addAlignment(alignment);
-
-    // Plate 2
-    //------------------
-
-    m_pLinPlate2 = new CGraphObjLine(
-        m_pDrawingScene, drawSettingsLine, "Plate2",
-        QPointF(0.0,0.0), QPointF(0.0,0.0));
-
-    m_pLinPlate2->setLine( QLineF( QPointF(0.0, 0.0), QPointF(0.0,rctBody.height()) ) );
-    m_pDrawingScene->addGraphObj(m_pLinPlate2);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pLinPlate2);
-    m_pLinPlate2->setPos( rctBody.topRight() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pLinPlate2);
-
-    //alignment = SGraphObjAlignment( EAlignmentRefHeight, EAlignmentRefHeight, false, 1.0 );
-    //m_pLinPlate2->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::HCenter, EAlignmentRef::HCenter, true, 2.0 );
-    //m_pLinPlate2->addAlignment(alignment);
-    //alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    //m_pLinPlate2->addAlignment(alignment);
-
-    // Connection Point 1
-    //-------------------
-
-    m_pCnctPt1 = new CGraphObjConnectionPoint(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsCnctPt,
-        /* strObjName    */ "CnctPt1" );
-
-    m_pCnctPt1->setWidth(fCnctPtWidth);
-    m_pCnctPt1->setInnerCircleWidthInPx(fCnctPtWidth);
-    m_pCnctPt1->setRect( 0.0, 0.0, rctCnctPt1.width(), rctCnctPt1.height() );
-    m_pCnctPt1->setFixedSize( QSize(fCnctPtWidth,fCnctPtWidth) );
-    m_pDrawingScene->addGraphObj(m_pCnctPt1);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pCnctPt1);
-    m_pCnctPt1->setPos( rctCnctPt1.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pCnctPt1);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Left, EAlignmentRef::Left, true, 0.0 );
-    m_pCnctPt1->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    m_pCnctPt1->addAlignment(alignment);
-
-    // Connection Point 2
-    //-------------------
-
-    m_pCnctPt2 = new CGraphObjConnectionPoint(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsCnctPt,
-        /* strObjName    */ "CnctPt2" );
-
-    m_pCnctPt2->setWidth(fCnctPtWidth);
-    m_pCnctPt2->setInnerCircleWidthInPx(fCnctPtWidth);
-    m_pCnctPt2->setRect( 0.0, 0.0, rctCnctPt2.width(), rctCnctPt2.height() );
-    m_pCnctPt2->setFixedSize( QSize(fCnctPtWidth,fCnctPtWidth) );
-    m_pDrawingScene->addGraphObj(m_pCnctPt2);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pCnctPt2);
-    m_pCnctPt2->setPos( rctCnctPt2.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pCnctPt2);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Right, EAlignmentRef::Right, true, 0.0 );
-    m_pCnctPt2->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    m_pCnctPt2->addAlignment(alignment);
-
-    // Update group coordinates
-    //-------------------------
-
-    m_rctCurr = rctBounding;
-
-    m_ptRotOriginCurr = m_rctCurr.center();
-
-    #pragma message(__TODO__"The methods onGraphObjCreationFinished and acceptCurrentAsOriginalCoors should become protected and it should not be necessary to explicitly call them")
-    acceptCurrentAsOriginalCoors();
-
-    //updateToolTip();
-
-#endif
+    QString strGraphObjNameCnctPt2 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::RightCenter);
+    m_pGraphObjCnctPt2 = getConnectionPoint(strGraphObjNameCnctPt2);
+    m_pGraphObjCnctPt2->setName("P2");
+    m_pGraphObjCnctPt2->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
 }
 
 //------------------------------------------------------------------------------

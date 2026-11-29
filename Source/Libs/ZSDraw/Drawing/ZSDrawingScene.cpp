@@ -3691,13 +3691,13 @@ void CDrawingScene::dropEvent( QGraphicsSceneDragDropEvent* i_pEv )
                             QString strObjPath = strlstObjPath.join("::");
                             CObjFactory* pObjFactory = CObjFactory::findObjFactory(strObjPath);
                             if (pObjFactory != nullptr) {
-                                CGraphObj* pGraphObj = pObjFactory->createGraphObj(this, convert(i_pEv->scenePos()), m_drawSettings);
+                                CGraphObj* pGraphObj = pObjFactory->createGraphObj(this, m_drawSettings);
                                 QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(pGraphObj);
                                 if (pGraphicsItem == nullptr) {
                                     throw CException( __FILE__, __LINE__, EResultInvalidDynamicTypeCast, "pGraphicsItem == nullptr" );
                                 }
                                 addGraphObj(pGraphObj);
-                                //pGraphicsItem->setPos(i_pEv->scenePos());
+                                pGraphicsItem->setPos(i_pEv->scenePos());
                                 pGraphicsItem->setSelected(true);
                             }
                         }

@@ -231,16 +231,16 @@ CPhysValPoint& CPhysValPoint::operator = ( const QString& i_strValOther )
 public: // must overridable operators of base class CPhysValShape
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-CPhysValShape& CPhysValPoint::operator = ( const CPhysValShape& i_physValPointOther )
-//------------------------------------------------------------------------------
-{
-    const CPhysValPoint& physValPointOther = dynamic_cast<const CPhysValPoint&>(i_physValPointOther);
-    m_bYAxisTopDown = physValPointOther.m_bYAxisTopDown;
-    m_unit = physValPointOther.m_unit;
-    m_pt = physValPointOther.m_pt;
-    return *this;
-}
+////------------------------------------------------------------------------------
+//CPhysValShape& CPhysValPoint::operator = ( const CPhysValShape& i_physValPointOther )
+////------------------------------------------------------------------------------
+//{
+//    const CPhysValPoint& physValPointOther = dynamic_cast<const CPhysValPoint&>(i_physValPointOther);
+//    m_bYAxisTopDown = physValPointOther.m_bYAxisTopDown;
+//    m_unit = physValPointOther.m_unit;
+//    m_pt = physValPointOther.m_pt;
+//    return *this;
+//}
 
 /*==============================================================================
 public: // must overridable operators of base class CPhysValShape

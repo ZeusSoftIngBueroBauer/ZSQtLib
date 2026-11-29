@@ -204,17 +204,17 @@ CPhysValSize& CPhysValSize::operator = ( const QString& i_strValOther )
 public: // must overridable operators of base class CPhysValShape
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-CPhysValShape& CPhysValSize::operator = ( const CPhysValShape& i_physValSizeOther )
-//------------------------------------------------------------------------------
-{
-    const CPhysValSize& physValSizeOther = dynamic_cast<const CPhysValSize&>(i_physValSizeOther);
-    m_bYAxisTopDown = physValSizeOther.m_bYAxisTopDown;
-    m_unit = physValSizeOther.m_unit;
-    m_size = physValSizeOther.m_size;
-    m_unit = physValSizeOther.m_unit;
-    return *this;
-}
+////------------------------------------------------------------------------------
+//CPhysValShape& CPhysValSize::operator = ( const CPhysValShape& i_physValSizeOther )
+////------------------------------------------------------------------------------
+//{
+//    const CPhysValSize& physValSizeOther = dynamic_cast<const CPhysValSize&>(i_physValSizeOther);
+//    m_bYAxisTopDown = physValSizeOther.m_bYAxisTopDown;
+//    m_unit = physValSizeOther.m_unit;
+//    m_size = physValSizeOther.m_size;
+//    m_unit = physValSizeOther.m_unit;
+//    return *this;
+//}
 
 /*==============================================================================
 public: // must overridable operators of base class CPhysValShape

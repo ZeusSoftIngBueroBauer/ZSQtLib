@@ -80,8 +80,8 @@ public: // dtor
     virtual ~CPhysValLine();
 public: // operators
     CPhysValLine& operator = (const QLineF& i_line);
-public: // must overridable operators of base class CPhysValShape
-    CPhysValShape& operator = (const CPhysValShape& i_physValLineOther) override;
+//public: // must overridable operators of base class CPhysValShape
+//    CPhysValShape& operator = (const CPhysValShape& i_physValLineOther) override;
 public: // must overridables of base class CPhysValShape
     bool operator == (const CPhysValShape& i_physValLineOther) const override;
     bool operator != (const CPhysValShape& i_physValLineOther) const override;

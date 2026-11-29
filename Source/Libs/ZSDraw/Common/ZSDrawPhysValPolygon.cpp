@@ -211,21 +211,21 @@ CPhysValPolygon& CPhysValPolygon::operator = ( const QPolygonF& i_polygon )
 public: // must overridable operators of base class CPhysValShape
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-CPhysValShape& CPhysValPolygon::operator = ( const CPhysValShape& i_physValPolygonOther )
-//------------------------------------------------------------------------------
-{
-    const CPhysValPolygon& physValPolygonOther = dynamic_cast<const CPhysValPolygon&>(i_physValPolygonOther);
-    m_bYAxisTopDown = physValPolygonOther.m_bYAxisTopDown;
-    m_unit = physValPolygonOther.m_unit;
-    m_bIsClosedPolygon = physValPolygonOther.m_bIsClosedPolygon;
-    m_physValRectScaledAndRotated = physValPolygonOther.m_physValRectScaledAndRotated;
-    m_ptCenterOrig = physValPolygonOther.m_ptCenterOrig;
-    m_sizeOrig = physValPolygonOther.m_sizeOrig;
-    m_polygonOrig = physValPolygonOther.m_polygonOrig;
-    m_polygonScaledAndRotated = physValPolygonOther.m_polygonScaledAndRotated;
-    return *this;
-}
+////------------------------------------------------------------------------------
+//CPhysValShape& CPhysValPolygon::operator = ( const CPhysValShape& i_physValPolygonOther )
+////------------------------------------------------------------------------------
+//{
+//    const CPhysValPolygon& physValPolygonOther = dynamic_cast<const CPhysValPolygon&>(i_physValPolygonOther);
+//    m_bYAxisTopDown = physValPolygonOther.m_bYAxisTopDown;
+//    m_unit = physValPolygonOther.m_unit;
+//    m_bIsClosedPolygon = physValPolygonOther.m_bIsClosedPolygon;
+//    m_physValRectScaledAndRotated = physValPolygonOther.m_physValRectScaledAndRotated;
+//    m_ptCenterOrig = physValPolygonOther.m_ptCenterOrig;
+//    m_sizeOrig = physValPolygonOther.m_sizeOrig;
+//    m_polygonOrig = physValPolygonOther.m_polygonOrig;
+//    m_polygonScaledAndRotated = physValPolygonOther.m_polygonScaledAndRotated;
+//    return *this;
+//}
 
 /*==============================================================================
 public: // must overridable operators of base class CPhysValShape

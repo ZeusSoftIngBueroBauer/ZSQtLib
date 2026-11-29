@@ -86,15 +86,15 @@ CPhysValShape::~CPhysValShape()
 public: // operators
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-CPhysValShape& CPhysValShape::operator = ( const CPhysValShape& i_physValShapeOther )
-//------------------------------------------------------------------------------
-{
-    m_pDrawingScene = i_physValShapeOther.m_pDrawingScene;
-    m_bYAxisTopDown = i_physValShapeOther.m_bYAxisTopDown;
-    m_unit = i_physValShapeOther.m_unit;
-    return *this;
-}
+////------------------------------------------------------------------------------
+//CPhysValShape& CPhysValShape::operator = ( const CPhysValShape& i_physValShapeOther )
+////------------------------------------------------------------------------------
+//{
+//    m_pDrawingScene = i_physValShapeOther.m_pDrawingScene;
+//    m_bYAxisTopDown = i_physValShapeOther.m_bYAxisTopDown;
+//    m_unit = i_physValShapeOther.m_unit;
+//    return *this;
+//}
 
 /*==============================================================================
 public: // operators

@@ -373,20 +373,20 @@ CPhysValRect& CPhysValRect::operator = ( const QRectF& i_rectOther )
 public: // must overridable operators of base class CPhysValShape
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-CPhysValShape& CPhysValRect::operator = ( const CPhysValShape& i_physValRectOther )
-//------------------------------------------------------------------------------
-{
-    const CPhysValRect& physValRectOther = dynamic_cast<const CPhysValRect&>(i_physValRectOther);
-    m_bYAxisTopDown = physValRectOther.m_bYAxisTopDown;
-    m_unit = physValRectOther.m_unit;
-    m_ptCenter = physValRectOther.m_ptCenter;
-    m_size = physValRectOther.m_size;
-    m_physValAngle = physValRectOther.m_physValAngle;
-    m_arphysValRectSelectionPoints = physValRectOther.m_arphysValRectSelectionPoints;
-    m_arbRectSelectionPointsCalculated = physValRectOther.m_arbRectSelectionPointsCalculated;
-    return *this;
-}
+////------------------------------------------------------------------------------
+//CPhysValShape& CPhysValRect::operator = ( const CPhysValShape& i_physValRectOther )
+////------------------------------------------------------------------------------
+//{
+//    const CPhysValRect& physValRectOther = dynamic_cast<const CPhysValRect&>(i_physValRectOther);
+//    m_bYAxisTopDown = physValRectOther.m_bYAxisTopDown;
+//    m_unit = physValRectOther.m_unit;
+//    m_ptCenter = physValRectOther.m_ptCenter;
+//    m_size = physValRectOther.m_size;
+//    m_physValAngle = physValRectOther.m_physValAngle;
+//    m_arphysValRectSelectionPoints = physValRectOther.m_arphysValRectSelectionPoints;
+//    m_arbRectSelectionPointsCalculated = physValRectOther.m_arbRectSelectionPointsCalculated;
+//    return *this;
+//}
 
 /*==============================================================================
 public: // must overridable operators of base class CPhysValShape

@@ -52,7 +52,7 @@ class CGraphObjResistor : public CGraphObjElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjResistor"; }
-    static CPhysValRect initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
+    static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
             physValSize.setWidth(ZS::PhysVal::CPhysVal(60.0, Units.Length.px));
@@ -62,13 +62,7 @@ public: // class methods
             physValSize.setWidth(ZS::PhysVal::CPhysVal(12.0, Units.Length.mm));
             physValSize.setHeight(ZS::PhysVal::CPhysVal(3.0, Units.Length.mm));
         }
-        CPhysValPoint physValPointCenter(*i_pDrawingScene);
-        physValPointCenter.setX(physValSize.width().getVal() / 2.0);
-        physValPointCenter.setY(physValSize.height().getVal() / 2.0);
-        CPhysValRect physValRect(*i_pDrawingScene);
-        physValRect.setSize(physValSize);
-        physValRect.setCenter(physValPointCenter);
-        return physValRect;
+        return physValSize;
     }
 public: // ctors and dtor
     CGraphObjResistor(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");

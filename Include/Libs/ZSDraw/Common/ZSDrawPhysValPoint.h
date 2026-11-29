@@ -75,8 +75,8 @@ public: // dtor
 public: // operators
     CPhysValPoint& operator = (const QPointF& i_ptOther);
     CPhysValPoint& operator = (const QString& i_strValOther);
-public: // must overridable operators of base class CPhysValShape
-    CPhysValShape& operator = (const CPhysValShape& i_physValPointOther) override;
+//public: // must overridable operators of base class CPhysValShape
+//    CPhysValShape& operator = (const CPhysValShape& i_physValPointOther) override;
 public: // must overridables of base class CPhysValShape
     bool operator == (const CPhysValShape& i_physValPointOther) const override;
     bool operator != (const CPhysValShape& i_physValPointOther) const override;
