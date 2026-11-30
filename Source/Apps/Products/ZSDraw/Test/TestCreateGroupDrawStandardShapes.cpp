@@ -70,19 +70,24 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
         /* strAddInfo   */ strMthInArgs );
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    CUnit unit = drawingSize.unit();
+    QString strUnit = unit.symbol();
+    bool bUnitPixel = (drawingSize.dimensionUnit() == EScaleDimensionUnit::Pixels);
+    int iResultValuesPrecision = bUnitPixel ? 0 : drawingSize.metricImageCoorsDecimals();
     bool bYAxisTopDown = (drawingSize.yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown);
 
+    ZS::Test::CTestStepGroup* pGrpStandardShapes = i_pTestStepGroupParent;
     ZS::Test::CTestStep* pTestStep = nullptr;
 
     // Lines
     //======
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES == 1
+#if TEST_STANDARDSHAPES_LINES == 1
 
     ZS::Test::CTestStepGroup* pGrpLines = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Lines",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ pGrpStandardShapes);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -98,7 +103,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // SmallPlusSign
     //--------------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES_SMALLPLUSSIGN == 1
+#if TEST_STANDARDSHAPES_LINES_SMALLPLUSSIGN == 1
     ZS::Test::CTestStepGroup* pGrpLinesSmallPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameSmallPlusSign,
@@ -109,7 +114,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // BigPlusSign
     //------------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES_BIGPLUSSIGN == 1
+#if TEST_STANDARDSHAPES_LINES_BIGPLUSSIGN == 1
     ZS::Test::CTestStepGroup* pGrpLinesBigPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameBigPlusSign,
@@ -120,7 +125,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // Checkmark
     //----------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES_CHECKMARK == 1
+#if TEST_STANDARDSHAPES_LINES_CHECKMARK == 1
     ZS::Test::CTestStepGroup* pGrpLinesCheckmark = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameCheckmark,
@@ -131,7 +136,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // SmallRect
     //----------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES_SMALLRECT == 1
+#if TEST_STANDARDSHAPES_LINES_SMALLRECT == 1
     ZS::Test::CTestStepGroup* pGrpLinesSmallRect = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameSmallRect,
@@ -140,17 +145,16 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
 #endif
 
     createTestStepSaveLoadFile(pGrpLines);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_LINES
+#endif // TEST_STANDARDSHAPES_LINES
 
     // Rectangles
     //===========
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_RECTANGLES == 1
-
+#if TEST_STANDARDSHAPES_RECTANGLES == 1
     ZS::Test::CTestStepGroup* pGrpRectangles = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Rectangles",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ pGrpStandardShapes);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -176,18 +180,16 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     if (bYAxisTopDown) {
         createTestStepSaveLoadFile(pGrpRectangles, 2);
     }
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_RECTANGLES
+#endif
 
     // Ellipses
     //===========
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_ELLIPSES == 1
-
+#if TEST_STANDARDSHAPES_ELLIPSES == 1
     ZS::Test::CTestStepGroup* pGrpEllipses = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Ellipses",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ pGrpStandardShapes);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -213,18 +215,16 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     if (bYAxisTopDown) {
         createTestStepSaveLoadFile(pGrpEllipses, 1);
     }
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_ELLIPSES
+#endif
 
     // Texts
     //===========
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_TEXTS == 1
-
+#if TEST_STANDARDSHAPES_TEXTS == 1
     ZS::Test::CTestStepGroup* pGrpTexts = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Texts",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ pGrpStandardShapes);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -248,18 +248,16 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     createTestGroupDrawStandardShapesTextModifications(pGrpTextsText);
 
     createTestStepSaveLoadFile(pGrpTexts, 1);
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_TEXTS
+#endif
 
     // Polygons
     //=========
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_POLYGONS == 1
-
+#if TEST_STANDARDSHAPES_POLYGONS == 1
     ZS::Test::CTestStepGroup* pGrpPolygons = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Polygons",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ pGrpStandardShapes);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -275,7 +273,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // Triangle
     //---------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_POLYGONS_TRIANGLE == 1
+#if TEST_STANDARDSHAPES_POLYGONS_TRIANGLE == 1
     ZS::Test::CTestStepGroup* pGrpPolygonsTriangle = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameTriangle,
@@ -286,7 +284,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // Star
     //-----
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_POLYGONS_STAR == 1
+#if TEST_STANDARDSHAPES_POLYGONS_STAR == 1
     ZS::Test::CTestStepGroup* pGrpPolygonsStar = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameStar1,
@@ -297,7 +295,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     // OpenArrow
     //----------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_POLYGONS_OPEN_ARROW == 1
+#if TEST_STANDARDSHAPES_POLYGONS_OPEN_ARROW == 1
     ZS::Test::CTestStepGroup* pGrpPolygonsOpenArrow = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + c_strGraphObjNameOpenArrow,
@@ -306,226 +304,22 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
 #endif
 
     createTestStepSaveLoadFile(pGrpPolygons);
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_POLYGONS
-
-    // Connections
-    //============
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS == 1
-
-    ZS::Test::CTestStepGroup* pGrpConnections = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Connections",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_NOT_ANCHORED == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsNotAnchored = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " NotAnchored ConnectionPoints",
-        /* pTSGrpParent */ pGrpConnections );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsNotAnchored,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    createTestGroupDrawStandardShapesConnectionPointsNotAnchored(pGrpConnectionPointsNotAnchored);
-    createTestGroupDrawStandardShapesConnectionPointsNotAnchoredModifications(pGrpConnectionPointsNotAnchored);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsNotAnchored, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_NOT_ANCHORED
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchored = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Anchored ConnectionPoints",
-        /* pTSGrpParent */ pGrpConnections );
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOLINES == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToLines = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Lines",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToLines,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToLines(pGrpConnectionPointsAnchoredToLines);
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToLinesModifications(pGrpConnectionPointsAnchoredToLines);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToLines, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOLINES
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TORECTS == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToRects = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Rectangles",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToRects,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToRects(pGrpConnectionPointsAnchoredToRects);
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToRectsModifications(pGrpConnectionPointsAnchoredToRects);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToRects, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TORECTS
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOELLIPSES == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToEllipses = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Ellipses",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToEllipses,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToEllipses(pGrpConnectionPointsAnchoredToEllipses);
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToEllipsesModifications(pGrpConnectionPointsAnchoredToEllipses);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToEllipses, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOELLIPSES
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOPOLYGONS == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToPolygons = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Polygons",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToPolygons,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToPolygons(pGrpConnectionPointsAnchoredToPolygons);
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToPolygonsModifications(pGrpConnectionPointsAnchoredToPolygons);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToPolygons, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOPOLYGONS
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOTEXTS == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToTexts = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Texts",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToTexts,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToTexts(pGrpConnectionPointsAnchoredToTexts);
-    createTestGroupDrawStandardShapesConnectionPointsAnchoredToTextsModifications(pGrpConnectionPointsAnchoredToTexts);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToTexts, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOTEXTS
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOBITMAPS == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToBitmaps = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Bitmaps",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToBitmaps,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    //createTestGroupDrawStandardShapesConnectionPointsAnchoredToBitmaps(pGrpConnectionPointsAnchoredToBitmaps);
-    //createTestGroupDrawStandardShapesConnectionPointsAnchoredToBitmapsModifications(pGrpConnectionPointsAnchoredToBitmaps);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToBitmaps, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOBITMAPS
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOGROUPS == 1
-    ZS::Test::CTestStepGroup* pGrpConnectionPointsAnchoredToGroups = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ConnectionPoints Anchored To Groups",
-        /* pTSGrpParent */ pGrpConnectionPointsAnchored );
-
-    pTestStep = new ZS::Test::CTestStep(
-        /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
-        /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpConnectionPointsAnchoredToGroups,
-        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)) );
-    pTestStep->setExpectedValue("");
-
-    initInstCounts();
-    initObjectCoors();
-
-    //createTestGroupDrawStandardShapesConnectionPointsAnchoredToGroups(pGrpConnectionPointsAnchoredToGroups);
-    //createTestGroupDrawStandardShapesConnectionPointsAnchoredToGroupsModifications(pGrpConnectionPointsAnchoredToGroups);
-
-    createTestStepSaveLoadFile(pGrpConnectionPointsAnchoredToGroups, 1);
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED_TOGROUPS
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS_ANCHORED
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_CONNECTIONPOINTS
+#endif
 
     // Groups
     //=======
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS == 1
+#if TEST_STANDARDSHAPES_GROUPS == 1
 
     ZS::Test::CTestStepGroup* pGrpGroups = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Groups",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ pGrpStandardShapes);
 
     // Lines
     //--------------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES == 1
-
+#if TEST_STANDARDSHAPES_GROUPS_LINES == 1
     ZS::Test::CTestStepGroup* pGrpGroupsLines = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Lines",
@@ -544,14 +338,12 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
 
     createTestGroupDrawStandardShapesGroupLines(pGrpGroupsLines);
     createTestStepSaveLoadFile(pGrpGroupsLines);
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES
+#endif
 
     // SmallPlusSign
     //--------------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES_SMALLPLUSSIGN == 1
-
+#if TEST_STANDARDSHAPES_GROUPS_LINES_SMALLPLUSSIGN == 1
     ZS::Test::CTestStepGroup* pGrpGroupsSmallPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameSmallPlusSign,
@@ -576,14 +368,12 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     createTestGroupDrawStandardShapesGroupLinesSmallPlusSign(pGrpGroupsSmallPlusSignDrawShapes);
     createTestGroupDrawStandardShapesGroupLinesSmallPlusSignModifications(pGrpGroupsSmallPlusSign);
     createTestStepSaveLoadFile(pGrpGroupsSmallPlusSign);
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES_SMALLPLUSSIGN
+#endif
 
     // BigPlusSign
     //------------
 
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES_BIGPLUSSIGN == 1
-
+#if TEST_STANDARDSHAPES_GROUPS_LINES_BIGPLUSSIGN == 1
     ZS::Test::CTestStepGroup* pGrpGroupsBigPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameBigPlusSign,
@@ -608,9 +398,8 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     createTestGroupDrawStandardShapesGroupLinesBigPlusSign(pGrpGroupsBigPlusSignDrawShapes);
     createTestGroupDrawStandardShapesGroupLinesBigPlusSignModifications(pGrpGroupsBigPlusSign);
     createTestStepSaveLoadFile(pGrpGroupsBigPlusSign, 1);
-
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS_LINES_BIGPLUSSIGN
-#endif // TEST_DRAW_OBJECTS_STANDARDSHAPES_GROUPS
+#endif
+#endif // TEST_STANDARDSHAPES_GROUPS
 }
 
 //------------------------------------------------------------------------------

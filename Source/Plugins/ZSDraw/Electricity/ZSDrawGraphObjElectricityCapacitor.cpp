@@ -89,15 +89,6 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable
            | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges);
 
-    /*
-                  Plates
-                    |D|
-              Wire1 |i| Wire2
-    CnctPt1 X-------|e|-------X CnctPt2
-                    |l|
-                    |e|
-    */
-
     // A unique name must be assigned to the group.
     QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
     QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
@@ -107,18 +98,48 @@ CGraphObjCapacitor::CGraphObjCapacitor(
         setName(strObjName);
     }
 
+    /*                Plates
+                        |D|
+                  Wire1 |i| Wire2
+        CnctPt1 X-------|e|-------X CnctPt2
+                        |l|
+                        |e|
+
+       Within the group the top border coordinates of child rectangles have
+       either lower or higher values depending on the YAxis scale orientation.
+
+       E.g. Initial Group Size: {60 * 20} px
+            YAxisScale Group:   {Min: 0.0, Max: 40.0} mm, Resolution: 1 px = 2 mm
+            ChildRect:          Pos (100, 20)
+            Pos in px:          50, 50
+
+             TopDown                             BottomUp
+             px   mm |                           px   mm |
+              0    0 |                            0   40 |
+                     |                                   |
+              4    4 |                            4   32 |
+                     |                                   |
+              8    8 +----------------+           8   24 +----------------+
+                     |                |                  |                |
+             12   12 |      Pos       |          12   16 |      Pos       |
+                     |                |                  |                |
+             16   16 +----------------+          16    8 +----------------+
+                     |                                   |
+             20   20 |                           20    0 |
+    */
+    bool bYAxisScaleTopDown = i_pDrawingScene->drawingSize().yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown;
+
     // Before adding the items to the drawing scene they will be created in their
     // own coordinate system starting at (0.0/0.0). After adding the items to the
     // drawing scene they will be moved by "setPos" relative within the group.
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
 
-    CPhysValSize physValSize = initialSize(m_pDrawingScene);
-    QRectF rctBounding(QPointF(0.0, 0.0), physValSize.toQSizeF(Units.Length.px));
-    CPhysValRect physValRect(*m_pDrawingScene, rctBounding);
-    double fDielectricWidth = rctBounding.width() / 8.0;
-    QRectF rctDielectric(rctBounding.center().x() - fDielectricWidth/2.0, rctBounding.top(), fDielectricWidth, rctBounding.height());
-    CPhysValRect physValRectDielectric(*m_pDrawingScene, rctDielectric.topLeft(), rctDielectric.size());
+    CPhysValSize physValSizeGroup = initialSize(m_pDrawingScene);
+    QPointF ptGroupTopLeft(0.0, bYAxisScaleTopDown ? 0.0 : physValSizeGroup.height().getVal());
+    CPhysValPoint physValPointGroupTopLeft(*m_pDrawingScene, ptGroupTopLeft);
+    CPhysValRect physValRectGroup(physValPointGroupTopLeft, physValSizeGroup);
+    CPhysValPoint physValPointGroupCenter = physValRectGroup.center();
 
     //QRectF rctCnctPt1( rctBounding.left(), rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
     //QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
@@ -128,7 +149,7 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     // to the group coordinates and will try to resize the group so that the newly added object fits into
     // the group. In order for the group to map the coordinates of the new child object, the group must
     // already have gotten its final size.
-    setRect(physValRect);
+    setRect(physValRectGroup);
 
     m_pDrawingScene->addGraphObj(this);
 
@@ -148,6 +169,10 @@ CGraphObjCapacitor::CGraphObjCapacitor(
         CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeRect);
     CObjFactory* pObjFactoryLine =
         CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
+
+    CPhysValRect physValRectDielectric = physValRectGroup;
+    physValRectDielectric.setWidth(physValRectGroup.width().getVal() / 8.0);
+    physValRectDielectric.setCenter(physValPointGroupCenter);
 
     m_pGraphObjRectDielectric = dynamic_cast<CGraphObjRect*>(
         pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectDielectric.topLeft()));
@@ -174,12 +199,12 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     m_pGraphObjLineWire1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire1->setName("WireP1");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
-    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectDielectric.leftCenter()));
+    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRectGroup.leftCenter(), physValRectDielectric.leftCenter()));
 
     m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire2->setName("WireP2");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
-    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRect.rightCenter(), physValRectDielectric.rightCenter()));
+    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRectGroup.rightCenter(), physValRectDielectric.rightCenter()));
 
     QString strGraphObjNameCnctPt1 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::LeftCenter);
     m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);

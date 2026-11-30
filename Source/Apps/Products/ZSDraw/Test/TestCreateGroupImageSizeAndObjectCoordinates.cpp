@@ -48,6 +48,191 @@ using namespace ZS::Apps::Products::Draw;
 class CTest : public Test::CTest
 *******************************************************************************/
 
+#if TEST_OBJECTCOORDINATES == 1
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupObjectCoordinates(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupObjectCoordinates",
+        /* strAddInfo   */ strMthInArgs);
+
+    CDrawGridSettings gridSettings;
+    gridSettings.setLinesVisible(true);
+    gridSettings.setLinesDistMin(20);
+    gridSettings.setLabelsVisible(true);
+    gridSettings.setLabelsFont(QFont("Terminal"));
+
+    CDrawingSize drawingSize;
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinates = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpObjectCoordinates);
+
+#if TEST_DRAWINGSIZE_100x100 == 1
+    drawingSize.setImageSize(CPhysVal(100, Units.Length.px), CPhysVal(100, Units.Length.px));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesPixelsDrawing100x100px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(100 x 100 px)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesPixelsDrawing);
+
+    // For 100x100 pixel drawing we want to show that the right and bottom lines don't become visible.
+    // But for this the painter must not use Antialiasing.
+    const QMap<EGraphObjType, QPainter::RenderHints> mapGraphObjTypeRenderHints({
+        {EGraphObjTypeLine, QPainter::RenderHints()}
+        });
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesPixelsDrawing100x100px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesAddLines(pGrpObjectCoordinatesPixelsDrawing100x100px);
+#endif
+
+#if TEST_DRAWINGSIZE_101x101 == 1
+    drawingSize.setImageSize(CPhysVal(101, Units.Length.px), CPhysVal(101, Units.Length.px));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesPixelsDrawing101x101px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(101 x 101 px)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesPixelsDrawing101x101px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesAddLines(pGrpObjectCoordinatesPixelsDrawing101x101px);
+#endif
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesTransformPhysValShapes(pGrpObjectCoordinatesPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpObjectCoordinates);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpObjectCoordinatesMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_100x100 == 1
+    drawingSize.setImageSize(CPhysVal(100, Units.Length.mm), CPhysVal(100, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(3.5);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawingYScaleTopDown100x100 = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(100 x 100 mm)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesMetricsDrawingYScaleTopDown100x100, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesMetricsDrawingConversionFunctions(pGrpObjectCoordinatesMetricsDrawingYScaleTopDown100x100);
+#endif
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawingYScaleTopDown800x600 = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesMetricsDrawingYScaleTopDown800x600, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesTransformPhysValShapes(pGrpObjectCoordinatesMetricsDrawingYScaleTopDown800x600);
+#endif
+#endif // TEST_YSCALE_TOPDOWN
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpObjectCoordinatesMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_100x100 == 1
+    drawingSize.setImageSize(CPhysVal(100, Units.Length.mm), CPhysVal(100, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(3.5);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp100x100 = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(100 x 100 mm)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp100x100, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesMetricsDrawingConversionFunctions(pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp100x100);
+#endif
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp800x600 = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp800x600, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupObjectCoordinatesTransformPhysValShapes(pGrpObjectCoordinatesMetricsDrawingYScaleBottomUp800x600);
+#endif
+#endif // TEST_YSCALE_BOTTOMUP
+#endif // TEST_METRICS_DRAWINGS
+}
+
 //------------------------------------------------------------------------------
 void CTest::createTestGroupObjectCoordinatesTransformPhysValShapes(
     ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
@@ -68,10 +253,10 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValShapes(
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " PhysValShapeTransformations",
         /* pTSGrpParent */ i_pTestStepGroupParent );
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT == 1
     createTestGroupObjectCoordinatesTransformPhysValRect(pGrpPhysValShapes);
 #endif
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALPOLYGON == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALPOLYGON == 1
     createTestGroupObjectCoordinatesTransformPhysValPolygon(pGrpPhysValShapes);
 #endif
 }
@@ -126,7 +311,7 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     CPhysVal physValAngle(0.0, Units.Angle.Degree, 0.1);
     CPhysVal physValAngleCorrected(0.0, Units.Angle.Degree, 0.1);
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_0 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_0 == 1
 
     ZS::Test::CTestStepGroup* pGrpTransformRectAngle_0_Degree = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
@@ -1739,13 +1924,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_0 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_0 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 90.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_90 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_90 == 1
 
     physValAngle.setVal(90.0);
     physValAngleCorrected.setVal(0.0);
@@ -3085,13 +3270,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_90 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_90 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 180.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_180 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_180 == 1
 
     physValAngle.setVal(180.0);
     physValAngleCorrected.setVal(0.0);
@@ -4430,13 +4615,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_180 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_180 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 270.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_270 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_270 == 1
 
     physValAngle.setVal(270.0);
     physValAngleCorrected.setVal(0.0);
@@ -5779,13 +5964,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_270 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_270 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 30.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_30 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_30 == 1
 
     physValAngle.setVal(30.0);
     physValAngleCorrected.setVal(210.0);
@@ -7122,13 +7307,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_30 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_30 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 120.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_120 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_120 == 1
 
     physValAngle.setVal(120.0);
     physValAngleCorrected.setVal(210.0);
@@ -8459,13 +8644,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_120 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_120 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 210.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_210 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_210 == 1
 
     physValAngle.setVal(210.0);
     physValAngleCorrected.setVal(210.0);
@@ -9795,13 +9980,13 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_210 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_210 == 1
 
     //--------------------------------------------------------------------------
     // Rotation Angle: 300.0°
     //--------------------------------------------------------------------------
 
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_300 == 1
+#if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_300 == 1
 
     physValAngle.setVal(300.0);
     physValAngleCorrected.setVal(210.0);
@@ -11131,7 +11316,7 @@ void CTest::createTestGroupObjectCoordinatesTransformPhysValRect(
     strlstExpectedValues.clear();
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-#endif // #if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES_PHYSVALRECT_ANGLE_300 == 1
+#endif // #if TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_300 == 1
 }
 
 //------------------------------------------------------------------------------
@@ -13656,3 +13841,5 @@ void CTest::createTestGroupObjectCoordinatesMetricsDrawingConvertToPhysValRect(
     strlstExpectedValues.append("Height: " + QString::number(size_px.height(), 'f', 0) + " px");
     pTestStep->setExpectedValues(strlstExpectedValues);
 }
+
+#endif // TEST_OBJECTCOORDINATES

@@ -89,13 +89,6 @@ CGraphObjResistor::CGraphObjResistor(
     setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable
            | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges);
 
-    /*
-                          Body
-               Wire1   +--------+   Wire2
-    CnctPt1 X----------X        X----------X CnctPt2
-                       +--------+
-    */
-
     // A unique name must be assigned to the group.
     QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
     QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
@@ -105,25 +98,52 @@ CGraphObjResistor::CGraphObjResistor(
         setName(strObjName);
     }
 
+    /*                        Body
+                   Wire1   +--------+   Wire2
+        CnctPt1 X----------X        X----------X CnctPt2
+                           +--------+
+
+       Within the group the top border coordinates of child rectangles have
+       either lower or higher values depending on the YAxis scale orientation.
+
+       E.g. Initial Group Size: {60 * 20} px
+            YAxisScale Group:   {Min: 0.0, Max: 40.0} mm, Resolution: 1 px = 2 mm
+            ChildRect:          Pos (100, 20)
+            Pos in px:          50, 50
+
+             TopDown                             BottomUp
+             px   mm |                           px   mm |
+              0    0 |                            0   40 |
+                     |                                   |
+              4    4 |                            4   32 |
+                     |                                   |
+              8    8 +----------------+           8   24 +----------------+
+                     |                |                  |                |
+             12   12 |      Pos       |          12   16 |      Pos       |
+                     |                |                  |                |
+             16   16 +----------------+          16    8 +----------------+
+                     |                                   |
+             20   20 |                           20    0 |
+    */
+    bool bYAxisScaleTopDown = i_pDrawingScene->drawingSize().yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown;
+
     // Before adding the items to the drawing scene they will be created in their
     // own coordinate system starting at (0.0/0.0). After adding the items to the
     // drawing scene they will be moved by "setPos" relative within the group.
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
-
-    CPhysValSize physValSize = initialSize(m_pDrawingScene);
-    QRectF rctBounding(QPointF(0.0, 0.0), physValSize.toQSizeF(Units.Length.px));
-    CPhysValRect physValRect(*m_pDrawingScene, rctBounding);
-    double fBodyWidth = rctBounding.width() / 3.0;
-    QRectF rctBody(rctBounding.center().x() - fBodyWidth/2.0, rctBounding.top(), fBodyWidth, rctBounding.height());
-    CPhysValRect physValRectBody(*m_pDrawingScene, rctBody.topLeft(), rctBody.size());
+    CPhysValSize physValSizeGroup = initialSize(m_pDrawingScene);
+    QPointF ptGroupTopLeft(0.0, bYAxisScaleTopDown ? 0.0 : physValSizeGroup.height().getVal());
+    CPhysValPoint physValPointGroupTopLeft(*m_pDrawingScene, ptGroupTopLeft);
+    CPhysValRect physValRectGroup(physValPointGroupTopLeft, physValSizeGroup);
+    CPhysValPoint physValPointGroupCenter = physValRectGroup.center();
 
     // The group will be added to the drawing scene at position (0, 0) right after creating the group.
     // By adding child objects to the group the group will map the shape point coordinates of the child
     // to the group coordinates and will try to resize the group so that the newly added object fits into
     // the group. In order for the group to map the coordinates of the new child object, the group must
     // already have gotten its final size.
-    setRect(physValRect);
+    setRect(physValRectGroup);
 
     m_pDrawingScene->addGraphObj(this);
 
@@ -134,6 +154,10 @@ CGraphObjResistor::CGraphObjResistor(
     CObjFactory* pObjFactoryLine =
         CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
+    CPhysValRect physValRectBody = physValRectGroup;
+    physValRectBody.setWidth(physValRectGroup.width().getVal() / 3.0);
+    physValRectBody.setCenter(physValPointGroupCenter);
+
     m_pGraphObjRectBody = dynamic_cast<CGraphObjRect*>(
         pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectBody.topLeft()));
     m_pGraphObjRectBody->setName("Body");
@@ -143,12 +167,12 @@ CGraphObjResistor::CGraphObjResistor(
     m_pGraphObjLineWire1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire1->setName("WireP1");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
-    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRect.leftCenter(), physValRectBody.leftCenter()));
+    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRectGroup.leftCenter(), physValRectBody.leftCenter()));
 
     m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
     m_pGraphObjLineWire2->setName("WireP2");
     m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
-    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRect.rightCenter(), physValRectBody.rightCenter()));
+    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRectGroup.rightCenter(), physValRectBody.rightCenter()));
 
     QString strGraphObjNameCnctPt1 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::LeftCenter);
     m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);

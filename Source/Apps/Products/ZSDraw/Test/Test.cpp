@@ -344,6 +344,9 @@ CTest::~CTest()
     delete m_pPhysValRectElectricityCapacitor4;
     m_pPhysValRectElectricityCapacitor4 = nullptr;
 
+    delete m_pPhysValPolygonConnectionLineC1P2C2P1;
+    m_pPhysValPolygonConnectionLineC1P2C2P1 = nullptr;
+
     delete m_pPhysValRectElectricityDiode1;
     m_pPhysValRectElectricityDiode1 = nullptr;
     delete m_pPhysValRectElectricityDiode2;
@@ -352,6 +355,9 @@ CTest::~CTest()
     m_pPhysValRectElectricityDiode3 = nullptr;
     delete m_pPhysValRectElectricityDiode4;
     m_pPhysValRectElectricityDiode4 = nullptr;
+
+    delete m_pPhysValPolygonConnectionLineD1P2D2P1;
+    m_pPhysValPolygonConnectionLineD1P2D2P1 = nullptr;
 
     delete m_pPhysValRectElectricityInductor1;
     m_pPhysValRectElectricityInductor1 = nullptr;
@@ -362,6 +368,9 @@ CTest::~CTest()
     delete m_pPhysValRectElectricityInductor4;
     m_pPhysValRectElectricityInductor4 = nullptr;
 
+    delete m_pPhysValPolygonConnectionLineL1P2L2P1;
+    m_pPhysValPolygonConnectionLineL1P2L2P1 = nullptr;
+
     delete m_pPhysValRectElectricityResistor1;
     m_pPhysValRectElectricityResistor1 = nullptr;
     delete m_pPhysValRectElectricityResistor2;
@@ -370,6 +379,9 @@ CTest::~CTest()
     m_pPhysValRectElectricityResistor3 = nullptr;
     delete m_pPhysValRectElectricityResistor4;
     m_pPhysValRectElectricityResistor4 = nullptr;
+
+    delete m_pPhysValPolygonConnectionLineR1P2R2P1;
+    m_pPhysValPolygonConnectionLineR1P2R2P1 = nullptr;
 
     delete m_pPhysValRectElectricitySwitch1;
     m_pPhysValRectElectricitySwitch1 = nullptr;
@@ -380,6 +392,9 @@ CTest::~CTest()
     delete m_pPhysValRectElectricitySwitch4;
     m_pPhysValRectElectricitySwitch4 = nullptr;
 
+    delete m_pPhysValPolygonConnectionLineS1P2S2P1;
+    m_pPhysValPolygonConnectionLineS1P2S2P1 = nullptr;
+
     delete m_pPhysValRectElectricityTransistor1;
     m_pPhysValRectElectricityTransistor1 = nullptr;
     delete m_pPhysValRectElectricityTransistor2;
@@ -388,6 +403,9 @@ CTest::~CTest()
     m_pPhysValRectElectricityTransistor3 = nullptr;
     delete m_pPhysValRectElectricityTransistor4;
     m_pPhysValRectElectricityTransistor4 = nullptr;
+
+    delete m_pPhysValPolygonConnectionLineT1P2T2P1;
+    m_pPhysValPolygonConnectionLineT1P2T2P1 = nullptr;
 
     delete m_pPhysValRectElectricityVoltageSource1;
     m_pPhysValRectElectricityVoltageSource1 = nullptr;
@@ -398,8 +416,8 @@ CTest::~CTest()
     delete m_pPhysValRectElectricityVoltageSource4;
     m_pPhysValRectElectricityVoltageSource4 = nullptr;
 
-    delete m_pPhysValPolygonConnectionLineR1P2R2P1;
-    m_pPhysValPolygonConnectionLineR1P2R2P1 = nullptr;
+    delete m_pPhysValPolygonConnectionLineV1P2V2P1;
+    m_pPhysValPolygonConnectionLineV1P2V2P1 = nullptr;
 }
 
 /*==============================================================================
@@ -424,409 +442,8 @@ void CTest::setMainWindow( CMainWindow* i_pMainWindow )
     m_pDrawingView = CWidgetCentral::GetInstance()->drawingView();
     m_pDrawingScene = CWidgetCentral::GetInstance()->drawingScene();
 
-    // Lines
-    //------
-
-    m_pPhysValLine1 = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLine2 = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLine3 = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLine4 = new CPhysValLine(*m_pDrawingScene);
-
-    m_pPhysValLineSmallPlusSignVerticalLine = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLineSmallPlusSignHorizontalLine = new CPhysValLine(*m_pDrawingScene);
-
-    m_pPhysValLineBigPlusSignVerticalLine = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLineBigPlusSignHorizontalLine = new CPhysValLine(*m_pDrawingScene);
-
-    m_pPhysValLineCheckmarkLeftLine = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLineCheckmarkRightLine = new CPhysValLine(*m_pDrawingScene);
-
-    m_pPhysValLineSmallRectTopLine = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLineSmallRectRightLine = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLineSmallRectBottomLine = new CPhysValLine(*m_pDrawingScene);
-    m_pPhysValLineSmallRectLeftLine = new CPhysValLine(*m_pDrawingScene);
-
-    // Rectangles
-    //-----------
-    m_pPhysValRect1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRect2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRect3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRect4 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectBigCrossVerticalBar = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectBigCrossHorizontalBar = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallCross1VerticalBar = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallCross1HorizontalBar = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallCross2VerticalBar = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallCross2HorizontalBar = new CPhysValRect(*m_pDrawingScene);
-
-    // Ellipses
-    //----------
-    m_pPhysValRectEllipse1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectEllipse2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectEllipse3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectEllipse4 = new CPhysValRect(*m_pDrawingScene);
-
-    // Texts
-    //----------
-    m_pPhysValRectText1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectText2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectText3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectText4 = new CPhysValRect(*m_pDrawingScene);
-
-    // Polygons
-    //----------
-    m_pPhysValPolygonOpenArrow = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonTriangle = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonStar1 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonStar2 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonStar3 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonStar4 = new CPhysValPolygon(*m_pDrawingScene);
-
-    // Images
-    //----------
-    m_pPhysValRectPixmap1 = new CPhysValRect(*m_pDrawingScene);
-
-    // Connection Points
-    //------------------
-    m_pPhysValConnectionPoint1 = new CPhysValPoint(*m_pDrawingScene);
-    m_pPhysValConnectionPoint2 = new CPhysValPoint(*m_pDrawingScene);
-    m_pPhysValConnectionPoint3 = new CPhysValPoint(*m_pDrawingScene);
-    m_pPhysValConnectionPoint4 = new CPhysValPoint(*m_pDrawingScene);
-
-    // Connection Lines
-    //-----------------
-    m_pPhysValPolygonConnectionLineCnctPt1CnctPt2 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineCnctPt3CnctPt4 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineCnctPt1CnctPt4 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineCnctPt3CnctPt2 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineLine1P2Line2P2 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineLine2P1Line4P2 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineLine4P1Line3P1 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineLine3P2Line1P1 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineRect1BottomCenterRect2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineRect1RightCenterRect4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineRect3BottomCenterRect4TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineRect3LeftCenterRect2RightCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineEllipse1BottomCenterEllipse2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineEllipse1RightCenterEllipse4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineEllipse3BottomCenterEllipse4TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineEllipse3LeftCenterEllipse2RightCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineStar1BottomCenterStar2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineStar2RightCenterStar4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineStar4TopCenterStar3BottomCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineStar3LeftCenterStar1RightCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineText1BottomCenterText2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineText1RightCenterText4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineText3BottomCenterText4TopCenter = new CPhysValPolygon(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter = new CPhysValPolygon(*m_pDrawingScene);
-
-    // Groups
-    //-------
-    m_pPhysValRectGroup1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectGroup2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallPlusSign = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectBigPlusSign = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectCheckmark = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallRect = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectCrosses = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectBigCross = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallCross1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectSmallCross2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectPolygons = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectConnectionPoints = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRect1Rect2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectTopGroup = new CPhysValRect(*m_pDrawingScene);
-
-    // Plugin Electricity
-    //-------------------
-    m_pPhysValRectElectricityCapacitor1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityCapacitor2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityCapacitor3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityCapacitor4 = new CPhysValRect(*m_pDrawingScene);
-
-    m_pPhysValRectElectricityDiode1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityDiode2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityDiode3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityDiode4 = new CPhysValRect(*m_pDrawingScene);
-
-    m_pPhysValRectElectricityInductor1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityInductor2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityInductor3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityInductor4 = new CPhysValRect(*m_pDrawingScene);
-
-    m_pPhysValRectElectricityResistor1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityResistor2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityResistor3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityResistor4 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValPolygonConnectionLineR1P2R2P1 = new CPhysValPolygon(*m_pDrawingScene);
-
-    m_pPhysValRectElectricitySwitch1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricitySwitch2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricitySwitch3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricitySwitch4 = new CPhysValRect(*m_pDrawingScene);
-
-    m_pPhysValRectElectricityTransistor1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityTransistor2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityTransistor3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityTransistor4 = new CPhysValRect(*m_pDrawingScene);
-
-    m_pPhysValRectElectricityVoltageSource1 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityVoltageSource2 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityVoltageSource3 = new CPhysValRect(*m_pDrawingScene);
-    m_pPhysValRectElectricityVoltageSource4 = new CPhysValRect(*m_pDrawingScene);
-
-    CDrawGridSettings gridSettings;
-    gridSettings.setLinesVisible(true);
-    gridSettings.setLinesDistMin(20);
-    gridSettings.setLabelsVisible(true);
-    gridSettings.setLabelsFont(QFont("Terminal"));
-
-#if TEST_AUX_METHODS == 1
-    createTestGroupAuxMethods(nullptr);
-#endif
-#if TEST_DRAWINGSIZE == 1
-    createTestGroupDrawingSize(nullptr);
-#endif
-
-    // Pixels Drawings
-    //----------------
-
-    CDrawingSize drawingSize;
-
-#if TEST_PIXELS_DRAWINGS == 1
-
-    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
-    drawingSize.setScreenResolutionInPxPerMM(1.0);
-
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
-        /* pTSGrpParent */ nullptr );
-
-    // For 100x100 pixel drawing we want to show that the right and bottom lines don't become visible.
-    // But for this the painter must not use Antialiasing.
-    const QMap<EGraphObjType, QPainter::RenderHints> mapGraphObjTypeRenderHints({
-        {EGraphObjTypeLine, QPainter::RenderHints()}
-    });
-
-#if TEST_PIXELS_DRAWINGS_100x100 == 1
-    drawingSize.setImageSize(CPhysVal(100, Units.Length.px), CPhysVal(100, Units.Length.px));
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing100x100px = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + qSize2Str(drawingSize.imageSizeInPixels()) + " " + drawingSize.unit().symbol() + ")",
-        /* pTSGrpParent */ pGrpPixelsDrawing );
-
-    createTestGroupPrepareScene(pGrpPixelsDrawing100x100px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
-
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing100x100pxObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpPixelsDrawing100x100px );
-    createTestGroupObjectCoordinatesAddLines(pGrpPixelsDrawing100x100pxObjectCoordinates);
-#endif // TEST_PIXELS_DRAWINGS_100x100
-
-#if TEST_PIXELS_DRAWINGS_101x101 == 1
-    drawingSize.setImageSize(CPhysVal(101, Units.Length.px), CPhysVal(101, Units.Length.px));
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing101x101px = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + qSize2Str(drawingSize.imageSizeInPixels()) + " " + drawingSize.unit().symbol() + ")",
-        /* pTSGrpParent */ pGrpPixelsDrawing );
-
-    createTestGroupPrepareScene(pGrpPixelsDrawing101x101px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
-
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing101x101pxObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpPixelsDrawing101x101px );
-    // For 101x101 pixel drawing we want to show that the right and bottom lines becomes even if no aliasing is set.
-    createTestGroupObjectCoordinatesAddLines(pGrpPixelsDrawing101x101pxObjectCoordinates);
-#endif // TEST_PIXELS_DRAWINGS_101x101
-
-#if TEST_PIXELS_DRAWINGS_800x600 == 1
-    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + qSize2Str(drawingSize.imageSizeInPixels()) + " " + drawingSize.unit().symbol(),
-        /* pTSGrpParent */ pGrpPixelsDrawing );
-
-    createTestGroupPrepareScene(pGrpPixelsDrawing800x600px, drawingSize, gridSettings);
-
-#if TEST_PIXELS_DRAWINGS_800x600_OBJECT_COORDINATES == 1
-    ZS::Test::CTestStepGroup* pGrpPixelsDrawing800x600pxObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpPixelsDrawing800x600px );
-    createTestGroupObjectCoordinatesTransformPhysValShapes(pGrpPixelsDrawing800x600pxObjectCoordinates);
-#endif // TEST_PIXELS_DRAWINGS_OBJECT_COORDINATES
-
-#if TEST_PIXELS_DRAWINGS_800x600_ADD_OBJECTS == 1
-    createTestGroupAddShapes(pGrpPixelsDrawing800x600px);
-#endif
-
-#if TEST_PIXELS_DRAWINGS_800x600_DRAW_OBJECTS == 1
-    createTestGroupDrawShapes(pGrpPixelsDrawing800x600px);
-#endif // TEST_PIXELS_DRAWINGS_DRAW_OBJECTS
-#endif // TEST_PIXELS_DRAWINGS_800x600
-#endif // TEST_PIXELS_DRAWINGS
-
-    // Metrics Drawings
-    //-----------------
-
-#if TEST_METRICS_DRAWINGS == 1
-
-    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
-    drawingSize.setMetricUnit(Units.Length.mm);
-    drawingSize.setMetricImageCoorsDecimals(1);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawing = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
-        /* pTSGrpParent */ nullptr );
-
-    // YScaleTopDown
-    //--------------
-
-#if TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN == 1
-
-    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
-        /* pTSGrpParent */ pGrpMetricsDrawing );
-
-#if TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_100x100 == 1
-    drawingSize.setImageSize(CPhysVal(100, Units.Length.mm), CPhysVal(100, Units.Length.mm));
-    drawingSize.setScreenResolutionInPxPerMM(3.5);
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleTopDown100x100mm = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + drawingSize.metricImageWidth().toString() + ", " + drawingSize.metricImageHeight().toString() + ")",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleTopDown );
-
-    createTestGroupPrepareScene(pGrpMetricsDrawingYScaleTopDown100x100mm, drawingSize, gridSettings);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleTopDown100x100mmObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleTopDown100x100mm );
-    createTestGroupObjectCoordinatesMetricsDrawingConversionFunctions(pGrpMetricsDrawingYScaleTopDown100x100mmObjectCoordinates);
-#endif // TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_100x100
-
-#if TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600 == 1
-    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
-    drawingSize.setScreenResolutionInPxPerMM(1.0);
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + drawingSize.metricImageWidth().toString() + ", " + drawingSize.metricImageHeight().toString() + ")",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleTopDown );
-
-    createTestGroupPrepareScene(pGrpMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings);
-
-#if TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_OBJECT_COORDINATES == 1
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleTopDown800x600mmObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleTopDown800x600mm );
-    createTestGroupObjectCoordinatesTransformPhysValShapes(pGrpMetricsDrawingYScaleTopDown800x600mmObjectCoordinates);
-#endif
-
-#if TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_ADD_OBJECTS == 1
-    createTestGroupAddShapes(pGrpMetricsDrawingYScaleTopDown800x600mm);
-#endif
-
-#if TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600_DRAW_OBJECTS == 1
-    createTestGroupDrawShapes(pGrpMetricsDrawingYScaleTopDown800x600mm);
-#endif
-#endif // TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN_800x600
-#endif // TEST_METRICS_DRAWINGS_YSCALE_TOPDOWN
-
-    // YScaleBottomUp
-    //---------------
-
-#if TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP == 1
-
-    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
-        /* pTSGrpParent */ pGrpMetricsDrawing );
-
-#if TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_100x100 == 1
-    drawingSize.setImageSize(CPhysVal(100, Units.Length.mm), CPhysVal(100, Units.Length.mm));
-    drawingSize.setScreenResolutionInPxPerMM(3.5);
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleBottomUp100x100mm = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + drawingSize.metricImageWidth().toString() + ", " + drawingSize.metricImageHeight().toString() + ")",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleBottomUp );
-
-    createTestGroupPrepareScene(pGrpMetricsDrawingYScaleBottomUp100x100mm, drawingSize, gridSettings);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleBottomUp100x100mmObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleBottomUp100x100mm );
-    createTestGroupObjectCoordinatesMetricsDrawingConversionFunctions(pGrpMetricsDrawingYScaleBottomUp100x100mmObjectCoordinates);
-#endif // TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_100x100
-
-#if TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600 == 1
-    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
-    drawingSize.setScreenResolutionInPxPerMM(1.0);
-    // Must be set before creating test groups and test steps as the methods access the drawing scenes
-    // drawing size to name test groups and steps and to parametrize the test steps.
-    m_pDrawingScene->setDrawingSize(drawingSize);
-
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " ImageSize(" + drawingSize.metricImageWidth().toString() + ", " + drawingSize.metricImageHeight().toString() + ")",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleBottomUp );
-
-    createTestGroupPrepareScene(pGrpMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings);
-
-#if TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_OBJECT_COORDINATES == 1
-    ZS::Test::CTestStepGroup* pGrpMetricsDrawingYScaleBottomUp800x600mmObjectCoordinates = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Object Coordinates",
-        /* pTSGrpParent */ pGrpMetricsDrawingYScaleBottomUp800x600mm );
-    createTestGroupObjectCoordinatesTransformPhysValShapes(pGrpMetricsDrawingYScaleBottomUp800x600mmObjectCoordinates);
-#endif
-
-#if TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_ADD_OBJECTS == 1
-    createTestGroupAddShapes(pGrpMetricsDrawingYScaleBottomUp800x600mm);
-#endif
-
-#if TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600_DRAW_OBJECTS == 1
-    createTestGroupDrawShapes(pGrpMetricsDrawingYScaleBottomUp800x600mm);
-#endif
-#endif // TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP_800x600
-#endif // TEST_METRICS_DRAWINGS_YSCALE_BOTTOMUP
-#endif // TEST_METRICS_DRAWINGS == 1
+    initObjectCoors();
+    createTestGroups();
 
     // Recall test step settings
     //--------------------------
@@ -836,6 +453,13 @@ void CTest::setMainWindow( CMainWindow* i_pMainWindow )
     // Start with pixel drawing
     //-------------------------
 
+    CDrawGridSettings gridSettings;
+    gridSettings.setLinesVisible(true);
+    gridSettings.setLinesDistMin(20);
+    gridSettings.setLabelsVisible(true);
+    gridSettings.setLabelsFont(QFont("Terminal"));
+
+    CDrawingSize drawingSize;
     drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
     drawingSize.setScreenResolutionInPxPerMM(1.0);
     drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
@@ -846,6 +470,37 @@ void CTest::setMainWindow( CMainWindow* i_pMainWindow )
 /*==============================================================================
 protected: // instance methods
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroups()
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroups",
+        /* strAddInfo   */ "");
+
+#if TEST_AUX_METHODS == 1
+    createTestGroupAuxMethods(nullptr);
+#endif
+
+#if TEST_DRAWINGSIZE == 1
+    createTestGroupDrawingSize(nullptr);
+#endif
+
+#if TEST_OBJECTCOORDINATES == 1
+    createTestGroupObjectCoordinates(nullptr);
+#endif
+
+#if TEST_ADD_OBJECTS
+    createTestGroupAddObjects(nullptr);
+#endif
+
+#if TEST_DRAW_OBJECTS
+    createTestGroupDrawObjects(nullptr);
+#endif
+}
 
 //------------------------------------------------------------------------------
 void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
@@ -859,14 +514,14 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createTestGroupAuxMethods",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     QStringList strlstExpectedValues;
 
     ZS::Test::CTestStepGroup* pGrpAuxMethods = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Auxiliary Math Methods",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ i_pTestStepGroupParent);
 
     int iPrecision = 6;
 
@@ -878,7 +533,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " getLineEndArrowPolygons",
         /* strOperation    */ "Draw::getLineEndArrowPolygons",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepGetLineEndArrowPolygons(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepGetLineEndArrowPolygons(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
     // Horizontal line, Normal
     pTestStep->addDataRow({
@@ -887,13 +542,13 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
         {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     QPolygonF polygonLineStartArrowHead({
         QPointF(109.0, 103.0), QPointF(100.0, 100.0), QPointF(109.0, 97.0)
-    });
+        });
     QPolygonF polygonLineEndArrowHead({
         QPointF(191.0, 97.0), QPointF(200.0, 100.0), QPointF(191.0, 103.0)
-    });
+        });
     strlstExpectedValues.append(qPolygon2Str(polygonLineStartArrowHead, ", ", 'f', iPrecision));
     strlstExpectedValues.append(qPolygon2Str(polygonLineEndArrowHead, ", ", 'f', iPrecision));
     // Vertical line, Normal
@@ -903,13 +558,13 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
         {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     polygonLineStartArrowHead = QPolygonF({
         QPointF(97.0, 109.0), QPointF(100.0, 100.0), QPointF(103.0, 109.0)
-    });
+        });
     polygonLineEndArrowHead = QPolygonF({
         QPointF(103.0, 191.0), QPointF(100.0, 200.0), QPointF(97.0, 191.0)
-    });
+        });
     strlstExpectedValues.append(qPolygon2Str(polygonLineStartArrowHead, ", ", 'f', iPrecision));
     strlstExpectedValues.append(qPolygon2Str(polygonLineEndArrowHead, ", ", 'f', iPrecision));
     // Horizontal line, Indented
@@ -919,13 +574,13 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
         {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     polygonLineStartArrowHead = QPolygonF({
         QPointF(109.0, 103.0), QPointF(100.0, 100.0), QPointF(109.0, 97.0), QPointF(105.0, 100.0)
-    });
+        });
     polygonLineEndArrowHead = QPolygonF({
         QPointF(191.0, 97.0), QPointF(200.0, 100.0), QPointF(191.0, 103.0), QPointF(195.0, 100.0)
-    });
+        });
     strlstExpectedValues.append(qPolygon2Str(polygonLineStartArrowHead, ", ", 'f', iPrecision));
     strlstExpectedValues.append(qPolygon2Str(polygonLineEndArrowHead, ", ", 'f', iPrecision));
     // Vertical line, Indented
@@ -935,13 +590,13 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
         {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     polygonLineStartArrowHead = QPolygonF({
         QPointF(97.0, 109.0), QPointF(100.0, 100.0), QPointF(103.0, 109.0), QPointF(100.0, 105.0)
-    });
+        });
     polygonLineEndArrowHead = QPolygonF({
         QPointF(103.0, 191.0), QPointF(100.0, 200.0), QPointF(97.0, 191.0), QPointF(100.0, 195.0)
-    });
+        });
     strlstExpectedValues.append(qPolygon2Str(polygonLineStartArrowHead, ", ", 'f', iPrecision));
     strlstExpectedValues.append(qPolygon2Str(polygonLineEndArrowHead, ", ", 'f', iPrecision));
     pTestStep->setExpectedValues(strlstExpectedValues);
@@ -954,7 +609,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " getLineFromPolar",
         /* strOperation    */ "Draw::getLineFromPolar",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepGetLineFromPolar(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepGetLineFromPolar(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
 
     /*    P1 + (100/100)
@@ -968,7 +623,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Angle", "45.0 " + QString(Math::c_chSymbolDegree)},
         {"P1", QPointF(100.0, 100.0)},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     strlstExpectedValues.append(qLine2Str(QLineF(QPointF(100.0, 100.0), QPointF(170.710678, 170.710678)), ", ", 'f', iPrecision));
     /*           P2
                  /
@@ -981,7 +636,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Angle", "315.0 " + QString(Math::c_chSymbolDegree)},
         {"P1", QPointF(100.0, 100.0)},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     strlstExpectedValues.append(qLine2Str(QLineF(QPointF(100.0, 100.0), QPointF(170.710678, 29.289322)), ", ", 'f', iPrecision));
     pTestStep->setExpectedValues(strlstExpectedValues);
 
@@ -993,7 +648,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " getPolarCoors",
         /* strOperation    */ "Draw::getPolarCoors",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepGetPolarCoors(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepGetPolarCoors(ZS::Test::CTestStep*)));
     SPolarCoors polarCoors;
     strlstExpectedValues.clear();
 
@@ -1005,7 +660,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
     pTestStep->addDataRow({
         {"PtCenter", QPointF(100.0, 150.0)},
         {"Pt", QPointF(100.0, 100.0)}
-    });
+        });
     polarCoors = SPolarCoors(50.0, 270.0);
     strlstExpectedValues.append(polarCoors.toString(true, ", "));
 
@@ -1017,7 +672,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
     pTestStep->addDataRow({
         {"PtCenter", QPointF(100.0, 100.0)},
         {"Pt", QPointF(100.0, 150.0)}
-    });
+        });
     polarCoors = SPolarCoors(50.0, 90.0);
     strlstExpectedValues.append(polarCoors.toString(true, ", "));
 
@@ -1031,7 +686,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " getPerpendicularLine",
         /* strOperation    */ "Draw::getPerpendicularLine",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepGetPerpendicularLine(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepGetPerpendicularLine(ZS::Test::CTestStep*)));
     QLineF perpendicularLine;
     strlstExpectedValues.clear();
     pTestStep->addDataRow({
@@ -1039,28 +694,28 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(100.0, 200.0)},
         {"MinLength", 100.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     strlstExpectedValues.append(qLine2Str(QLineF(QPointF(100.0, 200.0), QPointF(100.0, 100.0)), ", ", 'f', iPrecision));
     pTestStep->addDataRow({
         {"Line", QLineF(QPointF(100.0, 100.0), QPointF(200.0, 100.0))},
         {"Point", QPointF(150.0, 200.0)},
         {"MinLength", 100.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     strlstExpectedValues.append(qLine2Str(QLineF(QPointF(150.0, 200.0), QPointF(150.0, 100.0)), ", ", 'f', iPrecision));
     pTestStep->addDataRow({
         {"Line", QLineF(QPointF(100.0, 100.0), QPointF(200.0, 200.0))},
         {"Point", QPointF(200.0, 100.0)},
         {"MinLength", 100.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     strlstExpectedValues.append(qLine2Str(QLineF(QPointF(200.0, 100.0), QPointF(129.289322, 170.710678)), ", ", 'f', iPrecision));
     pTestStep->addDataRow({
         {"Line", QLineF(QPointF(100.0, 100.0), QPointF(200.0, 200.0))},
         {"Point", QPointF(100.0, 200.0)},
         {"MinLength", 100.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     strlstExpectedValues.append(qLine2Str(QLineF(QPointF(100.0, 200.0), QPointF(170.710678, 129.289322)), ", ", 'f', iPrecision));
     pTestStep->setExpectedValues(strlstExpectedValues);
 
@@ -1074,7 +729,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " isLineHit",
         /* strOperation    */ "Draw::isLineHit",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepIsLineHit(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepIsLineHit(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
 
     pTestStep->addDataRow({
@@ -1082,7 +737,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(-10.0, -10.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1091,7 +746,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(0.0, 0.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 0;
@@ -1104,7 +759,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(10.0, 10.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_idxLineSegment = 0;
     hitInfo.m_ptHit = QPointF(10.0, 10.0);
@@ -1116,7 +771,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(50.0, 50.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 0;
@@ -1129,7 +784,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(90.0, 90.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_idxLineSegment = 0;
     hitInfo.m_ptHit = QPointF(90.0, 90.0);
@@ -1141,7 +796,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(100.0, 100.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 1;
@@ -1154,7 +809,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(110.0, 110.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1163,7 +818,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(52.0, 48.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 0;
@@ -1176,7 +831,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(48.0, 52.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 0;
@@ -1189,7 +844,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(54.0, 46.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1198,7 +853,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(46.0, 54.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1214,7 +869,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " isRectHit",
         /* strOperation    */ "Draw::isRectHit",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepIsRectHit(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepIsRectHit(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
 
     pTestStep->addDataRow({
@@ -1223,7 +878,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(150.0, 150.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1233,7 +888,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(150.0, 150.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_ptHit = QPointF(150.0, 150.0);
     hitInfo.m_cursor = Qt::SizeAllCursor;
@@ -1249,7 +904,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " isEllipseHit",
         /* strOperation    */ "Draw::isEllipseHit",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepIsEllipseHit(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepIsEllipseHit(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
 
     pTestStep->addDataRow({
@@ -1258,7 +913,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(150.0, 150.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1268,7 +923,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(150.0, 150.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_ptHit = QPointF(150.0, 150.0);
     hitInfo.m_cursor = Qt::SizeAllCursor;
@@ -1279,14 +934,14 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
     // isPolylineHit
     //--------------
 
-    QPolygonF polygon({QPointF(300.0, 200.0), QPointF(280.0, 250.0), QPointF(290.0, 300.0), QPointF(280.0, 350.0), QPointF(300.0, 400.0)});
+    QPolygonF polygon({ QPointF(300.0, 200.0), QPointF(280.0, 250.0), QPointF(290.0, 300.0), QPointF(280.0, 350.0), QPointF(300.0, 400.0) });
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " isPolylineHit",
         /* strOperation    */ "Draw::isPolylineHit",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepIsPolylineHit(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepIsPolylineHit(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
 
     pTestStep->addDataRow({
@@ -1294,7 +949,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(300.0, 200.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 0;
@@ -1307,7 +962,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(290.0, 225.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 0;
@@ -1320,7 +975,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(280.0, 250.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 1;
@@ -1333,7 +988,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(296.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1342,7 +997,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(295.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1351,7 +1006,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(294.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1360,7 +1015,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(289.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1369,7 +1024,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(288.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1382,7 +1037,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(287.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1395,7 +1050,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(286.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1408,7 +1063,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(285.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1421,7 +1076,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(284.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1434,7 +1089,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(283.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1447,7 +1102,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(282.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1460,7 +1115,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(282.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 1;
@@ -1473,7 +1128,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(290.0, 300.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 2;
@@ -1486,7 +1141,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(285.0, 325.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 2;
@@ -1499,7 +1154,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(280.0, 350.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 3;
@@ -1512,7 +1167,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(290.0, 375.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::LineCenterPoint;
     hitInfo.m_idxLineSegment = 3;
@@ -1525,7 +1180,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(300.0, 400.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_selPt = ESelectionPoint::PolygonPoint;
     hitInfo.m_idxPolygonShapePoint = 4;
@@ -1538,7 +1193,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(294.0, 391.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_idxLineSegment = 3;
     hitInfo.m_ptHit = QPointF(296.1, 390.2); // intersection point at perpendicular line
@@ -1555,7 +1210,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " isPolygonHit",
         /* strOperation    */ "Draw::isPolygonHit",
         /* pGrpParent      */ pGrpAuxMethods,
-        /* szDoTestStepFct */ SLOT(doTestStepIsPolygonHit(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepIsPolygonHit(ZS::Test::CTestStep*)));
     strlstExpectedValues.clear();
 
     pTestStep->addDataRow({
@@ -1564,7 +1219,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(296.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     strlstExpectedValues.append(hitInfo.toString());
 
@@ -1574,7 +1229,7 @@ void CTest::createTestGroupAuxMethods(ZS::Test::CTestStepGroup* i_pTestStepGroup
         {"Point", QPointF(296.0, 275.0)},
         {"Tolerance", 3.0},
         {"ResultValuesPrecision", iPrecision}
-    });
+        });
     hitInfo.reset();
     hitInfo.m_ptHit = QPointF(296.0, 275.0);
     hitInfo.m_cursor = Qt::SizeAllCursor;
@@ -1595,25 +1250,25 @@ void CTest::createTestGroupDrawingSize(ZS::Test::CTestStepGroup* i_pTestStepGrou
         /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createTestGroupDrawingSize",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     ZS::Test::CTestStepGroup* pGrpDrawingSize = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Drawing Size",
-        /* pTSGrpParent */ i_pTestStepGroupParent );
+        /* pTSGrpParent */ i_pTestStepGroupParent);
 
     ZS::Test::CTestStep* pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " DrawingSize",
         /* strOperation    */ "DrawingSize",
         /* pGrpParent      */ pGrpDrawingSize,
-        /* szDoTestStepFct */ SLOT(doTestStepDrawingSize(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepDrawingSize(ZS::Test::CTestStep*)));
     pTestStep->setConfigValue("setScreenResolutionInPxPerMM", 3.5);
 
     QStringList strlstExpectedValues;
     strlstExpectedValues.append("IsValid: false, DimensionUnit: Pixels, YScale: TopDown, "
-                                "ScreenResolution: 3.5 px/mm, Size/mm {0.00, 0.00}, Size/px {0, 0}, "
-                                "Scale: 1:1, PaperSize: ?, Orientation: ?");
+        "ScreenResolution: 3.5 px/mm, Size/mm {0.00, 0.00}, Size/px {0, 0}, "
+        "Scale: 1:1, PaperSize: ?, Orientation: ?");
     pTestStep->setExpectedValues(strlstExpectedValues);
 
     pTestStep = new ZS::Test::CTestStep(
@@ -1621,15 +1276,15 @@ void CTest::createTestGroupDrawingSize(ZS::Test::CTestStepGroup* i_pTestStepGrou
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " DrawingSize",
         /* strOperation    */ "DrawingSize",
         /* pGrpParent      */ pGrpDrawingSize,
-        /* szDoTestStepFct */ SLOT(doTestStepDrawingSize(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepDrawingSize(ZS::Test::CTestStep*)));
     pTestStep->setConfigValue("1: setScreenResolutionInPxPerMM", 3.5);
     pTestStep->setConfigValue("2: setDimensionUnit", CEnumScaleDimensionUnit(EScaleDimensionUnit::Pixels).toString());
     pTestStep->setConfigValue("3: setImageSize", "700, 350, 1.0, px");
 
     strlstExpectedValues.clear();
     strlstExpectedValues.append("IsValid: true, DimensionUnit: Pixels, YScale: TopDown, "
-                                "ScreenResolution: 3.5 px/mm, Size/mm {200.00, 100.00}, Size/px {700, 350}, "
-                                "Scale: 1:1, PaperSize: ?, Orientation: ?");
+        "ScreenResolution: 3.5 px/mm, Size/mm {200.00, 100.00}, Size/px {700, 350}, "
+        "Scale: 1:1, PaperSize: ?, Orientation: ?");
     pTestStep->setExpectedValues(strlstExpectedValues);
 
     pTestStep = new ZS::Test::CTestStep(
@@ -1637,7 +1292,7 @@ void CTest::createTestGroupDrawingSize(ZS::Test::CTestStepGroup* i_pTestStepGrou
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " DrawingSize",
         /* strOperation    */ "DrawingSize",
         /* pGrpParent      */ pGrpDrawingSize,
-        /* szDoTestStepFct */ SLOT(doTestStepDrawingSize(ZS::Test::CTestStep*)) );
+        /* szDoTestStepFct */ SLOT(doTestStepDrawingSize(ZS::Test::CTestStep*)));
     pTestStep->setConfigValue("1: setScreenResolutionInPxPerMM", 3.5);
     pTestStep->setConfigValue("2: setDimensionUnit", CEnumScaleDimensionUnit(EScaleDimensionUnit::Metric).toString());
     pTestStep->setConfigValue("3: setMetricImageCoorsDecimals", 2);
@@ -1648,9 +1303,665 @@ void CTest::createTestGroupDrawingSize(ZS::Test::CTestStepGroup* i_pTestStepGrou
 
     strlstExpectedValues.clear();
     strlstExpectedValues.append("IsValid: true, DimensionUnit: Metric, YScale: TopDown, "
-                                "ScreenResolution: 3.5 px/mm, Size/mm {100.00, 100.00}, Size/px {351, 351}, "
-                                "Scale: 1:1, PaperSize: ?, Orientation: ?");
+        "ScreenResolution: 3.5 px/mm, Size/mm {100.00, 100.00}, Size/px {351, 351}, "
+        "Scale: 1:1, PaperSize: ?, Orientation: ?");
     pTestStep->setExpectedValues(strlstExpectedValues);
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupAddObjects(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupAddObjects",
+        /* strAddInfo   */ strMthInArgs);
+
+    CDrawGridSettings gridSettings;
+    gridSettings.setLinesVisible(true);
+    gridSettings.setLinesDistMin(20);
+    gridSettings.setLabelsVisible(true);
+    gridSettings.setLabelsFont(QFont("Terminal"));
+
+    CDrawingSize drawingSize;
+
+    // For 100x100 pixel drawing we want to show that the right and bottom lines don't become visible.
+    // But for this the painter must not use Antialiasing.
+    const QMap<EGraphObjType, QPainter::RenderHints> mapGraphObjTypeRenderHints({
+        {EGraphObjTypeLine, QPainter::RenderHints()}
+        });
+
+    ZS::Test::CTestStepGroup* pGrpAddObjects = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Add Objects",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+#if TEST_STANDARDSHAPES
+    ZS::Test::CTestStepGroup* pGrpStandardShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Standard Shapes",
+        /* pTSGrpParent */ pGrpAddObjects);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpStandardShapes);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpStandardShapesPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpStandardShapesPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpStandardShapesPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddStandardShapes(pGrpStandardShapesPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpStandardShapes);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpStandardShapesMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddStandardShapes(pGrpStandardShapesMetricsDrawingYScaleTopDown800x600mm);
+#endif
+#endif
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpStandardShapesMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddStandardShapes(pGrpStandardShapesMetricsDrawingYScaleBottomUp800x600mm);
+#endif
+#endif
+#endif // TEST_METRICS_DRAWINGS
+#endif // TEST_STANDARDSHAPES
+
+#if TEST_CONNECTIONS
+    ZS::Test::CTestStepGroup* pGrpConnections = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Connections",
+        /* pTSGrpParent */ pGrpAddObjects);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    ZS::Test::CTestStepGroup* pGrpConnectionsPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpConnections);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpConnectionsPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpConnectionsPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpConnectionsPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddConnections(pGrpConnectionsPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpConnections);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpConnectionsMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddConnections(pGrpConnectionsMetricsDrawingYScaleTopDown800x600mm);
+#endif
+#endif
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpConnectionsMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddConnections(pGrpConnectionsMetricsDrawingYScaleBottomUp800x600mm);
+#endif
+#endif
+#endif // TEST_METRICS_DRAWINGS
+#endif // TEST_CONNECTIONS
+
+#if TEST_PLUGINS
+    ZS::Test::CTestStepGroup* pGrpPlugins = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Plugins",
+        /* pTSGrpParent */ pGrpAddObjects);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    ZS::Test::CTestStepGroup* pGrpPluginsPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpPlugins);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpPluginsPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpPluginsPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpPluginsPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddPlugins(pGrpPluginsPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpPlugins);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(200, Units.Length.mm), CPhysVal(150, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(4.0);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(200 x 150 mm)",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpPluginsMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddPlugins(pGrpPluginsMetricsDrawingYScaleTopDown800x600mm);
+#endif
+#endif
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(200, Units.Length.mm), CPhysVal(150, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(4.0);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(200 x 150 mm)",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpPluginsMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupAddPlugins(pGrpPluginsMetricsDrawingYScaleBottomUp800x600mm);
+#endif
+#endif
+#endif // TEST_METRICS_DRAWINGS
+#endif // TEST_PLUGINS
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupAddPlugins(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupAddPlugins",
+        /* strAddInfo   */ strMthInArgs);
+
+    ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
+
+#if TEST_PLUGINS_ELECTRICITY == 1
+    if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
+        createTestGroupAddPluginElectricityShapes(pGrpPlugins);
+    }
+#endif
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupDrawObjects(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawObjects",
+        /* strAddInfo   */ strMthInArgs);
+
+    CDrawGridSettings gridSettings;
+    gridSettings.setLinesVisible(true);
+    gridSettings.setLinesDistMin(20);
+    gridSettings.setLabelsVisible(true);
+    gridSettings.setLabelsFont(QFont("Terminal"));
+
+    CDrawingSize drawingSize;
+
+    // For 100x100 pixel drawing we want to show that the right and bottom lines don't become visible.
+    // But for this the painter must not use Antialiasing.
+    const QMap<EGraphObjType, QPainter::RenderHints> mapGraphObjTypeRenderHints({
+        {EGraphObjTypeLine, QPainter::RenderHints()}
+        });
+
+    ZS::Test::CTestStepGroup* pGrpDrawObjects = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Draw Objects",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+#if TEST_STANDARDSHAPES
+    ZS::Test::CTestStepGroup* pGrpStandardShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Standard Shapes",
+        /* pTSGrpParent */ pGrpDrawObjects);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpStandardShapes);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpStandardShapesPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpStandardShapesPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpStandardShapesPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawStandardShapes(pGrpStandardShapesPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpStandardShapes);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpStandardShapesMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawStandardShapes(pGrpStandardShapesMetricsDrawingYScaleTopDown800x600mm);
+#endif
+#endif
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpStandardShapesMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpStandardShapesMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpStandardShapesMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawStandardShapes(pGrpStandardShapesMetricsDrawingYScaleBottomUp800x600mm);
+#endif
+#endif
+#endif // TEST_METRICS_DRAWINGS
+#endif // TEST_STANDARDSHAPES
+
+#if TEST_CONNECTIONS
+    ZS::Test::CTestStepGroup* pGrpConnections = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Connections",
+        /* pTSGrpParent */ pGrpDrawObjects);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    ZS::Test::CTestStepGroup* pGrpConnectionsPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpConnections);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpConnectionsPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpConnectionsPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpConnectionsPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawConnections(pGrpConnectionsPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpConnections);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpConnectionsMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawConnections(pGrpConnectionsMetricsDrawingYScaleTopDown800x600mm);
+#endif
+#endif
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.mm), CPhysVal(600, Units.Length.mm));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpConnectionsMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 mm)",
+        /* pTSGrpParent */ pGrpConnectionsMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpConnectionsMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawConnections(pGrpConnectionsMetricsDrawingYScaleBottomUp800x600mm);
+#endif
+#endif
+#endif // TEST_METRICS_DRAWINGS
+#endif // TEST_CONNECTIONS
+
+#if TEST_PLUGINS
+    ZS::Test::CTestStepGroup* pGrpPlugins = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Plugins",
+        /* pTSGrpParent */ pGrpDrawObjects);
+
+#if TEST_PIXELS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Pixels);
+    drawingSize.setScreenResolutionInPxPerMM(1.0);
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    drawingSize.setMetricImageCoorsDecimals(2);
+    ZS::Test::CTestStepGroup* pGrpPluginsPixelsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Pixels Drawing",
+        /* pTSGrpParent */ pGrpPlugins);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(800, Units.Length.px, 1.0), CPhysVal(600, Units.Length.px, 1.0));
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpPluginsPixelsDrawing800x600px = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(800 x 600 px)",
+        /* pTSGrpParent */ pGrpPluginsPixelsDrawing);
+
+    createTestGroupPrepareScene(pGrpPluginsPixelsDrawing800x600px, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawPlugins(pGrpPluginsPixelsDrawing800x600px);
+#endif
+#endif // TEST_PIXELS_DRAWINGS
+
+#if TEST_METRICS_DRAWINGS == 1
+    drawingSize.setDimensionUnit(EScaleDimensionUnit::Metric);
+    drawingSize.setMetricUnit(Units.Length.mm);
+    drawingSize.setMetricImageCoorsDecimals(1);
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawing = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Metrics Drawing",
+        /* pTSGrpParent */ pGrpPlugins);
+
+#if TEST_YSCALE_TOPDOWN == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::TopDown);
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleTopDown = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale TopDown",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(200, Units.Length.mm), CPhysVal(150, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(4.0);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleTopDown800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(200 x 150 mm)",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawingYScaleTopDown);
+
+    createTestGroupPrepareScene(pGrpPluginsMetricsDrawingYScaleTopDown800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawPlugins(pGrpPluginsMetricsDrawingYScaleTopDown800x600mm);
+#endif
+#endif
+
+#if TEST_YSCALE_BOTTOMUP == 1
+    drawingSize.setYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp);
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleBottomUp = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Y-Scale BottomUp",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawing);
+
+#if TEST_DRAWINGSIZE_800x600 == 1
+    drawingSize.setImageSize(CPhysVal(200, Units.Length.mm), CPhysVal(150, Units.Length.mm));
+    drawingSize.setScreenResolutionInPxPerMM(4.0);
+    // Must be set before creating test groups and test steps as the methods access the drawing scenes
+    // drawing size to name test groups and steps and to parametrize the test steps.
+    m_pDrawingScene->setDrawingSize(drawingSize);
+
+    ZS::Test::CTestStepGroup* pGrpPluginsMetricsDrawingYScaleBottomUp800x600mm = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " DrawingSize(200 x 150 mm)",
+        /* pTSGrpParent */ pGrpPluginsMetricsDrawingYScaleBottomUp);
+
+    createTestGroupPrepareScene(pGrpPluginsMetricsDrawingYScaleBottomUp800x600mm, drawingSize, gridSettings, mapGraphObjTypeRenderHints);
+    createTestGroupDrawPlugins(pGrpPluginsMetricsDrawingYScaleBottomUp800x600mm);
+#endif
+#endif
+#endif // TEST_METRICS_DRAWINGS
+#endif // TEST_PLUGINS
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupDrawPlugins(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_pTestStepGroupParent->path();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawPlugins",
+        /* strAddInfo   */ strMthInArgs);
+
+    ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
+
+#if TEST_PLUGINS_ELECTRICITY == 1
+    if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
+        createTestGroupDrawPluginElectricityShapes(pGrpPlugins);
+    }
+#endif
 }
 
 //------------------------------------------------------------------------------
@@ -1783,90 +2094,6 @@ void CTest::createTestGroupPrepareScene(
 
     initInstCounts();
     initObjectCoors();
-}
-
-//------------------------------------------------------------------------------
-void CTest::createTestGroupAddShapes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
-    }
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "createTestGroupAddShapes",
-        /* strAddInfo   */ strMthInArgs);
-
-    ZS::Test::CTestStepGroup* pGrpAddShapes = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Add Shapes",
-        /* pTSGrpParent */ i_pTestStepGroupParent);
-
-#if TEST_ADD_OBJECTS_STANDARDSHAPES == 1
-    ZS::Test::CTestStepGroup* pGrpAddStandardShapes = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + CObjFactory::c_strGroupNameStandardShapes,
-        /* pTSGrpParent */ pGrpAddShapes);
-
-    createTestGroupAddStandardShapes(pGrpAddStandardShapes);
-#endif
-
-#if TEST_ADD_OBJECTS_PLUGINS == 1
-    ZS::Test::CTestStepGroup* pGrpAddPlugins = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Plugins",
-        /* pTSGrpParent */ pGrpAddShapes);
-
-#if TEST_ADD_OBJECTS_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
-        createTestGroupAddPluginElectricityShapes(pGrpAddPlugins);
-    }
-#endif
-#endif
-}
-
-//------------------------------------------------------------------------------
-void CTest::createTestGroupDrawShapes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
-    }
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "createTestGroupDrawShapes",
-        /* strAddInfo   */ strMthInArgs);
-
-    ZS::Test::CTestStepGroup* pGrpDrawShapes = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Draw Shapes",
-        /* pTSGrpParent */ i_pTestStepGroupParent);
-
-#if TEST_DRAW_OBJECTS_STANDARDSHAPES == 1
-    ZS::Test::CTestStepGroup* pGrpDrawStandardShapes = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + CObjFactory::c_strGroupNameStandardShapes,
-        /* pTSGrpParent */ pGrpDrawShapes);
-
-    createTestGroupDrawStandardShapes(pGrpDrawStandardShapes);
-#endif
-
-#if TEST_DRAW_OBJECTS_PLUGINS == 1
-    ZS::Test::CTestStepGroup* pGrpDrawPlugins = new ZS::Test::CTestStepGroup(
-        /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Plugins",
-        /* pTSGrpParent */ pGrpDrawShapes);
-
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
-        createTestGroupDrawPluginElectricityShapes(pGrpDrawPlugins);
-    }
-#endif
-#endif
 }
 
 //------------------------------------------------------------------------------
@@ -6963,49 +7190,100 @@ void CTest::initObjectCoors()
 
     m_ptPosLine1 = QPointF();
     m_lineLine1 = QLineF();
+    if (m_pPhysValLine1 == nullptr) {
+        m_pPhysValLine1 = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLine1 = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosLine2 = QPointF();
     m_lineLine2 = QLineF();
+    if (m_pPhysValLine2 == nullptr) {
+        m_pPhysValLine2 = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLine2 = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosLine3 = QPointF();
     m_lineLine3 = QLineF();
+    if (m_pPhysValLine3 == nullptr) {
+        m_pPhysValLine3 = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLine3 = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosLine4 = QPointF();
     m_lineLine4 = QLineF();
+    if (m_pPhysValLine4 == nullptr) {
+        m_pPhysValLine4 = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLine4 = CPhysValLine(*m_pDrawingScene);
 
     m_ptPosSmallPlusSignVerticalLine = QPointF();
     m_lineSmallPlusSignVerticalLine = QLineF();
+    if (m_pPhysValLineSmallPlusSignVerticalLine == nullptr) {
+        m_pPhysValLineSmallPlusSignVerticalLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineSmallPlusSignVerticalLine = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosSmallPlusSignHorizontalLine = QPointF();
     m_lineSmallPlusSignHorizontalLine = QLineF();
+    if (m_pPhysValLineSmallPlusSignHorizontalLine == nullptr) {
+        m_pPhysValLineSmallPlusSignHorizontalLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineSmallPlusSignHorizontalLine = CPhysValLine(*m_pDrawingScene);
 
     m_ptPosBigPlusSignVerticalLine = QPointF();
     m_lineBigPlusSignVerticalLine = QLineF();
+    if (m_pPhysValLineBigPlusSignVerticalLine == nullptr) {
+        m_pPhysValLineBigPlusSignVerticalLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineBigPlusSignVerticalLine = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosBigPlusSignHorizontalLine = QPointF();
     m_lineBigPlusSignHorizontalLine = QLineF();
+    if (m_pPhysValLineBigPlusSignHorizontalLine == nullptr) {
+        m_pPhysValLineBigPlusSignHorizontalLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineBigPlusSignHorizontalLine = CPhysValLine(*m_pDrawingScene);
 
     m_ptPosCheckmarkLeftLine = QPointF();
     m_lineCheckmarkLeftLine = QLineF();
+    if (m_pPhysValLineCheckmarkLeftLine == nullptr) {
+        m_pPhysValLineCheckmarkLeftLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineCheckmarkLeftLine = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosCheckmarkRightLine = QPointF();
     m_lineCheckmarkRightLine = QLineF();
+    if (m_pPhysValLineCheckmarkRightLine == nullptr) {
+        m_pPhysValLineCheckmarkRightLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineCheckmarkRightLine = CPhysValLine(*m_pDrawingScene);
 
     m_ptPosSmallRectTopLine = QPointF();
     m_lineSmallRectTopLine = QLineF();
+    if (m_pPhysValLineSmallRectTopLine == nullptr) {
+        m_pPhysValLineSmallRectTopLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineSmallRectTopLine = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosSmallRectRightLine = QPointF();
     m_lineSmallRectRightLine = QLineF();
+    if (m_pPhysValLineSmallRectRightLine == nullptr) {
+        m_pPhysValLineSmallRectRightLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineSmallRectRightLine = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosSmallRectBottomLine = QPointF();
     m_lineSmallRectBottomLine = QLineF();
+    if (m_pPhysValLineSmallRectBottomLine == nullptr) {
+        m_pPhysValLineSmallRectBottomLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineSmallRectBottomLine = CPhysValLine(*m_pDrawingScene);
+
     m_ptPosSmallRectLeftLine = QPointF();
     m_lineSmallRectLeftLine = QLineF();
+    if (m_pPhysValLineSmallRectLeftLine == nullptr) {
+        m_pPhysValLineSmallRectLeftLine = new CPhysValLine(*m_pDrawingScene);
+    }
     *m_pPhysValLineSmallRectLeftLine = CPhysValLine(*m_pDrawingScene);
 
     // Rectangles
@@ -7013,51 +7291,81 @@ void CTest::initObjectCoors()
 
     m_ptPosRect1 = QPointF();
     m_rectRect1 = QRectF();
+    if (m_pPhysValRect1 == nullptr) {
+        m_pPhysValRect1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRect1 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleRect1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRect2 = QPointF();
     m_rectRect2 = QRectF();
+    if (m_pPhysValRect2 == nullptr) {
+        m_pPhysValRect2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRect2 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleRect2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRect3 = QPointF();
     m_rectRect3 = QRectF();
+    if (m_pPhysValRect3 == nullptr) {
+        m_pPhysValRect3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRect3 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleRect3 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRect4 = QPointF();
     m_rectRect4 = QRectF();
+    if (m_pPhysValRect4 == nullptr) {
+        m_pPhysValRect4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRect4 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleRect4 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRectBigCrossVerticalBar = QPointF();
     m_rectRectBigCrossVerticalBar = QRectF();
+    if (m_pPhysValRectBigCrossVerticalBar == nullptr) {
+        m_pPhysValRectBigCrossVerticalBar = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectBigCrossVerticalBar = CPhysValRect(*m_pDrawingScene);
     m_physValAngleBigCrossVerticalBar = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRectBigCrossHorizontalBar = QPointF();
     m_rectRectBigCrossHorizontalBar = QRectF();
+    if (m_pPhysValRectBigCrossHorizontalBar == nullptr) {
+        m_pPhysValRectBigCrossHorizontalBar = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectBigCrossHorizontalBar = CPhysValRect(*m_pDrawingScene);
     m_physValAngleBigCrossHorizontalBar = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRectSmallCross1VerticalBar = QPointF();
     m_rectRectSmallCross1VerticalBar = QRectF();
+    if (m_pPhysValRectSmallCross1VerticalBar == nullptr) {
+        m_pPhysValRectSmallCross1VerticalBar = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallCross1VerticalBar = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallCross1VerticalBar = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRectSmallCross1HorizontalBar = QPointF();
     m_rectRectSmallCross1HorizontalBar = QRectF();
+    if (m_pPhysValRectSmallCross1HorizontalBar == nullptr) {
+        m_pPhysValRectSmallCross1HorizontalBar = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallCross1HorizontalBar = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallCross1HorizontalBar = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRectSmallCross2VerticalBar = QPointF();
     m_rectRectSmallCross2VerticalBar = QRectF();
+    if (m_pPhysValRectSmallCross2VerticalBar == nullptr) {
+        m_pPhysValRectSmallCross2VerticalBar = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallCross2VerticalBar = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallCross2VerticalBar = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRectSmallCross2HorizontalBar = QPointF();
     m_rectRectSmallCross2HorizontalBar = QRectF();
+    if (m_pPhysValRectSmallCross2HorizontalBar == nullptr) {
+        m_pPhysValRectSmallCross2HorizontalBar = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallCross2HorizontalBar = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallCross2HorizontalBar = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
@@ -7066,21 +7374,33 @@ void CTest::initObjectCoors()
 
     m_ptPosEllipse1 = QPointF();
     m_rectEllipse1 = QRectF();
+    if (m_pPhysValRectEllipse1 == nullptr) {
+        m_pPhysValRectEllipse1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectEllipse1 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleEllipse1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosEllipse2 = QPointF();
     m_rectEllipse2 = QRectF();
+    if (m_pPhysValRectEllipse2 == nullptr) {
+        m_pPhysValRectEllipse2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectEllipse2 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleEllipse2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosEllipse3 = QPointF();
     m_rectEllipse3 = QRectF();
+    if (m_pPhysValRectEllipse3 == nullptr) {
+        m_pPhysValRectEllipse3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectEllipse3 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleEllipse3 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosEllipse4 = QPointF();
     m_rectEllipse4 = QRectF();
+    if (m_pPhysValRectEllipse4 == nullptr) {
+        m_pPhysValRectEllipse4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectEllipse4 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleEllipse4 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
@@ -7088,18 +7408,30 @@ void CTest::initObjectCoors()
     //----------
 
     m_ptPosText1 = QPointF();
+    if (m_pPhysValRectText1 == nullptr) {
+        m_pPhysValRectText1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectText1 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleText1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosText2 = QPointF();
+    if (m_pPhysValRectText2 == nullptr) {
+        m_pPhysValRectText2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectText2 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleText2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosText3 = QPointF();
+    if (m_pPhysValRectText3 == nullptr) {
+        m_pPhysValRectText3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectText3 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleText3 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosText4 = QPointF();
+    if (m_pPhysValRectText4 == nullptr) {
+        m_pPhysValRectText4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectText4 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleText4 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
@@ -7108,31 +7440,49 @@ void CTest::initObjectCoors()
 
     m_ptPosOpenArrow = QPointF();
     m_polygonOpenArrow = QPolygonF();
+    if (m_pPhysValPolygonOpenArrow == nullptr) {
+        m_pPhysValPolygonOpenArrow = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonOpenArrow = CPhysValPolygon(*m_pDrawingScene);
     m_physValAngleOpenArrow = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosTriangle = QPointF();
     m_polygonTriangle = QPolygonF();
+    if (m_pPhysValPolygonTriangle == nullptr) {
+        m_pPhysValPolygonTriangle = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonTriangle = CPhysValPolygon(*m_pDrawingScene);
     m_physValAngleTriangle = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosStar1 = QPointF();
     m_polygonStar1 = QPolygonF();
+    if (m_pPhysValPolygonStar1 == nullptr) {
+        m_pPhysValPolygonStar1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonStar1 = CPhysValPolygon(*m_pDrawingScene);
     m_physValAngleStar1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosStar2 = QPointF();
     m_polygonStar2 = QPolygonF();
+    if (m_pPhysValPolygonStar2 == nullptr) {
+        m_pPhysValPolygonStar2 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonStar2 = CPhysValPolygon(*m_pDrawingScene);
     m_physValAngleStar2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosStar3 = QPointF();
     m_polygonStar3 = QPolygonF();
+    if (m_pPhysValPolygonStar3 == nullptr) {
+        m_pPhysValPolygonStar3 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonStar3 = CPhysValPolygon(*m_pDrawingScene);
     m_physValAngleStar3 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosStar4 = QPointF();
     m_polygonStar4 = QPolygonF();
+    if (m_pPhysValPolygonStar4 == nullptr) {
+        m_pPhysValPolygonStar4 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonStar4 = CPhysValPolygon(*m_pDrawingScene);
     m_physValAngleStar4 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
@@ -7141,6 +7491,9 @@ void CTest::initObjectCoors()
 
     m_ptPosPixmap1 = QPointF();
     m_sizePixmap1 = QSizeF();
+    if (m_pPhysValRectPixmap1 == nullptr) {
+        m_pPhysValRectPixmap1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectPixmap1 = CPhysValRect(*m_pDrawingScene);
     m_physValAnglePixmap1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
@@ -7148,76 +7501,186 @@ void CTest::initObjectCoors()
     //------------------
 
     m_ptPosConnectionPoint1 = QPointF();
+    if (m_pPhysValConnectionPoint1 == nullptr) {
+        m_pPhysValConnectionPoint1 = new CPhysValPoint(*m_pDrawingScene);
+    }
     *m_pPhysValConnectionPoint1 = CPhysValPoint(*m_pDrawingScene);
 
     m_ptPosConnectionPoint2 = QPointF();
+    if (m_pPhysValConnectionPoint2 == nullptr) {
+        m_pPhysValConnectionPoint2 = new CPhysValPoint(*m_pDrawingScene);
+    }
     *m_pPhysValConnectionPoint2 = CPhysValPoint(*m_pDrawingScene);
 
     m_ptPosConnectionPoint3 = QPointF();
+    if (m_pPhysValConnectionPoint3 == nullptr) {
+        m_pPhysValConnectionPoint3 = new CPhysValPoint(*m_pDrawingScene);
+    }
     *m_pPhysValConnectionPoint3 = CPhysValPoint(*m_pDrawingScene);
 
     m_ptPosConnectionPoint4 = QPointF();
+    if (m_pPhysValConnectionPoint4 == nullptr) {
+        m_pPhysValConnectionPoint4 = new CPhysValPoint(*m_pDrawingScene);
+    }
     *m_pPhysValConnectionPoint4 = CPhysValPoint(*m_pDrawingScene);
 
     // Connection Lines
     //-----------------
 
     m_polygonConnectionLineCnctPt1CnctPt2 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineCnctPt1CnctPt2 == nullptr) {
+        m_pPhysValPolygonConnectionLineCnctPt1CnctPt2 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineCnctPt1CnctPt2 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineCnctPt3CnctPt4 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineCnctPt3CnctPt4 == nullptr) {
+        m_pPhysValPolygonConnectionLineCnctPt3CnctPt4 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineCnctPt3CnctPt4 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineCnctPt1CnctPt4 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineCnctPt1CnctPt4 == nullptr) {
+        m_pPhysValPolygonConnectionLineCnctPt1CnctPt4 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineCnctPt1CnctPt4 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineCnctPt3CnctPt2 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineCnctPt3CnctPt2 == nullptr) {
+        m_pPhysValPolygonConnectionLineCnctPt3CnctPt2 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineCnctPt3CnctPt2 = CPhysValPolygon(*m_pDrawingScene);
 
     m_polygonConnectionLineLine1P2Line2P2 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineLine1P2Line2P2 == nullptr) {
+        m_pPhysValPolygonConnectionLineLine1P2Line2P2 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineLine1P2Line2P2 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineLine2P1Line4P2 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineLine2P1Line4P2 == nullptr) {
+        m_pPhysValPolygonConnectionLineLine2P1Line4P2 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineLine2P1Line4P2 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineLine4P1Line3P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineLine4P1Line3P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineLine4P1Line3P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineLine4P1Line3P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineLine3P2Line1P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineLine3P2Line1P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineLine3P2Line1P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineLine3P2Line1P1 = CPhysValPolygon(*m_pDrawingScene);
 
     m_polygonConnectionLineRect1BottomCenterRect2TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineRect1BottomCenterRect2TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineRect1BottomCenterRect2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineRect1BottomCenterRect2TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineRect1RightCenterRect4LeftCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineRect1RightCenterRect4LeftCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineRect1RightCenterRect4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineRect1RightCenterRect4LeftCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineRect3BottomCenterRect4TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineRect3BottomCenterRect4TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineRect3BottomCenterRect4TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineRect3BottomCenterRect4TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineRect3LeftCenterRect2RightCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineRect3LeftCenterRect2RightCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineRect3LeftCenterRect2RightCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineRect3LeftCenterRect2RightCenter = CPhysValPolygon(*m_pDrawingScene);
 
     m_polygonConnectionLineEllipse1BottomCenterEllipse2TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineEllipse1BottomCenterEllipse2TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineEllipse1BottomCenterEllipse2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineEllipse1BottomCenterEllipse2TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineEllipse1RightCenterEllipse4LeftCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineEllipse1RightCenterEllipse4LeftCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineEllipse1RightCenterEllipse4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineEllipse1RightCenterEllipse4LeftCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineEllipse3BottomCenterEllipse4TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineEllipse3BottomCenterEllipse4TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineEllipse3BottomCenterEllipse4TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineEllipse3BottomCenterEllipse4TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineEllipse3LeftCenterEllipse2RightCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineEllipse3LeftCenterEllipse2RightCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineEllipse3LeftCenterEllipse2RightCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineEllipse3LeftCenterEllipse2RightCenter = CPhysValPolygon(*m_pDrawingScene);
 
     m_polygonConnectionLineStar1BottomCenterStar2TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineStar1BottomCenterStar2TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineStar1BottomCenterStar2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineStar1BottomCenterStar2TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineStar2RightCenterStar4LeftCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineStar2RightCenterStar4LeftCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineStar2RightCenterStar4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineStar2RightCenterStar4LeftCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineStar4TopCenterStar3BottomCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineStar4TopCenterStar3BottomCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineStar4TopCenterStar3BottomCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineStar4TopCenterStar3BottomCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineStar3LeftCenterStar1RightCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineStar3LeftCenterStar1RightCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineStar3LeftCenterStar1RightCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineStar3LeftCenterStar1RightCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 == nullptr) {
+        m_pPhysValPolygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 == nullptr) {
+        m_pPhysValPolygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 = CPhysValPolygon(*m_pDrawingScene);
 
     m_polygonConnectionLineText1BottomCenterText2TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineText1BottomCenterText2TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineText1BottomCenterText2TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineText1BottomCenterText2TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineText1RightCenterText4LeftCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineText1RightCenterText4LeftCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineText1RightCenterText4LeftCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineText1RightCenterText4LeftCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineText3BottomCenterText4TopCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineText3BottomCenterText4TopCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineText3BottomCenterText4TopCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineText3BottomCenterText4TopCenter = CPhysValPolygon(*m_pDrawingScene);
+
     m_polygonConnectionLineText3LeftCenterText2RightCenter = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter == nullptr) {
+        m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter = new CPhysValPolygon(*m_pDrawingScene);
+    }
     *m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter = CPhysValPolygon(*m_pDrawingScene);
 
     // Groups
@@ -7225,137 +7688,326 @@ void CTest::initObjectCoors()
 
     m_ptPosGroup1 = QPointF();
     m_sizeGroup1 = QSizeF();
+    if (m_pPhysValRectGroup1 == nullptr) {
+        m_pPhysValRectGroup1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectGroup1 = CPhysValRect(*m_pDrawingScene);
 
     m_ptPosGroup2 = QPointF();
     m_sizeGroup2 = QSizeF();
+    if (m_pPhysValRectGroup2 == nullptr) {
+        m_pPhysValRectGroup2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectGroup2 = CPhysValRect(*m_pDrawingScene);
 
     m_ptPosSmallPlusSign = QPointF();
     m_sizeSmallPlusSign = QSizeF();
+    if (m_pPhysValRectSmallPlusSign == nullptr) {
+        m_pPhysValRectSmallPlusSign = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallPlusSign = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallPlusSign = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosBigPlusSign = QPointF();
     m_sizeBigPlusSign = QSizeF();
+    if (m_pPhysValRectBigPlusSign == nullptr) {
+        m_pPhysValRectBigPlusSign = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectBigPlusSign = CPhysValRect(*m_pDrawingScene);
     m_physValAngleBigPlusSign = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosCheckmark = QPointF();
     m_sizeCheckmark = QSizeF();
+    if (m_pPhysValRectCheckmark == nullptr) {
+        m_pPhysValRectCheckmark = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectCheckmark = CPhysValRect(*m_pDrawingScene);
     m_physValAngleCheckmark = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosSmallRect = QPointF();
     m_sizeSmallRect = QSizeF();
+    if (m_pPhysValRectSmallRect == nullptr) {
+        m_pPhysValRectSmallRect = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallRect = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallRect = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosCrosses = QPointF();
     m_sizeCrosses = QSizeF();
+    if (m_pPhysValRectCrosses == nullptr) {
+        m_pPhysValRectCrosses = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectCrosses = CPhysValRect(*m_pDrawingScene);
     m_physValAngleCrosses = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosBigCross = QPointF();
     m_sizeBigCross = QSizeF();
+    if (m_pPhysValRectBigCross == nullptr) {
+        m_pPhysValRectBigCross = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectBigCross = CPhysValRect(*m_pDrawingScene);
     m_physValAngleBigCross = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosSmallCross1 = QPointF();
     m_sizeSmallCross1 = QSizeF();
+    if (m_pPhysValRectSmallCross1 == nullptr) {
+        m_pPhysValRectSmallCross1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallCross1 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallCross1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosSmallCross2 = QPointF();
     m_sizeSmallCross2 = QSizeF();
+    if (m_pPhysValRectSmallCross2 == nullptr) {
+        m_pPhysValRectSmallCross2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectSmallCross2 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleSmallCross2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosPolygons = QPointF();
     m_sizePolygons = QSizeF();
+    if (m_pPhysValRectPolygons == nullptr) {
+        m_pPhysValRectPolygons = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectPolygons = CPhysValRect(*m_pDrawingScene);
     m_physValAnglePolygons = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosConnectionPoints = QPointF();
     m_sizeConnectionPoints = QSizeF();
+    if (m_pPhysValRectConnectionPoints == nullptr) {
+        m_pPhysValRectConnectionPoints = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectConnectionPoints = CPhysValRect(*m_pDrawingScene);
     m_physValAngleConnectionPoints = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosRect1Rect2 = QPointF();
     m_sizeRect1Rect2 = QSizeF();
+    if (m_pPhysValRect1Rect2 == nullptr) {
+        m_pPhysValRect1Rect2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRect1Rect2 = CPhysValRect(*m_pDrawingScene);
     m_physValAngleRect1Rect2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
     m_ptPosTopGroup = QPointF();
     m_sizeTopGroup = QSizeF();
+    if (m_pPhysValRectTopGroup == nullptr) {
+        m_pPhysValRectTopGroup = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectTopGroup = CPhysValRect(*m_pDrawingScene);
     m_physValAngleTopGroup = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
+    // Plugins
+    //----------
+
     m_ptPosElectricityCapacitor1 = QPointF();
+    if (m_pPhysValRectElectricityCapacitor1 == nullptr) {
+        m_pPhysValRectElectricityCapacitor1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityCapacitor1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityCapacitor2 = QPointF();
+    if (m_pPhysValRectElectricityCapacitor2 == nullptr) {
+        m_pPhysValRectElectricityCapacitor2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityCapacitor2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityCapacitor3 = QPointF();
+    if (m_pPhysValRectElectricityCapacitor3 == nullptr) {
+        m_pPhysValRectElectricityCapacitor3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityCapacitor3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityCapacitor4 = QPointF();
+    if (m_pPhysValRectElectricityCapacitor4 == nullptr) {
+        m_pPhysValRectElectricityCapacitor4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityCapacitor4 = CPhysValRect(*m_pDrawingScene);
 
+    m_polygonConnectionLineC1P2C2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineC1P2C2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineC1P2C2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineC1P2C2P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_ptPosElectricityDiode1 = QPointF();
+    if (m_pPhysValRectElectricityDiode1 == nullptr) {
+        m_pPhysValRectElectricityDiode1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityDiode1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityDiode2 = QPointF();
+    if (m_pPhysValRectElectricityDiode2 == nullptr) {
+        m_pPhysValRectElectricityDiode2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityDiode2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityDiode3 = QPointF();
+    if (m_pPhysValRectElectricityDiode3 == nullptr) {
+        m_pPhysValRectElectricityDiode3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityDiode3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityDiode4 = QPointF();
+    if (m_pPhysValRectElectricityDiode4 == nullptr) {
+        m_pPhysValRectElectricityDiode4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityDiode4 = CPhysValRect(*m_pDrawingScene);
 
+    m_polygonConnectionLineD1P2D2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineD1P2D2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineD1P2D2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineD1P2D2P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_ptPosElectricityInductor1 = QPointF();
+    if (m_pPhysValRectElectricityInductor1 == nullptr) {
+        m_pPhysValRectElectricityInductor1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityInductor1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityInductor2 = QPointF();
+    if (m_pPhysValRectElectricityInductor2 == nullptr) {
+        m_pPhysValRectElectricityInductor2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityInductor2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityInductor3 = QPointF();
+    if (m_pPhysValRectElectricityInductor3 == nullptr) {
+        m_pPhysValRectElectricityInductor3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityInductor3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityInductor4 = QPointF();
+    if (m_pPhysValRectElectricityInductor4 == nullptr) {
+        m_pPhysValRectElectricityInductor4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityInductor4 = CPhysValRect(*m_pDrawingScene);
 
+    m_polygonConnectionLineL1P2L2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineL1P2L2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineL1P2L2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineL1P2L2P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_ptPosElectricityResistor1 = QPointF();
+    if (m_pPhysValRectElectricityResistor1 == nullptr) {
+        m_pPhysValRectElectricityResistor1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityResistor1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityResistor2 = QPointF();
+    if (m_pPhysValRectElectricityResistor2 == nullptr) {
+        m_pPhysValRectElectricityResistor2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityResistor2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityResistor3 = QPointF();
+    if (m_pPhysValRectElectricityResistor3 == nullptr) {
+        m_pPhysValRectElectricityResistor3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityResistor3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityResistor4 = QPointF();
+    if (m_pPhysValRectElectricityResistor4 == nullptr) {
+        m_pPhysValRectElectricityResistor4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityResistor4 = CPhysValRect(*m_pDrawingScene);
 
+    m_polygonConnectionLineR1P2R2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineR1P2R2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineR1P2R2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineR1P2R2P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_ptPosElectricitySwitch1 = QPointF();
+    if (m_pPhysValRectElectricitySwitch1 == nullptr) {
+        m_pPhysValRectElectricitySwitch1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricitySwitch1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricitySwitch2 = QPointF();
+    if (m_pPhysValRectElectricitySwitch2 == nullptr) {
+        m_pPhysValRectElectricitySwitch2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricitySwitch2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricitySwitch3 = QPointF();
+    if (m_pPhysValRectElectricitySwitch3 == nullptr) {
+        m_pPhysValRectElectricitySwitch3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricitySwitch3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricitySwitch4 = QPointF();
+    if (m_pPhysValRectElectricitySwitch4 == nullptr) {
+        m_pPhysValRectElectricitySwitch4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricitySwitch4 = CPhysValRect(*m_pDrawingScene);
 
+    m_polygonConnectionLineS1P2S2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineS1P2S2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineS1P2S2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineS1P2S2P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_ptPosElectricityTransistor1 = QPointF();
+    if (m_pPhysValRectElectricityTransistor1 == nullptr) {
+        m_pPhysValRectElectricityTransistor1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityTransistor1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityTransistor2 = QPointF();
+    if (m_pPhysValRectElectricityTransistor2 == nullptr) {
+        m_pPhysValRectElectricityTransistor2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityTransistor2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityTransistor3 = QPointF();
+    if (m_pPhysValRectElectricityTransistor3 == nullptr) {
+        m_pPhysValRectElectricityTransistor3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityTransistor3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityTransistor4 = QPointF();
+    if (m_pPhysValRectElectricityTransistor4 == nullptr) {
+        m_pPhysValRectElectricityTransistor4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityTransistor4 = CPhysValRect(*m_pDrawingScene);
 
+    m_polygonConnectionLineT1P2T2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineT1P2T2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineT1P2T2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineT1P2T2P1 = CPhysValPolygon(*m_pDrawingScene);
+
     m_ptPosElectricityVoltageSource1 = QPointF();
+    if (m_pPhysValRectElectricityVoltageSource1 == nullptr) {
+        m_pPhysValRectElectricityVoltageSource1 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityVoltageSource1 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityVoltageSource2 = QPointF();
+    if (m_pPhysValRectElectricityVoltageSource2 == nullptr) {
+        m_pPhysValRectElectricityVoltageSource2 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityVoltageSource2 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityVoltageSource3 = QPointF();
+    if (m_pPhysValRectElectricityVoltageSource3 == nullptr) {
+        m_pPhysValRectElectricityVoltageSource3 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityVoltageSource3 = CPhysValRect(*m_pDrawingScene);
+
     m_ptPosElectricityVoltageSource4 = QPointF();
+    if (m_pPhysValRectElectricityVoltageSource4 == nullptr) {
+        m_pPhysValRectElectricityVoltageSource4 = new CPhysValRect(*m_pDrawingScene);
+    }
     *m_pPhysValRectElectricityVoltageSource4 = CPhysValRect(*m_pDrawingScene);
 
-    m_polygonConnectionLineR1P2R2P1 = QPolygonF();
-    *m_pPhysValPolygonConnectionLineR1P2R2P1 = CPhysValPolygon(*m_pDrawingScene);
+    m_polygonConnectionLineV1P2V2P1 = QPolygonF();
+    if (m_pPhysValPolygonConnectionLineV1P2V2P1 == nullptr) {
+        m_pPhysValPolygonConnectionLineV1P2V2P1 = new CPhysValPolygon(*m_pDrawingScene);
+    }
+    *m_pPhysValPolygonConnectionLineV1P2V2P1 = CPhysValPolygon(*m_pDrawingScene);
 }
 
 //------------------------------------------------------------------------------

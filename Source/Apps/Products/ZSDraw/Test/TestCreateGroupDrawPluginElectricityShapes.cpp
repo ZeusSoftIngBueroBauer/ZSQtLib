@@ -82,28 +82,28 @@ void CTest::createTestGroupDrawPluginElectricityShapes(ZS::Test::CTestStepGroup*
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Electricity",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS == 1
+#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
     createTestGroupDrawPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
 #endif
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_CAPACITORS == 1
+#if TEST_PLUGINS_ELECTRICITY_CAPACITORS == 1
     createTestGroupDrawPluginElectricityShapesCapacitors(pGrpAddPluginElectricityShapes);
 #endif
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_DIODES == 1
+#if TEST_PLUGINS_ELECTRICITY_DIODES == 1
     createTestGroupDrawPluginElectricityShapesDiodes(pGrpAddPluginElectricityShapes);
 #endif
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_INDUCTORS == 1
+#if TEST_PLUGINS_ELECTRICITY_INDUCTORS == 1
     createTestGroupDrawPluginElectricityShapesInductors(pGrpAddPluginElectricityShapes);
 #endif
-//#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_RESISTORS == 1
+//#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
 //    createTestGroupDrawPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
 //#endif
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_SWITCHES == 1
+#if TEST_PLUGINS_ELECTRICITY_SWITCHES == 1
     createTestGroupDrawPluginElectricityShapesSwitches(pGrpAddPluginElectricityShapes);
 #endif
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_TRANSISTORS == 1
+#if TEST_PLUGINS_ELECTRICITY_TRANSISTORS == 1
     createTestGroupDrawPluginElectricityShapesTransistors(pGrpAddPluginElectricityShapes);
 #endif
-#if TEST_DRAW_OBJECTS_PLUGINS_ELECTRICITY_VOLTAGESOURCES == 1
+#if TEST_PLUGINS_ELECTRICITY_VOLTAGESOURCES == 1
     createTestGroupDrawPluginElectricityShapesVoltageSources(pGrpAddPluginElectricityShapes);
 #endif
 }
@@ -157,7 +157,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
 
     ZS::Test::CTestStepGroup* pGrpShapes = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Capacitors",
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
     // Clear Drawing
@@ -273,7 +273,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // C1
     m_ptPosElectricityCapacitor1 = QPointF(-100.0, 0.0);
-    QPointF ptCenterCapacitor1 = bUnitPixel ? QPointF(30.0, 5.0) : QPointF(6.0, 1.5);
+    QPointF ptCenterCapacitor1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
     m_pPhysValRectElectricityCapacitor1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterCapacitor1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityCapacitor1,
@@ -281,7 +281,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
         false, iResultValuesPrecision));
     // C2
     m_ptPosElectricityCapacitor2 = QPointF(100.0, 0.0);
-    QPointF ptCenterCapacitor2 = bUnitPixel ? QPointF(230.0, 5.0) : QPointF(206.0, 1.5);
+    QPointF ptCenterCapacitor2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
     m_pPhysValRectElectricityCapacitor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterCapacitor2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityCapacitor2,
@@ -342,23 +342,23 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
     strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
     strObjName = "DrawingScene";
     strMethod = "drawGraphObj";
-    strMthArgs = c_strGraphObjNameConnectionLineR1P1R2P1;
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
         /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
         /* pGrpParent      */ pGrpShapes,
         /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
-    strObjName = c_strGraphObjNameConnectionLineR1P1R2P1;
+    strObjName = c_strGraphObjNameConnectionLineC1P2C2P1;
     m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
-    QPointF ptScenePosCnctPtR1P2 = m_pPhysValRectElectricityCapacitor1->rightCenter().toQPointF(Units.Length.px);
-    QPointF ptScenePosCnctPtR2P1 = m_pPhysValRectElectricityCapacitor2->leftCenter().toQPointF(Units.Length.px);
-    QLineF lineR1P2R2P1(ptScenePosCnctPtR1P2, ptScenePosCnctPtR2P1);
-    m_polygonConnectionLineR1P2R2P1 = QPolygonF({
-        { ptScenePosCnctPtR1P2 - lineR1P2R2P1.center() },
-        { ptScenePosCnctPtR2P1 - lineR1P2R2P1.center() },
+    QPointF ptScenePosCnctPtC1P2 = m_pPhysValRectElectricityCapacitor1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtC2P1 = m_pPhysValRectElectricityCapacitor2->leftCenter().toQPointF(Units.Length.px);
+    QLineF lineC1P2C2P1(ptScenePosCnctPtC1P2, ptScenePosCnctPtC2P1);
+    m_polygonConnectionLineC1P2C2P1 = QPolygonF({
+        { ptScenePosCnctPtC1P2 - lineC1P2C2P1.center() },
+        { ptScenePosCnctPtC2P1 - lineC1P2C2P1.center() },
         });
-    *m_pPhysValPolygonConnectionLineR1P2R2P1 = CPhysValPolygon(*m_pDrawingScene, {
+    *m_pPhysValPolygonConnectionLineC1P2C2P1 = CPhysValPolygon(*m_pDrawingScene, {
         {m_pPhysValRectElectricityCapacitor1->rightCenter()},
         {m_pPhysValRectElectricityCapacitor2->leftCenter()},
         });
@@ -381,7 +381,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
     strlstExpectedValues.clear();
     strlstExpectedValues.append(resultValuesForConnectionLine(
         strObjName, "P2", "P1",
-        m_polygonConnectionLineR1P2R2P1, *m_pPhysValPolygonConnectionLineR1P2R2P1,
+        m_polygonConnectionLineC1P2C2P1, *m_pPhysValPolygonConnectionLineC1P2C2P1,
         false, iResultValuesPrecision));
     pTestStep->setExpectedValues(strlstExpectedValues);
 
@@ -456,9 +456,143 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
 }
 
 //------------------------------------------------------------------------------
+void CTest::createTestGroupDrawPluginElectricityShapesDiodes(
+    ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesDiodes",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+
+    QString strFactoryGroupName = "Electricity";
+    QString strGraphObjType = "Diode";
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    bool bYAxisTopDown = (drawingSize.yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown);
+    bool bUnitPixel = (drawingSize.dimensionUnit() == EScaleDimensionUnit::Pixels);
+    CUnit unit = drawingSize.unit();
+    QString strUnit = unit.symbol();
+    int iResultValuesPrecision = bUnitPixel ? 0 : drawingSize.metricImageCoorsDecimals();
+    QFontMetricsF fontMetrics(m_pDrawingScene->font());
+
+    /*-----------------------------------------------------------------------
+    Pixels Drawing:
+        Size: 800 * 600 Pixels
+    Metrics Drawing:
+        Size: 800 * 600 mm
+        ScreenPixelResolution: 1.0 px/mm
+        Decimals: 2
+    -----------------------------------------------------------------------*/
+
+    ZS::Test::CTestStep* pTestStep = nullptr;
+    QStringList strlstExpectedValues;
+    QStringList strlstGraphObjsKeyInTreeGetResultValues;
+    QString strObjName;
+    QString strMethod;
+    QString strMthArgs;
+    QPoint ptMousePos1;
+    QPoint ptMousePos2;
+
+    ZS::Test::CTestStepGroup* pGrpShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+    // Clear Drawing
+    //--------------
+
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
+        /* strOperation    */ "DrawingScene.clear",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
+    pTestStep->setExpectedValue("");
+
+    initInstCounts();
+    initObjectCoors();
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupDrawPluginElectricityShapesInductors(
+    ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesInductors",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+
+    QString strFactoryGroupName = "Electricity";
+    QString strGraphObjType = "Inductor";
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    bool bYAxisTopDown = (drawingSize.yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown);
+    bool bUnitPixel = (drawingSize.dimensionUnit() == EScaleDimensionUnit::Pixels);
+    CUnit unit = drawingSize.unit();
+    QString strUnit = unit.symbol();
+    int iResultValuesPrecision = bUnitPixel ? 0 : drawingSize.metricImageCoorsDecimals();
+    QFontMetricsF fontMetrics(m_pDrawingScene->font());
+
+    /*-----------------------------------------------------------------------
+    Pixels Drawing:
+        Size: 800 * 600 Pixels
+    Metrics Drawing:
+        Size: 800 * 600 mm
+        ScreenPixelResolution: 1.0 px/mm
+        Decimals: 2
+    -----------------------------------------------------------------------*/
+
+    ZS::Test::CTestStep* pTestStep = nullptr;
+    QStringList strlstExpectedValues;
+    QStringList strlstGraphObjsKeyInTreeGetResultValues;
+    QString strObjName;
+    QString strMethod;
+    QString strMthArgs;
+    QPoint ptMousePos1;
+    QPoint ptMousePos2;
+
+    ZS::Test::CTestStepGroup* pGrpShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+    // Clear Drawing
+    //--------------
+
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
+        /* strOperation    */ "DrawingScene.clear",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
+    pTestStep->setExpectedValue("");
+
+    initInstCounts();
+    initObjectCoors();
+}
+
+//------------------------------------------------------------------------------
 void CTest::createTestGroupDrawPluginElectricityShapesResistors(
     ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
-    //------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -504,7 +638,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistors(
 
     ZS::Test::CTestStepGroup* pGrpResistorShapes = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Resistors",
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
     // Clear Drawing
@@ -628,7 +762,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistors(
         false, iResultValuesPrecision));
     // R2
     m_ptPosElectricityResistor2 = QPointF(100.0, 0.0);
-    QPointF ptCenterResistor2 = bUnitPixel ? QPointF(230.0, 5.0) : QPointF(206.0, 1.5);
+    QPointF ptCenterResistor2 = bUnitPixel ? QPointF(230.0, 5.0) : QPointF(56.0, 1.5);
     m_pPhysValRectElectricityResistor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterResistor2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityResistor2,
@@ -689,14 +823,14 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistors(
     strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
     strObjName = "DrawingScene";
     strMethod = "drawGraphObj";
-    strMthArgs = c_strGraphObjNameConnectionLineR1P1R2P1;
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
         /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
         /* pGrpParent      */ pGrpResistorShapes,
         /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
-    strObjName = c_strGraphObjNameConnectionLineR1P1R2P1;
+    strObjName = c_strGraphObjNameConnectionLineR1P2R2P1;
     m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
     QPointF ptScenePosCnctPtR1P2 = m_pPhysValRectElectricityResistor1->rightCenter().toQPointF(Units.Length.px);
     QPointF ptScenePosCnctPtR2P1 = m_pPhysValRectElectricityResistor2->leftCenter().toQPointF(Units.Length.px);
@@ -800,4 +934,205 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistors(
         {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
         {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
         });
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupDrawPluginElectricityShapesSwitches(
+    ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+    //------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesSwitches",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+
+    QString strFactoryGroupName = "Electricity";
+    QString strGraphObjType = "Switch";
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    bool bYAxisTopDown = (drawingSize.yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown);
+    bool bUnitPixel = (drawingSize.dimensionUnit() == EScaleDimensionUnit::Pixels);
+    CUnit unit = drawingSize.unit();
+    QString strUnit = unit.symbol();
+    int iResultValuesPrecision = bUnitPixel ? 0 : drawingSize.metricImageCoorsDecimals();
+    QFontMetricsF fontMetrics(m_pDrawingScene->font());
+
+    /*-----------------------------------------------------------------------
+    Pixels Drawing:
+        Size: 800 * 600 Pixels
+    Metrics Drawing:
+        Size: 800 * 600 mm
+        ScreenPixelResolution: 1.0 px/mm
+        Decimals: 2
+    -----------------------------------------------------------------------*/
+
+    ZS::Test::CTestStep* pTestStep = nullptr;
+    QStringList strlstExpectedValues;
+    QStringList strlstGraphObjsKeyInTreeGetResultValues;
+    QString strObjName;
+    QString strMethod;
+    QString strMthArgs;
+    QPoint ptMousePos1;
+    QPoint ptMousePos2;
+
+    ZS::Test::CTestStepGroup* pGrpShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "es",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+    // Clear Drawing
+    //--------------
+
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
+        /* strOperation    */ "DrawingScene.clear",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
+    pTestStep->setExpectedValue("");
+
+    initInstCounts();
+    initObjectCoors();
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
+    ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesTransistors",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+
+    QString strFactoryGroupName = "Electricity";
+    QString strGraphObjType = "Transistor";
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    bool bYAxisTopDown = (drawingSize.yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown);
+    bool bUnitPixel = (drawingSize.dimensionUnit() == EScaleDimensionUnit::Pixels);
+    CUnit unit = drawingSize.unit();
+    QString strUnit = unit.symbol();
+    int iResultValuesPrecision = bUnitPixel ? 0 : drawingSize.metricImageCoorsDecimals();
+    QFontMetricsF fontMetrics(m_pDrawingScene->font());
+
+    /*-----------------------------------------------------------------------
+    Pixels Drawing:
+        Size: 800 * 600 Pixels
+    Metrics Drawing:
+        Size: 800 * 600 mm
+        ScreenPixelResolution: 1.0 px/mm
+        Decimals: 2
+    -----------------------------------------------------------------------*/
+
+    ZS::Test::CTestStep* pTestStep = nullptr;
+    QStringList strlstExpectedValues;
+    QStringList strlstGraphObjsKeyInTreeGetResultValues;
+    QString strObjName;
+    QString strMethod;
+    QString strMthArgs;
+    QPoint ptMousePos1;
+    QPoint ptMousePos2;
+
+    ZS::Test::CTestStepGroup* pGrpShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+    // Clear Drawing
+    //--------------
+
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
+        /* strOperation    */ "DrawingScene.clear",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
+    pTestStep->setExpectedValue("");
+
+    initInstCounts();
+    initObjectCoors();
+}
+
+//------------------------------------------------------------------------------
+void CTest::createTestGroupDrawPluginElectricityShapesVoltageSources(
+    ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Parent: " + QString(i_pTestStepGroupParent == nullptr ? "nullptr" : i_pTestStepGroupParent->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createTestGroupDrawPluginElectricityShapesVoltageSources",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+
+    QString strFactoryGroupName = "Electricity";
+    QString strGraphObjType = "VoltageSource";
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    bool bYAxisTopDown = (drawingSize.yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown);
+    bool bUnitPixel = (drawingSize.dimensionUnit() == EScaleDimensionUnit::Pixels);
+    CUnit unit = drawingSize.unit();
+    QString strUnit = unit.symbol();
+    int iResultValuesPrecision = bUnitPixel ? 0 : drawingSize.metricImageCoorsDecimals();
+    QFontMetricsF fontMetrics(m_pDrawingScene->font());
+
+    /*-----------------------------------------------------------------------
+    Pixels Drawing:
+        Size: 800 * 600 Pixels
+    Metrics Drawing:
+        Size: 800 * 600 mm
+        ScreenPixelResolution: 1.0 px/mm
+        Decimals: 2
+    -----------------------------------------------------------------------*/
+
+    ZS::Test::CTestStep* pTestStep = nullptr;
+    QStringList strlstExpectedValues;
+    QStringList strlstGraphObjsKeyInTreeGetResultValues;
+    QString strObjName;
+    QString strMethod;
+    QString strMthArgs;
+    QPoint ptMousePos1;
+    QPoint ptMousePos2;
+
+    ZS::Test::CTestStepGroup* pGrpShapes = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
+        /* pTSGrpParent */ i_pTestStepGroupParent);
+
+    // Clear Drawing
+    //--------------
+
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
+        /* strOperation    */ "DrawingScene.clear",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
+    pTestStep->setExpectedValue("");
+
+    initInstCounts();
+    initObjectCoors();
 }
