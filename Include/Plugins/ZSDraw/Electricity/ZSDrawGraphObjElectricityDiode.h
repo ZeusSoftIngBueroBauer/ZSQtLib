@@ -41,12 +41,12 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjDiode : public CGraphObjElectricity
 /*
-    CnctPt1  Body     CnctPt2
-            +     |
-            |  +  |
-       X----|    +----X
-            |  +  |
-            +     |
+                     Body
+                      +
+                Wire1 | \ Wire2
+       CnctPt1 X------|  +-----X CnctPt2
+                      | /
+                      +
 *******************************************************************************/
 {
 public: // class methods
@@ -79,10 +79,7 @@ public: // must overridables of base class CGraphObj
     virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
-public: // overridables of base class CGraphObj
     virtual void onDrawSettingsChanged(const CDrawSettings& i_drawSettingsOld) override;
-protected: // overridables of base class CGraphObj
-    //virtual void updateToolTip() override;
 public: // class members
     /*!< Needed to set an initial unique name when creating a new instance.
          Incremented by the ctor but not decremented by the dtor.
@@ -90,12 +87,12 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjLine*            m_pLinCnct;
-    CGraphObjPolygon*         m_pPlgBody;
-    CGraphObjLine*            m_pLinBody;
-    CGraphObjConnectionPoint* m_pCnctPt1;
-    CGraphObjConnectionPoint* m_pCnctPt2;
-    double                    m_fCutOffVoltage_V;
+    CGraphObjPolygon* m_pGraphObjPolygonBody = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire1 = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire2 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
+    double m_fCutOffVoltage_V = 1.0;
 
 }; // class CGraphObjDiode
 

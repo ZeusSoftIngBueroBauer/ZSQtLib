@@ -91,14 +91,14 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjLine* m_pLinCnct;
-    CGraphObjEllipse* m_pEllBody;
-    CGraphObjLine* m_pLinSignMinus;
-    CGraphObjLine* m_pLinSignPlusHor;
-    CGraphObjLine* m_pLinSignPlusVer;
-    CGraphObjConnectionPoint* m_pCnctPt1;
-    CGraphObjConnectionPoint* m_pCnctPt2;
-    double m_fVoltage_V;
+    CGraphObjLine* m_pLinCnct = nullptr;
+    CGraphObjEllipse* m_pEllBody = nullptr;
+    CGraphObjLine* m_pLinSignMinus = nullptr;
+    CGraphObjLine* m_pLinSignPlusHor = nullptr;
+    CGraphObjLine* m_pLinSignPlusVer = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
+    double m_fVoltage_V = 1.0;
 
 }; // class CGraphObjVoltageSource
 

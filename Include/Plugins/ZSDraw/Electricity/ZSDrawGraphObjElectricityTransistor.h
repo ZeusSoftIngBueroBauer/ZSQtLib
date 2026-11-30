@@ -111,17 +111,17 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjEllipse*         m_pEllBody;
-    CGraphObjLine*            m_pLinBase;
-    CGraphObjLine*            m_pLinBaseUp;
-    CGraphObjLine*            m_pLinBaseDn;
-    CGraphObjLine*            m_pLinCnctPt1;
-    CGraphObjLine*            m_pLinCnctPt2;
-    CGraphObjLine*            m_pLinCnctPt3;
-    CGraphObjConnectionPoint* m_pCnctPt1;
-    CGraphObjConnectionPoint* m_pCnctPt2;
-    CGraphObjConnectionPoint* m_pCnctPt3;
-    EDopingType               m_dopingType;
+    CGraphObjEllipse* m_pEllBody = nullptr;
+    CGraphObjLine* m_pLinBase = nullptr;
+    CGraphObjLine* m_pLinBaseUp = nullptr;
+    CGraphObjLine* m_pLinBaseDn = nullptr;
+    CGraphObjLine* m_pLinCnctPt1 = nullptr;
+    CGraphObjLine* m_pLinCnctPt2 = nullptr;
+    CGraphObjLine* m_pLinCnctPt3 = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt3 = nullptr;
+    EDopingType m_dopingType = EDopingTypeNPN;
 
 }; // class CGraphObjTransistor
 

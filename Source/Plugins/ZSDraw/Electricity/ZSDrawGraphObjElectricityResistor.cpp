@@ -158,8 +158,8 @@ CGraphObjResistor::CGraphObjResistor(
     physValRectBody.setWidth(physValRectGroup.width().getVal() / 3.0);
     physValRectBody.setCenter(physValPointGroupCenter);
 
-    m_pGraphObjRectBody = dynamic_cast<CGraphObjRect*>(
-        pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectBody.topLeft()));
+    m_pGraphObjRectBody = dynamic_cast<CGraphObjRect*>(pObjFactoryRect->createGraphObj(m_pDrawingScene));
+        //pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectBody.topLeft()));
     m_pGraphObjRectBody->setName("Body");
     m_pDrawingScene->addGraphObj(m_pGraphObjRectBody, this);
     m_pGraphObjRectBody->setRect(physValRectBody);

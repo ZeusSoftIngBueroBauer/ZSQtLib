@@ -108,11 +108,11 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjConnectionPoint* m_pCnctPt1;
-    CGraphObjConnectionPoint* m_pCnctPt2;
-    CGraphObjLine*            m_pLinSwitch;
-    int                       m_idxLinSwitchAlignmentTop;
-    EState                    m_state;
+    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
+    CGraphObjLine* m_pLinSwitch = nullptr;
+    int m_idxLinSwitchAlignmentTop = -1;
+    EState m_state = EStateOpened;
 
 }; // class CGraphObjSwitch
 

@@ -89,10 +89,10 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjPolygon* m_pLinBody;
-    CGraphObjConnectionPoint* m_pCnctPt1;
-    CGraphObjConnectionPoint* m_pCnctPt2;
-    double m_fInductance_H; // Henries
+    CGraphObjPolygon* m_pLinBody = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
+    double m_fInductance_H = 1.0; // Henries
 
 }; // class CGraphObjInductor
 

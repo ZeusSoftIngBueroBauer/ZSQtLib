@@ -103,37 +103,36 @@ CGraphObjTransistor::CGraphObjTransistor(
     CGraphObjElectricity(
         /* pDrawingScene */ i_pDrawingScene,
         /* strType       */ "Transistor",
-        /* strObjName    */ i_strObjName.isEmpty() ? "T" + QString::number(s_iInstCount) : i_strObjName),
-    m_pEllBody(nullptr),
-    m_pLinBase(nullptr),
-    m_pLinBaseUp(nullptr),
-    m_pLinBaseDn(nullptr),
-    m_pLinCnctPt1(nullptr),
-    m_pLinCnctPt2(nullptr),
-    m_pLinCnctPt3(nullptr),
-    m_pCnctPt1(nullptr),
-    m_pCnctPt2(nullptr),
-    m_pCnctPt3(nullptr),
-    m_dopingType(i_dopingType)
+        /* strObjName    */ i_strObjName.isEmpty() ? "T" + QString::number(s_iInstCount) : i_strObjName)
 {
     // Just incremented by the ctor but not decremented by the dtor.
     // Used to create a unique name for newly created objects of this type.
     s_iInstCount++;
 
-    QString strAddTrcInfo;
+    createTraceAdminObjs(TrcAdminNameSpace(), ClassName());
 
-    createTraceAdminObjs("ZS::Draw::Drawing::GraphObjs::Plugins::Electricity", ClassName());
-
+    QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "DrawingScene: " + pointer2Str(i_pDrawingScene) + ", ObjName: " + i_strObjName;
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
-    setFlags( QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges );
+    setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable
+        | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges);
+
+    // A unique name must be assigned to the group.
+    QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
+    QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
+    CGraphObj* pGraphObjWithSameKey = i_pDrawingScene->getGraphObj(strObjKey);
+    if ((pGraphObjWithSameKey != nullptr) && (pGraphObjWithSameKey != this)) {
+        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(this);
+        setName(strObjName);
+    }
 
     /*
       NPN Transistor          PNP Transistor

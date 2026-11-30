@@ -150,7 +150,7 @@ CGraphObjCapacitor::CGraphObjCapacitor(
 
     m_pDrawingScene->addGraphObj(this);
 
-    // Draw settings for the capacitor group.
+    // Draw settings for group item
     m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
     // Draw settings for elements
@@ -166,8 +166,8 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     physValRectDielectric.setWidth(physValRectGroup.width().getVal() / 8.0);
     physValRectDielectric.setCenter(physValPointGroupCenter);
 
-    m_pGraphObjRectDielectric = dynamic_cast<CGraphObjRect*>(
-        pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectDielectric.topLeft()));
+    m_pGraphObjRectDielectric = dynamic_cast<CGraphObjRect*>(pObjFactoryRect->createGraphObj(m_pDrawingScene));
+        //pObjFactoryRect->createGraphObj(m_pDrawingScene, physValRectDielectric.topLeft()));
     m_pGraphObjRectDielectric->setName("Body");
     m_pDrawingScene->addGraphObj(m_pGraphObjRectDielectric, this);
     m_pGraphObjRectDielectric->setRect(physValRectDielectric);
@@ -300,15 +300,15 @@ public: // overridables of base class CGraphObj
 void CGraphObjCapacitor::openFormatGraphObjsDialog()
 //------------------------------------------------------------------------------
 {
-    CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene,this);
+    CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene, this);
 
     QIcon icon;
     QPixmap pxm(":/ZS/Draw/Electricity/Capacitor16x16.bmp");
     pxm.setMask(pxm.createHeuristicMask());
     icon.addPixmap(pxm);
 
-    CWdgtFormatGraphObjsCapacitor* pWdgt = new CWdgtFormatGraphObjsCapacitor(m_pDrawingScene,this);
-    pDlgFormatGraphObjs->addWidget( icon, "Capacitor", pWdgt );
+    CWdgtFormatGraphObjsCapacitor* pWdgt = new CWdgtFormatGraphObjsCapacitor(m_pDrawingScene, this);
+    pDlgFormatGraphObjs->addWidget(icon, "Capacitor", pWdgt);
     pDlgFormatGraphObjs->setCurrentWidget("Capacitor");
     pDlgFormatGraphObjs->exec();
     delete pDlgFormatGraphObjs;
