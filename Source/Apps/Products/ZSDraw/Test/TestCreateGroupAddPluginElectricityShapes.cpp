@@ -297,6 +297,66 @@ void CTest::createTestGroupAddPluginElectricityShapesDiodes(
 
     initInstCounts();
     initObjectCoors();
+
+    // D1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityDiode1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityDiode1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityDiode1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityDiode1->setSize(CGraphObjDiode::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityDiode1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityDiode1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityDiode1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityDiode1, *m_pPhysValRectElectricityDiode1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // D2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityDiode2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityDiode2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityDiode1 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityDiode1->setSize(CGraphObjDiode::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityDiode1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityDiode1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityDiode1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityDiode1, *m_pPhysValRectElectricityDiode1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -364,6 +424,66 @@ void CTest::createTestGroupAddPluginElectricityShapesInductors(
 
     initInstCounts();
     initObjectCoors();
+
+    // L1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityInductor1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityInductor1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityInductor1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityInductor1->setSize(CGraphObjInductor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityInductor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityInductor1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityInductor1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityInductor1, *m_pPhysValRectElectricityInductor1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // L2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityInductor2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityInductor2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityInductor1 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityInductor1->setSize(CGraphObjInductor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityInductor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityInductor1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityInductor1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityInductor1, *m_pPhysValRectElectricityInductor1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -555,6 +675,66 @@ void CTest::createTestGroupAddPluginElectricityShapesSwitches(
 
     initInstCounts();
     initObjectCoors();
+
+    // S1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricitySwitch1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricitySwitch1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricitySwitch1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricitySwitch1->setSize(CGraphObjSwitch::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricitySwitch1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricitySwitch1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricitySwitch1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricitySwitch1, *m_pPhysValRectElectricitySwitch1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // S2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricitySwitch2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricitySwitch2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricitySwitch1 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricitySwitch1->setSize(CGraphObjSwitch::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricitySwitch1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricitySwitch1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricitySwitch1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricitySwitch1, *m_pPhysValRectElectricitySwitch1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -622,6 +802,66 @@ void CTest::createTestGroupAddPluginElectricityShapesTransistors(
 
     initInstCounts();
     initObjectCoors();
+
+    // T1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityTransistor1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityTransistor1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityTransistor1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityTransistor1->setSize(CGraphObjTransistor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityTransistor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityTransistor1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityTransistor1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityTransistor1, *m_pPhysValRectElectricityTransistor1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // T2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityTransistor2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityTransistor2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityTransistor1 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityTransistor1->setSize(CGraphObjTransistor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityTransistor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityTransistor1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityTransistor1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityTransistor1, *m_pPhysValRectElectricityTransistor1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -689,4 +929,64 @@ void CTest::createTestGroupAddPluginElectricityShapesVoltageSources(
 
     initInstCounts();
     initObjectCoors();
+
+    // V1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityVoltageSource1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityVoltageSource1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityVoltageSource1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityVoltageSource1->setSize(CGraphObjVoltageSource::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityVoltageSource1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityVoltageSource1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityVoltageSource1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityVoltageSource1, *m_pPhysValRectElectricityVoltageSource1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // V2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "addGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityVoltageSource2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityVoltageSource2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityVoltageSource1 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityVoltageSource1->setSize(CGraphObjVoltageSource::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityVoltageSource1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityVoltageSource1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityVoltageSource1->toQRectF());
+    pTestStep->setConfigValue("Rect.Unit", strUnit);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityVoltageSource1, *m_pPhysValRectElectricityVoltageSource1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }

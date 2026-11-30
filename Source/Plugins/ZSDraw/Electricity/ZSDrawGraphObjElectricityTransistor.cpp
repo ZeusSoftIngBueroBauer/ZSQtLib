@@ -24,35 +24,17 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtGui/QBitmap>
-#include <QtGui/qevent.h>
-#include <QtGui/QPainter>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsSceneEvent>
-#include <QtGui/QStyleOption>
-#else
-#include <QtWidgets/QGraphicsSceneEvent>
-#include <QtWidgets/QStyleOption>
-#endif
-
 #include "Electricity/ZSDrawGraphObjElectricityTransistor.h"
 #include "Electricity/ZSDrawWdgtFormatGraphObjsElectricityTransistor.h"
 
-#include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjEllipse.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjPolygon.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
-#include "ZSSys/ZSSysEnumEntry.h"
-#include "ZSSys/ZSSysErrCode.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysMath.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
@@ -69,12 +51,6 @@ using namespace ZS::PhysVal;
 /*******************************************************************************
 class CGraphObjTransistor : public CGraphObjElectricity
 *******************************************************************************/
-
-/*==============================================================================
-public: // type definitions and constants
-==============================================================================*/
-
-const QSize CGraphObjTransistor::c_sizInitial(42.0, 48.0);
 
 /* EType
 ==============================================================================*/
@@ -190,7 +166,8 @@ CGraphObjTransistor::CGraphObjTransistor(
     // takes effect on the result. Usually the size should be adjusted before
     // the positions to get relative adjustments working as expected.
 
-    QRectF rctBounding( QPointF(0.0,0.0), c_sizInitial );
+    CPhysValSize physValSizeGroup = initialSize(m_pDrawingScene);
+    QRectF rctBounding(QPointF(0.0,0.0), physValSizeGroup.toQSizeF());
     double fCnctPtWidth = 5.0;
     double fBodyDiameter = rctBounding.width()-fCnctPtWidth-7.0;
     QRectF rctBody( rctBounding.right()-fBodyDiameter, rctBounding.center().y()-fBodyDiameter/2.0, fBodyDiameter, fBodyDiameter );

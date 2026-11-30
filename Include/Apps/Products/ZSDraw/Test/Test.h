@@ -50,7 +50,7 @@ class QPainterPath;
 
 #define TEST_ALL 0
 
-#if TEST_ALL == 1
+#if TEST_ALL == 0
 
 #define TEST_PIXELS_DRAWINGS 1
 #define TEST_METRICS_DRAWINGS 1
@@ -76,7 +76,7 @@ class QPainterPath;
 #define TEST_OBJECTCOORDINATES_PHYSVALPOLYGON 1
 
 #define TEST_ADD_OBJECTS 1
-#define TEST_DRAW_OBJECTS 1
+#define TEST_DRAW_OBJECTS 0
 
 #define TEST_STANDARDSHAPES 0
 #define TEST_STANDARDSHAPES_LINES 1
@@ -388,7 +388,7 @@ public: // type definition and constants
     const QString c_strGraphObjNameElectricityResistor3 = "R-3";
     const QString c_strGraphObjNameElectricityResistor4 = "R-4";
     const QString c_strGraphObjNameConnectionLineR1P2R2P1 = "CnctLine-R1.P2-R2.P1";
-    // Electricity::Switchs
+    // Electricity::Switches
     const QString c_strGraphObjNameElectricitySwitch1 = "S-1";
     const QString c_strGraphObjNameElectricitySwitch2 = "S-2";
     const QString c_strGraphObjNameElectricitySwitch3 = "S-3";
@@ -400,11 +400,11 @@ public: // type definition and constants
     const QString c_strGraphObjNameElectricityTransistor3 = "T-3";
     const QString c_strGraphObjNameElectricityTransistor4 = "T-4";
     const QString c_strGraphObjNameConnectionLineT1P2T2P1 = "CnctLine-T1.P2-T2.P1";
-    // Electricity::VolltageSources
-    const QString c_strGraphObjNameElectricityVolltageSource1 = "V-1";
-    const QString c_strGraphObjNameElectricityVolltageSource2 = "V-2";
-    const QString c_strGraphObjNameElectricityVolltageSource3 = "V-3";
-    const QString c_strGraphObjNameElectricityVolltageSource4 = "V-4";
+    // Electricity::VoltageSources
+    const QString c_strGraphObjNameElectricityVoltageSource1 = "V-1";
+    const QString c_strGraphObjNameElectricityVoltageSource2 = "V-2";
+    const QString c_strGraphObjNameElectricityVoltageSource3 = "V-3";
+    const QString c_strGraphObjNameElectricityVoltageSource4 = "V-4";
     const QString c_strGraphObjNameConnectionLineV1P2V2P1 = "CnctLine-V1.P2-V2.P1";
 public: // ctors and dtor
     CTest();

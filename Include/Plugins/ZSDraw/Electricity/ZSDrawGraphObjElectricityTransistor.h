@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_GraphObjElectricityTransistor_h
 
 #include "ZSDrawGraphObjElectricity.h"
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 
 namespace ZS::Draw
 {
@@ -40,29 +41,39 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjTransistor : public CGraphObjElectricity
 /*
-  NPN Transistor          PNP Transistor
-             +-+                     +-+
-      CnctPt2| | C            CnctPt2| | E
-             +-+                     +-+
-CnctPt1       |         CnctPt1       |
- B     +--------+        B      ------+-
-+-+    | |    | |       +-+    | |    | |
-| |----|-|-- +  |       | |----|-|-- +  |
-+-+    | |    | |       +-+    | |    | |
-       +--------+               ------+-
-              |                       |
-             +-+                     +-+
-      CnctPt3| | E            CnctPt3| | C
-             +-+                     +-+
+      NPN Transistor          PNP Transistor
+                 +-+                     +-+
+          CnctPt2| | C            CnctPt2| | E
+                 +-+                     +-+
+    CnctPt1       |         CnctPt1       |
+     B     +--------+        B      ------+-
+    +-+    | |    | |       +-+    | |    | |
+    | |----|-|-- +  |       | |----|-|-- +  |
+    +-+    | |    | |       +-+    | |    | |
+           +--------+               ------+-
+                  |                       |
+                 +-+                     +-+
+          CnctPt3| | E            CnctPt3| | C
+                 +-+                     +-+
 *******************************************************************************/
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjTransistor"; }
 public: // type definitions and constants
-    static const QSize c_sizInitial;
+    static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
+        CPhysValSize physValSize(*i_pDrawingScene);
+        if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+        }
+        else {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+        }
+        return physValSize;
+    }
+public: // type definitions and constants
     typedef enum {
         EDopingTypeNPN = 0,
         EDopingTypePNP = 1,

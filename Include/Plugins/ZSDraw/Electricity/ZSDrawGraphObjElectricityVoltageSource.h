@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_GraphObjElectricityVoltageSource_h
 
 #include "ZSDrawGraphObjElectricity.h"
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 
 namespace ZS::Draw
 {
@@ -40,22 +41,31 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjVoltageSource : public CGraphObjElectricity
 /*
-CnctPt1  Body   CnctPt2
-          +-+
-+--+    +     +    +--+
-|  |---+ -   + +---|  |  <-- CnctLine (hidden below body)
-+--+    +     +    +--+
-          +-+
+    CnctPt1  Body   CnctPt2
+              +-+
+            +     +
+       X---+ -   + +---X
+            +     +
+              +-+
 *******************************************************************************/
 {
 public: // class methods
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjVoltageSource"; }
 public: // type definitions and constants
-    static const QSize c_sizInitial;
+    static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
+        CPhysValSize physValSize(*i_pDrawingScene);
+        if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+        }
+        else {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+        }
+        return physValSize;
+    }
 public: // ctors and dtor
     CGraphObjVoltageSource(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjVoltageSource();
@@ -81,14 +91,14 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjLine*            m_pLinCnct;
-    CGraphObjEllipse*         m_pEllBody;
-    CGraphObjLine*            m_pLinSignMinus;
-    CGraphObjLine*            m_pLinSignPlusHor;
-    CGraphObjLine*            m_pLinSignPlusVer;
+    CGraphObjLine* m_pLinCnct;
+    CGraphObjEllipse* m_pEllBody;
+    CGraphObjLine* m_pLinSignMinus;
+    CGraphObjLine* m_pLinSignPlusHor;
+    CGraphObjLine* m_pLinSignPlusVer;
     CGraphObjConnectionPoint* m_pCnctPt1;
     CGraphObjConnectionPoint* m_pCnctPt2;
-    double                    m_fVoltage_V;
+    double m_fVoltage_V;
 
 }; // class CGraphObjVoltageSource
 

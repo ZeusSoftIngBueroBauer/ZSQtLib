@@ -141,9 +141,6 @@ CGraphObjCapacitor::CGraphObjCapacitor(
     CPhysValRect physValRectGroup(physValPointGroupTopLeft, physValSizeGroup);
     CPhysValPoint physValPointGroupCenter = physValRectGroup.center();
 
-    //QRectF rctCnctPt1( rctBounding.left(), rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
-    //QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
-
     // The group will be added to the drawing scene at position (0, 0) right after creating the group.
     // By adding child objects to the group the group will map the shape point coordinates of the child
     // to the group coordinates and will try to resize the group so that the newly added object fits into
@@ -155,11 +152,6 @@ CGraphObjCapacitor::CGraphObjCapacitor(
 
     // Draw settings for the capacitor group.
     m_drawSettings.setLineStyle(ELineStyle::NoLine);
-    //m_drawSettings.setPenColor(Qt::black);
-    //m_drawSettings.setPenWidth(1);
-    //m_drawSettings.setLineStyle(ELineStyle::SolidLine);
-    //m_drawSettings.setFillColor(Qt::white);
-    //m_drawSettings.setFillStyle(EFillStyle::SolidPattern);
 
     // Draw settings for elements
     CDrawSettings drawSettingsLine(EGraphObjTypeLine);

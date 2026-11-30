@@ -520,6 +520,286 @@ void CTest::createTestGroupDrawPluginElectricityShapesDiodes(
 
     initInstCounts();
     initObjectCoors();
+
+    // D1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityDiode1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityDiode1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityDiode1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityDiode1->setSize(CGraphObjDiode::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityDiode1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityDiode1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityDiode1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityDiode1, *m_pPhysValRectElectricityDiode1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // D2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityDiode2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityDiode2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityDiode2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityDiode2->setSize(CGraphObjDiode::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityDiode2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityDiode2, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityDiode2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityDiode2, *m_pPhysValRectElectricityDiode2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Group D1 and D2
+    //----------------
+
+    QString strGroupName = "Group-D1D2";
+    strObjName = "DrawingScene";
+    strMethod = "createGroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjGroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityDiode1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityDiode2);
+    ptMousePos1 = m_pPhysValRectElectricityDiode1->topLeft().toQPointF(Units.Length.px).toPoint() - QPoint(10, 10);
+    ptMousePos2 = m_pPhysValRectElectricityDiode2->bottomRight().toQPointF(Units.Length.px).toPoint() + QPoint(10, 10);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", ptMousePos1);
+    pTestStep->setConfigValue("P2", ptMousePos2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[strObjName]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // Group D1 and D2
+    CPhysValRect physValRectGroupR1R2(*m_pDrawingScene);
+    physValRectGroupR1R2.setTopLeft(m_pPhysValRectElectricityDiode1->topLeft());
+    physValRectGroupR1R2.setBottomRight(m_pPhysValRectElectricityDiode2->bottomRight());
+    QPointF ptPosGroupR1R2 = physValRectGroupR1R2.center().toQPointF(Units.Length.px);
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
+    // D1
+    m_ptPosElectricityDiode1 = QPointF(-100.0, 0.0);
+    QPointF ptCenterDiode1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    m_pPhysValRectElectricityDiode1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterDiode1));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityDiode1,
+        m_ptPosElectricityDiode1, *m_pPhysValRectElectricityDiode1,
+        false, iResultValuesPrecision));
+    // D2
+    m_ptPosElectricityDiode2 = QPointF(100.0, 0.0);
+    QPointF ptCenterDiode2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    m_pPhysValRectElectricityDiode2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterDiode2));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityDiode2,
+        m_ptPosElectricityDiode2, *m_pPhysValRectElectricityDiode2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Ungroup R1 and R2
+    //------------------
+
+    strObjName = "DrawingScene";
+    strMethod = "ungroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSelectAndUngroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys[strObjName] = pIdxTree->buildKeyInTreeStr(strEntryType, strObjName);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityDiode1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityDiode2);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("P0", ptPosGroupR1R2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    m_hshGraphObjNameToKeys.remove(strObjName);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityDiode2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // D1
+    m_ptPosElectricityDiode1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityDiode1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityDiode1, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityDiode1,
+        m_ptPosElectricityDiode1, *m_pPhysValRectElectricityDiode1,
+        false, iResultValuesPrecision));
+    // D2
+    m_ptPosElectricityDiode2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityDiode2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityDiode2, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityDiode2,
+        m_ptPosElectricityDiode2, *m_pPhysValRectElectricityDiode2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: D1.P2 -> D2.P1
+    //--------------------------------
+
+    strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
+    strObjName = "DrawingScene";
+    strMethod = "drawGraphObj";
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameConnectionLineD1P2D2P1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    QPointF ptScenePosCnctPtD1P2 = m_pPhysValRectElectricityDiode1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtD2P1 = m_pPhysValRectElectricityDiode2->leftCenter().toQPointF(Units.Length.px);
+    QLineF lineD1P2D2P1(ptScenePosCnctPtD1P2, ptScenePosCnctPtD2P1);
+    m_polygonConnectionLineD1P2D2P1 = QPolygonF({
+        { ptScenePosCnctPtD1P2 - lineD1P2D2P1.center() },
+        { ptScenePosCnctPtD2P1 - lineD1P2D2P1.center() },
+        });
+    *m_pPhysValPolygonConnectionLineD1P2D2P1 = CPhysValPolygon(*m_pDrawingScene, {
+        {m_pPhysValRectElectricityDiode1->rightCenter()},
+        {m_pPhysValRectElectricityDiode2->leftCenter()},
+        });
+    // We need a start position, from which we move to the first connection point.
+    // The we add the position of the two connection points.
+    // If more than 3 points are defined, the points from index 2 to the penultimate
+    // index are additional polygon points.
+    ptMousePos1 = m_pPhysValRectElectricityDiode1->rightCenter().toQPointF(Units.Length.px).toPoint();
+    ptMousePos1.setX(ptMousePos1.x() + 20);
+    ptMousePos1.setY(ptMousePos1.y() - 20);
+    QPolygon points({
+        ptMousePos1,
+        m_pPhysValRectElectricityDiode1->rightCenter().toQPointF(Units.Length.px).toPoint(),
+        m_pPhysValRectElectricityDiode2->leftCenter().toQPointF(Units.Length.px).toPoint(),
+        });
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Points", points);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForConnectionLine(
+        strObjName, "P2", "P1",
+        m_polygonConnectionLineD1P2D2P1, *m_pPhysValPolygonConnectionLineD1P2D2P1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: D1.P2 -> D2.P1: setLineStyle(Color, SolidLine)
+    //--------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineStyle, blue, Solid}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setPenColor"},
+        {"PenColor", "blue"}
+        });
+    pTestStep->addDataRow({
+        {"Method", "setLineStyle"},
+        {"LineStyle", CEnumLineStyle(ELineStyle::SolidLine).toString()}
+        });
+
+    // Connection Line: D1.P2 -> D2.P1: setLineEndStyle(EndPoint, Arrow)
+    //----------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineEndPoint, Arrow}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setLineEndStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"LineEndStyle", CEnumLineEndStyle(ELineEndStyle::ArrowHead).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadBaseLineType"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadBaseLineType", CEnumArrowHeadBaseLineType(EArrowHeadBaseLineType::Normal).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadFillStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadFillStyle", CEnumArrowHeadFillStyle(EArrowHeadFillStyle::SolidPattern).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadWidth"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadLength"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
+        });
 }
 
 //------------------------------------------------------------------------------
@@ -587,6 +867,286 @@ void CTest::createTestGroupDrawPluginElectricityShapesInductors(
 
     initInstCounts();
     initObjectCoors();
+
+    // L1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityInductor1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityInductor1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityInductor1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityInductor1->setSize(CGraphObjInductor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityInductor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityInductor1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityInductor1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityInductor1, *m_pPhysValRectElectricityInductor1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // L2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityInductor2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityInductor2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityInductor2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityInductor2->setSize(CGraphObjInductor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityInductor2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityInductor2, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityInductor2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityInductor2, *m_pPhysValRectElectricityInductor2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Group L1 and L2
+    //----------------
+
+    QString strGroupName = "Group-L1L2";
+    strObjName = "DrawingScene";
+    strMethod = "createGroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjGroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityInductor1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityInductor2);
+    ptMousePos1 = m_pPhysValRectElectricityInductor1->topLeft().toQPointF(Units.Length.px).toPoint() - QPoint(10, 10);
+    ptMousePos2 = m_pPhysValRectElectricityInductor2->bottomRight().toQPointF(Units.Length.px).toPoint() + QPoint(10, 10);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", ptMousePos1);
+    pTestStep->setConfigValue("P2", ptMousePos2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[strObjName]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // Group L1 and L2
+    CPhysValRect physValRectGroupR1R2(*m_pDrawingScene);
+    physValRectGroupR1R2.setTopLeft(m_pPhysValRectElectricityInductor1->topLeft());
+    physValRectGroupR1R2.setBottomRight(m_pPhysValRectElectricityInductor2->bottomRight());
+    QPointF ptPosGroupR1R2 = physValRectGroupR1R2.center().toQPointF(Units.Length.px);
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
+    // L1
+    m_ptPosElectricityInductor1 = QPointF(-100.0, 0.0);
+    QPointF ptCenterInductor1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    m_pPhysValRectElectricityInductor1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterInductor1));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityInductor1,
+        m_ptPosElectricityInductor1, *m_pPhysValRectElectricityInductor1,
+        false, iResultValuesPrecision));
+    // L2
+    m_ptPosElectricityInductor2 = QPointF(100.0, 0.0);
+    QPointF ptCenterInductor2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    m_pPhysValRectElectricityInductor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterInductor2));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityInductor2,
+        m_ptPosElectricityInductor2, *m_pPhysValRectElectricityInductor2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Ungroup R1 and R2
+    //------------------
+
+    strObjName = "DrawingScene";
+    strMethod = "ungroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSelectAndUngroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys[strObjName] = pIdxTree->buildKeyInTreeStr(strEntryType, strObjName);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityInductor1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityInductor2);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("P0", ptPosGroupR1R2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    m_hshGraphObjNameToKeys.remove(strObjName);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityInductor2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // L1
+    m_ptPosElectricityInductor1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityInductor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityInductor1, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityInductor1,
+        m_ptPosElectricityInductor1, *m_pPhysValRectElectricityInductor1,
+        false, iResultValuesPrecision));
+    // L2
+    m_ptPosElectricityInductor2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityInductor2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityInductor2, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityInductor2,
+        m_ptPosElectricityInductor2, *m_pPhysValRectElectricityInductor2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: L1.P2 -> L2.P1
+    //--------------------------------
+
+    strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
+    strObjName = "DrawingScene";
+    strMethod = "drawGraphObj";
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameConnectionLineL1P2L2P1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    QPointF ptScenePosCnctPtL1P2 = m_pPhysValRectElectricityInductor1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtL2P1 = m_pPhysValRectElectricityInductor2->leftCenter().toQPointF(Units.Length.px);
+    QLineF lineL1P2L2P1(ptScenePosCnctPtL1P2, ptScenePosCnctPtL2P1);
+    m_polygonConnectionLineL1P2L2P1 = QPolygonF({
+        { ptScenePosCnctPtL1P2 - lineL1P2L2P1.center() },
+        { ptScenePosCnctPtL2P1 - lineL1P2L2P1.center() },
+        });
+    *m_pPhysValPolygonConnectionLineL1P2L2P1 = CPhysValPolygon(*m_pDrawingScene, {
+        {m_pPhysValRectElectricityInductor1->rightCenter()},
+        {m_pPhysValRectElectricityInductor2->leftCenter()},
+        });
+    // We need a start position, from which we move to the first connection point.
+    // The we add the position of the two connection points.
+    // If more than 3 points are defined, the points from index 2 to the penultimate
+    // index are additional polygon points.
+    ptMousePos1 = m_pPhysValRectElectricityInductor1->rightCenter().toQPointF(Units.Length.px).toPoint();
+    ptMousePos1.setX(ptMousePos1.x() + 20);
+    ptMousePos1.setY(ptMousePos1.y() - 20);
+    QPolygon points({
+        ptMousePos1,
+        m_pPhysValRectElectricityInductor1->rightCenter().toQPointF(Units.Length.px).toPoint(),
+        m_pPhysValRectElectricityInductor2->leftCenter().toQPointF(Units.Length.px).toPoint(),
+        });
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Points", points);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForConnectionLine(
+        strObjName, "P2", "P1",
+        m_polygonConnectionLineL1P2L2P1, *m_pPhysValPolygonConnectionLineL1P2L2P1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: L1.P2 -> L2.P1: setLineStyle(Color, SolidLine)
+    //--------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineStyle, blue, Solid}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setPenColor"},
+        {"PenColor", "blue"}
+        });
+    pTestStep->addDataRow({
+        {"Method", "setLineStyle"},
+        {"LineStyle", CEnumLineStyle(ELineStyle::SolidLine).toString()}
+        });
+
+    // Connection Line: L1.P2 -> L2.P1: setLineEndStyle(EndPoint, Arrow)
+    //----------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineEndPoint, Arrow}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setLineEndStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"LineEndStyle", CEnumLineEndStyle(ELineEndStyle::ArrowHead).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadBaseLineType"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadBaseLineType", CEnumArrowHeadBaseLineType(EArrowHeadBaseLineType::Normal).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadFillStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadFillStyle", CEnumArrowHeadFillStyle(EArrowHeadFillStyle::SolidPattern).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadWidth"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadLength"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
+        });
 }
 
 //------------------------------------------------------------------------------
@@ -1001,6 +1561,286 @@ void CTest::createTestGroupDrawPluginElectricityShapesSwitches(
 
     initInstCounts();
     initObjectCoors();
+
+    // S1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricitySwitch1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricitySwitch1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricitySwitch1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricitySwitch1->setSize(CGraphObjSwitch::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricitySwitch1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricitySwitch1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricitySwitch1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricitySwitch1, *m_pPhysValRectElectricitySwitch1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // S2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricitySwitch2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricitySwitch2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricitySwitch2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricitySwitch2->setSize(CGraphObjSwitch::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricitySwitch2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricitySwitch2, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricitySwitch2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricitySwitch2, *m_pPhysValRectElectricitySwitch2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Group S1 and S2
+    //----------------
+
+    QString strGroupName = "Group-S1S2";
+    strObjName = "DrawingScene";
+    strMethod = "createGroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjGroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricitySwitch1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricitySwitch2);
+    ptMousePos1 = m_pPhysValRectElectricitySwitch1->topLeft().toQPointF(Units.Length.px).toPoint() - QPoint(10, 10);
+    ptMousePos2 = m_pPhysValRectElectricitySwitch2->bottomRight().toQPointF(Units.Length.px).toPoint() + QPoint(10, 10);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", ptMousePos1);
+    pTestStep->setConfigValue("P2", ptMousePos2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[strObjName]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // Group S1 and S2
+    CPhysValRect physValRectGroupR1R2(*m_pDrawingScene);
+    physValRectGroupR1R2.setTopLeft(m_pPhysValRectElectricitySwitch1->topLeft());
+    physValRectGroupR1R2.setBottomRight(m_pPhysValRectElectricitySwitch2->bottomRight());
+    QPointF ptPosGroupR1R2 = physValRectGroupR1R2.center().toQPointF(Units.Length.px);
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
+    // S1
+    m_ptPosElectricitySwitch1 = QPointF(-100.0, 0.0);
+    QPointF ptCenterSwitch1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    m_pPhysValRectElectricitySwitch1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterSwitch1));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricitySwitch1,
+        m_ptPosElectricitySwitch1, *m_pPhysValRectElectricitySwitch1,
+        false, iResultValuesPrecision));
+    // S2
+    m_ptPosElectricitySwitch2 = QPointF(100.0, 0.0);
+    QPointF ptCenterSwitch2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    m_pPhysValRectElectricitySwitch2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterSwitch2));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricitySwitch2,
+        m_ptPosElectricitySwitch2, *m_pPhysValRectElectricitySwitch2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Ungroup R1 and R2
+    //------------------
+
+    strObjName = "DrawingScene";
+    strMethod = "ungroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSelectAndUngroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys[strObjName] = pIdxTree->buildKeyInTreeStr(strEntryType, strObjName);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricitySwitch1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricitySwitch2);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("P0", ptPosGroupR1R2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    m_hshGraphObjNameToKeys.remove(strObjName);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricitySwitch2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // S1
+    m_ptPosElectricitySwitch1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricitySwitch1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricitySwitch1, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricitySwitch1,
+        m_ptPosElectricitySwitch1, *m_pPhysValRectElectricitySwitch1,
+        false, iResultValuesPrecision));
+    // S2
+    m_ptPosElectricitySwitch2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricitySwitch2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricitySwitch2, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricitySwitch2,
+        m_ptPosElectricitySwitch2, *m_pPhysValRectElectricitySwitch2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: S1.P2 -> S2.P1
+    //--------------------------------
+
+    strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
+    strObjName = "DrawingScene";
+    strMethod = "drawGraphObj";
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameConnectionLineS1P2S2P1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    QPointF ptScenePosCnctPtS1P2 = m_pPhysValRectElectricitySwitch1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtS2P1 = m_pPhysValRectElectricitySwitch2->leftCenter().toQPointF(Units.Length.px);
+    QLineF lineS1P2S2P1(ptScenePosCnctPtS1P2, ptScenePosCnctPtS2P1);
+    m_polygonConnectionLineS1P2S2P1 = QPolygonF({
+        { ptScenePosCnctPtS1P2 - lineS1P2S2P1.center() },
+        { ptScenePosCnctPtS2P1 - lineS1P2S2P1.center() },
+        });
+    *m_pPhysValPolygonConnectionLineS1P2S2P1 = CPhysValPolygon(*m_pDrawingScene, {
+        {m_pPhysValRectElectricitySwitch1->rightCenter()},
+        {m_pPhysValRectElectricitySwitch2->leftCenter()},
+        });
+    // We need a start position, from which we move to the first connection point.
+    // The we add the position of the two connection points.
+    // If more than 3 points are defined, the points from index 2 to the penultimate
+    // index are additional polygon points.
+    ptMousePos1 = m_pPhysValRectElectricitySwitch1->rightCenter().toQPointF(Units.Length.px).toPoint();
+    ptMousePos1.setX(ptMousePos1.x() + 20);
+    ptMousePos1.setY(ptMousePos1.y() - 20);
+    QPolygon points({
+        ptMousePos1,
+        m_pPhysValRectElectricitySwitch1->rightCenter().toQPointF(Units.Length.px).toPoint(),
+        m_pPhysValRectElectricitySwitch2->leftCenter().toQPointF(Units.Length.px).toPoint(),
+        });
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Points", points);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForConnectionLine(
+        strObjName, "P2", "P1",
+        m_polygonConnectionLineS1P2S2P1, *m_pPhysValPolygonConnectionLineS1P2S2P1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: S1.P2 -> S2.P1: setLineStyle(Color, SolidLine)
+    //--------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineStyle, blue, Solid}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setPenColor"},
+        {"PenColor", "blue"}
+        });
+    pTestStep->addDataRow({
+        {"Method", "setLineStyle"},
+        {"LineStyle", CEnumLineStyle(ELineStyle::SolidLine).toString()}
+        });
+
+    // Connection Line: S1.P2 -> S2.P1: setLineEndStyle(EndPoint, Arrow)
+    //----------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineEndPoint, Arrow}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setLineEndStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"LineEndStyle", CEnumLineEndStyle(ELineEndStyle::ArrowHead).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadBaseLineType"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadBaseLineType", CEnumArrowHeadBaseLineType(EArrowHeadBaseLineType::Normal).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadFillStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadFillStyle", CEnumArrowHeadFillStyle(EArrowHeadFillStyle::SolidPattern).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadWidth"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadLength"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
+        });
 }
 
 //------------------------------------------------------------------------------
@@ -1068,6 +1908,286 @@ void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
 
     initInstCounts();
     initObjectCoors();
+
+    // T1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityTransistor1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityTransistor1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityTransistor1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityTransistor1->setSize(CGraphObjTransistor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityTransistor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityTransistor1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityTransistor1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityTransistor1, *m_pPhysValRectElectricityTransistor1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // T2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityTransistor2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityTransistor2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityTransistor2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityTransistor2->setSize(CGraphObjTransistor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityTransistor2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityTransistor2, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityTransistor2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityTransistor2, *m_pPhysValRectElectricityTransistor2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Group T1 and T2
+    //----------------
+
+    QString strGroupName = "Group-T1T2";
+    strObjName = "DrawingScene";
+    strMethod = "createGroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjGroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityTransistor1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityTransistor2);
+    ptMousePos1 = m_pPhysValRectElectricityTransistor1->topLeft().toQPointF(Units.Length.px).toPoint() - QPoint(10, 10);
+    ptMousePos2 = m_pPhysValRectElectricityTransistor2->bottomRight().toQPointF(Units.Length.px).toPoint() + QPoint(10, 10);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", ptMousePos1);
+    pTestStep->setConfigValue("P2", ptMousePos2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[strObjName]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // Group T1 and T2
+    CPhysValRect physValRectGroupR1R2(*m_pDrawingScene);
+    physValRectGroupR1R2.setTopLeft(m_pPhysValRectElectricityTransistor1->topLeft());
+    physValRectGroupR1R2.setBottomRight(m_pPhysValRectElectricityTransistor2->bottomRight());
+    QPointF ptPosGroupR1R2 = physValRectGroupR1R2.center().toQPointF(Units.Length.px);
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
+    // T1
+    m_ptPosElectricityTransistor1 = QPointF(-100.0, 0.0);
+    QPointF ptCenterTransistor1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    m_pPhysValRectElectricityTransistor1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterTransistor1));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityTransistor1,
+        m_ptPosElectricityTransistor1, *m_pPhysValRectElectricityTransistor1,
+        false, iResultValuesPrecision));
+    // T2
+    m_ptPosElectricityTransistor2 = QPointF(100.0, 0.0);
+    QPointF ptCenterTransistor2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    m_pPhysValRectElectricityTransistor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterTransistor2));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityTransistor2,
+        m_ptPosElectricityTransistor2, *m_pPhysValRectElectricityTransistor2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Ungroup R1 and R2
+    //------------------
+
+    strObjName = "DrawingScene";
+    strMethod = "ungroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSelectAndUngroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys[strObjName] = pIdxTree->buildKeyInTreeStr(strEntryType, strObjName);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityTransistor1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityTransistor2);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("P0", ptPosGroupR1R2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    m_hshGraphObjNameToKeys.remove(strObjName);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityTransistor2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // T1
+    m_ptPosElectricityTransistor1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityTransistor1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityTransistor1, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityTransistor1,
+        m_ptPosElectricityTransistor1, *m_pPhysValRectElectricityTransistor1,
+        false, iResultValuesPrecision));
+    // T2
+    m_ptPosElectricityTransistor2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityTransistor2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityTransistor2, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityTransistor2,
+        m_ptPosElectricityTransistor2, *m_pPhysValRectElectricityTransistor2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: T1.P2 -> T2.P1
+    //--------------------------------
+
+    strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
+    strObjName = "DrawingScene";
+    strMethod = "drawGraphObj";
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameConnectionLineT1P2T2P1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    QPointF ptScenePosCnctPtT1P2 = m_pPhysValRectElectricityTransistor1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtT2P1 = m_pPhysValRectElectricityTransistor2->leftCenter().toQPointF(Units.Length.px);
+    QLineF lineT1P2T2P1(ptScenePosCnctPtT1P2, ptScenePosCnctPtT2P1);
+    m_polygonConnectionLineT1P2T2P1 = QPolygonF({
+        { ptScenePosCnctPtT1P2 - lineT1P2T2P1.center() },
+        { ptScenePosCnctPtT2P1 - lineT1P2T2P1.center() },
+        });
+    *m_pPhysValPolygonConnectionLineT1P2T2P1 = CPhysValPolygon(*m_pDrawingScene, {
+        {m_pPhysValRectElectricityTransistor1->rightCenter()},
+        {m_pPhysValRectElectricityTransistor2->leftCenter()},
+        });
+    // We need a start position, from which we move to the first connection point.
+    // The we add the position of the two connection points.
+    // If more than 3 points are defined, the points from index 2 to the penultimate
+    // index are additional polygon points.
+    ptMousePos1 = m_pPhysValRectElectricityTransistor1->rightCenter().toQPointF(Units.Length.px).toPoint();
+    ptMousePos1.setX(ptMousePos1.x() + 20);
+    ptMousePos1.setY(ptMousePos1.y() - 20);
+    QPolygon points({
+        ptMousePos1,
+        m_pPhysValRectElectricityTransistor1->rightCenter().toQPointF(Units.Length.px).toPoint(),
+        m_pPhysValRectElectricityTransistor2->leftCenter().toQPointF(Units.Length.px).toPoint(),
+        });
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Points", points);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForConnectionLine(
+        strObjName, "P2", "P1",
+        m_polygonConnectionLineT1P2T2P1, *m_pPhysValPolygonConnectionLineT1P2T2P1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: T1.P2 -> T2.P1: setLineStyle(Color, SolidLine)
+    //--------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineStyle, blue, Solid}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setPenColor"},
+        {"PenColor", "blue"}
+        });
+    pTestStep->addDataRow({
+        {"Method", "setLineStyle"},
+        {"LineStyle", CEnumLineStyle(ELineStyle::SolidLine).toString()}
+        });
+
+    // Connection Line: T1.P2 -> T2.P1: setLineEndStyle(EndPoint, Arrow)
+    //----------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineEndPoint, Arrow}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setLineEndStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"LineEndStyle", CEnumLineEndStyle(ELineEndStyle::ArrowHead).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadBaseLineType"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadBaseLineType", CEnumArrowHeadBaseLineType(EArrowHeadBaseLineType::Normal).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadFillStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadFillStyle", CEnumArrowHeadFillStyle(EArrowHeadFillStyle::SolidPattern).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadWidth"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadLength"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
+        });
 }
 
 //------------------------------------------------------------------------------
@@ -1135,4 +2255,284 @@ void CTest::createTestGroupDrawPluginElectricityShapesVoltageSources(
 
     initInstCounts();
     initObjectCoors();
+
+    // V1
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityVoltageSource1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityVoltageSource1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityVoltageSource1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityVoltageSource1->setSize(CGraphObjVoltageSource::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityVoltageSource1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityVoltageSource1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityVoltageSource1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityVoltageSource1, *m_pPhysValRectElectricityVoltageSource1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // V2
+    //-----
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameElectricityVoltageSource2;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameElectricityVoltageSource2;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosElectricityVoltageSource2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityVoltageSource2->setSize(CGraphObjVoltageSource::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityVoltageSource2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityVoltageSource2, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosElectricityVoltageSource2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, m_ptPosElectricityVoltageSource2, *m_pPhysValRectElectricityVoltageSource2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Group V1 and V2
+    //----------------
+
+    QString strGroupName = "Group-V1V2";
+    strObjName = "DrawingScene";
+    strMethod = "createGroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjGroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityVoltageSource1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, strObjName, c_strGraphObjNameElectricityVoltageSource2);
+    ptMousePos1 = m_pPhysValRectElectricityVoltageSource1->topLeft().toQPointF(Units.Length.px).toPoint() - QPoint(10, 10);
+    ptMousePos2 = m_pPhysValRectElectricityVoltageSource2->bottomRight().toQPointF(Units.Length.px).toPoint() + QPoint(10, 10);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", ptMousePos1);
+    pTestStep->setConfigValue("P2", ptMousePos2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[strObjName]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // Group V1 and V2
+    CPhysValRect physValRectGroupR1R2(*m_pDrawingScene);
+    physValRectGroupR1R2.setTopLeft(m_pPhysValRectElectricityVoltageSource1->topLeft());
+    physValRectGroupR1R2.setBottomRight(m_pPhysValRectElectricityVoltageSource2->bottomRight());
+    QPointF ptPosGroupR1R2 = physValRectGroupR1R2.center().toQPointF(Units.Length.px);
+    strlstExpectedValues.append(resultValuesForGroup(
+        strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
+    // V1
+    m_ptPosElectricityVoltageSource1 = QPointF(-100.0, 0.0);
+    QPointF ptCenterVoltageSource1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    m_pPhysValRectElectricityVoltageSource1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterVoltageSource1));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityVoltageSource1,
+        m_ptPosElectricityVoltageSource1, *m_pPhysValRectElectricityVoltageSource1,
+        false, iResultValuesPrecision));
+    // V2
+    m_ptPosElectricityVoltageSource2 = QPointF(100.0, 0.0);
+    QPointF ptCenterVoltageSource2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    m_pPhysValRectElectricityVoltageSource2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterVoltageSource2));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityVoltageSource2,
+        m_ptPosElectricityVoltageSource2, *m_pPhysValRectElectricityVoltageSource2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Ungroup R1 and R2
+    //------------------
+
+    strObjName = "DrawingScene";
+    strMethod = "ungroup";
+    strMthArgs = strGroupName;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSelectAndUngroup(ZS::Test::CTestStep*)));
+    strObjName = strGroupName;
+    m_hshGraphObjNameToKeys[strObjName] = pIdxTree->buildKeyInTreeStr(strEntryType, strObjName);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource1] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityVoltageSource1);
+    m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource2] = pIdxTree->buildKeyInTreeStr(
+        strEntryType, c_strGraphObjNameElectricityVoltageSource2);
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeGroup));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("P0", ptPosGroupR1R2);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    m_hshGraphObjNameToKeys.remove(strObjName);
+    strlstGraphObjsKeyInTreeGetResultValues.clear();
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource1]);
+    strlstGraphObjsKeyInTreeGetResultValues.append(m_hshGraphObjNameToKeys[c_strGraphObjNameElectricityVoltageSource2]);
+    pTestStep->setConfigValue("GraphObjsKeyInTreeGetResultValues", strlstGraphObjsKeyInTreeGetResultValues);
+    strlstExpectedValues.clear();
+    // V1
+    m_ptPosElectricityVoltageSource1 = QPointF(200.0, 200.0);
+    m_pPhysValRectElectricityVoltageSource1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityVoltageSource1, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityVoltageSource1,
+        m_ptPosElectricityVoltageSource1, *m_pPhysValRectElectricityVoltageSource1,
+        false, iResultValuesPrecision));
+    // V2
+    m_ptPosElectricityVoltageSource2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityVoltageSource2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityVoltageSource2, Units.Length.px));
+    strlstExpectedValues.append(resultValuesForGroup(
+        c_strGraphObjNameElectricityVoltageSource2,
+        m_ptPosElectricityVoltageSource2, *m_pPhysValRectElectricityVoltageSource2,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: V1.P2 -> V2.P1
+    //--------------------------------
+
+    strGraphObjType = graphObjType2Str(EGraphObjTypeConnectionLine);
+    strObjName = "DrawingScene";
+    strMethod = "drawGraphObj";
+    strMthArgs = c_strGraphObjNameConnectionLineR1P2R2P1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameConnectionLineV1P2V2P1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    QPointF ptScenePosCnctPtV1P2 = m_pPhysValRectElectricityVoltageSource1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtV2P1 = m_pPhysValRectElectricityVoltageSource2->leftCenter().toQPointF(Units.Length.px);
+    QLineF lineV1P2V2P1(ptScenePosCnctPtV1P2, ptScenePosCnctPtV2P1);
+    m_polygonConnectionLineV1P2V2P1 = QPolygonF({
+        { ptScenePosCnctPtV1P2 - lineV1P2V2P1.center() },
+        { ptScenePosCnctPtV2P1 - lineV1P2V2P1.center() },
+        });
+    *m_pPhysValPolygonConnectionLineV1P2V2P1 = CPhysValPolygon(*m_pDrawingScene, {
+        {m_pPhysValRectElectricityVoltageSource1->rightCenter()},
+        {m_pPhysValRectElectricityVoltageSource2->leftCenter()},
+        });
+    // We need a start position, from which we move to the first connection point.
+    // The we add the position of the two connection points.
+    // If more than 3 points are defined, the points from index 2 to the penultimate
+    // index are additional polygon points.
+    ptMousePos1 = m_pPhysValRectElectricityVoltageSource1->rightCenter().toQPointF(Units.Length.px).toPoint();
+    ptMousePos1.setX(ptMousePos1.x() + 20);
+    ptMousePos1.setY(ptMousePos1.y() - 20);
+    QPolygon points({
+        ptMousePos1,
+        m_pPhysValRectElectricityVoltageSource1->rightCenter().toQPointF(Units.Length.px).toPoint(),
+        m_pPhysValRectElectricityVoltageSource2->leftCenter().toQPointF(Units.Length.px).toPoint(),
+        });
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("Points", points);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForConnectionLine(
+        strObjName, "P2", "P1",
+        m_polygonConnectionLineV1P2V2P1, *m_pPhysValPolygonConnectionLineV1P2V2P1,
+        false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
+
+    // Connection Line: V1.P2 -> V2.P1: setLineStyle(Color, SolidLine)
+    //--------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineStyle, blue, Solid}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setPenColor"},
+        {"PenColor", "blue"}
+        });
+    pTestStep->addDataRow({
+        {"Method", "setLineStyle"},
+        {"LineStyle", CEnumLineStyle(ELineStyle::SolidLine).toString()}
+        });
+
+    // Connection Line: V1.P2 -> V2.P1: setLineEndStyle(EndPoint, Arrow)
+    //----------------------------------------------------------------------
+
+    strMethod = "setDrawSettings";
+    strMthArgs = "{LineEndPoint, Arrow}";
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpShapes,
+        /* szDoTestStepFct */ SLOT(doTestStepSetDrawSettings(ZS::Test::CTestStep*)));
+    pTestStep->setConfigValue("GraphObjType", graphObjType2Str(EGraphObjTypeConnectionLine));
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("GraphObjKeyInTree", m_hshGraphObjNameToKeys[strObjName]);
+    pTestStep->setConfigValue("ImmediatelyApplySettings", false);
+    strlstExpectedValues.clear();
+    pTestStep->setExpectedValues(strlstExpectedValues);
+    pTestStep->addDataRow({
+        {"Method", "setLineEndStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"LineEndStyle", CEnumLineEndStyle(ELineEndStyle::ArrowHead).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadBaseLineType"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadBaseLineType", CEnumArrowHeadBaseLineType(EArrowHeadBaseLineType::Normal).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadFillStyle"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadFillStyle", CEnumArrowHeadFillStyle(EArrowHeadFillStyle::SolidPattern).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadWidth"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadWidth", CEnumArrowHeadWidth(EArrowHeadWidth::Thin).toString()},
+        });
+    pTestStep->addDataRow({
+        {"Method", "setArrowHeadLength"},
+        {"LinePoint", CEnumLinePoint(ELinePoint::End).toString()},
+        {"ArrowHeadLength", CEnumArrowHeadLength(EArrowHeadLength::Medium).toString()},
+        });
 }

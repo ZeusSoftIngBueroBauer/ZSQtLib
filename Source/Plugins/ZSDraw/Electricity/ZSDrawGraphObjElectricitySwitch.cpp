@@ -24,35 +24,15 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtGui/QBitmap>
-#include <QtGui/qevent.h>
-#include <QtGui/QPainter>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsSceneEvent>
-#include <QtGui/QStyleOption>
-#else
-#include <QtWidgets/QGraphicsSceneEvent>
-#include <QtWidgets/QStyleOption>
-#endif
-
 #include "Electricity/ZSDrawGraphObjElectricitySwitch.h"
 #include "Electricity/ZSDrawWdgtFormatGraphObjsElectricitySwitch.h"
 
-#include "ZSDraw/Common/ZSDrawAux.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
-#include "ZSSys/ZSSysEnumEntry.h"
-#include "ZSSys/ZSSysErrCode.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysMath.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
@@ -69,12 +49,6 @@ using namespace ZS::PhysVal;
 /*******************************************************************************
 class CGraphObjSwitch : public CGraphObjElectricity
 *******************************************************************************/
-
-/*==============================================================================
-public: // type definitions and constants
-==============================================================================*/
-
-const QSize CGraphObjSwitch::c_sizInitial(24.0, 10.0);
 
 /* EState
 ==============================================================================*/
@@ -174,7 +148,8 @@ CGraphObjSwitch::CGraphObjSwitch(
     // takes effect on the result. Usually the size should be adjusted before
     // the positions to get relative adjustments working as expected.
 
-    QRectF rctBounding( QPointF(0.0,0.0), c_sizInitial );
+    CPhysValSize physValSizeGroup = initialSize(m_pDrawingScene);
+    QRectF rctBounding(QPointF(0.0, 0.0), physValSizeGroup.toQSizeF());
     double fCnctPtWidth = 5.0;
     QRectF rctCnctPt1( rctBounding.left(), rctBounding.bottom()-fCnctPtWidth, fCnctPtWidth, fCnctPtWidth );
     QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.bottom()-fCnctPtWidth, fCnctPtWidth, fCnctPtWidth );

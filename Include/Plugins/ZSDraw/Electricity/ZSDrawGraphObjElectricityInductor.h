@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_GraphObjElectricityInductor_h
 
 #include "ZSDrawGraphObjElectricity.h"
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 
 namespace ZS::Draw
 {
@@ -39,21 +40,30 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjInductor : public CGraphObjElectricity
 /*
-CnctPt1        Body       CnctPt2
+    CnctPt1        Body       CnctPt2
+                  |       |
+                 | |     | |
+       X----|   |   |   |   |----X
+             | |     | |
               |       |
-+--+         | |     | |     +--+
-|  |----|   |   |   |   |----|  |  <-- Line and Body as Polyline
-+--+     | |     | |         +--+
-          |       |
 *******************************************************************************/
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjInductor"; }
 public: // type definitions and constants
-    static const QSize c_sizInitial;
+    static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
+        CPhysValSize physValSize(*i_pDrawingScene);
+        if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+        }
+        else {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+        }
+        return physValSize;
+    }
 public: // ctors and dtor
     CGraphObjInductor(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjInductor();
