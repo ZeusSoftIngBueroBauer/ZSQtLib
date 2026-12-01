@@ -41,12 +41,12 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjVoltageSource : public CGraphObjElectricity
 /*
-    CnctPt1  Body   CnctPt2
-              +-+
-            +     +
-       X---+ -   + +---X
-            +     +
-              +-+
+                  Body
+                   ---
+           Wire1 /     \ Wire2
+    CnctPt1 X---+ -   + |---X CnctPt2
+                 \     /
+                   ---
 *******************************************************************************/
 {
 public: // class methods
@@ -57,12 +57,12 @@ public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(36.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(16.0, Units.Length.px));
         }
         else {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(7.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(3.0, Units.Length.mm));
         }
         return physValSize;
     }
@@ -82,8 +82,6 @@ public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj
     virtual void onDrawSettingsChanged(const CDrawSettings& i_drawSettingsOld) override;
-protected: // overridables of base class CGraphObj
-    //virtual void updateToolTip() override;
 public: // class members
     /*!< Needed to set an initial unique name when creating a new instance.
          Incremented by the ctor but not decremented by the dtor.
@@ -91,13 +89,14 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjLine* m_pLinCnct = nullptr;
-    CGraphObjEllipse* m_pEllBody = nullptr;
-    CGraphObjLine* m_pLinSignMinus = nullptr;
-    CGraphObjLine* m_pLinSignPlusHor = nullptr;
-    CGraphObjLine* m_pLinSignPlusVer = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
+    CGraphObjEllipse* m_pGraphObjEllipseBody = nullptr;
+    CGraphObjLine* m_pGraphObjLineSignMinus = nullptr;
+    CGraphObjLine* m_pGraphObjLineSignPlusHorizontal = nullptr;
+    CGraphObjLine* m_pGraphObjLineSignPlusVertical = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire1 = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire2 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
     double m_fVoltage_V = 1.0;
 
 }; // class CGraphObjVoltageSource

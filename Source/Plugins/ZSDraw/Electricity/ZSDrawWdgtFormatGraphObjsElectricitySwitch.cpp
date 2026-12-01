@@ -138,8 +138,8 @@ CWdgtFormatGraphObjsSwitch::CWdgtFormatGraphObjsSwitch(
     m_pLblState->setFixedWidth(cxLblWidth);
     m_pLytState->addWidget(m_pLblState);
     m_pCmbState = new QComboBox();
-    m_pCmbState->addItem( CGraphObjSwitch::State2Str(CGraphObjSwitch::EStateOpened), CGraphObjSwitch::EStateOpened );
-    m_pCmbState->addItem( CGraphObjSwitch::State2Str(CGraphObjSwitch::EStateClosed), CGraphObjSwitch::EStateClosed );
+    m_pCmbState->addItem(CGraphObjSwitch::state2Str(CGraphObjSwitch::EStateOpened), CGraphObjSwitch::EStateOpened);
+    m_pCmbState->addItem(CGraphObjSwitch::state2Str(CGraphObjSwitch::EStateClosed), CGraphObjSwitch::EStateClosed);
     idxCmb = m_pCmbState->findData(pGraphObjSwitch->getState());
     m_pCmbState->setCurrentIndex(idxCmb);
     m_pLytState->addWidget(m_pCmbState);

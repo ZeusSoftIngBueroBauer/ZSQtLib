@@ -56,11 +56,11 @@ public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(42.0, Units.Length.px));
             physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
         }
         else {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(8.0, Units.Length.mm));
             physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
         }
         return physValSize;

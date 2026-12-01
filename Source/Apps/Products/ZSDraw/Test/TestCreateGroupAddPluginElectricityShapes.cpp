@@ -82,9 +82,6 @@ void CTest::createTestGroupAddPluginElectricityShapes(ZS::Test::CTestStepGroup* 
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Electricity",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
-#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
-    createTestGroupAddPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
-#endif
 #if TEST_PLUGINS_ELECTRICITY_CAPACITORS == 1
     createTestGroupAddPluginElectricityShapesCapacitors(pGrpAddPluginElectricityShapes);
 #endif
@@ -94,9 +91,9 @@ void CTest::createTestGroupAddPluginElectricityShapes(ZS::Test::CTestStepGroup* 
 #if TEST_PLUGINS_ELECTRICITY_INDUCTORS == 1
     createTestGroupAddPluginElectricityShapesInductors(pGrpAddPluginElectricityShapes);
 #endif
-//#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
-//    createTestGroupAddPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
-//#endif
+#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
+    createTestGroupAddPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
+#endif
 #if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
     createTestGroupAddPluginElectricityShapesSwitches(pGrpAddPluginElectricityShapes);
 #endif
@@ -557,7 +554,7 @@ void CTest::createTestGroupAddPluginElectricityShapesResistors(
     strMthArgs = c_strGraphObjNameElectricityResistor1;
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " " + strGraphObjType + "s",
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
         /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
         /* pGrpParent      */ pGrpShapes,
         /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));

@@ -1658,6 +1658,62 @@ CPhysValPoint CGraphObjGroup::getBottomLeft(const CUnit& i_unit) const
     return getRect(i_unit).bottomLeft();
 }
 
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getTopCenter() const
+//------------------------------------------------------------------------------
+{
+    return getRect().topCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getTopCenter(const CUnit& i_unit) const
+//------------------------------------------------------------------------------
+{
+    return getRect(i_unit).topCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getRightCenter() const
+//------------------------------------------------------------------------------
+{
+    return getRect().rightCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getRightCenter(const CUnit& i_unit) const
+//------------------------------------------------------------------------------
+{
+    return getRect(i_unit).rightCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getBottomCenter() const
+//------------------------------------------------------------------------------
+{
+    return getRect().bottomCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getBottomCenter(const CUnit& i_unit) const
+//------------------------------------------------------------------------------
+{
+    return getRect(i_unit).bottomCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getLeftCenter() const
+//------------------------------------------------------------------------------
+{
+    return getRect().leftCenter();
+}
+
+//------------------------------------------------------------------------------
+CPhysValPoint CGraphObjGroup::getLeftCenter(const CUnit& i_unit) const
+//------------------------------------------------------------------------------
+{
+    return getRect(i_unit).leftCenter();
+}
+
 /*==============================================================================
 public: // must overridables of base class CGraphObj
 ==============================================================================*/

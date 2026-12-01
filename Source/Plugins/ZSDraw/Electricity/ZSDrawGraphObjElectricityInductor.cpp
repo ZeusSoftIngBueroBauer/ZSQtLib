@@ -100,17 +100,36 @@ CGraphObjInductor::CGraphObjInductor(
     }
 
     /*
-    CnctPt1        Body       CnctPt2
-                  |       |
-    +--+         | |     | |     +--+
-    |  |----|   |   |   |   |----|  |  <-- Line and Body as Polyline
-    +--+     | |     | |         +--+
-              |       |
-    */
+                     Body
+                       |       |
+                      | |     | |
+    CnctPt1 X----|   |   |   |   |----X CnctPt2
+                  | |     | |
+                   |       |
 
-    // Please note that before adding graphic items to groups they must have
-    // been added to the drawing scene. Otherwise their coordinates will not
-    // be mapped correctly to the new parent.
+       Within the group the top border coordinates of child rectangles have
+       either lower or higher values depending on the YAxis scale orientation.
+
+       E.g. Initial Group Size: {60 * 20} px
+            YAxisScale Group:   {Min: 0.0, Max: 40.0} mm, Resolution: 1 px = 2 mm
+            ChildRect:          Pos (100, 20)
+            Pos in px:          50, 50
+
+             TopDown                             BottomUp
+             px   mm |                           px   mm |
+              0    0 |                            0   40 |
+                     |                                   |
+              4    4 |                            4   32 |
+                     |                                   |
+              8    8 +----------------+           8   24 +----------------+
+                     |                |                  |                |
+             12   12 |      Pos       |          12   16 |      Pos       |
+                     |                |                  |                |
+             16   16 +----------------+          16    8 +----------------+
+                     |                                   |
+             20   20 |                           20    0 |
+    */
+    bool bYAxisScaleTopDown = i_pDrawingScene->drawingSize().yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown;
 
     // Before adding the items to the drawing scene they will be created in their
     // own coordinate system starting at (0.0/0.0). After adding the items to the
@@ -118,135 +137,91 @@ CGraphObjInductor::CGraphObjInductor(
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
 
-    // The alignments will be adjusted in the order they are added. The order
-    // takes effect on the result. Usually the size should be adjusted before
-    // the positions to get relative adjustments working as expected.
-
     CPhysValSize physValSizeGroup = initialSize(m_pDrawingScene);
-    QRectF rctBounding(QPointF(0.0, 0.0), physValSizeGroup.toQSizeF());
-    double fCnctPtWidth = 5.0;
-    double fBodyWidth = 18.0;
-    QRectF rctBody( rctBounding.center().x()-fBodyWidth/2.0, rctBounding.top(), fBodyWidth, rctBounding.height() );
-    QRectF rctCnctPt1( rctBounding.left(), rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
-    QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.center().y()-fCnctPtWidth/2.0, fCnctPtWidth, fCnctPtWidth );
+    QPointF ptGroupTopLeft(0.0, bYAxisScaleTopDown ? 0.0 : physValSizeGroup.height().getVal());
+    CPhysValPoint physValPointGroupTopLeft(*m_pDrawingScene, ptGroupTopLeft);
+    CPhysValRect physValRectGroup(physValPointGroupTopLeft, physValSizeGroup);
+    CPhysValPoint physValPointGroupCenter = physValRectGroup.center();
 
-    //SGraphObjAlignment alignment;
-    CDrawSettings      drawSettings = m_drawSettings;
+    // The group will be added to the drawing scene at position (0, 0) right after creating the group.
+    // By adding child objects to the group the group will map the shape point coordinates of the child
+    // to the group coordinates and will try to resize the group so that the newly added object fits into
+    // the group. In order for the group to map the coordinates of the new child object, the group must
+    // already have gotten its final size.
+    setRect(physValRectGroup);
+
+    m_pDrawingScene->addGraphObj(this);
 
     // Draw settings for group item
-    //-----------------------------
+    m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
-    ////m_drawSettings.setAttributesAreUsed(true, EDrawAttributePenMin, EDrawAttributePenCount);
-    ////m_drawSettings.setAttributesAreUsed(true, EDrawAttributeLineStyleMin, EDrawAttributeLineStyleCount);
+    CObjFactory* pObjFactoryPolyline =
+        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypePolyline);
+    CObjFactory* pObjFactoryLine =
+        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
-    m_drawSettings.setPenColor(Qt::black);
-    m_drawSettings.setPenWidth(1);
-    m_drawSettings.setLineStyle(ELineStyle::SolidLine);
+    CPhysValRect physValRectBody = physValRectGroup;
+    physValRectBody.setWidth(physValRectGroup.width().getVal() / 2.0);
+    physValRectBody.setCenter(physValPointGroupCenter);
+    QRectF rctBody = physValRectBody.toQRectF();
 
-    // Draw settings for elements
-    //---------------------------
+    QPolygonF polygonBody;
+    double fyTop = physValRectBody.topCenter().y().getVal();
+    double fyCenter = physValRectBody.center().y().getVal();
+    double fyBottom = physValRectBody.bottomCenter().y().getVal();
+    double fxLeft = physValRectBody.leftCenter().x().getVal();
+    double fxRight = physValRectBody.rightCenter().x().getVal();
+    double fx = fxLeft;
+    double fy = fyCenter;
+    double fdx = (fxRight - fxLeft) / 10.0;
+    polygonBody.append(QPointF(fx, fy));
+    for (int idxPt = 0; idxPt < 200; idxPt++) {
+        fx += fdx;
+        if ((fx + fdx) >= fxRight) {
+            break;
+        }
+        if (idxPt % 2 == 0) {
+            fy = fyTop;
+        }
+        else {
+            fy = fyBottom;
+        }
+        polygonBody.append(QPointF(fx, fy));
+    }
+    fx = fxRight;
+    fy = fyCenter;
+    polygonBody.append(QPointF(fx, fy));
 
-    CDrawSettings drawSettingsLine(EGraphObjTypeLine);
+    m_pGraphObjPolygonBody = dynamic_cast<CGraphObjPolygon*>(pObjFactoryPolyline->createGraphObj(m_pDrawingScene));
+    m_pGraphObjPolygonBody->setName("Body");
+    m_pDrawingScene->addGraphObj(m_pGraphObjPolygonBody, this);
+    m_pGraphObjPolygonBody->setPolygon(CPhysValPolygon(*m_pDrawingScene, polygonBody));
 
-    //drawSettingsLine.setAttributesAreUsed( false, EDrawAttributeLineRecordTypeMin, EDrawAttributeLineRecordTypeCount );
-    //drawSettingsLine.setAttributesAreUsed( false, EDrawAttributeLineEndStyleMin, EDrawAttributeLineEndStyleCount );
+    m_pGraphObjLineWire1 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLineWire1->setName("WireP1");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineWire1, this);
+    m_pGraphObjLineWire1->setLine(CPhysValLine(physValRectGroup.leftCenter(), physValRectBody.leftCenter()));
 
-    CDrawSettings drawSettingsCnctPt(EGraphObjTypeConnectionPoint);
+    m_pGraphObjLineWire2 = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pGraphObjLineWire2->setName("WireP2");
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineWire2, this);
+    m_pGraphObjLineWire2->setLine(CPhysValLine(physValRectGroup.rightCenter(), physValRectBody.rightCenter()));
 
-#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-    // Connection Line and Body
-    //-------------------------
+    QString strGraphObjNameCnctPt1 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::LeftCenter);
+    m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);
+    m_pGraphObjCnctPt1->setName("P1");
+    m_pGraphObjCnctPt1->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
 
-    QPolygonF plgBody;
-
-    plgBody.append( QPointF(0.0,rctBounding.center().y()) );
-    plgBody.append( QPointF(rctBody.left(),rctBounding.center().y()) );
-    plgBody.append( QPointF(rctBody.left()+1.0*rctBody.width()/8.0,rctBounding.bottom()) );
-    plgBody.append( QPointF(rctBody.left()+3.0*rctBody.width()/8.0,rctBounding.top()) );
-    plgBody.append( QPointF(rctBody.left()+5.0*rctBody.width()/8.0,rctBounding.bottom()) );
-    plgBody.append( QPointF(rctBody.left()+7.0*rctBody.width()/8.0,rctBounding.top()) );
-    plgBody.append( QPointF(rctBody.right(),rctBounding.center().y()) );
-    plgBody.append( QPointF(rctBounding.right(),rctBounding.center().y()) );
-
-    m_pLinBody = new CGraphObjPolygon(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsLine,
-        /* strObjName    */ "CnctLine" );
-
-    m_pLinBody->setPolygon(plgBody);
-    m_pDrawingScene->addGraphObj(m_pLinBody);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pLinBody);
-    m_pLinBody->setPos( QPointF(0.0,0.0) );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pLinBody);
-
-    // Connection Point 1
-    //-------------------
-
-    m_pCnctPt1 = new CGraphObjConnectionPoint(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsCnctPt,
-        /* strObjName    */ "CnctPt1" );
-
-    m_pCnctPt1->setWidth(fCnctPtWidth);
-    m_pCnctPt1->setInnerCircleWidthInPx(fCnctPtWidth);
-    m_pCnctPt1->setRect( 0.0, 0.0, rctCnctPt1.width(), rctCnctPt1.height() );
-    m_pCnctPt1->setFixedSize( QSize(fCnctPtWidth,fCnctPtWidth) );
-    m_pDrawingScene->addGraphObj(m_pCnctPt1);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pCnctPt1);
-    m_pCnctPt1->setPos( rctCnctPt1.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pCnctPt1);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Left, EAlignmentRef::Left, true, 0.0 );
-    m_pCnctPt1->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    m_pCnctPt1->addAlignment(alignment);
-
-    // Connection Point 2
-    //-------------------
-
-    m_pCnctPt2 = new CGraphObjConnectionPoint(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsCnctPt,
-        /* strObjName    */ "CnctPt2" );
-
-    m_pCnctPt2->setWidth(fCnctPtWidth);
-    m_pCnctPt2->setInnerCircleWidthInPx(fCnctPtWidth);
-    m_pCnctPt2->setRect( 0.0, 0.0, rctCnctPt2.width(), rctCnctPt2.height() );
-    m_pCnctPt2->setFixedSize( QSize(fCnctPtWidth,fCnctPtWidth) );
-    m_pDrawingScene->addGraphObj(m_pCnctPt2);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pCnctPt2);
-    m_pCnctPt2->setPos( rctCnctPt2.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pCnctPt2);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Right, EAlignmentRef::Right, true, 0.0 );
-    m_pCnctPt2->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::VCenter, EAlignmentRef::VCenter, true, 0.0 );
-    m_pCnctPt2->addAlignment(alignment);
-
-    // Update group coordinates
-    //-------------------------
-
-    m_rctCurr = rctBounding;
-
-    m_ptRotOriginCurr = m_rctCurr.center();
-
-    #pragma message(__TODO__"The methods onGraphObjCreationFinished and acceptCurrentAsOriginalCoors should become protected and it should not be necessary to explicitly call them")
-    acceptCurrentAsOriginalCoors();
-#endif
-
-    //updateToolTip();
-
-} // ctor
+    QString strGraphObjNameCnctPt2 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::RightCenter);
+    m_pGraphObjCnctPt2 = getConnectionPoint(strGraphObjNameCnctPt2);
+    m_pGraphObjCnctPt2->setName("P2");
+    m_pGraphObjCnctPt2->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
+}
 
 //------------------------------------------------------------------------------
 CGraphObjInductor::~CGraphObjInductor()
 //------------------------------------------------------------------------------
 {
-    m_bDtorInProgress = true;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -254,13 +229,9 @@ CGraphObjInductor::~CGraphObjInductor()
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
 
+    m_bDtorInProgress = true;
     emit_aboutToBeDestroyed();
-
-    m_pLinBody = nullptr;
-    m_pCnctPt1 = nullptr;
-    m_pCnctPt2 = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -270,27 +241,22 @@ public: // instance methods
 void CGraphObjInductor::setInductance( double i_fInductance_H )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strAddTrcInfo = "Inductance:" + QString::number(i_fInductance_H) + " H";
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Inductance:" + QString::number(i_fInductance_H) + " H";
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "setInductance",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( m_fInductance_H != i_fInductance_H )
-    {
+    if (m_fInductance_H != i_fInductance_H) {
         m_fInductance_H = i_fInductance_H;
-
         //setDescription( QString::number(m_fInductance_H) + " H" );
     }
-} // setInductance
+}
 
 /*==============================================================================
 public: // instance methods
@@ -325,24 +291,16 @@ public: // must overridables of base class CGraphObj
 CGraphObj* CGraphObjInductor::clone()
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal))
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "clone",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ "");
 
     CGraphObjInductor* pGraphObj = nullptr;
-
     return pGraphObj;
-
-} // clone
+}
 
 /*==============================================================================
 public: // overridables of base class CGraphObj
@@ -354,20 +312,15 @@ void CGraphObjInductor::openFormatGraphObjsDialog()
 {
     CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene,this);
 
-    QIcon   icon;
+    QIcon icon;
     QPixmap pxm(":/ZS/Draw/Electricity/Inductor16x16.bmp");
-
     pxm.setMask(pxm.createHeuristicMask());
     icon.addPixmap(pxm);
 
     CWdgtFormatGraphObjsInductor* pWdgt = new CWdgtFormatGraphObjsInductor(m_pDrawingScene,this);
-
     pDlgFormatGraphObjs->addWidget( icon, "Inductor", pWdgt );
-
     pDlgFormatGraphObjs->setCurrentWidget("Inductor");
-
     pDlgFormatGraphObjs->exec();
-
     delete pDlgFormatGraphObjs;
     pDlgFormatGraphObjs = nullptr;
 }
@@ -390,74 +343,4 @@ void CGraphObjInductor::onDrawSettingsChanged(const CDrawSettings& i_drawSetting
         /* strObjName   */ m_strName,
         /* strMethod    */ "onDrawSettingsChanged",
         /* strAddInfo   */ strMthInArgs );
-
-    CDrawSettings drawSettingsLine = m_pLinBody->drawSettings();
-
-    drawSettingsLine.setPenColor(m_drawSettings.penColor());
-    drawSettingsLine.setPenWidth(m_drawSettings.penWidth());
-    drawSettingsLine.setLineStyle(m_drawSettings.lineStyle());
-
-    m_pLinBody->setDrawSettings(drawSettingsLine);
-
-    //CDrawSettings drawSettingsCnctPt = m_pCnctPt1->drawSettings();
-
-    //drawSettingsCnctPt.setPenColor(m_drawSettings.penColor());
-    //drawSettingsCnctPt.setPenWidth(m_drawSettings.penWidth());
-    //drawSettingsCnctPt.setLineStyle(m_drawSettings.lineStyle());
-    //drawSettingsCnctPt.setFillColor(m_drawSettings.fillColor()); keep black
-    //drawSettingsCnctPt.setFillStyle(m_drawSettings.fillStyle()); keep SolidPattern
-
-    //m_pCnctPt1->setDrawSettings(drawSettingsCnctPt);
-    //m_pCnctPt2->setDrawSettings(drawSettingsCnctPt);
-
-} // onDrawSettingsChanged
-
-/*==============================================================================
-protected: // overridables of base class CGraphObj
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CGraphObjInductor::updateToolTip()
-////------------------------------------------------------------------------------
-//{
-//    QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(this);
-//
-//    if( pGraphicsItem != nullptr )
-//    {
-//        QString strNodeSeparator = CDrawingScene::getGraphObjNameNodeSeparator();
-//        QPointF ptPos;
-//
-//        m_strToolTip  = "ObjName:\t" + name();
-//        m_strToolTip += "\nObjId:\t\t" + keyInTree();
-//
-//        m_strToolTip += "Inductance:\t" + QString::number(m_fInductance_H) + " H";
-//
-//        // "scenePos" returns mapToScene(0,0). This is NOT equivalent to the
-//        // position of the item's top left corner before applying the rotation
-//        // transformation matrix but includes the transformation. What we want
-//        // (or what I want) is the position of the item before rotating the item
-//        // around the rotation origin point. In contrary it looks like "pos"
-//        // always returns the top left corner before rotating the object.
-//
-//        if( pGraphicsItem->parentItem() != nullptr )
-//        {
-//            ptPos = pGraphicsItem->pos();
-//            m_strToolTip += "\nPos:\t\t" + point2Str(ptPos);
-//        }
-//        else
-//        {
-//            ptPos = pGraphicsItem->pos(); // don't use "scenePos" here (see comment above)
-//            m_strToolTip += "\nPos:\t\t" + point2Str(ptPos);
-//        }
-//
-//#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-//        m_strToolTip += "\nSize:\t\t" + size2Str(getSize());
-//        m_strToolTip += "\nRotation:\t" + QString::number(m_fRotAngleCurr_deg,'f',1) + " " + ZS::System::Math::c_chSymbolDegree;
-//#endif
-//        m_strToolTip += "\nZValue:\t\t" + QString::number(pGraphicsItem->zValue());
-//
-//        pGraphicsItem->setToolTip(m_strToolTip);
-//
-//    } // if( pGraphicsItem != nullptr )
-//
-//} // updateToolTip
+}

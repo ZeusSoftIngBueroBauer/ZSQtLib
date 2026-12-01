@@ -55,32 +55,28 @@ class CGraphObjSwitch : public CGraphObjElectricity
 
 static const SEnumEntry s_arEnumStrSwitchStates[CGraphObjSwitch::EStateCount] =
 {
-    /*  0 */ SEnumEntry( CGraphObjSwitch::EStateOpened, "Opened" ),
-    /*  1 */ SEnumEntry( CGraphObjSwitch::EStateClosed, "Closed" )
+    SEnumEntry(CGraphObjSwitch::EStateOpened, "Opened"),
+    SEnumEntry(CGraphObjSwitch::EStateClosed, "Closed")
 };
 
 //------------------------------------------------------------------------------
-QString CGraphObjSwitch::State2Str( int i_state )
+QString CGraphObjSwitch::state2Str( int i_state )
 //------------------------------------------------------------------------------
 {
     return SEnumEntry::enumerator2Str( s_arEnumStrSwitchStates, _ZSArrLen(s_arEnumStrSwitchStates), i_state );
 }
 
 //------------------------------------------------------------------------------
-CGraphObjSwitch::EState CGraphObjSwitch::Str2State( const QString& i_str )
+CGraphObjSwitch::EState CGraphObjSwitch::str2State( const QString& i_str )
 //------------------------------------------------------------------------------
 {
     CGraphObjSwitch::EState state = CGraphObjSwitch::EStateUndefined;
-
     int iVal = SEnumEntry::str2Enumerator( s_arEnumStrSwitchStates, _ZSArrLen(s_arEnumStrSwitchStates), i_str );
-
-    if( iVal >= 0 && iVal < CGraphObjSwitch::EStateCount )
-    {
+    if (iVal >= 0 && iVal < CGraphObjSwitch::EStateCount) {
         state = static_cast<CGraphObjSwitch::EState>(iVal);
     }
     return state;
-
-} // Str2State
+}
 
 /*==============================================================================
 protected: // class members
@@ -95,13 +91,14 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CGraphObjSwitch::CGraphObjSwitch(
     CDrawingScene* i_pDrawingScene,
-    EState         i_state,
+    EState i_state,
     const QString& i_strObjName ) :
 //------------------------------------------------------------------------------
     CGraphObjElectricity(
         /* pDrawingScene */ i_pDrawingScene,
         /* strType       */ "Switch",
-        /* strObjName    */ i_strObjName.isEmpty() ? "S" + QString::number(s_iInstCount) : i_strObjName)
+        /* strObjName    */ i_strObjName.isEmpty() ? "S" + QString::number(s_iInstCount) : i_strObjName),
+    m_state(i_state)
 {
     // Just incremented by the ctor but not decremented by the dtor.
     // Used to create a unique name for newly created objects of this type.
@@ -133,15 +130,36 @@ CGraphObjSwitch::CGraphObjSwitch(
     }
 
     /*
-    CnctPt1 SwitchLine CnctPt2
-       +--+            +--+
-       |  +============+  |
-       +--+            +--+
-    */
+               Closed                          Open
+               LineSwitch                      LineSwitch
+                                                       ===
+                                                    ===
+                                                ===
+    CnctPt1 X============X CnctPt2   CnctPt1 X==          X CnctPt2
 
-    // Please note that before adding graphic items to groups they must have
-    // been added to the drawing scene. Otherwise their coordinates will not
-    // be mapped correctly to the new parent.
+       Within the group the top border coordinates of child rectangles have
+       either lower or higher values depending on the YAxis scale orientation.
+
+       E.g. Initial Group Size: {60 * 20} px
+            YAxisScale Group:   {Min: 0.0, Max: 40.0} mm, Resolution: 1 px = 2 mm
+            ChildRect:          Pos (100, 20)
+            Pos in px:          50, 50
+
+             TopDown                             BottomUp
+             px   mm |                           px   mm |
+              0    0 |                            0   40 |
+                     |                                   |
+              4    4 |                            4   32 |
+                     |                                   |
+              8    8 +----------------+           8   24 +----------------+
+                     |                |                  |                |
+             12   12 |      Pos       |          12   16 |      Pos       |
+                     |                |                  |                |
+             16   16 +----------------+          16    8 +----------------+
+                     |                                   |
+             20   20 |                           20    0 |
+    */
+    bool bYAxisScaleTopDown = i_pDrawingScene->drawingSize().yScaleAxisOrientation() == EYScaleAxisOrientation::TopDown;
 
     // Before adding the items to the drawing scene they will be created in their
     // own coordinate system starting at (0.0/0.0). After adding the items to the
@@ -149,146 +167,50 @@ CGraphObjSwitch::CGraphObjSwitch(
     // The group itself will be positioned by the caller of the ctor relative to
     // the caller's coordinate system.
 
-    // The alignments will be adjusted in the order they are added. The order
-    // takes effect on the result. Usually the size should be adjusted before
-    // the positions to get relative adjustments working as expected.
-
     CPhysValSize physValSizeGroup = initialSize(m_pDrawingScene);
-    QRectF rctBounding(QPointF(0.0, 0.0), physValSizeGroup.toQSizeF());
-    double fCnctPtWidth = 5.0;
-    QRectF rctCnctPt1( rctBounding.left(), rctBounding.bottom()-fCnctPtWidth, fCnctPtWidth, fCnctPtWidth );
-    QRectF rctCnctPt2( rctBounding.right()-fCnctPtWidth, rctBounding.bottom()-fCnctPtWidth, fCnctPtWidth, fCnctPtWidth );
+    QPointF ptGroupTopLeft(0.0, bYAxisScaleTopDown ? 0.0 : physValSizeGroup.height().getVal());
+    CPhysValPoint physValPointGroupTopLeft(*m_pDrawingScene, ptGroupTopLeft);
+    CPhysValRect physValRectGroup(physValPointGroupTopLeft, physValSizeGroup);
+    CPhysValPoint physValPointGroupCenter = physValRectGroup.center();
 
-    //SGraphObjAlignment alignment;
+    // The group will be added to the drawing scene at position (0, 0) right after creating the group.
+    // By adding child objects to the group the group will map the shape point coordinates of the child
+    // to the group coordinates and will try to resize the group so that the newly added object fits into
+    // the group. In order for the group to map the coordinates of the new child object, the group must
+    // already have gotten its final size.
+    setRect(physValRectGroup);
+
+    m_pDrawingScene->addGraphObj(this);
 
     // Draw settings for group item
-    //-----------------------------
+    m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
-    //m_drawSettings.setAttributesAreUsed( true, EDrawAttributePenMin, EDrawAttributePenCount );
-    ////m_drawSettings.setAttributesAreUsed( true, EDrawAttributeLineStyleMin, EDrawAttributeLineStyleCount );
+    CObjFactory* pObjFactoryLine =
+        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
-    m_drawSettings.setPenColor(Qt::black);
-    m_drawSettings.setPenWidth(1);
-    m_drawSettings.setLineStyle(ELineStyle::SolidLine);
+    CPhysValPoint physValPointLineStart(physValRectGroup.leftCenter());
+    CPhysValPoint physValPointLineEnd(
+        m_state == EStateOpened ? physValRectGroup.topRight() : physValRectGroup.rightCenter());
 
-    // Draw settings for elements
-    //---------------------------
+    m_pGraphObjLineSwitch = dynamic_cast<CGraphObjLine*>(pObjFactoryLine->createGraphObj(m_pDrawingScene));
+    m_pDrawingScene->addGraphObj(m_pGraphObjLineSwitch, this);
+    m_pGraphObjLineSwitch->setLine(CPhysValLine(physValPointLineStart, physValPointLineEnd));
 
-    CDrawSettings drawSettingsLine(EGraphObjTypeLine);
+    QString strGraphObjNameCnctPt1 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::LeftCenter);
+    m_pGraphObjCnctPt1 = getConnectionPoint(strGraphObjNameCnctPt1);
+    m_pGraphObjCnctPt1->setName("P1");
+    m_pGraphObjCnctPt1->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
 
-    //drawSettingsLine.setAttributesAreUsed( false, EDrawAttributeLineRecordTypeMin, EDrawAttributeLineRecordTypeCount );
-    //drawSettingsLine.setAttributesAreUsed( false, EDrawAttributeLineEndStyleMin, EDrawAttributeLineEndStyleCount );
-
-    CDrawSettings drawSettingsCnctPt(EGraphObjTypeConnectionPoint);
-
-#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-    // Connection Point 1
-    //-------------------
-
-    m_pCnctPt1 = new CGraphObjConnectionPoint(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsCnctPt,
-        /* strObjName    */ "CnctPt1" );
-
-    m_pCnctPt1->setWidth(fCnctPtWidth);
-    m_pCnctPt1->setInnerCircleWidthInPx(fCnctPtWidth);
-    m_pCnctPt1->setRect( 0.0, 0.0, rctCnctPt1.width(), rctCnctPt1.height() );
-    m_pCnctPt1->setFixedSize( QSize(fCnctPtWidth,fCnctPtWidth) );
-    m_pDrawingScene->addGraphObj(m_pCnctPt1);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pCnctPt1);
-    m_pCnctPt1->setPos( rctCnctPt1.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pCnctPt1);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Left, EAlignmentRef::Left, true, 0.0 );
-    m_pCnctPt1->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::Bottom, EAlignmentRef::Bottom, true, 0.0 );
-    m_pCnctPt1->addAlignment(alignment);
-
-    // Connection Point 2
-    //-------------------
-
-    m_pCnctPt2 = new CGraphObjConnectionPoint(
-        /* pDrawingScene */ m_pDrawingScene,
-        /* drawSettings  */ drawSettingsCnctPt,
-        /* strObjName    */ "CnctPt2" );
-
-    m_pCnctPt2->setWidth(fCnctPtWidth);
-    m_pCnctPt2->setInnerCircleWidthInPx(fCnctPtWidth);
-    m_pCnctPt2->setRect( 0.0, 0.0, rctCnctPt2.width(), rctCnctPt2.height() );
-    m_pCnctPt2->setFixedSize( QSize(fCnctPtWidth,fCnctPtWidth) );
-    m_pDrawingScene->addGraphObj(m_pCnctPt2);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pCnctPt2);
-    m_pCnctPt2->setPos( rctCnctPt2.topLeft() );
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pCnctPt2);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Right, EAlignmentRef::Right, true, 0.0 );
-    m_pCnctPt2->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::Bottom, EAlignmentRef::Bottom, true, 0.0 );
-    m_pCnctPt2->addAlignment(alignment);
-
-    // Switch Line
-    //----------------
-
-    QPointF ptSwitchLineStart( rctBounding.left()+fCnctPtWidth, rctBounding.bottom()-fCnctPtWidth/2.0 );
-    QPointF ptSwitchLineEnd( rctBounding.right()-fCnctPtWidth, rctBounding.bottom()-fCnctPtWidth/2.0 );
-    QLineF  lnSwitch( QPointF(0.0,0.0), QPointF(ptSwitchLineEnd.x()-ptSwitchLineStart.x(),ptSwitchLineEnd.y()-ptSwitchLineStart.y()) );
-
-    if( m_state == EStateOpened )
-    {
-        ptSwitchLineEnd.setY( rctBounding.top() );
-        lnSwitch.setP2( QPointF(ptSwitchLineEnd.x()-ptSwitchLineStart.x(),ptSwitchLineEnd.y()-ptSwitchLineStart.y()) );
-    }
-
-    m_pLinSwitch = new CGraphObjLine(
-        m_pDrawingScene, drawSettingsLine, "SwitchLine",
-        QPointF(0.0,0.0), QPointF(0.0,0.0));
-
-    m_pLinSwitch->setLine(lnSwitch);
-    m_pDrawingScene->addGraphObj(m_pLinSwitch);
-    m_pDrawingScene->onGraphObjCreationFinished(m_pLinSwitch);
-    m_pLinSwitch->setPos(ptSwitchLineStart);
-    throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-    //addGraphObj(m_pLinSwitch);
-
-    alignment = SGraphObjAlignment( EAlignmentRef::Left, EAlignmentRef::Left, true, ptSwitchLineStart.x() );
-    m_pLinSwitch->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::Right, EAlignmentRef::Right, true, ptSwitchLineEnd.x()-rctBounding.width() );
-    m_pLinSwitch->addAlignment(alignment);
-    alignment = SGraphObjAlignment( EAlignmentRef::Bottom, EAlignmentRef::Bottom, true, -fCnctPtWidth/2.0 );
-    m_pLinSwitch->addAlignment(alignment);
-
-    if( m_state == EStateOpened )
-    {
-        alignment = SGraphObjAlignment( EAlignmentRef::Top, EAlignmentRef::Top, true, 0.0 );
-        m_idxLinSwitchAlignmentTop = m_pLinSwitch->addAlignment(alignment);
-    }
-    else // if( m_state == EStateClosed )
-    {
-        alignment = SGraphObjAlignment( EAlignmentRef::Top, EAlignmentRef::Bottom, true, -fCnctPtWidth/2.0 );
-        m_idxLinSwitchAlignmentTop = m_pLinSwitch->addAlignment(alignment);
-    }
-
-    // Update group coordinates
-    //-------------------------
-
-    m_rctCurr = rctBounding;
-    m_ptRotOriginCurr = m_rctCurr.center();
-    #pragma message(__TODO__"The methods onGraphObjCreationFinished and acceptCurrentAsOriginalCoors should become protected and it should not be necessary to explicitly call them")
-    acceptCurrentAsOriginalCoors();
-#endif
-
-    //updateToolTip();
-
-} // ctor
+    QString strGraphObjNameCnctPt2 = addConnectionPoint(ESelectionPointType::BoundingRectangle, ESelectionPoint::RightCenter);
+    m_pGraphObjCnctPt2 = getConnectionPoint(strGraphObjNameCnctPt2);
+    m_pGraphObjCnctPt2->setName("P2");
+    m_pGraphObjCnctPt2->setFixedSize(CPhysValSize(*m_pDrawingScene, QSizeF(1.0, 1.0), Units.Length.px));
+}
 
 //------------------------------------------------------------------------------
 CGraphObjSwitch::~CGraphObjSwitch()
 //------------------------------------------------------------------------------
 {
-    m_bDtorInProgress = true;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -296,13 +218,9 @@ CGraphObjSwitch::~CGraphObjSwitch()
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
 
+    m_bDtorInProgress = true;
     emit_aboutToBeDestroyed();
-
-    m_pCnctPt1 = nullptr;
-    m_pCnctPt2 = nullptr;
-    m_pLinSwitch = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -312,88 +230,40 @@ public: // instance methods
 void CGraphObjSwitch::setState( EState i_state )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strAddTrcInfo = "State:" + State2Str(i_state);
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "State:" + state2Str(i_state);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "setState",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
-#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-    if( m_state != i_state )
-    {
+    if (m_state != i_state) {
         m_state = i_state;
-
-        QLineF  lnSwitch = m_pLinSwitch->line();
-        QPointF ptSwitchLineEnd = lnSwitch.p2();
-
-        if( m_state == EStateOpened )
-        {
-            ptSwitchLineEnd.setY( -(m_rctCurr.height()-m_pCnctPt2->getHeight()/2.0) );
-        }
-        else // if( m_state == EStateClosed )
-        {
-            ptSwitchLineEnd.setY(0.0);
-        }
-
-        lnSwitch.setP2(ptSwitchLineEnd);
-        m_pLinSwitch->setLine(lnSwitch);
-
-        SGraphObjAlignment alignment;
-
-        if( m_state == EStateOpened )
-        {
-            alignment = SGraphObjAlignment( EAlignmentRef::Top, EAlignmentRef::Top, true, 0.0 );
-            m_pLinSwitch->setAlignment(m_idxLinSwitchAlignmentTop,alignment);
-        }
-        else // if( m_state == EStateClosed )
-        {
-            alignment = SGraphObjAlignment( EAlignmentRef::Top, EAlignmentRef::Bottom, true, -m_pCnctPt2->getHeight()/2.0 );
-            m_pLinSwitch->setAlignment(m_idxLinSwitchAlignmentTop,alignment);
-        }
-
-        //setDescription( State2Str(m_state) );
-
-    } // if( m_state != i_state )
-#endif
-
-} // setState
+        m_pGraphObjLineSwitch->setP2(m_state == EStateOpened ? getTopRight() : getRightCenter());
+    }
+}
 
 //------------------------------------------------------------------------------
 void CGraphObjSwitch::toggleState()
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strAddTrcInfo = "StateCurr:" + State2Str(m_state);
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "StateCurr:" + state2Str(m_state);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "toggleState",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( m_state == EStateOpened )
-    {
-        setState(EStateClosed);
-    }
-    else // if( m_state == EStateClosed )
-    {
-        setState(EStateOpened);
-    }
-
-} // toggleState
+    setState(m_state == EStateOpened ? EStateClosed : EStateOpened);
+}
 
 /*==============================================================================
 public: // instance methods
@@ -428,24 +298,16 @@ public: // must overridables of base class CGraphObj
 CGraphObj* CGraphObjSwitch::clone()
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal))
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "clone",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ "" );
 
     CGraphObjSwitch* pGraphObj = nullptr;
-
     return pGraphObj;
-
-} // clone
+}
 
 /*==============================================================================
 public: // overridables of base class CGraphObj
@@ -457,20 +319,15 @@ void CGraphObjSwitch::openFormatGraphObjsDialog()
 {
     CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene,this);
 
-    QIcon   icon;
+    QIcon icon;
     QPixmap pxm(":/ZS/Draw/Electricity/Switch16x16.bmp");
-
     pxm.setMask(pxm.createHeuristicMask());
     icon.addPixmap(pxm);
 
     CWdgtFormatGraphObjsSwitch* pWdgt = new CWdgtFormatGraphObjsSwitch(m_pDrawingScene,this);
-
-    pDlgFormatGraphObjs->addWidget( icon, "Switch", pWdgt );
-
+    pDlgFormatGraphObjs->addWidget(icon, "Switch", pWdgt);
     pDlgFormatGraphObjs->setCurrentWidget("Switch");
-
     pDlgFormatGraphObjs->exec();
-
     delete pDlgFormatGraphObjs;
     pDlgFormatGraphObjs = nullptr;
 }
@@ -493,16 +350,7 @@ void CGraphObjSwitch::onDrawSettingsChanged(const CDrawSettings& i_drawSettingsO
         /* strObjName   */ m_strName,
         /* strMethod    */ "onDrawSettingsChanged",
         /* strAddInfo   */ strMthInArgs );
-
-    CDrawSettings drawSettingsLine = m_pLinSwitch->drawSettings();
-
-    drawSettingsLine.setPenColor(m_drawSettings.penColor());
-    drawSettingsLine.setPenWidth(m_drawSettings.penWidth());
-    drawSettingsLine.setLineStyle(m_drawSettings.lineStyle());
-
-    m_pLinSwitch->setDrawSettings(drawSettingsLine);
-
-} // onDrawSettingsChanged
+}
 
 /*==============================================================================
 protected: // overridables of base class CGraphObjGroup
@@ -607,53 +455,3 @@ void CGraphObjSwitch::keyReleaseEvent( QKeyEvent* i_pEv )
     //{
     //}
 }
-
-/*==============================================================================
-protected: // overridables of base class CGraphObj
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CGraphObjSwitch::updateToolTip()
-////------------------------------------------------------------------------------
-//{
-//    QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(this);
-//
-//    if( pGraphicsItem != nullptr )
-//    {
-//        QString strNodeSeparator = CDrawingScene::getGraphObjNameNodeSeparator();
-//        QPointF ptPos;
-//
-//        m_strToolTip  = "ObjName:\t" + name();
-//        m_strToolTip += "\nObjId:\t\t" + keyInTree();
-//
-//        m_strToolTip += "State:\t" + State2Str(m_state);
-//
-//        // "scenePos" returns mapToScene(0,0). This is NOT equivalent to the
-//        // position of the item's top left corner before applying the rotation
-//        // transformation matrix but includes the transformation. What we want
-//        // (or what I want) is the position of the item before rotating the item
-//        // around the rotation origin point. In contrary it looks like "pos"
-//        // always returns the top left corner before rotating the object.
-//
-//        if( pGraphicsItem->parentItem() != nullptr )
-//        {
-//            ptPos = pGraphicsItem->pos();
-//            m_strToolTip += "\nPos:\t\t" + point2Str(ptPos);
-//        }
-//        else
-//        {
-//            ptPos = pGraphicsItem->pos(); // don't use "scenePos" here (see comment above)
-//            m_strToolTip += "\nPos:\t\t" + point2Str(ptPos);
-//        }
-//
-//#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-//        m_strToolTip += "\nSize:\t\t" + size2Str(getSize());
-//        m_strToolTip += "\nRotation:\t" + QString::number(m_fRotAngleCurr_deg,'f',1) + " " + ZS::System::Math::c_chSymbolDegree;
-//#endif
-//        m_strToolTip += "\nZValue:\t\t" + QString::number(pGraphicsItem->zValue());
-//
-//        pGraphicsItem->setToolTip(m_strToolTip);
-//
-//    } // if( pGraphicsItem != nullptr )
-//
-//} // updateToolTip

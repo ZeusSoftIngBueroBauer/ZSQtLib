@@ -41,20 +41,18 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjTransistor : public CGraphObjElectricity
 /*
-      NPN Transistor          PNP Transistor
-                 +-+                     +-+
-          CnctPt2| | C            CnctPt2| | E
-                 +-+                     +-+
-    CnctPt1       |         CnctPt1       |
-     B     +--------+        B      ------+-
-    +-+    | |    | |       +-+    | |    | |
-    | |----|-|-- +  |       | |----|-|-- +  |
-    +-+    | |    | |       +-+    | |    | |
-           +--------+               ------+-
-                  |                       |
-                 +-+                     +-+
-          CnctPt3| | E            CnctPt3| | C
-                 +-+                     +-+
+          NPN Transistor          PNP Transistor
+              CnctPt2 C                CnctPt2 C
+                      X                        X
+                     /                        /
+                   /                        /
+        CnctPt1  /               CnctPt1  /
+        B X----|                 B X----|
+                 \  |                     \ ____
+               ____\|                      |\
+                     \                     |  \
+                      X                        X
+              CnctPt3 E                CnctPt3 E
 *******************************************************************************/
 {
 public: // class methods
@@ -64,12 +62,12 @@ public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(42.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(48.0, Units.Length.px));
         }
         else {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(8.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(10.0, Units.Length.mm));
         }
         return physValSize;
     }
@@ -80,8 +78,8 @@ public: // type definitions and constants
         EDopingTypeCount,
         EDopingTypeUndefined
     }   EDopingType;
-    static QString DopingType2Str( int i_type );
-    static EDopingType Str2DopingType( const QString& i_str );
+    static QString dopingType2Str( int i_type );
+    static EDopingType str2DopingType( const QString& i_str );
 public: // ctors and dtor
     CGraphObjTransistor(
         CDrawingScene* i_pDrawingScene,
@@ -90,7 +88,7 @@ public: // ctors and dtor
     virtual ~CGraphObjTransistor();
 public: // instance methods
     EDopingType getDopingType() const { return m_dopingType; }
-    QString getDopingTypeAsString() const { return DopingType2Str(m_dopingType); }
+    QString getDopingTypeAsString() const { return dopingType2Str(m_dopingType); }
     void setDopingType( EDopingType i_type );
 public: // instance methods
     void showDopingType( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
@@ -111,16 +109,16 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjEllipse* m_pEllBody = nullptr;
-    CGraphObjLine* m_pLinBase = nullptr;
-    CGraphObjLine* m_pLinBaseUp = nullptr;
-    CGraphObjLine* m_pLinBaseDn = nullptr;
-    CGraphObjLine* m_pLinCnctPt1 = nullptr;
-    CGraphObjLine* m_pLinCnctPt2 = nullptr;
-    CGraphObjLine* m_pLinCnctPt3 = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt3 = nullptr;
+    CGraphObjEllipse* m_pGraphObjEllipseBody = nullptr;
+    CGraphObjLine* m_pGraphObjLineBase = nullptr;
+    CGraphObjLine* m_pGraphObjLineBaseUp = nullptr;
+    CGraphObjLine* m_pGraphObjLineBaseDown = nullptr;
+    CGraphObjLine* m_pGraphObjLineCnctPt1 = nullptr;
+    CGraphObjLine* m_pGraphObjLineCnctPt2 = nullptr;
+    CGraphObjLine* m_pGraphObjLineCnctPt3 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt3 = nullptr;
     EDopingType m_dopingType = EDopingTypeNPN;
 
 }; // class CGraphObjTransistor

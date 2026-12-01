@@ -40,9 +40,12 @@ namespace Plugins::Electricity
 //******************************************************************************
 class CGraphObjSwitch : public CGraphObjElectricity
 /*
-    CnctPt1 SwitchLine CnctPt2
-
-          X============X
+               Closed                          Open
+               LineSwitch                      LineSwitch
+                                                       ===
+                                                    ===
+                                                ===
+    CnctPt1 X============X CnctPt2   CnctPt1 X==          X CnctPt2
 
 *******************************************************************************/
 {
@@ -54,11 +57,11 @@ public: // type definitions and constants
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
             physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(10.0, Units.Length.px));
         }
         else {
             physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(2.0, Units.Length.mm));
         }
         return physValSize;
     }
@@ -69,8 +72,8 @@ public: // type definitions and constants
         EStateCount,
         EStateUndefined
     }   EState;
-    static QString State2Str( int i_state );
-    static EState Str2State( const QString& i_str );
+    static QString state2Str(int i_state);
+    static EState str2State(const QString& i_str);
 public: // ctors and dtor
     CGraphObjSwitch(
         CDrawingScene* i_pDrawingScene,
@@ -79,7 +82,7 @@ public: // ctors and dtor
     virtual ~CGraphObjSwitch();
 public: // instance methods
     EState getState() const { return m_state; }
-    QString getStateAsString() const { return State2Str(m_state); }
+    QString getStateAsString() const { return state2Str(m_state); }
     void setState( EState i_state );
     void toggleState();
 public: // instance methods
@@ -108,9 +111,9 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
-    CGraphObjLine* m_pLinSwitch = nullptr;
+    CGraphObjLine* m_pGraphObjLineSwitch = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
     int m_idxLinSwitchAlignmentTop = -1;
     EState m_state = EStateOpened;
 

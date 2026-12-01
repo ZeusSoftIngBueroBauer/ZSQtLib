@@ -32,20 +32,21 @@ may result in using the software modules.
 
 namespace ZS::Draw
 {
-class CGraphObjPolygon;
 class CGraphObjConnectionPoint;
+class CGraphObjLine;
+class CGraphObjPolygon;
 
 namespace Plugins::Electricity
 {
 //******************************************************************************
 class CGraphObjInductor : public CGraphObjElectricity
 /*
-    CnctPt1        Body       CnctPt2
-                  |       |
-                 | |     | |
-       X----|   |   |   |   |----X
-             | |     | |
-              |       |
+                     Body
+                       |       |
+                      | |     | |
+    CnctPt1 X----|   |   |   |   |----X CnctPt2
+                  | |     | |
+                   |       |
 *******************************************************************************/
 {
 public: // class methods
@@ -55,12 +56,12 @@ public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(42.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(10.0, Units.Length.px));
         }
         else {
-            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
-            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(8.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(3.0, Units.Length.mm));
         }
         return physValSize;
     }
@@ -78,10 +79,7 @@ public: // must overridables of base class CGraphObj
     virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
-public: // overridables of base class CGraphObj
     virtual void onDrawSettingsChanged(const CDrawSettings& i_drawSettingsOld) override;
-protected: // overridables of base class CGraphObj
-    //virtual void updateToolTip() override;
 public: // class members
     /*!< Needed to set an initial unique name when creating a new instance.
          Incremented by the ctor but not decremented by the dtor.
@@ -89,9 +87,11 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    CGraphObjPolygon* m_pLinBody = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt1 = nullptr;
-    CGraphObjConnectionPoint* m_pCnctPt2 = nullptr;
+    CGraphObjPolygon* m_pGraphObjPolygonBody = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire1 = nullptr;
+    CGraphObjLine* m_pGraphObjLineWire2 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt1 = nullptr;
+    CGraphObjConnectionPoint* m_pGraphObjCnctPt2 = nullptr;
     double m_fInductance_H = 1.0; // Henries
 
 }; // class CGraphObjInductor

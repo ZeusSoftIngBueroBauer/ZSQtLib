@@ -138,8 +138,8 @@ CWdgtFormatGraphObjsTransistor::CWdgtFormatGraphObjsTransistor(
     m_pLblDopingType->setFixedWidth(cxLblWidth);
     m_pLytDopingType->addWidget(m_pLblDopingType);
     m_pCmbDopingType = new QComboBox();
-    m_pCmbDopingType->addItem( CGraphObjTransistor::DopingType2Str(CGraphObjTransistor::EDopingTypeNPN), CGraphObjTransistor::EDopingTypeNPN );
-    m_pCmbDopingType->addItem( CGraphObjTransistor::DopingType2Str(CGraphObjTransistor::EDopingTypePNP), CGraphObjTransistor::EDopingTypePNP );
+    m_pCmbDopingType->addItem(CGraphObjTransistor::dopingType2Str(CGraphObjTransistor::EDopingTypeNPN), CGraphObjTransistor::EDopingTypeNPN);
+    m_pCmbDopingType->addItem(CGraphObjTransistor::dopingType2Str(CGraphObjTransistor::EDopingTypePNP), CGraphObjTransistor::EDopingTypePNP);
     idxCmb = m_pCmbDopingType->findData(pGraphObjTransistor->getDopingType());
     m_pCmbDopingType->setCurrentIndex(idxCmb);
     m_pLytDopingType->addWidget(m_pCmbDopingType);

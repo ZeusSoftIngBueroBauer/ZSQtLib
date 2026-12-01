@@ -82,9 +82,6 @@ void CTest::createTestGroupDrawPluginElectricityShapes(ZS::Test::CTestStepGroup*
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Electricity",
         /* pTSGrpParent */ i_pTestStepGroupParent);
 
-#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
-    createTestGroupDrawPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
-#endif
 #if TEST_PLUGINS_ELECTRICITY_CAPACITORS == 1
     createTestGroupDrawPluginElectricityShapesCapacitors(pGrpAddPluginElectricityShapes);
 #endif
@@ -94,9 +91,9 @@ void CTest::createTestGroupDrawPluginElectricityShapes(ZS::Test::CTestStepGroup*
 #if TEST_PLUGINS_ELECTRICITY_INDUCTORS == 1
     createTestGroupDrawPluginElectricityShapesInductors(pGrpAddPluginElectricityShapes);
 #endif
-//#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
-//    createTestGroupDrawPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
-//#endif
+#if TEST_PLUGINS_ELECTRICITY_RESISTORS == 1
+    createTestGroupDrawPluginElectricityShapesResistors(pGrpAddPluginElectricityShapes);
+#endif
 #if TEST_PLUGINS_ELECTRICITY_SWITCHES == 1
     createTestGroupDrawPluginElectricityShapesSwitches(pGrpAddPluginElectricityShapes);
 #endif
@@ -620,7 +617,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesDiodes(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // D1
     m_ptPosElectricityDiode1 = QPointF(-100.0, 0.0);
-    QPointF ptCenterDiode1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    QPointF ptCenterDiode1 = bUnitPixel ? QPointF(21.0, 12.0) : QPointF(4.0, 2.5);
     m_pPhysValRectElectricityDiode1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterDiode1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityDiode1,
@@ -628,7 +625,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesDiodes(
         false, iResultValuesPrecision));
     // D2
     m_ptPosElectricityDiode2 = QPointF(100.0, 0.0);
-    QPointF ptCenterDiode2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    QPointF ptCenterDiode2 = bUnitPixel ? QPointF(221.0, 12.0) : QPointF(54.0, 2.5);
     m_pPhysValRectElectricityDiode2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterDiode2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityDiode2,
@@ -636,7 +633,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesDiodes(
         false, iResultValuesPrecision));
     pTestStep->setExpectedValues(strlstExpectedValues);
 
-    // Ungroup R1 and R2
+    // Ungroup D1 and D2
     //------------------
 
     strObjName = "DrawingScene";
@@ -967,7 +964,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesInductors(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // L1
     m_ptPosElectricityInductor1 = QPointF(-100.0, 0.0);
-    QPointF ptCenterInductor1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    QPointF ptCenterInductor1 = bUnitPixel ? QPointF(21.0, 5.0) : QPointF(4.0, 1.5);
     m_pPhysValRectElectricityInductor1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterInductor1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityInductor1,
@@ -975,7 +972,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesInductors(
         false, iResultValuesPrecision));
     // L2
     m_ptPosElectricityInductor2 = QPointF(100.0, 0.0);
-    QPointF ptCenterInductor2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    QPointF ptCenterInductor2 = bUnitPixel ? QPointF(221.0, 5.0) : QPointF(54.0, 1.5);
     m_pPhysValRectElectricityInductor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterInductor2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityInductor2,
@@ -1661,7 +1658,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesSwitches(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // S1
     m_ptPosElectricitySwitch1 = QPointF(-100.0, 0.0);
-    QPointF ptCenterSwitch1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    QPointF ptCenterSwitch1 = bUnitPixel ? QPointF(12.0, 5.0) : QPointF(2.5, 1.0);
     m_pPhysValRectElectricitySwitch1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterSwitch1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricitySwitch1,
@@ -1669,7 +1666,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesSwitches(
         false, iResultValuesPrecision));
     // S2
     m_ptPosElectricitySwitch2 = QPointF(100.0, 0.0);
-    QPointF ptCenterSwitch2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    QPointF ptCenterSwitch2 = bUnitPixel ? QPointF(212.0, 5.0) : QPointF(52.5, 1.0);
     m_pPhysValRectElectricitySwitch2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterSwitch2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricitySwitch2,
@@ -2008,7 +2005,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // T1
     m_ptPosElectricityTransistor1 = QPointF(-100.0, 0.0);
-    QPointF ptCenterTransistor1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    QPointF ptCenterTransistor1 = bUnitPixel ? QPointF(21.0, 24.0) : QPointF(4.0, 5.0);
     m_pPhysValRectElectricityTransistor1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterTransistor1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityTransistor1,
@@ -2016,7 +2013,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
         false, iResultValuesPrecision));
     // T2
     m_ptPosElectricityTransistor2 = QPointF(100.0, 0.0);
-    QPointF ptCenterTransistor2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    QPointF ptCenterTransistor2 = bUnitPixel ? QPointF(221.0, 24.0) : QPointF(54.0, 5.0);
     m_pPhysValRectElectricityTransistor2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterTransistor2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityTransistor2,
@@ -2086,7 +2083,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
         /* szDoTestStepFct */ SLOT(doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep*)));
     strObjName = c_strGraphObjNameConnectionLineT1P2T2P1;
     m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
-    QPointF ptScenePosCnctPtT1P2 = m_pPhysValRectElectricityTransistor1->rightCenter().toQPointF(Units.Length.px);
+    QPointF ptScenePosCnctPtT1P2 = m_pPhysValRectElectricityTransistor1->topRight().toQPointF(Units.Length.px);
     QPointF ptScenePosCnctPtT2P1 = m_pPhysValRectElectricityTransistor2->leftCenter().toQPointF(Units.Length.px);
     QLineF lineT1P2T2P1(ptScenePosCnctPtT1P2, ptScenePosCnctPtT2P1);
     m_polygonConnectionLineT1P2T2P1 = QPolygonF({
@@ -2094,19 +2091,19 @@ void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
         { ptScenePosCnctPtT2P1 - lineT1P2T2P1.center() },
         });
     *m_pPhysValPolygonConnectionLineT1P2T2P1 = CPhysValPolygon(*m_pDrawingScene, {
-        {m_pPhysValRectElectricityTransistor1->rightCenter()},
+        {m_pPhysValRectElectricityTransistor1->topRight()},
         {m_pPhysValRectElectricityTransistor2->leftCenter()},
         });
     // We need a start position, from which we move to the first connection point.
     // The we add the position of the two connection points.
     // If more than 3 points are defined, the points from index 2 to the penultimate
     // index are additional polygon points.
-    ptMousePos1 = m_pPhysValRectElectricityTransistor1->rightCenter().toQPointF(Units.Length.px).toPoint();
+    ptMousePos1 = m_pPhysValRectElectricityTransistor1->topRight().toQPointF(Units.Length.px).toPoint();
     ptMousePos1.setX(ptMousePos1.x() + 20);
     ptMousePos1.setY(ptMousePos1.y() - 20);
     QPolygon points({
         ptMousePos1,
-        m_pPhysValRectElectricityTransistor1->rightCenter().toQPointF(Units.Length.px).toPoint(),
+        m_pPhysValRectElectricityTransistor1->topRight().toQPointF(Units.Length.px).toPoint(),
         m_pPhysValRectElectricityTransistor2->leftCenter().toQPointF(Units.Length.px).toPoint(),
         });
     pTestStep->setConfigValue("GraphObjType", strGraphObjType);
@@ -2355,7 +2352,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesVoltageSources(
         strObjName, ptPosGroupR1R2, physValRectGroupR1R2, false, iResultValuesPrecision));
     // V1
     m_ptPosElectricityVoltageSource1 = QPointF(-100.0, 0.0);
-    QPointF ptCenterVoltageSource1 = bUnitPixel ? QPointF(12.0, 12.0) : QPointF(2.5, 2.5);
+    QPointF ptCenterVoltageSource1 = bUnitPixel ? QPointF(18.0, 8.0) : QPointF(3.5, 1.5);
     m_pPhysValRectElectricityVoltageSource1->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterVoltageSource1));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityVoltageSource1,
@@ -2363,7 +2360,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesVoltageSources(
         false, iResultValuesPrecision));
     // V2
     m_ptPosElectricityVoltageSource2 = QPointF(100.0, 0.0);
-    QPointF ptCenterVoltageSource2 = bUnitPixel ? QPointF(212.0, 12.0) : QPointF(52.5, 2.5);
+    QPointF ptCenterVoltageSource2 = bUnitPixel ? QPointF(218.0, 8.0) : QPointF(53.5, 1.5);
     m_pPhysValRectElectricityVoltageSource2->setCenter(CPhysValPoint(*m_pDrawingScene, ptCenterVoltageSource2));
     strlstExpectedValues.append(resultValuesForGroup(
         c_strGraphObjNameElectricityVoltageSource2,

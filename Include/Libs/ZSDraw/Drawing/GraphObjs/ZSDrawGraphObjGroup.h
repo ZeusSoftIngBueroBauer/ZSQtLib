@@ -169,6 +169,14 @@ public: // instance methods
     void setBottomLeft(const CPhysValPoint& i_physValPoint);
     CPhysValPoint getBottomLeft() const;
     CPhysValPoint getBottomLeft(const ZS::PhysVal::CUnit& i_unit) const;
+    CPhysValPoint getTopCenter() const;
+    CPhysValPoint getTopCenter(const ZS::PhysVal::CUnit& i_unit) const;
+    CPhysValPoint getRightCenter() const;
+    CPhysValPoint getRightCenter(const ZS::PhysVal::CUnit& i_unit) const;
+    CPhysValPoint getBottomCenter() const;
+    CPhysValPoint getBottomCenter(const ZS::PhysVal::CUnit& i_unit) const;
+    CPhysValPoint getLeftCenter() const;
+    CPhysValPoint getLeftCenter(const ZS::PhysVal::CUnit& i_unit) const;
 public: // must overridables of base class CGraphObj
     void setRotationAngle(double i_fAngle_degree) override;
     void setRotationAngle(const ZS::PhysVal::CPhysVal& i_physValAngle) override;
