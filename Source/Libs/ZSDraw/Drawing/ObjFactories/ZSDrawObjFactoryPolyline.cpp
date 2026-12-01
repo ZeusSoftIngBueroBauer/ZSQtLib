@@ -96,7 +96,7 @@ int CObjFactoryPolyline::getNumberOfCreatedGraphObjects() const
 
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryPolyline::createGraphObj(
-    CDrawingScene* i_pDrawingScene, const CDrawSettings& i_drawSettings)
+    CDrawingScene* i_pDrawingScene, const CDrawSettings& i_drawSettings) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -130,7 +130,7 @@ CGraphObj* CObjFactoryPolyline::createGraphObj(
 CGraphObj* CObjFactoryPolyline::createGraphObj(
     CDrawingScene* i_pDrawingScene,
     const CPhysValPoint& i_physValPoint,
-    const CDrawSettings& i_drawSettings)
+    const CDrawSettings& i_drawSettings) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;

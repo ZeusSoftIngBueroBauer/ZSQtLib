@@ -99,7 +99,7 @@ int CObjFactoryRect::getNumberOfCreatedGraphObjects() const
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryRect::createGraphObj(
     CDrawingScene* i_pDrawingScene,
-    const CDrawSettings& i_drawSettings)
+    const CDrawSettings& i_drawSettings) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -132,7 +132,7 @@ CGraphObj* CObjFactoryRect::createGraphObj(
 CGraphObj* CObjFactoryRect::createGraphObj(
     CDrawingScene* i_pDrawingScene,
     const CPhysValPoint& i_physValPoint,
-    const CDrawSettings& i_drawSettings)
+    const CDrawSettings& i_drawSettings) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -249,7 +249,7 @@ CGraphObj* CObjFactoryRect::loadGraphObj(
     CDrawingScene* i_pDrawingScene,
     CGraphObjGroup* i_pGraphObjGroupParent,
     const QString& i_strObjName,
-    QXmlStreamReader& i_xmlStreamReader )
+    QXmlStreamReader& i_xmlStreamReader ) const
 //------------------------------------------------------------------------------
 {
     if (i_pDrawingScene == nullptr) {

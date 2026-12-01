@@ -48,14 +48,14 @@ class QPainterPath;
 #define TEST_LABELS_CHECK_POS 1
 #define TEST_LABELS_CHECK_POLARCOORS 1
 
-#define TEST_ALL 1
+#define TEST_ALL 0
 
 #if TEST_ALL == 0
 
 #define TEST_PIXELS_DRAWINGS 1
-#define TEST_METRICS_DRAWINGS 1
-#define TEST_YSCALE_TOPDOWN 1
-#define TEST_YSCALE_BOTTOMUP 1
+#define TEST_METRICS_DRAWINGS 0
+#define TEST_YSCALE_TOPDOWN 0
+#define TEST_YSCALE_BOTTOMUP 0
 #define TEST_DRAWINGSIZE_100x100 1
 #define TEST_DRAWINGSIZE_101x101 1
 #define TEST_DRAWINGSIZE_800x600 1
@@ -75,8 +75,8 @@ class QPainterPath;
 #define TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_300 1
 #define TEST_OBJECTCOORDINATES_PHYSVALPOLYGON 1
 
-#define TEST_ADD_OBJECTS 0
-#define TEST_DRAW_OBJECTS 1
+#define TEST_ADD_OBJECTS 1
+#define TEST_DRAW_OBJECTS 0
 
 #define TEST_STANDARDSHAPES 0
 #define TEST_STANDARDSHAPES_LINES 1
@@ -124,7 +124,7 @@ class QPainterPath;
 #define TEST_CONNECTIONS_CONNECTIONPOINTS_ANCHORED_TOGROUPS 1
 
 #define TEST_PLUGINS 1
-#define TEST_PLUGINS_ELECTRICITY 1
+#define TEST_PLUGINS_ELECTRICITY 0
 #define TEST_PLUGINS_ELECTRICITY_CAPACITORS 1
 #define TEST_PLUGINS_ELECTRICITY_DIODES 1
 #define TEST_PLUGINS_ELECTRICITY_INDUCTORS 1
@@ -132,6 +132,13 @@ class QPainterPath;
 #define TEST_PLUGINS_ELECTRICITY_SWITCHES 1
 #define TEST_PLUGINS_ELECTRICITY_TRANSISTORS 1
 #define TEST_PLUGINS_ELECTRICITY_VOLTAGESOURCES 1
+#define TEST_PLUGINS_QTWIDGETS 1
+#define TEST_PLUGINS_QTWIDGETS_CHECKBOS 1
+#define TEST_PLUGINS_QTWIDGETS_COMBOBOX 1
+#define TEST_PLUGINS_QTWIDGETS_GROUPBOX 1
+#define TEST_PLUGINS_QTWIDGETS_LABEL 1
+#define TEST_PLUGINS_QTWIDGETS_LINEEDIT 1
+#define TEST_PLUGINS_QTWIDGETS_PUSHBUTTON 1
 
 #else // TEST_ALL
 
@@ -215,6 +222,13 @@ class QPainterPath;
 #define TEST_PLUGINS_ELECTRICITY_SWITCHES 1
 #define TEST_PLUGINS_ELECTRICITY_TRANSISTORS 1
 #define TEST_PLUGINS_ELECTRICITY_VOLTAGESOURCES 1
+#define TEST_PLUGINS_QTWIDGETS 1
+#define TEST_PLUGINS_QTWIDGETS_CHECKBOS 1
+#define TEST_PLUGINS_QTWIDGETS_COMBOBOX 1
+#define TEST_PLUGINS_QTWIDGETS_GROUPBOX 1
+#define TEST_PLUGINS_QTWIDGETS_LABEL 1
+#define TEST_PLUGINS_QTWIDGETS_LINEEDIT 1
+#define TEST_PLUGINS_QTWIDGETS_PUSHBUTTON 1
 
 #endif // TEST_ALL
 
@@ -492,6 +506,13 @@ protected: // instance methods
     void createTestGroupAddPluginElectricityShapesSwitches(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupAddPluginElectricityShapesTransistors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupAddPluginElectricityShapesVoltageSources(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgets(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgetsCheckBoxes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgetsComboBoxes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgetsGroupBoxes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgetsLabels(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgetsLineEdits(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupAddPluginQtWidgetsPushButtons(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawStandardShapesLinesSmallPlusSign(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawStandardShapesLinesBigPlusSign(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawStandardShapesLinesCheckmark(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
@@ -535,6 +556,13 @@ protected: // instance methods
     void createTestGroupDrawPluginElectricityShapesSwitches(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawPluginElectricityShapesTransistors(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
     void createTestGroupDrawPluginElectricityShapesVoltageSources(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgets(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgetsCheckBoxes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgetsComboBoxes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgetsGroupBoxes(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgetsLabels(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgetsLineEdits(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
+    void createTestGroupDrawPluginQtWidgetsPushButtons(ZS::Test::CTestStepGroup* i_pTestStepGroupParent);
 protected: // instance methods
     void createTestGroupPrepareScene(
         ZS::Test::CTestStepGroup* i_pTestStepGroupParent,

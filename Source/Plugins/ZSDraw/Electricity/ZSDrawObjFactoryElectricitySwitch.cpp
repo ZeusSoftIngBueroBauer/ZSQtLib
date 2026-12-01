@@ -50,7 +50,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactorySwitch::CObjFactorySwitch( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), "Switch", i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
 {
 }
 
@@ -74,7 +74,7 @@ int CObjFactorySwitch::getNumberOfCreatedGraphObjects() const
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactorySwitch::createGraphObj(
     CDrawingScene* i_pDrawingScene,
-    const CDrawSettings& i_drawSettings )
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -107,7 +107,7 @@ CGraphObj* CObjFactorySwitch::createGraphObj(
 CGraphObj* CObjFactorySwitch::createGraphObj(
     CDrawingScene* i_pDrawingScene,
     const CPhysValPoint& i_physValPoint,
-    const CDrawSettings& i_drawSettings )
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;

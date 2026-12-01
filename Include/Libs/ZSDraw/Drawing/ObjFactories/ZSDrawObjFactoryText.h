@@ -49,11 +49,11 @@ public: // interface methods of base class CObjFactory
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeText)) override;
+        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeText)) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeText)) override;
+        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeText)) const override;
     ZS::System::SErrResultInfo saveGraphObj(
         CGraphObj* i_pGraphObj,
         QXmlStreamWriter& i_xmlStreamWriter) const override;
@@ -61,7 +61,7 @@ public: // interface methods of base class CObjFactory
         CDrawingScene* i_pDrawingScene,
         CGraphObjGroup* i_pGraphObjGroupParent,
         const QString& i_strObjName,
-        QXmlStreamReader& i_xmlStreamReader) override;
+        QXmlStreamReader& i_xmlStreamReader) const override;
 
 }; // class CObjFactoryText
 

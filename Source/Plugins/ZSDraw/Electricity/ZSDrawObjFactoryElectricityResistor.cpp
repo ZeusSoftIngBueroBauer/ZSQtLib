@@ -50,7 +50,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryResistor::CObjFactoryResistor( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), "Resistor", i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
 {
 }
 
@@ -73,7 +73,7 @@ int CObjFactoryResistor::getNumberOfCreatedGraphObjects() const
 
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryResistor::createGraphObj(
-    CDrawingScene* i_pDrawingScene, const CDrawSettings& i_drawSettings )
+    CDrawingScene* i_pDrawingScene, const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -106,7 +106,7 @@ CGraphObj* CObjFactoryResistor::createGraphObj(
 CGraphObj* CObjFactoryResistor::createGraphObj(
     CDrawingScene* i_pDrawingScene,
     const CPhysValPoint& i_physValPoint,
-    const CDrawSettings& i_drawSettings )
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;

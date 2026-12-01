@@ -50,7 +50,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryInductor::CObjFactoryInductor( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), "Inductor", i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
 {
 }
 
@@ -74,7 +74,7 @@ int CObjFactoryInductor::getNumberOfCreatedGraphObjects() const
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryInductor::createGraphObj(
     CDrawingScene* i_pDrawingScene,
-    const CDrawSettings& i_drawSettings )
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -107,7 +107,7 @@ CGraphObj* CObjFactoryInductor::createGraphObj(
 CGraphObj* CObjFactoryInductor::createGraphObj(
     CDrawingScene* i_pDrawingScene,
     const CPhysValPoint& i_physValPoint,
-    const CDrawSettings& i_drawSettings )
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;

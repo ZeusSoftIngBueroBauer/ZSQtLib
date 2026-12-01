@@ -110,11 +110,11 @@ public: // interface methods
     virtual int getNumberOfCreatedGraphObjects() const = 0;
     virtual CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeUndefined)) = 0;
+        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeUndefined)) const = 0;
     virtual CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeUndefined)) = 0;
+        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypeUndefined)) const = 0;
     virtual ZS::System::SErrResultInfo saveGraphObj(
         CGraphObj* i_pGraphObj,
         QXmlStreamWriter& i_xmlStreamWriter) const = 0;
@@ -122,7 +122,7 @@ public: // interface methods
         CDrawingScene* i_pDrawingScene,
         CGraphObjGroup* i_pGraphObjGroupParent,
         const QString& i_strObjName,
-        QXmlStreamReader& i_xmlStreamReader) = 0;
+        QXmlStreamReader& i_xmlStreamReader) const = 0;
 public: // instance methods
     QString groupName() const { return m_strGroupName; }
     EGraphObjType graphObjType() const { return m_eGraphObjType; }

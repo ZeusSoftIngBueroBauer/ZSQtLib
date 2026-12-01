@@ -38,19 +38,21 @@ class CObjFactorySwitch : public CObjFactoryElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CObjFactorySwitch"; }
+    static QString namePrefix() { return "S"; }
+    static QString typeName() { return "Switch"; }
 public: // ctors and dtor
     CObjFactorySwitch( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactorySwitch() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return "S"; }
+    QString initialObjNamePrefix() const override { return namePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
 
 }; // class CObjFactorySwitch
 

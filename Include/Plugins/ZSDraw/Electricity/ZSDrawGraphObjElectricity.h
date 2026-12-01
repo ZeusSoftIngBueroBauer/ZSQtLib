@@ -36,18 +36,11 @@ class CGraphObjElectricity : public CGraphObjGroup
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjElectricity"; }
+    static QString factoryGroupName() { return "Electricity"; }
 protected: // class Methods
     static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::GraphObjs::Plugins::Electricity"; }
-public: // class members
-    /*! Group name of the factories to create the standard shapes (Line, Point, Rect, etc).
-        The group name together with the type as string of the graphical objects must be unique
-        and is used to add the object factory to the index tree of all registered factories.
-        Defined here as there is no base class for the widget factories. */
-    static const QString c_strFactoryGroupName; // = "Electricity"
 protected: // ctor
     CGraphObjElectricity(
         CDrawingScene* i_pDrawingScene,

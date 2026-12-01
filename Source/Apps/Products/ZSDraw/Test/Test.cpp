@@ -28,6 +28,9 @@ ZeusSoft, Ing. Buero Bauer does not assume any liability for any damages which
 #include "MainWindow.h"
 #include "WidgetCentral.h"
 
+#include "Electricity/ZSDrawGraphObjElectricity.h"
+#include "QtWidgets/ZSDrawGraphObjWdgt.h"
+
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"
@@ -80,8 +83,8 @@ ZeusSoft, Ing. Buero Bauer does not assume any liability for any damages which
 
 using namespace ZS::System;
 using namespace ZS::Draw;
-using namespace ZS::Draw::Electricity;
-using namespace ZS::Draw::QtWidgets;
+using namespace ZS::Draw::Plugins::Electricity;
+using namespace ZS::Draw::Plugins::QtWidgets;
 using namespace ZS::PhysVal;
 using namespace ZS::Apps::Products::Draw;
 using namespace ZS::Apps::Test::Draw;
@@ -1630,8 +1633,13 @@ void CTest::createTestGroupAddPlugins(ZS::Test::CTestStepGroup* i_pTestStepGroup
     ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
 
 #if TEST_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
+    if (CObjFactory::isFactoryGroupRegistered(CGraphObjElectricity::factoryGroupName())) {
         createTestGroupAddPluginElectricityShapes(pGrpPlugins);
+    }
+#endif
+#if TEST_PLUGINS_QTWIDGETS == 1
+    if (CObjFactory::isFactoryGroupRegistered(CGraphObjWdgt::factoryGroupName())) {
+        createTestGroupAddPluginQtWidgets(pGrpPlugins);
     }
 #endif
 }
@@ -1960,6 +1968,11 @@ void CTest::createTestGroupDrawPlugins(ZS::Test::CTestStepGroup* i_pTestStepGrou
 #if TEST_PLUGINS_ELECTRICITY == 1
     if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
         createTestGroupDrawPluginElectricityShapes(pGrpPlugins);
+    }
+#endif
+#if TEST_PLUGINS_QTWIDGETS == 1
+    if (CObjFactory::isFactoryGroupRegistered("QtWidgets")) {
+        createTestGroupDrawPluginQtWidgets(pGrpPlugins);
     }
 #endif
 }

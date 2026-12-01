@@ -42,12 +42,6 @@ class CGraphObjElectricity : public CGraphObjGroup
 *******************************************************************************/
 
 /*==============================================================================
-public: // class members
-==============================================================================*/
-
-const QString CGraphObjElectricity::c_strFactoryGroupName = "Electricity";
-
-/*==============================================================================
 protected: // ctor
 ==============================================================================*/
 
@@ -57,7 +51,7 @@ CGraphObjElectricity::CGraphObjElectricity(
     const QString& i_strType,
     const QString& i_strObjName) :
 //------------------------------------------------------------------------------
-    CGraphObjGroup(i_pDrawingScene, c_strFactoryGroupName, i_strType, i_strObjName)
+    CGraphObjGroup(i_pDrawingScene, factoryGroupName(), i_strType, i_strObjName)
 {
 }
 

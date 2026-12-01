@@ -38,19 +38,21 @@ class CObjFactoryResistor : public CObjFactoryElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryResistor"; }
+    static QString namePrefix() { return "R"; }
+    static QString typeName() { return "Resistor"; }
 public: // ctors and dtor
     CObjFactoryResistor( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryResistor() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return "R"; }
+    QString initialObjNamePrefix() const override { return namePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
 
 }; // class CObjFactoryResistor
 

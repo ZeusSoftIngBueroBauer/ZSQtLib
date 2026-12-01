@@ -53,8 +53,8 @@ class CDrawPluginElectricity : public QObject, public IDrawPluginInterface
 //const QString CMainWindow::c_strActionNameDrawElectricitySwitch      = c_strMenuNameDrawElectricity + ":&Switch";
 //const QString CMainWindow::c_strActionNameDrawElectricityTransistor  = c_strMenuNameDrawElectricity + ":&Transistor";
 
-//const QString CMainWindow::c_strMenuNameDrawElectricity    = "Draw:&Electricity";
-//const QString CMainWindow::c_strObjFactoryElectricity = "Electricity";
+//const QString CMainWindow::c_strMenuNameDrawElectricity = "Draw:&Electricity";
+//const QString CMainWindow::c_strObjFactoryElectricity   = "Electricity";
 
 /*==============================================================================
 public: // ctors and dtor

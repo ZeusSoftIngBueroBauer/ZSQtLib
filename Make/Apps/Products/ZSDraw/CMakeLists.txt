@@ -64,9 +64,11 @@ list(APPEND _SourcesTest
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupAddConnections.cpp
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupAddStandardShapes.cpp
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupAddPluginElectricityShapes.cpp
+    ${_SourcesPath}/ZSDraw/Test/TestCreateGroupAddPluginQtWidgets.cpp
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupDrawConnections.cpp
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupDrawStandardShapes.cpp
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupDrawPluginElectricityShapes.cpp
+    ${_SourcesPath}/ZSDraw/Test/TestCreateGroupDrawPluginQtWidgets.cpp
     ${_SourcesPath}/ZSDraw/Test/TestCreateGroupImageSizeAndObjectCoordinates.cpp
 )
 

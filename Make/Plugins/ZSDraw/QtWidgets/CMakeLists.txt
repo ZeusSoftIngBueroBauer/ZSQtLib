@@ -41,6 +41,7 @@ list(APPEND _Headers
     ${_HeadersPath}/ZSDrawGraphObjWdgtLabel.h
     ${_HeadersPath}/ZSDrawGraphObjWdgtLineEdit.h
     ${_HeadersPath}/ZSDrawGraphObjWdgtPushButton.h
+    ${_HeadersPath}/ZSDrawObjFactoryWdgt.h
     ${_HeadersPath}/ZSDrawObjFactoryWdgtCheckBox.h
     ${_HeadersPath}/ZSDrawObjFactoryWdgtComboBox.h
     ${_HeadersPath}/ZSDrawObjFactoryWdgtGroupBox.h
@@ -58,6 +59,7 @@ list(APPEND _Sources
     ${_SourcesPath}/ZSDrawGraphObjWdgtLabel.cpp
     ${_SourcesPath}/ZSDrawGraphObjWdgtLineEdit.cpp
     ${_SourcesPath}/ZSDrawGraphObjWdgtPushButton.cpp
+    ${_SourcesPath}/ZSDrawObjFactoryWdgt.cpp
     ${_SourcesPath}/ZSDrawObjFactoryWdgtCheckBox.cpp
     ${_SourcesPath}/ZSDrawObjFactoryWdgtComboBox.cpp
     ${_SourcesPath}/ZSDrawObjFactoryWdgtGroupBox.cpp

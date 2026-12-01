@@ -36,21 +36,22 @@ class CObjFactoryInductor : public CObjFactoryElectricity
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryInductor"; }
+    static QString namePrefix() { return "L"; }
+    static QString typeName() { return "Inductor"; }
 public: // ctors and dtor
     CObjFactoryInductor( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryInductor() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return "L"; }
+    QString initialObjNamePrefix() const override { return namePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
 
 }; // class CObjFactoryInductor
 

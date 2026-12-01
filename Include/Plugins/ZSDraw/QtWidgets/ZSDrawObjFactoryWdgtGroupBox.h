@@ -27,32 +27,30 @@ may result in using the software modules.
 #ifndef ZSDraw_ObjFactoryWdgtGroupBox_h
 #define ZSDraw_ObjFactoryWdgtGroupBox_h
 
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "QtWidgets/ZSDrawObjFactoryWdgt.h"
 
 namespace ZS::Draw::Plugins::QtWidgets
 {
 //******************************************************************************
-class CObjFactoryWdgtGroupBox : public CObjFactory
+class CObjFactoryWdgtGroupBox : public CObjFactoryWdgt
 //******************************************************************************
 {
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryWdgtGroupBox"; }
+    static QString namePrefix() { return "Cmb"; }
+    static QString typeName() { return "GroupBox"; }
 public: // ctors and dtor
     CObjFactoryWdgtGroupBox( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtGroupBox() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return "GroupBox"; }
+    QString initialObjNamePrefix() const override { return namePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
     ZS::System::SErrResultInfo saveGraphObj(
         CGraphObj* i_pGraphObj,
         QXmlStreamWriter& i_xmlStreamWriter) const override;
@@ -60,7 +58,7 @@ public: // interface methods of base class CObjFactory
         CDrawingScene* i_pDrawingScene,
         CGraphObjGroup* i_pGraphObjGroup,
         const QString& i_strObjName,
-        QXmlStreamReader& i_xmlStreamReader) override;
+        QXmlStreamReader& i_xmlStreamReader) const override;
 
 }; // class CObjFactoryWdgtGroupBox
 

@@ -49,11 +49,11 @@ public: // interface methods of base class CObjFactory
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypePolyline)) override;
+        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypePolyline)) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypePolyline)) override;
+        const CDrawSettings& i_drawSettings = CDrawSettings(EGraphObjTypePolyline)) const override;
 
 }; // class CObjFactoryPolyline
 

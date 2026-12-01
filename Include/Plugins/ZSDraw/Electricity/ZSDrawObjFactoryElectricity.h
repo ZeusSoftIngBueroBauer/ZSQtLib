@@ -36,9 +36,7 @@ class CObjFactoryElectricity : public CObjFactoryGroup
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryElectricity"; }
 public: // dtor
     ~CObjFactoryElectricity() override;
@@ -48,7 +46,7 @@ protected: // ctor
         const QString& i_strGraphObjType,
         const QPixmap& i_pxmToolIcon = QPixmap() );
 
-}; // class CObjFactoryResistor
+}; // class CObjFactoryElectricity
 
 } // namespace ZS::Draw::Plugins::Electricity
 

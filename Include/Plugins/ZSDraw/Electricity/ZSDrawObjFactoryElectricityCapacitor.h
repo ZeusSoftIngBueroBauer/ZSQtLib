@@ -38,19 +38,21 @@ class CObjFactoryCapacitor : public CObjFactoryElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryCapacitor"; }
+    static QString namePrefix() { return "C"; }
+    static QString typeName() { return "Capacitor"; }
 public: // ctors and dtor
     CObjFactoryCapacitor( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryCapacitor() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return "C"; }
+    QString initialObjNamePrefix() const override { return namePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
         const CPhysValPoint& i_physValPoint,
-        const CDrawSettings& i_drawSettings) override;
+        const CDrawSettings& i_drawSettings) const override;
 
 }; // class CObjFactoryCapacitor
 

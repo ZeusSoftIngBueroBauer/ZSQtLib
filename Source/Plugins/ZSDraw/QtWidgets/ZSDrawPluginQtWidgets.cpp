@@ -46,14 +46,14 @@ using namespace ZS::System;
 class CDrawPluginQtWidgets : public QObject, public IDrawPluginInterface
 *******************************************************************************/
 
-//const QString CMainWindow::c_strActionNameDrawWdgtCheckBox           = c_strMenuNameDrawWidgets + ":C&heck Box";
-//const QString CMainWindow::c_strActionNameDrawWdgtComboBox           = c_strMenuNameDrawWidgets + ":&Combo Box";
-//const QString CMainWindow::c_strActionNameDrawWdgtGroupBox           = c_strMenuNameDrawWidgets + ":&Group Box";
-//const QString CMainWindow::c_strActionNameDrawWdgtLabel              = c_strMenuNameDrawWidgets + ":&Label";
-//const QString CMainWindow::c_strActionNameDrawWdgtLineEdit           = c_strMenuNameDrawWidgets + ":Line &Edit";
-//const QString CMainWindow::c_strActionNameDrawWdgtPushButton         = c_strMenuNameDrawWidgets + ":&Push Button";
+//const QString CMainWindow::c_strActionNameDrawWdgtCheckBox   = c_strMenuNameDrawWidgets + ":C&heck Box";
+//const QString CMainWindow::c_strActionNameDrawWdgtComboBox   = c_strMenuNameDrawWidgets + ":&Combo Box";
+//const QString CMainWindow::c_strActionNameDrawWdgtGroupBox   = c_strMenuNameDrawWidgets + ":&Group Box";
+//const QString CMainWindow::c_strActionNameDrawWdgtLabel      = c_strMenuNameDrawWidgets + ":&Label";
+//const QString CMainWindow::c_strActionNameDrawWdgtLineEdit   = c_strMenuNameDrawWidgets + ":Line &Edit";
+//const QString CMainWindow::c_strActionNameDrawWdgtPushButton = c_strMenuNameDrawWidgets + ":&Push Button";
 
-//const QString CMainWindow::c_strMenuNameDrawWidgets        = "Draw:&Widgets";
+//const QString CMainWindow::c_strMenuNameDrawWidgets = "Draw:&Widgets";
 //const QString CMainWindow::c_strObjFactoryQtWidgets = "QtWidgets";
 
 /*==============================================================================
@@ -130,7 +130,6 @@ CDrawPluginQtWidgets::~CDrawPluginQtWidgets()
     catch(...) {
     }
     m_pObjFactoryWdgtPushButton = nullptr;
-
 
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     m_pTrcAdminObj = nullptr;

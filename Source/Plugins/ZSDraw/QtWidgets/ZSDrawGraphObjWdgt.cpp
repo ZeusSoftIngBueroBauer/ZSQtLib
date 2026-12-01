@@ -61,12 +61,6 @@ class CGraphObjWdgt : public CGraphObj, public QGraphicsProxyWidget
 *******************************************************************************/
 
 /*==============================================================================
-public: // class members
-==============================================================================*/
-
-const QString CGraphObjWdgt::c_strFactoryGroupName = "Widgets";
-
-/*==============================================================================
 protected: // ctor
 ==============================================================================*/
 
@@ -78,7 +72,7 @@ CGraphObjWdgt::CGraphObjWdgt(
 //------------------------------------------------------------------------------
     CGraphObj(
         /* pDrawingScene       */ i_pDrawingScene,
-        /* strFactoryGroupName */ c_strFactoryGroupName,
+        /* strFactoryGroupName */ factoryGroupName(),
         /* type                */ EGraphObjTypeUserDefined,
         /* strType             */ i_strType,
         /* strObjName          */ i_strObjName),
@@ -102,7 +96,6 @@ CGraphObjWdgt::~CGraphObjWdgt()
         /* strAddInfo   */ "" );
 
     m_bDtorInProgress = true;
-
     emit_aboutToBeDestroyed();
 }
 
@@ -224,9 +217,9 @@ QRectF CGraphObjWdgt::boundingRect() const
 
 //------------------------------------------------------------------------------
 void CGraphObjWdgt::paint(
-    QPainter*                       i_pPainter,
+    QPainter* i_pPainter,
     const QStyleOptionGraphicsItem* i_pStyleOption,
-    QWidget*                        i_pWdgt )
+    QWidget* i_pWdgt )
 //------------------------------------------------------------------------------
 {
     QGraphicsProxyWidget::paint(i_pPainter,i_pStyleOption,i_pWdgt);

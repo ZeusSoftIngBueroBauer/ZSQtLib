@@ -24,29 +24,20 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
+#include "QtWidgets/ZSDrawObjFactoryWdgtComboBox.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
+
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
+#include "ZSSys/ZSSysException.h"
+#include "ZSSys/ZSSysTrcAdminObj.h"
+#include "ZSSys/ZSSysTrcMethod.h"
 
 #if QT_VERSION < 0x050000
 #include <QtXml/qxmlstream.h>
 #else
 #include <QtCore/qxmlstream.h>
 #endif
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsItem>
-#else
-#include <QtWidgets/QGraphicsItem>
-#endif
-
-#include "QtWidgets/ZSDrawObjFactoryWdgtComboBox.h"
-#include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
-
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysTrcAdminObj.h"
-#include "ZSSys/ZSSysTrcMethod.h"
-//#include "ZSSys/ZSSysTrcServer.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -56,7 +47,7 @@ using namespace ZS::Draw::Plugins::QtWidgets;
 
 
 /*******************************************************************************
-class CObjFactoryWdgtComboBox : public CObjFactory
+class CObjFactoryWdgtComboBox : public CObjFactoryWdgt
 *******************************************************************************/
 
 /*==============================================================================
@@ -66,21 +57,15 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryWdgtComboBox::CObjFactoryWdgtComboBox( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactory(
-        /* strGroupName    */ CGraphObjWdgt::c_strFactoryGroupName,
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::Plugins::QtWidgets",
-        /* strClassName    */ ClassName(),
-        /* iGraphObjType   */ EGraphObjTypeUserDefined,
-        /* strGraphObjType */ "ComboBox",
-        /* toolIcon        */ i_pxmToolIcon )
+    CObjFactoryWdgt(ClassName(), typeName(), i_pxmToolIcon)
 {
-} // default ctor
+}
 
 //------------------------------------------------------------------------------
 CObjFactoryWdgtComboBox::~CObjFactoryWdgtComboBox()
 //------------------------------------------------------------------------------
 {
-} // dtor
+}
 
 /*==============================================================================
 public: // interface methods
@@ -95,8 +80,8 @@ int CObjFactoryWdgtComboBox::getNumberOfCreatedGraphObjects() const
 
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryWdgtComboBox::createGraphObj(
-    CDrawingScene*       i_pDrawingScene,
-    const CDrawSettings& i_drawSettings )
+    CDrawingScene* i_pDrawingScene,
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -115,16 +100,21 @@ CGraphObj* CObjFactoryWdgtComboBox::createGraphObj(
     CDrawSettings drawSettings = i_drawSettings;
     drawSettings.setGraphObjType(EGraphObjTypeGroup);
     CGraphObj* pGraphObj = new CGraphObjWdgtComboBox(i_pDrawingScene);
-    pGraphObj->setDrawSettings(drawSettings);
+    QString strObjKey = pGraphObj->keyInTree();
+    if (i_pDrawingScene->getGraphObj(strObjKey) != nullptr) {
+        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(pGraphObj);
+        pGraphObj->setName(strObjName);
+    }
+    // Don't set the passed draw settings. The plugin object uses its own settings.
+    //pGraphObj->setDrawSettings(drawSettings);
     return pGraphObj;
-
-} // createGraphObj
+}
 
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryWdgtComboBox::createGraphObj(
-    CDrawingScene*       i_pDrawingScene,
+    CDrawingScene* i_pDrawingScene,
     const CPhysValPoint& i_physValPoint,
-    const CDrawSettings& i_drawSettings )
+    const CDrawSettings& i_drawSettings ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -144,74 +134,70 @@ CGraphObj* CObjFactoryWdgtComboBox::createGraphObj(
     CDrawSettings drawSettings = i_drawSettings;
     drawSettings.setGraphObjType(EGraphObjTypeGroup);
     CGraphObj* pGraphObj = new CGraphObjWdgtComboBox(i_pDrawingScene);
-    pGraphObj->setDrawSettings(drawSettings);
+    QString strObjKey = pGraphObj->keyInTree();
+    if (i_pDrawingScene->getGraphObj(strObjKey) != nullptr) {
+        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(pGraphObj);
+        pGraphObj->setName(strObjName);
+    }
+    // Don't set the passed draw settings. The plugin object uses its own settings.
+    //pGraphObj->setDrawSettings(drawSettings);
     return pGraphObj;
-
-} // createGraphObj
+}
 
 //------------------------------------------------------------------------------
 SErrResultInfo CObjFactoryWdgtComboBox::saveGraphObj(
     CGraphObj* i_pGraphObj, QXmlStreamWriter& i_xmlStreamWriter) const
 //------------------------------------------------------------------------------
 {
-    if( i_pGraphObj == nullptr )
-    {
+    if (i_pGraphObj == nullptr) {
         throw ZS::System::CException( __FILE__, __LINE__, EResultArgOutOfRange, "pGraphObj == nullptr" );
     }
 
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strAddTrcInfo  = "GraphObj:" + i_pGraphObj->NameSpace();
-        strAddTrcInfo += "::" + i_pGraphObj->ClassName();
-        strAddTrcInfo += "::" + i_pGraphObj->name();
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_pGraphObj->path();
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "saveGraphObj",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
     SErrResultInfo errResultInfo;
 
     CGraphObjWdgtComboBox* pGraphObj = dynamic_cast<CGraphObjWdgtComboBox*>(i_pGraphObj);
-
-    if( pGraphObj == nullptr )
-    {
+    if (pGraphObj == nullptr) {
         throw ZS::System::CException( __FILE__, __LINE__, EResultInvalidDynamicTypeCast, "pGraphObjWdgtComboBox == nullptr" );
     }
 
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(errResultInfo);
     }
-
     return errResultInfo;
-
-} // saveGraphObj
+}
 
 //------------------------------------------------------------------------------
 CGraphObj* CObjFactoryWdgtComboBox::loadGraphObj(
-    CDrawingScene*    i_pDrawingScene,
-    CGraphObjGroup*   /*i_pGraphObjGroup*/,
-    const QString&    /*i_strObjName*/,
-    QXmlStreamReader& i_xmlStreamReader )
+    CDrawingScene* i_pDrawingScene,
+    CGraphObjGroup* i_pGraphObjGroupParent,
+    const QString& i_strObjName,
+    QXmlStreamReader& i_xmlStreamReader) const
 //------------------------------------------------------------------------------
 {
-    if( i_pDrawingScene == nullptr )
-    {
-        throw ZS::System::CException( __FILE__, __LINE__, EResultArgOutOfRange, "pDrawingScene == nullptr" );
+    if (i_pDrawingScene == nullptr) {
+        throw ZS::System::CException(__FILE__, __LINE__, EResultArgOutOfRange, "pDrawingScene == nullptr");
     }
 
-    QString strAddTrcInfo;
-
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ParentGroup: " + QString(i_pGraphObjGroupParent == nullptr ? "null" : i_pGraphObjGroupParent->path())
+            + ", ObjName: " + i_strObjName;
+    }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "loadGraphObj",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
 
     CGraphObjWdgtComboBox* pGraphObj = nullptr;
 
@@ -221,5 +207,4 @@ CGraphObj* CObjFactoryWdgtComboBox::loadGraphObj(
         mthTracer.setMethodReturn(strMthRet);
     }
     return pGraphObj;
-
-} // loadGraphObj
+}
