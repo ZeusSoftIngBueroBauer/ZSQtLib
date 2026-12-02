@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "Electricity/ZSDrawObjFactoryElectricityVoltageSource.h"
-#include "Electricity/ZSDrawGraphObjElectricityVoltageSource.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSys/ZSSysException.h"
@@ -50,7 +49,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryVoltageSource::CObjFactoryVoltageSource( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), CGraphObjVoltageSource::TypeName(), i_pxmToolIcon)
 {
 }
 

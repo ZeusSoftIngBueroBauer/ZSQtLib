@@ -52,6 +52,9 @@ class CGraphObjResistor : public CGraphObjElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjResistor"; }
+    static QString TypeName() { return "Resistor"; }
+    static QString NamePrefix() { return "R"; }
+public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);
         if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {

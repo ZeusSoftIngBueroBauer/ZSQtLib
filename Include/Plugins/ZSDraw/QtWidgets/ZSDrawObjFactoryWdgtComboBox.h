@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_ObjFactoryWdgtComboBox_h
 
 #include "QtWidgets/ZSDrawObjFactoryWdgt.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
 
 namespace ZS::Draw::Plugins::QtWidgets
 {
@@ -36,13 +37,12 @@ class CObjFactoryWdgtComboBox : public CObjFactoryWdgt
 //******************************************************************************
 {
     static QString ClassName() { return "CObjFactoryWdgtComboBox"; }
-    static QString namePrefix() { return "Cmb"; }
-    static QString typeName() { return "ComboBox"; }
 public: // ctors and dtor
     CObjFactoryWdgtComboBox( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtComboBox() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return namePrefix(); }
+    QString typeName() const override { return CGraphObjWdgtComboBox::TypeName(); }
+    QString namePrefix() const override { return CGraphObjWdgtComboBox::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

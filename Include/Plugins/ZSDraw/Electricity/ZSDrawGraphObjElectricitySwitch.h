@@ -52,6 +52,8 @@ class CGraphObjSwitch : public CGraphObjElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjSwitch"; }
+    static QString TypeName() { return "Switch"; }
+    static QString NamePrefix() { return "S"; }
 public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);

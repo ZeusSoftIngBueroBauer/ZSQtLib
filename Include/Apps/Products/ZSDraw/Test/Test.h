@@ -48,7 +48,7 @@ class QPainterPath;
 #define TEST_LABELS_CHECK_POS 1
 #define TEST_LABELS_CHECK_POLARCOORS 1
 
-#define TEST_ALL 0
+#define TEST_ALL 1
 
 #if TEST_ALL == 0
 

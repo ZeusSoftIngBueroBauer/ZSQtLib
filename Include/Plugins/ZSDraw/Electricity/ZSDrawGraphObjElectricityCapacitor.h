@@ -27,7 +27,7 @@ may result in using the software modules.
 #ifndef ZSDraw_GraphObjElectricityCapacitor_h
 #define ZSDraw_GraphObjElectricityCapacitor_h
 
-#include "ZSDrawGraphObjElectricity.h"
+#include "Electricity/ZSDrawGraphObjElectricity.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 
 namespace ZS::Draw
@@ -52,6 +52,8 @@ class CGraphObjCapacitor : public CGraphObjElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjCapacitor"; }
+    static QString TypeName() { return "Capacitor"; }
+    static QString NamePrefix() { return "C"; }
 public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);

@@ -50,9 +50,9 @@ class CGraphObjVoltageSource : public CGraphObjElectricity
 *******************************************************************************/
 {
 public: // class methods
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjVoltageSource"; }
+    static QString TypeName() { return "VoltageSource"; }
+    static QString NamePrefix() { return "V"; }
 public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);

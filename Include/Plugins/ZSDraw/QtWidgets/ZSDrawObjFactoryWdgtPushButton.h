@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_ObjFactoryWdgtPushButton_h
 
 #include "QtWidgets/ZSDrawObjFactoryWdgt.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtPushButton.h"
 
 namespace ZS::Draw::Plugins::QtWidgets
 {
@@ -35,14 +36,14 @@ namespace ZS::Draw::Plugins::QtWidgets
 class CObjFactoryWdgtPushButton : public CObjFactoryWdgt
 //******************************************************************************
 {
+public: // class methods
     static QString ClassName() { return "CObjFactoryWdgtPushButton"; }
-    static QString namePrefix() { return "Btn"; }
-    static QString typeName() { return "PushButton"; }
 public: // ctors and dtor
     CObjFactoryWdgtPushButton( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtPushButton() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return namePrefix(); }
+    QString typeName() const override { return CGraphObjWdgtPushButton::TypeName(); }
+    QString namePrefix() const override { return CGraphObjWdgtPushButton::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

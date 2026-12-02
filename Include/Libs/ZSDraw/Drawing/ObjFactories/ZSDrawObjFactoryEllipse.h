@@ -45,7 +45,8 @@ public: // ctors and dtor
     CObjFactoryEllipse( const QPixmap& i_pxmToolIcon = QPixmap() );
     virtual ~CObjFactoryEllipse();
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return graphObjType2Str(EGraphObjTypeEllipse); }
+    QString typeName() const override { return graphObjType2Str(EGraphObjTypeEllipse); }
+    QString namePrefix() const override { return graphObjType2Str(EGraphObjTypeEllipse); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

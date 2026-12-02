@@ -53,7 +53,6 @@ class CGraphObjWdgt : public CGraphObj, public QGraphicsProxyWidget
 public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
     static QString ClassName() { return "CGraphObjWdgt"; }
-    static QString factoryGroupName() { return "QtWidgets"; }
 protected: // class Methods
     static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::GraphObjs::Plugins::QtWidgets"; }
 protected: // ctor

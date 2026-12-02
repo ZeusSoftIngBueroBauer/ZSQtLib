@@ -49,8 +49,8 @@ CObjFactoryWdgt::CObjFactoryWdgt(
     const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ CGraphObjWdgt::factoryGroupName(),
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::Plugins::QtWidgets",
+        /* strGroupName    */ GroupName(),
+        /* strNameSpace    */ TrcAdminNameSpace(),
         /* strClassName    */ i_strClassName,
         /* graphObjType    */ EGraphObjTypeUserDefined,
         /* strGraphObjType */ i_strGraphObjType,

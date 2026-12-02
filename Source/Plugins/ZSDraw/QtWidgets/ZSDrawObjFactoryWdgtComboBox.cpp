@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "QtWidgets/ZSDrawObjFactoryWdgtComboBox.h"
-#include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
@@ -57,7 +56,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryWdgtComboBox::CObjFactoryWdgtComboBox( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryWdgt(ClassName(), typeName(), i_pxmToolIcon)
+    CObjFactoryWdgt(ClassName(), CGraphObjWdgtComboBox::TypeName(), i_pxmToolIcon)
 {
 }
 

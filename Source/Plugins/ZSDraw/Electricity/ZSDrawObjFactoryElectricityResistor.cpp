@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "Electricity/ZSDrawObjFactoryElectricityResistor.h"
-#include "Electricity/ZSDrawGraphObjElectricityResistor.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSys/ZSSysException.h"
@@ -50,7 +49,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryResistor::CObjFactoryResistor( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), CGraphObjResistor::TypeName(), i_pxmToolIcon)
 {
 }
 

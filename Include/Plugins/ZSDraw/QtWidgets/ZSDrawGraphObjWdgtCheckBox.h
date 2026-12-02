@@ -38,10 +38,10 @@ class CGraphObjWdgtCheckBox : public CGraphObjWdgt
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjWdgtCheckBox"; }
+    static QString TypeName() { return "CheckBox"; }
+    static QString NamePrefix() { return "Chk"; }
 public: // ctors and dtor
     CGraphObjWdgtCheckBox(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtCheckBox();

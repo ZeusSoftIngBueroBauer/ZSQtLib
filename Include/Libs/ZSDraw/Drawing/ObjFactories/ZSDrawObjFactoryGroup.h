@@ -52,7 +52,8 @@ protected: // ctor
         const QString& i_strGraphObjType,
         const QPixmap& i_pxmToolIcon = QPixmap() );
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return graphObjType2Str(EGraphObjTypeGroup); }
+    QString typeName() const override { return graphObjType2Str(EGraphObjTypeGroup); }
+    QString namePrefix() const override { return graphObjType2Str(EGraphObjTypeGroup); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

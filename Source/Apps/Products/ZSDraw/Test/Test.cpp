@@ -29,7 +29,9 @@ ZeusSoft, Ing. Buero Bauer does not assume any liability for any damages which
 #include "WidgetCentral.h"
 
 #include "Electricity/ZSDrawGraphObjElectricity.h"
+#include "Electricity/ZSDrawObjFactoryElectricity.h"
 #include "QtWidgets/ZSDrawGraphObjWdgt.h"
+#include "QtWidgets/ZSDrawObjFactoryWdgt.h"
 
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
@@ -1633,12 +1635,12 @@ void CTest::createTestGroupAddPlugins(ZS::Test::CTestStepGroup* i_pTestStepGroup
     ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
 
 #if TEST_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered(CGraphObjElectricity::factoryGroupName())) {
+    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryElectricity::GroupName())) {
         createTestGroupAddPluginElectricityShapes(pGrpPlugins);
     }
 #endif
 #if TEST_PLUGINS_QTWIDGETS == 1
-    if (CObjFactory::isFactoryGroupRegistered(CGraphObjWdgt::factoryGroupName())) {
+    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryWdgt::GroupName())) {
         createTestGroupAddPluginQtWidgets(pGrpPlugins);
     }
 #endif
@@ -1966,12 +1968,12 @@ void CTest::createTestGroupDrawPlugins(ZS::Test::CTestStepGroup* i_pTestStepGrou
     ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
 
 #if TEST_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered("Electricity")) {
+    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryElectricity::GroupName())) {
         createTestGroupDrawPluginElectricityShapes(pGrpPlugins);
     }
 #endif
 #if TEST_PLUGINS_QTWIDGETS == 1
-    if (CObjFactory::isFactoryGroupRegistered("QtWidgets")) {
+    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryWdgt::GroupName())) {
         createTestGroupDrawPluginQtWidgets(pGrpPlugins);
     }
 #endif
@@ -4101,7 +4103,7 @@ void CTest::doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep* i_pTestStep)
         pDragDropEv = nullptr;
         delete pMimeData;
         pMimeData = nullptr;
-        QString strInitialGraphObjNamePrefix = pObjFactory->initialObjNamePrefix();
+        QString strInitialGraphObjNamePrefix = pObjFactory->namePrefix();
         int iInstCountPrev = pObjFactory->getNumberOfCreatedGraphObjects() - 1;
         QString strGraphObjNameOfCreatedObject = strInitialGraphObjNamePrefix + QString::number(iInstCountPrev);
         QString strKeyInTreeCreated = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjNameOfCreatedObject);
@@ -4867,7 +4869,7 @@ void CTest::doTestStepDrawGraphObj(ZS::Test::CTestStep* i_pTestStep)
         else if (strMethod == "setResultValues") {
             int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
                 i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
-            QString strInitialGraphObjNamePrefix = pObjFactory->initialObjNamePrefix();
+            QString strInitialGraphObjNamePrefix = pObjFactory->namePrefix();
             int iInstCountPrev = pObjFactory->getNumberOfCreatedGraphObjects() - 1;
             QString strGraphObjNameOfCreatedObject = strInitialGraphObjNamePrefix + QString::number(iInstCountPrev);
             QString strKeyInTreeCreated = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjNameOfCreatedObject);

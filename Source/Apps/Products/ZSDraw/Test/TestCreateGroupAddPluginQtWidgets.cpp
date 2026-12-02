@@ -27,6 +27,7 @@ may result in using the software modules.
 #include "Test/Test.h"
 #include "Test/TestConfig.h"
 
+#include "QtWidgets/ZSDrawObjFactoryWdgt.h"
 #include "QtWidgets/ZSDrawGraphObjWdgtCheckBox.h"
 #include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
 #include "QtWidgets/ZSDrawGraphObjWdgtGroupBox.h"
@@ -118,8 +119,8 @@ void CTest::createTestGroupAddPluginQtWidgetsCheckBoxes(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "QtWidgets";
-    QString strGraphObjType = "xxx";
+    QString strFactoryGroupName = CObjFactoryWdgt::GroupName();
+    QString strGraphObjType = CGraphObjWdgtCheckBox::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -164,6 +165,36 @@ void CTest::createTestGroupAddPluginQtWidgetsCheckBoxes(
     initInstCounts();
     initObjectCoors();
 
+    // CheckBox1
+    //----------
+
+    //strObjName = "DrawingScene";
+    //strMethod = "addGraphObj";
+    //strMthArgs = c_strGraphObjNameQtWidgetsCheckBox1;
+    //pTestStep = new ZS::Test::CTestStep(
+    //    /* pTest           */ this,
+    //    /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+    //    /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+    //    /* pGrpParent      */ pGrpPlugin,
+    //    /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
+    //strObjName = c_strGraphObjNameQtWidgetsCheckBox1;
+    //m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    //m_ptPosQtWidgetsCheckBox1 = QPointF(200.0, 200.0);
+    //m_pPhysValRectQtWidgetsCheckBox1->setSize(CGraphObjWdgtCheckBox::initialSize(m_pDrawingScene));
+    //m_pPhysValRectQtWidgetsCheckBox1->setCenter(
+    //    CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsCheckBox1, Units.Length.px));
+    //pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    //pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    //pTestStep->setConfigValue("GraphObjName", strObjName);
+    //pTestStep->setConfigValue("Rect", m_pPhysValRectQtWidgetsCheckBox1->toQRectF());
+    //pTestStep->setConfigValue("Rect.Unit", strUnit);
+    //pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    //strlstExpectedValues.clear();
+    //strlstExpectedValues.append(resultValuesForGroup(
+    //    strObjName, m_ptPosQtWidgetsCheckBox1, *m_pPhysValRectQtWidgetsCheckBox1,
+    //    false, iResultValuesPrecision));
+    //pTestStep->setExpectedValues(strlstExpectedValues);
+
 }
 
 //------------------------------------------------------------------------------
@@ -183,8 +214,8 @@ void CTest::createTestGroupAddPluginQtWidgetsComboBoxes(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "QtWidgets";
-    QString strGraphObjType = "xxx";
+    QString strFactoryGroupName = CObjFactoryWdgt::GroupName();
+    QString strGraphObjType = CGraphObjWdgtComboBox::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -248,8 +279,8 @@ void CTest::createTestGroupAddPluginQtWidgetsGroupBoxes(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "QtWidgets";
-    QString strGraphObjType = "xxx";
+    QString strFactoryGroupName = CObjFactoryWdgt::GroupName();
+    QString strGraphObjType = CGraphObjWdgtGroupBox::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -313,8 +344,8 @@ void CTest::createTestGroupAddPluginQtWidgetsLabels(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "QtWidgets";
-    QString strGraphObjType = "xxx";
+    QString strFactoryGroupName = CObjFactoryWdgt::GroupName();
+    QString strGraphObjType = CGraphObjWdgtLabel::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -378,8 +409,8 @@ void CTest::createTestGroupAddPluginQtWidgetsLineEdits(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "QtWidgets";
-    QString strGraphObjType = "xxx";
+    QString strFactoryGroupName = CObjFactoryWdgt::GroupName();
+    QString strGraphObjType = CGraphObjWdgtLineEdit::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -443,8 +474,8 @@ void CTest::createTestGroupAddPluginQtWidgetsPushButtons(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "QtWidgets";
-    QString strGraphObjType = "xxx";
+    QString strFactoryGroupName = CObjFactoryWdgt::GroupName();
+    QString strGraphObjType = CGraphObjWdgtPushButton::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();

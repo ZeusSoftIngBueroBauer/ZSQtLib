@@ -38,7 +38,6 @@ class CGraphObjElectricity : public CGraphObjGroup
 public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     static QString ClassName() { return "CGraphObjElectricity"; }
-    static QString factoryGroupName() { return "Electricity"; }
 protected: // class Methods
     static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::GraphObjs::Plugins::Electricity"; }
 protected: // ctor

@@ -25,6 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "QtWidgets/ZSDrawGraphObjWdgt.h"
+#include "QtWidgets/ZSDrawObjFactoryWdgt.h"
 
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
 #include "ZSDraw/Common/ZSDrawAux.h"
@@ -72,7 +73,7 @@ CGraphObjWdgt::CGraphObjWdgt(
 //------------------------------------------------------------------------------
     CGraphObj(
         /* pDrawingScene       */ i_pDrawingScene,
-        /* strFactoryGroupName */ factoryGroupName(),
+        /* strFactoryGroupName */ CObjFactoryWdgt::GroupName(),
         /* type                */ EGraphObjTypeUserDefined,
         /* strType             */ i_strType,
         /* strObjName          */ i_strObjName),

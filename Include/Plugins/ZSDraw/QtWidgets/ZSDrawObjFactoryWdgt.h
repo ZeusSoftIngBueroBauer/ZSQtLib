@@ -38,6 +38,9 @@ class CObjFactoryWdgt : public CObjFactory
 public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
     static QString ClassName() { return "CObjFactoryWdgt"; }
+    static QString GroupName() { return "QtWidgets"; }
+protected: // class Methods
+    static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::ObjFactories::Plugins::QtWidgets"; }
 public: // dtor
     ~CObjFactoryWdgt() override;
 protected: // ctor

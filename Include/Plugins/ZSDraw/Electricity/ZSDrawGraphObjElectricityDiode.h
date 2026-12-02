@@ -52,6 +52,8 @@ class CGraphObjDiode : public CGraphObjElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjDiode"; }
+    static QString TypeName() { return "Diode"; }
+    static QString NamePrefix() { return "D"; }
 public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);

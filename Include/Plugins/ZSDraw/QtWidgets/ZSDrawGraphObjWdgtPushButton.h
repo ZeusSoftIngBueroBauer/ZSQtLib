@@ -38,10 +38,10 @@ class CGraphObjWdgtPushButton : public CGraphObjWdgt
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjWdgtPushButton"; }
+    static QString TypeName() { return "PushButton"; }
+    static QString NamePrefix() { return "Btn"; }
 public: // ctors and dtor
     CGraphObjWdgtPushButton(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtPushButton();

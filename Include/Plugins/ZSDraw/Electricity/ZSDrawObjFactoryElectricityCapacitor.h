@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_ObjFactoryElectricityCapacitor_h
 
 #include "Electricity/ZSDrawObjFactoryElectricity.h"
+#include "Electricity/ZSDrawGraphObjElectricityCapacitor.h"
 
 namespace ZS::Draw::Plugins::Electricity
 {
@@ -38,13 +39,12 @@ class CObjFactoryCapacitor : public CObjFactoryElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryCapacitor"; }
-    static QString namePrefix() { return "C"; }
-    static QString typeName() { return "Capacitor"; }
 public: // ctors and dtor
     CObjFactoryCapacitor( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryCapacitor() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return namePrefix(); }
+    QString typeName() const override { return CGraphObjCapacitor::TypeName(); }
+    QString namePrefix() const override { return CGraphObjCapacitor::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "Electricity/ZSDrawObjFactoryElectricityDiode.h"
-#include "Electricity/ZSDrawGraphObjElectricityDiode.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSys/ZSSysException.h"
@@ -50,7 +49,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryDiode::CObjFactoryDiode( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), CGraphObjDiode::TypeName(), i_pxmToolIcon)
 {
 }
 

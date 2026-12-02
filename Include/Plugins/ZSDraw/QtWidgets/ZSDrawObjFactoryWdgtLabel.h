@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_ObjFactoryWdgtLabel_h
 
 #include "QtWidgets/ZSDrawObjFactoryWdgt.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtLabel.h"
 
 namespace ZS::Draw::Plugins::QtWidgets
 {
@@ -36,13 +37,12 @@ class CObjFactoryWdgtLabel : public CObjFactoryWdgt
 //******************************************************************************
 {
     static QString ClassName() { return "CObjFactoryWdgtLabel"; }
-    static QString namePrefix() { return "Lbl"; }
-    static QString typeName() { return "Label"; }
 public: // ctors and dtor
     CObjFactoryWdgtLabel( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtLabel() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return namePrefix(); }
+    QString typeName() const override { return CGraphObjWdgtLabel::TypeName(); }
+    QString namePrefix() const override { return CGraphObjWdgtLabel::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

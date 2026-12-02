@@ -38,10 +38,10 @@ class CGraphObjWdgtComboBox : public CGraphObjWdgt
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjWdgtComboBox"; }
+    static QString TypeName() { return "ComboBox"; }
+    static QString NamePrefix() { return "Cmb"; }
 public: // ctors and dtor
     CGraphObjWdgtComboBox(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtComboBox();

@@ -37,10 +37,11 @@ namespace ZS::Draw::Plugins::QtWidgets
 class CGraphObjWdgtLabel : public CGraphObjWdgt
 //******************************************************************************
 {
-    /*! Returns the namespace the class belongs to. */
+public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjWdgtLabel"; }
+    static QString TypeName() { return "Label"; }
+    static QString NamePrefix() { return "Lbl"; }
 public: // ctors and dtor
     CGraphObjWdgtLabel(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtLabel();

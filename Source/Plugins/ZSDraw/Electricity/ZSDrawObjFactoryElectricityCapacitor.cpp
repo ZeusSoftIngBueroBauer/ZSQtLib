@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "Electricity/ZSDrawObjFactoryElectricityCapacitor.h"
-#include "Electricity/ZSDrawGraphObjElectricityCapacitor.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSys/ZSSysException.h"
@@ -50,7 +49,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryCapacitor::CObjFactoryCapacitor( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryElectricity(ClassName(), typeName(), i_pxmToolIcon)
+    CObjFactoryElectricity(ClassName(), CGraphObjCapacitor::TypeName(), i_pxmToolIcon)
 {
 }
 

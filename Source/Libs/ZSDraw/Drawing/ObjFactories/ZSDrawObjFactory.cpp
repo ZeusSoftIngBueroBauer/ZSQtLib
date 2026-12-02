@@ -151,7 +151,7 @@ protected: // ctor
         To group the factory in index tree
         (e.g. "Standard Shapes", "Connections", "Widgets", "Electricity").
         Use "c_strGroupSeparator" ("::") to separate groups.
-    @param i_strNameSpace [in]
+    @param i_strTraceAdminNameSpace [in]
         Name space of the class to classify the class within the trace admin object tree.
         This name space is not necessary the same as the C++ name space the class belongs to.
         E.g. the class may belong to the C++ name space "ZS::Draw", but the path to the trace admin
@@ -171,7 +171,7 @@ protected: // ctor
 */
 CObjFactory::CObjFactory(
     const QString& i_strGroupName,
-    const QString& i_strNameSpace,
+    const QString& i_strTraceAdminNameSpace,
     const QString& i_strClassName,
     EGraphObjType  i_eGraphObjType,
     const QString& i_strGraphObjType,
@@ -196,7 +196,7 @@ CObjFactory::CObjFactory(
             /* strNodeSeparator */ "::" );
     }
 
-    m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(i_strNameSpace, i_strClassName);
+    m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(i_strTraceAdminNameSpace, i_strClassName);
 
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -359,7 +359,7 @@ public: // overridables
 QString CObjFactory::getInitialObjName() const
 //------------------------------------------------------------------------------
 {
-    return initialObjNamePrefix() + QString::number(getNumberOfCreatedGraphObjects());
+    return namePrefix() + QString::number(getNumberOfCreatedGraphObjects());
 }
 
 /*==============================================================================

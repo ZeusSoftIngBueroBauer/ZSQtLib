@@ -25,6 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "Electricity/ZSDrawGraphObjElectricity.h"
+#include "Electricity/ZSDrawObjFactoryElectricity.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -51,7 +52,11 @@ CGraphObjElectricity::CGraphObjElectricity(
     const QString& i_strType,
     const QString& i_strObjName) :
 //------------------------------------------------------------------------------
-    CGraphObjGroup(i_pDrawingScene, factoryGroupName(), i_strType, i_strObjName)
+    CGraphObjGroup(
+        /* pDrawingScene       */ i_pDrawingScene,
+        /* strFactoryGroupName */ CObjFactoryElectricity::GroupName(),
+        /* strType             */ i_strType,
+        /* strObjName          */ i_strObjName)
 {
 }
 

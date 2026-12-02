@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_ObjFactoryWdgtLineEdit_h
 
 #include "QtWidgets/ZSDrawObjFactoryWdgt.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtLineEdit.h"
 
 namespace ZS::Draw::Plugins::QtWidgets
 {
@@ -35,14 +36,14 @@ namespace ZS::Draw::Plugins::QtWidgets
 class CObjFactoryWdgtLineEdit : public CObjFactoryWdgt
 //******************************************************************************
 {
+public: // class methods
     static QString ClassName() { return "CObjFactoryWdgtLineEdit"; }
-    static QString namePrefix() { return "Edt"; }
-    static QString typeName() { return "LineEdit"; }
 public: // ctors and dtor
     CObjFactoryWdgtLineEdit( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtLineEdit() override;
 public: // interface methods of base class CObjFactory
-    QString initialObjNamePrefix() const override { return namePrefix(); }
+    QString typeName() const override { return CGraphObjWdgtLineEdit::TypeName(); }
+    QString namePrefix() const override { return CGraphObjWdgtLineEdit::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

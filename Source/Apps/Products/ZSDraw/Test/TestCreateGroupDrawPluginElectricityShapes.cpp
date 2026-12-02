@@ -27,6 +27,7 @@ may result in using the software modules.
 #include "Test/Test.h"
 #include "Test/TestConfig.h"
 
+#include "Electricity/ZSDrawObjFactoryElectricity.h"
 #include "Electricity/ZSDrawGraphObjElectricityCapacitor.h"
 #include "Electricity/ZSDrawGraphObjElectricityDiode.h"
 #include "Electricity/ZSDrawGraphObjElectricityInductor.h"
@@ -122,8 +123,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesCapacitors(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "Capacitor";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjCapacitor::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -469,8 +470,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesDiodes(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "Diode";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjDiode::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -816,8 +817,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesInductors(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "Inductor";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjInductor::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -1163,8 +1164,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistors(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "Resistor";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjResistor::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -1496,7 +1497,7 @@ void CTest::createTestGroupDrawPluginElectricityShapesResistors(
 //------------------------------------------------------------------------------
 void CTest::createTestGroupDrawPluginElectricityShapesSwitches(
     ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
-    //------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -1510,8 +1511,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesSwitches(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "Switch";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjSwitch::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -1857,8 +1858,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesTransistors(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "Transistor";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjTransistor::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
@@ -2204,8 +2205,8 @@ void CTest::createTestGroupDrawPluginElectricityShapesVoltageSources(
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
 
-    QString strFactoryGroupName = "Electricity";
-    QString strGraphObjType = "VoltageSource";
+    QString strFactoryGroupName = CObjFactoryElectricity::GroupName();
+    QString strGraphObjType = CGraphObjVoltageSource::TypeName();
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();

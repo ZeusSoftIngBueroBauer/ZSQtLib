@@ -38,6 +38,9 @@ class CObjFactoryElectricity : public CObjFactoryGroup
 public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
     static QString ClassName() { return "CObjFactoryElectricity"; }
+    static QString GroupName() { return "Electricity"; }
+protected: // class Methods
+    static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::ObjFactories::Plugins::Electricity"; }
 public: // dtor
     ~CObjFactoryElectricity() override;
 protected: // ctor

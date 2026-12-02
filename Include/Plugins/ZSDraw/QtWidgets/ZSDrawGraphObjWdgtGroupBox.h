@@ -38,10 +38,10 @@ class CGraphObjWdgtGroupBox : public CGraphObjWdgt
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjWdgtGroupBox"; }
+    static QString TypeName() { return "GroupBox"; }
+    static QString NamePrefix() { return "Grp"; }
 public: // ctors and dtor
     CGraphObjWdgtGroupBox(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtGroupBox();

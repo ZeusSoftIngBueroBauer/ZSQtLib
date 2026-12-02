@@ -56,8 +56,9 @@ class CGraphObjTransistor : public CGraphObjElectricity
 *******************************************************************************/
 {
 public: // class methods
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjTransistor"; }
+    static QString TypeName() { return "Transistor"; }
+    static QString NamePrefix() { return "T"; }
 public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);

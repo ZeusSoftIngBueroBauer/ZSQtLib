@@ -49,8 +49,8 @@ CObjFactoryElectricity::CObjFactoryElectricity(
     const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactoryGroup(
-        /* strGroupName    */ CGraphObjElectricity::factoryGroupName(),
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::Plugins::Electricity",
+        /* strGroupName    */ GroupName(),
+        /* strNameSpace    */ TrcAdminNameSpace(),
         /* strClassName    */ i_strClassName,
         /* strGraphObjType */ i_strGraphObjType,
         /* toolIcon        */ i_pxmToolIcon )

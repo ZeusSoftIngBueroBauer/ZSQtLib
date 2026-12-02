@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "QtWidgets/ZSDrawObjFactoryWdgtLineEdit.h"
-#include "QtWidgets/ZSDrawGraphObjWdgtLineEdit.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
@@ -57,7 +56,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CObjFactoryWdgtLineEdit::CObjFactoryWdgtLineEdit( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
-    CObjFactoryWdgt(ClassName(), typeName(), i_pxmToolIcon)
+    CObjFactoryWdgt(ClassName(), CGraphObjWdgtLineEdit::TypeName(), i_pxmToolIcon)
 {
 }
 

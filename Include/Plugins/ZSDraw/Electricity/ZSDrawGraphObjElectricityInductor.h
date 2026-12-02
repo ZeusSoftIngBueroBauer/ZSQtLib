@@ -52,6 +52,8 @@ class CGraphObjInductor : public CGraphObjElectricity
 public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjInductor"; }
+    static QString TypeName() { return "Inductor"; }
+    static QString NamePrefix() { return "L"; }
 public: // type definitions and constants
     static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
         CPhysValSize physValSize(*i_pDrawingScene);

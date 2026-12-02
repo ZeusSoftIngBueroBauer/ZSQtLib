@@ -37,10 +37,11 @@ namespace ZS::Draw::Plugins::QtWidgets
 class CGraphObjWdgtLineEdit : public CGraphObjWdgt
 //******************************************************************************
 {
-    /*! Returns the namespace the class belongs to. */
+public: // class methods
     static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CGraphObjWdgtLineEdit"; }
+    static QString TypeName() { return "LineEdit"; }
+    static QString NamePrefix() { return "Edt"; }
 public: // ctors and dtor
     CGraphObjWdgtLineEdit(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtLineEdit();

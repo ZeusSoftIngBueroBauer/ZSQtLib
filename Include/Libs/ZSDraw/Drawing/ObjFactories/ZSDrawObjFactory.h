@@ -98,7 +98,7 @@ public: // class methods
 protected: // ctor
     CObjFactory(
         const QString& i_strGroupName,
-        const QString& i_strNameSpace,
+        const QString& i_strTraceAdminNameSpace,
         const QString& i_strClassName,
         EGraphObjType i_eGraphObjType,
         const QString& i_strGraphObjType,
@@ -106,7 +106,8 @@ protected: // ctor
 public: // dtor
     virtual ~CObjFactory();
 public: // interface methods
-    virtual QString initialObjNamePrefix() const = 0;
+    virtual QString typeName() const = 0;
+    virtual QString namePrefix() const = 0;
     virtual int getNumberOfCreatedGraphObjects() const = 0;
     virtual CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
