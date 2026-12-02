@@ -1466,13 +1466,15 @@ void CIpcTrcServer::traceMethodLeave(
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);
-    if (i_pTrcAdminObj != nullptr && i_pTrcAdminObj->areMethodCallsActive(EMethodTraceDetailLevel::EnterLeave) && isActive()) {
+    if (i_pTrcAdminObj != nullptr && isActive()) {
         addEntry(
             /* strThreadName */ currentThreadName(),
             /* dt            */ QDateTime::currentDateTime(),
             /* fSysTimeInSec */ Time::getProcTimeInSec(),
             /* mthDir        */ EMethodDir::Leave,
-            /* pTrcAdminObj  */ i_pTrcAdminObj,
+            /file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
+file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
+* pTrcAdminObj  */ i_pTrcAdminObj,
             /* strObjName    */ i_strObjName,
             /* strMethod     */ i_strMethod,
             /* strAddInfo    */ i_strMethodReturn,

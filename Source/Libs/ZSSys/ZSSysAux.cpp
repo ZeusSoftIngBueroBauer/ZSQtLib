@@ -37,6 +37,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysEnumEntry.h"
 #include "ZSSys/ZSSysErrLog.h"
 #include "ZSSys/ZSSysException.h"
+#include "ZSSys/ZSSysMath.h"
 #include "ZSSys/ZSSysMsg.h"
 #include "ZSSys/ZSSysRequest.h"
 
@@ -1441,47 +1442,48 @@ Enum Qt::CursorShape
 static const ZS::System::SEnumEntry s_arEnumStrCursorShape[] =
 //------------------------------------------------------------------------------
 {
-    /*  0 */ SEnumEntry( static_cast<int>(Qt::ArrowCursor), "Arrow" ),
-    /*  1 */ SEnumEntry( static_cast<int>(Qt::UpArrowCursor), "UpArrow" ),
-    /*  2 */ SEnumEntry( static_cast<int>(Qt::CrossCursor), "Cross" ),
-    /*  3 */ SEnumEntry( static_cast<int>(Qt::WaitCursor), "Wait" ),
-    /*  4 */ SEnumEntry( static_cast<int>(Qt::IBeamCursor), "IBeam" ),
-    /*  5 */ SEnumEntry( static_cast<int>(Qt::SizeVerCursor), "SizeVer" ),
-    /*  6 */ SEnumEntry( static_cast<int>(Qt::SizeHorCursor), "SizeHor" ),
-    /*  7 */ SEnumEntry( static_cast<int>(Qt::SizeBDiagCursor), "SizeBDiag" ),
-    /*  8 */ SEnumEntry( static_cast<int>(Qt::SizeFDiagCursor), "SizeFDiag" ),
-    /*  9 */ SEnumEntry( static_cast<int>(Qt::SizeAllCursor), "SizeAll" ),
-    /* 10 */ SEnumEntry( static_cast<int>(Qt::BlankCursor), "Blank" ),
-    /* 11 */ SEnumEntry( static_cast<int>(Qt::SplitVCursor), "SplitV" ),
-    /* 12 */ SEnumEntry( static_cast<int>(Qt::SplitHCursor), "SplitH" ),
-    /* 13 */ SEnumEntry( static_cast<int>(Qt::PointingHandCursor), "PointingHand" ),
-    /* 14 */ SEnumEntry( static_cast<int>(Qt::ForbiddenCursor), "Forbidden" ),
-    /* 15 */ SEnumEntry( static_cast<int>(Qt::WhatsThisCursor), "WhatsThis" ),
-    /* 16 */ SEnumEntry( static_cast<int>(Qt::BusyCursor), "Busy" ),
-    /* 17 */ SEnumEntry( static_cast<int>(Qt::OpenHandCursor), "OpenHand" ),
-    /* 18 */ SEnumEntry( static_cast<int>(Qt::ClosedHandCursor), "ClosedHand" ),
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
-    /* 19 */ SEnumEntry( static_cast<int>(Qt::DragCopyCursor), "DragCopy" ),
-    /* 20 */ SEnumEntry( static_cast<int>(Qt::DragMoveCursor), "DragMove" ),
-    /* 21 */ SEnumEntry( static_cast<int>(Qt::DragLinkCursor), "DragLink" ),
-    #else
-    /* 19 */ SEnumEntry( 19, "Undefined (19)" ),
-    /* 20 */ SEnumEntry( 20, "Undefined (20)" ),
-    /* 21 */ SEnumEntry( 21, "Undefined (21)" ),
-    #endif
-    /* 22 */ SEnumEntry( 22, "Undefined (22)" ),
-    /* 23 */ SEnumEntry( 23, "Undefined (23)" ),
-    /* 24 */ SEnumEntry( static_cast<int>(Qt::BitmapCursor), "Bitmap" ),
-    /* 25 */ SEnumEntry( static_cast<int>(Qt::CustomCursor), "Custom" )
+    /*  0 */ SEnumEntry(Qt::ArrowCursor, "Arrow"),
+    /*  1 */ SEnumEntry(Qt::UpArrowCursor, "UpArrowCursor"),
+    /*  2 */ SEnumEntry(Qt::CrossCursor, "CrossCursor"),
+    /*  3 */ SEnumEntry(Qt::WaitCursor, "WaitCursor"),
+    /*  4 */ SEnumEntry(Qt::IBeamCursor, "IBeamCursor"),
+    /*  5 */ SEnumEntry(Qt::SizeVerCursor, "SizeVerCursor"),
+    /*  6 */ SEnumEntry(Qt::SizeHorCursor, "SizeHorCursor"),
+    /*  7 */ SEnumEntry(Qt::SizeBDiagCursor, "SizeBDiagCursor"),
+    /*  8 */ SEnumEntry(Qt::SizeFDiagCursor, "SizeFDiagCursor"),
+    /*  9 */ SEnumEntry(Qt::SizeAllCursor, "SizeAllCursor"),
+    /* 10 */ SEnumEntry(Qt::BlankCursor, "BlankCursor"),
+    /* 11 */ SEnumEntry(Qt::SplitVCursor, "SplitVCursor"),
+    /* 12 */ SEnumEntry(Qt::SplitHCursor, "SplitHCursor"),
+    /* 13 */ SEnumEntry(Qt::PointingHandCursor, "PointingHandCursor"),
+    /* 14 */ SEnumEntry(Qt::ForbiddenCursor, "ForbiddenCursor"),
+    /* 15 */ SEnumEntry(Qt::OpenHandCursor, "OpenHandCursor"),
+    /* 16 */ SEnumEntry(Qt::ClosedHandCursor, "ClosedHandCursor"),
+    /* 17 */ SEnumEntry(Qt::WhatsThisCursor, "WhatsThisCursor"),
+    /* 18 */ SEnumEntry(Qt::BusyCursor, "BusyCursor"),
+    /* 19 */ SEnumEntry(Qt::DragMoveCursor, "DragMoveCursor"),
+    /* 20 */ SEnumEntry(Qt::DragCopyCursor, "DragCopyCursor"),
+    /* 21 */ SEnumEntry(Qt::DragLinkCursor, "DragLinkCursor"),
+    /* 22 */ SEnumEntry(22, "? (22)"),
+    /* 23 */ SEnumEntry(23, "? (23)"),
+    /* 24 */ SEnumEntry(Qt::BitmapCursor, "BitmapCursor"),
+    /* 25 */ SEnumEntry(Qt::CustomCursor, "Custom")
 };
 
 //------------------------------------------------------------------------------
-QString ZS::System::qCursorShape2Str( int i_shape )
+QString ZS::System::qCursorShape2Str( Qt::CursorShape i_shape )
 //------------------------------------------------------------------------------
 {
     return SEnumEntry::enumerator2Str(s_arEnumStrCursorShape, _ZSArrLen(s_arEnumStrCursorShape), i_shape);
 }
 
+//------------------------------------------------------------------------------
+Qt::CursorShape ZS::System::str2CursorShape(const QString& i_strCursorShape, bool* o_pbOk)
+//------------------------------------------------------------------------------
+{
+    return static_cast<Qt::CursorShape>(SEnumEntry::str2Enumerator(
+        s_arEnumStrCursorShape, _ZSArrLen(s_arEnumStrCursorShape), i_strCursorShape, -1, Qt::CaseInsensitive, o_pbOk));
+}
 
 /*==============================================================================
 Enum Qt::DropAction
@@ -1543,13 +1545,6 @@ QString ZS::System::qDropActions2Str( int i_actions )
         strAction = "? (" + QString::number(i_actions, 16) + ")";
     }
     return strAction;
-}
-
-//------------------------------------------------------------------------------
-QString ZS::System::qEvent2Str( QEvent* i_pEv )
-//------------------------------------------------------------------------------
-{
-    return qEventType2Str(i_pEv->type());
 }
 
 /*==============================================================================
@@ -1845,43 +1840,40 @@ QString ZS::System::qEventType2Str( int i_type, bool i_bShort )
 //------------------------------------------------------------------------------
 {
     QString str;
-
-    if( i_type == 512 )
-    {
+    if (i_type == 512) {
         str = "ReservedQtJambisMetaCall";
     }
-    else if( i_type == 513 )
-    {
+    else if (i_type == 513 ) {
         str = "ReservedQtJambisDeleteOnMainThread";
     }
-    else if( i_type == 1000 )
-    {
-        if( i_bShort ) str = "User";
+    else if (i_type == 1000) {
+        if (i_bShort) str = "User";
         else str = "First user event id";
     }
-    else if( i_type == 65535 )
-    {
-        if( i_bShort ) str = "MaxUser";
+    else if (i_type == 65535) {
+        if (i_bShort) str = "MaxUser";
         else str = "Max user event id";
     }
-    else if( i_type < _ZSArrLen(s_arEnumStrQEventType) )
-    {
-        if( i_bShort )
-        {
+    else if (i_type < _ZSArrLen(s_arEnumStrQEventType)) {
+        if (i_bShort) {
             str = SEnumEntry::enumerator2Str(s_arEnumStrQEventType, _ZSArrLen(s_arEnumStrQEventType), i_type);
         }
-        else
-        {
+        else {
             str = SEnumEntry::enumerator2Str(s_arEnumStrQEventType, _ZSArrLen(s_arEnumStrQEventType), i_type, 1);
         }
     }
-    else
-    {
+    else {
         str = "? (=" + QString::number(i_type) + ")";
     }
     return str;
+}
 
-} // qEventType2Str
+//------------------------------------------------------------------------------
+QString ZS::System::qEvent2Str( QEvent* i_pEv )
+//------------------------------------------------------------------------------
+{
+    return "Type: " + qEventType2Str(i_pEv->type()) + ", Accepted: " + bool2Str(i_pEv->isAccepted());
+}
 
 /*==============================================================================
 Enum Qt::FocusReasong
@@ -1982,109 +1974,113 @@ QString ZS::System::qItemDataRole2Str( int i_role )
 Enum Qt::ItemFlag
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
+/*------------------------------------------------------------------------------
+enum ItemFlag {
+    NoItemFlags = 0,
+    ItemIsSelectable = 1,
+    ItemIsEditable = 2,
+    ItemIsDragEnabled = 4,
+    ItemIsDropEnabled = 8,
+    ItemIsUserCheckable = 16,
+    ItemIsEnabled = 32,
+    ItemIsAutoTristate = 64,
+    ItemNeverHasChildren = 128,
+    ItemIsUserTristate = 256
+}; */
 QString ZS::System::qItemFlags2Str( quint32 i_flags )
 //------------------------------------------------------------------------------
 {
     QString str;
-
-    /*
-    enum ItemFlag {
-        NoItemFlags = 0,
-        ItemIsSelectable = 1,
-        ItemIsEditable = 2,
-        ItemIsDragEnabled = 4,
-        ItemIsDropEnabled = 8,
-        ItemIsUserCheckable = 16,
-        ItemIsEnabled = 32,
-        ItemIsAutoTristate = 64,
-        ItemNeverHasChildren = 128,
-        ItemIsUserTristate = 256
-    }; */
-
-    if( i_flags == Qt::NoItemFlags )
-    {
+    if (i_flags == Qt::NoItemFlags) {
         str = "---";
     }
-    else // if( i_flags != Qt::NoItemFlags )
-    {
-        if( i_flags & Qt::ItemIsSelectable )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+    else {
+        if (i_flags & Qt::ItemIsSelectable) {
+            if (!str.isEmpty()) str += "|";
             str += "Sel";
         }
-        if( i_flags & Qt::ItemIsEditable )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsEditable) {
+            if (!str.isEmpty()) str += "|";
             str += "Edi";
         }
-        if( i_flags & Qt::ItemIsDragEnabled )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsDragEnabled) {
+            if (!str.isEmpty()) str += "|";
             str += "DgE";
         }
-        if( i_flags & Qt::ItemIsDropEnabled )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsDropEnabled) {
+            if (!str.isEmpty()) str += "|";
             str += "DpE";
         }
-        if( i_flags & Qt::ItemIsUserCheckable )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsUserCheckable) {
+            if (!str.isEmpty()) str += "|";
             str += "UCh";
         }
-        if( i_flags & Qt::ItemIsEnabled )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsEnabled) {
+            if (!str.isEmpty()) str += "|";
             str += "Ena";
         }
-        if( i_flags & Qt::ItemIsAutoTristate )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsAutoTristate) {
+            if (!str.isEmpty()) str += "|";
             str += "AuT";
         }
-        if( i_flags & Qt::ItemNeverHasChildren )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemNeverHasChildren) {
+            if (!str.isEmpty()) str += "|";
             str += "NHC";
         }
-        if( i_flags & Qt::ItemIsUserTristate )
-        {
-            if( !str.isEmpty() )
-            {
-                str += "|";
-            }
+        if (i_flags & Qt::ItemIsUserTristate) {
+            if (!str.isEmpty()) str += "|";
             str += "UsT";
         }
-    } // if( i_flags != Qt::NoItemFlags )
-
+    }
     return str;
 
 } // qItemFlags2Str
+
+
+/*==============================================================================
+Enum Qt::TextInteractionFlags
+==============================================================================*/
+
+/*------------------------------------------------------------------------------
+enum TextInteractionFlag {
+    Qt::NoTextInteraction         =  0, // No interaction with the text is possible.
+    Qt::TextSelectableByMouse     =  1, // Text can be selected with the mouse and copied to the clipboard using a context menu or standard keyboard shortcuts.
+    Qt::TextSelectableByKeyboard  =  2, // Text can be selected with the cursor keys on the keyboard. A text cursor is shown.
+    Qt::LinksAccessibleByMouse    =  4, // Links can be highlighted and activated with the mouse.
+    Qt::LinksAccessibleByKeyboard =  8, // Links can be focused using tab and activated with enter.
+    Qt::TextEditable              = 16  // The text is fully editable.
+}; */
+QString ZS::System::qTextInteractionFlags2Str(Qt::TextInteractionFlags i_flags)
+//------------------------------------------------------------------------------
+{
+    QString str;
+    if (i_flags == Qt::NoTextInteraction) {
+        str = "---";
+    }
+    else {
+        if (i_flags & Qt::TextSelectableByMouse) {
+            if (!str.isEmpty()) str += "|";
+            str += "SelByMouse";
+        }
+        if (i_flags & Qt::TextSelectableByKeyboard) {
+            if (!str.isEmpty()) str += "|";
+            str += "SelByKeyBrd";
+        }
+        if (i_flags & Qt::LinksAccessibleByMouse) {
+            if (!str.isEmpty()) str += "|";
+            str += "AccByMouse";
+        }
+        if (i_flags & Qt::LinksAccessibleByKeyboard) {
+            if (!str.isEmpty()) str += "|";
+            str += "AccByKeyBrd";
+        }
+        if (i_flags & Qt::TextEditable) {
+            if (!str.isEmpty()) str += "|";
+            str += "Editable";
+        }
+    }
+    return str;
+}
 
 /*==============================================================================
 Enum Qt::Key
@@ -2184,7 +2180,11 @@ static const ZS::System::SEnumEntry s_arEnumStrQKeyCode[] =
     /* 087: 0x000000b2 (     178) */ SEnumEntry( Qt::Key_twosuperior, "Key_twosuperior", "", "" ),
     /* 088: 0x000000b3 (     179) */ SEnumEntry( Qt::Key_threesuperior, "Key_threesuperior", "", "" ),
     /* 089: 0x000000b4 (     180) */ SEnumEntry( Qt::Key_acute, "Key_acute", "", "" ),
+    #if QT_VERSION < QT_VERSION_CHECK(6, 7, 0)
     /* 090: 0x000000b5 (     181) */ SEnumEntry( Qt::Key_mu, "Key_mu", "", "" ),
+    #else
+    /* 090: 0x000000b5 (     181) */ SEnumEntry( Qt::Key_micro, "Key_micro", "", "" ),
+    #endif
     /* 091: 0x000000b6 (     182) */ SEnumEntry( Qt::Key_paragraph, "Key_paragraph", "", "" ),
     /* 092: 0x000000b7 (     183) */ SEnumEntry( Qt::Key_periodcentered, "Key_periodcentered", "", "" ),
     /* 093: 0x000000b8 (     184) */ SEnumEntry( Qt::Key_cedilla, "Key_cedilla", "", "" ),
@@ -2523,56 +2523,33 @@ static const ZS::System::SEnumEntry s_arEnumStrQKeyCode[] =
 QString ZS::System::qKeyCode2Str( int i_key, EEnumEntryAliasStr i_alias )
 //------------------------------------------------------------------------------
 {
-    static bool s_bHshKeysInit = false;
-    static QHash<quint32,int> s_hshKeys;
-
-    if( !s_bHshKeysInit )
-    {
-        int     idx;
-        quint32 uHshCode;
-        int     iHshVal;
-
-        for( idx = 0; idx < _ZSArrLen(s_arEnumStrQKeyCode); idx++ )
-        {
+    static QHash<quint32,int> s_hshKeyCode2Index;
+    if (s_hshKeyCode2Index.isEmpty()) {
+        for (int idx = 0; idx < _ZSArrLen(s_arEnumStrQKeyCode); idx++) {
             // Not the variant value has been initialized with the key code but the enum index.
             //uHshCode  = static_cast<quint32>(s_arEnumStrQKeyCode[idx].m_val.toULongLong());
-            uHshCode = static_cast<quint32>(s_arEnumStrQKeyCode[idx].m_iEnumerator);
-            iHshVal  = idx;
-
-            if( !s_hshKeys.contains(uHshCode) )
-            {
-                s_hshKeys[uHshCode] = iHshVal;
+            quint32 uHshCode = static_cast<quint32>(s_arEnumStrQKeyCode[idx].m_iEnumerator);
+            if (!s_hshKeyCode2Index.contains(uHshCode)) {
+                s_hshKeyCode2Index[uHshCode] = idx;
             }
         }
-
-        s_bHshKeysInit = true;
-
-    } // if( !s_bHshKeysInit )
+    }
 
     QString str;
-    int     idx;
-
-    if( s_hshKeys.contains(i_key) )
-    {
-        idx = s_hshKeys[i_key];
-
-        if( i_alias < s_arEnumStrQKeyCode[idx].m_strlstNames.size() )
-        {
+    if (s_hshKeyCode2Index.contains(i_key)) {
+        int idx = s_hshKeyCode2Index[i_key];
+        if (i_alias < s_arEnumStrQKeyCode[idx].m_strlstNames.size()) {
             str = s_arEnumStrQKeyCode[idx].m_strlstNames[i_alias];
         }
-        else
-        {
+        else {
             str = s_arEnumStrQKeyCode[idx].m_strlstNames[0];
         }
     }
-    else
-    {
+    else {
         str = "Undefined (" + QString::number(i_key) + ", 0x" + QString::number(i_key,16) + ")";
     }
-
     return str;
-
-} // qKeyCode2Str
+}
 
 //------------------------------------------------------------------------------
 int ZS::System::char2QKeyCode( const QChar& i_ch )
@@ -2580,45 +2557,28 @@ int ZS::System::char2QKeyCode( const QChar& i_ch )
 {
     static bool s_bHshKeysInit = false;
     static QHash<QChar,int> s_hshKeys;
-
-    if( !s_bHshKeysInit )
-    {
-        int   idx;
-        QChar chHshCode;
-
-        for( idx = 0; idx < _ZSArrLen(s_arEnumStrQKeyCode); idx++ )
-        {
+    if (!s_bHshKeysInit){
+        for (int idx = 0; idx < _ZSArrLen(s_arEnumStrQKeyCode); idx++) {
             // Not the variant value has been initialized with the key code but the enum index.
             //uHshCode  = static_cast<quint32>(s_arEnumStrQKeyCode[idx].m_val.toULongLong());
-            if( s_arEnumStrQKeyCode[idx].m_strlstNames.size() > EEnumEntryAliasStrSymbol )
-            {
-                if( s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrSymbol].length() == 1 )
-                {
-                    chHshCode = s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrSymbol][0];
-
-                    if( !s_hshKeys.contains(chHshCode) )
-                    {
+            if (s_arEnumStrQKeyCode[idx].m_strlstNames.size() > EEnumEntryAliasStrSymbol) {
+                if (s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrSymbol].length() == 1) {
+                    QChar chHshCode = s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrSymbol][0];
+                    if (!s_hshKeys.contains(chHshCode)) {
                         s_hshKeys[chHshCode] = idx;
                     }
                 }
             }
         }
-
         s_bHshKeysInit = true;
-
-    } // if( !s_bHshKeysInit )
-
+    }
     int iKeyCode = Qt::Key_unknown;
-
-    if( s_hshKeys.contains(i_ch) )
-    {
+    if (s_hshKeys.contains(i_ch)) {
         int idx = s_hshKeys[i_ch];
         iKeyCode = s_arEnumStrQKeyCode[idx].m_iEnumerator;
     }
-
     return iKeyCode;
-
-} // char2QKeyCode
+}
 
 //------------------------------------------------------------------------------
 int ZS::System::str2QKeyCode( const QString& i_str )
@@ -2626,15 +2586,14 @@ int ZS::System::str2QKeyCode( const QString& i_str )
 {
     static bool s_bHshKeysInit = false;
     static QHash<QString,int> s_hshKeys;
-
-    if( !s_bHshKeysInit ) {
-        for( int idx = 0; idx < _ZSArrLen(s_arEnumStrQKeyCode); idx++ ) {
+    if (!s_bHshKeysInit) {
+        for (int idx = 0; idx < _ZSArrLen(s_arEnumStrQKeyCode); idx++) {
             // Not the variant value has been initialized with the key code but the enum index.
-            //uHshCode  = static_cast<quint32>(s_arEnumStrQKeyCode[idx].m_val.toULongLong());
-            if( s_arEnumStrQKeyCode[idx].m_strlstNames.size() > EEnumEntryAliasStrText ) {
-                if( !s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrText].isEmpty() ) {
+            //uHshCode = static_cast<quint32>(s_arEnumStrQKeyCode[idx].m_val.toULongLong());
+            if (s_arEnumStrQKeyCode[idx].m_strlstNames.size() > EEnumEntryAliasStrText) {
+                if (!s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrText].isEmpty()) {
                     QString strHshCode = s_arEnumStrQKeyCode[idx].m_strlstNames[EEnumEntryAliasStrText];
-                    if( !s_hshKeys.contains(strHshCode) ) {
+                    if (!s_hshKeys.contains(strHshCode)) {
                         s_hshKeys[strHshCode] = idx;
                     }
                 }
@@ -2642,9 +2601,8 @@ int ZS::System::str2QKeyCode( const QString& i_str )
         }
         s_bHshKeysInit = true;
     }
-
     int iKeyCode = Qt::Key_unknown;
-    if( s_hshKeys.contains(i_str) ) {
+    if (s_hshKeys.contains(i_str)) {
         int idx = s_hshKeys[i_str];
         iKeyCode = s_arEnumStrQKeyCode[idx].m_iEnumerator;
     }
@@ -2656,44 +2614,41 @@ Bitfield KeyboardModifier
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QString ZS::System::qKeyboardModifiers2Str( quint32 i_modifiers )
+QString ZS::System::qKeyboardModifiers2Str( Qt::KeyboardModifiers i_modifiers )
 //------------------------------------------------------------------------------
 {
     QString str;
-
-    if( i_modifiers & Qt::ShiftModifier )
-    {
-        if (!str.isEmpty()) str += "|";
-        str = "Shift";
+    if (i_modifiers == Qt::NoModifier) {
+        str = "No";
     }
-    if( i_modifiers & Qt::ControlModifier )
-    {
-        if (!str.isEmpty()) str += "|";
-        str += "Control";
-    }
-    if( i_modifiers & Qt::AltModifier )
-    {
-        if (!str.isEmpty()) str += "|";
-        str += "Alt";
-    }
-    if( i_modifiers & Qt::MetaModifier )
-    {
-        if (!str.isEmpty()) str += "|";
-        str += "Meta";
-    }
-    if( i_modifiers & Qt::KeypadModifier )
-    {
-        if (!str.isEmpty()) str += "|";
-        str += "Keypad";
-    }
-    if( i_modifiers & Qt::GroupSwitchModifier )
-    {
-        if (!str.isEmpty()) str += "|";
-        str += "GroupSwitch";
+    else {
+        if (i_modifiers & Qt::ShiftModifier) {
+            if (!str.isEmpty()) str += "|";
+            str = "Shift";
+        }
+        if (i_modifiers & Qt::ControlModifier) {
+            if (!str.isEmpty()) str += "|";
+            str += "Control";
+        }
+        if (i_modifiers & Qt::AltModifier) {
+            if (!str.isEmpty()) str += "|";
+            str += "Alt";
+        }
+        if (i_modifiers & Qt::MetaModifier) {
+            if (!str.isEmpty()) str += "|";
+            str += "Meta";
+        }
+        if (i_modifiers & Qt::KeypadModifier) {
+            if (!str.isEmpty()) str += "|";
+            str += "Keypad";
+        }
+        if (i_modifiers & Qt::GroupSwitchModifier) {
+            if (!str.isEmpty()) str += "|";
+            str += "GroupSwitch";
+        }
     }
     return str;
-
-} // qKeyboardModifiers2Str
+}
 
 //------------------------------------------------------------------------------
 Qt::KeyboardModifiers ZS::System::char2QKeyboardModifiers( const QChar& i_ch )
@@ -2711,250 +2666,296 @@ Qt::KeyboardModifiers ZS::System::char2QKeyboardModifiers( const QChar& i_ch )
 QString ZS::System::qMargins2Str( const QMargins& i_margins )
 //------------------------------------------------------------------------------
 {
-    QString str = QString::number(i_margins.left()) + ", " + QString::number(i_margins.top())
+    return QString::number(i_margins.left()) + ", " + QString::number(i_margins.top())
         + ", " + QString::number(i_margins.right()) + ", " + QString::number(i_margins.bottom());
-    return str;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qMimeData2Str( const QMimeData* i_pMimeData, int i_iDetailLevel )
+/*! @brief Returns a human readable string of the mime data.
+
+    @param [in] i_pMimeData
+
+    @param [in] i_strInclude Defines what has to be included in the returned string
+        by passing sub strings separated by "|".
+        If the filter string is empty, everything is included.
+        Possible sub strings are: "Urls", "Text", "Html", "Image", "Color", "Formats".
+
+    @param [in] i_strExclude Defines what has to be excluded in the returned string.
+        If the filter string is empty, nothing is excluded.
+        The exclude filter string is applied after the include filter string.
+
+    @example To just include the Urls in the output string:
+        qMimeData2Str(pMimeData, "Urls");
+
+    @example To include the Urls and the Text in the output string:
+        qMimeData2Str(pMimeData, "Urls|Text");
+
+    @example To include everything instead the Formats in the output string:
+        qMimeData2Str(pMimeData, "", "Formats");
+
+    @example To just include the Formats in the output string:
+        qMimeData2Str(pMimeData, "Formats", "");
+
+    @example For a useless method call:
+        qMimeData2Str(pMimeData, "Formats", "Formats"); // returns an empty string
+        qMimeData2Str(pMimeData, "Urls", "Formats");    // "Formats" is not included and don't need to be excluded
+*/
+QString ZS::System::qMimeData2Str( const QMimeData* i_pMimeData, const QString& i_strInclude, const QString& i_strExclude )
 //------------------------------------------------------------------------------
 {
     QString str;
-
-    if( i_pMimeData == nullptr ) {
+    if (i_pMimeData == nullptr) {
         str = "nullptr";
     }
     else {
-        QStringList strlstFormats = i_pMimeData->formats();
-        str = "Formats [" + QString::number(strlstFormats.size()) + "]";
-        if( strlstFormats.size() > 0 ) {
-            str += "(";
-            for( int idx = 0; idx < strlstFormats.size(); idx++ ) {
-                if( idx > 0 ) {
-                    str += ", " + strlstFormats[idx];
-                }
-                else {
-                    str += strlstFormats[idx];
-                }
-                if( i_iDetailLevel > 0 ) {
-                    str += " {";
-                    QByteArray  byteArr = i_pMimeData->data(strlstFormats[idx]);
-                    QDataStream stream(&byteArr, QIODevice::ReadOnly);
-                    QStringList strlstItems;
-
-                    while( !stream.atEnd() ) {
-                        QString strItem;
-                        stream >> strItem;
-                        strlstItems << strItem;
+        if (i_strInclude.isEmpty() || i_strInclude.contains("Urls", Qt::CaseInsensitive)) {
+            if (!i_strExclude.contains("Urls", Qt::CaseInsensitive)) {
+                if (i_pMimeData->hasUrls()) {
+                    str = "Urls [" + QString::number(i_pMimeData->urls().size()) + "]";
+                    if( i_pMimeData->urls().size() > 0 ) {
+                        str += "(";
+                        for( int idx = 0; idx < i_pMimeData->urls().size(); idx++ ) {
+                            if( idx > 0 ) {
+                                str += ", ";
+                            }
+                            str += i_pMimeData->urls()[idx].toString();
+                        }
+                        str += ")";
                     }
-                    str += strlstItems.join(", ");
-                    str += "}";
                 }
             }
-            str += ")";
         }
-        if( i_pMimeData->hasUrls() ) {
-            str += ", Urls [" + QString::number(i_pMimeData->urls().size()) + "]";
-            if( i_pMimeData->urls().size() > 0 ) {
-                str += "(";
-                for( int idx = 0; idx < i_pMimeData->urls().size(); idx++ ) {
-                    if( idx > 0 ) {
-                        str += ", ";
-                    }
-                    str += i_pMimeData->urls()[idx].toString();
+        if (i_strInclude.isEmpty() || i_strInclude.contains("Text", Qt::CaseInsensitive)) {
+            if (!i_strExclude.contains("Text", Qt::CaseInsensitive)) {
+                if (i_pMimeData->hasText()) {
+                    if (!str.isEmpty()) str += ", ";
+                    str += "Text: " + i_pMimeData->text();
                 }
-                str += ")";
             }
         }
-        if( i_pMimeData->hasText() ) {
-            str += ", Text: " + i_pMimeData->text();
+        if (i_strInclude.isEmpty() || i_strInclude.contains("Html", Qt::CaseInsensitive)) {
+            if (!i_strExclude.contains("Html", Qt::CaseInsensitive)) {
+                if (i_pMimeData->hasHtml()) {
+                    if (!str.isEmpty()) str += ", ";
+                    str += "Html: " + i_pMimeData->html();
+                }
+            }
         }
-        if( i_pMimeData->hasHtml() ) {
-            str += ", Html: " + i_pMimeData->html();
+        if (i_strInclude.isEmpty() || i_strInclude.contains("Image", Qt::CaseInsensitive)) {
+            if (!i_strExclude.contains("Image", Qt::CaseInsensitive)) {
+                if (i_pMimeData->hasImage()) {
+                    if (!str.isEmpty()) str += ", ";
+                    str += "Image {}";
+                    //QVariant i_pMimeData->imageData();
+                }
+            }
         }
-        if( i_pMimeData->hasImage() ) {
-            //QVariant i_pMimeData->imageData();
+        if (i_strInclude.isEmpty() || i_strInclude.contains("Color", Qt::CaseInsensitive)) {
+            if (!i_strExclude.contains("Color", Qt::CaseInsensitive)) {
+                if (i_pMimeData->hasColor()) {
+                    if (!str.isEmpty()) str += ", ";
+                    str += "Color {}";
+                    //QVariant i_pMimeData->colorData();
+                }
+            }
         }
-        if( i_pMimeData->hasColor() ) {
-            //QVariant i_pMimeData->colorData();
+        if (i_strInclude.isEmpty() || i_strInclude.contains("Formats", Qt::CaseInsensitive)) {
+            if (!i_strExclude.contains("Formats", Qt::CaseInsensitive)) {
+                QStringList strlstFormats = i_pMimeData->formats();
+                if (!str.isEmpty()) str += ", ";
+                str += "Formats [" + QString::number(strlstFormats.size()) + "]";
+                if (!strlstFormats.isEmpty()) {
+                    str += "(";
+                    for (int idx = 0; idx < strlstFormats.size(); idx++) {
+                        if (!str.endsWith("(")) str += ", ";
+                        str += strlstFormats[idx];
+                        //if (i_iDetailLevel > 1) {
+                        //    str += " {";
+                        //    QByteArray  byteArr = i_pMimeData->data(strlstFormats[idx]);
+                        //    QDataStream stream(&byteArr, QIODevice::ReadOnly);
+                        //    QStringList strlstItems;
+                        //    while (!stream.atEnd()) {
+                        //        QString strItem;
+                        //        stream >> strItem;
+                        //        strlstItems << strItem;
+                        //    }
+                        //    str += strlstItems.join(", ");
+                        //    str += "}";
+                        //}
+                    }
+                    str += ")";
+                }
+            }
         }
-    } // if( i_pMimeData != nullptr )
-
+    }
     return str;
-
-} // qMimeData2Str
+}
 
 //------------------------------------------------------------------------------
 QString ZS::System::qModelIndex2Str( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
     QString str;
-    if( !i_modelIdx.isValid() )
-    {
+    if (!i_modelIdx.isValid()) {
         str = "Invalid";
     }
-    else
-    {
+    else {
         str = "Row: " + QString::number(i_modelIdx.row());
         str += ", Clm: " + QString::number(i_modelIdx.column());
-
         // Endless recursion if called by ::data method.
-        //if( i_modelIdx.data().canConvert(QVariant::String) )
-        //{
+        //if (i_modelIdx.data().canConvert(QVariant::String)) {
         //    str += ", Data: " + i_modelIdx.data().toString();
         //}
     }
     return str;
-
-} // qModelIndex2Str
+}
 
 //------------------------------------------------------------------------------
-QString ZS::System::qMouseButton2Str( int i_iBtn )
+QString ZS::System::qMouseButton2Str( Qt::MouseButton i_mouseButton )
 //------------------------------------------------------------------------------
 {
     QString str;
 
-    if( i_iBtn == Qt::MouseButton::NoButton )
+    if( i_mouseButton == Qt::MouseButton::NoButton )
     {
-        str = "NoButton";
+        str = "No";
     }
-    else if( i_iBtn == Qt::MouseButton::LeftButton )
+    else if( i_mouseButton == Qt::MouseButton::LeftButton )
     {
-        str = "LeftButton";
+        str = "Left";
     }
-    else if( i_iBtn == Qt::MouseButton::RightButton )
+    else if( i_mouseButton == Qt::MouseButton::RightButton )
     {
-        str = "RightButton";
+        str = "Right";
     }
-    else if( i_iBtn == Qt::MouseButton::MiddleButton )
+    else if( i_mouseButton == Qt::MouseButton::MiddleButton )
     {
-        str = "MiddleButton";
+        str = "Middle";
     }
     #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    else if( i_iBtn == Qt::MouseButton::BackButton )
+    else if( i_mouseButton == Qt::MouseButton::BackButton )
     {
-        str = "BackButton";
+        str = "Back";
     }
     #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    else if( i_iBtn == Qt::MouseButton::XButton1 )
+    else if( i_mouseButton == Qt::MouseButton::XButton1 )
     {
-        str = "XButton1";
+        str = "X1";
     }
     #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    else if( i_iBtn == Qt::MouseButton::ExtraButton1 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton1 )
     {
-        str = "ExtraButton1";
+        str = "Extra1";
     }
-    else if( i_iBtn == Qt::MouseButton::ForwardButton )
+    else if( i_mouseButton == Qt::MouseButton::ForwardButton )
     {
-        str = "ForwardButton";
+        str = "Forward";
     }
     #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    else if( i_iBtn == Qt::MouseButton::XButton2 )
+    else if( i_mouseButton == Qt::MouseButton::XButton2 )
     {
-        str = "XButton2";
+        str = "X2";
     }
     #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    else if( i_iBtn == Qt::MouseButton::ExtraButton2 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton2 )
     {
-        str = "ExtraButton2";
+        str = "Extra2";
     }
-    else if( i_iBtn == Qt::MouseButton::TaskButton )
+    else if( i_mouseButton == Qt::MouseButton::TaskButton )
     {
-        str = "TaskButton";
+        str = "Task";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton3 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton3 )
     {
-        str = "ExtraButton3";
+        str = "Extra3";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton4 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton4 )
     {
-        str = "ExtraButton4";
+        str = "Extra4";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton5 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton5 )
     {
-        str = "ExtraButton5";
+        str = "Extra5";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton6 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton6 )
     {
-        str = "ExtraButton6";
+        str = "Extra6";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton7 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton7 )
     {
-        str = "ExtraButton7";
+        str = "Extra7";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton8 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton8 )
     {
-        str = "ExtraButton8";
+        str = "Extra8";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton9 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton9 )
     {
-        str = "ExtraButton9";
+        str = "Extra9";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton10 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton10 )
     {
-        str = "ExtraButton10";
+        str = "Extra10";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton11 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton11 )
     {
-        str = "ExtraButton11";
+        str = "Extra11";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton12 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton12 )
     {
-        str = "ExtraButton12";
+        str = "Extra12";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton13 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton13 )
     {
-        str = "ExtraButton13";
+        str = "Extra13";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton14 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton14 )
     {
-        str = "ExtraButton14";
+        str = "Extra14";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton15 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton15 )
     {
-        str = "ExtraButton15";
+        str = "Extra15";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton16 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton16 )
     {
-        str = "ExtraButton16";
+        str = "Extra16";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton17 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton17 )
     {
-        str = "ExtraButton17";
+        str = "Extra17";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton18 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton18 )
     {
-        str = "ExtraButton18";
+        str = "Extra18";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton19 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton19 )
     {
-        str = "extrabutton19";
+        str = "Extra19";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton20 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton20 )
     {
-        str = "ExtraButton20";
+        str = "Extra20";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton21 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton21 )
     {
-        str = "ExtraButton21";
+        str = "Extra21";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton22 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton22 )
     {
-        str = "ExtraButton22";
+        str = "Extra22";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton23 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton23 )
     {
-        str = "ExtraButton23";
+        str = "Extra23";
     }
-    else if( i_iBtn == Qt::MouseButton::ExtraButton24 )
+    else if( i_mouseButton == Qt::MouseButton::ExtraButton24 )
     {
-        str = "ExtraButton24";
+        str = "Extra24";
     }
-    else if( i_iBtn == Qt::MouseButton::AllButtons )
+    else if( i_mouseButton == Qt::MouseButton::AllButtons )
     {
-        str = "AllButtons";
+        str = "All";
     }
     #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 
@@ -2963,154 +2964,153 @@ QString ZS::System::qMouseButton2Str( int i_iBtn )
 } // qMouseButton2Str
 
 //------------------------------------------------------------------------------
-QString ZS::System::qMouseButtons2Str( int i_iBtns )
+QString ZS::System::qMouseButtons2Str(  Qt::MouseButtons i_mouseButtons )
 //------------------------------------------------------------------------------
 {
     QString str;
 
-    if (i_iBtns & Qt::MouseButton::NoButton) {
-        if (!str.isEmpty()) str += "|";
-        str += "NoButton";
+    if (i_mouseButtons == Qt::MouseButton::NoButton) {
+        str = "No";
     }
-    if( i_iBtns & Qt::MouseButton::LeftButton ) {
-        if (!str.isEmpty()) str += "|";
-        str += "LeftButton";
+    else if( i_mouseButtons == Qt::MouseButton::AllButtons ) {
+        str = "All";
     }
-    if( i_iBtns & Qt::MouseButton::RightButton ) {
-        if (!str.isEmpty()) str += "|";
-        str += "RightButton";
+    else {
+        if( i_mouseButtons & Qt::MouseButton::LeftButton ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Left";
+        }
+        if( i_mouseButtons & Qt::MouseButton::RightButton ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Right";
+        }
+        if( i_mouseButtons & Qt::MouseButton::MiddleButton ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Middle";
+        }
+        #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+        if( i_mouseButtons & Qt::MouseButton::BackButton ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Back";
+        }
+        #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+        if( i_mouseButtons & Qt::MouseButton::XButton1 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "X1";
+        }
+        #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton1 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra1";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ForwardButton ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Forward";
+        }
+        #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+        if( i_mouseButtons & Qt::MouseButton::XButton2 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "X2";
+        }
+        #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton2 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra2";
+        }
+        if( i_mouseButtons & Qt::MouseButton::TaskButton ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Task";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton3 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra3";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton4 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra4";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton5 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra5";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton6 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra6";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton7 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra7";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton8 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra8";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton9 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra9";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton10 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra10";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton11 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra11";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton12 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra12";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton13 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra13";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton14 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra14";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton15 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra15";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton16 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra16";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton17 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra17";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton18 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra18";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton19 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra19";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton20 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra20";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton21 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra21";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton22 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra22";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton23 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra23";
+        }
+        if( i_mouseButtons & Qt::MouseButton::ExtraButton24 ) {
+            if (!str.isEmpty()) str += "|";
+            str += "Extra24";
+        }
+        #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     }
-    if( i_iBtns & Qt::MouseButton::MiddleButton ) {
-        if (!str.isEmpty()) str += "|";
-        str += "MiddleButton";
-    }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    if( i_iBtns & Qt::MouseButton::BackButton ) {
-        if (!str.isEmpty()) str += "|";
-        str += "BackButton";
-    }
-    #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    if( i_iBtns & Qt::MouseButton::XButton1 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "XButton1";
-    }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    if( i_iBtns & Qt::MouseButton::ExtraButton1 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton1";
-    }
-    if( i_iBtns & Qt::MouseButton::ForwardButton ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ForwardButton";
-    }
-    #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    if( i_iBtns & Qt::MouseButton::XButton2 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "XButton2";
-    }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-    if( i_iBtns & Qt::MouseButton::ExtraButton2 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton2";
-    }
-    if( i_iBtns & Qt::MouseButton::TaskButton ) {
-        if (!str.isEmpty()) str += "|";
-        str += "TaskButton";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton3 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton3";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton4 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton4";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton5 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton5";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton6 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton6";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton7 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton7";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton8 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton8";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton9 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton9";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton10 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton10";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton11 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton11";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton12 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton12";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton13 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton13";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton14 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton14";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton15 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton15";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton16 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton16";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton17 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton17";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton18 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton18";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton19 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "extrabutton19";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton20 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton20";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton21 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton21";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton22 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton22";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton23 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton23";
-    }
-    if( i_iBtns & Qt::MouseButton::ExtraButton24 ) {
-        if (!str.isEmpty()) str += "|";
-        str += "ExtraButton24";
-    }
-    if( i_iBtns & Qt::MouseButton::AllButtons ) {
-        if (!str.isEmpty()) str += "|";
-        str += "AllButtons";
-    }
-    #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
-
     return str;
 
 } // qMouseButtons2Str
@@ -3141,65 +3141,294 @@ QString ZS::System::qPenStyle2Str( const Qt::PenStyle& i_penStyle )
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qPoint2Str( const QPoint& i_pt )
+QString ZS::System::qPoint2Str( const QPoint& i_pt, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
-    return QString::number(i_pt.x()) + ", " + QString::number(i_pt.y());
+    QString strX = QString::number(i_pt.x());
+    QString strY = QString::number(i_pt.y());
+    if (strX == "-0") strX = "0";
+    if (strY == "-0") strY = "0";
+    return strX + i_strSeparator + strY;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qPoint2Str( const QPointF& i_pt )
+QString ZS::System::qPoint2Str( const QPointF& i_pt, const QString& i_strSeparator, char i_cF, int i_iPrecision, bool i_bRound2Nearest )
 //------------------------------------------------------------------------------
 {
-    return QString::number(i_pt.x(),'f',1) + ", " + QString::number(i_pt.y(),'f',1);
+    QString strX;
+    QString strY;
+    if (i_bRound2Nearest && i_iPrecision > 0) {
+        strX = QString::number(Math::round2Nearest(i_pt.x(),i_iPrecision), i_cF, i_iPrecision);
+        strY = QString::number(Math::round2Nearest(i_pt.y(),i_iPrecision), i_cF, i_iPrecision);
+    }
+    else {
+        strX = QString::number(i_pt.x(), i_cF, i_iPrecision);
+        strY = QString::number(i_pt.y(), i_cF, i_iPrecision);
+    }
+    if (strX == "-0") strX = "0";
+    if (strY == "-0") strY = "0";
+    return strX + i_strSeparator + strY;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qSize2Str( const QSize& i_size )
+QPoint ZS::System::str2QPoint( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
-    return QString::number(i_size.width()) + ", " + QString::number(i_size.height());
+    bool bConverted = false;
+    QPoint pt;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() == 2) {
+        QString strX = strlst[0];
+        QString strY = strlst[1];
+        bool bXOk, bYOk;
+        int x = strX.toInt(&bXOk);
+        int y = strY.toInt(&bYOk);
+        bConverted = bXOk && bYOk;
+        if (bConverted) {
+            pt.setX(x);
+            pt.setY(y);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return pt;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qSize2Str( const QSizeF& i_size )
+QPointF ZS::System::str2QPointF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
-    return QString::number(i_size.width(),'f',1) + ", " + QString::number(i_size.height(),'f',1);
+    bool bConverted = false;
+    QPointF pt;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() == 2) {
+        QString strX = strlst[0];
+        QString strY = strlst[1];
+        bool bXOk, bYOk;
+        double x = strX.toDouble(&bXOk);
+        double y = strY.toDouble(&bYOk);
+        bConverted = bXOk && bYOk;
+        if (bConverted) {
+            pt.setX(x);
+            pt.setY(y);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return pt;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qLine2Str( const QLine& i_line )
+QString ZS::System::qSize2Str( const QSize& i_size, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
-    return "P1 {" + qPoint2Str(i_line.p1()) + "}, P2 {" + qPoint2Str(i_line.p2()) + "}";
+    QString strX = QString::number(i_size.width());
+    QString strY = QString::number(i_size.height());
+    if (strX == "-0") strX = "0";
+    if (strY == "-0") strY = "0";
+    return strX + i_strSeparator + strY;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qLine2Str( const QLineF& i_line )
+QString ZS::System::qSize2Str( const QSizeF& i_size, const QString& i_strSeparator, char i_cF, int i_iPrecision, bool i_bRound2Nearest )
 //------------------------------------------------------------------------------
 {
-    return "P1 {" + qPoint2Str(i_line.p1()) + "}, P2 {" + qPoint2Str(i_line.p2()) + "}";
+    QString strX;
+    QString strY;
+    if (i_bRound2Nearest && i_iPrecision > 0) {
+        strX = QString::number(Math::round2Nearest(i_size.width(), i_iPrecision), i_cF, i_iPrecision);
+        strY = QString::number(Math::round2Nearest(i_size.height(), i_iPrecision), i_cF, i_iPrecision);
+    }
+    else {
+        strX = QString::number(i_size.width(), i_cF, i_iPrecision);
+        strY = QString::number(i_size.height(), i_cF, i_iPrecision);
+    }
+    if (strX == "-0") strX = "0";
+    if (strY == "-0") strY = "0";
+    return strX + i_strSeparator + strY;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qRect2Str( const QRect& i_rct )
+QSize ZS::System::str2QSize( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
-    return QString::number(i_rct.x())
-        + ", " + QString::number(i_rct.y())
-        + ", " + QString::number(i_rct.width())
-        + ", " + QString::number(i_rct.height());
+    bool bConverted = false;
+    QSize siz;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() == 2) {
+        QString strX = strlst[0];
+        QString strY = strlst[1];
+        bool bXOk, bYOk;
+        int x = strX.toInt(&bXOk);
+        int y = strY.toInt(&bYOk);
+        bConverted = bXOk && bYOk;
+        if (bConverted) {
+            siz.setWidth(x);
+            siz.setHeight(y);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return siz;
 }
 
 //------------------------------------------------------------------------------
-QString ZS::System::qRect2Str( const QRectF& i_rct )
+QSizeF ZS::System::str2QSizeF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
-    return QString::number(i_rct.x(),'f',1)
-        + ", " + QString::number(i_rct.y(),'f',1)
-        + ", " + QString::number(i_rct.width(),'f',1)
-        + ", " + QString::number(i_rct.height(),'f',1);
+    bool bConverted = false;
+    QSizeF siz;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() == 2) {
+        QString strX = strlst[0];
+        QString strY = strlst[1];
+        bool bXOk, bYOk;
+        double x = strX.toDouble(&bXOk);
+        double y = strY.toDouble(&bYOk);
+        bConverted = bXOk && bYOk;
+        if (bConverted) {
+            siz.setWidth(x);
+            siz.setHeight(y);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return siz;
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::qLine2Str( const QLine& i_line, const QString& i_strSeparator )
+//------------------------------------------------------------------------------
+{
+    return qPoint2Str(i_line.p1(), i_strSeparator) + i_strSeparator +
+           qPoint2Str(i_line.p2(), i_strSeparator);
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::qLine2Str( const QLineF& i_line, const QString& i_strSeparator, char i_cF, int i_iPrecision, bool i_bRound2Nearest )
+//------------------------------------------------------------------------------
+{
+    return qPoint2Str(i_line.p1(), i_strSeparator, i_cF, i_iPrecision, i_bRound2Nearest) + i_strSeparator +
+           qPoint2Str(i_line.p2(), i_strSeparator, i_cF, i_iPrecision, i_bRound2Nearest);
+}
+
+//------------------------------------------------------------------------------
+QLine ZS::System::str2QLine( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
+//------------------------------------------------------------------------------
+{
+    bool bConverted = false;
+    QLine line;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() == 2) {
+        QString strP1 = strlst[0];
+        QString strP2 = strlst[1];
+        bool bP1Ok, bP2Ok;
+        QPoint p1 = str2QPoint(strP1, &bP1Ok);
+        QPoint p2 = str2QPoint(strP2, &bP2Ok);
+        bConverted = bP1Ok && bP2Ok;
+        if (bConverted) {
+            line.setP1(p1);
+            line.setP2(p2);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return line;
+}
+
+//------------------------------------------------------------------------------
+QLineF ZS::System::str2QLineF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
+//------------------------------------------------------------------------------
+{
+    bool bConverted = false;
+    QLineF line;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() == 2) {
+        QString strP1 = strlst[0];
+        QString strP2 = strlst[1];
+        bool bP1Ok, bP2Ok;
+        QPointF p1 = str2QPointF(strP1, &bP1Ok);
+        QPointF p2 = str2QPointF(strP2, &bP2Ok);
+        bConverted = bP1Ok && bP2Ok;
+        if (bConverted) {
+            line.setP1(p1);
+            line.setP2(p2);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return line;
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::qRect2Str( const QRect& i_rct, const QString& i_strSeparator )
+//------------------------------------------------------------------------------
+{
+    return qPoint2Str(i_rct.topLeft(), i_strSeparator) + i_strSeparator + qSize2Str(i_rct.size(), i_strSeparator);
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::qRect2Str( const QRectF& i_rct, const QString& i_strSeparator, char i_cF, int i_iPrecision, bool i_bRound2Nearest )
+//------------------------------------------------------------------------------
+{
+    return qPoint2Str(i_rct.topLeft(), i_strSeparator, i_cF, i_iPrecision, i_bRound2Nearest) + i_strSeparator +
+           qSize2Str(i_rct.size(), i_strSeparator, i_cF, i_iPrecision, i_bRound2Nearest);
+}
+
+//------------------------------------------------------------------------------
+QRect ZS::System::str2QRect( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
+//------------------------------------------------------------------------------
+{
+    bool bConverted = false;
+    QRect rct;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() >= 4)
+    {
+        QString strLT = strlst[0] + i_strSeparator + strlst[1];
+        QString strSize = strlst[2] + i_strSeparator + strlst[3];
+        bool bLTOk, bSizeOk;
+        QPoint ptLT = str2QPoint(strLT, &bLTOk);
+        QSize siz = str2QSize(strSize, &bSizeOk);
+        bConverted = bLTOk && bSizeOk;
+        if (bConverted) {
+            rct = QRect(ptLT, siz);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return rct;
+}
+
+//------------------------------------------------------------------------------
+QRectF ZS::System::str2QRectF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator )
+//------------------------------------------------------------------------------
+{
+    bool bConverted = false;
+    QRectF rct;
+    QStringList strlst = i_str.split(i_strSeparator);
+    if (strlst.size() >= 4)
+    {
+        QString strLT = strlst[0] + i_strSeparator + strlst[1];
+        QString strSize = strlst[2] + i_strSeparator + strlst[3];
+        bool bLTOk, bSizeOk;
+        QPointF ptLT = str2QPointF(strLT, &bLTOk);
+        QSizeF siz = str2QSizeF(strSize, &bSizeOk);
+        bConverted = bLTOk && bSizeOk;
+        if (bConverted) {
+            rct = QRectF(ptLT, siz);
+        }
+    }
+    if (o_pbConverted != nullptr) {
+        *o_pbConverted = bConverted;
+    }
+    return rct;
 }
 
 /*==============================================================================
@@ -3282,55 +3511,94 @@ static const QHash<int, QString> s_hshEnumStrVariantTypes =
 static const QHash<int, QString> s_hshEnumStrVariantTypes =
 //------------------------------------------------------------------------------
 {
-    { QMetaType::UnknownType, "UnknownType" },
-    { QMetaType::Bool, "Bool" },
-    { QMetaType::Int, "Int" },
-    { QMetaType::UInt, "UInt" },
-    { QMetaType::LongLong, "LongLong" },
-    { QMetaType::ULongLong, "ULongLong" },
-    { QMetaType::Double, "Double" },
-    { QMetaType::Char, "Char" },
-    { QMetaType::QString, "String" },
-    { QMetaType::QStringList, "StringList" },
-    { QMetaType::QByteArray, "ByteArray" },
-    { QMetaType::QBitArray, "BitArray" },
-    { QMetaType::QDate, "Date" },
-    { QMetaType::QTime, "Time" },
-    { QMetaType::QDateTime, "DateTime" },
-    { QMetaType::QUrl, "Url" },
-    { QMetaType::QLocale, "Locale" },
-    { QMetaType::QRect, "Rect" },
-    { QMetaType::QRectF, "RectF" },
-    { QMetaType::QSize, "Size" },
-    { QMetaType::QSizeF, "SizeF" },
-    { QMetaType::QLine, "Line" },
-    { QMetaType::QLineF, "LineF" },
-    { QMetaType::QPoint, "Point" },
-    { QMetaType::QPointF, "PointF" },
-    { QMetaType::QRegularExpression, "RegExp" },
-    { QMetaType::QEasingCurve, "EasingCurve" },
-    { QMetaType::QFont, "Font" },
-    { QMetaType::QPixmap, "Pixmap" },
-    { QMetaType::QBrush, "Brush" },
-    { QMetaType::QColor, "Color" },
-    { QMetaType::QPalette, "Palette" },
-    { QMetaType::QIcon, "Icon" },
-    { QMetaType::QImage, "Image" },
-    { QMetaType::QPolygon, "Polygon" },
-    { QMetaType::QRegion, "Region" },
-    { QMetaType::QBitmap, "Bitmap" },
-    { QMetaType::QCursor, "Cursor" },
-    { QMetaType::QSizePolicy, "SizePolicy" },
-    { QMetaType::QKeySequence, "KeySequence" },
-    { QMetaType::QPen, "Pen" },
-    { QMetaType::QTextLength, "TextLength" },
-    { QMetaType::QTextFormat, "TextFormat" },
-    { QMetaType::QTransform, "Transform" },
-    { QMetaType::QMatrix4x4, "Matrix4x4" },
-    { QMetaType::QVector2D, "Vector2D" },
-    { QMetaType::QVector3D, "Vector3D" },
-    { QMetaType::QVector4D, "Vector4D" },
-    { QMetaType::QQuaternion, "Quaternion" }
+    /*  0 */ { QMetaType::UnknownType, "UnknownType" },
+    /*  1 */ { QMetaType::Bool, "Bool" },
+    /*  2 */ { QMetaType::Int, "Int" },
+    /*  3 */ { QMetaType::UInt, "UInt" },
+    /*  4 */ { QMetaType::LongLong, "LongLong" },
+    /*  5 */ { QMetaType::ULongLong, "ULongLong" },
+    /*  6 */ { QMetaType::Double, "Double" },
+    /*  7 */ { QMetaType::QChar, "Char" },
+    /*  8 */ { QMetaType::QVariantMap, "VariantMap" },
+    /*  9 */ { QMetaType::QVariantList, "VariantList" },
+    /* 10 */ { QMetaType::QString, "String" },
+    /* 11 */ { QMetaType::QStringList, "StringList" },
+    /* 12 */ { QMetaType::QByteArray, "ByteArray" },
+    /* 13 */ { QMetaType::QBitArray, "BitArray" },
+    /* 14 */ { QMetaType::QDate, "Date" },
+    /* 15 */ { QMetaType::QTime, "Time" },
+    /* 16 */ { QMetaType::QDateTime, "DateTime" },
+    /* 17 */ { QMetaType::QUrl, "Url" },
+    /* 18 */ { QMetaType::QLocale, "Locale" },
+    /* 19 */ { QMetaType::QRect, "Rect" },
+    /* 20 */ { QMetaType::QRectF, "RectF" },
+    /* 21 */ { QMetaType::QSize, "Size" },
+    /* 22 */ { QMetaType::QSizeF, "SizeF" },
+    /* 23 */ { QMetaType::QLine, "Line" },
+    /* 24 */ { QMetaType::QLineF, "LineF" },
+    /* 25 */ { QMetaType::QPoint, "Point" },
+    /* 26 */ { QMetaType::QPointF, "PointF" },
+    /* 28 */ { QMetaType::QVariantHash, "VariantHash" },
+    /* 29 */ { QMetaType::QEasingCurve, "EasingCurve" },
+    /* 30 */ { QMetaType::QUuid, "Uuid" },
+    /* 31 */ { QMetaType::VoidStar, "VoidStar" },
+    /* 32 */ { QMetaType::Long, "Long" },
+    /* 33 */ { QMetaType::Short, "Short" },
+    /* 34 */ { QMetaType::Char, "Char" },
+    /* 35 */ { QMetaType::ULong, "ULong" },
+    /* 36 */ { QMetaType::UShort, "UShort" },
+    /* 37 */ { QMetaType::UChar, "UChar" },
+    /* 38 */ { QMetaType::Float, "Float" },
+    /* 39 */ { QMetaType::QObjectStar, "ObjectStar" },
+    /* 40 */ { QMetaType::SChar, "SChar" },
+    /* 41 */ { QMetaType::QVariant, "Variant" },
+    /* 42 */ { QMetaType::QModelIndex, "ModelIndex" },
+    /* 43 */ { QMetaType::Void, "Void" },
+    /* 44 */ { QMetaType::QRegularExpression, "RegExp" },
+    /* 45 */ { QMetaType::QJsonValue, "JsonValue" },
+    /* 46 */ { QMetaType::QJsonObject, "JsonObject" },
+    /* 47 */ { QMetaType::QJsonArray, "JsonArray" },
+    /* 48 */ { QMetaType::QJsonDocument, "JsonDocument" },
+    /* 49 */ { QMetaType::QByteArrayList, "ByteArrayList" },
+    /* 50 */ { QMetaType::QPersistentModelIndex, "PersistentModelIndex" },
+    /* 51 */ { QMetaType::Nullptr, "Nullptr" },
+    /* 52 */ { QMetaType::QCborSimpleType, "CborSimpleType" },
+    /* 53 */ { QMetaType::QCborValue, "QCborValue" },
+    /* 54 */ { QMetaType::QCborArray, "QCborArray" },
+    /* 55 */ { QMetaType::QCborMap, "QCborMap" },
+    /* 56 */ { QMetaType::Char16, "Char16" },
+    /* 57 */ { QMetaType::Char32, "Char32" },
+    /* 58 */ { QMetaType::QVariantPair, "VariantPair" },
+    /* 59 */ { 59/*QMetaType::Int128*/, "Int128" },
+    /* 60 */ { 60/*QMetaType::UInt128*/, "UInt128" },
+    /* 61 */ { 61/*QMetaType::Float128*/, "Float128" },
+    /* 62 */ { 62/*QMetaType::BFloat16*/, "BFloat16" },
+    /* 63 */ { QMetaType::Float16, "Float16" },
+    /*  0x1000  4096 */ { QMetaType::QFont, "Font" },
+    /*  0x1001  4097 */ { QMetaType::QPixmap, "Pixmap" },
+    /*  0x1002  4098 */ { QMetaType::QBrush, "Brush" },
+    /*  0x1003  4099 */ { QMetaType::QColor, "Color" },
+    /*  0x1004  4100 */ { QMetaType::QPalette, "Palette" },
+    /*  0x1005  4101 */ { QMetaType::QIcon, "Icon" },
+    /*  0x1006  4102 */ { QMetaType::QImage, "Image" },
+    /*  0x1007  4103 */ { QMetaType::QPolygon, "Polygon" },
+    /*  0x1008  4104 */ { QMetaType::QRegion, "Region" },
+    /*  0x1009  4105 */ { QMetaType::QBitmap, "Bitmap" },
+    /*  0x100a  4106 */ { QMetaType::QCursor, "Cursor" },
+    /*  0x100b  4107 */ { QMetaType::QKeySequence, "KeySequence" },
+    /*  0x100c  4108 */ { QMetaType::QPen, "Pen" },
+    /*  0x100d  4109 */ { QMetaType::QTextLength, "TextLength" },
+    /*  0x100e  4110 */ { QMetaType::QTextFormat, "TextFormat" },
+    /*  0x1010  4112 */ { QMetaType::QTransform, "Transform" },
+    /*  0x1011  4113 */ { QMetaType::QMatrix4x4, "Matrix4x4" },
+    /*  0x1012  4114 */ { QMetaType::QVector2D, "Vector2D" },
+    /*  0x1013  4115 */ { QMetaType::QVector3D, "Vector3D" },
+    /*  0x1014  4116 */ { QMetaType::QVector4D, "Vector4D" },
+    /*  0x1015  4117 */ { QMetaType::QQuaternion, "Quaternion" },
+    /*  0x1016  4118 */ { QMetaType::QPolygonF, "PolygonF" },
+    /*  0x1017  4119 */ { QMetaType::QColorSpace, "ColorSpace" },
+    /*  0x2000  8192 */ { QMetaType::QSizePolicy, "SizePolicy" },
+    /* 0x10000 65536 */ { QMetaType::User, "User" }
 };
 #endif
 
@@ -3343,6 +3611,79 @@ QString ZS::System::qVariantType2Str( int i_type )
     return str;
 }
 
+//------------------------------------------------------------------------------
+QString ZS::System::qVariant2Str( const QVariant& i_var, bool i_bAddType )
+//------------------------------------------------------------------------------
+{
+    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    QString str = i_bAddType ? QString(qVariantType2Str(static_cast<int>(i_var.type())) + ": ") : "";
+    switch (i_var.type()) {
+    #else
+    QString str = i_bAddType ? QString(qVariantType2Str(static_cast<int>(i_var.typeId())) + ": ") : "";
+    switch (i_var.typeId()) {
+    #endif
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::Rect:
+        #else
+        case QMetaType::QRect:
+        #endif
+            str = qRect2Str(i_var.toRect());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::RectF:
+        #else
+        case QMetaType::QRectF:
+        #endif
+            str = qRect2Str(i_var.toRectF());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::Size:
+        #else
+        case QMetaType::QSize:
+        #endif
+            str = qSize2Str(i_var.toSize());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::SizeF:
+        #else
+        case QMetaType::QSizeF:
+        #endif
+            str = qSize2Str(i_var.toSizeF());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::Line:
+        #else
+        case QMetaType::QLine:
+        #endif
+            str = qLine2Str(i_var.toLine());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::LineF:
+        #else
+        case QMetaType::QLineF:
+        #endif
+            str = qLine2Str(i_var.toLineF());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::Point:
+        #else
+        case QMetaType::QPoint:
+        #endif
+            str = qPoint2Str(i_var.toPoint());
+            break;
+        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+        case QVariant::PointF:
+        #else
+        case QMetaType::QPointF:
+        #endif
+            str = qPoint2Str(i_var.toPointF());
+            break;
+        default:
+            str += i_var.toString();
+            break;
+    }
+    return str;
+}
 
 /*******************************************************************************
 Creating strings
@@ -3499,6 +3840,58 @@ QString ZS::System::decodeFromHtml( const QString& i_str )
     if( str.contains("&amp;") ) str.replace("&amp;", "&");
     if( str.contains("&nbsp;") ) str.replace("&nbsp;", " ");
     return str;
+}
+
+/*******************************************************************************
+Bit Sets
+*******************************************************************************/
+
+//------------------------------------------------------------------------------
+/*! @brief Returns true if the bit with the given bit number is set, false otherwise.
+
+                                 5432 1098 7654 3210  <- BitNr
+    quint16 uBitSet = 0x0262; // 0000 0010 0110 0010;
+    isBitSet(uButSet, 0); -> false
+    isBitSet(uButSet, 1); -> true
+    isBitSet(uButSet, 9); -> true
+    isBitSet(uButSet, 15); -> false
+*/
+bool ZS::System::isBitSet(quint16 i_uBitSet, quint8 i_uBitNr)
+//------------------------------------------------------------------------------
+{
+    return ((i_uBitSet >> i_uBitNr) & 1) != 0;
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Sets the bit with the given bit number.
+
+                                       5432 1098 7654 3210  <- BitNr
+    quint16 uBitSet = 0x0262;       // 0000 0010 0110 0010
+    setBit(uButSet, 0);  -> 0x0263; // 0000 0010 0110 0011
+    setBit(uButSet, 1);  -> 0x0262; // 0000 0010 0110 0010 (BitNr 1 was already 1)
+    setBit(uButSet, 9);  -> 0x0262; // 0000 0010 0110 0010 (BitNr 9 was already 1)
+    setBit(uButSet, 15); -> 0x8262; // 1000 0010 0110 0010
+*/
+void ZS::System::setBit(quint16& io_uBitSet, quint8 i_uBitNr)
+//------------------------------------------------------------------------------
+{
+    io_uBitSet |= (static_cast<quint16>(1) << i_uBitNr);
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Unsets the bit with the given bit number.
+
+                                         5432 1098 7654 3210  <- BitNr
+    quint16 uBitSet = 0x0262;         // 0000 0010 0110 0010
+    unsetBit(uButSet, 0);  -> 0x0262; // 0000 0010 0110 0010 (BitNr 0 was already 0)
+    unsetBit(uButSet, 1);  -> 0x0260; // 0000 0010 0110 0000
+    unsetBit(uButSet, 9);  -> 0x0062; // 0000 0000 0110 0010
+    unsetBit(uButSet, 15); -> 0x8262; // 0000 0010 0110 0010 (BitNr 15 was already 0)
+*/
+void ZS::System::unsetBit(quint16& io_uBitSet, quint8 i_uBitNr)
+//------------------------------------------------------------------------------
+{
+    io_uBitSet &= ~(static_cast<quint16>(1) << i_uBitNr);
 }
 
 /*******************************************************************************

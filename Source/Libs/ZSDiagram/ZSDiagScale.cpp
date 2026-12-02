@@ -406,7 +406,7 @@ CDiagScale::CDiagScale(
     m_strObjName(i_strObjName),
     m_pDiagram(nullptr),
     m_scale(i_scale),
-    m_divLines("DiagScale"+ i_strObjName, i_scaleAxis),
+    m_divLines(i_scaleAxis),
     m_iZoomCount(0),
     m_pZoomStackFirst(nullptr),
     m_pZoomStackLast(nullptr),
@@ -606,7 +606,7 @@ bool CDiagScale::isScaleValid() const
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the world coordinates (phyiscal values) of the scale object.
+/*! @brief Sets the world coordinates (physical values) of the scale object.
 
     @note For the changed setting to take effect and become visible in the
           diagrams pixmap you must call the diagrams update method afterwards.
@@ -656,7 +656,7 @@ CScale CDiagScale::getScale() const
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the minimum value of the scale in world coordinates (phyiscal value).
+/*! @brief Sets the minimum value of the scale in world coordinates (physical value).
 
     @note For the changed setting to take effect and become visible in the
           diagrams pixmap you must call the diagrams update method afterwards.
@@ -695,7 +695,7 @@ void CDiagScale::setScaleMinVal( const CPhysVal& i_physVal )
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the minimum value of the scale in world coordinates (phyiscal value).
+/*! @brief Sets the minimum value of the scale in world coordinates (physical value).
 
     @note For the changed setting to take effect and become visible in the
           diagrams pixmap you must call the diagrams update method afterwards.
@@ -735,7 +735,7 @@ CPhysVal CDiagScale::getScaleMinVal() const
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the maximum value of the scale in world coordinates (phyiscal value).
+/*! @brief Sets the maximum value of the scale in world coordinates (physical value).
 
     @note For the changed setting to take effect and become visible in the
           diagrams pixmap you must call the diagrams update method afterwards.
@@ -774,7 +774,7 @@ void CDiagScale::setScaleMaxVal( const CPhysVal& i_physVal )
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the minimum value of the scale in world coordinates (phyiscal value).
+/*! @brief Sets the minimum value of the scale in world coordinates (physical value).
 
     @note For the changed setting to take effect and become visible in the
           diagrams pixmap you must call the diagrams update method afterwards.
@@ -814,7 +814,7 @@ CPhysVal CDiagScale::getScaleMaxVal() const
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the scale's range in world coordinates (phyiscal value) by
+/*! @brief Sets the scale's range in world coordinates (physical value) by
            adjusting the maximum value.
 
     The minimum value remains the same.
@@ -859,7 +859,7 @@ void CDiagScale::setScaleRangeVal( const CPhysVal& i_physVal )
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Sets the scale's range in world coordinates (phyiscal value) by
+/*! @brief Sets the scale's range in world coordinates (physical value) by
            adjusting the maximum value.
 
     The minimum value remains the same.
@@ -1384,18 +1384,15 @@ double CDiagScale::getVal( double i_fPix, const CUnit* i_pUnit ) const
 //------------------------------------------------------------------------------
 {
     CUnit unit = m_scale.unit();
-    if( i_pUnit != nullptr ) {
+    if (i_pUnit != nullptr) {
         unit = *i_pUnit;
     }
-    if( !areOfSameUnitGroup(m_scale.unit(), unit) ) {
+    if (!areOfSameUnitGroup(m_scale.unit(), unit)) {
         throw CException(__FILE__, __LINE__, EResultDifferentPhysSizes);
     }
-
     double fVal = m_scale.minVal().getVal(unit);
-
-    if( getRangePix() > 1 && isScaleValid() )
-    {
-        fVal = m_divLines.getVal(i_fPix);
+    if (getRangePix() > 1 && isScaleValid()) {
+        fVal = m_divLines.getVal(i_fPix, true);
         fVal = m_scale.unit().convertValue(fVal, unit);
     }
     return fVal;

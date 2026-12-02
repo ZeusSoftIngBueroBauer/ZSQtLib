@@ -13,6 +13,11 @@
 # - PATH
 #   - Add install directory of qmake.exe (e.g. C:\Qt\5.15.2\msvc2019_64\bin).
 #     To show the current PATH setting in powershell use $Env:Path
+
+# Since Qt6 it may be necessary to explicitly define the CMAKE_PREFIX_PATH and pass it to the cmake call:
+#
+# - Exmample:
+#   cmake -G "Visual Studio 17 2022" -A x64 . -B ..\Build\msvc2022_x64_Debug -DCMAKE_CONFIGURATION_TYPES="Debug" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX="..\Bin\msvc2022_x64" -DCMAKE_PREFIX_PATH="C:/Qt6/6.10.2/msvc2022_64/lib/cmake"
 #
 # Change working directory to where this CMakeList file is located ("<root of the repository>/Make").
 #
@@ -145,12 +150,14 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
 endif()
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
+# Run moc/uic in parallel (CMake >= 3.11).
+set(CMAKE_AUTOGEN_PARALLEL AUTO)
 
 message(STATUS "")
 message(STATUS "CMAKE_BINARY_DIR:         ${CMAKE_BINARY_DIR}")
@@ -187,6 +194,8 @@ elseif(CMAKE_GENERATOR MATCHES "Visual Studio 16 2019")
     set(Compiler "msvc2019")
 elseif(CMAKE_GENERATOR MATCHES "Visual Studio 17 2022")
     set(Compiler "msvc2022")
+elseif(CMAKE_GENERATOR MATCHES "Visual Studio 17 2026")
+    set(Compiler "msvc2026")
 elseif(CMAKE_GENERATOR MATCHES "Unix Makefiles")
     string(TOLOWER ${CMAKE_CXX_COMPILER_ID} Compiler)
     string(REPLACE "." ";" CompilerVersionList ${CMAKE_CXX_COMPILER_VERSION})
@@ -206,6 +215,10 @@ endif()
 if(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
     #add_compile_options(/W3 /WX)
     add_compile_options(/W3)
+    add_compile_options(/utf-8)
+    add_compile_options(/wd4828)
+    # Compile the source files of each target in parallel.
+    add_compile_options(/MP)
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU" AND CMAKE_CXX_COMPILER_VERSION GREATER_EQUAL 9)
     add_compile_options(-Wno-psabi)
     add_link_options(-zmuldefs)
@@ -226,8 +239,9 @@ endif()
 message(STATUS "")
 if(CMAKE_BUILD_TYPE MATCHES Debug)
     set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -D_DEBUG")
-    message(STATUS "C Flags, Debug:            ${CMAKE_C_FLAGS_DEBUG}")
-    message(STATUS "C++ Flags, Debug:          ${CMAKE_CXX_FLAGS_DEBUG}")
+    if(MSVC)
+        add_link_options($<$<CONFIG:Debug>:/DEBUG:FASTLINK>)
+    endif()
 elseif(CMAKE_BUILD_TYPE MATCHES Release)
     message(STATUS "C Flags, Release:          ${CMAKE_C_FLAGS_RELEASE}")
     message(STATUS "C++ Flags, Release:        ${CMAKE_CXX_FLAGS_RELEASE}")
@@ -257,9 +271,9 @@ else()
 endif()
 
 message(STATUS "")
+message(STATUS "Platform:          ${Platform}")
+message(STATUS "Compiler:          ${Compiler}")
 message(STATUS "")
-message(STATUS "Platform: ${Platform}")
-message(STATUS "Compiler: ${Compiler}")
 
 if(WIN32)
     if(NOT TARGET_DEVICE)
@@ -284,7 +298,6 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_RELEASE ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY})
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_DEBUG ${CMAKE_LIBRARY_OUTPUT_DIRECTORY})
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELEASE ${CMAKE_LIBRARY_OUTPUT_DIRECTORY})
 
-#message(STATUS "")
 message(STATUS "CMAKE_ARCHIVE_OUTPUT_DIRECTORY:         ${CMAKE_ARCHIVE_OUTPUT_DIRECTORY_DEBUG}")
 message(STATUS "CMAKE_LIBRARY_OUTPUT_DIRECTORY:         ${CMAKE_LIBRARY_OUTPUT_DIRECTORY_DEBUG}")
 message(STATUS "CMAKE_RUNTIME_OUTPUT_DIRECTORY:         ${CMAKE_RUNTIME_OUTPUT_DIRECTORY_DEBUG}")
@@ -294,10 +307,16 @@ message(STATUS "CMAKE_LIBRARY_OUTPUT_DIRECTORY_DEBUG:   ${CMAKE_LIBRARY_OUTPUT_D
 message(STATUS "CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELEASE: ${CMAKE_LIBRARY_OUTPUT_DIRECTORY_RELEASE}")
 
 set(QT_MINIMUM_VERSION 5.15.4)
-find_program(QMAKE_EXECUTABLE NAMES qmake HINTS ${QTDIR} ENV QTDIR PATH_SUFFIXES bin)
-execute_process(COMMAND ${QMAKE_EXECUTABLE} -query QT_VERSION OUTPUT_VARIABLE QT_VERSION)
 message(STATUS "")
-message(STATUS "QT_VERSION:                         ${QT_VERSION}")
+message(STATUS "QTDIR:             $ENV{QTDIR}")
+if(Platform MATCHES "x64")
+    find_program(QMAKE_EXECUTABLE NAMES qmake HINTS $ENV{QTDIR}/${Compiler}_64/bin)
+else()
+    find_program(QMAKE_EXECUTABLE NAMES qmake HINTS $ENV{QTDIR}/${Compiler}_x86/bin)
+endif()
+message(STATUS "QMAKE_EXECUTABLE:  ${QMAKE_EXECUTABLE}")
+execute_process(COMMAND ${QMAKE_EXECUTABLE} -query QT_VERSION OUTPUT_VARIABLE QT_VERSION)
+message(STATUS "QT_VERSION:        ${QT_VERSION}")
 message(STATUS "")
 if(QT_VERSION LESS QT_MINIMUM_VERSION)
     MESSAGE(FATAL_ERROR "Minimum supported Qt version: ${QT_MINIMUM_VERSION}.
@@ -367,7 +386,7 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 enable_testing()
 include(CTest)
-include(Dart)
+#import(Dart)
 
 add_subdirectory(Libs/ZSSys)
 add_subdirectory(Libs/ZSSysGUI)
@@ -384,10 +403,12 @@ add_subdirectory(Libs/ZSPhysVal)
 add_subdirectory(Libs/ZSPhysValGUI)
 add_subdirectory(Libs/ZSDiagram)
 add_subdirectory(Libs/ZSDiagramGUI)
+add_subdirectory(Libs/ZSDraw)
 if(CREATE_PYTHON_BINDINGS)
     add_subdirectory(Libs/ZSIpcTracePy)
 endif()
 
+add_subdirectory(Apps/Products/ZSDraw)
 add_subdirectory(Apps/Products/ZSLogClient)
 add_subdirectory(Apps/Products/ZSTrcMthClient)
 
@@ -408,6 +429,9 @@ add_subdirectory(Apps/Test/ZSSysErrLog)
 add_subdirectory(Apps/Test/ZSSysIdxTree)
 add_subdirectory(Apps/Test/ZSSysLogFile)
 add_subdirectory(Apps/Test/ZSTestTemplate)
+
+add_subdirectory(Plugins/ZSDraw/Electricity)
+add_subdirectory(Plugins/ZSDraw/QtWidgets)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)

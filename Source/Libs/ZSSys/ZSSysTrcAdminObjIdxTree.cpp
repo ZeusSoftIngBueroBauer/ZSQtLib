@@ -59,8 +59,8 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(
-    const QString&          i_strObjName,
-    QObject*                i_pObjParent,
+    const QString& i_strObjName,
+    QObject* i_pObjParent,
     EMethodTraceDetailLevel i_eTrcDetailLevel,
     EMethodTraceDetailLevel i_eTrcDetailLevelMutex ) :
 //------------------------------------------------------------------------------
@@ -70,6 +70,8 @@ CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(
         /* strNodeSeparator     */ "::",
         /* bCreateMutex         */ true,
         /* pObjParent           */ i_pObjParent,
+        /* strNameSpace         */ NameSpace(),
+        /* strClassName         */ ClassName(),
         /* eTrcDetailLevel      */ i_eTrcDetailLevel,
         /* eTrcDetailLevelMutex */ i_eTrcDetailLevelMutex )
 {
@@ -153,6 +155,7 @@ CTrcAdminObj* CIdxTreeTrcAdminObjs::getTraceAdminObj(
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strAddTrcInfo  = "NameSpace: " + i_strNameSpace +
             ", ClassName: " + i_strClassName +
@@ -886,7 +889,9 @@ void CIdxTreeTrcAdminObjs::setTraceDataFilter(
         else if (pTreeEntry->isLeave()) {
             CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
             if (pTrcAdminObj != nullptr) {
-                pTrcAdminObj->setTraceDataFilter(i_strFilter);
+                pTrcAdminObj->setTraceDataFilter(i_strFiltfile:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
+file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
+er);
             }
         }
     }
@@ -1248,6 +1253,8 @@ SErrResultInfo CIdxTreeTrcAdminObjs::recall( const QString& i_strAbsFilePath )
         QXmlStreamReader xmlStreamReader(&file);
         QXmlStreamReader::TokenType xmlStreamTokenType = xmlStreamReader.readNext();
         if (xmlStreamTokenType != QXmlStreamReader::StartDocument) {
+        QString  strObjNameFilter;
+        QString  strMethodNameFilter;
             xmlStreamReader.raiseError("Invalid XML document");
         }
         xmlStreamTokenType = xmlStreamReader.readNext();
@@ -1276,6 +1283,8 @@ SErrResultInfo CIdxTreeTrcAdminObjs::recall( const QString& i_strAbsFilePath )
                             bool bConverted;
 
                             if( xmlStreamReader.attributes().hasAttribute("NameSpace") ) {
+                            strObjNameFilter = "";
+                            strMethodNameFilter = "";
                                 strNameSpace = xmlStreamReader.attributes().value("NameSpace").toString();
                             }
                             if( xmlStreamReader.attributes().hasAttribute("ClassName") ) {

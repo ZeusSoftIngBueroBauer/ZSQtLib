@@ -118,10 +118,10 @@ public: // instance methods
     virtual QString entryType2Str( int i_alias = EEnumEntryAliasStrName ) const;
 public: // instance methods
     /*! Returns the name of the tree entry (e.g. "Volt". */
-    QString name() const { return m_strName; }
+    virtual QString name() const { return m_strName; }
     /*! Returns the path (incl. name, excluding the name of the root entry)
         of the tree entry (e.g. "Voltage::Volt)". */
-    QString path() const;
+    virtual QString path() const;
 public: // instance methods
     /*! Returns the index tree of the entry. */
     CIdxTree* tree() const { return m_pTree; }
@@ -144,7 +144,8 @@ public: // instance methods
     /*! Returns the index of the entry within it's parent branches vector of child entries. */
     int indexInParentBranch() const { return m_idxInParentBranch; }
 public: // instance methods
-    bool isChildOf( CIdxTreeEntry* i_pBranch ) const;
+    bool isChildOf( const CIdxTreeEntry* i_pBranch, bool i_bOnlyDirectParent = false ) const;
+    bool isParentOf( const CIdxTreeEntry* i_pChildTreeEntry, bool i_bOnlyDirectChild = false ) const;
 public: // instance methods (applying filter)
     int indexInParentBranchsChildListWithSameEntryTypes() const;
 public: // instance methods
@@ -161,16 +162,19 @@ public: // operators (for branch entries)
         @return Pointer to child entry. */
     const CIdxTreeEntry* operator [] ( int i_idx ) const { return m_arpTreeEntries[i_idx]; }
 public: // instance methods (for branch entries)
+    /*! Returns true if the entry has no child entries. */
+    bool empty() const { return (m_arpTreeEntries.size() == 0); }
     /*! Returns the number of child entries. */
     int count() const { return m_arpTreeEntries.size(); }
     /*! Returns the number of child entries (same as count). */
     int length() const { return m_arpTreeEntries.size(); }
     /*! Returns the number of child entries (same as count). */
     int size() const { return m_arpTreeEntries.size(); }
-    /*! Returns the child entry at the given index. */
-    CIdxTreeEntry* at( int i_idx ) const { return m_arpTreeEntries.at(i_idx); }
     /*! Returns the child items. */
     QVector<CIdxTreeEntry*> childs() const { return m_arpTreeEntries; }
+    CIdxTreeEntry* at( int i_idx ) const;
+    CIdxTreeEntry* first() const;
+    CIdxTreeEntry* last() const;
 public: // instance methods (for branch entries)
     int indexOf( const CIdxTreeEntry* i_pChildTreeEntry ) const;
     int indexOf( const QString& i_strKeyInParentBranch ) const;

@@ -1,0 +1,103 @@
+/*******************************************************************************
+
+Copyright 2004 - 2023 by ZeusSoft, Ing. Buero Bauer
+                         Gewerbepark 28
+                         D-83670 Bad Heilbrunn
+                         Tel: 0049 8046 9488
+                         www.zeussoft.de
+                         E-Mail: mailbox@zeussoft.de
+
+--------------------------------------------------------------------------------
+
+Content: This file is part of the ZSQtLib.
+
+This file may be used with no license restrictions for your needs. But it is not
+allowed to resell any modules of the ZSQtLib veiling the original developer of
+the modules. Therefore the copyright link to ZeusSoft, Ing. Buero Bauer must not
+be removed from the header of the source code modules.
+
+ZeusSoft, Ing. Buero Bauer provides the source code as is without any guarantee
+that the code is written without faults.
+
+ZeusSoft, Ing. Buero Bauer does not assume any liability for any damages which
+may result in using the software modules.
+
+*******************************************************************************/
+
+#ifndef ZSDraw_GraphObjWdgt_h
+#define ZSDraw_GraphObjWdgt_h
+
+#include <QtCore/qglobal.h>
+
+#if QT_VERSION < 0x050000
+#include <QtGui/QGraphicsProxyWidget>
+#else
+#include <QtWidgets/QGraphicsProxyWidget>
+#endif
+
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
+
+class QCheckBox;
+
+namespace ZS::Draw
+{
+class CDrawSettings;
+class CGraphObjSelectionPoint;
+
+namespace Plugins::QtWidgets
+{
+//******************************************************************************
+class CGraphObjWdgt : public CGraphObj, public QGraphicsProxyWidget
+//******************************************************************************
+{
+public: // class methods
+    static QString NameSpace() { return "ZS::Draw::Plugins::QtWidgets"; }
+    static QString ClassName() { return "CGraphObjWdgt"; }
+protected: // class Methods
+    static QString TrcAdminNameSpace() { return "ZS::Draw::Drawing::GraphObjs::Plugins::QtWidgets"; }
+protected: // ctor
+    CGraphObjWdgt(
+        CDrawingScene* i_pDrawingScene,
+        const QString& i_strType,
+        const QString& i_strObjName);
+public: // dtor
+    virtual ~CGraphObjWdgt();
+public: // overridables of base class CGraphObj
+    virtual int type() const override { return EGraphObjTypeUserDefined; }
+//public: // must overridables of base class CGraphObj
+//    virtual void setWidth( const ZS::PhysVal::CPhysVal& i_physValWidth ) override;
+//    virtual void setHeight( const ZS::PhysVal::CPhysVal& i_physValHeight ) override;
+//    virtual void setSize( const ZS::PhysVal::CPhysVal& i_physValWidth, const ZS::PhysVal::CPhysVal& i_physValHeight ) override;
+//    virtual void setSize( const CPhysValSize& i_physValSize ) override;
+public: // must overridables of base class CGraphObj
+    QRectF getBoundingRect() const override;
+public: // must overridables of base class QGraphicsItem, overriding implementation of QGraphicsWidget
+    virtual QRectF boundingRect() const override;
+    virtual void paint( QPainter* i_pPainter, const QStyleOptionGraphicsItem* i_pStyleOption, QWidget* i_pWdgt = nullptr ) override;
+protected: // must overridables of base class CGraphObj
+    virtual void showSelectionPoints(TSelectionPointTypes i_selPts = c_uSelectionPointsAll) override;
+public: // overridables
+    virtual void updateTransformedCoorsOnItemPositionChanged();
+protected: // overridables of base class QGraphicsItem, overriding implementation of QGraphicsProxyWidget
+    virtual void hoverEnterEvent( QGraphicsSceneHoverEvent* i_pEv ) override;
+    virtual void hoverMoveEvent( QGraphicsSceneHoverEvent* i_pEv ) override;
+    virtual void hoverLeaveEvent( QGraphicsSceneHoverEvent* i_pEv ) override;
+protected: // overridables of base class QGraphicsItem, overriding implementation of QGraphicsProxyWidget
+    virtual void mousePressEvent( QGraphicsSceneMouseEvent* i_pEv ) override;
+    virtual void mouseMoveEvent( QGraphicsSceneMouseEvent* i_pEv ) override;
+    virtual void mouseReleaseEvent( QGraphicsSceneMouseEvent* i_pEv ) override;
+    virtual void mouseDoubleClickEvent( QGraphicsSceneMouseEvent* i_pEv ) override;
+protected: // overridables of base class QGraphicsItem, overriding implementation of QGraphicsProxyWidget
+    virtual QVariant itemChange( GraphicsItemChange i_change, const QVariant& i_value ) override;
+protected: // must overridables of base class CGraphObj (method tracing)
+    void QGraphicsItem_prepareGeometryChange() override;
+    virtual QRectF boundingRectInternal() const override;
+    virtual QRectF getBoundingRectInternal() const override;
+
+}; // class CGraphObjWdgt
+
+} // namespace Plugins::QtWidgets
+
+} // namespace ZS::Draw
+
+#endif // #ifndef ZSDraw_GraphObjWdgt_h

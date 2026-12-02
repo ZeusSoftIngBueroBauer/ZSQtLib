@@ -54,56 +54,6 @@ QString ZS::System::GUI::qColor2Str( const QColor& i_clr )
 }
 
 /*==============================================================================
-QCursor
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-static const ZS::System::SEnumEntry s_arEnumStrQCursorShape[] =
-//------------------------------------------------------------------------------
-{
-    /*  0 */ SEnumEntry( Qt::ArrowCursor, "Arrow" ),
-    /*  1 */ SEnumEntry( Qt::UpArrowCursor, "UpArrowCursor" ),
-    /*  2 */ SEnumEntry( Qt::CrossCursor, "CrossCursor" ),
-    /*  3 */ SEnumEntry( Qt::WaitCursor, "WaitCursor" ),
-    /*  4 */ SEnumEntry( Qt::IBeamCursor, "IBeamCursor" ),
-    /*  5 */ SEnumEntry( Qt::SizeVerCursor, "SizeVerCursor" ),
-    /*  6 */ SEnumEntry( Qt::SizeHorCursor, "SizeHorCursor" ),
-    /*  7 */ SEnumEntry( Qt::SizeBDiagCursor, "SizeBDiagCursor" ),
-    /*  8 */ SEnumEntry( Qt::SizeFDiagCursor, "SizeFDiagCursor" ),
-    /*  9 */ SEnumEntry( Qt::SizeAllCursor, "SizeAllCursor" ),
-    /* 10 */ SEnumEntry( Qt::BlankCursor, "BlankCursor" ),
-    /* 11 */ SEnumEntry( Qt::SplitVCursor, "SplitVCursor" ),
-    /* 12 */ SEnumEntry( Qt::SplitHCursor, "SplitHCursor" ),
-    /* 13 */ SEnumEntry( Qt::PointingHandCursor, "PointingHandCursor" ),
-    /* 14 */ SEnumEntry( Qt::ForbiddenCursor, "ForbiddenCursor" ),
-    /* 15 */ SEnumEntry( Qt::OpenHandCursor, "OpenHandCursor" ),
-    /* 16 */ SEnumEntry( Qt::ClosedHandCursor, "ClosedHandCursor" ),
-    /* 17 */ SEnumEntry( Qt::WhatsThisCursor, "WhatsThisCursor" ),
-    /* 18 */ SEnumEntry( Qt::BusyCursor, "BusyCursor" ),
-    /* 19 */ SEnumEntry( Qt::DragMoveCursor, "DragMoveCursor" ),
-    /* 20 */ SEnumEntry( Qt::DragCopyCursor, "DragCopyCursor" ),
-    /* 21 */ SEnumEntry( Qt::DragLinkCursor, "DragLinkCursor" ),
-    /* 22 */ SEnumEntry( 22, "? (22)" ),
-    /* 23 */ SEnumEntry( 23, "? (23)" ),
-    /* 24 */ SEnumEntry( Qt::BitmapCursor, "BitmapCursor" )
-};
-
-//------------------------------------------------------------------------------
-QString ZS::System::GUI::qCursor2Str(const QCursor& i_cursor)
-//------------------------------------------------------------------------------
-{
-    QString str;
-    if (i_cursor.shape() >= 0 && i_cursor.shape() < _ZSArrLen(s_arEnumStrQCursorShape)) {
-        str = SEnumEntry::enumerator2Str(
-            s_arEnumStrQCursorShape, _ZSArrLen(s_arEnumStrQCursorShape), i_cursor.shape());
-    }
-    else {
-        str = "? (" + QString::number(i_cursor.shape()) + ")";
-    }
-    return str;
-}
-
-/*==============================================================================
 Enum QAbstractItemDelegate::EndEditHint
 ==============================================================================*/
 
@@ -279,65 +229,202 @@ QString ZS::System::GUI::qDropAction2Str( int i_iVal, EEnumEntryAliasStr /*i_ali
 QString ZS::System::GUI::qDragEnterEvent2Str(QDragEnterEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    return qEvent2Str(i_pEv) +
+        ", Accepted: " + bool2Str(i_pEv->isAccepted()) +
         ", DropAction: " + qDropAction2Str(i_pEv->dropAction()) +
         ", MouseButtons: " + qMouseButtons2Str(i_pEv->mouseButtons()) +
         ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->keyboardModifiers()) +
         ", Pos: " + qPoint2Str(i_pEv->pos()) +
         ", MimeData: " + qMimeData2Str(i_pEv->mimeData());
-    return str;
 }
 
 //------------------------------------------------------------------------------
 QString ZS::System::GUI::qDragLeaveEvent2Str(QDragLeaveEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    return qEventType2Str(i_pEv->type());
+    return qEvent2Str(i_pEv);
 }
 
 //------------------------------------------------------------------------------
 QString ZS::System::GUI::qDragMoveEvent2Str(QDragMoveEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    return qEvent2Str(i_pEv) +
+        ", Accepted: " + bool2Str(i_pEv->isAccepted()) +
         ", DropAction: " + qDropAction2Str(i_pEv->dropAction()) +
         ", MouseButtons: " + qMouseButtons2Str(i_pEv->mouseButtons()) +
         ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->keyboardModifiers()) +
         ", Pos: " + qPoint2Str(i_pEv->pos()) +
         ", MimeData: " + qMimeData2Str(i_pEv->mimeData());
-    return str;
 }
 
 //------------------------------------------------------------------------------
 QString ZS::System::GUI::qDropEvent2Str(QDropEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    return qEvent2Str(i_pEv) +
         ", DropAction: " + qDropAction2Str(i_pEv->dropAction()) +
         ", MouseButtons: " + qMouseButtons2Str(i_pEv->mouseButtons()) +
         ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->keyboardModifiers()) +
         ", Pos: " + qPoint2Str(i_pEv->pos()) +
         ", MimeData: " + qMimeData2Str(i_pEv->mimeData());
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qFocusEvent2Str(QFocusEvent* i_pEv)
+//------------------------------------------------------------------------------
+{
+    return qEvent2Str(i_pEv) +
+        ", Reason: " + qFocusReason2Str(i_pEv->reason()) +
+        ", GotFocus: " + bool2Str(i_pEv->gotFocus()) +
+        ", LostFocus: " + bool2Str(i_pEv->lostFocus());
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qInputMethodQuery2Str(Qt::InputMethodQuery i_query)
+//------------------------------------------------------------------------------
+{
+    QString str = "0x" + QString::number(static_cast<uint32_t>(i_query), 16);
+    if (i_query == 0x00) {
+        str += " (None)";
+    }
+    else {
+        str += " (";
+        if (i_query & Qt::ImEnabled) {
+            if (!str.endsWith("(")) str += "|";
+            str += "Enabled";
+        }
+        if (i_query & Qt::ImCursorRectangle) {
+            if (!str.endsWith("(")) str += "|";
+            str += "CursorRectangle";
+        }
+        if (i_query & Qt::ImFont) {
+            if (!str.endsWith("(")) str += "|";
+            str += "Font";
+        }
+        if (i_query & Qt::ImCursorPosition) {
+            if (!str.endsWith("(")) str += "|";
+            str += "CursorPosition";
+        }
+        if (i_query & Qt::ImSurroundingText) {
+            if (!str.endsWith("(")) str += "|";
+            str += "SurroundingText";
+        }
+        if (i_query & Qt::ImCurrentSelection) {
+            if (!str.endsWith("(")) str += "|";
+            str += "CurrentSelection";
+        }
+        if (i_query & Qt::ImMaximumTextLength) {
+            if (!str.endsWith("(")) str += "|";
+            str += "MaximumTextLength";
+        }
+        if (i_query & Qt::ImAnchorPosition) {
+            if (!str.endsWith("(")) str += "|";
+            str += "AnchorPosition";
+        }
+        if (i_query & Qt::ImHints) {
+            if (!str.endsWith("(")) str += "|";
+            str += "Hints";
+        }
+        if (i_query & Qt::ImPreferredLanguage) {
+            if (!str.endsWith("(")) str += "|";
+            str += "PreferredLanguage";
+        }
+        if (i_query & Qt::ImPlatformData) {
+            if (!str.endsWith("(")) str += "|";
+            str += "PlatformData";
+        }
+        if (i_query & Qt::ImAbsolutePosition) {
+            if (!str.endsWith("(")) str += "|";
+            str += "AbsolutePosition";
+        }
+        if (i_query & Qt::ImTextBeforeCursor) {
+            if (!str.endsWith("(")) str += "|";
+            str += "TextBeforeCursor";
+        }
+        if (i_query & Qt::ImTextAfterCursor) {
+            if (!str.endsWith("(")) str += "|";
+            str += "TextAfterCursor";
+        }
+        if (i_query & Qt::ImEnterKeyType) {
+            if (!str.endsWith("(")) str += "|";
+            str += "EnterKeyType";
+        }
+        if (i_query & Qt::ImAnchorRectangle) {
+            if (!str.endsWith("(")) str += "|";
+            str += "AnchorRectangle";
+        }
+        if (i_query & Qt::ImInputItemClipRectangle) {
+            if (!str.endsWith("(")) str += "|";
+            str += "InputItemClipRectangle";
+        }
+        str += ")";
+    }
     return str;
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qInputMethodEventAttributeType2Str(QInputMethodEvent::AttributeType i_attributeType)
+//------------------------------------------------------------------------------
+{
+    const SEnumEntry s_arEnumStr[] = {
+        /* 0 */ SEnumEntry(QInputMethodEvent::TextFormat, "TextFormat" ),
+        /* 1 */ SEnumEntry(QInputMethodEvent::Cursor,  "Cursor" ),
+        /* 2 */ SEnumEntry(QInputMethodEvent::Language, "Language" ),
+        /* 3 */ SEnumEntry(QInputMethodEvent::Ruby, "Ruby" ),
+        /* 4 */ SEnumEntry(QInputMethodEvent::Selection, "Selection" )
+    };
+    return SEnumEntry::enumerator2Str(s_arEnumStr, _ZSArrLen(s_arEnumStr), i_attributeType);
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qInputMethodEventAttribute2Str(const QInputMethodEvent::Attribute& i_attribute)
+//------------------------------------------------------------------------------
+{
+    return "Type: " + qInputMethodEventAttributeType2Str(i_attribute.type) +
+        ", Start: " + QString::number(i_attribute.start) +
+        ", Len: " + QString::number(i_attribute.length) +
+        ", Value: " + i_attribute.value.toString();
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qInputMethodEventAttributes2Str(const QList<QInputMethodEvent::Attribute>& i_attributes)
+//------------------------------------------------------------------------------
+{
+    QString str = "[" + QString::number(i_attributes.size()) + "]";
+    if (!i_attributes.empty()) {
+        str += "(";
+        for (const QInputMethodEvent::Attribute& attribute : i_attributes) {
+            if (!str.endsWith("(")) str += ", ";
+            str += "{" + qInputMethodEventAttribute2Str(attribute) + "}";
+        }
+        str += ")";
+    }
+    return str;
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qInputMethodEvent2Str(QInputMethodEvent* i_pEv)
+//------------------------------------------------------------------------------
+{
+    return qEvent2Str(i_pEv) +
+        ", Attributes: " + qInputMethodEventAttributes2Str(i_pEv->attributes()) +
+        ", CommitStr: " + i_pEv->commitString() +
+        ", PreEditStr: " + i_pEv->preeditString() +
+        ", Replacement {Start: " + QString::number(i_pEv->replacementStart()) +
+            ", Len: " + QString::number(i_pEv->replacementLength()) + "}";
 }
 
 //------------------------------------------------------------------------------
 QString ZS::System::GUI::qKeyEvent2Str(QKeyEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    return "Type: " + qEvent2Str(i_pEv) +
         ", Key: " + qKeyCode2Str(i_pEv->key()) +
         ", Modifiers: " + qKeyboardModifiers2Str(i_pEv->modifiers()) +
-        ", Text: " + i_pEv->text() +
-        ", AutoRepeat: " + bool2Str(i_pEv->isAutoRepeat());
-    if (i_pEv->isAutoRepeat()) {
-        str += ": Count: " + QString::number(i_pEv->count());
-    }
-    return str;
+        //", Text: " + i_pEv->text() + May return not printable content
+        ", AutoRepeat: " + bool2Str(i_pEv->isAutoRepeat()) +
+        QString(i_pEv->isAutoRepeat() ? ": Count: " + QString::number(i_pEv->count()) : "");
 }
 
 //------------------------------------------------------------------------------
@@ -349,15 +436,11 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
 //------------------------------------------------------------------------------
 {
     QKeyEvent* pEv = nullptr;
-
     int iKey = -1;
     Qt::KeyboardModifiers keyboardModifiers = Qt::NoModifier;
-
-    if( i_str.length() == 1 )
-    {
+    if (i_str.length() == 1) {
         iKey = char2QKeyCode(i_str[0]);
         keyboardModifiers = char2QKeyboardModifiers(i_str[0]);
-
         pEv = new QKeyEvent(
             /* type      */ i_type,
             /* iKey      */ iKey,
@@ -366,11 +449,9 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
             /* bAutoRep  */ false,
             /* uCount    */ 1 );
     }
-    else if( i_str.compare("ctrl-c",Qt::CaseInsensitive) == 0 )
-    {
+    else if (i_str.compare("ctrl-c",Qt::CaseInsensitive) == 0) {
         iKey = str2QKeyCode("c");
         keyboardModifiers = Qt::ControlModifier;
-
         pEv = new QKeyEvent(
             /* type      */ i_type,
             /* iKey      */ iKey,
@@ -379,11 +460,9 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
             /* bAutoRep  */ false,
             /* uCount    */ 1 );
     }
-    else if( i_str.compare("ctrl-x",Qt::CaseInsensitive) == 0 )
-    {
+    else if (i_str.compare("ctrl-x",Qt::CaseInsensitive) == 0) {
         iKey = str2QKeyCode("x");
         keyboardModifiers = Qt::ControlModifier;
-
         pEv = new QKeyEvent(
             /* type      */ i_type,
             /* iKey      */ iKey,
@@ -392,11 +471,9 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
             /* bAutoRep  */ false,
             /* uCount    */ 1 );
     }
-    else if( i_str.compare("ctrl-v",Qt::CaseInsensitive) == 0 )
-    {
+    else if (i_str.compare("ctrl-v",Qt::CaseInsensitive) == 0) {
         iKey = str2QKeyCode("v");
         keyboardModifiers = Qt::ControlModifier;
-
         pEv = new QKeyEvent(
             /* type      */ i_type,
             /* iKey      */ iKey,
@@ -405,10 +482,8 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
             /* bAutoRep  */ false,
             /* uCount    */ 1 );
     }
-    else if( i_str.length() > 1 )
-    {
+    else if (i_str.length() > 1) {
         iKey = str2QKeyCode(i_str);
-
         pEv = new QKeyEvent(
             /* type      */ i_type,
             /* iKey      */ iKey,
@@ -417,7 +492,6 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
             /* bAutoRep  */ false,
             /* uCount    */ 1 );
     }
-
     return pEv;
 
 } // str2QKeyEvent
@@ -426,13 +500,53 @@ QKeyEvent* ZS::System::GUI::str2QKeyEvent( const QString& i_str, QEvent::Type i_
 QString ZS::System::GUI::qMouseEvent2Str(QMouseEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    return qEvent2Str(i_pEv) +
         ", Button: " + qMouseButton2Str(i_pEv->button()) +
         ", Buttons: " + qMouseButtons2Str(i_pEv->buttons()) +
         ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->modifiers()) +
         ", Pos: " + qPoint2Str(i_pEv->pos()) +
         ", GlobalPos: " + qPoint2Str(i_pEv->globalPos());
+}
+
+//------------------------------------------------------------------------------
+QString ZS::System::GUI::qPainterRenderHints2Str(QPainter::RenderHints i_painterRenderHints)
+//------------------------------------------------------------------------------
+{
+    QString str;
+    if (i_painterRenderHints.testFlag(QPainter::Antialiasing)) {
+        if (!str.isEmpty()) str += "|";
+        str += "Antialiasing";
+    }
+    if (i_painterRenderHints.testFlag(QPainter::TextAntialiasing)) {
+        if (!str.isEmpty()) str += "|";
+        str += "TextAntialiasing";
+    }
+    if (i_painterRenderHints.testFlag(QPainter::SmoothPixmapTransform)) {
+        if (!str.isEmpty()) str += "|";
+        str += "SmoothPixmapTransform";
+    }
+    #if QT_VERSION >= 0x050000 && QT_VERSION < 0x060000
+    if (i_painterRenderHints.testFlag(QPainter::Qt4CompatiblePainting)) {
+        if (!str.isEmpty()) str += "|";
+        str += "Qt4CompatiblePainting";
+    }
+    #endif
+    #if QT_VERSION >= 0x060000
+    if (i_painterRenderHints.testFlag(QPainter::VerticalSubpixelPositioning)) {
+        if (!str.isEmpty()) str += "|";
+        str += "VerticalSubpixelPositioning";
+    }
+    #endif
+    if (i_painterRenderHints.testFlag(QPainter::LosslessImageRendering)) {
+        if (!str.isEmpty()) str += "|";
+        str += "LosslessImageRendering";
+    }
+    #if QT_VERSION >= 0x060000
+    if (i_painterRenderHints.testFlag(QPainter::NonCosmeticBrushPatterns)) {
+        if (!str.isEmpty()) str += "|";
+        str += "NonCosmeticBrushPatterns";
+    }
+    #endif
     return str;
 }
 
@@ -440,19 +554,16 @@ QString ZS::System::GUI::qMouseEvent2Str(QMouseEvent* i_pEv)
 QString ZS::System::GUI::qPaintEvent2Str(QPaintEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    return qEvent2Str(i_pEv) +
         ", Rect {" + qRect2Str(i_pEv->rect()) + "}";
         //", Region {" + qRegion2Str(i_pEv->region()) + "}";
-    return str;
 }
 
 //------------------------------------------------------------------------------
 QString ZS::System::GUI::qResizeEvent2Str(QResizeEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
-    QString str =
-        "Type: " + qEventType2Str(i_pEv->type()) +
+    QString str = qEvent2Str(i_pEv) +
         ", Size {" + qSize2Str(i_pEv->size()) + "}" +
         ", OldSize {" + qSize2Str(i_pEv->oldSize()) + "}";
     return str;

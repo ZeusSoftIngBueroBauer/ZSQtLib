@@ -564,6 +564,10 @@ TFormatResult ZS::PhysVal::formatValue(
         if( formatResult == FormatResult::Ok )
         {
             // .. determine the number of accuracy digits for the mantissa.
+            if( i_resType == EResType::Resolution )
+            {
+                fValAbs = Math::round2Resolution(fValAbs, fResAbs);
+            }
 
             // Determine position of first valid digit of the value ..
             Math::normalize(fValAbs, nullptr, nullptr, &iValExp);
@@ -580,17 +584,13 @@ TFormatResult ZS::PhysVal::formatValue(
                     iResExp--;
                 }
             }
-            else if( i_resType == EResType::Resolution )
-            {
-                fValAbs = Math::round2Resolution(fValAbs, fResAbs);
-            }
 
-            // If the value was greater than the resolution ...
-            if( fValAbs != 0.0 && iValExp > iResExp )
+            // If the value is greater than the resolution ...
+            if( /*fValAbs != 0.0 &&*/ iValExp > iResExp )
             {
                 iDigitsAccuracy = iValExp - iResExp + 1;
             }
-            // If the value was 0.0 (or if the resolution was greater or equal than the value) ...
+            // If the resolution is greater or equal than the value ...
             else
             {
                 // ... indicate the value 0 with just one digit in the "best unit" of the resolution.

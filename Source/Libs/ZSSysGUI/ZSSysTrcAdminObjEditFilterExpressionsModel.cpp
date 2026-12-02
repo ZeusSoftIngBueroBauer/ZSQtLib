@@ -538,7 +538,9 @@ Qt::ItemFlags CModelTrcAdminObjEditFilterExpressions::flags(const QModelIndex& i
             //}
         }
         //if (pTrcAdminObj != nullptr) {
-        if (pTreeEntry != nullptr) {
+        if (pTreeEntry != nullptr) {file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
+file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
+
             int iRow = i_modelIdx.row();
             int iClm = i_modelIdx.column();
             if ((iRow >= 0) && (iRow < rowCount())) {

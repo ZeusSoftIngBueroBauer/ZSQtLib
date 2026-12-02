@@ -41,6 +41,8 @@ may result in using the software modules.
 #include <QtCore/qtimer.h>
 #include <QtCore/qthread.h>
 #include <QtGui/qbitmap.h>
+#include <QtWidgets/qstyle.h>
+#include <QtWidgets/qstylefactory.h>
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 #include <QtGui/qmessagebox.h>
@@ -124,16 +126,12 @@ CApplication::CApplication(
     // Parse command arguments (first part, IniFile)
     //----------------------------------------------
 
-    QString strAppName = i_strAppName;
-    QString strWindowTitle = i_strWindowTitle;
-    QString strRemoteAppName;
-
-    QString strIniFileScope = "User";
-
     QStringList strListArgsPar;
     QStringList strListArgsVal;
     parseAppArgs(i_argc, i_argv, strListArgsPar, strListArgsVal);
 
+    QString strRemoteAppName;
+    QString strIniFileScope = "User";
     #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     for (int idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++)
     #else
@@ -142,6 +140,7 @@ CApplication::CApplication(
     {
         QString strArg = strListArgsPar[idxArg];
         QString strVal = strListArgsVal[idxArg];
+
         // Here only the command arguments concerning the location of the ini file are parsed.
         // Other arguments (e.g. mode) are parsed further below.
         if (strArg.compare("IniFileScope",Qt::CaseInsensitive) == 0) {
@@ -152,14 +151,12 @@ CApplication::CApplication(
         }
     }
 
+    QString strAppName = i_strAppName;
+    QString strWindowTitle = i_strWindowTitle;
     if (!strRemoteAppName.isEmpty()) {
         strAppName += "-" + strRemoteAppName;
         strWindowTitle += " / " + strRemoteAppName;
     }
-
-    QCoreApplication::setOrganizationName(i_strOrganizationName);
-    QCoreApplication::setOrganizationDomain(i_strOrganizationDomain);
-    QCoreApplication::setApplicationName(strAppName);
 
     // Calculate default file paths and create ini file
     //-------------------------------------------------
@@ -215,9 +212,6 @@ CApplication::CApplication(
         }
     }
 
-    // Style
-    //------
-
     QStringList strlstStyles = QStyleFactory::keys();
     QString strCurrentStyle;
     QStyle* pStyle = style();
@@ -248,7 +242,6 @@ CApplication::CApplication(
     //------------------------
 
     m_pReqExecTree = CRequestExecTree::CreateInstance();
-
     m_pReqExecTree->setGarbageCollectorEnabled(m_bReqExecTreeGarbageCollectorEnabled);
     m_pReqExecTree->setGarbageCollectorIntervalInSec(m_fReqExecTreeGarbageCollectorInterval_s);
     m_pReqExecTree->setGarbageCollectorElapsedInSec(m_fReqExecTreeGarbageCollectorElapsed_s);
@@ -257,7 +250,6 @@ CApplication::CApplication(
     //-------------
 
     m_pTrcClient = new CIpcTrcClient("MthTrcClient");
-
     m_pTrcClient->setWatchDogTimerUsed(false);
     m_pTrcClient->setHostSettings(m_trcClientHostSettings);
     m_pTrcClient->changeSettings();
@@ -286,13 +278,12 @@ CApplication::~CApplication()
     }
     catch (...) {
     }
-
+    try {
     try {
         delete m_pTrcClient;
     }
     catch (...) {
     }
-
     try {
         delete m_pSettingsFile;
     }

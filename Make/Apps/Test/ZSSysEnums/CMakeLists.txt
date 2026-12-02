@@ -79,7 +79,7 @@ else()
 endif()
 
 set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME ${TargetOutputName})
-set_target_properties(${PROJECT_NAME} PROPERTIES FOLDER Tests)
+set_target_properties(${PROJECT_NAME} PROPERTIES FOLDER Apps/Tests)
 
 source_group("Header Files" FILES ${_Headers})
 source_group("Source Files" FILES ${_Sources})
@@ -94,7 +94,7 @@ target_link_libraries(${PROJECT_NAME} ${_Libs})
 
 enable_testing()
 include(CTest)
-include(Dart)
+#include(Dart)
 add_test(ZSSysEnums ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${TargetOutputName} "AutoStartTest")
 
 include(GNUInstallDirs)

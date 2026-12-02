@@ -68,14 +68,16 @@ public: // overridables
     virtual void setEnabled( ZS::System::EEnabled i_enabled );
     virtual ZS::System::EEnabled getEnabled() const { return m_enabled; }
     virtual bool isEnabled() const { return m_enabled == ZS::System::EEnabled::Yes; }
-public: // overridables
     virtual void setToolTip( const QString& i_strToolTip );
     virtual QString getToolTip() const { return m_strToolTip; }
+    virtual void setTestResult(const CEnumTestResult& i_result);
 public: // overridables
     virtual int getDataRowCount() const { return m_arDataRows.size(); }
     virtual void addDataRow(const QHash<QString, QVariant>& i_dataRow);
     virtual void addDataRow(QHash<QString, QVariant>&& i_dataRow);
     virtual QHash<QString, QVariant> getDataRow(int i_idxRow) const;
+    virtual QHash<QString, QVariant> takeDataRow(int i_idxRow);
+    virtual void removeDataRow(int i_idxRow);
 public: // must overridables
     virtual CEnumTestResult getTestResult() const = 0;
     virtual double getTestDurationInSec() const = 0;

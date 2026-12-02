@@ -120,8 +120,8 @@ CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
     setItemDelegateForColumn(
         CModelIdxTreeTrcAdminObjs::EColumnRuntimeInfoDetailLevel, new CComboBoxItemDelegate(m_pModel, this));
 
-    setSelectionBehavior(QAbstractItemView::SelectItems);
-    setSelectionMode(QAbstractItemView::SingleSelection);
+    //setSelectionBehavior(QAbstractItemView::SelectItems);
+    //setSelectionMode(QAbstractItemView::SingleSelection);
     setAlternatingRowColors(true);
     setAllColumnsShowFocus(true);
     setEditTriggers(
@@ -545,10 +545,15 @@ void CTreeViewIdxTreeTrcAdminObjs::mousePressEvent( QMouseEvent* i_pEv )
 
     bool bEventHandled = false;
     QPoint ptPosThis = pos();
+    #if QT_VERSION < 0x060000
     QPoint ptEvLocalPos = i_pEv->localPos().toPoint();
     QPoint ptEvGlobalPos = i_pEv->globalPos();
-    QPoint ptEvSceenPos = i_pEv->screenPos().toPoint();
     QPoint ptEvWindowPos = i_pEv->windowPos().toPoint();
+    #else
+    QPoint ptEvLocalPos = i_pEv->position().toPoint();
+    QPoint ptEvGlobalPos = i_pEv->globalPosition().toPoint();
+    QPoint ptEvWindowPos = i_pEv->scenePosition().toPoint();
+    #endif
     m_modelIdxSelectedOnMousePressEvent = indexAt(i_pEv->pos());
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
@@ -942,7 +947,9 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsMethodNameFilter
                         CDlgTrcAdminObjEditFilterExpressions::GetInstance("TrcAdminObjEditFilterDialog");
                     if (pDlg == nullptr) {
                         QString strDlgTitle = ZS::System::GUI::getMainWindowTitle() + ": Edit Filter Expressions";
-                        pDlg = CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
+                        pDlg = CDlgTrcAdminObjEditFilterExpressions::file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
+file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
+CreateInstance(
                             /* strDlgTitle */ strDlgTitle,
                             /* strObjName  */ "TrcAdminObjEditFilterDialog",
                             /* pIdxTree    */ pIdxTree,

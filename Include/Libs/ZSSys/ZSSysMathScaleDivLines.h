@@ -33,8 +33,6 @@ namespace ZS
 {
 namespace System
 {
-class CTrcAdminObj;
-
 namespace Math
 {
 //******************************************************************************
@@ -82,9 +80,9 @@ namespace Math
                 Max_px:        19 px
                 ScaleRange_px: Max/px - Min/px + 1 = 20 px
                 DistMinPix:    10 px
-    
+
             Result:
-    
+
                   |<-                                 Range: 20 px                          ->|
                   |<-           DistMinPix: 10 px       ->|
                 | 0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19 | px
@@ -125,8 +123,12 @@ namespace Math
     Scalings with world transformation (screen coordinate system in pixels, resulting scale in another unit)
 
         For example used by drawings in metric system or by diagrams.
+        The Y Axis Scale orientation may be setup from top to bottom or bottom to top depending on whether
+        the max value of the scale is assigned to a pixel value less than the minimum value.
+        Or in other words:
+        If Min_px > Max_px the Y Axis Scale Orientation is from BottomToTop.
 
-        Example 1:
+        Example 1 (X-Scale or Y-Scale with orientation from TopToBottom):
 
             Input:
 
@@ -135,7 +137,7 @@ namespace Math
                 ScaleRange:  10.0 mm
                 Min_px:         0 px
                 Max_px:        19 px
-                ScaleRange_px: Max/px - Min/px + 1 = 20 px
+                ScaleRange_px: abs(Max/px - Min/px) + 1 = 20 px
                 DistMinPix:    10 px
 
             Result:
@@ -178,7 +180,7 @@ namespace Math
                 Val_mm |  0.0 | 1.05 | 2.11 | 2.63 | 4.21 | 5.26 | 5,79 | 6.84 | 7.89 | 8.95 | 10.0 |
                 -------+------+------+------+------+------+------+------+------+------+------+------+
 
-        Example 2:
+        Example 2 (X-Scale or Y-Scale with orientation from TopToBottom):
 
             Input:
 
@@ -187,7 +189,7 @@ namespace Math
                 ScaleRange:  10.0 mm
                 Min_px:         0 px
                 Max_px:        20 px
-                ScaleRange_px: Max/px - Min/px + 1 = 21 px
+                ScaleRange_px: abs(Max/px - Min/px) + 1 = 21 px
                 DistMinPix:    10 px
 
             Result:
@@ -223,11 +225,72 @@ namespace Math
 
             Transformation from pixel coordinates into world coordinates:
 
-                Val_mm = Min_mm + (ScaleRange_mm / (Range_px - 1 px)) * (Val_px - Min_px) = 0 mm + (10 mm / 19 px) * (Val_px - 0)
+                Val_mm = Min_mm + (ScaleRange_mm / (Range_px - 1 px)) * (Val_px - Min_px) = 0 mm + (10 mm / 20 px) * (Val_px - 0)
 
                 Val_px |   0  |   2  |   4  |   6  |   8  |  10  |  12  |  14  |  16  |  18  |  20  |
                 -------+------+------+------+------+------+------+------+------+------+------+------+
                 Val_mm |  0.0 |  1.0 |  2.0 |  3.0 |  4.0 |  5.0 |  6.0 |  7.0 |  8.0 |  9.0 | 10.0 |
+                -------+------+------+------+------+------+------+------+------+------+------+------+
+
+        Example 3 (Y-Scale with orientation from BottomToTop):
+
+            Input:
+
+                ScaleMinVal:       0.0 mm (or any other unit like Hz)
+                ScaleMaxVal:      10.0 mm
+                ScaleRange:       10.0 mm
+                Min_px:           20 px
+                Max_px:            0 px
+                ScaleOrientation: BottomToTop
+                ScaleRange_px:    abs(Max/px - Min/px) + 1 = 21 px
+                DistMinPix:       10 px
+
+            Result:
+
+                !! Since it is difficult to display vertically, please mentally rotate the graphic by 90 degrees !!
+
+                  |<-                                   Range: 21 px                              ->|
+                  |<-           DistMinPix: 10 px       ->|
+                | 0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20 |
+                +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+                | X |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   | X |
+                | X |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   | X |
+                | X |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   | X |
+                | X |   |   |   |   |   |   |   |   |   | X |   |   |   |   |   |   |   |   |   | X |
+                +---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+                10.0     9.0     8.0     7.0     6.0     5.0     4.0     3.0     2.0     1.0      0.0 mm
+                  |<-                               DistPix: 10.0 px                            ->|
+                  |<-                               DistVal:  5.0 mm                            ->|
+                DivLineCount: 3
+
+            Lines can only be drawn on whole number pixel positions but not between two pixels.
+            One pixel must be truncated from the available pixel range to calculate the world coordinate.
+            Pixel positions will be rounded to a whole number.
+
+            Transformation from world coordinates into pixel coordinates:
+
+                !! For Y Axis Scale Orientation BottomToTop the algorithm starts with Min_px !!
+                !! and the calculated pixel distance value got to be subtracted.             !!
+
+                Val_px = Min_px - ((Range_px - 1 px) / ScaleRange_mm) * (Val_mm - ScaleMin_mm) = 20 px - (20 px / 10.0 mm) * (Val_mm - 0.0)
+
+                Val_mm |  0.0 |  1.0 |  2.0 |  3.0 |  4.0 |  5.0 |  6.0 |  7.0 |  8.0 |  9.0 | 10.0 |
+                -------+------+------+------+------+------+------+------+------+------+------+------+
+                Val_px |  0.0 |  2.0 |  4.0 |  6.0 |  8.0 | 10.0 | 12.0 | 14.0 | 16.0 | 18.0 | 20.0 |
+                -------+------+------+------+------+------+------+------+------+------+------+------+
+                Val_px |  20  |  18  |  16  |  14  |  12  |  10  |   8  |   6  |   4  |   2  |   0  |
+                -------+------+------+------+------+------+------+------+------+------+------+------+
+
+            Transformation from pixel coordinates into world coordinates:
+
+                !! For Y Axis Scale Orientation BottomToTop the algorithm starts with Max_mm !!
+                !! and the calculated metric distance value got to be subtracted.            !!
+
+                Val_mm = Max_mm - (ScaleRange_mm / (Range_px - 1 px)) * (Val_px - Max_px) = 10 mm - (10 mm / 20 px) * (Val_px - 0)
+
+                Val_px |   0  |   2  |   4  |   6  |   8  |  10  |  12  |  14  |  16  |  18  |  20  |
+                -------+------+------+------+------+------+------+------+------+------+------+------+
+                Val_mm | 10.0 |  9.0 |  8.0 |  7.0 |  6.0 |  5.0 |  4.0 |  3.0 |  2.0 |  1.0 |  0.0 |
                 -------+------+------+------+------+------+------+------+------+------+------+------+
 */
 class ZSSYSDLL_API CScaleDivLines
@@ -241,8 +304,7 @@ public: // class methods
         const QVector<double> i_arfVals,
         int i_iExponentDigits,
         int i_iPrecisionMin = 1,
-        int i_iPrecisionMax = 10,
-        CTrcAdminObj* i_pTrcAdminObj = nullptr);
+        int i_iPrecisionMax = 10);
     static int getDivLines4LinSpacing(
         double  i_fScaleMinVal,
         double  i_fScaleMaxVal,
@@ -252,8 +314,7 @@ public: // class methods
         double* o_pfDivLineFirstVal,
         double* o_pfDivLineDistFirstPix,
         double* o_pfDivLineDistVal,
-        double* o_pfDivLineDistPix,
-        CTrcAdminObj* i_pTrcAdminObj = nullptr);
+        double* o_pfDivLineDistPix);
     static int getDivLines4LinSpacing(
         double  i_fScaleMinVal,
         double  i_fScaleMaxVal,
@@ -264,8 +325,7 @@ public: // class methods
         double* o_pfDivLineFirstVal,
         double* o_pfDivLineDistFirstPix,
         double* o_pfDivLineDistVal,
-        double* o_pfDivLineDistPix,
-        CTrcAdminObj* i_pTrcAdminObj = nullptr);
+        double* o_pfDivLineDistPix);
 protected: // class methods
     static int getDivLines4LinSpacing(
         bool    i_bUseWorldCoordinateTransformation,
@@ -278,22 +338,17 @@ protected: // class methods
         double* o_pfDivLineFirstVal,
         double* o_pfDivLineDistFirstPix,
         double* o_pfDivLineDistVal,
-        double* o_pfDivLineDistPix,
-        CTrcAdminObj* i_pTrcAdminObj = nullptr);
+        double* o_pfDivLineDistPix);
 public: // ctors and dtor
-    CScaleDivLines(const QString& i_strObjName, EScaleAxis i_scaleAxis);
-    CScaleDivLines(
-        const QString& i_strNameSpace, const QString& i_strClassName,
-        const QString& i_strObjName, EScaleAxis i_scaleAxis);
-    CScaleDivLines(const QString& i_strObjName, const CScaleDivLines& i_other);
-    CScaleDivLines(const CScaleDivLines& i_other) = delete;
+    CScaleDivLines(EScaleAxis i_scaleAxis);
+    CScaleDivLines(const CScaleDivLines& i_other);
     ~CScaleDivLines();
 public: // operators
     CScaleDivLines& operator = (const CScaleDivLines& i_other);
 public: // instance methods
     QString objectName() const;
 public: // instance methods (setting properties)
-    bool setYScaleAxisOrientation(const CEnumYScaleAxisOrientation& i_eOrientation);
+    //bool setYScaleAxisOrientation(const CEnumYScaleAxisOrientation& i_eOrientation);
     bool setSpacing(const CEnumSpacing& i_eSpacing);
     bool setUseWorldCoordinateTransformation(bool i_bUseTransformation);
     bool setScale(double i_fMin, double i_fMax, double i_fRes);
@@ -329,7 +384,9 @@ public: // instance methods (returning calculated values)
     double getDivLineDistInPix(const CEnumDivLineLayer& i_eLayer, int i_idxDivLine1, int i_idxDivLine2) const;
 public: // instance methods (converting values)
     double getValInPix(double i_fVal) const;
-    double getVal(double i_fPix) const;
+    double getVal(double i_fPos_px, bool i_bRoundToResolution = false) const;
+    double getDistanceInPix(double i_fDistance) const;
+    double getDistance(double i_fDistance_px, bool i_bRoundToResolution = false) const;
 protected: // overridable auxiliary instance methods
     virtual void invalidateResults();
 protected: // auxiliary instance methods (to recalculate division lines after changing settings)
@@ -340,23 +397,11 @@ protected: // auxiliary instance methods
 protected:  // class members
     static QVector<double> s_arfScaleRangeFacPixDivValLog;
 protected: // instance members (config values)
-    /*!< If the class is inherited by another class (like CScaleDivLinesMetrics)
-         the name space of the derived class must be passed by the ctor and will
-         be stored here. */
-    QString m_strNameSpace;
-    /*!< If the class is inherited by another class (like CScaleDivLinesMetrics)
-         the class name of the derived class must be passed by the ctor and will
-         be stored here. */
-    QString m_strClassName;
-    /*!< Name of the instance. */
-    QString m_strObjName;
     /*!< Scale axis (X or Y). Set by the constructor. Not changeable during runtime. */
     EScaleAxis m_scaleAxis;
     /*!< Defines whether pixel coordinates need to be converted to world coordinates
          and vice versa. Defaults to true. */
     bool m_bUseWorldCoordinateTransformation;
-    /*!< Y scale axis orientation. Defaults to "BottomUp". */
-    EYScaleAxisOrientation m_yScaleAxisOrientation;
     /*!< Spacing of the scale (either linear or logarithmic). */
     ESpacing m_spacing;
     /*!< Minimum scale value. Only used if the scale is setup for world coordinate transformation. */
@@ -389,8 +434,6 @@ protected: // instance members (calculated results)
     QVector<double> m_arfDivLinesValsSorted;
     /*!< Pixel coordinates of the division lines per layer. */
     QVector<QVector<double>> m_ararfDivLines_px;
-    /*!< Trace admin object to control method tracing. */
-    CTrcAdminObj* m_pTrcAdminObj;
 
 }; // class CScaleDivLines
 

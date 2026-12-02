@@ -32,6 +32,7 @@ may result in using the software modules.
 #include <QtCore/qglobal.h>
 #include <QtCore/qnamespace.h>
 #include <QtGui/qevent.h>
+#include <QtGui/qpainter.h>
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 #include <QtGui/qabstractitemview.h>
@@ -39,7 +40,8 @@ may result in using the software modules.
 #include <QtWidgets/qabstractitemview.h>
 #endif
 
-class QCursor;
+class QFocusEvent;
+class QInputMethodEvent;
 class QMouseEvent;
 class QKeyEvent;
 class QPaintEvent;
@@ -58,7 +60,6 @@ public auxiliary methods
 *******************************************************************************/
 
 ZSSYSGUIDLL_API QString qColor2Str(const QColor& i_clr);
-ZSSYSGUIDLL_API QString qCursor2Str(const QCursor& i_cursor);
 
 ZSSYSGUIDLL_API QString qItemDelegateEndEditHint2Str(QAbstractItemDelegate::EndEditHint i_hint);
 ZSSYSGUIDLL_API QString qItemViewDragDropMode2Str(int i_iVal, EEnumEntryAliasStr i_alias = EEnumEntryAliasStrName);
@@ -74,9 +75,16 @@ ZSSYSGUIDLL_API QString qDragEnterEvent2Str(QDragEnterEvent* i_pEv);
 ZSSYSGUIDLL_API QString qDragLeaveEvent2Str(QDragLeaveEvent* i_pEv);
 ZSSYSGUIDLL_API QString qDragMoveEvent2Str(QDragMoveEvent* i_pEv);
 ZSSYSGUIDLL_API QString qDropEvent2Str(QDropEvent* i_pEv);
+ZSSYSGUIDLL_API QString qFocusEvent2Str(QFocusEvent* i_pEv);
+ZSSYSGUIDLL_API QString qInputMethodQuery2Str(Qt::InputMethodQuery i_query);
+ZSSYSGUIDLL_API QString qInputMethodEventAttributeType2Str(QInputMethodEvent::AttributeType i_attributeType);
+ZSSYSGUIDLL_API QString qInputMethodEventAttribute2Str(const QInputMethodEvent::Attribute& i_attribute);
+ZSSYSGUIDLL_API QString qInputMethodEventAttributes2Str(const QList<QInputMethodEvent::Attribute>& i_attributes);
+ZSSYSGUIDLL_API QString qInputMethodEvent2Str(QInputMethodEvent* i_pEv);
 ZSSYSGUIDLL_API QString qKeyEvent2Str(QKeyEvent* i_pEv);
 ZSSYSGUIDLL_API QKeyEvent* str2QKeyEvent(const QString& i_str, QEvent::Type i_type);
 ZSSYSGUIDLL_API QString qMouseEvent2Str(QMouseEvent* i_pEv);
+ZSSYSGUIDLL_API QString qPainterRenderHints2Str(QPainter::RenderHints i_painterRenderHints);
 ZSSYSGUIDLL_API QString qPaintEvent2Str(QPaintEvent* i_pEv);
 ZSSYSGUIDLL_API QString qResizeEvent2Str(QResizeEvent* i_pEv);
 

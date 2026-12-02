@@ -35,6 +35,7 @@ may result in using the software modules.
 #include <QtCore/qmargins.h>
 #include <QtCore/qmutex.h>
 #include <QtCore/qprocess.h>
+#include <QtCore/qrect.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qthread.h>
 
@@ -163,37 +164,48 @@ ZSSYSDLL_API QString qXmlStreamTokenType2Str( int i_iVal, EEnumEntryAliasStr i_a
 
 ZSSYSDLL_API QString qBrushStyle2Str( const Qt::BrushStyle& i_brushStyle );
 ZSSYSDLL_API QString qCheckState2Str( int i_iVal );
-ZSSYSDLL_API QString qCursorShape2Str( int i_iVal );
+ZSSYSDLL_API QString qCursorShape2Str( Qt::CursorShape i_cursor );
+ZSSYSDLL_API Qt::CursorShape str2CursorShape(const QString& i_strCursorShape, bool* o_pbOk = nullptr);
 ZSSYSDLL_API QString qDropAction2Str( Qt::DropAction i_action );
 ZSSYSDLL_API QString qDropActions2Str( int i_actions );
-ZSSYSDLL_API QString qEvent2Str( QEvent* i_pEv );
 ZSSYSDLL_API QString qEventType2Str( int i_iVal, bool i_bShort = true );
+ZSSYSDLL_API QString qEvent2Str( QEvent* i_pEv );
 ZSSYSDLL_API QString qFocusReason2Str( int i_iVal );
 ZSSYSDLL_API QString qItemDataRole2Str( int i_iVal );
 ZSSYSDLL_API QString qItemFlags2Str( quint32 i_flags );
+ZSSYSDLL_API QString qTextInteractionFlags2Str(Qt::TextInteractionFlags i_flags);
 
 ZSSYSDLL_API QString qKeyCode2Str( int i_iVal, EEnumEntryAliasStr i_alias = EEnumEntryAliasStrName );
 ZSSYSDLL_API int char2QKeyCode( const QChar& i_ch );    // e.g. "o", "1", "Z", " ", "?", ..
 ZSSYSDLL_API int str2QKeyCode( const QString& i_str );  // e.g. "F1", "Enter", "Escape", ..
-ZSSYSDLL_API QString qKeyboardModifiers2Str( quint32 i_modifiers );
+ZSSYSDLL_API QString qKeyboardModifiers2Str( Qt::KeyboardModifiers i_modifiers );
 ZSSYSDLL_API Qt::KeyboardModifiers char2QKeyboardModifiers( const QChar& i_ch );
 
 ZSSYSDLL_API QString qMargins2Str( const QMargins& i_margins );
-ZSSYSDLL_API QString qMimeData2Str( const QMimeData* i_pMimeData, int i_iDetailLevel = 0 );
+ZSSYSDLL_API QString qMimeData2Str( const QMimeData* i_pMimeData, const QString& i_strInclude = "", const QString& i_strExclude = "" );
 ZSSYSDLL_API QString qModelIndex2Str( const QModelIndex& i_modelIdx );
-ZSSYSDLL_API QString qMouseButton2Str( int i_iBtn );
-ZSSYSDLL_API QString qMouseButtons2Str( int i_iBtns );
+ZSSYSDLL_API QString qMouseButton2Str( Qt::MouseButton i_mouseButton );
+ZSSYSDLL_API QString qMouseButtons2Str( Qt::MouseButtons i_mouseButtons );
 ZSSYSDLL_API QString qPenStyle2Str( const Qt::PenStyle& i_penStyle );
-ZSSYSDLL_API QString qPoint2Str( const QPoint& i_pt );
-ZSSYSDLL_API QString qPoint2Str( const QPointF& i_pt );
-ZSSYSDLL_API QString qSize2Str( const QSize& i_size );
-ZSSYSDLL_API QString qSize2Str( const QSizeF& i_size );
-ZSSYSDLL_API QString qLine2Str( const QLine& i_line );
-ZSSYSDLL_API QString qLine2Str( const QLineF& i_line );
-ZSSYSDLL_API QString qRect2Str( const QRect& i_rct );
-ZSSYSDLL_API QString qRect2Str( const QRectF& i_rct );
 ZSSYSDLL_API QString qVariantType2Str( int i_iVal );
+ZSSYSDLL_API QString qVariant2Str( const QVariant& i_var, bool i_bAddType = false );
 
+ZSSYSDLL_API QString qPoint2Str( const QPoint& i_pt, const QString& i_strSeparator = ", " );
+ZSSYSDLL_API QString qPoint2Str( const QPointF& i_pt, const QString& i_strSeparator = ", ", char i_chFormat = 'f', int i_iPrecision = 1, bool i_bRound2Nearest = true );
+ZSSYSDLL_API QPoint  str2QPoint( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QPointF str2QPointF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QString qSize2Str( const QSize& i_size, const QString& i_strSeparator = ", " );
+ZSSYSDLL_API QString qSize2Str( const QSizeF& i_size, const QString& i_strSeparator = ", ", char i_chFormat = 'f', int i_iPrecision = 1, bool i_bRound2Nearest = true );
+ZSSYSDLL_API QSize   str2QSize( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QSizeF  str2QSizeF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QString qLine2Str( const QLine& i_line, const QString& i_strSeparator = ", " );
+ZSSYSDLL_API QString qLine2Str( const QLineF& i_line, const QString& i_strSeparator = ", ", char i_chFormat = 'f', int i_iPrecision = 1, bool i_bRound2Nearest = true );
+ZSSYSDLL_API QLine   str2QLine( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QLineF  str2QLineF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QString qRect2Str( const QRect& i_rct, const QString& i_strSeparator = ", " );
+ZSSYSDLL_API QString qRect2Str( const QRectF& i_rct, const QString& i_strSeparator = ", ", char i_chFormat = 'f', int i_iPrecision = 1, bool i_bRound2Nearest = true );
+ZSSYSDLL_API QRect   str2QRect( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
+ZSSYSDLL_API QRectF  str2QRectF( const QString& i_str, bool* o_pbConverted, const QString& i_strSeparator = "," );
 
 /*******************************************************************************
 Creating strings
@@ -235,6 +247,14 @@ ZSSYSDLL_API QString encodeForHtml( const QString& i_str );
 ZSSYSDLL_API QString decodeFromHtml( const QString& i_str );
 
 /*******************************************************************************
+Bit Sets
+*******************************************************************************/
+
+ZSSYSDLL_API bool isBitSet(quint16 i_uBitSet, quint8 i_uBitNr);
+ZSSYSDLL_API void setBit(quint16& io_uBitSet, quint8 i_uBitNr);
+ZSSYSDLL_API void unsetBit(quint16& io_uBitSet, quint8 i_uBitNr);
+
+/*******************************************************************************
 Parsing strings
 *******************************************************************************/
 
@@ -268,6 +288,10 @@ ZSSYSDLL_API SErrResultInfo splitMethodTraceFilterExpressionString(
 ZSSYSDLL_API QString joinMethodTraceFilterExpressionStrings(
     QStringList& i_strlstInclude, QStringList& i_strlstExclude);
 
+ZSSYSDLL_API SErrResultInfo splitMethodTraceFilterExpressionString(
+    const QString& i_strFilter, QStringList& i_strlstInclude, QStringList& i_strlstExclude);
+ZSSYSDLL_API QString joinMethodTraceFilterExpressionStrings(
+    QStringList& i_strlstInclude, QStringList& i_strlstExclude);
 
 } // namespace System
 

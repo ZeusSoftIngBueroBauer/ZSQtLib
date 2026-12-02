@@ -58,7 +58,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CTest::CTest() :
 //------------------------------------------------------------------------------
-    ZS::Test::CTest(NameSpace(), "theInst")
+    ZS::Test::CTest("Libs-Sys-Math")
 {
     ZS::Test::CTestStep* pTestStep;
 
@@ -73,7 +73,7 @@ CTest::CTest() :
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Rad2Deg",
-        /* strOperation    */ "rad2Deg",
+        /* strOperation    */ "rad2Degree",
         /* pGrpParent      */ pGrpAngles,
         /* szDoTestStepFct */ SLOT(doTestStepConvertAngles(ZS::Test::CTestStep*)) );
     /*  1 */ pTestStep->addDataRow({{"Val", 0.0}, {"Normalize", true}, {"Angle_deg", 0.0}});
@@ -130,7 +130,7 @@ CTest::CTest() :
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Deg2Rad",
-        /* strOperation    */ "deg2Rad",
+        /* strOperation    */ "degree2Rad",
         /* pGrpParent      */ pGrpAngles,
         /* szDoTestStepFct */ SLOT(doTestStepConvertAngles(ZS::Test::CTestStep*)) );
     /*  1 */ pTestStep->addDataRow({{"Val", 0.0}, {"Normalize", true}, {"Angle_rad", 0.0}});
@@ -209,7 +209,7 @@ CTest::CTest() :
     /*  9 */ pTestStep->addDataRow({{"Val", 0.000015}, {"TrailingDigits", 5}, {"Result", 0.00002}});
     /* 10 */ pTestStep->addDataRow({{"Val", 0.000014}, {"TrailingDigits", 5}, {"Result", 0.00001}});
     /* 11 */ pTestStep->addDataRow({{"Val", 0.000016}, {"TrailingDigits", 5}, {"Result", 0.00002}});
-    /* 12 */ pTestStep->addDataRow({{"Val", 0.000065}, {"TrailingDigits", 5}, {"Result", 0.00007}});
+    /* 12 */ pTestStep->addDataRow({{"Val", 0.000065}, {"TrailingDigits", 5}, {"Result", 0.00006}}); // binary stored as 0.00006499999~
     /* 13 */ pTestStep->addDataRow({{"Val", 0.000064}, {"TrailingDigits", 5}, {"Result", 0.00006}});
     /* 14 */ pTestStep->addDataRow({{"Val", 0.000066}, {"TrailingDigits", 5}, {"Result", 0.00007}});
     /* 15 */ pTestStep->addDataRow({{"Val", 0.000015}, {"TrailingDigits", -1}, {"Result", 0.000015}});
@@ -227,7 +227,7 @@ CTest::CTest() :
     /* 27 */ pTestStep->addDataRow({{"Val", -0.000015}, {"TrailingDigits", 5}, {"Result", -0.00002}});
     /* 28 */ pTestStep->addDataRow({{"Val", -0.000014}, {"TrailingDigits", 5}, {"Result", -0.00001}});
     /* 29 */ pTestStep->addDataRow({{"Val", -0.000016}, {"TrailingDigits", 5}, {"Result", -0.00002}});
-    /* 30 */ pTestStep->addDataRow({{"Val", -0.000065}, {"TrailingDigits", 5}, {"Result", -0.00007}});
+    /* 30 */ pTestStep->addDataRow({{"Val", -0.000065}, {"TrailingDigits", 5}, {"Result", -0.00006}}); // binary stored as -0.00006499999~
     /* 31 */ pTestStep->addDataRow({{"Val", -0.000064}, {"TrailingDigits", 5}, {"Result", -0.00006}});
     /* 32 */ pTestStep->addDataRow({{"Val", -0.000066}, {"TrailingDigits", 5}, {"Result", -0.00007}});
     /* 33 */ pTestStep->addDataRow({{"Val", -0.000015}, {"TrailingDigits", -1}, {"Result", -0.000015}});
@@ -239,15 +239,25 @@ CTest::CTest() :
     /* 39 */ pTestStep->addDataRow({{"Val", 1.15}, {"TrailingDigits", 0}, {"Result", 1.0}});
     /* 40 */ pTestStep->addDataRow({{"Val", 1.14}, {"TrailingDigits", 1}, {"Result", 1.1}});
     /* 41 */ pTestStep->addDataRow({{"Val", 1.16}, {"TrailingDigits", 1}, {"Result", 1.2}});
-    /* 42 */ pTestStep->addDataRow({{"Val", -1.15}, {"TrailingDigits", 0}, {"Result", -1.0}});
-    /* 43 */ pTestStep->addDataRow({{"Val", -1.14}, {"TrailingDigits", 1}, {"Result", -1.1}});
-    /* 44 */ pTestStep->addDataRow({{"Val", -1.16}, {"TrailingDigits", 1}, {"Result", -1.2}});
-    /* 45 */ pTestStep->addDataRow({{"Val", 1.65}, {"TrailingDigits", 0}, {"Result", 2.0}});
-    /* 46 */ pTestStep->addDataRow({{"Val", 1.64}, {"TrailingDigits", 1}, {"Result", 1.6}});
-    /* 47 */ pTestStep->addDataRow({{"Val", 1.66}, {"TrailingDigits", 1}, {"Result", 1.7}});
-    /* 48 */ pTestStep->addDataRow({{"Val", -1.65}, {"TrailingDigits", 0}, {"Result", -2.0}});
-    /* 49 */ pTestStep->addDataRow({{"Val", -1.64}, {"TrailingDigits", 1}, {"Result", -1.6}});
-    /* 50 */ pTestStep->addDataRow({{"Val", -1.66}, {"TrailingDigits", 1}, {"Result", -1.7}});
+    /* 42 */ pTestStep->addDataRow({{"Val", 1.645}, {"TrailingDigits", 1}, {"Result", 1.6}});
+    /* 43 */ pTestStep->addDataRow({{"Val", -1.15}, {"TrailingDigits", 0}, {"Result", -1.0}});
+    /* 44 */ pTestStep->addDataRow({{"Val", -1.14}, {"TrailingDigits", 1}, {"Result", -1.1}});
+    /* 45 */ pTestStep->addDataRow({{"Val", -1.16}, {"TrailingDigits", 1}, {"Result", -1.2}});
+    /* 46 */ pTestStep->addDataRow({{"Val", 1.65}, {"TrailingDigits", 0}, {"Result", 2.0}});
+    /* 47 */ pTestStep->addDataRow({{"Val", 1.64}, {"TrailingDigits", 1}, {"Result", 1.6}});
+    /* 48 */ pTestStep->addDataRow({{"Val", 1.66}, {"TrailingDigits", 1}, {"Result", 1.7}});
+    /* 49 */ pTestStep->addDataRow({{"Val", -1.65}, {"TrailingDigits", 0}, {"Result", -2.0}});
+    /* 50 */ pTestStep->addDataRow({{"Val", -1.64}, {"TrailingDigits", 1}, {"Result", -1.6}});
+    /* 51 */ pTestStep->addDataRow({{"Val", -1.645}, {"TrailingDigits", 1}, {"Result", -1.6}});
+    /* 52 */ pTestStep->addDataRow({{"Val", -1.66}, {"TrailingDigits", 1}, {"Result", -1.7}});
+    /* 53 */ pTestStep->addDataRow({{"Val", 296.96699}, {"TrailingDigits", 1}, {"Result", 297.0}});
+    /* 54 */ pTestStep->addDataRow({{"Val", -296.96699}, {"TrailingDigits", 1}, {"Result", -297.0}});
+    /* 55 */ pTestStep->addDataRow({{"Val", 999.96699}, {"TrailingDigits", 1}, {"Result", 1000.0}});
+    /* 56 */ pTestStep->addDataRow({{"Val", -999.96699}, {"TrailingDigits", 1}, {"Result", -1000.0}});
+    /* 57 */ pTestStep->addDataRow({{"Val", 296.96699}, {"TrailingDigits", 2}, {"Result", 296.97}});
+    /* 58 */ pTestStep->addDataRow({{"Val", -296.96699}, {"TrailingDigits", 2}, {"Result", -296.97}});
+    /* 59 */ pTestStep->addDataRow({{"Val", 999.96699}, {"TrailingDigits", 2}, {"Result", 999.97}});
+    /* 60 */ pTestStep->addDataRow({{"Val", -999.96699}, {"TrailingDigits", 2}, {"Result", -999.97}});
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -379,7 +389,7 @@ CTest::CTest() :
     /*  8 */ pTestStep->addDataRow({{"Val", 0.000015}, {"Resolution", 0.00001}, {"Result", 0.00002}});
     /*  9 */ pTestStep->addDataRow({{"Val", 0.000014}, {"Resolution", 0.00001}, {"Result", 0.00001}});
     /* 10 */ pTestStep->addDataRow({{"Val", 0.000016}, {"Resolution", 0.00001}, {"Result", 0.00002}});
-    /* 11 */ pTestStep->addDataRow({{"Val", 0.000065}, {"Resolution", 0.00001}, {"Result", 0.00007}});
+    /* 11 */ pTestStep->addDataRow({{"Val", 0.0000651}, {"Resolution", 0.00001}, {"Result", 0.00007}});
     /* 12 */ pTestStep->addDataRow({{"Val", 0.000064}, {"Resolution", 0.00001}, {"Result", 0.00006}});
     /* 13 */ pTestStep->addDataRow({{"Val", 0.000066}, {"Resolution", 0.00001}, {"Result", 0.00007}});
     /* 14 */ pTestStep->addDataRow({{"Val", -0.000015}, {"Resolution", 0.0001}, {"Result", 0.0}});
@@ -391,7 +401,7 @@ CTest::CTest() :
     /* 20 */ pTestStep->addDataRow({{"Val", -0.000015}, {"Resolution", 0.00001}, {"Result", -0.00002}});
     /* 21 */ pTestStep->addDataRow({{"Val", -0.000014}, {"Resolution", 0.00001}, {"Result", -0.00001}});
     /* 22 */ pTestStep->addDataRow({{"Val", -0.000016}, {"Resolution", 0.00001}, {"Result", -0.00002}});
-    /* 23 */ pTestStep->addDataRow({{"Val", -0.000065}, {"Resolution", 0.00001}, {"Result", -0.00007}});
+    /* 23 */ pTestStep->addDataRow({{"Val", -0.0000651}, {"Resolution", 0.00001}, {"Result", -0.00007}});
     /* 24 */ pTestStep->addDataRow({{"Val", -0.000064}, {"Resolution", 0.00001}, {"Result", -0.00006}});
     /* 25 */ pTestStep->addDataRow({{"Val", -0.000066}, {"Resolution", 0.00001}, {"Result", -0.00007}});
     /* 26 */ pTestStep->addDataRow({{"Val", 5.15}, {"Resolution", 0.0}, {"Result", 5.15}});
@@ -399,7 +409,7 @@ CTest::CTest() :
     /* 28 */ pTestStep->addDataRow({{"Val", 5.44}, {"Resolution", 0.1}, {"Result", 5.4}});
     /* 29 */ pTestStep->addDataRow({{"Val", 5.45}, {"Resolution", 0.1}, {"Result", 5.5}});
     /* 30 */ pTestStep->addDataRow({{"Val", 5.46}, {"Resolution", 0.1}, {"Result", 5.5}});
-    /* 31 */ pTestStep->addDataRow({{"Val", 5.55}, {"Resolution", 0.1}, {"Result", 5.6}});
+    /* 31 */ pTestStep->addDataRow({{"Val", 5.551}, {"Resolution", 0.1}, {"Result", 5.6}});
     /* 32 */ pTestStep->addDataRow({{"Val", 5.65}, {"Resolution", 0.1}, {"Result", 5.7}});
     /* 33 */ pTestStep->addDataRow({{"Val", 5.44}, {"Resolution", 0.01}, {"Result", 5.44}});
     /* 34 */ pTestStep->addDataRow({{"Val", 5.45}, {"Resolution", 0.01}, {"Result", 5.45}});
@@ -731,7 +741,7 @@ CTest::CTest() :
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "DivisionLineValues-WorldCoors",
+        /* strName         */ "DivisionLineValues-WorldCoors-XScale",
         /* strOperation    */ "getValues",
         /* pGrpParent      */ pGrpDivLines,
         /* szDoTestStepFct */ SLOT(doTestStepDivLinesGetVal(ZS::Test::CTestStep*)) );
@@ -810,89 +820,15 @@ CTest::CTest() :
         {"ValInPix", 10.0}, {"ValExpected", 5.0},
         {"Val", 10.0}, {"ValInPixExpected", 20.0}});
 
-    pTestStep->addDataRow({
-        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp).toString()},
-        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
-        {"UseWorldTransformation", true},
-        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
-        {"ScaleMinInPix", 0.0}, {"ScaleMaxInPix", 19.0}, {"DivLineDistMinPix", 10},
-        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
-        {"DivLinesCount", 2}, {"DivLinesDistMin", 10},
-        {"IdxDivLine", 0}, {"DivLineVal", 0}, {"DivLineInPix", 19},
-        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 10.0}, {"DivLineDistInPix", -19.0},
-        {"ValInPix", 0.0}, {"ValExpected", 10.0},
-        {"Val", 0.0}, {"ValInPixExpected", 19.0}});
-    pTestStep->addDataRow({
-        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp).toString()},
-        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
-        {"UseWorldTransformation", true},
-        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
-        {"ScaleMinInPix", 0.0}, {"ScaleMaxInPix", 19.0}, {"DivLineDistMinPix", 10},
-        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
-        {"DivLinesCount", 2}, {"DivLinesDistMin", 10},
-        {"IdxDivLine", 1}, {"DivLineVal", 10.0}, {"DivLineInPix", 0},
-        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 10.0}, {"DivLineDistInPix", -19.0},
-        {"ValInPix", 5.0}, {"ValExpected", 7.4},
-        {"Val", 5.0}, {"ValInPixExpected", 9.5}});
-    pTestStep->addDataRow({
-        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp).toString()},
-        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
-        {"UseWorldTransformation", true},
-        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
-        {"ScaleMinInPix", 0.0}, {"ScaleMaxInPix", 19.0}, {"DivLineDistMinPix", 10},
-        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
-        {"DivLinesCount", 2}, {"DivLinesDistMin", 10},
-        {"IdxDivLine", 1}, {"DivLineVal", 10.0}, {"DivLineInPix", 0},
-        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 10.0}, {"DivLineDistInPix", -19.0},
-        {"ValInPix", 10.0}, {"ValExpected", 4.7},
-        {"Val", 10.0}, {"ValInPixExpected", 0.0}});
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "DivisionLineValues-WorldCoors-YScale-TopDown",
+        /* strOperation    */ "getValues",
+        /* pGrpParent      */ pGrpDivLines,
+        /* szDoTestStepFct */ SLOT(doTestStepDivLinesGetVal(ZS::Test::CTestStep*)) );
 
     pTestStep->addDataRow({
         {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp).toString()},
-        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
-        {"UseWorldTransformation", true},
-        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
-        {"ScaleMinInPix", 0.0}, {"ScaleMaxInPix", 20.0}, {"DivLineDistMinPix", 10},
-        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
-        {"DivLinesCount", 3}, {"DivLinesDistMin", 5},
-        {"IdxDivLine", 0}, {"DivLineVal", 0}, {"DivLineInPix", 20},
-        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", -10.0},
-        {"ValInPix", 0.0}, {"ValExpected", 10.0},
-        {"Val", 0.0}, {"ValInPixExpected", 20.0}});
-    pTestStep->addDataRow({
-        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp).toString()},
-        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
-        {"UseWorldTransformation", true},
-        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
-        {"ScaleMinInPix", 0.0}, {"ScaleMaxInPix", 20.0}, {"DivLineDistMinPix", 10},
-        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
-        {"DivLinesCount", 3}, {"DivLinesDistMin", 5},
-        {"IdxDivLine", 1}, {"DivLineVal", 5.0}, {"DivLineInPix", 10},
-        {"IdxDivLine1", 1}, {"IdxDivLine2", 2}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", -10.0},
-        {"ValInPix", 5.0}, {"ValExpected", 7.5},
-        {"Val", 5.0}, {"ValInPixExpected", 10.0}});
-    pTestStep->addDataRow({
-        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::BottomUp).toString()},
-        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
-        {"UseWorldTransformation", true},
-        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
-        {"ScaleMinInPix", 0.0}, {"ScaleMaxInPix", 20.0}, {"DivLineDistMinPix", 10},
-        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
-        {"DivLinesCount", 3}, {"DivLinesDistMin", 5},
-        {"IdxDivLine", 2}, {"DivLineVal", 10.0}, {"DivLineInPix", 0},
-        {"IdxDivLine1", 1}, {"IdxDivLine2", 2}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", -10.0},
-        {"ValInPix", 10.0}, {"ValExpected", 5.0},
-        {"Val", 10.0}, {"ValInPixExpected", 0.0}});
-
-    pTestStep->addDataRow({
-        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::TopDown).toString()},
         {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
         {"UseWorldTransformation", true},
         {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
@@ -905,7 +841,6 @@ CTest::CTest() :
         {"Val", 0.0}, {"ValInPixExpected", 0.0}});
     pTestStep->addDataRow({
         {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::TopDown).toString()},
         {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
         {"UseWorldTransformation", true},
         {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
@@ -918,7 +853,6 @@ CTest::CTest() :
         {"Val", 5.0}, {"ValInPixExpected", 9.5}});
     pTestStep->addDataRow({
         {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::TopDown).toString()},
         {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
         {"UseWorldTransformation", true},
         {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
@@ -932,7 +866,6 @@ CTest::CTest() :
 
     pTestStep->addDataRow({
         {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::TopDown).toString()},
         {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
         {"UseWorldTransformation", true},
         {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
@@ -945,7 +878,6 @@ CTest::CTest() :
         {"Val", 0.0}, {"ValInPixExpected", 0.0}});
     pTestStep->addDataRow({
         {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::TopDown).toString()},
         {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
         {"UseWorldTransformation", true},
         {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
@@ -958,7 +890,6 @@ CTest::CTest() :
         {"Val", 5.0}, {"ValInPixExpected", 10.0}});
     pTestStep->addDataRow({
         {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
-        {"YScaleAxisOrientation", CEnumYScaleAxisOrientation(EYScaleAxisOrientation::TopDown).toString()},
         {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
         {"UseWorldTransformation", true},
         {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
@@ -969,6 +900,87 @@ CTest::CTest() :
         {"IdxDivLine1", 1}, {"IdxDivLine2", 2}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", 10.0},
         {"ValInPix", 10.0}, {"ValExpected", 5.0},
         {"Val", 10.0}, {"ValInPixExpected", 20.0}});
+
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "DivisionLineValues-WorldCoors-YScale-BottomUp",
+        /* strOperation    */ "getValues",
+        /* pGrpParent      */ pGrpDivLines,
+        /* szDoTestStepFct */ SLOT(doTestStepDivLinesGetVal(ZS::Test::CTestStep*)) );
+
+    pTestStep->addDataRow({
+        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
+        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
+        {"UseWorldTransformation", true},
+        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
+        {"ScaleMinInPix", 19.0}, {"ScaleMaxInPix", 0.0}, {"DivLineDistMinPix", 10},
+        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
+        {"DivLinesCount", 2}, {"DivLinesDistMin", 10},
+        {"IdxDivLine", 0}, {"DivLineVal", 0}, {"DivLineInPix", 19},
+        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 10.0}, {"DivLineDistInPix", -19.0},
+        {"ValInPix", 0.0}, {"ValExpected", 10.0},
+        {"Val", 0.0}, {"ValInPixExpected", 19.0}});
+    pTestStep->addDataRow({
+        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
+        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
+        {"UseWorldTransformation", true},
+        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
+        {"ScaleMinInPix", 19.0}, {"ScaleMaxInPix", 0.0}, {"DivLineDistMinPix", 10},
+        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
+        {"DivLinesCount", 2}, {"DivLinesDistMin", 10},
+        {"IdxDivLine", 1}, {"DivLineVal", 10.0}, {"DivLineInPix", 0},
+        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 10.0}, {"DivLineDistInPix", -19.0},
+        {"ValInPix", 5.0}, {"ValExpected", 7.4},
+        {"Val", 5.0}, {"ValInPixExpected", 9.5}});
+    pTestStep->addDataRow({
+        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
+        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
+        {"UseWorldTransformation", true},
+        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
+        {"ScaleMinInPix", 19.0}, {"ScaleMaxInPix", 0.0}, {"DivLineDistMinPix", 10},
+        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
+        {"DivLinesCount", 2}, {"DivLinesDistMin", 10},
+        {"IdxDivLine", 1}, {"DivLineVal", 10.0}, {"DivLineInPix", 0},
+        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 10.0}, {"DivLineDistInPix", -19.0},
+        {"ValInPix", 10.0}, {"ValExpected", 4.7},
+        {"Val", 10.0}, {"ValInPixExpected", 0.0}});
+
+    pTestStep->addDataRow({
+        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
+        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
+        {"UseWorldTransformation", true},
+        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
+        {"ScaleMinInPix", 20.0}, {"ScaleMaxInPix", 0.0}, {"DivLineDistMinPix", 10},
+        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
+        {"DivLinesCount", 3}, {"DivLinesDistMin", 5},
+        {"IdxDivLine", 0}, {"DivLineVal", 0}, {"DivLineInPix", 20},
+        {"IdxDivLine1", 0}, {"IdxDivLine2", 1}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", -10.0},
+        {"ValInPix", 0.0}, {"ValExpected", 10.0},
+        {"Val", 0.0}, {"ValInPixExpected", 20.0}});
+    pTestStep->addDataRow({
+        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
+        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
+        {"UseWorldTransformation", true},
+        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
+        {"ScaleMinInPix", 20.0}, {"ScaleMaxInPix", 0.0}, {"DivLineDistMinPix", 10},
+        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
+        {"DivLinesCount", 3}, {"DivLinesDistMin", 5},
+        {"IdxDivLine", 1}, {"DivLineVal", 5.0}, {"DivLineInPix", 10},
+        {"IdxDivLine1", 1}, {"IdxDivLine2", 2}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", -10.0},
+        {"ValInPix", 5.0}, {"ValExpected", 7.5},
+        {"Val", 5.0}, {"ValInPixExpected", 10.0}});
+    pTestStep->addDataRow({
+        {"ScaleAxis", CEnumScaleAxis(EScaleAxis::Y).toString()},
+        {"Spacing", CEnumSpacing(ESpacing::Linear).toString()},
+        {"UseWorldTransformation", true},
+        {"ScaleMinVal", 0.0}, {"ScaleMaxVal", 10.0}, {"ScaleRes", 0.1},
+        {"ScaleMinInPix", 20.0}, {"ScaleMaxInPix", 0.0}, {"DivLineDistMinPix", 10},
+        {"DivLineLayer", CEnumDivLineLayer(EDivLineLayer::Main).toString()},
+        {"DivLinesCount", 3}, {"DivLinesDistMin", 5},
+        {"IdxDivLine", 2}, {"DivLineVal", 10.0}, {"DivLineInPix", 0},
+        {"IdxDivLine1", 1}, {"IdxDivLine2", 2}, {"DivLineDistVal", 5.0}, {"DivLineDistInPix", -10.0},
+        {"ValInPix", 10.0}, {"ValExpected", 5.0},
+        {"Val", 10.0}, {"ValInPixExpected", 0.0}});
 
     // Merge Arrays
     //---------------
@@ -1169,14 +1181,14 @@ void CTest::doTestStepConvertAngles( ZS::Test::CTestStep* i_pTestStep )
             }
         }
 
-        if( strOperation.compare("rad2Deg") == 0)
+        if( strOperation.compare("rad2Degree") == 0)
         {
-            fResult = ZS::System::Math::rad2Deg(fVal, bNormalize);
+            fResult = ZS::System::Math::rad2Degree(fVal, bNormalize);
             mapResultValues["Angle_deg"] = QString::number(fResult);
         }
-        else if( strOperation.compare("deg2Rad") == 0)
+        else if( strOperation.compare("degree2Rad") == 0)
         {
-            fResult = ZS::System::Math::deg2Rad(fVal, bNormalize);
+            fResult = ZS::System::Math::degree2Rad(fVal, bNormalize);
             mapResultValues["Angle_rad"] = QString::number(fResult);
         }
 
@@ -1570,7 +1582,6 @@ void CTest::doTestStepDivLinesGetVal( ZS::Test::CTestStep* i_pTestStep )
     for (int idxRow = 0; idxRow < i_pTestStep->getDataRowCount(); ++idxRow)
     {
         CEnumScaleAxis eScaleAxis = EScaleAxis::X;
-        CEnumYScaleAxisOrientation eYScaleAxisOrientation;
         CEnumSpacing eSpacing = ESpacing::Linear;
         bool bUseWorldTransformation = false;
         double fScaleMinVal = 0.0;
@@ -1604,9 +1615,6 @@ void CTest::doTestStepDivLinesGetVal( ZS::Test::CTestStep* i_pTestStep )
         {
             if (strKey == "ScaleAxis") {
                 eScaleAxis = dataRow["ScaleAxis"].toString();
-            }
-            else if (strKey == "YScaleAxisOrientation") {
-                eYScaleAxisOrientation = dataRow["YScaleAxisOrientation"].toString();
             }
             else if (strKey == "Spacing") {
                 eSpacing = dataRow["Spacing"].toString();
@@ -1684,11 +1692,8 @@ void CTest::doTestStepDivLinesGetVal( ZS::Test::CTestStep* i_pTestStep )
             }
         }
 
-        ZS::System::Math::CScaleDivLines divLines(NameSpace(), eScaleAxis.enumerator());
+        ZS::System::Math::CScaleDivLines divLines(eScaleAxis.enumerator());
 
-        if (eYScaleAxisOrientation.isValid()) {
-            divLines.setYScaleAxisOrientation(eYScaleAxisOrientation);
-        }
         divLines.setSpacing(eSpacing);
         divLines.setUseWorldCoordinateTransformation(bUseWorldTransformation);
         if (bUseWorldTransformation) {
@@ -1707,7 +1712,7 @@ void CTest::doTestStepDivLinesGetVal( ZS::Test::CTestStep* i_pTestStep )
         double fDivLineInPixResult = divLines.getDivLineInPix(eDivLineLayer, idxDivLine);
         double fDivLineDistValResult = divLines.getDivLineDistVal(eDivLineLayer, idxDivLine1, idxDivLine2);
         double fDivLineDistPixResult = divLines.getDivLineDistInPix(eDivLineLayer, idxDivLine1, idxDivLine2);
-        double fValResult = divLines.getVal(fValInPix);
+        double fValResult = divLines.getVal(fValInPix, true);
         double fValInPixResult = divLines.getValInPix(fVal);
 
         mapResultValues["DivLinesCount"] = QString::number(iDivLinesCountResult);

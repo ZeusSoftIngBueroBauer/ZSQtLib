@@ -399,9 +399,6 @@ EMethodTraceDetailLevel CMethodTracer::getMethodCallsTraceDetailLevel() const
     if (m_pTrcAdminObj != nullptr) {
         eDetailLevel = m_pTrcAdminObj->getMethodCallsTraceDetailLevel();
     }
-    else {
-        eDetailLevel = m_eMethodCallsTrcDetailLevel;
-    }
     return eDetailLevel;
 }
 
@@ -432,7 +429,6 @@ bool CMethodTracer::areMethodCallsActive( EMethodTraceDetailLevel i_eFilterDetai
     }
     return bActive;
 }
-
 //------------------------------------------------------------------------------
 /*! Returns whether tracing is active for the given filter detail level.
 
@@ -548,9 +544,12 @@ bool CMethodTracer::isRuntimeInfoActive(
     }
     return bActive;
 }
+file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
+file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
 
 //------------------------------------------------------------------------------
 /*! Returns whether tracing is active for the given filter detail level.
+
 
     @return true if tracing is active for the given filter detail level.
             false otherwise.

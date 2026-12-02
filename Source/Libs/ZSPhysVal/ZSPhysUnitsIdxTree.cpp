@@ -181,7 +181,9 @@ CIdxTreeUnits::CIdxTreeUnits( CIdxTreeEntry* i_pRootTreeEntry ) :
         /* pRootTreeEntry   */ i_pRootTreeEntry,
         /* strNodeSeparator */ ".",
         /* bCreateMutex     */ false,
-        /* pObjParent       */ nullptr ),
+        /* pObjParent       */ nullptr,
+        /* strNameSpace     */ NameSpace(),
+        /* strClassName     */ ClassName()),
     m_iRefCount(0)
 {
     CMethodTracer mthTracer(
@@ -249,7 +251,7 @@ public: // instance methods
 /*! @brief Tries to find the unit group entry by the given unique name.
 
     Units are added as childs to group nodes in the index tree.
-    in case of phyiscal units the parent node is a physical size node
+    in case of physical units the parent node is a physical size node
     (group with physical units only).
     In case of ratio and quantity unit the parent is a unit group just containing
     either ratio or quantity units.
@@ -340,6 +342,9 @@ CUnitsTreeEntryUnitBase* CIdxTreeUnits::findUnit(
     CUnitsTreeEntryGrpBase* pGrp = dynamic_cast<CUnitsTreeEntryGrpBase*>(findBranch(i_strGrpPath));
     if( pGrp != nullptr ) {
         pUnit = pGrp->findUnit(i_strSymbolOrName);
+    }
+    else {
+        pUnit = findUnit(i_strSymbolOrName);
     }
     return pUnit;
 }
