@@ -24,33 +24,12 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtGui/QBitmap>
-#include <QtGui/qevent.h>
-#include <QtGui/QPainter>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QComboBox>
-#include <QtGui/QGraphicsSceneEvent>
-#include <QtGui/QStyleOption>
-#else
-#include <QtWidgets/QComboBox>
-#include <QtWidgets/QGraphicsSceneEvent>
-#include <QtWidgets/QStyleOption>
-#endif
-
 #include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
-#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+
 #include "ZSSys/ZSSysAux.h"
-#include "ZSSys/ZSSysErrCode.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysMath.h"
-#include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
-#include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtWidgets/QComboBox>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -81,75 +60,48 @@ CGraphObjWdgtComboBox::CGraphObjWdgtComboBox(
 //------------------------------------------------------------------------------
     CGraphObjWdgt(
         /* pDrawingScene */ i_pDrawingScene,
-        /* strType       */ "ComboBox",
-        /* strObjName    */ i_strObjName.isEmpty() ? "ComboBox" + QString::number(s_iInstCount) : i_strObjName),
-    m_pComboBox(nullptr)
+        /* strType       */ TypeName(),
+        /* strObjName    */ i_strObjName.isEmpty() ? NamePrefix() + QString::number(s_iInstCount) : i_strObjName)
 {
     // Just incremented by the ctor but not decremented by the dtor.
     // Used to create a unique name for newly created objects of this type.
     s_iInstCount++;
 
-    QString strAddTrcInfo;
+    createTraceAdminObjs(TrcAdminNameSpace(), ClassName());
 
-    createTraceAdminObjs("ZS::Draw::Drawing::GraphObjs::Plugins::QtWidgets", ClassName());
-
+    QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "DrawingScene: " + pointer2Str(i_pDrawingScene) + ", ObjName: " + i_strObjName;
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ strMthInArgs);
+
+    setFlags(QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable
+        | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges);
+    QGraphicsItem_setAcceptHoverEvents(true);
+
+    // A unique name must be assigned to the object.
+    QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
+    QString strObjKey = i_pDrawingScene->getGraphObjsIdxTree()->buildKeyInTreeStr(strEntryType, m_strName);
+    CGraphObj* pGraphObjWithSameKey = i_pDrawingScene->getGraphObj(strObjKey);
+    if ((pGraphObjWithSameKey != nullptr) && (pGraphObjWithSameKey != this)) {
+        QString strObjName = i_pDrawingScene->findUniqueGraphObjName(this);
+        setName(strObjName);
+    }
 
     m_pComboBox = new QComboBox();
 
     setWidget(m_pComboBox);
-
-    QRectF rctBounding = QGraphicsProxyWidget::boundingRect();
-
-#ifdef ZSDRAW_GRAPHOBJ_USE_OBSOLETE_INSTANCE_MEMBERS
-    m_ptRotOriginCurr = rctBounding.center();
-#endif
-    setFlags( QGraphicsItem::ItemIsMovable | QGraphicsItem::ItemIsSelectable | QGraphicsItem::ItemIsFocusable | QGraphicsItem::ItemSendsGeometryChanges );
-
-    //QGraphicsItem_setAcceptHoverEvents(true);
-
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeTextColor,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeTextFont,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeTextStyle,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeTextSize,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeTextEffect,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeFillColor,true);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeFillStyle,true);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributePenColor,true);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributePenWidth,true);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineStyle,true);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineRecordType,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineExtent,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP1EndStyle,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP1ArrowHeadBaseLineType,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP1ArrowHeadFillStyle,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP1ArrowHeadWidth,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP1ArrowHeadLength,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP2EndStyle,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP2ArrowHeadBaseLineType,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP2ArrowHeadFillStyle,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP2ArrowHeadWidth,false);
-    //m_drawSettings.setAttributeIsUsed(EDrawAttributeLineP2ArrowHeadLength,false);
-
-    //onDrawSettingsChanged();
-
-    //updateToolTip();
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CGraphObjWdgtComboBox::~CGraphObjWdgtComboBox()
 //------------------------------------------------------------------------------
 {
-    m_bDtorInProgress = true;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -157,11 +109,9 @@ CGraphObjWdgtComboBox::~CGraphObjWdgtComboBox()
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
 
+    m_bDtorInProgress = true;
     emit_aboutToBeDestroyed();
-
-    m_pComboBox = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // must overridables of base class CGraphObj
@@ -171,21 +121,13 @@ public: // must overridables of base class CGraphObj
 CGraphObj* CGraphObjWdgtComboBox::clone()
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
-    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal))
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ m_strName,
         /* strMethod    */ "clone",
-        /* strAddInfo   */ strAddTrcInfo );
+        /* strAddInfo   */ "" );
 
     CGraphObjWdgtComboBox* pGraphObj = nullptr;
-
     return pGraphObj;
-
-} // clone
+}

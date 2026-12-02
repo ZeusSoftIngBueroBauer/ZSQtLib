@@ -359,7 +359,7 @@ public: // overridables
 QString CObjFactory::getInitialObjName() const
 //------------------------------------------------------------------------------
 {
-    return namePrefix() + QString::number(getNumberOfCreatedGraphObjects());
+    return graphObjNamePrefix() + QString::number(getNumberOfCreatedGraphObjects());
 }
 
 /*==============================================================================

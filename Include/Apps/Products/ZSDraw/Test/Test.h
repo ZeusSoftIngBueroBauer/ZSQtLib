@@ -75,8 +75,8 @@ class QPainterPath;
 #define TEST_OBJECTCOORDINATES_PHYSVALRECT_ANGLE_300 1
 #define TEST_OBJECTCOORDINATES_PHYSVALPOLYGON 1
 
-#define TEST_ADD_OBJECTS 1
-#define TEST_DRAW_OBJECTS 0
+#define TEST_ADD_OBJECTS 0
+#define TEST_DRAW_OBJECTS 1
 
 #define TEST_STANDARDSHAPES 0
 #define TEST_STANDARDSHAPES_LINES 1
@@ -273,6 +273,8 @@ class CTest : public ZS::Test::CTest
 public: // class methods
     static QString NameSpace() { return "ZS::Apps::Products::Draw"; }
 public: // type definition and constants
+    // StandardShapes
+    //===============
     // Lines
     //------
     const QString c_strGraphObjNameLine1 = "Line-1";
@@ -326,6 +328,25 @@ public: // type definition and constants
     // Pixmaps
     //-----------
     const QString c_strGraphObjNamePixmap1 = "Pixmap-1";
+    // Groups
+    //-------
+    const QString c_strGraphObjNameGroup1 = "Group-1";
+    const QString c_strGraphObjNameGroup2 = "Group-2";
+    const QString c_strGraphObjNameTopGroup = "Top";
+    const QString c_strGraphObjNameSmallPlusSign = "SmallPlusSign";
+    const QString c_strGraphObjNameBigPlusSign = "BigPlusSign";
+    const QString c_strGraphObjNameCheckmark = "Checkmark";
+    const QString c_strGraphObjNameSmallRect = "SmallRect";
+    const QString c_strGraphObjNameCrosses = "Crosses";
+    const QString c_strGraphObjNameBigCross = "BigCross";
+    const QString c_strGraphObjNameSmallCross1 = "SmallCross1";
+    const QString c_strGraphObjNameSmallCross2 = "SmallCross2";
+    const QString c_strGraphObjNamePolygons = "Polygons";
+    const QString c_strGraphObjNameGroupConnectionPointsPt1Pt2 = "ConnectionPointsPt1Pt2";
+    const QString c_strGraphObjNameGroupRect1Rect2 = "Rect1Rect2";
+
+    // Connections
+    //============
     // Connection Points
     //------------------
     const QString c_strGraphObjNameConnectionPoint1 = "CnctPt-1";
@@ -360,24 +381,11 @@ public: // type definition and constants
     const QString c_strGraphObjNameConnectionLineText3BottomCenterText4TopCenter = "CnctLine-Text-3-BottomCenter-1-Text-4-TopCenter-1";
     const QString c_strGraphObjNameConnectionLineText1RightCenterText4LeftCenter = "CnctLine-Text-1-RightCenter-1-Text-4-LefCtenter-1";
     const QString c_strGraphObjNameConnectionLineText3LeftCenterText2RightCenter = "CnctLine-Text-3-LeftCenter-1-Text-2-RightCenter-1";
-    // Groups
-    //-------
-    const QString c_strGraphObjNameGroup1 = "Group-1";
-    const QString c_strGraphObjNameGroup2 = "Group-2";
-    const QString c_strGraphObjNameTopGroup = "Top";
-    const QString c_strGraphObjNameSmallPlusSign = "SmallPlusSign";
-    const QString c_strGraphObjNameBigPlusSign = "BigPlusSign";
-    const QString c_strGraphObjNameCheckmark = "Checkmark";
-    const QString c_strGraphObjNameSmallRect = "SmallRect";
-    const QString c_strGraphObjNameCrosses = "Crosses";
-    const QString c_strGraphObjNameBigCross = "BigCross";
-    const QString c_strGraphObjNameSmallCross1 = "SmallCross1";
-    const QString c_strGraphObjNameSmallCross2 = "SmallCross2";
-    const QString c_strGraphObjNamePolygons = "Polygons";
-    const QString c_strGraphObjNameGroupConnectionPointsPt1Pt2 = "ConnectionPointsPt1Pt2";
-    const QString c_strGraphObjNameGroupRect1Rect2 = "Rect1Rect2";
+
     // Plugins
-    //--------
+    //========
+    // Electricity
+    //---------------------
     // Electricity::Capacitors
     const QString c_strGraphObjNameElectricityCapacitor1 = "C-1";
     const QString c_strGraphObjNameElectricityCapacitor2 = "C-2";
@@ -420,6 +428,38 @@ public: // type definition and constants
     const QString c_strGraphObjNameElectricityVoltageSource3 = "V-3";
     const QString c_strGraphObjNameElectricityVoltageSource4 = "V-4";
     const QString c_strGraphObjNameConnectionLineV1P2V2P1 = "CnctLine-V1.P2-V2.P1";
+    // QtWidgets
+    //---------------------
+    // QtWidgets::CheckBoxes
+    const QString c_strGraphObjNameQtWidgetsCheckBox1 = "Chk-1";
+    const QString c_strGraphObjNameQtWidgetsCheckBox2 = "Chk-2";
+    const QString c_strGraphObjNameQtWidgetsCheckBox3 = "Chk-3";
+    const QString c_strGraphObjNameQtWidgetsCheckBox4 = "Chk-4";
+    // QtWidgets::ComboBoxes
+    const QString c_strGraphObjNameQtWidgetsComboBox1 = "Cmb-1";
+    const QString c_strGraphObjNameQtWidgetsComboBox2 = "Cmb-2";
+    const QString c_strGraphObjNameQtWidgetsComboBox3 = "Cmb-3";
+    const QString c_strGraphObjNameQtWidgetsComboBox4 = "Cmb-4";
+    // QtWidgets::GroupBoxes
+    const QString c_strGraphObjNameQtWidgetsGroupBox1 = "Grp-1";
+    const QString c_strGraphObjNameQtWidgetsGroupBox2 = "Grp-2";
+    const QString c_strGraphObjNameQtWidgetsGroupBox3 = "Grp-3";
+    const QString c_strGraphObjNameQtWidgetsGroupBox4 = "Grp-4";
+    // QtWidgets::Labels
+    const QString c_strGraphObjNameQtWidgetsLabel1 = "Lbl-1";
+    const QString c_strGraphObjNameQtWidgetsLabel2 = "Lbl-2";
+    const QString c_strGraphObjNameQtWidgetsLabel3 = "Lbl-3";
+    const QString c_strGraphObjNameQtWidgetsLabel4 = "Lbl-4";
+    // QtWidgets::LineEdits
+    const QString c_strGraphObjNameQtWidgetsLineEdit1 = "Edt-1";
+    const QString c_strGraphObjNameQtWidgetsLineEdit2 = "Edt-2";
+    const QString c_strGraphObjNameQtWidgetsLineEdit3 = "Edt-3";
+    const QString c_strGraphObjNameQtWidgetsLineEdit4 = "Edt-4";
+    // QtWidgets::PushButtons
+    const QString c_strGraphObjNameQtWidgetsPushButton1 = "Btn-1";
+    const QString c_strGraphObjNameQtWidgetsPushButton2 = "Btn-2";
+    const QString c_strGraphObjNameQtWidgetsPushButton3 = "Btn-3";
+    const QString c_strGraphObjNameQtWidgetsPushButton4 = "Btn-4";
 public: // ctors and dtor
     CTest();
     ~CTest();
@@ -608,6 +648,8 @@ protected slots:
     void doTestStepAddGraphObjConnectionPoint(ZS::Test::CTestStep* i_pTestStep);
     void doTestStepAddGraphObjConnectionLine(ZS::Test::CTestStep* i_pTestStep);
     void doTestStepAddGraphObjGroup(ZS::Test::CTestStep* i_pTestStep);
+    void doTestStepAddGraphObjUserDefined(ZS::Test::CTestStep* i_pTestStep);
+    void doTestStepAddGraphObjPluginQtWidget(ZS::Test::CTestStep* i_pTestStep);
     void doTestStepDrawGraphObj(ZS::Test::CTestStep* i_pTestStep);
     void doTestStepDrawGraphObjPolygon(ZS::Test::CTestStep* i_pTestStep);
     void doTestStepDrawGraphObjConnectionLine(ZS::Test::CTestStep* i_pTestStep);
@@ -663,6 +705,24 @@ protected: // auxiliary instance methods
         const ZS::Draw::CPhysValRect& i_physValRect, bool i_bIsSelected, int i_iPrecision = -1) const;
     QStringList resultValuesForLabel(
         const QString& strGraphObjName, const QPointF& i_pos, const QString& i_strText, int i_iPrecision = -1) const;
+    QStringList resultValuesForPluginQtWidgetCheckBox(
+        const QString& strGraphObjName, const QPointF& i_pos,
+        bool i_bIsSelected, int i_iPrecision = -1) const;
+    QStringList resultValuesForPluginQtWidgetComboBox(
+        const QString& strGraphObjName, const QPointF& i_pos,
+        bool i_bIsSelected, int i_iPrecision = -1) const;
+    QStringList resultValuesForPluginQtWidgetGroupBox(
+        const QString& strGraphObjName, const QPointF& i_pos,
+        bool i_bIsSelected, int i_iPrecision = -1) const;
+    QStringList resultValuesForPluginQtWidgetLabel(
+        const QString& strGraphObjName, const QPointF& i_pos,
+        bool i_bIsSelected, int i_iPrecision = -1) const;
+    QStringList resultValuesForPluginQtWidgetLineEdit(
+        const QString& strGraphObjName, const QPointF& i_pos,
+        bool i_bIsSelected, int i_iPrecision = -1) const;
+    QStringList resultValuesForPluginQtWidgetPushButton(
+        const QString& strGraphObjName, const QPointF& i_pos,
+        bool i_bIsSelected, int i_iPrecision = -1) const;
 public: // overridables of base class CTest (make protected method public)
     void triggerDoTestStep(int i_iInterval_ms = -1) override;
 protected: // class members
@@ -676,6 +736,11 @@ protected: // instance members
     QMap<QString, QString> m_hshGraphObjNameToKeys;
     // Current mouse position for drawing and modifying objects by mouse events.
     QPoint m_ptMousePos;
+
+protected: // object coordinates
+
+    // StandardShapes
+    //===============
 
     // Lines
     //------
@@ -864,80 +929,10 @@ protected: // instance members
 
     // Pixmaps
     //------------------
-
     QPointF m_ptPosPixmap1;
     QSizeF m_sizePixmap1;
     ZS::Draw::CPhysValRect* m_pPhysValRectPixmap1 = nullptr;
     ZS::PhysVal::CPhysVal m_physValAnglePixmap1;
-
-    // Connection Points
-    //------------------
-    QPointF m_ptPosConnectionPoint1;
-    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint1 = nullptr;
-    QPointF m_ptPosConnectionPoint2;
-    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint2 = nullptr;
-    QPointF m_ptPosConnectionPoint3;
-    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint3 = nullptr;
-    QPointF m_ptPosConnectionPoint4;
-    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint4 = nullptr;
-
-    // Connection Lines
-    //-----------------
-    QPolygonF m_polygonConnectionLineCnctPt1CnctPt2;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt1CnctPt2 = nullptr;
-    QPolygonF m_polygonConnectionLineCnctPt3CnctPt4;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt3CnctPt4 = nullptr;
-    QPolygonF m_polygonConnectionLineCnctPt1CnctPt4;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt1CnctPt4 = nullptr;
-    QPolygonF m_polygonConnectionLineCnctPt3CnctPt2;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt3CnctPt2 = nullptr;
-    QPolygonF m_polygonConnectionLineLine1P2Line2P2;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine1P2Line2P2 = nullptr;
-    QPolygonF m_polygonConnectionLineLine2P1Line4P2;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine2P1Line4P2 = nullptr;
-    QPolygonF m_polygonConnectionLineLine4P1Line3P1;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine4P1Line3P1 = nullptr;
-    QPolygonF m_polygonConnectionLineLine3P2Line1P1;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine3P2Line1P1 = nullptr;
-
-    QPolygonF m_polygonConnectionLineRect1BottomCenterRect2TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect1BottomCenterRect2TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineRect1RightCenterRect4LeftCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect1RightCenterRect4LeftCenter = nullptr;
-    QPolygonF m_polygonConnectionLineRect3BottomCenterRect4TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect3BottomCenterRect4TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineRect3LeftCenterRect2RightCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect3LeftCenterRect2RightCenter = nullptr;
-
-    QPolygonF m_polygonConnectionLineEllipse1BottomCenterEllipse2TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse1BottomCenterEllipse2TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineEllipse1RightCenterEllipse4LeftCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse1RightCenterEllipse4LeftCenter = nullptr;
-    QPolygonF m_polygonConnectionLineEllipse3BottomCenterEllipse4TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse3BottomCenterEllipse4TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineEllipse3LeftCenterEllipse2RightCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse3LeftCenterEllipse2RightCenter = nullptr;
-    QPolygonF m_polygonConnectionLineStar1BottomCenterStar2TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar1BottomCenterStar2TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineStar2RightCenterStar4LeftCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar2RightCenterStar4LeftCenter = nullptr;
-    QPolygonF m_polygonConnectionLineStar4TopCenterStar3BottomCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar4TopCenterStar3BottomCenter = nullptr;
-    QPolygonF m_polygonConnectionLineStar3LeftCenterStar1RightCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar3LeftCenterStar1RightCenter = nullptr;
-    QPolygonF m_polygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 = nullptr;
-    QPolygonF m_polygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 = nullptr;
-
-    QPolygonF m_polygonConnectionLineText1BottomCenterText2TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText1BottomCenterText2TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineText1RightCenterText4LeftCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText1RightCenterText4LeftCenter = nullptr;
-    QPolygonF m_polygonConnectionLineText3BottomCenterText4TopCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText3BottomCenterText4TopCenter = nullptr;
-    QPolygonF m_polygonConnectionLineText3LeftCenterText2RightCenter;
-    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter = nullptr;
 
     // Groups
     //-------
@@ -1009,6 +1004,83 @@ protected: // instance members
     ZS::Draw::CPhysValRect* m_pPhysValRectTopGroup = nullptr;
     ZS::PhysVal::CPhysVal m_physValAngleTopGroup;
 
+    // Connections
+    //===============
+
+    // Connection Points
+    //------------------
+    QPointF m_ptPosConnectionPoint1;
+    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint1 = nullptr;
+    QPointF m_ptPosConnectionPoint2;
+    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint2 = nullptr;
+    QPointF m_ptPosConnectionPoint3;
+    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint3 = nullptr;
+    QPointF m_ptPosConnectionPoint4;
+    ZS::Draw::CPhysValPoint* m_pPhysValConnectionPoint4 = nullptr;
+
+    // Connection Lines
+    //-----------------
+    QPolygonF m_polygonConnectionLineCnctPt1CnctPt2;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt1CnctPt2 = nullptr;
+    QPolygonF m_polygonConnectionLineCnctPt3CnctPt4;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt3CnctPt4 = nullptr;
+    QPolygonF m_polygonConnectionLineCnctPt1CnctPt4;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt1CnctPt4 = nullptr;
+    QPolygonF m_polygonConnectionLineCnctPt3CnctPt2;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineCnctPt3CnctPt2 = nullptr;
+    QPolygonF m_polygonConnectionLineLine1P2Line2P2;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine1P2Line2P2 = nullptr;
+    QPolygonF m_polygonConnectionLineLine2P1Line4P2;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine2P1Line4P2 = nullptr;
+    QPolygonF m_polygonConnectionLineLine4P1Line3P1;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine4P1Line3P1 = nullptr;
+    QPolygonF m_polygonConnectionLineLine3P2Line1P1;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineLine3P2Line1P1 = nullptr;
+
+    QPolygonF m_polygonConnectionLineRect1BottomCenterRect2TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect1BottomCenterRect2TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineRect1RightCenterRect4LeftCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect1RightCenterRect4LeftCenter = nullptr;
+    QPolygonF m_polygonConnectionLineRect3BottomCenterRect4TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect3BottomCenterRect4TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineRect3LeftCenterRect2RightCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineRect3LeftCenterRect2RightCenter = nullptr;
+
+    QPolygonF m_polygonConnectionLineEllipse1BottomCenterEllipse2TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse1BottomCenterEllipse2TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineEllipse1RightCenterEllipse4LeftCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse1RightCenterEllipse4LeftCenter = nullptr;
+    QPolygonF m_polygonConnectionLineEllipse3BottomCenterEllipse4TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse3BottomCenterEllipse4TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineEllipse3LeftCenterEllipse2RightCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineEllipse3LeftCenterEllipse2RightCenter = nullptr;
+    QPolygonF m_polygonConnectionLineStar1BottomCenterStar2TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar1BottomCenterStar2TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineStar2RightCenterStar4LeftCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar2RightCenterStar4LeftCenter = nullptr;
+    QPolygonF m_polygonConnectionLineStar4TopCenterStar3BottomCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar4TopCenterStar3BottomCenter = nullptr;
+    QPolygonF m_polygonConnectionLineStar3LeftCenterStar1RightCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar3LeftCenterStar1RightCenter = nullptr;
+    QPolygonF m_polygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar1LineCenterPt1Pt2Star3LineCenterPt8Pt0 = nullptr;
+    QPolygonF m_polygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineStar2LineCenterPt4Pt5Star4LineCenterPt5Pt6 = nullptr;
+
+    QPolygonF m_polygonConnectionLineText1BottomCenterText2TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText1BottomCenterText2TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineText1RightCenterText4LeftCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText1RightCenterText4LeftCenter = nullptr;
+    QPolygonF m_polygonConnectionLineText3BottomCenterText4TopCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText3BottomCenterText4TopCenter = nullptr;
+    QPolygonF m_polygonConnectionLineText3LeftCenterText2RightCenter;
+    ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter = nullptr;
+
+    // Plugins
+    //========
+
+    // Electricity
+    //------------
     // Electricity::Capacitor
     QPointF m_ptPosElectricityCapacitor1;
     ZS::Draw::CPhysValRect* m_pPhysValRectElectricityCapacitor1 = nullptr;
@@ -1093,6 +1165,64 @@ protected: // instance members
     QPolygonF m_polygonConnectionLineV1P2V2P1;
     ZS::Draw::CPhysValPolygon* m_pPhysValPolygonConnectionLineV1P2V2P1 = nullptr;
 
+    // QtWidgets
+    //------------
+    // QtWidgets::CheckBox
+    QPointF m_ptPosQtWidgetsCheckBox1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsCheckBox1 = nullptr;
+    QPointF m_ptPosQtWidgetsCheckBox2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsCheckBox2 = nullptr;
+    QPointF m_ptPosQtWidgetsCheckBox3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsCheckBox3 = nullptr;
+    QPointF m_ptPosQtWidgetsCheckBox4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsCheckBox4 = nullptr;
+    // QtWidgets::ComboBox
+    QPointF m_ptPosQtWidgetsComboBox1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsComboBox1 = nullptr;
+    QPointF m_ptPosQtWidgetsComboBox2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsComboBox2 = nullptr;
+    QPointF m_ptPosQtWidgetsComboBox3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsComboBox3 = nullptr;
+    QPointF m_ptPosQtWidgetsComboBox4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsComboBox4 = nullptr;
+    // QtWidgets::GroupBox
+    QPointF m_ptPosQtWidgetsGroupBox1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsGroupBox1 = nullptr;
+    QPointF m_ptPosQtWidgetsGroupBox2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsGroupBox2 = nullptr;
+    QPointF m_ptPosQtWidgetsGroupBox3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsGroupBox3 = nullptr;
+    QPointF m_ptPosQtWidgetsGroupBox4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsGroupBox4 = nullptr;
+    // QtWidgets::Label
+    QPointF m_ptPosQtWidgetsLabel1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLabel1 = nullptr;
+    QPointF m_ptPosQtWidgetsLabel2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLabel2 = nullptr;
+    QPointF m_ptPosQtWidgetsLabel3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLabel3 = nullptr;
+    QPointF m_ptPosQtWidgetsLabel4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLabel4 = nullptr;
+    // QtWidgets::LineEdit
+    QPointF m_ptPosQtWidgetsLineEdit1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLineEdit1 = nullptr;
+    QPointF m_ptPosQtWidgetsLineEdit2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLineEdit2 = nullptr;
+    QPointF m_ptPosQtWidgetsLineEdit3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLineEdit3 = nullptr;
+    QPointF m_ptPosQtWidgetsLineEdit4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsLineEdit4 = nullptr;
+    // QtWidgets::PushButton
+    QPointF m_ptPosQtWidgetsPushButton1;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsPushButton1 = nullptr;
+    QPointF m_ptPosQtWidgetsPushButton2;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsPushButton2 = nullptr;
+    QPointF m_ptPosQtWidgetsPushButton3;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsPushButton3 = nullptr;
+    QPointF m_ptPosQtWidgetsPushButton4;
+    ZS::Draw::CPhysValRect* m_pPhysValRectQtWidgetsPushButton4 = nullptr;
+
+protected: // tracing
     /*!< Pointer to trace admin object. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObjDrawTestSteps;
 

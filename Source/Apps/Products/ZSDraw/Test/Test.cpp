@@ -30,7 +30,12 @@ ZeusSoft, Ing. Buero Bauer does not assume any liability for any damages which
 
 #include "Electricity/ZSDrawGraphObjElectricity.h"
 #include "Electricity/ZSDrawObjFactoryElectricity.h"
-#include "QtWidgets/ZSDrawGraphObjWdgt.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtCheckBox.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtComboBox.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtGroupBox.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtLabel.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtLineEdit.h"
+#include "QtWidgets/ZSDrawGraphObjWdgtPushButton.h"
 #include "QtWidgets/ZSDrawObjFactoryWdgt.h"
 
 #include "ZSDraw/Common/ZSDrawAux.h"
@@ -423,6 +428,60 @@ CTest::~CTest()
 
     delete m_pPhysValPolygonConnectionLineV1P2V2P1;
     m_pPhysValPolygonConnectionLineV1P2V2P1 = nullptr;
+
+    delete m_pPhysValRectQtWidgetsCheckBox1;
+    m_pPhysValRectQtWidgetsCheckBox1 = nullptr;
+    delete m_pPhysValRectQtWidgetsCheckBox2;
+    m_pPhysValRectQtWidgetsCheckBox2 = nullptr;
+    delete m_pPhysValRectQtWidgetsCheckBox3;
+    m_pPhysValRectQtWidgetsCheckBox3 = nullptr;
+    delete m_pPhysValRectQtWidgetsCheckBox4;
+    m_pPhysValRectQtWidgetsCheckBox4 = nullptr;
+
+    delete m_pPhysValRectQtWidgetsComboBox1;
+    m_pPhysValRectQtWidgetsComboBox1 = nullptr;
+    delete m_pPhysValRectQtWidgetsComboBox2;
+    m_pPhysValRectQtWidgetsComboBox2 = nullptr;
+    delete m_pPhysValRectQtWidgetsComboBox3;
+    m_pPhysValRectQtWidgetsComboBox3 = nullptr;
+    delete m_pPhysValRectQtWidgetsComboBox4;
+    m_pPhysValRectQtWidgetsComboBox4 = nullptr;
+
+    delete m_pPhysValRectQtWidgetsGroupBox1;
+    m_pPhysValRectQtWidgetsGroupBox1 = nullptr;
+    delete m_pPhysValRectQtWidgetsGroupBox2;
+    m_pPhysValRectQtWidgetsGroupBox2 = nullptr;
+    delete m_pPhysValRectQtWidgetsGroupBox3;
+    m_pPhysValRectQtWidgetsGroupBox3 = nullptr;
+    delete m_pPhysValRectQtWidgetsGroupBox4;
+    m_pPhysValRectQtWidgetsGroupBox4 = nullptr;
+
+    delete m_pPhysValRectQtWidgetsLabel1;
+    m_pPhysValRectQtWidgetsLabel1 = nullptr;
+    delete m_pPhysValRectQtWidgetsLabel2;
+    m_pPhysValRectQtWidgetsLabel2 = nullptr;
+    delete m_pPhysValRectQtWidgetsLabel3;
+    m_pPhysValRectQtWidgetsLabel3 = nullptr;
+    delete m_pPhysValRectQtWidgetsLabel4;
+    m_pPhysValRectQtWidgetsLabel4 = nullptr;
+
+    delete m_pPhysValRectQtWidgetsLineEdit1;
+    m_pPhysValRectQtWidgetsLineEdit1 = nullptr;
+    delete m_pPhysValRectQtWidgetsLineEdit2;
+    m_pPhysValRectQtWidgetsLineEdit2 = nullptr;
+    delete m_pPhysValRectQtWidgetsLineEdit3;
+    m_pPhysValRectQtWidgetsLineEdit3 = nullptr;
+    delete m_pPhysValRectQtWidgetsLineEdit4;
+    m_pPhysValRectQtWidgetsLineEdit4 = nullptr;
+
+    delete m_pPhysValRectQtWidgetsPushButton1;
+    m_pPhysValRectQtWidgetsPushButton1 = nullptr;
+    delete m_pPhysValRectQtWidgetsPushButton2;
+    m_pPhysValRectQtWidgetsPushButton2 = nullptr;
+    delete m_pPhysValRectQtWidgetsPushButton3;
+    m_pPhysValRectQtWidgetsPushButton3 = nullptr;
+    delete m_pPhysValRectQtWidgetsPushButton4;
+    m_pPhysValRectQtWidgetsPushButton4 = nullptr;
 }
 
 /*==============================================================================
@@ -4012,44 +4071,66 @@ void CTest::doTestStepAddGraphObj(ZS::Test::CTestStep* i_pTestStep)
         /* strMethod    */ "doTestStepAddGraphObj",
         /* strAddInfo   */ strMthInArgs);
 
-    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
-    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    //CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+    //const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
 
     QString strFactoryGroupName = CObjFactory::c_strGroupNameStandardShapes;
     if (i_pTestStep->hasConfigValue("GraphObjFactoryGroup")) {
         strFactoryGroupName = i_pTestStep->getConfigValue("GraphObjFactoryGroup").toString();
     }
     QString strGraphObjType = i_pTestStep->getConfigValue("GraphObjType").toString();
-    QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
-    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
-    QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
+    //QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
+    //QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    //QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
     CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
-        CGraphObj* pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene);
-        m_pDrawingScene->addGraphObj(pGraphObj);
-        pGraphObj->rename(strGraphObjName);
-        if (pGraphObj->isGroup()) {
-            CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pGraphObj);
-            QRectF rect = i_pTestStep->getConfigValue("Rect").toRectF();
-            CUnit unit = m_pDrawingScene->drawingSize().unit();
-            if (i_pTestStep->hasConfigValue("Rect.Unit")) {
-                QString strUnit = i_pTestStep->getConfigValue("Rect.Unit").toString();
-                unit = strUnit;
-            }
-            CPhysValRect physValRect(*m_pDrawingScene, rect, unit);
-            pGraphObjGroup->setRect(physValRect);
+        if (pObjFactory->graphObjType() == EGraphObjTypeLine) {
+            doTestStepAddGraphObjLine(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeRect) {
+            doTestStepAddGraphObjRect(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeEllipse) {
+            doTestStepAddGraphObjEllipse(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypePolygon) {
+            doTestStepAddGraphObjPolygon(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypePolyline) {
+            doTestStepAddGraphObjPolygon(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeText) {
+            doTestStepAddGraphObjText(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypePixmap) {
+            doTestStepAddGraphObjPixmap(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeConnectionPoint) {
+            doTestStepAddGraphObjConnectionPoint(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeConnectionLine) {
+            doTestStepAddGraphObjConnectionLine(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeGroup) {
+            doTestStepAddGraphObjGroup(i_pTestStep);
+        }
+        else if (pObjFactory->graphObjType() == EGraphObjTypeUserDefined) {
+            doTestStepAddGraphObjUserDefined(i_pTestStep);
+        }
+        else if (strFactoryGroupName == CObjFactoryWdgt::GroupName()) {
+            doTestStepAddGraphObjPluginQtWidget(i_pTestStep);
         }
     }
 
-    int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
-        i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
-    QStringList strlstResultValues;
-    CGraphObj* pGraphObj = m_pDrawingScene->getGraphObj(strKeyInTree);
-    if (pGraphObj != nullptr) {
-        strlstResultValues.append(resultValuesForGraphObj(pGraphObj, false, false, iResultValuesPrecision));
-    }
-    i_pTestStep->setResultValues(strlstResultValues);
+    //int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
+    //    i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
+    //QStringList strlstResultValues;
+    //CGraphObj* pGraphObj = m_pDrawingScene->getGraphObj(strKeyInTree);
+    //if (pGraphObj != nullptr) {
+    //    strlstResultValues.append(resultValuesForGraphObj(pGraphObj, false, false, iResultValuesPrecision));
+    //}
+    //i_pTestStep->setResultValues(strlstResultValues);
 }
 
 //------------------------------------------------------------------------------
@@ -4103,7 +4184,7 @@ void CTest::doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep* i_pTestStep)
         pDragDropEv = nullptr;
         delete pMimeData;
         pMimeData = nullptr;
-        QString strInitialGraphObjNamePrefix = pObjFactory->namePrefix();
+        QString strInitialGraphObjNamePrefix = pObjFactory->graphObjNamePrefix();
         int iInstCountPrev = pObjFactory->getNumberOfCreatedGraphObjects() - 1;
         QString strGraphObjNameOfCreatedObject = strInitialGraphObjNamePrefix + QString::number(iInstCountPrev);
         QString strKeyInTreeCreated = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjNameOfCreatedObject);
@@ -4629,10 +4710,12 @@ void CTest::doTestStepAddGraphObjGroup(ZS::Test::CTestStep* i_pTestStep)
 
     QString strFactoryGroupName = CObjFactory::c_strGroupNameStandardShapes;
     QString strGraphObjType = graphObjType2Str(EGraphObjTypeGroup);
-
-    QString strGroupName = i_pTestStep->getConfigValue("GroupName").toString();
+    QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
+    if (strGraphObjName.isEmpty() && i_pTestStep->hasConfigValue("GroupName")) {
+        strGraphObjName = i_pTestStep->getConfigValue("GroupName").toString();
+    }
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
-    QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGroupName);
+    QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
     QStringList strlstGraphObjsAddToGroup = i_pTestStep->getConfigValue("AddToGroup").toStringList();
 
@@ -4648,7 +4731,17 @@ void CTest::doTestStepAddGraphObjGroup(ZS::Test::CTestStep* i_pTestStep)
         pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pObjFactory->createGraphObj(m_pDrawingScene, drawSettings));
         if (pGraphObjGroup != nullptr) {
             m_pDrawingScene->addGraphObj(pGraphObjGroup);
-            pGraphObjGroup->rename(strGroupName);
+            pGraphObjGroup->rename(strGraphObjName);
+            if (i_pTestStep->hasConfigValue("Rect")) {
+                QRectF rect = i_pTestStep->getConfigValue("Rect").toRectF();
+                CUnit unit = m_pDrawingScene->drawingSize().unit();
+                if (i_pTestStep->hasConfigValue("Rect.Unit")) {
+                    QString strUnit = i_pTestStep->getConfigValue("Rect.Unit").toString();
+                    unit = strUnit;
+                }
+                CPhysValRect physValRect(*m_pDrawingScene, rect, unit);
+                pGraphObjGroup->setRect(physValRect);
+            }
             for (const QString& strGraphObjNameChild : strlstGraphObjsAddToGroup) {
                 strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjNameChild);
                 CGraphObj* pGraphObjChild = m_pDrawingScene->getGraphObj(strKeyInTree);
@@ -4658,14 +4751,12 @@ void CTest::doTestStepAddGraphObjGroup(ZS::Test::CTestStep* i_pTestStep)
             }
         }
     }
-
     if (pGraphObjGroup != nullptr && strlstGraphObjsKeyInTreeGetResultValues.isEmpty()) {
         strlstGraphObjsKeyInTreeGetResultValues.append(pGraphObjGroup->keyInTree());
         for (CGraphObj* pGraphObjChild : pGraphObjGroup->childs()) {
             strlstGraphObjsKeyInTreeGetResultValues.append(pGraphObjChild->keyInTree());
         }
     }
-
     int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
         i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
     QStringList strlstResultValues;
@@ -4674,6 +4765,101 @@ void CTest::doTestStepAddGraphObjGroup(ZS::Test::CTestStep* i_pTestStep)
         if (pGraphObj != nullptr) {
             strlstResultValues.append(resultValuesForGraphObj(pGraphObj, false, false, iResultValuesPrecision));
         }
+    }
+    i_pTestStep->setResultValues(strlstResultValues);
+}
+
+//------------------------------------------------------------------------------
+void CTest::doTestStepAddGraphObjUserDefined(ZS::Test::CTestStep* i_pTestStep)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_pTestStep->path();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "doTestStepAddGraphObjUserDefined",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+
+    QString strFactoryGroupName = i_pTestStep->getConfigValue("GraphObjFactoryGroup").toString();
+    QString strGraphObjType = i_pTestStep->getConfigValue("GraphObjType").toString();
+    QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
+
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
+
+    CGraphObj* pGraphObj = nullptr;
+    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    if (pObjFactory != nullptr) {
+        CDrawSettings drawSettings(EGraphObjTypeGroup);
+        pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
+        if (pGraphObj != nullptr) {
+            m_pDrawingScene->addGraphObj(pGraphObj);
+            pGraphObj->rename(strGraphObjName);
+        }
+    }
+    int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
+        i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
+    QStringList strlstResultValues;
+    if (pGraphObj != nullptr) {
+        strlstResultValues.append(resultValuesForGraphObj(pGraphObj, false, false, iResultValuesPrecision));
+    }
+    i_pTestStep->setResultValues(strlstResultValues);
+}
+
+//------------------------------------------------------------------------------
+void CTest::doTestStepAddGraphObjPluginQtWidget(ZS::Test::CTestStep* i_pTestStep)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjDrawTestSteps, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_pTestStep->path();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "doTestStepAddGraphObjPluginQtWidget",
+        /* strAddInfo   */ strMthInArgs);
+
+    CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+
+    QString strFactoryGroupName = i_pTestStep->getConfigValue("GraphObjFactoryGroup").toString();
+    QString strGraphObjType = i_pTestStep->getConfigValue("GraphObjType").toString();
+    QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
+
+    QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
+
+    CGraphObj* pGraphObj = nullptr;
+    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    if (pObjFactory != nullptr) {
+        CDrawSettings drawSettings(EGraphObjTypeGroup);
+        pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
+        if (pGraphObj != nullptr) {
+            m_pDrawingScene->addGraphObj(pGraphObj);
+            pGraphObj->rename(strGraphObjName);
+            if (i_pTestStep->hasConfigValue("Pos")) {
+                QPointF ptPos = i_pTestStep->getConfigValue("Pos").toPointF();
+                CUnit unit = drawingSize.unit();
+                if (i_pTestStep->hasConfigValue("Pos.Unit")) {
+                    QString strUnit = i_pTestStep->getConfigValue("Pos.Unit").toString();
+                    unit = strUnit;
+                }
+                CPhysValPoint physValPoint(*m_pDrawingScene, ptPos, unit);
+                pGraphObj->setPosition(physValPoint);
+            }
+        }
+    }
+    int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
+        i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
+    QStringList strlstResultValues;
+    if (pGraphObj != nullptr) {
+        strlstResultValues.append(resultValuesForGraphObj(pGraphObj, false, false, iResultValuesPrecision));
     }
     i_pTestStep->setResultValues(strlstResultValues);
 }
@@ -4869,7 +5055,7 @@ void CTest::doTestStepDrawGraphObj(ZS::Test::CTestStep* i_pTestStep)
         else if (strMethod == "setResultValues") {
             int iResultValuesPrecision = i_pTestStep->hasConfigValue("ResultValuesPrecision") ?
                 i_pTestStep->getConfigValue("ResultValuesPrecision").toInt() : -1;
-            QString strInitialGraphObjNamePrefix = pObjFactory->namePrefix();
+            QString strInitialGraphObjNamePrefix = pObjFactory->graphObjNamePrefix();
             int iInstCountPrev = pObjFactory->getNumberOfCreatedGraphObjects() - 1;
             QString strGraphObjNameOfCreatedObject = strInitialGraphObjNamePrefix + QString::number(iInstCountPrev);
             QString strKeyInTreeCreated = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjNameOfCreatedObject);
@@ -5363,6 +5549,9 @@ void CTest::doTestStepDrawGraphObjGroup(ZS::Test::CTestStep* i_pTestStep)
     QString strGraphObjType = graphObjType2Str(EGraphObjTypeGroup);
 
     QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
+    if (strGraphObjName.isEmpty() && i_pTestStep->hasConfigValue("GroupName")) {
+        strGraphObjName = i_pTestStep->getConfigValue("GroupName").toString();
+    }
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
@@ -6350,8 +6539,10 @@ void CTest::doTestStepModifyGraphObjGroupByDirectMethodCalls(ZS::Test::CTestStep
 
     QString strFactoryGroupName = CObjFactory::c_strGroupNameStandardShapes;
     QString strGraphObjType = graphObjType2Str(EGraphObjTypeGroup);
-
-    QString strGroupName = i_pTestStep->getConfigValue("GroupName").toString();
+    QString strGraphObjName = i_pTestStep->getConfigValue("GraphObjName").toString();
+    if (strGraphObjName.isEmpty() && i_pTestStep->hasConfigValue("GroupName")) {
+        strGraphObjName = i_pTestStep->getConfigValue("GroupName").toString();
+    }
     QString strGroupKeyInTree = i_pTestStep->getConfigValue("GroupKeyInTree").toString();
     QString strGraphObjChildName;
     if (i_pTestStep->hasConfigValue("GraphObjChildName")) {
@@ -7200,6 +7391,9 @@ void CTest::initInstCounts()
 void CTest::initObjectCoors()
 //------------------------------------------------------------------------------
 {
+    // StandardShapes
+    //===============
+
     // Lines
     //------
 
@@ -7512,6 +7706,122 @@ void CTest::initObjectCoors()
     *m_pPhysValRectPixmap1 = CPhysValRect(*m_pDrawingScene);
     m_physValAnglePixmap1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
 
+    // Groups
+    //-------
+
+    m_ptPosGroup1 = QPointF();
+    m_sizeGroup1 = QSizeF();
+    if (m_pPhysValRectGroup1 == nullptr) {
+        m_pPhysValRectGroup1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectGroup1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosGroup2 = QPointF();
+    m_sizeGroup2 = QSizeF();
+    if (m_pPhysValRectGroup2 == nullptr) {
+        m_pPhysValRectGroup2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectGroup2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosSmallPlusSign = QPointF();
+    m_sizeSmallPlusSign = QSizeF();
+    if (m_pPhysValRectSmallPlusSign == nullptr) {
+        m_pPhysValRectSmallPlusSign = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectSmallPlusSign = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleSmallPlusSign = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosBigPlusSign = QPointF();
+    m_sizeBigPlusSign = QSizeF();
+    if (m_pPhysValRectBigPlusSign == nullptr) {
+        m_pPhysValRectBigPlusSign = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectBigPlusSign = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleBigPlusSign = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosCheckmark = QPointF();
+    m_sizeCheckmark = QSizeF();
+    if (m_pPhysValRectCheckmark == nullptr) {
+        m_pPhysValRectCheckmark = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectCheckmark = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleCheckmark = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosSmallRect = QPointF();
+    m_sizeSmallRect = QSizeF();
+    if (m_pPhysValRectSmallRect == nullptr) {
+        m_pPhysValRectSmallRect = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectSmallRect = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleSmallRect = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosCrosses = QPointF();
+    m_sizeCrosses = QSizeF();
+    if (m_pPhysValRectCrosses == nullptr) {
+        m_pPhysValRectCrosses = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectCrosses = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleCrosses = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosBigCross = QPointF();
+    m_sizeBigCross = QSizeF();
+    if (m_pPhysValRectBigCross == nullptr) {
+        m_pPhysValRectBigCross = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectBigCross = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleBigCross = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosSmallCross1 = QPointF();
+    m_sizeSmallCross1 = QSizeF();
+    if (m_pPhysValRectSmallCross1 == nullptr) {
+        m_pPhysValRectSmallCross1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectSmallCross1 = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleSmallCross1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosSmallCross2 = QPointF();
+    m_sizeSmallCross2 = QSizeF();
+    if (m_pPhysValRectSmallCross2 == nullptr) {
+        m_pPhysValRectSmallCross2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectSmallCross2 = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleSmallCross2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosPolygons = QPointF();
+    m_sizePolygons = QSizeF();
+    if (m_pPhysValRectPolygons == nullptr) {
+        m_pPhysValRectPolygons = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectPolygons = CPhysValRect(*m_pDrawingScene);
+    m_physValAnglePolygons = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosConnectionPoints = QPointF();
+    m_sizeConnectionPoints = QSizeF();
+    if (m_pPhysValRectConnectionPoints == nullptr) {
+        m_pPhysValRectConnectionPoints = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectConnectionPoints = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleConnectionPoints = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosRect1Rect2 = QPointF();
+    m_sizeRect1Rect2 = QSizeF();
+    if (m_pPhysValRect1Rect2 == nullptr) {
+        m_pPhysValRect1Rect2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRect1Rect2 = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleRect1Rect2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    m_ptPosTopGroup = QPointF();
+    m_sizeTopGroup = QSizeF();
+    if (m_pPhysValRectTopGroup == nullptr) {
+        m_pPhysValRectTopGroup = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectTopGroup = CPhysValRect(*m_pDrawingScene);
+    m_physValAngleTopGroup = CPhysVal(0.0, Units.Angle.Degree, 0.1);
+
+    // Connections
+    //============
+
     // Connection Points
     //------------------
 
@@ -7698,122 +8008,13 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineText3LeftCenterText2RightCenter = CPhysValPolygon(*m_pDrawingScene);
 
-    // Groups
-    //-------
-
-    m_ptPosGroup1 = QPointF();
-    m_sizeGroup1 = QSizeF();
-    if (m_pPhysValRectGroup1 == nullptr) {
-        m_pPhysValRectGroup1 = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectGroup1 = CPhysValRect(*m_pDrawingScene);
-
-    m_ptPosGroup2 = QPointF();
-    m_sizeGroup2 = QSizeF();
-    if (m_pPhysValRectGroup2 == nullptr) {
-        m_pPhysValRectGroup2 = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectGroup2 = CPhysValRect(*m_pDrawingScene);
-
-    m_ptPosSmallPlusSign = QPointF();
-    m_sizeSmallPlusSign = QSizeF();
-    if (m_pPhysValRectSmallPlusSign == nullptr) {
-        m_pPhysValRectSmallPlusSign = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectSmallPlusSign = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleSmallPlusSign = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosBigPlusSign = QPointF();
-    m_sizeBigPlusSign = QSizeF();
-    if (m_pPhysValRectBigPlusSign == nullptr) {
-        m_pPhysValRectBigPlusSign = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectBigPlusSign = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleBigPlusSign = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosCheckmark = QPointF();
-    m_sizeCheckmark = QSizeF();
-    if (m_pPhysValRectCheckmark == nullptr) {
-        m_pPhysValRectCheckmark = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectCheckmark = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleCheckmark = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosSmallRect = QPointF();
-    m_sizeSmallRect = QSizeF();
-    if (m_pPhysValRectSmallRect == nullptr) {
-        m_pPhysValRectSmallRect = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectSmallRect = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleSmallRect = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosCrosses = QPointF();
-    m_sizeCrosses = QSizeF();
-    if (m_pPhysValRectCrosses == nullptr) {
-        m_pPhysValRectCrosses = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectCrosses = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleCrosses = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosBigCross = QPointF();
-    m_sizeBigCross = QSizeF();
-    if (m_pPhysValRectBigCross == nullptr) {
-        m_pPhysValRectBigCross = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectBigCross = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleBigCross = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosSmallCross1 = QPointF();
-    m_sizeSmallCross1 = QSizeF();
-    if (m_pPhysValRectSmallCross1 == nullptr) {
-        m_pPhysValRectSmallCross1 = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectSmallCross1 = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleSmallCross1 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosSmallCross2 = QPointF();
-    m_sizeSmallCross2 = QSizeF();
-    if (m_pPhysValRectSmallCross2 == nullptr) {
-        m_pPhysValRectSmallCross2 = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectSmallCross2 = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleSmallCross2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosPolygons = QPointF();
-    m_sizePolygons = QSizeF();
-    if (m_pPhysValRectPolygons == nullptr) {
-        m_pPhysValRectPolygons = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectPolygons = CPhysValRect(*m_pDrawingScene);
-    m_physValAnglePolygons = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosConnectionPoints = QPointF();
-    m_sizeConnectionPoints = QSizeF();
-    if (m_pPhysValRectConnectionPoints == nullptr) {
-        m_pPhysValRectConnectionPoints = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectConnectionPoints = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleConnectionPoints = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosRect1Rect2 = QPointF();
-    m_sizeRect1Rect2 = QSizeF();
-    if (m_pPhysValRect1Rect2 == nullptr) {
-        m_pPhysValRect1Rect2 = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRect1Rect2 = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleRect1Rect2 = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
-    m_ptPosTopGroup = QPointF();
-    m_sizeTopGroup = QSizeF();
-    if (m_pPhysValRectTopGroup == nullptr) {
-        m_pPhysValRectTopGroup = new CPhysValRect(*m_pDrawingScene);
-    }
-    *m_pPhysValRectTopGroup = CPhysValRect(*m_pDrawingScene);
-    m_physValAngleTopGroup = CPhysVal(0.0, Units.Angle.Degree, 0.1);
-
     // Plugins
-    //----------
+    //========
 
+    // Electricity
+    //------------
+
+    // Capacitors
     m_ptPosElectricityCapacitor1 = QPointF();
     if (m_pPhysValRectElectricityCapacitor1 == nullptr) {
         m_pPhysValRectElectricityCapacitor1 = new CPhysValRect(*m_pDrawingScene);
@@ -7844,6 +8045,7 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineC1P2C2P1 = CPhysValPolygon(*m_pDrawingScene);
 
+    // Diodes
     m_ptPosElectricityDiode1 = QPointF();
     if (m_pPhysValRectElectricityDiode1 == nullptr) {
         m_pPhysValRectElectricityDiode1 = new CPhysValRect(*m_pDrawingScene);
@@ -7874,6 +8076,7 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineD1P2D2P1 = CPhysValPolygon(*m_pDrawingScene);
 
+    // Inductors
     m_ptPosElectricityInductor1 = QPointF();
     if (m_pPhysValRectElectricityInductor1 == nullptr) {
         m_pPhysValRectElectricityInductor1 = new CPhysValRect(*m_pDrawingScene);
@@ -7904,6 +8107,7 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineL1P2L2P1 = CPhysValPolygon(*m_pDrawingScene);
 
+    // Resistors
     m_ptPosElectricityResistor1 = QPointF();
     if (m_pPhysValRectElectricityResistor1 == nullptr) {
         m_pPhysValRectElectricityResistor1 = new CPhysValRect(*m_pDrawingScene);
@@ -7934,6 +8138,7 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineR1P2R2P1 = CPhysValPolygon(*m_pDrawingScene);
 
+    // Switches
     m_ptPosElectricitySwitch1 = QPointF();
     if (m_pPhysValRectElectricitySwitch1 == nullptr) {
         m_pPhysValRectElectricitySwitch1 = new CPhysValRect(*m_pDrawingScene);
@@ -7964,6 +8169,7 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineS1P2S2P1 = CPhysValPolygon(*m_pDrawingScene);
 
+    // Transistors
     m_ptPosElectricityTransistor1 = QPointF();
     if (m_pPhysValRectElectricityTransistor1 == nullptr) {
         m_pPhysValRectElectricityTransistor1 = new CPhysValRect(*m_pDrawingScene);
@@ -7994,6 +8200,7 @@ void CTest::initObjectCoors()
     }
     *m_pPhysValPolygonConnectionLineT1P2T2P1 = CPhysValPolygon(*m_pDrawingScene);
 
+    // VoltageSources
     m_ptPosElectricityVoltageSource1 = QPointF();
     if (m_pPhysValRectElectricityVoltageSource1 == nullptr) {
         m_pPhysValRectElectricityVoltageSource1 = new CPhysValRect(*m_pDrawingScene);
@@ -8023,6 +8230,159 @@ void CTest::initObjectCoors()
         m_pPhysValPolygonConnectionLineV1P2V2P1 = new CPhysValPolygon(*m_pDrawingScene);
     }
     *m_pPhysValPolygonConnectionLineV1P2V2P1 = CPhysValPolygon(*m_pDrawingScene);
+
+    // QtWidgets
+    //------------
+
+    // CheckBoxes
+    m_ptPosQtWidgetsCheckBox1 = QPointF();
+    if (m_pPhysValRectQtWidgetsCheckBox1 == nullptr) {
+        m_pPhysValRectQtWidgetsCheckBox1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsCheckBox1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsCheckBox2 = QPointF();
+    if (m_pPhysValRectQtWidgetsCheckBox2 == nullptr) {
+        m_pPhysValRectQtWidgetsCheckBox2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsCheckBox2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsCheckBox3 = QPointF();
+    if (m_pPhysValRectQtWidgetsCheckBox3 == nullptr) {
+        m_pPhysValRectQtWidgetsCheckBox3 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsCheckBox3 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsCheckBox4 = QPointF();
+    if (m_pPhysValRectQtWidgetsCheckBox4 == nullptr) {
+        m_pPhysValRectQtWidgetsCheckBox4 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsCheckBox4 = CPhysValRect(*m_pDrawingScene);
+
+    // ComboBoxes
+    m_ptPosQtWidgetsComboBox1 = QPointF();
+    if (m_pPhysValRectQtWidgetsComboBox1 == nullptr) {
+        m_pPhysValRectQtWidgetsComboBox1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsComboBox1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsComboBox2 = QPointF();
+    if (m_pPhysValRectQtWidgetsComboBox2 == nullptr) {
+        m_pPhysValRectQtWidgetsComboBox2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsComboBox2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsComboBox3 = QPointF();
+    if (m_pPhysValRectQtWidgetsComboBox3 == nullptr) {
+        m_pPhysValRectQtWidgetsComboBox3 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsComboBox3 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsComboBox4 = QPointF();
+    if (m_pPhysValRectQtWidgetsComboBox4 == nullptr) {
+        m_pPhysValRectQtWidgetsComboBox4 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsComboBox4 = CPhysValRect(*m_pDrawingScene);
+
+    // GroupBoxes
+    m_ptPosQtWidgetsGroupBox1 = QPointF();
+    if (m_pPhysValRectQtWidgetsGroupBox1 == nullptr) {
+        m_pPhysValRectQtWidgetsGroupBox1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsGroupBox1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsGroupBox2 = QPointF();
+    if (m_pPhysValRectQtWidgetsGroupBox2 == nullptr) {
+        m_pPhysValRectQtWidgetsGroupBox2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsGroupBox2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsGroupBox3 = QPointF();
+    if (m_pPhysValRectQtWidgetsGroupBox3 == nullptr) {
+        m_pPhysValRectQtWidgetsGroupBox3 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsGroupBox3 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsGroupBox4 = QPointF();
+    if (m_pPhysValRectQtWidgetsGroupBox4 == nullptr) {
+        m_pPhysValRectQtWidgetsGroupBox4 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsGroupBox4 = CPhysValRect(*m_pDrawingScene);
+
+    // Labels
+    m_ptPosQtWidgetsLabel1 = QPointF();
+    if (m_pPhysValRectQtWidgetsLabel1 == nullptr) {
+        m_pPhysValRectQtWidgetsLabel1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLabel1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsLabel2 = QPointF();
+    if (m_pPhysValRectQtWidgetsLabel2 == nullptr) {
+        m_pPhysValRectQtWidgetsLabel2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLabel2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsLabel3 = QPointF();
+    if (m_pPhysValRectQtWidgetsLabel3 == nullptr) {
+        m_pPhysValRectQtWidgetsLabel3 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLabel3 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsLabel4 = QPointF();
+    if (m_pPhysValRectQtWidgetsLabel4 == nullptr) {
+        m_pPhysValRectQtWidgetsLabel4 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLabel4 = CPhysValRect(*m_pDrawingScene);
+
+    // LineEdits
+    m_ptPosQtWidgetsLineEdit1 = QPointF();
+    if (m_pPhysValRectQtWidgetsLineEdit1 == nullptr) {
+        m_pPhysValRectQtWidgetsLineEdit1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLineEdit1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsLineEdit2 = QPointF();
+    if (m_pPhysValRectQtWidgetsLineEdit2 == nullptr) {
+        m_pPhysValRectQtWidgetsLineEdit2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLineEdit2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsLineEdit3 = QPointF();
+    if (m_pPhysValRectQtWidgetsLineEdit3 == nullptr) {
+        m_pPhysValRectQtWidgetsLineEdit3 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLineEdit3 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsLineEdit4 = QPointF();
+    if (m_pPhysValRectQtWidgetsLineEdit4 == nullptr) {
+        m_pPhysValRectQtWidgetsLineEdit4 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsLineEdit4 = CPhysValRect(*m_pDrawingScene);
+
+    // PushButtons
+    m_ptPosQtWidgetsPushButton1 = QPointF();
+    if (m_pPhysValRectQtWidgetsPushButton1 == nullptr) {
+        m_pPhysValRectQtWidgetsPushButton1 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsPushButton1 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsPushButton2 = QPointF();
+    if (m_pPhysValRectQtWidgetsPushButton2 == nullptr) {
+        m_pPhysValRectQtWidgetsPushButton2 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsPushButton2 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsPushButton3 = QPointF();
+    if (m_pPhysValRectQtWidgetsPushButton3 == nullptr) {
+        m_pPhysValRectQtWidgetsPushButton3 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsPushButton3 = CPhysValRect(*m_pDrawingScene);
+
+    m_ptPosQtWidgetsPushButton4 = QPointF();
+    if (m_pPhysValRectQtWidgetsPushButton4 == nullptr) {
+        m_pPhysValRectQtWidgetsPushButton4 = new CPhysValRect(*m_pDrawingScene);
+    }
+    *m_pPhysValRectQtWidgetsPushButton4 = CPhysValRect(*m_pDrawingScene);
 }
 
 //------------------------------------------------------------------------------
@@ -8433,6 +8793,56 @@ QStringList CTest::resultValuesForGraphObj(
                     i_bIsSelected, i_iPrecision);
             }
         }
+        else if (i_pGraphObj->type() == EGraphObjTypeUserDefined) {
+            if (i_pGraphObj->typeAsString() == CGraphObjWdgtCheckBox::TypeName()) {
+                const CGraphObjWdgtCheckBox* pGraphObjWdgtCheckBox = dynamic_cast<const CGraphObjWdgtCheckBox*>(i_pGraphObj);
+                if (pGraphObjWdgtCheckBox != nullptr) {
+                    strlstResultValues = resultValuesForPluginQtWidgetCheckBox(
+                        i_pGraphObj->name(), pGraphicsItem->pos(),
+                        i_bIsSelected, i_iPrecision);
+                }
+            }
+            else if (i_pGraphObj->typeAsString() == CGraphObjWdgtComboBox::TypeName()) {
+                const CGraphObjWdgtComboBox* pGraphObjWdgtComboBox = dynamic_cast<const CGraphObjWdgtComboBox*>(i_pGraphObj);
+                if (pGraphObjWdgtComboBox != nullptr) {
+                    strlstResultValues = resultValuesForPluginQtWidgetComboBox(
+                        i_pGraphObj->name(), pGraphicsItem->pos(),
+                        i_bIsSelected, i_iPrecision);
+                }
+            }
+            else if (i_pGraphObj->typeAsString() == CGraphObjWdgtGroupBox::TypeName()) {
+                const CGraphObjWdgtGroupBox* pGraphObjWdgtGroupBox = dynamic_cast<const CGraphObjWdgtGroupBox*>(i_pGraphObj);
+                if (pGraphObjWdgtGroupBox != nullptr) {
+                    strlstResultValues = resultValuesForPluginQtWidgetGroupBox(
+                        i_pGraphObj->name(), pGraphicsItem->pos(),
+                        i_bIsSelected, i_iPrecision);
+                }
+            }
+            else if (i_pGraphObj->typeAsString() == CGraphObjWdgtLabel::TypeName()) {
+                const CGraphObjWdgtLabel* pGraphObjWdgtLabel = dynamic_cast<const CGraphObjWdgtLabel*>(i_pGraphObj);
+                if (pGraphObjWdgtLabel != nullptr) {
+                    strlstResultValues = resultValuesForPluginQtWidgetLabel(
+                        i_pGraphObj->name(), pGraphicsItem->pos(),
+                        i_bIsSelected, i_iPrecision);
+                }
+            }
+            else if (i_pGraphObj->typeAsString() == CGraphObjWdgtLineEdit::TypeName()) {
+                const CGraphObjWdgtLineEdit* pGraphObjWdgtLineEdit = dynamic_cast<const CGraphObjWdgtLineEdit*>(i_pGraphObj);
+                if (pGraphObjWdgtLineEdit != nullptr) {
+                    strlstResultValues = resultValuesForPluginQtWidgetLineEdit(
+                        i_pGraphObj->name(), pGraphicsItem->pos(),
+                        i_bIsSelected, i_iPrecision);
+                }
+            }
+            else if (i_pGraphObj->typeAsString() == CGraphObjWdgtPushButton::TypeName()) {
+                const CGraphObjWdgtPushButton* pGraphObjWdgtPushButton = dynamic_cast<const CGraphObjWdgtPushButton*>(i_pGraphObj);
+                if (pGraphObjWdgtPushButton != nullptr) {
+                    strlstResultValues = resultValuesForPluginQtWidgetPushButton(
+                        i_pGraphObj->name(), pGraphicsItem->pos(),
+                        i_bIsSelected, i_iPrecision);
+                }
+            }
+        }
         if (i_bAddLabelResultValues) {
             QStringList strlstLabelNames = i_pGraphObj->getTextLabelNames();
             for (const QString& strLabelName : strlstLabelNames) {
@@ -8785,6 +9195,132 @@ QStringList CTest::resultValuesForLabel(
     #endif
     strlstResultValues.append(strGraphObjName + ".text: " + i_strText);
     return strlstResultValues;
+}
+
+//------------------------------------------------------------------------------
+QStringList CTest::resultValuesForPluginQtWidgetCheckBox(
+    const QString& strGraphObjName, const QPointF& i_pos,
+    bool i_bIsSelected, int i_iPrecision) const
+    //------------------------------------------------------------------------------
+{
+    QStringList strlst;
+    if (i_iPrecision < 0) {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos) + "} px",
+            });
+    }
+    else {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos, ", ", 'f', i_iPrecision) + "} px",
+            });
+    }
+    strlst.append(strGraphObjName + ".isSelected: " + bool2Str(i_bIsSelected));
+    return strlst;
+}
+
+//------------------------------------------------------------------------------
+QStringList CTest::resultValuesForPluginQtWidgetComboBox(
+    const QString& strGraphObjName, const QPointF& i_pos,
+    bool i_bIsSelected, int i_iPrecision) const
+    //------------------------------------------------------------------------------
+{
+    QStringList strlst;
+    if (i_iPrecision < 0) {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos) + "} px",
+            });
+    }
+    else {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos, ", ", 'f', i_iPrecision) + "} px",
+            });
+    }
+    strlst.append(strGraphObjName + ".isSelected: " + bool2Str(i_bIsSelected));
+    return strlst;
+}
+
+//------------------------------------------------------------------------------
+QStringList CTest::resultValuesForPluginQtWidgetGroupBox(
+    const QString& strGraphObjName, const QPointF& i_pos,
+    bool i_bIsSelected, int i_iPrecision) const
+    //------------------------------------------------------------------------------
+{
+    QStringList strlst;
+    if (i_iPrecision < 0) {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos) + "} px",
+            });
+    }
+    else {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos, ", ", 'f', i_iPrecision) + "} px",
+            });
+    }
+    strlst.append(strGraphObjName + ".isSelected: " + bool2Str(i_bIsSelected));
+    return strlst;
+}
+
+//------------------------------------------------------------------------------
+QStringList CTest::resultValuesForPluginQtWidgetLabel(
+    const QString& strGraphObjName, const QPointF& i_pos,
+    bool i_bIsSelected, int i_iPrecision) const
+    //------------------------------------------------------------------------------
+{
+    QStringList strlst;
+    if (i_iPrecision < 0) {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos) + "} px",
+            });
+    }
+    else {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos, ", ", 'f', i_iPrecision) + "} px",
+            });
+    }
+    strlst.append(strGraphObjName + ".isSelected: " + bool2Str(i_bIsSelected));
+    return strlst;
+}
+
+//------------------------------------------------------------------------------
+QStringList CTest::resultValuesForPluginQtWidgetLineEdit(
+    const QString& strGraphObjName, const QPointF& i_pos,
+    bool i_bIsSelected, int i_iPrecision) const
+    //------------------------------------------------------------------------------
+{
+    QStringList strlst;
+    if (i_iPrecision < 0) {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos) + "} px",
+            });
+    }
+    else {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos, ", ", 'f', i_iPrecision) + "} px",
+            });
+    }
+    strlst.append(strGraphObjName + ".isSelected: " + bool2Str(i_bIsSelected));
+    return strlst;
+}
+
+//------------------------------------------------------------------------------
+QStringList CTest::resultValuesForPluginQtWidgetPushButton(
+    const QString& strGraphObjName, const QPointF& i_pos,
+    bool i_bIsSelected, int i_iPrecision) const
+    //------------------------------------------------------------------------------
+{
+    QStringList strlst;
+    if (i_iPrecision < 0) {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos) + "} px",
+            });
+    }
+    else {
+        strlst = QStringList({
+            strGraphObjName + ".pos {" + qPoint2Str(i_pos, ", ", 'f', i_iPrecision) + "} px",
+            });
+    }
+    strlst.append(strGraphObjName + ".isSelected: " + bool2Str(i_bIsSelected));
+    return strlst;
 }
 
 //------------------------------------------------------------------------------

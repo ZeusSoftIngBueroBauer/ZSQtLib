@@ -4799,7 +4799,7 @@ void CGraphObj::hideSelectionPoints(TSelectionPointTypes i_selPts)
         /* strMethod    */ "CGraphObj::hideSelectionPoints",
         /* strAddInfo   */ strMthInArgs );
 
-    QGraphicsItem_prepareGeometryChange();
+    //QGraphicsItem_prepareGeometryChange();
     QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(this);
     if (pGraphicsItem != nullptr) {
         for (int idxSelPt = 0; idxSelPt < CEnumSelectionPoint::count(); idxSelPt++) {
@@ -5032,7 +5032,7 @@ void CGraphObj::showSelectionPointsOfBoundingRect(const QRectF& i_rct, TSelectio
     QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(this);
 
     if (pGraphicsItem != nullptr && pGraphicsItem->parentItem() == nullptr) {
-        QGraphicsItem_prepareGeometryChange(); // as the boundingRect is changed
+        //QGraphicsItem_prepareGeometryChange(); // as the boundingRect is changed
         for (int idxSelPt = 0; idxSelPt < CEnumSelectionPoint::count(); idxSelPt++) {
             ESelectionPoint selPt = static_cast<ESelectionPoint>(idxSelPt);
             bool bShowSelPt = false;

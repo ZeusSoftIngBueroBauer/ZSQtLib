@@ -41,8 +41,8 @@ public: // ctors and dtor
     CObjFactoryWdgtLabel( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtLabel() override;
 public: // interface methods of base class CObjFactory
-    QString typeName() const override { return CGraphObjWdgtLabel::TypeName(); }
-    QString namePrefix() const override { return CGraphObjWdgtLabel::NamePrefix(); }
+    QString graphObjTypeName() const override { return CGraphObjWdgtLabel::TypeName(); }
+    QString graphObjNamePrefix() const override { return CGraphObjWdgtLabel::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

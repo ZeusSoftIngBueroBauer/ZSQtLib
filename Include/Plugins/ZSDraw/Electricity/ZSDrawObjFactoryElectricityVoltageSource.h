@@ -43,8 +43,8 @@ public: // ctors and dtor
     CObjFactoryVoltageSource( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryVoltageSource() override;
 public: // interface methods of base class CObjFactory
-    QString typeName() const override { return CGraphObjVoltageSource::TypeName(); }
-    QString namePrefix() const override { return CGraphObjVoltageSource::NamePrefix(); }
+    QString graphObjTypeName() const override { return CGraphObjVoltageSource::TypeName(); }
+    QString graphObjNamePrefix() const override { return CGraphObjVoltageSource::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

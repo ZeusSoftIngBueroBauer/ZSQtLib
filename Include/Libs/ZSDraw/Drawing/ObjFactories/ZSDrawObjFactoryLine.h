@@ -45,8 +45,8 @@ public: // ctors and dtor
     CObjFactoryLine( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryLine() override;
 public: // interface methods of base class CObjFactory
-    QString typeName() const override { return graphObjType2Str(EGraphObjTypeLine); }
-    QString namePrefix() const override { return graphObjType2Str(EGraphObjTypeLine); }
+    QString graphObjTypeName() const override { return graphObjType2Str(EGraphObjTypeLine); }
+    QString graphObjNamePrefix() const override { return graphObjType2Str(EGraphObjTypeLine); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

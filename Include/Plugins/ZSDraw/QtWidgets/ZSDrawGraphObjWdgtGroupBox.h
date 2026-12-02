@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSDraw_GraphObjWdgtGroupBox_h
 
 #include "ZSDrawGraphObjWdgt.h"
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 
 class QGroupBox;
 
@@ -42,6 +43,19 @@ public: // class methods
     static QString ClassName() { return "CGraphObjWdgtGroupBox"; }
     static QString TypeName() { return "GroupBox"; }
     static QString NamePrefix() { return "Grp"; }
+public: // type definitions and constants
+    static CPhysValSize initialSize(ZS::Draw::CDrawingScene* i_pDrawingScene) {
+        CPhysValSize physValSize(*i_pDrawingScene);
+        if (i_pDrawingScene->drawingSize().dimensionUnit() == EScaleDimensionUnit::Pixels) {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(24.0, Units.Length.px));
+        }
+        else {
+            physValSize.setWidth(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+            physValSize.setHeight(ZS::PhysVal::CPhysVal(5.0, Units.Length.mm));
+        }
+        return physValSize;
+    }
 public: // ctors and dtor
     CGraphObjWdgtGroupBox(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtGroupBox();
@@ -54,7 +68,7 @@ public: // class members
          public, so that the test can reset the instance counter to 0. */
     static qint64 s_iInstCount;
 protected: // instance members
-    QGroupBox* m_pGroupBox;
+    QGroupBox* m_pGroupBox = nullptr;
 
 }; // class CGraphObjWdgtGroupBox
 

@@ -106,8 +106,8 @@ protected: // ctor
 public: // dtor
     virtual ~CObjFactory();
 public: // interface methods
-    virtual QString typeName() const = 0;
-    virtual QString namePrefix() const = 0;
+    virtual QString graphObjTypeName() const = 0;
+    virtual QString graphObjNamePrefix() const = 0;
     virtual int getNumberOfCreatedGraphObjects() const = 0;
     virtual CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

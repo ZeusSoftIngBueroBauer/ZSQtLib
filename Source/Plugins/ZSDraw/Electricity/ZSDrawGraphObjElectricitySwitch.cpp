@@ -96,8 +96,8 @@ CGraphObjSwitch::CGraphObjSwitch(
 //------------------------------------------------------------------------------
     CGraphObjElectricity(
         /* pDrawingScene */ i_pDrawingScene,
-        /* strType       */ "Switch",
-        /* strObjName    */ i_strObjName.isEmpty() ? "S" + QString::number(s_iInstCount) : i_strObjName),
+        /* strType       */ TypeName(),
+        /* strObjName    */ i_strObjName.isEmpty() ? NamePrefix() + QString::number(s_iInstCount) : i_strObjName),
     m_state(i_state)
 {
     // Just incremented by the ctor but not decremented by the dtor.

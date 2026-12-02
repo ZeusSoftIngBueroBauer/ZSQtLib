@@ -98,8 +98,8 @@ CGraphObjTransistor::CGraphObjTransistor(
 //------------------------------------------------------------------------------
     CGraphObjElectricity(
         /* pDrawingScene */ i_pDrawingScene,
-        /* strType       */ "Transistor",
-        /* strObjName    */ i_strObjName.isEmpty() ? "T" + QString::number(s_iInstCount) : i_strObjName),
+        /* strType       */ TypeName(),
+        /* strObjName    */ i_strObjName.isEmpty() ? NamePrefix() + QString::number(s_iInstCount) : i_strObjName),
     m_dopingType(i_dopingType)
 {
     // Just incremented by the ctor but not decremented by the dtor.

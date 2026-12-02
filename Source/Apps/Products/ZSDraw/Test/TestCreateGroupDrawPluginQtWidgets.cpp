@@ -165,6 +165,33 @@ void CTest::createTestGroupDrawPluginQtWidgetsCheckBoxes(
     initInstCounts();
     initObjectCoors();
 
+    // CheckBox1
+    //----------
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameQtWidgetsCheckBox1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpPlugin,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameQtWidgetsCheckBox1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosQtWidgetsCheckBox1 = QPointF(200.0, 200.0);
+    m_pPhysValRectQtWidgetsCheckBox1->setSize(CGraphObjWdgtCheckBox::initialSize(m_pDrawingScene));
+    m_pPhysValRectQtWidgetsCheckBox1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsCheckBox1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosQtWidgetsCheckBox1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForPluginQtWidgetCheckBox(
+        strObjName, m_ptPosQtWidgetsCheckBox1, false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -230,6 +257,33 @@ void CTest::createTestGroupDrawPluginQtWidgetsComboBoxes(
     initInstCounts();
     initObjectCoors();
 
+    // ComboBox1
+    //----------
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameQtWidgetsComboBox1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpPlugin,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameQtWidgetsComboBox1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosQtWidgetsComboBox1 = QPointF(200.0, 200.0);
+    m_pPhysValRectQtWidgetsComboBox1->setSize(CGraphObjWdgtComboBox::initialSize(m_pDrawingScene));
+    m_pPhysValRectQtWidgetsComboBox1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsComboBox1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosQtWidgetsComboBox1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForPluginQtWidgetComboBox(
+        strObjName, m_ptPosQtWidgetsComboBox1, false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -295,6 +349,33 @@ void CTest::createTestGroupDrawPluginQtWidgetsGroupBoxes(
     initInstCounts();
     initObjectCoors();
 
+    // GroupBox1
+    //----------
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameQtWidgetsGroupBox1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpPlugin,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameQtWidgetsGroupBox1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosQtWidgetsGroupBox1 = QPointF(200.0, 200.0);
+    m_pPhysValRectQtWidgetsGroupBox1->setSize(CGraphObjWdgtGroupBox::initialSize(m_pDrawingScene));
+    m_pPhysValRectQtWidgetsGroupBox1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsGroupBox1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosQtWidgetsGroupBox1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForPluginQtWidgetGroupBox(
+        strObjName, m_ptPosQtWidgetsGroupBox1, false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -360,6 +441,33 @@ void CTest::createTestGroupDrawPluginQtWidgetsLabels(
     initInstCounts();
     initObjectCoors();
 
+    // Label1
+    //----------
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameQtWidgetsLabel1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpPlugin,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameQtWidgetsLabel1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosQtWidgetsLabel1 = QPointF(200.0, 200.0);
+    m_pPhysValRectQtWidgetsLabel1->setSize(CGraphObjWdgtLabel::initialSize(m_pDrawingScene));
+    m_pPhysValRectQtWidgetsLabel1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsLabel1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosQtWidgetsLabel1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForPluginQtWidgetLabel(
+        strObjName, m_ptPosQtWidgetsLabel1, false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -425,6 +533,33 @@ void CTest::createTestGroupDrawPluginQtWidgetsLineEdits(
     initInstCounts();
     initObjectCoors();
 
+    // LineEdit1
+    //----------
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameQtWidgetsLineEdit1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpPlugin,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameQtWidgetsLineEdit1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosQtWidgetsLineEdit1 = QPointF(200.0, 200.0);
+    m_pPhysValRectQtWidgetsLineEdit1->setSize(CGraphObjWdgtLineEdit::initialSize(m_pDrawingScene));
+    m_pPhysValRectQtWidgetsLineEdit1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsLineEdit1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosQtWidgetsLineEdit1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForPluginQtWidgetLineEdit(
+        strObjName, m_ptPosQtWidgetsLineEdit1, false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }
 
 //------------------------------------------------------------------------------
@@ -490,4 +625,31 @@ void CTest::createTestGroupDrawPluginQtWidgetsPushButtons(
     initInstCounts();
     initObjectCoors();
 
+    // PushButton1
+    //----------
+
+    strObjName = "DrawingScene";
+    strMethod = "dropGraphObj";
+    strMthArgs = c_strGraphObjNameQtWidgetsPushButton1;
+    pTestStep = new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " " + strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* strOperation    */ strObjName + "." + strMethod + "(" + strMthArgs + ")",
+        /* pGrpParent      */ pGrpPlugin,
+        /* szDoTestStepFct */ SLOT(doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep*)));
+    strObjName = c_strGraphObjNameQtWidgetsPushButton1;
+    m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
+    m_ptPosQtWidgetsPushButton1 = QPointF(200.0, 200.0);
+    m_pPhysValRectQtWidgetsPushButton1->setSize(CGraphObjWdgtPushButton::initialSize(m_pDrawingScene));
+    m_pPhysValRectQtWidgetsPushButton1->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosQtWidgetsPushButton1, Units.Length.px));
+    pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
+    pTestStep->setConfigValue("GraphObjType", strGraphObjType);
+    pTestStep->setConfigValue("GraphObjName", strObjName);
+    pTestStep->setConfigValue("P1", m_ptPosQtWidgetsPushButton1);
+    pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
+    strlstExpectedValues.clear();
+    strlstExpectedValues.append(resultValuesForPluginQtWidgetPushButton(
+        strObjName, m_ptPosQtWidgetsPushButton1, false, iResultValuesPrecision));
+    pTestStep->setExpectedValues(strlstExpectedValues);
 }

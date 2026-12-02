@@ -43,8 +43,8 @@ public: // ctors and dtor
     CObjFactoryTransistor( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryTransistor() override;
 public: // interface methods of base class CObjFactory
-    QString typeName() const override { return CGraphObjTransistor::TypeName(); }
-    QString namePrefix() const override { return CGraphObjTransistor::NamePrefix(); }
+    QString graphObjTypeName() const override { return CGraphObjTransistor::TypeName(); }
+    QString graphObjNamePrefix() const override { return CGraphObjTransistor::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

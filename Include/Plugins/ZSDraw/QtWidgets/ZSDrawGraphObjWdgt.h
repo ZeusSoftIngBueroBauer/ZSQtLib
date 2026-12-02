@@ -64,20 +64,20 @@ public: // dtor
     virtual ~CGraphObjWdgt();
 public: // overridables of base class CGraphObj
     virtual int type() const override { return EGraphObjTypeUserDefined; }
-public: // must overridables of base class CGraphObj
-    //virtual void setIsHit( bool i_bHit ) override;
 //public: // must overridables of base class CGraphObj
 //    virtual void setWidth( const ZS::PhysVal::CPhysVal& i_physValWidth ) override;
 //    virtual void setHeight( const ZS::PhysVal::CPhysVal& i_physValHeight ) override;
 //    virtual void setSize( const ZS::PhysVal::CPhysVal& i_physValWidth, const ZS::PhysVal::CPhysVal& i_physValHeight ) override;
 //    virtual void setSize( const CPhysValSize& i_physValSize ) override;
+public: // must overridables of base class CGraphObj
+    QRectF getBoundingRect() const override;
 public: // must overridables of base class QGraphicsItem, overriding implementation of QGraphicsWidget
     virtual QRectF boundingRect() const override;
     virtual void paint( QPainter* i_pPainter, const QStyleOptionGraphicsItem* i_pStyleOption, QWidget* i_pWdgt = nullptr ) override;
 protected: // must overridables of base class CGraphObj
     virtual void showSelectionPoints(TSelectionPointTypes i_selPts = c_uSelectionPointsAll) override;
-protected: // overridables of base class QGraphicsItem, overriding implementation of QGraphicsWidget
-    virtual bool sceneEventFilter( QGraphicsItem* i_pGraphicsItemWatched, QEvent* i_pEv ) override;
+public: // overridables
+    virtual void updateTransformedCoorsOnItemPositionChanged();
 protected: // overridables of base class QGraphicsItem, overriding implementation of QGraphicsProxyWidget
     virtual void hoverEnterEvent( QGraphicsSceneHoverEvent* i_pEv ) override;
     virtual void hoverMoveEvent( QGraphicsSceneHoverEvent* i_pEv ) override;
@@ -90,6 +90,7 @@ protected: // overridables of base class QGraphicsItem, overriding implementatio
 protected: // overridables of base class QGraphicsItem, overriding implementation of QGraphicsProxyWidget
     virtual QVariant itemChange( GraphicsItemChange i_change, const QVariant& i_value ) override;
 protected: // must overridables of base class CGraphObj (method tracing)
+    void QGraphicsItem_prepareGeometryChange() override;
     virtual QRectF boundingRectInternal() const override;
     virtual QRectF getBoundingRectInternal() const override;
 

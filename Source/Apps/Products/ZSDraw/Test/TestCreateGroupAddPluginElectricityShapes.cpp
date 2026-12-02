@@ -213,19 +213,19 @@ void CTest::createTestGroupAddPluginElectricityShapesCapacitors(
         /* szDoTestStepFct */ SLOT(doTestStepAddGraphObj(ZS::Test::CTestStep*)));
     strObjName = c_strGraphObjNameElectricityCapacitor2;
     m_hshGraphObjNameToKeys.insert(strObjName, pIdxTree->buildKeyInTreeStr(strEntryType, strObjName));
-    m_ptPosElectricityCapacitor1 = QPointF(400.0, 200.0);
-    m_pPhysValRectElectricityCapacitor1->setSize(CGraphObjCapacitor::initialSize(m_pDrawingScene));
-    m_pPhysValRectElectricityCapacitor1->setCenter(
-        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityCapacitor1, Units.Length.px));
+    m_ptPosElectricityCapacitor2 = QPointF(400.0, 200.0);
+    m_pPhysValRectElectricityCapacitor2->setSize(CGraphObjCapacitor::initialSize(m_pDrawingScene));
+    m_pPhysValRectElectricityCapacitor2->setCenter(
+        CPhysValPoint(*m_pDrawingScene, m_ptPosElectricityCapacitor2, Units.Length.px));
     pTestStep->setConfigValue("GraphObjFactoryGroup", strFactoryGroupName);
     pTestStep->setConfigValue("GraphObjType", strGraphObjType);
     pTestStep->setConfigValue("GraphObjName", strObjName);
-    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityCapacitor1->toQRectF());
+    pTestStep->setConfigValue("Rect", m_pPhysValRectElectricityCapacitor2->toQRectF());
     pTestStep->setConfigValue("Rect.Unit", strUnit);
     pTestStep->setConfigValue("ResultValuesPrecision", iResultValuesPrecision);
     strlstExpectedValues.clear();
     strlstExpectedValues.append(resultValuesForGroup(
-        strObjName, m_ptPosElectricityCapacitor1, *m_pPhysValRectElectricityCapacitor1,
+        strObjName, m_ptPosElectricityCapacitor2, *m_pPhysValRectElectricityCapacitor2,
         false, iResultValuesPrecision));
     pTestStep->setExpectedValues(strlstExpectedValues);
 }

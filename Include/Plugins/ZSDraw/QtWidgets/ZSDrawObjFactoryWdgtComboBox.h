@@ -41,8 +41,8 @@ public: // ctors and dtor
     CObjFactoryWdgtComboBox( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtComboBox() override;
 public: // interface methods of base class CObjFactory
-    QString typeName() const override { return CGraphObjWdgtComboBox::TypeName(); }
-    QString namePrefix() const override { return CGraphObjWdgtComboBox::NamePrefix(); }
+    QString graphObjTypeName() const override { return CGraphObjWdgtComboBox::TypeName(); }
+    QString graphObjNamePrefix() const override { return CGraphObjWdgtComboBox::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

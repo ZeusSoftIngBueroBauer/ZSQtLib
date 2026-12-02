@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrCode.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysIdxTree.h"
@@ -39,14 +40,8 @@ may result in using the software modules.
 
 #include <QtGui/QBitmap>
 #include <QtGui/QPainter>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsSceneEvent>
-#include <QtGui/QStyleOption>
-#else
 #include <QtWidgets/QGraphicsSceneEvent>
 #include <QtWidgets/QStyleOption>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -105,44 +100,19 @@ public: // must overridables of base class CGraphObj
 ==============================================================================*/
 
 ////------------------------------------------------------------------------------
-//void CGraphObjWdgt::setIsHit( bool i_bHit )
-////------------------------------------------------------------------------------
-//{
-//    if( m_bIsHit != i_bHit )
-//    {
-//        m_bIsHit = i_bHit;
-//
-//        if( i_bHit )
-//        {
-//            showSelectionPoints(ESelectionPointsBoundingRectCorner|ESelectionPointsBoundingRectLineCenter);
-//        }
-//        else if( !isSelected() )
-//        {
-//            hideSelectionPoints();
-//        }
-//        update();
-//    }
-//
-//} // setIsHit
-
-/*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-////------------------------------------------------------------------------------
 //void CGraphObjWdgt::setWidth( const CPhysVal& i_physValWidth )
 ////------------------------------------------------------------------------------
 //{
 //    setSize( i_physValWidth, getHeight(i_physValWidth.unit()) );
 //}
-//
+
 ////------------------------------------------------------------------------------
 //void CGraphObjWdgt::setHeight( const CPhysVal& i_physValHeight )
 ////------------------------------------------------------------------------------
 //{
 //    setSize( getWidth(i_physValHeight.unit()), i_physValHeight );
 //}
-//
+
 ////------------------------------------------------------------------------------
 //void CGraphObjWdgt::setSize( const CPhysVal& i_physValWidth, const CPhysVal& i_physValHeight )
 ////------------------------------------------------------------------------------
@@ -195,15 +165,35 @@ public: // must overridables of base class CGraphObj
 //        //updateSelectionPointsOfBoundingRect(m_rctCurr);
 //    }
 //#endif
-//
 //} // setSize
-//
+
 ////------------------------------------------------------------------------------
 //void CGraphObjWdgt::setSize( const CPhysValSize& i_physValSize )
 ////------------------------------------------------------------------------------
 //{
 //    setSize( i_physValSize.width(), i_physValSize.height() );
 //}
+
+//------------------------------------------------------------------------------
+/*! @brief Reimplements the virtual method of base class CGraphObj.
+*/
+QRectF CGraphObjWdgt::getBoundingRect() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjBoundingRect,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "getBoundingRect",
+        /* strAddInfo   */ "");
+    QRectF rctBounding = getBoundingRectInternal();
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        const QGraphicsItem* pGraphicsItemThis = dynamic_cast<const QGraphicsItem*>(this);
+        QRectF rctBoundingSceneCoors = pGraphicsItemThis->mapToScene(rctBounding).boundingRect();
+        mthTracer.setMethodReturn("Item {" + qRect2Str(rctBounding) + "}, Scene {" + qRect2Str(rctBoundingSceneCoors) + "}");
+    }
+    return rctBounding;
+}
 
 /*==============================================================================
 public: // overridables of base class QGraphicsProxyWidget
@@ -223,53 +213,51 @@ void CGraphObjWdgt::paint(
     QWidget* i_pWdgt )
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjPaint, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ZValue: " + QString::number(zValue());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjPaint,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "paint",
+        /* strAddInfo   */ strMthInArgs);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceDrawSettings(mthTracer, EMethodDir::Enter);
+        traceGraphObjStates(mthTracer, EMethodDir::Enter);
+        if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::DebugDetailed)) {
+            tracePositionInfo(mthTracer, EMethodDir::Enter);
+        }
+    }
+
     QGraphicsProxyWidget::paint(i_pPainter,i_pStyleOption,i_pWdgt);
 
     i_pPainter->save();
 
-    if( m_pDrawingScene->getMode() == EMode::Edit && isSelected() )
-    {
-        QPen pn;
-
-        pn.setStyle(Qt::DotLine);
-        pn.setColor(Qt::blue);
-
-        i_pPainter->setPen(pn);
-        i_pPainter->drawRect( QGraphicsProxyWidget::boundingRect() );
-
-        if( m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::TopCenter)] != nullptr && m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::RotateTop)] != nullptr )
-        {
-            CGraphObjSelectionPoint* pGraphObjSelPtRct = m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::TopCenter)];
-            CGraphObjSelectionPoint* pGraphObjSelPtRot = m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::RotateTop)];
-
-            QPointF ptRct = QPointF( pGraphObjSelPtRct->scenePos().x(), pGraphObjSelPtRct->scenePos().y() );
-            QPointF ptRot = QPointF( pGraphObjSelPtRot->scenePos().x(), pGraphObjSelPtRot->scenePos().y() );
-
-            QPointF ptRctM = mapFromScene(ptRct);
-            QPointF ptRotM = mapFromScene(ptRot);
-
-            i_pPainter->drawLine( ptRctM, ptRotM );
+    QPen pn;
+    QBrush brush;
+    QRectF rctBounding = getBoundingRect();
+    if ((m_pDrawingScene->getMode() == EMode::Edit) && (m_bIsHighlighted || isSelected())) {
+        if (isSelected()) {
+            pn.setColor(s_selectionColor);
+            pn.setWidth(3 + m_drawSettings.penWidth());
         }
-
-        if( m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::BottomCenter)] != nullptr && m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::RotateBottom)] != nullptr )
-        {
-            CGraphObjSelectionPoint* pGraphObjSelPtRct = m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::BottomCenter)];
-            CGraphObjSelectionPoint* pGraphObjSelPtRot = m_arpSelPtsBoundingRect[static_cast<int>(ESelectionPoint::RotateBottom)];
-
-            QPointF ptRct = QPointF( pGraphObjSelPtRct->scenePos().x(), pGraphObjSelPtRct->scenePos().y() );
-            QPointF ptRot = QPointF( pGraphObjSelPtRot->scenePos().x(), pGraphObjSelPtRot->scenePos().y() );
-
-            QPointF ptRctM = mapFromScene(ptRct);
-            QPointF ptRotM = mapFromScene(ptRot);
-
-            i_pPainter->drawLine( ptRctM, ptRotM );
+        else {
+            pn.setColor(s_highlightColor);
+            pn.setWidth(3 + m_drawSettings.penWidth());
         }
-
-    } // if( isSelected() )
-
+        pn.setStyle(Qt::SolidLine);
+        QPainterPath outline;
+        outline.moveTo(rctBounding.topLeft());
+        outline.lineTo(rctBounding.topRight());
+        outline.lineTo(rctBounding.bottomRight());
+        outline.lineTo(rctBounding.bottomLeft());
+        outline.lineTo(rctBounding.topLeft());
+        i_pPainter->strokePath(outline, pn);
+    }
     i_pPainter->restore();
-
-} // paint
+}
 
 /*==============================================================================
 protected: // must overridables of base class CGraphObj
@@ -279,170 +267,41 @@ protected: // must overridables of base class CGraphObj
 void CGraphObjWdgt::showSelectionPoints(TSelectionPointTypes i_selPts)
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "{" + selectionPointTypes2Str(i_selPts) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "showSelectionPoints",
+        /* strAddInfo   */ strMthInArgs);
+
     if (parentItem() == nullptr) {
         QRectF rct = QGraphicsProxyWidget::boundingRect();
-        showSelectionPointsOfBoundingRect(rct,i_selPts);
+        showSelectionPointsOfBoundingRect(getBoundingRect());
     }
 }
 
 /*==============================================================================
-protected: // overridables of base class QGraphicsItem
+public: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-bool CGraphObjWdgt::sceneEventFilter( QGraphicsItem* i_pGraphicsItemWatched, QEvent* i_pEv )
+void CGraphObjWdgt::updateTransformedCoorsOnItemPositionChanged()
 //------------------------------------------------------------------------------
 {
-    //--------------------------------------------------------------------
-    // Mouse events of selection points will be "watched" to forward those
-    // events to this item in order to resize and rotate this item.
-    //--------------------------------------------------------------------
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::updateTransformedCoorsOnItemPositionChanged",
+        /* strAddInfo   */ "");
+    traceThisPositionInfo(mthTracer, EMethodDir::Enter);
 
-    CGraphObjSelectionPoint* pGraphObjSelPtWatched = dynamic_cast<CGraphObjSelectionPoint*>(i_pGraphicsItemWatched);
-
-    if( pGraphObjSelPtWatched == nullptr )
-    {
-        throw ZS::System::CException( __FILE__, __LINE__, EResultArgOutOfRange, "pGraphObjSelPtWatched == nullptr" );
-    }
-
-    bool bEventHandled = false;
-
-    switch( i_pEv->type() )
-    {
-        case QEvent::GraphicsSceneMouseMove:
-        {
-            QGraphicsSceneMouseEvent* pEv = dynamic_cast<QGraphicsSceneMouseEvent*>(i_pEv);
-            if( pEv != nullptr )
-            {
-                QPointF ptEvPos;
-                for( int i = 0x1; i <= 0x10; i <<= 1 )
-                {
-                    Qt::MouseButton button = Qt::MouseButton(i);
-                    ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->buttonDownPos(button) );
-                    pEv->setButtonDownPos( button, ptEvPos );
-                }
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->pos() );
-                pEv->setPos(ptEvPos);
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->lastPos() );
-                pEv->setLastPos(ptEvPos);
-                mouseMoveEvent(pEv);
-                bEventHandled = true;
-            }
-            break;
-        }
-        case QEvent::GraphicsSceneMousePress:
-        {
-            QGraphicsSceneMouseEvent* pEv = dynamic_cast<QGraphicsSceneMouseEvent*>(i_pEv);
-            if( pEv != nullptr )
-            {
-                QPointF ptEvPos;
-                for( int i = 0x1; i <= 0x10; i <<= 1 )
-                {
-                    Qt::MouseButton button = Qt::MouseButton(i);
-                    ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->buttonDownPos(button) );
-                    pEv->setButtonDownPos( button, ptEvPos );
-                }
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->pos() );
-                pEv->setPos(ptEvPos);
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->lastPos() );
-                pEv->setLastPos(ptEvPos);
-                mousePressEvent(pEv);
-                bEventHandled = true;
-            }
-            break;
-        }
-        case QEvent::GraphicsSceneMouseRelease:
-        {
-            QGraphicsSceneMouseEvent* pEv = dynamic_cast<QGraphicsSceneMouseEvent*>(i_pEv);
-            if( pEv != nullptr )
-            {
-                QPointF ptEvPos;
-                for( int i = 0x1; i <= 0x10; i <<= 1 )
-                {
-                    Qt::MouseButton button = Qt::MouseButton(i);
-                    ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->buttonDownPos(button) );
-                    pEv->setButtonDownPos( button, ptEvPos );
-                }
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->pos() );
-                pEv->setPos(ptEvPos);
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->lastPos() );
-                pEv->setLastPos(ptEvPos);
-                mouseReleaseEvent(pEv);
-                bEventHandled = true;
-            }
-            break;
-        }
-        case QEvent::GraphicsSceneMouseDoubleClick:
-        {
-            QGraphicsSceneMouseEvent* pEv = dynamic_cast<QGraphicsSceneMouseEvent*>(i_pEv);
-            if( pEv != nullptr )
-            {
-                QPointF ptEvPos;
-                for( int i = 0x1; i <= 0x10; i <<= 1 )
-                {
-                    Qt::MouseButton button = Qt::MouseButton(i);
-                    ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->buttonDownPos(button) );
-                    pEv->setButtonDownPos( button, ptEvPos );
-                }
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->pos() );
-                pEv->setPos(ptEvPos);
-                ptEvPos = mapFromItem( pGraphObjSelPtWatched, pEv->lastPos() );
-                pEv->setLastPos(ptEvPos);
-                mouseDoubleClickEvent(pEv);
-                bEventHandled = true;
-            }
-            break;
-        }
-        case QEvent::GraphicsSceneContextMenu:
-        {
-            break;
-        }
-        //case QEvent::GraphicsSceneHoverEnter:
-        //{
-        //    QGraphicsSceneHoverEvent* pEv = dynamic_cast<QGraphicsSceneHoverEvent*>(i_pEv);
-        //    if( pEv != nullptr )
-        //    {
-        //        hoverEnterEvent(pEv);
-        //        bEventHandled = true;
-        //    }
-        //    break;
-        //}
-        //case QEvent::GraphicsSceneHoverMove:
-        //{
-        //    QGraphicsSceneHoverEvent* pEv = dynamic_cast<QGraphicsSceneHoverEvent*>(i_pEv);
-        //    if( pEv != nullptr )
-        //    {
-        //        hoverMoveEvent(pEv);
-        //        bEventHandled = true;
-        //    }
-        //    break;
-        //}
-        //case QEvent::GraphicsSceneHoverLeave:
-        //{
-        //    QGraphicsSceneHoverEvent* pEv = dynamic_cast<QGraphicsSceneHoverEvent*>(i_pEv);
-        //    if( pEv != nullptr )
-        //    {
-        //        hoverLeaveEvent(pEv);
-        //        bEventHandled = true;
-        //    }
-        //    break;
-        //}
-        case QEvent::GraphicsSceneHelp:
-        case QEvent::GraphicsSceneDragEnter:
-        case QEvent::GraphicsSceneDragMove:
-        case QEvent::GraphicsSceneDragLeave:
-        case QEvent::GraphicsSceneDrop:
-        case QEvent::GraphicsSceneWheel:
-        default:
-        {
-            break;
-        }
-
-    } // switch( i_pEv->type() )
-
-    return bEventHandled;
-
-} // sceneEventFilter
+    traceThisPositionInfo(mthTracer, EMethodDir::Leave);
+}
 
 /*==============================================================================
 protected: // overridables of base class QGraphicsItem
@@ -452,78 +311,76 @@ protected: // overridables of base class QGraphicsItem
 void CGraphObjWdgt::hoverEnterEvent( QGraphicsSceneHoverEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
-    //CEnumMode     modeDrawing     = m_pDrawingScene->getMode();
-    //CEnumEditTool editToolDrawing = m_pDrawingScene->getEditTool();
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjHoverEnterLeaveEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneHoverEvent2Str(i_pEv) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjHoverEnterLeaveEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "hoverEnterEvent",
+        /* strAddInfo   */ strMthInArgs);
 
-    //if( modeDrawing == EMode::Edit )
-    //{
-    //    if( editToolDrawing == EEditTool::Select )
-    //    {
-    //        QPointF ptItemPos = mapFromScene(i_pEv->scenePos());
-
-    //        SGraphObjHitInfo hitInfo;
-
-    //        bool bIsHit = isHit(ptItemPos,&hitInfo);
-
-    //        if( bIsHit )
-    //        {
-    //            setCursor(hitInfo.m_cursor);
-    //        }
-    //    }
-    //}
-    //else
-    {
+    // Ignore hover events if any object should be or is currently being created.
+    if (m_pDrawingScene->getCurrentDrawingTool() == nullptr) {
+        QGraphicsItem_setCursor(Qt::SizeAllCursor);
+    }
+    else {
         QGraphicsProxyWidget::hoverEnterEvent(i_pEv);
     }
 
-} // hoverEnterEvent
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodOutArgs("Ev {Accepted: " + bool2Str(i_pEv->isAccepted()) + "}");
+    }
+}
 
 //------------------------------------------------------------------------------
 void CGraphObjWdgt::hoverMoveEvent( QGraphicsSceneHoverEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
-    //CEnumMode     modeDrawing     = m_pDrawingScene->getMode();
-    //CEnumEditTool editToolDrawing = m_pDrawingScene->getEditTool();
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjHoverMoveEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneHoverEvent2Str(i_pEv) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjHoverMoveEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "hoverMoveEvent",
+        /* strAddInfo   */ strMthInArgs);
 
-    //if( modeDrawing == EMode::Edit )
-    //{
-    //    if( editToolDrawing == EEditTool::Select )
-    //    {
-    //        QPointF ptItemPos = mapFromScene(i_pEv->scenePos());
-
-    //        SGraphObjHitInfo hitInfo;
-
-    //        bool bIsHit = isHit(ptItemPos,&hitInfo);
-
-    //        if( bIsHit )
-    //        {
-    //            setCursor(hitInfo.m_cursor);
-    //        }
-    //    }
-    //}
-    //else
-    {
+    // Ignore hover events if any object should be or is currently being created.
+    if (m_pDrawingScene->getCurrentDrawingTool() == nullptr) {
+        QGraphicsItem_setCursor(Qt::SizeAllCursor);
+    }
+    else {
         QGraphicsProxyWidget::hoverMoveEvent(i_pEv);
     }
 
-} // hoverMoveEvent
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodOutArgs("Ev {Accepted: " + bool2Str(i_pEv->isAccepted()) + "}");
+    }
+}
 
 //------------------------------------------------------------------------------
 void CGraphObjWdgt::hoverLeaveEvent( QGraphicsSceneHoverEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
-    CEnumMode modeDrawing = m_pDrawingScene->getMode();
-
-    if( modeDrawing == EMode::Edit )
-    {
-        unsetCursor();
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjHoverEnterLeaveEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneHoverEvent2Str(i_pEv) + "}";
     }
-    else
-    {
-        QGraphicsProxyWidget::hoverLeaveEvent(i_pEv);
-    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjHoverEnterLeaveEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "hoverLeaveEvent",
+        /* strAddInfo   */ strMthInArgs);
 
-} // hoverLeaveEvent
+    //QGraphicsItem_unsetCursor();
+    QGraphicsProxyWidget::hoverLeaveEvent(i_pEv);
+}
 
 /*==============================================================================
 protected: // overridables of base class QGraphicsItem
@@ -533,6 +390,20 @@ protected: // overridables of base class QGraphicsItem
 void CGraphObjWdgt::mousePressEvent( QGraphicsSceneMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjMouseClickEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneMouseEvent2Str(i_pEv) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjMouseClickEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "mousePressEvent",
+        /* strAddInfo   */ strMthInArgs);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Enter);
+        traceGraphObjStates(mthTracer, EMethodDir::Enter);
+    }
 //    CEnumMode     modeDrawing     = m_pDrawingScene->getMode();
 //    CEnumEditTool editToolDrawing = m_pDrawingScene->getEditTool();
 //
@@ -595,12 +466,34 @@ void CGraphObjWdgt::mousePressEvent( QGraphicsSceneMouseEvent* i_pEv )
         QGraphicsProxyWidget::mousePressEvent(i_pEv);
     }
 
-} // mousePressEvent
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Leave);
+        traceGraphObjStates(mthTracer, EMethodDir::Leave);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodOutArgs("Ev {Accepted: " + bool2Str(i_pEv->isAccepted()) + "}");
+    }
+}
 
 //------------------------------------------------------------------------------
 void CGraphObjWdgt::mouseMoveEvent( QGraphicsSceneMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjMouseMoveEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneMouseEvent2Str(i_pEv) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjMouseMoveEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "mouseMoveEvent",
+        /* strAddInfo   */ strMthInArgs);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Enter);
+        traceGraphObjStates(mthTracer, EMethodDir::Enter);
+    }
+
 //    if( m_pDrawingScene->getMode() == EMode::Edit )
 //    {
 //        if( m_editMode == EEditMode::Creating )
@@ -680,12 +573,34 @@ void CGraphObjWdgt::mouseMoveEvent( QGraphicsSceneMouseEvent* i_pEv )
         QGraphicsProxyWidget::mouseMoveEvent(i_pEv);
     }
 
-} // mouseMoveEvent
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Leave);
+        traceGraphObjStates(mthTracer, EMethodDir::Leave);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodOutArgs("Ev {Accepted: " + bool2Str(i_pEv->isAccepted()) + "}");
+    }
+}
 
 //------------------------------------------------------------------------------
 void CGraphObjWdgt::mouseReleaseEvent( QGraphicsSceneMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjMouseClickEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneMouseEvent2Str(i_pEv) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjMouseClickEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "mouseReleaseEvent",
+        /* strAddInfo   */ strMthInArgs);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Enter);
+        traceGraphObjStates(mthTracer, EMethodDir::Enter);
+    }
+
     //if( m_pDrawingScene->getMode() == EMode::Edit )
     //{
     //    //EEditMode editModePrev = m_editMode;
@@ -719,12 +634,34 @@ void CGraphObjWdgt::mouseReleaseEvent( QGraphicsSceneMouseEvent* i_pEv )
         QGraphicsProxyWidget::mouseReleaseEvent(i_pEv);
     }
 
-} // mouseReleaseEvent
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Leave);
+        traceGraphObjStates(mthTracer, EMethodDir::Leave);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodOutArgs("Ev {Accepted: " + bool2Str(i_pEv->isAccepted()) + "}");
+    }
+}
 
 //------------------------------------------------------------------------------
 void CGraphObjWdgt::mouseDoubleClickEvent( QGraphicsSceneMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjMouseClickEvents, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Ev {" + qGraphicsSceneMouseEvent2Str(i_pEv) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjMouseClickEvents,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "mouseDoubleClickEvent",
+        /* strAddInfo   */ strMthInArgs);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Enter);
+        traceGraphObjStates(mthTracer, EMethodDir::Enter);
+    }
+
     // When doubleclicking an item, the item will first receive a mouse
     // press event, followed by a release event (i.e., a click), then a
     // doubleclick event, and finally a release event.
@@ -744,7 +681,14 @@ void CGraphObjWdgt::mouseDoubleClickEvent( QGraphicsSceneMouseEvent* i_pEv )
         QGraphicsProxyWidget::mouseDoubleClickEvent(i_pEv);
     }
 
-} // mouseDoubleClickEvent
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Leave);
+        traceGraphObjStates(mthTracer, EMethodDir::Leave);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodOutArgs("Ev {Accepted: " + bool2Str(i_pEv->isAccepted()) + "}");
+    }
+}
 
 /*==============================================================================
 protected: // overridables of base class QGraphicsItem
@@ -754,69 +698,128 @@ protected: // overridables of base class QGraphicsItem
 QVariant CGraphObjWdgt::itemChange( GraphicsItemChange i_change, const QVariant& i_value )
 //------------------------------------------------------------------------------
 {
+    if (m_bDtorInProgress) {
+        return i_value;
+    }
+    if (m_iItemChangeBlockedCounter > 0) {
+        return i_value;
+    }
+
+    CTrcAdminObj* pTrcAdminObj = selectTraceAdminObj(i_change);
+    QString strMthInArgs;
+    if (areMethodCallsActive(pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = qGraphicsItemChange2Str(i_change, i_value);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "itemChange",
+        /* strAddInfo   */ strMthInArgs);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Enter, "Common");
+        traceGraphObjStates(mthTracer, EMethodDir::Enter);
+    }
+
+    CGraphObj* pGraphObjThis = dynamic_cast<CGraphObj*>(this);
+    QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
+
     QVariant valChanged = i_value;
 
+    bool bGeometryChanged = false;
+    bool bSelectedChanged = false;
     bool bZValueChanged = false;
     bool bTreeEntryChanged = false;
+    bool bTracePositionInfo = false;
 
     if (i_change == ItemSceneHasChanged) {
         // The item may have been removed from the scene.
         if (scene() != nullptr) {
+            if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+                bTracePositionInfo = true;
+                tracePositionInfo(mthTracer, EMethodDir::Enter);
+            }
+            bGeometryChanged = true;
+            bTreeEntryChanged = true;
         }
     }
+    else if (i_change == ItemParentHasChanged) {
+        if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            bTracePositionInfo = true;
+            tracePositionInfo(mthTracer, EMethodDir::Enter);
+        }
+        if (m_iItemChangeUpdatePhysValCoorsBlockedCounter == 0) {
+        }
+        bTreeEntryChanged = true;
+    }
+    else if (i_change == ItemPositionChange) {
+        if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            QString strRuntimeInfo = "Current Pos {" + qPoint2Str(pGraphicsItemThis->pos()) + "}" +
+                ", ScenePos {" + qPoint2Str(pGraphicsItemThis->scenePos()) + "}";
+            mthTracer.trace(strRuntimeInfo, ELogDetailLevel::None, ELogDetailLevel::None);
+        }
+    }
+    else if (i_change == ItemPositionHasChanged) {
+        if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            bTracePositionInfo = true;
+            tracePositionInfo(mthTracer, EMethodDir::Enter);
+        }
+        if (m_iItemChangeUpdatePhysValCoorsBlockedCounter == 0) {
+            // Update the object shape point in parent coordinates kept in the unit of the drawing scene.
+            // For groups the original coordinates are only updated when adding the group to
+            // or removing the group from another group.
+            updateTransformedCoorsOnItemPositionChanged();
+            bGeometryChanged = true;
+        }
+        bTreeEntryChanged = true;
+    }
+    else if ((i_change == ItemRotationChange) || (i_change == ItemTransformChange)) {
+        if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            QString strRuntimeInfo = "Current Transform {Scale: " + QString::number(pGraphicsItemThis->scale()) +
+                ", Rotation: " + QString::number(pGraphicsItemThis->rotation()) + QString(Math::c_chSymbolDegree) +
+                ", Origin {" + qPoint2Str(pGraphicsItemThis->transformOriginPoint()) + "}" +
+                ", Matrix {" + qTransformation2StrList(pGraphicsItemThis->transform()).join(", ") + "}}";
+            mthTracer.trace(strRuntimeInfo, ELogDetailLevel::None, ELogDetailLevel::None);
+        }
+    }
+    else if ((i_change == ItemRotationHasChanged) || (i_change == ItemTransformHasChanged)) {
+        if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            bTracePositionInfo = true;
+            tracePositionInfo(mthTracer, EMethodDir::Enter);
+        }
+        bGeometryChanged = true;
+        bTreeEntryChanged = true;
+    }
     else if (i_change == ItemSelectedHasChanged) {
+        QGraphicsItem_prepareGeometryChange();
         if (m_pDrawingScene->getMode() == EMode::Edit && isSelected()) {
             bringToFront();
-            //if (m_editMode == EEditMode::Creating) {
-            //    showSelectionPoints(
-            //        ESelectionPointsBoundingRectCorner|ESelectionPointsBoundingRectLineCenter|ESelectionPointsPolygonShapePoints);
-            //}
-            //else {
-            //    showSelectionPoints();
-            //}
+            if (m_editMode == EEditMode::CreatingByMouseEvents || m_editMode == EEditMode::ModifyingPolygonPoints) {
+                showSelectionPoints(c_uSelectionPointsPolygonPoints);
+                hideSelectionPoints(c_uSelectionPointsBoundingRectAll);
+            }
+            else if (m_editMode == EEditMode::ModifyingBoundingRect) {
+                hideSelectionPoints(c_uSelectionPointsPolygonPoints);
+                showSelectionPoints(c_uSelectionPointsBoundingRectAll);
+            }
+            else /*if (m_editMode == EEditMode::None)*/ {
+                hideSelectionPoints();
+            }
             // Not necessary as item has been brought to front and "showSelectionPoints"
             // sets zValue of selection points above item.
             //bringSelectionPointsToFront();
-            setAcceptedMouseButtons(Qt::LeftButton|Qt::RightButton|Qt::MiddleButton|Qt::XButton1|Qt::XButton2);
         }
         else {
-            setAcceptedMouseButtons(Qt::NoButton);
+            setEditMode(EEditMode::None);
             hideSelectionPoints();
             resetStackingOrderValueToOriginalValue(); // restore ZValue as before selecting the object
-            //m_editMode = EEditMode::None;
-            //m_editResizeMode = EEditResizeMode::None;
         }
-        //updateEditInfo();
-        //updateToolTip();
+        bSelectedChanged = true;
         bTreeEntryChanged = true;
     }
-    else if (i_change == ItemTransformHasChanged) {
-        for (CEnumSelectionPoint selPt = 0; selPt < CEnumSelectionPoint::count(); selPt++) {
-            CGraphObjSelectionPoint* pGraphObjSelPt = m_arpSelPtsBoundingRect[selPt.enumeratorAsInt()];
-            if (pGraphObjSelPt != nullptr) {
-                QPointF ptSel = getPositionOfSelectionPointInSceneCoors(
-                    ESelectionPointType::BoundingRectangle, selPt.enumerator());
-                pGraphObjSelPt->setPos(ptSel);
-            }
-        }
-        //updateEditInfo();
-        //updateToolTip();
-    }
-
-    else // if( i_change == ItemMatrixChange
-         //  || i_change == ItemPositionHasChanged
-         //  || i_change == ItemParentHasChanged
-         //  || i_change == ItemSceneHasChanged
-         //  || i_change == ItemScenePositionHasChanged
-         //  || i_change == ItemRotationHasChanged
-         //  || i_change == ItemScaleHasChanged
-         //  || i_change == ItemTransformOriginPointHasChanged )
-    {
-        if (i_change == ItemZValueHasChanged) {
-            bZValueChanged = true;
-        }
-        //updateEditInfo();
-        //updateToolTip();
+    else if (i_change == ItemZValueHasChanged) {
+        bZValueChanged = true;
+        bTreeEntryChanged = true;
     }
 
     if (bZValueChanged) {
@@ -828,37 +831,72 @@ QVariant CGraphObjWdgt::itemChange( GraphicsItemChange i_change, const QVariant&
 
     valChanged = QGraphicsItem::itemChange(i_change,i_value);
 
-    return valChanged;
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceGraphicsItemStates(mthTracer, EMethodDir::Leave, "Common");
+        traceGraphObjStates(mthTracer, EMethodDir::Leave);
+        if (bTracePositionInfo) {
+            tracePositionInfo(mthTracer, EMethodDir::Leave);
+        }
+    }
 
-} // itemChange
+    if (bGeometryChanged) {
+        emit_geometryOnSceneChanged();
+    }
+    if (bSelectedChanged) {
+        emit_selectedChanged(isSelected());
+    }
+    if (bZValueChanged) {
+        emit_zValueChanged(zValue());
+    }
+    if (bTreeEntryChanged && m_pTree != nullptr) {
+        m_pTree->onTreeEntryChanged(this);
+    }
+
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        QString strMthRet = qGraphicsItemChange2Str(i_change, valChanged, false);
+        mthTracer.setMethodReturn(strMthRet);
+    }
+    return valChanged;
+}
 
 /*==============================================================================
 protected: // must overridables of base class CGraphObj (method tracing)
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Internal method reimplementing the prepareGeometryChange method of
+           graphics item to trace the method call.
+
+    As the prepareGeometryChange method is a protected method of QGraphicsItem
+    this method must be reimplemented by the derived classes.
+*/
+void CGraphObjWdgt::QGraphicsItem_prepareGeometryChange()
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "QGraphicsItem_prepareGeometryChange",
+        /* strAddInfo   */ "");
+
+    prepareGeometryChange();
+}
+
+//------------------------------------------------------------------------------
 QRectF CGraphObjWdgt::boundingRectInternal() const
 //------------------------------------------------------------------------------
 {
-    QRectF rctBounding = QGraphicsProxyWidget::boundingRect();
-
-    CGraphObjSelectionPoint* pGraphObjSelPt;
-    QRectF                   rctSelPt;
-    QPolygonF                plgSelPt;
-    CEnumSelectionPoint      selPt;
-
-    for (selPt = 0; selPt < CEnumSelectionPoint::count(); selPt++)
-    {
-        pGraphObjSelPt = m_arpSelPtsBoundingRect[selPt.enumeratorAsInt()];
-
-        if (pGraphObjSelPt != nullptr)
-        {
-            rctSelPt = pGraphObjSelPt->boundingRect();
-            plgSelPt = mapFromItem(pGraphObjSelPt, rctSelPt);
-            rctBounding |= plgSelPt.boundingRect();
-        }
+    QRectF rctBounding = getBoundingRectInternal();
+    int iPenWidth = m_drawSettings.penWidth();
+    if ((m_pDrawingScene->getMode() == EMode::Edit) && (m_bIsHighlighted || isSelected())) {
+        iPenWidth += 3; // see paint method
     }
-
+    rctBounding = QRectF(
+        rctBounding.left() - static_cast<double>(iPenWidth) / 2.0,
+        rctBounding.top() - static_cast<double>(iPenWidth) / 2.0,
+        rctBounding.width() + static_cast<double>(iPenWidth),
+        rctBounding.height() + static_cast<double>(iPenWidth));
     return rctBounding;
 }
 
@@ -866,5 +904,6 @@ QRectF CGraphObjWdgt::boundingRectInternal() const
 QRectF CGraphObjWdgt::getBoundingRectInternal() const
 //------------------------------------------------------------------------------
 {
-    return boundingRectInternal();
+    QRectF rctBounding = QGraphicsProxyWidget::boundingRect();
+    return rctBounding;
 }

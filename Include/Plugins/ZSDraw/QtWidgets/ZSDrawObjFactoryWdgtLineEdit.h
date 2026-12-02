@@ -42,8 +42,8 @@ public: // ctors and dtor
     CObjFactoryWdgtLineEdit( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryWdgtLineEdit() override;
 public: // interface methods of base class CObjFactory
-    QString typeName() const override { return CGraphObjWdgtLineEdit::TypeName(); }
-    QString namePrefix() const override { return CGraphObjWdgtLineEdit::NamePrefix(); }
+    QString graphObjTypeName() const override { return CGraphObjWdgtLineEdit::TypeName(); }
+    QString graphObjNamePrefix() const override { return CGraphObjWdgtLineEdit::NamePrefix(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,
