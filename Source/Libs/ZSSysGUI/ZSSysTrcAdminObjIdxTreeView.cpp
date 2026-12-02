@@ -947,9 +947,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsMethodNameFilter
                         CDlgTrcAdminObjEditFilterExpressions::GetInstance("TrcAdminObjEditFilterDialog");
                     if (pDlg == nullptr) {
                         QString strDlgTitle = ZS::System::GUI::getMainWindowTitle() + ": Edit Filter Expressions";
-                        pDlg = CDlgTrcAdminObjEditFilterExpressions::file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
-file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
-CreateInstance(
+                        pDlg = CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
                             /* strDlgTitle */ strDlgTitle,
                             /* strObjName  */ "TrcAdminObjEditFilterDialog",
                             /* pIdxTree    */ pIdxTree,

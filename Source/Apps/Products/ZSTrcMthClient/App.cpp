@@ -279,7 +279,6 @@ CApplication::~CApplication()
     catch (...) {
     }
     try {
-    try {
         delete m_pTrcClient;
     }
     catch (...) {

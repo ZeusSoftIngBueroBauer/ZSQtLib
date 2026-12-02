@@ -156,7 +156,6 @@ CTrcAdminObj* CIdxTreeTrcAdminObjs::getTraceAdminObj(
 {
     QString strAddTrcInfo;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strAddTrcInfo  = "NameSpace: " + i_strNameSpace +
             ", ClassName: " + i_strClassName +
             ", ObjName: " + i_strObjName +
@@ -889,9 +888,7 @@ void CIdxTreeTrcAdminObjs::setTraceDataFilter(
         else if (pTreeEntry->isLeave()) {
             CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
             if (pTrcAdminObj != nullptr) {
-                pTrcAdminObj->setTraceDataFilter(i_strFiltfile:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
-file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
-er);
+                pTrcAdminObj->setTraceDataFilter(i_strFilter);
             }
         }
     }

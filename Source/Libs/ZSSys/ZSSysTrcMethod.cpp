@@ -544,8 +544,6 @@ bool CMethodTracer::isRuntimeInfoActive(
     }
     return bActive;
 }
-file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
-file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
 
 //------------------------------------------------------------------------------
 /*! Returns whether tracing is active for the given filter detail level.

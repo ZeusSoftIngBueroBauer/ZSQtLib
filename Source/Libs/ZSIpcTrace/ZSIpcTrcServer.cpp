@@ -1472,9 +1472,7 @@ void CIpcTrcServer::traceMethodLeave(
             /* dt            */ QDateTime::currentDateTime(),
             /* fSysTimeInSec */ Time::getProcTimeInSec(),
             /* mthDir        */ EMethodDir::Leave,
-            /file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsWdgt.cpp
-file:///C:/Projekte/ZeusSoft/ZSQtLib/physval-and-draw/Source/Libs/ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.cpp
-* pTrcAdminObj  */ i_pTrcAdminObj,
+            /* pTrcAdminObj  */ i_pTrcAdminObj,
             /* strObjName    */ i_strObjName,
             /* strMethod     */ i_strMethod,
             /* strAddInfo    */ i_strMethodReturn,

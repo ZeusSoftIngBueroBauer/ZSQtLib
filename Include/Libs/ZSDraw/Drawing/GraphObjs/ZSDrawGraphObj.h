@@ -30,7 +30,6 @@ may result in using the software modules.
 #include "ZSSys/ZSSysIdxTreeEntry.h"
 #include "ZSDraw/Common/ZSDrawPhysValPolygon.h"
 #include "ZSDraw/Common/ZSDrawSettings.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjEventFct.h"
 
 #include <QtGui/qcursor.h>
 #include <QtGui/qpainter.h>
