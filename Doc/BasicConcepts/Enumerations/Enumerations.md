@@ -1,4 +1,4 @@
-﻿@page _PAGE_Main_Enumerations Enumerations
+﻿@page _PAGE_Enumerations Enumerations
 
 Here, a generally applicable approach to the definition of enumerations within an application is described.
 
@@ -52,7 +52,7 @@ as a string.
   enumeration and its enumerators in a header file, the associated strings and the real value in the source file
   of the same name.
 
-The structure #ZS::System::SEnumEntry was introduced so that these definitions can be defined in one place and clearly.
+The structure ZS::System::SEnumEntry was introduced so that these definitions can be defined in one place and clearly.
 This structure allows 1 to 10 different strings to be defined for each enumerator and optionally store a value of
 almost any data type (QVariant).
 

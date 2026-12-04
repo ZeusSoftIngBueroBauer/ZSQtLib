@@ -1,4 +1,4 @@
-@page _PAGE_Main_MethodTracing Method Tracing
+@page _PAGE_MethodTracing Method Tracing
 
 Since debugging code is often not sufficient to detect errors in a program or is not possible at all because
 the error only occurs in the release version of the software, for example, log outputs are usually used.
@@ -44,11 +44,5 @@ Using the trace subsystem of the ZSQtLib helps you in different phases of coding
 
 NEXT
 
-- @subpage _PAGE_Libs_ZSIpcTrace_QuickStart
-- @subpage _PAGE_Libs_ZSIpcTrace_Overview
-- @subpage _PAGE_Libs_ZSIpcTrace_Usage_TrcServer
-- @subpage _PAGE_Libs_ZSIpcTrace_Usage_TrcAdminObjs
-- @subpage _PAGE_Libs_ZSIpcTrace_Usage_MethodTracer
-- @subpage _PAGE_Libs_ZSIpcTrace_UseCase_ReadingTraceOutput
-- @subpage _PAGE_Libs_ZSIpcTrace_DllInterface
+- @subpage _PAGE_MethodTracing_DllInterface
 

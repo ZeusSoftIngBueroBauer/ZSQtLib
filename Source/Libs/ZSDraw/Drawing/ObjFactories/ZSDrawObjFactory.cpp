@@ -24,27 +24,28 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/QCoreApplication>
-#include <QtCore/QDir>
-#include <QtCore/QFileInfo>
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
+//#include "ZSDraw/Drawing/ZSDrawingScene.h"
+//#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
+#include "ZSDraw/Common/ZSDrawAux.h"
+#include "ZSSys/ZSSysAux.h"
+#include "ZSSys/ZSSysErrLog.h"
+//#include "ZSSys/ZSSysException.h"
+//#include "ZSSys/ZSSysIdxTree.h"
+//#include "ZSSys/ZSSysTrcAdminObj.h"
+#include "ZSSys/ZSSysTrcMethod.h"
+#include "ZSSys/ZSSysTrcServer.h"
+
+//#include <QtCore/QCoreApplication>
+//#include <QtCore/QDir>
+//#include <QtCore/QFileInfo>
 
 #if QT_VERSION < 0x050000
 #include <QtXml/qxmlstream.h>
 #else
 #include <QtCore/qxmlstream.h>
 #endif
-
-#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
-#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
-#include "ZSDraw/Common/ZSDrawAux.h"
-#include "ZSSys/ZSSysAux.h"
-#include "ZSSys/ZSSysErrResult.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysIdxTree.h"
-#include "ZSSys/ZSSysTrcAdminObj.h"
-#include "ZSSys/ZSSysTrcMethod.h"
-#include "ZSSys/ZSSysTrcServer.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -64,81 +65,7 @@ public: // class members
 const QString CObjFactory::c_strGroupSeparater = "::";
 const QString CObjFactory::c_strGroupNameStandardShapes = "Standard Shapes";
 const QString CObjFactory::c_strGroupNameConnections = "Connections";
-const QString CObjFactory::c_strGroupNameSelectionPoints = "Selection Points";
 
-
-/*==============================================================================
-protected: // class members
-==============================================================================*/
-
-int CObjFactory::s_iInstCount = 0;
-CIdxTree* CObjFactory::s_pIdxTree = nullptr;
-
-/*==============================================================================
-public: // class methods
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//int CObjFactory::getObjFactoriesCount()
-////------------------------------------------------------------------------------
-//{
-//    return s_iInstCount;
-//}
-//
-////------------------------------------------------------------------------------
-//CObjFactory* CObjFactory::getObjFactory( int i_idx )
-////------------------------------------------------------------------------------
-//{
-//    CObjFactory* pObjFactory = nullptr;
-//    if (s_pIdxTree != nullptr && i_idx >= 0 && i_idx < s_pIdxTree->treeEntriesVectorSize()) {
-//        pObjFactory = dynamic_cast<CObjFactory*>(s_pIdxTree->getEntry(i_idx));
-//    }
-//    return pObjFactory;
-//}
-
-//------------------------------------------------------------------------------
-bool CObjFactory::isFactoryGroupRegistered(const QString& i_strGroupName)
-//------------------------------------------------------------------------------
-{
-    ZS::System::CIdxTreeEntry* pTreeEntry = s_pIdxTree->findBranch(i_strGroupName);
-    return (pTreeEntry != nullptr);
-}
-
-//------------------------------------------------------------------------------
-CObjFactory* CObjFactory::findObjFactory( const QString& i_strGraphObjPath )
-//------------------------------------------------------------------------------
-{
-    return dynamic_cast<CObjFactory*>(s_pIdxTree->findLeave(i_strGraphObjPath));
-}
-
-//------------------------------------------------------------------------------
-CObjFactory* CObjFactory::findObjFactory(
-    const QString& i_strFactoryGroupName, int i_iGraphObjType )
-//------------------------------------------------------------------------------
-{
-    CObjFactory* pObjFactory = nullptr;
-    if (s_pIdxTree != nullptr) {
-        QString strPath = s_pIdxTree->buildPathStr(i_strFactoryGroupName, graphObjType2Str(i_iGraphObjType));
-        CIdxTreeEntry* pTreeEntry = s_pIdxTree->findLeave(strPath);
-        pObjFactory = dynamic_cast<CObjFactory*>(pTreeEntry);
-    }
-    return pObjFactory;
-}
-
-//------------------------------------------------------------------------------
-CObjFactory* CObjFactory::findObjFactory(
-    const QString& i_strFactoryGroupName,
-    const QString& i_strGraphObjType )
-//------------------------------------------------------------------------------
-{
-    CObjFactory* pObjFactory = nullptr;
-    if (s_pIdxTree != nullptr) {
-        QString strPath = s_pIdxTree->buildPathStr(i_strFactoryGroupName, i_strGraphObjType);
-        CIdxTreeEntry* pTreeEntry = s_pIdxTree->findLeave(strPath);
-        pObjFactory = dynamic_cast<CObjFactory*>(pTreeEntry);
-    }
-    return pObjFactory;
-}
 
 /*==============================================================================
 protected: // ctor
@@ -187,15 +114,6 @@ CObjFactory::CObjFactory(
 {
     setObjectName(i_strGroupName + "::" + i_strGraphObjType);
 
-    s_iInstCount++;
-
-    if (s_pIdxTree == nullptr) {
-        s_pIdxTree = new CIdxTree(
-            /* strObjName       */ "DrawObjectFactories",
-            /* pRootTreeEntry   */ nullptr,
-            /* strNodeSeparator */ "::" );
-    }
-
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(i_strTraceAdminNameSpace, i_strClassName);
 
     QString strMthInArgs;
@@ -209,10 +127,7 @@ CObjFactory::CObjFactory(
         /* strMethod    */ "ctor",
         /* strAddInfo   */ strMthInArgs );
 
-    if (findObjFactory(m_strGroupName, m_strName) != nullptr) {
-        throw ZS::System::CException(__FILE__, __LINE__, EResultObjAlreadyRegistered);
-    }
-    s_pIdxTree->add(this, m_strGroupName);
+    CObjFactories::addObjFactory(this);
 }
 
 /*==============================================================================
@@ -229,27 +144,10 @@ CObjFactory::~CObjFactory()
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
 
-    s_pIdxTree->remove(keyInTree());
-
-    s_iInstCount--;
-
-    if (s_iInstCount == 0) {
-        try {
-            delete s_pIdxTree;
-        }
-        catch (...) {
-        }
-        s_pIdxTree = nullptr;
-    }
+    CObjFactories::removeObjFactory(this);
 
     mthTracer.onAdminObjAboutToBeReleased();
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
-
-    //m_strGroupName;
-    m_eGraphObjType = static_cast<EGraphObjType>(0);
-    //m_toolIcon;
-    //m_strFileDir;
-    //m_strFileName;
     m_pTrcAdminObj = nullptr;
 }
 
@@ -269,87 +167,6 @@ void CObjFactory::setToolIconPixmap( const QPixmap& i_pxm )
 
     m_pxmToolIcon = i_pxm;
 }
-
-/*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-// The file's path (which may be absolute or relative). This doesn't include the file name.
-//void CObjFactory::setFileDir( const QString& i_strFileDir )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = i_strFileDir;
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setFileDir",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    m_strFileDir = i_strFileDir;
-//}
-
-////------------------------------------------------------------------------------
-// Name of the file, excluding the path. If file name includes a path, the path will be extracted and stored as file path.
-//void CObjFactory::setFileName( const QString& i_strFileName )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = i_strFileName;
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setFileName",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    QFileInfo fileInfo(i_strFileName);
-//    if (fileInfo.fileName() == i_strFileName) {
-//        m_strFileName = i_strFileName;
-//    }
-//    else {
-//        m_strFileDir = fileInfo.path();
-//        m_strFileName = fileInfo.fileName();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-// File name, including the path (which may be absolute or relative).
-//void CObjFactory::setFilePath( const QString& i_strFilePath )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "FilePath:" + i_strFilePath;
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setFilePath",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    QFileInfo fileInfo(i_strFilePath);
-//    if (fileInfo.fileName() == i_strFilePath) {
-//        m_strFileDir = fileInfo.path();
-//        m_strFileName = fileInfo.fileName();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//QString CObjFactory::filePath() const
-////------------------------------------------------------------------------------
-//{
-//    QString strFileDir = m_strFileDir;
-//    if (strFileDir.isEmpty()) {
-//        strFileDir = QCoreApplication::applicationDirPath();
-//    }
-//    QFileInfo fileInfo(strFileDir + QDir::separator() + m_strFileName);
-//    return fileInfo.filePath();
-//}
 
 /*==============================================================================
 public: // overridables

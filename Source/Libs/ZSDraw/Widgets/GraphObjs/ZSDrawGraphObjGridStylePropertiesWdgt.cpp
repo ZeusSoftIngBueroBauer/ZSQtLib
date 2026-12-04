@@ -239,7 +239,7 @@ CWdgtGraphObjGridStyleProperties::CWdgtGraphObjGridStyleProperties(
     m_pChkGridLinesVisible = new QCheckBox();
     m_pLytWdgtGridStyleSettings->addWidget(m_pChkGridLinesVisible, iRow, iClm);
     QObject::connect(
-        m_pChkGridLinesVisible, &QCheckBox::stateChanged,
+        m_pChkGridLinesVisible, &QCheckBox::checkStateChanged,
         this, &CWdgtGraphObjGridStyleProperties::onChkGridLinesVisibleStateChanged);
 
     iClm = iClmLblLinesDistMin;
@@ -308,7 +308,7 @@ CWdgtGraphObjGridStyleProperties::CWdgtGraphObjGridStyleProperties(
     m_pChkGridScaleLabelsVisible = new QCheckBox();
     m_pLytWdgtGridStyleSettings->addWidget(m_pChkGridScaleLabelsVisible, iRow, iClm);
     QObject::connect(
-        m_pChkGridScaleLabelsVisible, &QCheckBox::stateChanged,
+        m_pChkGridScaleLabelsVisible, &QCheckBox::checkStateChanged,
         this, &CWdgtGraphObjGridStyleProperties::onChkGridScaleLabelsVisibleStateChanged);
 
     iClm = iClmCmbLabelsFont;
@@ -652,7 +652,7 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjGridStyleProperties::onChkGridLinesVisibleStateChanged(int i_iState)
+void CWdgtGraphObjGridStyleProperties::onChkGridLinesVisibleStateChanged(Qt::CheckState i_checkState)
 //------------------------------------------------------------------------------
 {
     if (m_iContentChangedSignalBlockedCounter > 0) {
@@ -661,7 +661,7 @@ void CWdgtGraphObjGridStyleProperties::onChkGridLinesVisibleStateChanged(int i_i
 
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = qCheckState2Str(i_iState);
+        strMthInArgs = qCheckState2Str(i_checkState);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -669,7 +669,7 @@ void CWdgtGraphObjGridStyleProperties::onChkGridLinesVisibleStateChanged(int i_i
         /* strMethod    */ "onChkGridLinesVisibleStateChanged",
         /* strAddInfo   */ strMthInArgs );
 
-    setGridLinesVisible(i_iState == Qt::Checked);
+    setGridLinesVisible(i_checkState == Qt::Checked);
 }
 
 //------------------------------------------------------------------------------
@@ -766,7 +766,7 @@ void CWdgtGraphObjGridStyleProperties::onBtnGridLinesColorClicked(bool i_bChecke
 }
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjGridStyleProperties::onChkGridScaleLabelsVisibleStateChanged(int i_iState)
+void CWdgtGraphObjGridStyleProperties::onChkGridScaleLabelsVisibleStateChanged(Qt::CheckState i_checkState)
 //------------------------------------------------------------------------------
 {
     if (m_iContentChangedSignalBlockedCounter > 0) {
@@ -775,7 +775,7 @@ void CWdgtGraphObjGridStyleProperties::onChkGridScaleLabelsVisibleStateChanged(i
 
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = qCheckState2Str(i_iState);
+        strMthInArgs = qCheckState2Str(i_checkState);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -783,7 +783,7 @@ void CWdgtGraphObjGridStyleProperties::onChkGridScaleLabelsVisibleStateChanged(i
         /* strMethod    */ "onChkGridScaleLabelsVisibleStateChanged",
         /* strAddInfo   */ strMthInArgs );
 
-    setGridLabelsVisible(i_iState == Qt::Checked);
+    setGridLabelsVisible(i_checkState == Qt::Checked);
 }
 
 //------------------------------------------------------------------------------

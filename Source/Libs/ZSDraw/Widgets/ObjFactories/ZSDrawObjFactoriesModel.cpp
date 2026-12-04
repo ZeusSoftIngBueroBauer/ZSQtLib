@@ -25,6 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSDraw/Widgets/ObjFactories/ZSDrawObjFactoriesModel.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysErrResult.h"
@@ -88,7 +89,7 @@ QVariant CObjFactoriesModel::data( const QModelIndex& i_modelIdx, int i_iRole ) 
     if (i_modelIdx.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry != nullptr) {
-            CObjFactory* pObjFactory = CObjFactory::findObjFactory(pModelTreeEntry->keyInTree());
+            CObjFactory* pObjFactory = CObjFactories::getObjFactory(pModelTreeEntry->keyInTree());
             switch (i_modelIdx.column()) {
                 case EColumnNodeName:
                 {
@@ -124,7 +125,7 @@ Qt::ItemFlags CObjFactoriesModel::flags( const QModelIndex& i_modelIdx ) const
     if (i_modelIdx.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry != nullptr) {
-            CObjFactory* pObjFactory = CObjFactory::findObjFactory(pModelTreeEntry->keyInTree());
+            CObjFactory* pObjFactory = CObjFactories::getObjFactory(pModelTreeEntry->keyInTree());
             if (pObjFactory != nullptr) {
                 flags |= Qt::ItemIsDragEnabled;
             }
@@ -189,7 +190,7 @@ QMimeData* CObjFactoriesModel::mimeData( const QModelIndexList& i_modelIdxList )
         if (modelIdx.isValid()) {
             CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
             if (pModelTreeEntry != nullptr) {
-                CObjFactory* pObjFactory = CObjFactory::findObjFactory(pModelTreeEntry->keyInTree());
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(pModelTreeEntry->keyInTree());
                 if (pObjFactory != nullptr) {
                     QString strObjFactoryGroupName = pObjFactory->groupName();
                     QString strObjFactoryGraphObjType = pObjFactory->graphObjTypeAsString();

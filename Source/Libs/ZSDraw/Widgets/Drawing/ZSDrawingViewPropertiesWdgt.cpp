@@ -600,7 +600,7 @@ CWdgtDrawingViewProperties::CWdgtDrawingViewProperties(
     m_pChkGridLinesVisible = new QCheckBox();
     m_pLytGridSettings->addWidget(m_pChkGridLinesVisible, iRow, iClm);
     QObject::connect(
-        m_pChkGridLinesVisible, &QCheckBox::stateChanged,
+        m_pChkGridLinesVisible, &QCheckBox::checkStateChanged,
         this, &CWdgtDrawingViewProperties::onChkGridLinesVisibleStateChanged);
 
     iClm = iClmLblLinesDistMin;
@@ -660,7 +660,7 @@ CWdgtDrawingViewProperties::CWdgtDrawingViewProperties(
     m_pChkGridScaleLabelsVisible = new QCheckBox();
     m_pLytGridSettings->addWidget(m_pChkGridScaleLabelsVisible, iRow, iClm);
     QObject::connect(
-        m_pChkGridScaleLabelsVisible, &QCheckBox::stateChanged,
+        m_pChkGridScaleLabelsVisible, &QCheckBox::checkStateChanged,
         this, &CWdgtDrawingViewProperties::onChkGridScaleLabelsVisibleStateChanged);
 
     iClm = iClmCmbFont;
@@ -1382,7 +1382,7 @@ void CWdgtDrawingViewProperties::onEdtImageSizeHeightPxValueChanged(int i_cyHeig
 }
 
 //------------------------------------------------------------------------------
-void CWdgtDrawingViewProperties::onChkGridLinesVisibleStateChanged(int i_iState)
+void CWdgtDrawingViewProperties::onChkGridLinesVisibleStateChanged(Qt::CheckState i_checkState)
 //------------------------------------------------------------------------------
 {
     if( m_iContentChangedSignalBlockedCounter > 0 ) {
@@ -1391,7 +1391,7 @@ void CWdgtDrawingViewProperties::onChkGridLinesVisibleStateChanged(int i_iState)
 
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = qCheckState2Str(i_iState);
+        strMthInArgs = qCheckState2Str(i_checkState);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -1399,7 +1399,7 @@ void CWdgtDrawingViewProperties::onChkGridLinesVisibleStateChanged(int i_iState)
         /* strMethod    */ "onChkGridLinesVisibleStateChanged",
         /* strAddInfo   */ strMthInArgs );
 
-    setGridLinesVisible(i_iState == Qt::Checked);
+    setGridLinesVisible(i_checkState == Qt::Checked);
 }
 
 //------------------------------------------------------------------------------
@@ -1497,7 +1497,7 @@ void CWdgtDrawingViewProperties::onBtnGridLinesColorClicked(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
-void CWdgtDrawingViewProperties::onChkGridScaleLabelsVisibleStateChanged(int i_iState)
+void CWdgtDrawingViewProperties::onChkGridScaleLabelsVisibleStateChanged(Qt::CheckState i_iState)
 //------------------------------------------------------------------------------
 {
     if( m_iContentChangedSignalBlockedCounter > 0 ) {

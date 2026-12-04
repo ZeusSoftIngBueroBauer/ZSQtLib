@@ -1,4 +1,4 @@
-@mainpage Overview
+@mainpage ZSQtLib
 
 Welcome to the user guide of the ZSQtLib.
 The user guide provides you with an introduction and overview of the modules within this framework.
@@ -15,11 +15,3 @@ classes or indicate the content of the data model classes.
 
 ![Packages](Packages.png)
 
-- @subpage _PAGE_Main_BuildInstructions
-- @subpage _PAGE_Main_CodingGuidelines
-- @subpage _PAGE_Main_Enumerations
-- @subpage _PAGE_Main_ErrorHandling
-- @subpage _PAGE_Main_IndexTree
-- @subpage _PAGE_Main_MemLeakDetection
-- @subpage _PAGE_Main_MethodTracing
-- @subpage _PAGE_Main_Logging

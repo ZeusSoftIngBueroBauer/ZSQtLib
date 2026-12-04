@@ -57,11 +57,8 @@ global type definitions and constants
 
 #include <QtCore/qglobal.h>
 
-namespace ZS
+namespace ZS::Draw
 {
-namespace Draw
-{
-}
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DllMain_h

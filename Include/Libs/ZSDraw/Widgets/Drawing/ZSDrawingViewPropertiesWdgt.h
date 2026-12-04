@@ -76,12 +76,12 @@ protected slots:
     void onCmbImageMetricYScaleAxisOrientationCurrentIndexChanged(int i_idx);
     void onEdtImageSizeWidthPxValueChanged(int i_cxWidth_px);
     void onEdtImageSizeHeightPxValueChanged(int i_cyHeight_px);
-    void onChkGridLinesVisibleStateChanged(int i_iState);
+    void onChkGridLinesVisibleStateChanged(Qt::CheckState i_checkState);
     void onEdtGridLinesDistMinValueChanged(int i_iVal);
     void onCmbGridLinesStyleCurrentIndexChanged(int i_idx);
     void onEdtGridLinesWidthValueChanged(int i_iVal);
     void onBtnGridLinesColorClicked(bool i_bChecked);
-    void onChkGridScaleLabelsVisibleStateChanged(int i_iState);
+    void onChkGridScaleLabelsVisibleStateChanged(Qt::CheckState i_checkState);
     void onCmbGridScaleLabelsCurrentFontChanged(const QFont& i_fnt);
     void onCmbGridScaleLabelsFontSizeCurrentIndexChanged(int i_iCurrentIndex);
     void onBtnGridScaleLabelsTextColorClicked(bool i_bChecked);

@@ -27,6 +27,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Common/ZSDrawMsg.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryGroup.h"
@@ -841,7 +842,7 @@ SErrResultInfo CDrawingScene::load( const QString& i_strFileName )
                             }
                         }
                         if (!xmlStreamReader.hasError()) {
-                            CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+                            CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
                             if (pObjFactory == nullptr) {
                                 xmlStreamReader.raiseError(
                                     "ObjectFactory \"" + strFactoryGroupName + "::" + strGraphObjType + "\" for element \"" + strElemName + "\" not found");
@@ -983,7 +984,6 @@ SErrResultInfo CDrawingScene::save( CGraphObj* i_pGraphObj, QXmlStreamWriter& i_
     if (i_pGraphObj == nullptr) {
         throw CException( __FILE__, __LINE__, EResultArgOutOfRange, "pGraphObj == nullptr" );
     }
-
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "GraphObj: " + i_pGraphObj->path();
@@ -995,13 +995,10 @@ SErrResultInfo CDrawingScene::save( CGraphObj* i_pGraphObj, QXmlStreamWriter& i_
         /* strAddInfo   */ strMthInArgs );
 
     SErrResultInfo errResultInfo;
-
     QString strFactoryGroupName = i_pGraphObj->factoryGroupName();
     QString strGraphObjType = i_pGraphObj->typeAsString();
     QString strObjName = i_pGraphObj->name();
-
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory == nullptr) {
         QString strAddErrInfo = strFactoryGroupName + "::" + strGraphObjType;
         errResultInfo = ErrResultInfoError("save", EResultObjFactoryNotFound, strAddErrInfo);
@@ -1014,13 +1011,11 @@ SErrResultInfo CDrawingScene::save( CGraphObj* i_pGraphObj, QXmlStreamWriter& i_
         errResultInfo = pObjFactory->saveGraphObj(i_pGraphObj, i_xmlStreamWriter);
         i_xmlStreamWriter.writeEndElement();
     }
-
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(errResultInfo);
     }
     return errResultInfo;
-
-} // save
+}
 
 /*==============================================================================
 public: // instance methods
@@ -1968,7 +1963,7 @@ void CDrawingScene::setCurrentDrawingTool(
     if (m_mode != EMode::Edit) {
         throw CException(__FILE__, __LINE__, EResultInvalidMethodCall, "m_mode != EMode::Edit");
     }
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(i_strFactoryGrpName, i_strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(i_strFactoryGrpName, i_strGraphObjType);
     if (pObjFactory == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotRegistered, "pObjFactory == nullptr");
     }
@@ -2634,7 +2629,7 @@ CGraphObjGroup* CDrawingScene::groupGraphObjs(QList<QGraphicsItem*> i_arpGraphic
 
     CGraphObjGroup* pGraphObjGroup = nullptr;
 
-    CObjFactory* pObjFactoryTmp = CObjFactory::findObjFactory(
+    CObjFactory* pObjFactoryTmp = CObjFactories::getObjFactory(
         CObjFactory::c_strGroupNameStandardShapes, graphObjType2Str(EGraphObjTypeGroup));
     CObjFactoryGroup* pObjFactoryGroup = dynamic_cast<CObjFactoryGroup*>(pObjFactoryTmp);
     if (pObjFactoryGroup != nullptr) {
@@ -2765,7 +2760,7 @@ CGraphObjGroup* CDrawingScene::groupGraphObjs(QList<CGraphObj*> i_arpGraphObjs)
 
     CGraphObjGroup* pGraphObjGroup = nullptr;
 
-    CObjFactory* pObjFactoryTmp = CObjFactory::findObjFactory(
+    CObjFactory* pObjFactoryTmp = CObjFactories::getObjFactory(
         CObjFactory::c_strGroupNameStandardShapes, graphObjType2Str(EGraphObjTypeGroup));
     CObjFactoryGroup* pObjFactoryGroup = dynamic_cast<CObjFactoryGroup*>(pObjFactoryTmp);
     if (pObjFactoryGroup != nullptr) {
@@ -3649,7 +3644,7 @@ void CDrawingScene::dropEvent( QGraphicsSceneDragDropEvent* i_pEv )
             QList<QUrl> arurls = pMimeData->urls();
             for (const QUrl& url : arurls) {
                 QString strFilePath = url.toLocalFile();
-                CObjFactory* pObjFactory = CObjFactory::findObjFactory(
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
                     CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypePixmap);
                 if (pObjFactory == nullptr) {
                     throw CException(__FILE__, __LINE__, EResultObjFactoryNotFound, "Pixmap");
@@ -3689,7 +3684,7 @@ void CDrawingScene::dropEvent( QGraphicsSceneDragDropEvent* i_pEv )
                         if (strType.compare("ObjFactory",Qt::CaseInsensitive) == 0) {
                             strlstObjPath.removeFirst();
                             QString strObjPath = strlstObjPath.join("::");
-                            CObjFactory* pObjFactory = CObjFactory::findObjFactory(strObjPath);
+                            CObjFactory* pObjFactory = CObjFactories::getObjFactory(strObjPath);
                             if (pObjFactory != nullptr) {
                                 CGraphObj* pGraphObj = pObjFactory->createGraphObj(this, m_drawSettings);
                                 QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(pGraphObj);

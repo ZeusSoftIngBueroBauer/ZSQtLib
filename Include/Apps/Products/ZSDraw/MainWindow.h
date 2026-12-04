@@ -326,135 +326,118 @@ protected: // class members
     static CMainWindow* s_pThis; // singleton class
 protected: // instance members
     QString m_strWindowTitleAppName;
-    ZS::Test::CTest* m_pTest;
-    // Object Factories (Standard Shapes)
-    ZS::Draw::CObjFactoryLine* m_pObjFactoryLine;
-    ZS::Draw::CObjFactoryRect* m_pObjFactoryRect;
-    ZS::Draw::CObjFactoryEllipse* m_pObjFactoryEllipse;
-    ZS::Draw::CObjFactoryPolyline* m_pObjFactoryPolyline;
-    ZS::Draw::CObjFactoryPolygon* m_pObjFactoryPolygon;
-    ZS::Draw::CObjFactoryText* m_pObjFactoryText;
-    ZS::Draw::CObjFactoryPixmap* m_pObjFactoryPixmap;
-    ZS::Draw::CObjFactoryConnectionPoint* m_pObjFactoryConnectionPoint;
-    ZS::Draw::CObjFactoryConnectionLine* m_pObjFactoryConnectionLine;
-    ZS::Draw::CObjFactoryGroup* m_pObjFactoryGroup;
+    ZS::Test::CTest* m_pTest = nullptr;
     QList<QPluginLoader*> m_arpPluginLoaders;
     // Menus and Actions
-    QMenuBar* m_pMenuBar;
+    QMenuBar* m_pMenuBar = nullptr;
     // Menu - File
-    QMenu* m_pMenuFile;
-    QMenu* m_pMenuLastUsedFiles;
-    QToolBar* m_pToolBarFile;
-    QAction* m_pActFileNew;
-    QAction* m_pActFileOpen;
-    QAction* m_pActFileSave;
-    QAction* m_pActFileSaveAs;
-    QAction* m_pActFilePageSetup;
-    //QAction*  m_pActLastUsedFiles;
+    QMenu* m_pMenuFile = nullptr;
+    QMenu* m_pMenuLastUsedFiles = nullptr;
+    QToolBar* m_pToolBarFile = nullptr;
+    QAction* m_pActFileNew = nullptr;
+    QAction* m_pActFileOpen = nullptr;
+    QAction* m_pActFileSave = nullptr;
+    QAction* m_pActFileSaveAs = nullptr;
+    QAction* m_pActFilePageSetup = nullptr;
     QList<ZS::System::SLastUsedFile> m_arLastUsedFiles;
     QList<QAction*> m_arpActsLastUsedFiles;
-    bool m_bDrawingChangedSinceLastSave;
+    bool m_bDrawingChangedSinceLastSave = false;
     QString m_strCurrentFileAbsFilePath;
     QDateTime m_dtCurrentFileLastUsed;
-    QAction* m_pActFileQuit;
-    // Menu - Mode
-    //QMenu* m_pMenuMode;
-    //QToolBar* m_pToolBarMode;
-    //QAction*  m_pActModeEdit;
-    //QAction*  m_pActModeView;
+    QAction* m_pActFileQuit = nullptr;
     // Menu - Draw
-    QMenu* m_pMenuDraw;
+    QMenu* m_pMenuDraw = nullptr;
     /*!< Currently active (checked) draw action */
-    QAction*  m_pActDrawChecked;
+    QAction* m_pActDrawChecked = nullptr;
     // Menu - Draw - Settings
-    QMenu*    m_pMenuDrawSettings;
-    QToolBar* m_pToolBarDrawSettings;
-    QAction*  m_pActDrawSettingsLine;
-    QAction*  m_pActDrawSettingsFill;
-    QAction*  m_pActDrawSettingsText;
+    QMenu* m_pMenuDrawSettings = nullptr;
+    QToolBar* m_pToolBarDrawSettings = nullptr;
+    QAction* m_pActDrawSettingsLine = nullptr;
+    QAction* m_pActDrawSettingsFill = nullptr;
+    QAction* m_pActDrawSettingsText = nullptr;
     // Menu - Draw - Standard Shapes
-    QMenu*    m_pMenuDrawStandardShapes;
-    QToolBar* m_pToolBarDrawStandardShapes;
-    QAction*  m_pActDrawStandardShapeLine;
-    QAction*  m_pActDrawStandardShapeRect;
-    QAction*  m_pActDrawStandardShapeEllipse;
-    QAction*  m_pActDrawStandardShapePolyline;
-    QAction*  m_pActDrawStandardShapePolygon;
-    QAction*  m_pActDrawStandardShapeText;
+    QMenu* m_pMenuDrawStandardShapes = nullptr;
+    QToolBar* m_pToolBarDrawStandardShapes = nullptr;
+    QAction* m_pActDrawStandardShapeLine = nullptr;
+    QAction* m_pActDrawStandardShapeRect = nullptr;
+    QAction* m_pActDrawStandardShapeEllipse = nullptr;
+    QAction* m_pActDrawStandardShapePolyline = nullptr;
+    QAction* m_pActDrawStandardShapePolygon = nullptr;
+    QAction* m_pActDrawStandardShapeText = nullptr;
     // Menu - Draw - Graphics
-    QMenu*    m_pMenuDrawGraphics;
-    QToolBar* m_pToolBarDrawGraphics;
-    QAction*  m_pActDrawGraphicsPixmap;
+    QMenu* m_pMenuDrawGraphics = nullptr;
+    QToolBar* m_pToolBarDrawGraphics = nullptr;
+    QAction* m_pActDrawGraphicsPixmap = nullptr;
     // Menu - Draw - Connections
-    QMenu*    m_pMenuDrawConnections;
-    QToolBar* m_pToolBarDrawConnections;
-    QAction*  m_pActDrawConnectionPoint;
-    QAction*  m_pActDrawConnectionLine;
+    QMenu* m_pMenuDrawConnections = nullptr;
+    QToolBar* m_pToolBarDrawConnections = nullptr;
+    QAction* m_pActDrawConnectionPoint = nullptr;
+    QAction* m_pActDrawConnectionLine = nullptr;
     // Menu - Edit
-    QMenu*    m_pMenuEdit;
+    QMenu* m_pMenuEdit = nullptr;
     // Menu - Edit - Select
-    QToolBar* m_pToolBarEditSelect;
-    QAction*  m_pActEditSelect;
+    QToolBar* m_pToolBarEditSelect = nullptr;
+    QAction* m_pActEditSelect = nullptr;
     // Menu - Edit - Group
-    QToolBar* m_pToolBarEditGroup;
-    QAction*  m_pActEditGroup;
-    QAction*  m_pActEditUngroup;
+    QToolBar* m_pToolBarEditGroup = nullptr;
+    QAction* m_pActEditGroup = nullptr;
+    QAction* m_pActEditUngroup = nullptr;
     // Menu - Edit - Rotate and Mirror
-    QToolBar* m_pToolBarEditRotateAndMirror;
+    QToolBar* m_pToolBarEditRotateAndMirror = nullptr;
     // Menu - Edit - Rotate
-    QMenu*    m_pMenuEditRotate;
-    QAction*  m_pActEditRotateLeft;
-    QAction*  m_pActEditRotateRight;
-    QDoubleSpinBox* m_pEdtEditRotateAngle;
+    QMenu* m_pMenuEditRotate = nullptr;
+    QAction* m_pActEditRotateLeft = nullptr;
+    QAction* m_pActEditRotateRight = nullptr;
+    QDoubleSpinBox* m_pEdtEditRotateAngle = nullptr;
     // Menu - Edit - Mirror
-    QMenu*    m_pMenuEditMirror;
-    QAction*  m_pActEditMirrorVertical;
-    QAction*  m_pActEditMirrorHorizontal;
+    QMenu* m_pMenuEditMirror = nullptr;
+    QAction* m_pActEditMirrorVertical = nullptr;
+    QAction* m_pActEditMirrorHorizontal = nullptr;
     // Menu - View
-    QMenu*    m_pMenuView;
-    QToolBar* m_pToolBarView;
-    QAction*  m_pActViewZoomIn;
-    QAction*  m_pActViewZoomOut;
-    QSpinBox* m_pEdtViewZoomFactor_perCent;
-    int       m_iViewZoomFactor_perCent;
+    QMenu* m_pMenuView = nullptr;
+    QToolBar* m_pToolBarView = nullptr;
+    QAction* m_pActViewZoomIn = nullptr;
+    QAction* m_pActViewZoomOut = nullptr;
+    QSpinBox* m_pEdtViewZoomFactor_perCent = nullptr;
+    int m_iViewZoomFactor_perCent = 100;
     // Menu - Debug
-    QMenu*    m_pMenuDebug;
-    QAction*  m_pActDebugErrLog;
-    QAction*  m_pActDebugUnits;
-    QAction*  m_pActDebugTraceServer;
-    QAction*  m_pActDebugTraceAdminObjs;
-    QAction*  m_pActDebugTest;
+    QMenu* m_pMenuDebug = nullptr;
+    QAction* m_pActDebugErrLog = nullptr;
+    QAction* m_pActDebugUnits = nullptr;
+    QAction* m_pActDebugTraceServer = nullptr;
+    QAction* m_pActDebugTraceAdminObjs = nullptr;
+    QAction* m_pActDebugTest = nullptr;
     // Menu - Info
-    QMenu*    m_pMenuInfo;
-    QAction*  m_pActInfoVersion;
-    QAction*  m_pActInfoSettingsFile;
+    QMenu* m_pMenuInfo = nullptr;
+    QAction* m_pActInfoVersion = nullptr;
+    QAction* m_pActInfoSettingsFile = nullptr;
     // Dock Widgets
     // Dock Widget - Object Factories
-    QDockWidget* m_pDockWdgtObjFactories;
-    QTreeView* m_pTreeViewObjFactories;
-    ZS::Draw::CObjFactoriesModel* m_pModelObjFactories;
+    QDockWidget* m_pDockWdgtObjFactories = nullptr;
+    QTreeView* m_pTreeViewObjFactories = nullptr;
+    ZS::Draw::CObjFactoriesModel* m_pModelObjFactories = nullptr;
     // Dock Widget - GraphObjs
-    QDockWidget* m_pDockWdgtGraphObjs;
-    ZS::Draw::CWdgtGraphObjs* m_pWdgtGraphObjs;
+    QDockWidget* m_pDockWdgtGraphObjs = nullptr;
+    ZS::Draw::CWdgtGraphObjs* m_pWdgtGraphObjs = nullptr;
     // Dialogs
-    ZS::Test::GUI::CDlgTest* m_pDlgTest;
+    ZS::Test::GUI::CDlgTest* m_pDlgTest = nullptr;
     // Status Bar
-    QLabel* m_pLblStatusBarMainWindowSize;
-    QLabel* m_pLblStatusBarDrawingSceneRect;
-    QLabel* m_pLblStatusBarDrawingSize;
+    QLabel* m_pLblStatusBarMainWindowSize = nullptr;
+    QLabel* m_pLblStatusBarDrawingSceneRect = nullptr;
+    QLabel* m_pLblStatusBarDrawingSize = nullptr;
     QPointF m_ptDrawingSceneMouseCursorPos;
-    QLabel* m_pLblStatusBarDrawingSceneMouseCursorPos_px;
-    QLabel* m_pLblStatusBarDrawingSceneMouseCursorPos_metric;
-    QLabel* m_pLblStatusBarDrawingViewMouseCursorPos;
-    QLabel* m_pLblStatusBarDrawingSceneEditTool;
-    QLabel* m_pLblStatusBarDrawingSceneEditMode;
-    QLabel* m_pLblStatusBarDrawingSceneGraphObjEditInfo;
-    QLabel* m_pLblErrors;
+    QLabel* m_pLblStatusBarDrawingSceneMouseCursorPos_px = nullptr;
+    QLabel* m_pLblStatusBarDrawingSceneMouseCursorPos_metric = nullptr;
+    QLabel* m_pLblStatusBarDrawingViewMouseCursorPos = nullptr;
+    QLabel* m_pLblStatusBarDrawingSceneEditTool = nullptr;
+    QLabel* m_pLblStatusBarDrawingSceneEditMode = nullptr;
+    QLabel* m_pLblStatusBarDrawingSceneGraphObjEditInfo = nullptr;
+    QLabel* m_pLblErrors = nullptr;
     // Central Widget with Drawing
     CWidgetCentral* m_pWdgtCentral;
     // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjMouseEvents;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjMouseEvents = nullptr;
 
 }; // class CMainWindow
 

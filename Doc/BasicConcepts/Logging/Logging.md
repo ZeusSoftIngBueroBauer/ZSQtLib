@@ -1,4 +1,4 @@
-@page _PAGE_Main_Logging Logging
+@page _PAGE_Logging Logging
 
 To capture the flow of software execution persistently, the flow of the software execution may be logged
 into a file. Reading log files could be very helpful to detect problems during the implementation phase
@@ -40,12 +40,3 @@ A logger should have the following features:
 The logging subsystem of the ZSQtLib should help here by providing an online debug output console realised
 as the Log Client connected via TCP/IP to a thread save log server created within the master application
 to be logged.
-
-NEXT
-
-- @subpage _PAGE_Libs_ZSIpcLog_QuickStart
-- @subpage _PAGE_Libs_ZSIpcLog_Overview
-- @subpage _PAGE_Libs_ZSIpcLog_Usage_LogServer
-- @subpage _PAGE_Libs_ZSIpcLog_Usage_Loggers
-- @subpage _PAGE_Libs_ZSIpcLog_DllInterface
-

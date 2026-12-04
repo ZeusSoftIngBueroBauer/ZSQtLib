@@ -84,17 +84,6 @@ public: // class members
         The group name together with the type as string of the graphical objects must be unique
         and is used to add the object factory to the index tree of all registered factories. */
     static const QString c_strGroupNameConnections;    // = "Connections"
-    /*! Group name for selection points. */
-    static const QString c_strGroupNameSelectionPoints; // = "Selection Points"
-public: // class methods
-    //static int getObjFactoriesCount();
-    //static CObjFactory* getObjFactory(int i_idx);
-    static bool isFactoryGroupRegistered(const QString& i_strGroupName);
-    static CObjFactory* findObjFactory(const QString& i_strGraphObjPath);
-    static CObjFactory* findObjFactory(const QString& i_strGroupName, int i_iGraphObjType);
-    static CObjFactory* findObjFactory(const QString& i_strGroupName, const QString& i_strGraphObjType);
-public: // class methods
-    static ZS::System::CIdxTree* IdxTree() { return s_pIdxTree; }
 protected: // ctor
     CObjFactory(
         const QString& i_strGroupName,
@@ -131,13 +120,6 @@ public: // instance methods
 public: // instance methods
     void setToolIconPixmap( const QPixmap& i_pxm );
     QPixmap toolIconPixmap() const { return m_pxmToolIcon; }
-public: // instance methods
-    //void setFileDir( const QString& i_strFileDir );
-    //QString fileDir() const { return m_strFileDir; }
-    //void setFileName( const QString& i_strFileName );
-    //QString fileName() const { return m_strFileName; }
-    //void setFilePath( const QString& i_strFilePath );
-    //QString filePath() const;
 public: // overridables
     virtual QString getInitialObjName() const;
     virtual bool hasInitialSize() const { return false; }
@@ -149,11 +131,6 @@ protected: // class methods
     static QList<SLabelAnchorDscr> loadGraphObjGeometryLabels(QXmlStreamReader& i_xmlStreamReader);
     static void saveGraphObjConnectionPoints(CGraphObj* i_pGraphObj, QXmlStreamWriter& i_xmlStreamWriter);
     static QList<SLabelAnchorDscr> loadGraphObjConnectionPoints(QXmlStreamReader& i_xmlStreamReader);
-protected: // class members
-    /*! Counts the number of created object factories. On creating the first factory, the index tree is created.
-        On destroying the factories, the counter is decremented and if the counter reaches 0 the index is destroyed. */
-    static int s_iInstCount;
-    static ZS::System::CIdxTree* s_pIdxTree;
 protected: // instance members
     /*!< To group the factory in index tree (e.g. "Draw::Standard Shapes", "Draw::Widgets", "Draw::Electricity") */
     QString m_strGroupName;

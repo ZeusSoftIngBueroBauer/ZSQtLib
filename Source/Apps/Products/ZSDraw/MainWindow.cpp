@@ -14,7 +14,6 @@ Content: This file is part of the ZSQtLib.
 This file may be used with no license restrictions for your needs. But it is not
 allowed to resell any modules of the ZSQtLib veiling the original developer of
 the modules. Therefore the copyright link to ZeusSoft, Ing. Buero Bauer must not
-be removed from the header of the source code modules.
 
 ZeusSoft, Ing. Buero Bauer provides the source code as is without any guarantee
 that the code is written without faults.
@@ -205,131 +204,7 @@ CMainWindow::CMainWindow(
     QMainWindow(i_pWdgtParent, i_wflags),
     m_strWindowTitleAppName(i_strWindowTitleAppName),
     m_pTest(i_pTest),
-    // Object Factories
-    m_pObjFactoryLine(nullptr),
-    m_pObjFactoryRect(nullptr),
-    m_pObjFactoryEllipse(nullptr),
-    m_pObjFactoryPolyline(nullptr),
-    m_pObjFactoryPolygon(nullptr),
-    m_pObjFactoryText(nullptr),
-    m_pObjFactoryPixmap(nullptr),
-    m_pObjFactoryConnectionPoint(nullptr),
-    m_pObjFactoryConnectionLine(nullptr),
-    m_pObjFactoryGroup(nullptr),
-    // Menus and Actions
-    m_pMenuBar(nullptr),
-    // Menu - File
-    m_pMenuFile(nullptr),
-    m_pMenuLastUsedFiles(nullptr),
-    m_pToolBarFile(nullptr),
-    m_pActFileNew(nullptr),
-    m_pActFileOpen(nullptr),
-    m_pActFileSave(nullptr),
-    m_pActFileSaveAs(nullptr),
-    m_pActFilePageSetup(nullptr),
-    m_arLastUsedFiles(),
-    m_arpActsLastUsedFiles(),
-    m_bDrawingChangedSinceLastSave(false),
-    m_strCurrentFileAbsFilePath(),
-    m_dtCurrentFileLastUsed(),
-    m_pActFileQuit(nullptr),
-    // Menu - Mode
-    //m_pMenuMode(nullptr),
-    //m_pToolBarMode(nullptr),
-    //m_pActModeEdit(nullptr),
-    //m_pActModeView(nullptr),
-    // Menu - Draw
-    m_pMenuDraw(nullptr),
-    m_pActDrawChecked(nullptr),
-    // Menu - Draw - Settings
-    m_pMenuDrawSettings(nullptr),
-    m_pToolBarDrawSettings(nullptr),
-    m_pActDrawSettingsLine(nullptr),
-    m_pActDrawSettingsFill(nullptr),
-    m_pActDrawSettingsText(nullptr),
-    // Menu - Draw - Standard Shapes
-    m_pMenuDrawStandardShapes(nullptr),
-    m_pToolBarDrawStandardShapes(nullptr),
-    m_pActDrawStandardShapeLine(nullptr),
-    m_pActDrawStandardShapeRect(nullptr),
-    m_pActDrawStandardShapeEllipse(nullptr),
-    m_pActDrawStandardShapePolyline(nullptr),
-    m_pActDrawStandardShapePolygon(nullptr),
-    m_pActDrawStandardShapeText(nullptr),
-    // Menu - Draw - Graphics
-    m_pMenuDrawGraphics(nullptr),
-    m_pToolBarDrawGraphics(nullptr),
-    m_pActDrawGraphicsPixmap(nullptr),
-    // Menu - Draw - Connections
-    m_pMenuDrawConnections(nullptr),
-    m_pToolBarDrawConnections(nullptr),
-    m_pActDrawConnectionPoint(nullptr),
-    m_pActDrawConnectionLine(nullptr),
-    // Menu - Edit
-    m_pMenuEdit(nullptr),
-    // Menu - Edit - Select
-    m_pToolBarEditSelect(nullptr),
-    m_pActEditSelect(nullptr),
-    // Menu - Edit - Group
-    m_pToolBarEditGroup(nullptr),
-    m_pActEditGroup(nullptr),
-    m_pActEditUngroup(nullptr),
-    // Menu - Edit - Rotate and Mirror
-    m_pToolBarEditRotateAndMirror(nullptr),
-    // Menu - Edit - Rotate
-    m_pMenuEditRotate(nullptr),
-    m_pActEditRotateLeft(nullptr),
-    m_pActEditRotateRight(nullptr),
-    m_pEdtEditRotateAngle(nullptr),
-    // Menu - Edit - Mirror
-    m_pMenuEditMirror(nullptr),
-    m_pActEditMirrorVertical(nullptr),
-    m_pActEditMirrorHorizontal(nullptr),
-    // Menu - View
-    m_pMenuView(nullptr),
-    m_pToolBarView(nullptr),
-    m_pActViewZoomIn(nullptr),
-    m_pActViewZoomOut(nullptr),
-    m_pEdtViewZoomFactor_perCent(nullptr),
-    m_iViewZoomFactor_perCent(100),
-    // Menu - Debug
-    m_pMenuDebug(nullptr),
-    m_pActDebugErrLog(nullptr),
-    m_pActDebugUnits(nullptr),
-    m_pActDebugTraceServer(nullptr),
-    m_pActDebugTraceAdminObjs(nullptr),
-    m_pActDebugTest(nullptr),
-    // Menu - Info
-    m_pMenuInfo(nullptr),
-    m_pActInfoVersion(nullptr),
-    m_pActInfoSettingsFile(nullptr),
-    // Dock Widgets
-    // Dock Widget - Object Factories
-    m_pDockWdgtObjFactories(nullptr),
-    m_pTreeViewObjFactories(nullptr),
-    m_pModelObjFactories(nullptr),
-    // Dock Widget - GraphObjs
-    m_pDockWdgtGraphObjs(nullptr),
-    m_pWdgtGraphObjs(nullptr),
-    // Dialogs
-    m_pDlgTest(nullptr),
-    // Status Bar
-    m_pLblStatusBarMainWindowSize(nullptr),
-    m_pLblStatusBarDrawingSceneRect(nullptr),
-    m_pLblStatusBarDrawingSize(nullptr),
-    m_ptDrawingSceneMouseCursorPos(),
-    m_pLblStatusBarDrawingSceneMouseCursorPos_px(nullptr),
-    m_pLblStatusBarDrawingSceneMouseCursorPos_metric(nullptr),
-    m_pLblStatusBarDrawingViewMouseCursorPos(nullptr),
-    m_pLblStatusBarDrawingSceneEditTool(nullptr),
-    m_pLblStatusBarDrawingSceneEditMode(nullptr),
-    m_pLblStatusBarDrawingSceneGraphObjEditInfo(nullptr),
-    m_pLblErrors(nullptr),
-    // Central Widget with Drawing
-    m_pWdgtCentral(nullptr),
-    // Trace
-    m_pTrcAdminObj(nullptr),
-    m_pTrcAdminObjMouseEvents(nullptr)
+    m_iViewZoomFactor_perCent(100)
 {
     if (s_pThis != nullptr) {
         throw CException(__FILE__,__LINE__,EResultSingletonClassAlreadyInstantiated);
@@ -672,132 +547,8 @@ CMainWindow::~CMainWindow()
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObjMouseEvents);
     m_pTrcAdminObjMouseEvents = nullptr;
 
-    // Object Factories
-    m_pObjFactoryLine = nullptr;
-    m_pObjFactoryRect = nullptr;
-    m_pObjFactoryEllipse = nullptr;
-    m_pObjFactoryPolyline = nullptr;
-    m_pObjFactoryPolygon = nullptr;
-    m_pObjFactoryText = nullptr;
-    m_pObjFactoryPixmap = nullptr;
-    m_pObjFactoryConnectionPoint = nullptr;
-    m_pObjFactoryConnectionLine = nullptr;
-    m_pObjFactoryGroup = nullptr;
-    // Menus and Actions
-    m_pMenuBar = nullptr;
-    // Menu - File
-    m_pMenuFile = nullptr;
-    m_pMenuLastUsedFiles = nullptr;
-    m_pToolBarFile = nullptr;
-    m_pActFileNew = nullptr;
-    m_pActFileOpen = nullptr;
-    m_pActFileSave = nullptr;
-    m_pActFileSaveAs = nullptr;
-    m_pActFilePageSetup = nullptr;
-    //m_arLastUsedFiles.clear();
-    //m_arpActsLastUsedFiles.clear();
-    m_pActFileQuit = nullptr;
-    // Menu - Mode
-    //m_pMenuMode = nullptr;
-    //m_pToolBarMode = nullptr;
-    //m_pActModeEdit = nullptr;
-    //m_pActModeView = nullptr;
-    // Menu - Draw
-    m_pMenuDraw = nullptr;
-    m_pActDrawChecked = nullptr;
-    // Menu - Draw - Settings
-    m_pMenuDrawSettings = nullptr;
-    m_pToolBarDrawSettings = nullptr;
-    m_pActDrawSettingsLine = nullptr;
-    m_pActDrawSettingsFill = nullptr;
-    m_pActDrawSettingsText = nullptr;
-    // Menu - Draw - Standard Shapes
-    m_pMenuDrawStandardShapes = nullptr;
-    m_pToolBarDrawStandardShapes = nullptr;
-    m_pActDrawStandardShapeLine = nullptr;
-    m_pActDrawStandardShapeRect = nullptr;
-    m_pActDrawStandardShapeEllipse = nullptr;
-    m_pActDrawStandardShapePolyline = nullptr;
-    m_pActDrawStandardShapePolygon = nullptr;
-    m_pActDrawStandardShapeText = nullptr;
-    // Menu - Draw - Graphics
-    m_pMenuDrawGraphics = nullptr;
-    m_pToolBarDrawGraphics = nullptr;
-    m_pActDrawGraphicsPixmap = nullptr;
-    // Menu - Draw - Connections
-    m_pMenuDrawConnections = nullptr;
-    m_pToolBarDrawConnections = nullptr;
-    m_pActDrawConnectionPoint = nullptr;
-    m_pActDrawConnectionLine = nullptr;
-    // Menu - Edit
-    m_pMenuEdit = nullptr;
-    // Menu - Edit - Select
-    m_pToolBarEditSelect = nullptr;
-    m_pActEditSelect = nullptr;
-    // Menu - Edit - Group
-    m_pToolBarEditGroup = nullptr;
-    m_pActEditGroup = nullptr;
-    m_pActEditUngroup = nullptr;
-    // Menu - Edit - Rotate and Mirror
-    m_pToolBarEditRotateAndMirror = nullptr;
-    // Menu - Edit - Rotate
-    m_pMenuEditRotate = nullptr;
-    m_pActEditRotateLeft = nullptr;
-    m_pActEditRotateRight = nullptr;
-    m_pEdtEditRotateAngle = nullptr;
-    // Menu - Edit - Mirror
-    m_pMenuEditMirror = nullptr;
-    m_pActEditMirrorVertical = nullptr;
-    m_pActEditMirrorHorizontal = nullptr;
-    // Menu - View
-    m_pMenuView = nullptr;
-    m_pToolBarView = nullptr;
-    m_pActViewZoomIn = nullptr;
-    m_pActViewZoomOut = nullptr;
-    m_pEdtViewZoomFactor_perCent = nullptr;
-    m_iViewZoomFactor_perCent = 0;
-    // Menu - Trace
-    m_pMenuDebug = nullptr;
-    m_pActDebugErrLog = nullptr;
-    m_pActDebugUnits = nullptr;
-    m_pActDebugTraceServer = nullptr;
-    m_pActDebugTraceAdminObjs = nullptr;
-    m_pActDebugTest = nullptr;
-    // Menu - Info
-    m_pMenuInfo = nullptr;
-    m_pActInfoVersion = nullptr;
-    m_pActInfoSettingsFile = nullptr;
-    // Dock Widgets
-    // Dock Widget - Object Factories
-    m_pDockWdgtObjFactories = nullptr;
-    m_pTreeViewObjFactories = nullptr;
-    m_pModelObjFactories = nullptr;
-    // Dock Widget - GraphObjs
-    m_pDockWdgtGraphObjs = nullptr;
-    m_pWdgtGraphObjs = nullptr;
-    // Dialogs
-    m_pDlgTest = nullptr;
-    // Status Bar
-    m_pLblStatusBarMainWindowSize = nullptr;
-    m_pLblStatusBarDrawingSceneRect = nullptr;
-    m_pLblStatusBarDrawingSize = nullptr;
-    //m_ptDrawingSceneMouseCursorPos;
-    m_pLblStatusBarDrawingSceneMouseCursorPos_px = nullptr;
-    m_pLblStatusBarDrawingSceneMouseCursorPos_metric = nullptr;
-    m_pLblStatusBarDrawingViewMouseCursorPos = nullptr;
-    m_pLblStatusBarDrawingSceneEditTool = nullptr;
-    m_pLblStatusBarDrawingSceneEditMode = nullptr;
-    m_pLblStatusBarDrawingSceneGraphObjEditInfo = nullptr;
-    m_pLblErrors = nullptr;
-    // Central Widget with Drawing
-    m_pWdgtCentral = nullptr;
-    // Trace
-    m_pTrcAdminObj = nullptr;
-    m_pTrcAdminObjMouseEvents = nullptr;
-
     s_pThis = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected: // overridables of base class QWidget
@@ -910,11 +661,8 @@ void CMainWindow::createObjFactories()
         /* strMethod    */ "createObjFactories",
         /* strAddInfo   */ "" );
 
-    // <Menu> Draw
-    //============
-
-    // <Menu> Draw::Standard Shapes
-    //-----------------------------
+    // Standard Shapes
+    //----------------
 
     QPixmap pxmDrawStandardShapesLine16x16(":/ZS/Draw/GraphObjLine16x16.png");
     m_pObjFactoryLine = new CObjFactoryLine(pxmDrawStandardShapesLine16x16);
@@ -928,12 +676,14 @@ void CMainWindow::createObjFactories()
     m_pObjFactoryPolygon = new CObjFactoryPolygon(pxmDrawStandardShapesPolygon16x16);
     QPixmap pxmDrawStandardShapesText16x16(":/ZS/Draw/GraphObjText16x16.png");
     m_pObjFactoryText = new CObjFactoryText(pxmDrawStandardShapesText16x16);
-
-    // <Menu> Draw::Graphics
-    //----------------------
-
     QPixmap pxmDrawGraphicsPixmap16x16(":/ZS/Draw/GraphObjPixmap16x16.png");
     m_pObjFactoryPixmap = new CObjFactoryPixmap(pxmDrawGraphicsPixmap16x16);
+    QPixmap pxmEditGroup16x16(":/ZS/Draw/EditGroup16x16.png");
+    m_pObjFactoryGroup = new CObjFactoryGroup(pxmEditGroup16x16);
+
+    // Connections
+    //------------
+
     QPixmap pxmDrawConnectionPoint16x16(":/ZS/Draw/GraphObjConnectionPoint16x16.png");
     m_pObjFactoryConnectionPoint = new CObjFactoryConnectionPoint(pxmDrawConnectionPoint16x16);
     QPixmap pxmDrawConnectionLine16x16(":/ZS/Draw/GraphObjConnectionLine16x16.png");
@@ -987,13 +737,6 @@ void CMainWindow::createObjFactories()
             }
         }
     }
-
-    // <Menu> Edit
-    //============
-
-    QPixmap pxmEditGroup16x16(":/ZS/Draw/EditGroup16x16.png");
-    m_pObjFactoryGroup = new CObjFactoryGroup(pxmEditGroup16x16);
-
 } // createObjFactories
 
 //------------------------------------------------------------------------------

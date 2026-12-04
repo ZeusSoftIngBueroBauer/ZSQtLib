@@ -1,30 +1,4 @@
-@page _PAGE_Main_BuildInstructions Build Instructions
-
-- [QuickStartup](#quick-startup)
-  - [Create and Install ZSQtLib Libraries, Products and Tests](#create-and-install-zsqtlib-libraries-products-and-tests)
-  - [Use ZSQtLib Libraries in other Packages](#use-zsqtlib-libraries-in-other-packages)
-    - [find_package](#find_package)
-    - [target_link_libraries](#target_link_libraries)
-    - [target_include_libraries](#target_include_libraries)
-- [Additional Informations](#additional-informations)
-  - [Repository Content](#repository-content)
-    - [ZSSysVersion.h](#zssysversion.h)
-    - [CMake Version Config](#cmake-version-config)
-  - [Naming of the Generated Binaries](#naming-of-the-generated-binaries)
-  - [Create and Install ZSQtLib Libraries, Products and Test Applications](#create-and-install-zsqtlib-libraries-products-and-test-applications)
-    - [What need to be installed to use the libraries by other packages](#what-need-to-be-installed-to-use-the-libraries-by-other-packages)
-    - [CMake](#cmake)
-      - [Building the ZSQtLib](#building-the-zsqtlib)
-        - [Generate make files, build and install project](#generate-make-files-build-and-install-project)
-          - [Generator: Visual Studio 16 (2019)](#generator-visual-studio-16-2019)
-          - [Generator: MinGW Makefiles](#generator-mingw-makefiles)
-      - [Using (Referencing) the ZSQtLib Libraries in other Packages](#using-referencing-the-zsqtlib-libraries-in-other-packages)
-        - [C++ Internals](#c-internals)
-        - [CMake Usage](#cmake-usage)
-- [Appendix](#appendix)
-  - [Using Qt](#using-qt)
-  - [Linux Setup](#linux-setup)
-  - [Install Visual Studio](#install-visual-studio)
+@page _PAGE_Building Build Instructions
 
 # Quick Startup
 

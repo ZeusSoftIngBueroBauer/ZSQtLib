@@ -25,6 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryGroup.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
@@ -271,7 +272,7 @@ SErrResultInfo CObjFactoryGroup::saveGraphObj(
             QString strFactoryGroupName = pGraphObjChild->factoryGroupName();
             QString strGraphObjType = pGraphObjChild->typeAsString();
             QString strObjName = pGraphObjChild->name();
-            CObjFactory* pObjFactoryChild = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+            CObjFactory* pObjFactoryChild = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
             if (pObjFactoryChild != nullptr) {
                 i_xmlStreamWriter.writeStartElement(XmlStreamParser::c_strXmlElemNameGraphObj);
                 i_xmlStreamWriter.writeAttribute(XmlStreamParser::c_strXmlElemNameGraphObjFactoryGroupName, strFactoryGroupName);
@@ -291,7 +292,7 @@ SErrResultInfo CObjFactoryGroup::saveGraphObj(
                 QString strFactoryGroupName = pGraphObjChild->factoryGroupName();
                 QString strGraphObjType = pGraphObjChild->typeAsString();
                 QString strObjName = pGraphObjChild->name();
-                CObjFactory* pObjFactoryChild = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+                CObjFactory* pObjFactoryChild = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
                 if (pObjFactoryChild != nullptr) {
                     i_xmlStreamWriter.writeStartElement(XmlStreamParser::c_strXmlElemNameGraphObj);
                     i_xmlStreamWriter.writeAttribute(XmlStreamParser::c_strXmlElemNameGraphObjFactoryGroupName, strFactoryGroupName);
@@ -520,7 +521,7 @@ CGraphObj* CObjFactoryGroup::loadGraphObj(
                                 }
                             }
                             if (!i_xmlStreamReader.hasError()) {
-                                CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+                                CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
                                 if (pObjFactory == nullptr) {
                                     i_xmlStreamReader.raiseError(
                                         "ObjectFactory \"" + strFactoryGroupName + "::" + strGraphObjType + "\" for element \"" + strElemName + "\" not found");
