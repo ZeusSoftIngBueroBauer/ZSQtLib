@@ -26,11 +26,11 @@ may result in using the software modules.
 #include "MainWindow.h"
 #include "WidgetCentral.h"
 #include "App.h"
-#include "ZSDrawPluginInterface.h"
 
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryConnectionLine.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryConnectionPoint.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryEllipse.h"
@@ -68,7 +68,6 @@ may result in using the software modules.
 #include "ZSSys/ZSSysVersion.h"
 
 #include <QtCore/qfileinfo.h>
-#include <QtCore/qpluginloader.h>
 #include <QtCore/qsettings.h>
 #include <QtCore/qstandardpaths.h>
 #include <QtCore/qtimer.h>
@@ -228,11 +227,6 @@ CMainWindow::CMainWindow(
         /* strAddInfo   */ strMthInArgs );
 
     updateWindowTitle();
-
-    // Graph Object Factories
-    //-----------------------
-
-    createObjFactories();
 
     // Central Widget
     //---------------
@@ -406,92 +400,6 @@ CMainWindow::~CMainWindow()
     }
     m_pModelObjFactories = nullptr;
 
-    for (QPluginLoader* pPluginLoader : m_arpPluginLoaders) {
-        pPluginLoader->unload();
-        try {
-            delete pPluginLoader;
-        }
-        catch (...) {
-        }
-        pPluginLoader = nullptr;
-    }
-    m_arpPluginLoaders.clear();
-
-    try {
-        delete m_pObjFactoryLine;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryLine = nullptr;
-
-    try {
-        delete m_pObjFactoryRect;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryRect = nullptr;
-
-    try {
-        delete m_pObjFactoryEllipse;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryEllipse = nullptr;
-
-    try {
-        delete m_pObjFactoryPolyline;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryPolyline = nullptr;
-
-    try {
-        delete m_pObjFactoryPolygon;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryPolygon = nullptr;
-
-    try {
-        delete m_pObjFactoryText;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryText = nullptr;
-
-    try {
-        delete m_pObjFactoryPixmap;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryPixmap = nullptr;
-
-    try {
-        delete m_pObjFactoryConnectionPoint;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryConnectionPoint = nullptr;
-
-    try {
-        delete m_pObjFactoryConnectionLine;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryConnectionLine = nullptr;
-
-    try {
-        delete m_pObjFactoryGroup;
-    }
-    catch (...) {
-    }
-    m_pObjFactoryGroup = nullptr;
-
-    if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-        QString strRuntimeInfo = __FILE__ + QString(":") + QString::number(__LINE__);
-        mthTracer.trace(strRuntimeInfo);
-    }
-
     // Remove status bar section.
     if( m_pLblStatusBarMainWindowSize != nullptr ) {
         statusBar()->removeWidget(m_pLblStatusBarMainWindowSize);
@@ -648,96 +556,6 @@ void CMainWindow::updateWindowTitle()
 /*==============================================================================
 protected: // instance methods (for ctor)
 ==============================================================================*/
-
-//------------------------------------------------------------------------------
-/*! Creates the graphical object factories used in the application.
-*/
-void CMainWindow::createObjFactories()
-//------------------------------------------------------------------------------
-{
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObj,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "createObjFactories",
-        /* strAddInfo   */ "" );
-
-    // Standard Shapes
-    //----------------
-
-    QPixmap pxmDrawStandardShapesLine16x16(":/ZS/Draw/GraphObjLine16x16.png");
-    m_pObjFactoryLine = new CObjFactoryLine(pxmDrawStandardShapesLine16x16);
-    QPixmap pxmDrawStandardShapesRect16x16(":/ZS/Draw/GraphObjRect16x16.png");
-    m_pObjFactoryRect = new CObjFactoryRect(pxmDrawStandardShapesRect16x16);
-    QPixmap pxmDrawStandardShapesEllipse16x16(":/ZS/Draw/GraphObjEllipse16x16.png");
-    m_pObjFactoryEllipse = new CObjFactoryEllipse(pxmDrawStandardShapesEllipse16x16);
-    QPixmap pxmDrawStandardShapesPolyline16x16(":/ZS/Draw/GraphObjPolyline16x16.png");
-    m_pObjFactoryPolyline = new CObjFactoryPolyline(pxmDrawStandardShapesPolyline16x16);
-    QPixmap pxmDrawStandardShapesPolygon16x16(":/ZS/Draw/GraphObjPolygon16x16.png");
-    m_pObjFactoryPolygon = new CObjFactoryPolygon(pxmDrawStandardShapesPolygon16x16);
-    QPixmap pxmDrawStandardShapesText16x16(":/ZS/Draw/GraphObjText16x16.png");
-    m_pObjFactoryText = new CObjFactoryText(pxmDrawStandardShapesText16x16);
-    QPixmap pxmDrawGraphicsPixmap16x16(":/ZS/Draw/GraphObjPixmap16x16.png");
-    m_pObjFactoryPixmap = new CObjFactoryPixmap(pxmDrawGraphicsPixmap16x16);
-    QPixmap pxmEditGroup16x16(":/ZS/Draw/EditGroup16x16.png");
-    m_pObjFactoryGroup = new CObjFactoryGroup(pxmEditGroup16x16);
-
-    // Connections
-    //------------
-
-    QPixmap pxmDrawConnectionPoint16x16(":/ZS/Draw/GraphObjConnectionPoint16x16.png");
-    m_pObjFactoryConnectionPoint = new CObjFactoryConnectionPoint(pxmDrawConnectionPoint16x16);
-    QPixmap pxmDrawConnectionLine16x16(":/ZS/Draw/GraphObjConnectionLine16x16.png");
-    m_pObjFactoryConnectionLine = new CObjFactoryConnectionLine(pxmDrawConnectionLine16x16);
-
-    // Plugins
-    //--------
-
-    QDir dirPlugins(qApp->applicationDirPath() + "/plugins/zsdraw");
-    QStringList strlstPlugins = dirPlugins.entryList(QDir::Files);
-
-    for (const QString &strPluginFileName : strlstPlugins) {
-        QString strAbsFilePath = dirPlugins.absoluteFilePath(strPluginFileName);
-        QPluginLoader* pPluginLoader = new QPluginLoader(strAbsFilePath);
-        QObject* pObjPluginLoader = pPluginLoader->instance();
-        if (pObjPluginLoader == nullptr) {
-            QString strAddErrInfo = "Plugin '" + strPluginFileName + "'could not be loaded. "
-                + pPluginLoader->errorString();
-            SErrResultInfo errResultInfo(
-                /* strNameSpace  */ NameSpace(),
-                /* strClassName  */ ClassName(),
-                /* strObjName    */ objectName(),
-                /* strMthName    */ "createObjFactories",
-                /* result        */ EResult::EResultFileReadContent,
-                /* severity      */ EResultSeverityWarning,
-                /* strAddErrInfo */ strAddErrInfo);
-            CErrLog::GetInstance()->addEntry(errResultInfo);
-        }
-        else {
-            Plugins::IDrawPluginInterface* pDrawPluingInterface =
-                qobject_cast<Plugins::IDrawPluginInterface*>(pObjPluginLoader);
-            if (pDrawPluingInterface == nullptr) {
-                QString strAddErrInfo = "Invalid plugin '" + strPluginFileName + "'. "
-                    + "DrawPluginInterface not implemented.";
-                SErrResultInfo errResultInfo(
-                    /* strNameSpace  */ NameSpace(),
-                    /* strClassName  */ ClassName(),
-                    /* strObjName    */ objectName(),
-                    /* strMthName    */ "createObjFactories",
-                    /* result        */ EResult::EResultFileReadContent,
-                    /* severity      */ EResultSeverityWarning,
-                    /* strAddErrInfo */ strAddErrInfo);
-                CErrLog::GetInstance()->addEntry(errResultInfo);
-                pPluginLoader->unload();
-                delete pPluginLoader;
-                pPluginLoader = nullptr;
-            }
-            else {
-                pDrawPluingInterface->createObjFactories();
-                m_arpPluginLoaders.append(pPluginLoader);
-            }
-        }
-    }
-} // createObjFactories
 
 //------------------------------------------------------------------------------
 /*! Creates all the actions used in the menu and in the toolbars.
@@ -1797,42 +1615,39 @@ void CMainWindow::createDockWidgets()
     // <DockWidget> Tree View Object Factories
     //----------------------------------------
 
-    if (!m_arpPluginLoaders.isEmpty())
-    {
-        m_pDockWdgtObjFactories = new QDockWidget("Tool Box");
-        m_pDockWdgtObjFactories->setObjectName("Object Factories");
-        m_pDockWdgtObjFactories->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
+    m_pDockWdgtObjFactories = new QDockWidget("Tool Box");
+    m_pDockWdgtObjFactories->setObjectName("Object Factories");
+    m_pDockWdgtObjFactories->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
 
-        m_pModelObjFactories = new CObjFactoriesModel(CObjFactory::IdxTree());
-        m_pTreeViewObjFactories = new QTreeView(this);
+    m_pModelObjFactories = new CObjFactoriesModel(CObjFactories::idxTree());
+    m_pTreeViewObjFactories = new QTreeView(this);
 
-        m_pTreeViewObjFactories->setModel(m_pModelObjFactories);
-        m_pTreeViewObjFactories->setSelectionBehavior(QAbstractItemView::SelectItems);
-        m_pTreeViewObjFactories->setSelectionMode(QAbstractItemView::SingleSelection);
-        //m_pTreeViewObjFactories->setAllColumnsShowFocus(true);
-        m_pTreeViewObjFactories->setDragEnabled(true);
-        m_pTreeViewObjFactories->setDropIndicatorShown(true);
-        // Please note that the first column should not be hidden to allow
-        // collapsing and expanding the tree view.
-        m_pTreeViewObjFactories->showColumn(CObjFactoriesModel::EColumnNodeName);
+    m_pTreeViewObjFactories->setModel(m_pModelObjFactories);
+    m_pTreeViewObjFactories->setSelectionBehavior(QAbstractItemView::SelectItems);
+    m_pTreeViewObjFactories->setSelectionMode(QAbstractItemView::SingleSelection);
+    //m_pTreeViewObjFactories->setAllColumnsShowFocus(true);
+    m_pTreeViewObjFactories->setDragEnabled(true);
+    m_pTreeViewObjFactories->setDropIndicatorShown(true);
+    // Please note that the first column should not be hidden to allow
+    // collapsing and expanding the tree view.
+    m_pTreeViewObjFactories->showColumn(CObjFactoriesModel::EColumnNodeName);
 
-        m_pDockWdgtObjFactories->setWidget(m_pTreeViewObjFactories);
+    m_pDockWdgtObjFactories->setWidget(m_pTreeViewObjFactories);
 
-        addDockWidget(Qt::LeftDockWidgetArea, m_pDockWdgtObjFactories);
+    addDockWidget(Qt::LeftDockWidgetArea, m_pDockWdgtObjFactories);
 
-        QObject::connect(
-            m_pTreeViewObjFactories, &QTreeView::expanded,
-            this, &CMainWindow::onTreeViewObjFactoriesExpanded );
-        QObject::connect(
-            m_pTreeViewObjFactories->selectionModel(), &QItemSelectionModel::currentChanged,
-            this, &CMainWindow::onTreeViewObjFactoriesCurrentChanged );
+    QObject::connect(
+        m_pTreeViewObjFactories, &QTreeView::expanded,
+        this, &CMainWindow::onTreeViewObjFactoriesExpanded );
+    QObject::connect(
+        m_pTreeViewObjFactories->selectionModel(), &QItemSelectionModel::currentChanged,
+        this, &CMainWindow::onTreeViewObjFactoriesCurrentChanged );
 
-        if (m_pMenuView != nullptr) {
-            if (!m_pMenuView->isEmpty()) {
-                m_pMenuView->addSeparator();
-            }
-            m_pMenuView->addAction(m_pDockWdgtObjFactories->toggleViewAction());
+    if (m_pMenuView != nullptr) {
+        if (!m_pMenuView->isEmpty()) {
+            m_pMenuView->addSeparator();
         }
+        m_pMenuView->addAction(m_pDockWdgtObjFactories->toggleViewAction());
     }
 
     // Dock Widget - GraphObjs
@@ -2749,18 +2564,20 @@ void CMainWindow::onActionDrawStandardShapeLineToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeLine ) {
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryLine::GraphObjTypeName());
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeLine) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeLine;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryLine);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawStandardShapeLine ) {
+        if (m_pActDrawChecked == m_pActDrawStandardShapeLine) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryLine ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2781,19 +2598,20 @@ void CMainWindow::onActionDrawStandardShapeRectToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryRect::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeRect ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeRect;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryRect);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawStandardShapeRect ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryRect ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2814,19 +2632,20 @@ void CMainWindow::onActionDrawStandardShapeEllipseToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryEllipse::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeEllipse ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeEllipse;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryEllipse);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawStandardShapeEllipse ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryEllipse ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2847,19 +2666,20 @@ void CMainWindow::onActionDrawStandardShapePolylineToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPolyline::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapePolyline ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapePolyline;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryPolyline);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawStandardShapePolyline ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryPolyline ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2880,19 +2700,20 @@ void CMainWindow::onActionDrawStandardShapePolygonToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPolygon::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapePolygon ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapePolygon;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryPolygon);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawStandardShapePolygon ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryPolygon ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2913,19 +2734,20 @@ void CMainWindow::onActionDrawStandardShapeTextToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryText::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeText ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeText;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryText);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawStandardShapeText ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryText ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2965,8 +2787,10 @@ void CMainWindow::onActionDrawGraphicsPixmapTriggered(bool i_bChecked)
 
     if( !strFileName.isEmpty() ) {
         CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
+        CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+            CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPixmap::GraphObjTypeName());
         //m_pObjFactoryPixmap->setFileName(strFileName);
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryPixmap);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
 }
 
@@ -2989,19 +2813,20 @@ void CMainWindow::onActionDrawConnectionPointToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryConnectionPoint::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionPoint ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawConnectionPoint;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryConnectionPoint);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawConnectionPoint ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryConnectionPoint ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -3022,19 +2847,20 @@ void CMainWindow::onActionDrawConnectionLineToggled(bool i_bChecked)
         /* strAddInfo   */ strMthInArgs );
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryConnectionLine::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionLine ) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawConnectionLine;
-        pDrawingScene->setCurrentDrawingTool(m_pObjFactoryConnectionLine);
+        pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
         if( m_pActDrawChecked == m_pActDrawConnectionLine ) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryConnectionLine ) {
+        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -4242,7 +4068,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawStandardShapeLine->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryLine) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryLine::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawStandardShapeLine->setChecked(true);
                 }
                 else {
@@ -4257,7 +4085,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawStandardShapeRect->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryRect) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryRect::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawStandardShapeRect->setChecked(true);
                 }
                 else {
@@ -4272,7 +4102,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawStandardShapeEllipse->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryEllipse) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryEllipse::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawStandardShapeEllipse->setChecked(true);
                 }
                 else {
@@ -4287,7 +4119,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawStandardShapePolyline->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryPolyline) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPolyline::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawStandardShapePolyline->setChecked(true);
                 }
                 else {
@@ -4302,7 +4136,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawStandardShapePolygon->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryPolygon) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPolygon::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawStandardShapePolygon->setChecked(true);
                 }
                 else {
@@ -4317,7 +4153,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawStandardShapeText->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryText) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryText::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawStandardShapeText->setChecked(true);
                 }
                 else {
@@ -4348,7 +4186,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawConnectionPoint->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryConnectionPoint) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryConnectionPoint::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawConnectionPoint->setChecked(true);
                 }
                 else {
@@ -4363,7 +4203,9 @@ void CMainWindow::updateActions()
             }
             else {
                 m_pActDrawConnectionLine->setEnabled(true);
-                if (pDrawingScene->getCurrentDrawingTool() == m_pObjFactoryConnectionLine) {
+                CObjFactory* pObjFactory = CObjFactories::getObjFactory(
+                    CObjFactories::c_strGroupNameStandardShapes, CObjFactoryConnectionLine::GraphObjTypeName());
+                if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
                     m_pActDrawConnectionLine->setChecked(true);
                 }
                 else {

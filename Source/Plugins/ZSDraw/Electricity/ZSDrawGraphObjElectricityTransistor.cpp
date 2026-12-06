@@ -32,6 +32,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjPolygon.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -225,9 +226,9 @@ CGraphObjTransistor::CGraphObjTransistor(
     }
 
     CObjFactory* pObjFactoryEllipse =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeEllipse);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeEllipse);
     CObjFactory* pObjFactoryLine =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
     double fBodyDiameter = physValRectGroup.width().getVal() - physValRectGroup.width().getVal()/4.0;
     CPhysValRect physValRectBody = physValRectGroup;

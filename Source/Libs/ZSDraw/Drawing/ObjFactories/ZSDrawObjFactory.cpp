@@ -26,20 +26,11 @@ may result in using the software modules.
 
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
-//#include "ZSDraw/Drawing/ZSDrawingScene.h"
-//#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrLog.h"
-//#include "ZSSys/ZSSysException.h"
-//#include "ZSSys/ZSSysIdxTree.h"
-//#include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
-
-//#include <QtCore/QCoreApplication>
-//#include <QtCore/QDir>
-//#include <QtCore/QFileInfo>
 
 #if QT_VERSION < 0x050000
 #include <QtXml/qxmlstream.h>
@@ -72,7 +63,10 @@ protected: // ctor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-/*! Creates an instance of the object factory.
+/*! @brief Creates an instance of the object factory.
+
+    @note After creating the object factory it must be added to the container
+          of all registered factories by calling "CObjFactories::addObjFactory".
 
     @param i_strGroupName [in]
         To group the factory in index tree
@@ -126,8 +120,6 @@ CObjFactory::CObjFactory(
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
         /* strAddInfo   */ strMthInArgs );
-
-    CObjFactories::addObjFactory(this);
 }
 
 /*==============================================================================
@@ -135,6 +127,11 @@ public: // dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the instance of the object factory.
+
+    @note The destructor removes the object factory from the container
+          of all registered factories.
+*/
 CObjFactory::~CObjFactory()
 //------------------------------------------------------------------------------
 {

@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
-
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 
 #include "ZSSys/ZSSysErrResult.h"
@@ -59,6 +58,52 @@ static CObjFactories* s_pTheInst = nullptr;
 /*==============================================================================
 public: // class methods
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! @brief Creates an instance of the singleton class and returns the pointer to
+           the created instance.
+
+    @note To avoid that a memory leak is reported when quitting the application
+          the application should create the singleton instance during startup and
+          should destroy the instance during shutdown.
+
+    @note Throws an exception if the singleton is already instantiated.
+*/
+CObjFactories* CObjFactories::createInstance()
+//------------------------------------------------------------------------------
+{
+    if (s_pTheInst != nullptr) {
+        throw CException(__FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated);
+    }
+    s_pTheInst = new CObjFactories();
+    return s_pTheInst;
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Destroys the singleton class.
+
+    @note This method should be called to avoid that a memory leak is reported
+          when quitting the application.
+
+    @note Throws an exception if the singleton singleton has not been created or
+          the passed pointer to the singleton class is not equal to the stored pointer.
+*/
+void CObjFactories::destroyInstance(CObjFactories* i_pObjFactories)
+//------------------------------------------------------------------------------
+{
+    if (s_pTheInst == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultSingletonClassNotInstantiated);
+    }
+    if (s_pTheInst != i_pObjFactories) {
+        throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    }
+    try {
+        delete s_pTheInst;
+    }
+    catch (...) {
+    }
+    s_pTheInst = nullptr;
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Checks whether factories for the given group name are registered.
@@ -196,24 +241,37 @@ void CObjFactories::removeObjFactory(CObjFactory* i_pObjFactory)
     pObjFactories->m_pIdxTree->remove(i_pObjFactory);
 }
 
+//------------------------------------------------------------------------------
+/*! @brief Releases (destroys) all registered object factories.
+
+    @note This method should be called when quitting the application.
+*/
+void CObjFactories::releaseAllObjFactories()
+//------------------------------------------------------------------------------
+{
+    CObjFactories* pObjFactories = getInstance();
+    if (pObjFactories == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultSingletonClassNotInstantiated);
+    }
+    pObjFactories->m_pIdxTree->clear();
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Returns a reference to the index tree of all registered factories.
+*/
+ZS::System::CIdxTree* CObjFactories::idxTree()
+//------------------------------------------------------------------------------
+{
+    CObjFactories* pObjFactories = getInstance();
+    if (pObjFactories == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultSingletonClassNotInstantiated);
+    }
+    return pObjFactories->m_pIdxTree;
+}
+
 /*==============================================================================
 protected: // class methods
 ==============================================================================*/
-
-//------------------------------------------------------------------------------
-/*! @brief Creates an instance of the singleton class.
-
-    @note Throws an exception if the singleton is already instantiated.
-*/
-CObjFactories* CObjFactories::createInstance()
-//------------------------------------------------------------------------------
-{
-    if (s_pTheInst != nullptr) {
-        throw CException(__FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated);
-    }
-    s_pTheInst = new CObjFactories();
-    return s_pTheInst;
-}
 
 //------------------------------------------------------------------------------
 /*! @brief Returns a reference to the singleton class or nullptr, if the singleton
@@ -228,29 +286,6 @@ CObjFactories* CObjFactories::getInstance()
     return s_pTheInst;
 }
 
-//------------------------------------------------------------------------------
-/*! @brief Destroys the singleton class.
-
-    @note Throws an exception if the singleton singleton has not been created or
-          the passed pointer to the singleton class is not equal to the stored pointer.
-*/
-void CObjFactories::destroyInstance(CObjFactories* i_pObjFactories)
-//------------------------------------------------------------------------------
-{
-    if (s_pTheInst == nullptr) {
-        throw CException(__FILE__, __LINE__, EResultSingletonClassNotInstantiated);
-    }
-    if (s_pTheInst != i_pObjFactories) {
-        throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
-    }
-    try {
-        delete s_pTheInst;
-    }
-    catch (...) {
-    }
-    s_pTheInst = nullptr;
-}
-
 /*==============================================================================
 protected: // ctors and dtor
 ==============================================================================*/
@@ -259,7 +294,7 @@ protected: // ctors and dtor
 /*! @brief Creates an instance of the object factory container.
 */
 CObjFactories::CObjFactories() :
-    //------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
     QObject(),
     m_pIdxTree(new CIdxTree("DrawObjectFactories", nullptr, c_strGroupSeparater))
 {

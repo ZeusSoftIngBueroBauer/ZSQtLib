@@ -27,7 +27,19 @@ may result in using the software modules.
 #include "App.h"
 #include "MainWindow.h"
 #include "Test/Test.h"
+#include "ZSDrawPluginInterface.h"
 
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryConnectionLine.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryConnectionPoint.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryEllipse.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryGroup.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryLine.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryPixmap.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryPolygon.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryPolyline.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryRect.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryText.h"
 #include "ZSIpcTrace/ZSIpcTrcServer.h"
 #include "ZSSysGUI/ZSSysErrLogModel.h"
 #include "ZSSys/ZSSysApp.h"
@@ -42,7 +54,8 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 
-//#include <QtCore/qdir.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qpluginloader.h>
 //#include <QtCore/qfileinfo.h>
 //#include <QtCore/qsettings.h>
 //#include <QtCore/qthread.h>
@@ -198,6 +211,10 @@ CApplication::CApplication(
     //    "QLineEdit:read-only { "
     //        "color: #7070F0;"
     //        "background-color: #F8F8F8; }");
+
+    m_pDrawObjFactories = ZS::Draw::CObjFactories::createInstance();
+
+    registerObjectFactories();
 }
 
 //------------------------------------------------------------------------------
@@ -211,6 +228,21 @@ CApplication::~CApplication()
         /* strAddInfo   */ "" );
 
     m_pTrcServer->saveAdminObjs();
+
+    ZS::Draw::CObjFactories::destroyInstance(m_pDrawObjFactories);
+
+    //ZS::Draw::CObjFactories::releaseAllObjFactories();
+
+    for (QPluginLoader* pPluginLoader : m_arpPluginLoaders) {
+        pPluginLoader->unload();
+        try {
+            delete pPluginLoader;
+        }
+        catch (...) {
+        }
+        pPluginLoader = nullptr;
+    }
+    m_arpPluginLoaders.clear();
 
     try {
         delete m_pMainWindow;
@@ -250,6 +282,96 @@ CApplication::~CApplication()
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Registers (adds) the graphical object factories used in the application.
+*/
+void CApplication::registerObjectFactories()
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "registerObjectFactories",
+        /* strAddInfo   */ "" );
+
+    // Standard Shapes
+    //----------------
+
+    QPixmap pxmDrawStandardShapesLine16x16(":/ZS/Draw/GraphObjLine16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryLine(pxmDrawStandardShapesLine16x16));
+    QPixmap pxmDrawStandardShapesRect16x16(":/ZS/Draw/GraphObjRect16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryRect(pxmDrawStandardShapesRect16x16));
+    QPixmap pxmDrawStandardShapesEllipse16x16(":/ZS/Draw/GraphObjEllipse16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryEllipse(pxmDrawStandardShapesEllipse16x16));
+    QPixmap pxmDrawStandardShapesPolyline16x16(":/ZS/Draw/GraphObjPolyline16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryPolyline(pxmDrawStandardShapesPolyline16x16));
+    QPixmap pxmDrawStandardShapesPolygon16x16(":/ZS/Draw/GraphObjPolygon16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryPolygon(pxmDrawStandardShapesPolygon16x16));
+    QPixmap pxmDrawStandardShapesText16x16(":/ZS/Draw/GraphObjText16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryText(pxmDrawStandardShapesText16x16));
+    QPixmap pxmDrawGraphicsPixmap16x16(":/ZS/Draw/GraphObjPixmap16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryPixmap(pxmDrawGraphicsPixmap16x16));
+    QPixmap pxmEditGroup16x16(":/ZS/Draw/EditGroup16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryGroup(pxmEditGroup16x16));
+
+    // Connections
+    //------------
+
+    QPixmap pxmDrawConnectionPoint16x16(":/ZS/Draw/GraphObjConnectionPoint16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryConnectionPoint(pxmDrawConnectionPoint16x16));
+    QPixmap pxmDrawConnectionLine16x16(":/ZS/Draw/GraphObjConnectionLine16x16.png");
+    ZS::Draw::CObjFactories::addObjFactory(new ZS::Draw::CObjFactoryConnectionLine(pxmDrawConnectionLine16x16));
+
+    // Plugins
+    //--------
+
+    QDir dirPlugins(qApp->applicationDirPath() + "/plugins/zsdraw");
+    QStringList strlstPlugins = dirPlugins.entryList(QDir::Files);
+
+    for (const QString &strPluginFileName : strlstPlugins) {
+        QString strAbsFilePath = dirPlugins.absoluteFilePath(strPluginFileName);
+        QPluginLoader* pPluginLoader = new QPluginLoader(strAbsFilePath);
+        QObject* pObjPluginLoader = pPluginLoader->instance();
+        if (pObjPluginLoader == nullptr) {
+            QString strAddErrInfo = "Plugin '" + strPluginFileName + "'could not be loaded. "
+                + pPluginLoader->errorString();
+            SErrResultInfo errResultInfo(
+                /* strNameSpace  */ NameSpace(),
+                /* strClassName  */ ClassName(),
+                /* strObjName    */ objectName(),
+                /* strMthName    */ "createObjFactories",
+                /* result        */ EResult::EResultFileReadContent,
+                /* severity      */ EResultSeverityWarning,
+                /* strAddErrInfo */ strAddErrInfo);
+            CErrLog::GetInstance()->addEntry(errResultInfo);
+        }
+        else {
+            ZS::Draw::Plugins::IDrawPluginInterface* pDrawPluingInterface =
+                qobject_cast<ZS::Draw::Plugins::IDrawPluginInterface*>(pObjPluginLoader);
+            if (pDrawPluingInterface == nullptr) {
+                QString strAddErrInfo = "Invalid plugin '" + strPluginFileName + "'. "
+                    + "DrawPluginInterface not implemented.";
+                SErrResultInfo errResultInfo(
+                    /* strNameSpace  */ NameSpace(),
+                    /* strClassName  */ ClassName(),
+                    /* strObjName    */ objectName(),
+                    /* strMthName    */ "createObjFactories",
+                    /* result        */ EResult::EResultFileReadContent,
+                    /* severity      */ EResultSeverityWarning,
+                    /* strAddErrInfo */ strAddErrInfo);
+                CErrLog::GetInstance()->addEntry(errResultInfo);
+                pPluginLoader->unload();
+                delete pPluginLoader;
+                pPluginLoader = nullptr;
+            }
+            else {
+                pDrawPluingInterface->createObjFactories();
+                m_arpPluginLoaders.append(pPluginLoader);
+            }
+        }
+    }
+}
 
 //------------------------------------------------------------------------------
 void CApplication::createAndShowMainWindow(

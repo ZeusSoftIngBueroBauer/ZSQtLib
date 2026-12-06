@@ -42,7 +42,6 @@ class QDoubleSpinBox;
 class QGraphicsItem;
 class QLabel;
 class QModelIndex;
-class QPluginLoader;
 class QPushButton;
 class QSpinBox;
 class QTreeView;
@@ -327,7 +326,6 @@ protected: // class members
 protected: // instance members
     QString m_strWindowTitleAppName;
     ZS::Test::CTest* m_pTest = nullptr;
-    QList<QPluginLoader*> m_arpPluginLoaders;
     // Menus and Actions
     QMenuBar* m_pMenuBar = nullptr;
     // Menu - File

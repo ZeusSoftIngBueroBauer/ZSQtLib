@@ -48,6 +48,8 @@ class ZSDRAWDLL_API CObjFactories : public QObject
 public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CObjFactories"; }
+    static CObjFactories* createInstance();
+    static void destroyInstance(CObjFactories* i_pObjFactories);
 public: // class members
     /*! Separator used to name group of factories. */
     static const QString c_strGroupSeparater;   // = "::"
@@ -66,15 +68,13 @@ public: // class methods
     static CObjFactory* getObjFactory(const QString& i_strGroupName, const QString& i_strGraphObjType);
     static void addObjFactory(CObjFactory* i_pObjFactory);
     static void removeObjFactory(CObjFactory* i_pObjFactory);
+    static void releaseAllObjFactories();
+    static ZS::System::CIdxTree* idxTree();
 protected: // class methods
-    static CObjFactories* createInstance();
     static CObjFactories* getInstance();
-    static void destroyInstance(CObjFactories* i_pObjFactories);
 protected: // ctors and dtor
     CObjFactories();
     virtual ~CObjFactories();
-public: // instance methods
-    //ZS::System::CIdxTree* idxTree() { return m_pIdxTree; }
 protected: // instance members
     ZS::System::CIdxTree* m_pIdxTree = nullptr;
 

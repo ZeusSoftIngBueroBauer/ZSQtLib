@@ -41,18 +41,13 @@ class QGraphicsItem;
 class QXmlStreamReader;
 class QXmlStreamWriter;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
-}
-namespace System
-{
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CDrawSettings;
@@ -62,8 +57,7 @@ class CGraphObjLabel;
 class CPhysValPoint;
 
 //******************************************************************************
-/*! 
-    TODO: Introduce class CObjFactories (or FactoryContainer).
+/*! @brief Factory to create graphical objects of a certain type.
 */
 class ZSDRAWDLL_API CObjFactory : public QObject, public ZS::System::CIdxTreeEntry
 //******************************************************************************
@@ -147,8 +141,6 @@ protected: // instance members
 
 }; // class CObjFactory
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObj_h

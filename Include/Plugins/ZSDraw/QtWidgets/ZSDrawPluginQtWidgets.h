@@ -31,13 +31,6 @@ may result in using the software modules.
 
 namespace ZS::Draw::Plugins::QtWidgets
 {
-class CObjFactoryWdgtCheckBox;
-class CObjFactoryWdgtComboBox;
-class CObjFactoryWdgtGroupBox;
-class CObjFactoryWdgtLabel;
-class CObjFactoryWdgtLineEdit;
-class CObjFactoryWdgtPushButton;
-
 class CDrawPluginQtWidgets : public QObject, public IDrawPluginInterface
 {
     Q_OBJECT
@@ -52,13 +45,6 @@ public: // ctors and dtor
     ~CDrawPluginQtWidgets() override;
 public: // interface methods of IDrawPluginInterface
     void createObjFactories() override;
-private: // instance members
-    CObjFactoryWdgtCheckBox* m_pObjFactoryWdgtCheckBox = nullptr;
-    CObjFactoryWdgtComboBox* m_pObjFactoryWdgtComboBox = nullptr;
-    CObjFactoryWdgtGroupBox* m_pObjFactoryWdgtGroupBox = nullptr;
-    CObjFactoryWdgtLabel* m_pObjFactoryWdgtLabel = nullptr;
-    CObjFactoryWdgtLineEdit* m_pObjFactoryWdgtLineEdit = nullptr;
-    CObjFactoryWdgtPushButton* m_pObjFactoryWdgtPushButton = nullptr;
 };
 
 } // namespace ZS::Draw::Plugins::QtWidgets

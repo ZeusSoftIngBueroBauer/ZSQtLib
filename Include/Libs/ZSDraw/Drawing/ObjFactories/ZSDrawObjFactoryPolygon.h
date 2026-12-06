@@ -37,10 +37,9 @@ class ZSDRAWDLL_API CObjFactoryPolygon : public CObjFactory
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryPolygon"; }
+    static QString GraphObjTypeName() { return graphObjType2Str(EGraphObjTypePolygon); }
 public: // ctors and dtor
     CObjFactoryPolygon( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryPolygon() override;
@@ -51,8 +50,8 @@ protected: // ctor (used by derived classes, e.g. CObjFactoryPolyline)
         const QString& i_strGraphObjType,
         const QPixmap& i_pxmToolIcon = QPixmap() );
 public: // interface methods of base class CObjFactory
-    QString graphObjTypeName() const override { return graphObjType2Str(EGraphObjTypePolygon); }
-    QString graphObjNamePrefix() const override { return graphObjType2Str(EGraphObjTypePolygon); }
+    QString graphObjTypeName() const override { return GraphObjTypeName(); }
+    QString graphObjNamePrefix() const override { return GraphObjTypeName(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

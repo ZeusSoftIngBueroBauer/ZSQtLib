@@ -34,19 +34,19 @@ may result in using the software modules.
 #include "ZSIpc/ZSIpcSrvCltMsg.h"
 #include "ZSSys/ZSSysRequestQueue.h"
 
-namespace ZS
-{
-namespace System
+class QPluginLoader;
+
+namespace ZS::System
 {
 class CTrcAdminObj;
 class CIpcTrcServer;
 }
+namespace ZS::Draw
+{
+class CObjFactories;
+}
 
-namespace Apps
-{
-namespace Products
-{
-namespace Draw
+namespace ZS::Apps::Products::Draw
 {
 class CMainWindow;
 class CTest;
@@ -70,6 +70,7 @@ public: // ctors and dtor
         const QString& i_strAppName );
     ~CApplication();
 public: // instance methods
+    void registerObjectFactories();
     void createAndShowMainWindow(
         const QString& i_strMainWindowTitle,
         const QString& i_strFileName);
@@ -78,17 +79,13 @@ protected slots: // instance methods of system shutdown
 protected: // instance members
     ZS::Trace::CIpcTrcServer* m_pTrcServer;
     CTest* m_pTest;
+    ZS::Draw::CObjFactories* m_pDrawObjFactories = nullptr;
+    QList<QPluginLoader*> m_arpPluginLoaders;
     CMainWindow* m_pMainWindow;
     ZS::System::CTrcAdminObj* m_pTrcAdminObj;
 
 }; // class CApplication
 
-} // namespace Draw
-
-} // namespace Products
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Products::Draw
 
 #endif // #ifndef ZSApps_Draw_App_h

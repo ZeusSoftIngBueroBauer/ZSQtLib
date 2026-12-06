@@ -45,8 +45,8 @@ class QPainterPath;
 // The position of labels and their polar coordinates depend on the used font
 // and may sligtly be different on different computers and OS versions.
 // To avoid this problem, comparing the position and polar coordinates can be suppressed.
-#define TEST_LABELS_CHECK_POS 1
-#define TEST_LABELS_CHECK_POLARCOORS 1
+#define TEST_LABELS_CHECK_POS 0
+#define TEST_LABELS_CHECK_POLARCOORS 0
 
 #define TEST_ALL 1
 

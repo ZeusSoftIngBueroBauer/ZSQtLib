@@ -30,6 +30,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -186,7 +187,7 @@ CGraphObjSwitch::CGraphObjSwitch(
     m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
     CObjFactory* pObjFactoryLine =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
     CPhysValPoint physValPointLineStart(physValRectGroup.leftCenter());
     CPhysValPoint physValPointLineEnd(

@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjEllipse.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -156,9 +157,9 @@ CGraphObjVoltageSource::CGraphObjVoltageSource(
     m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
     CObjFactory* pObjFactoryEllipse =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeEllipse);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeEllipse);
     CObjFactory* pObjFactoryLine =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
     CDrawSettings drawSettingsBody(EGraphObjTypeEllipse);
     drawSettingsBody.setLineStyle(ELineStyle::SolidLine);

@@ -37,16 +37,15 @@ class ZSDRAWDLL_API CObjFactoryRect : public CObjFactory
 //******************************************************************************
 {
 public: // class methods
-    /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
     static QString ClassName() { return "CObjFactoryRect"; }
+    static QString GraphObjTypeName() { return graphObjType2Str(EGraphObjTypeRect); }
 public: // ctors and dtor
     CObjFactoryRect( const QPixmap& i_pxmToolIcon = QPixmap() );
     ~CObjFactoryRect() override;
 public: // interface methods of base class CObjFactory
-    QString graphObjTypeName() const override { return graphObjType2Str(EGraphObjTypeRect); }
-    QString graphObjNamePrefix() const override { return graphObjType2Str(EGraphObjTypeRect); }
+    QString graphObjTypeName() const override { return GraphObjTypeName(); }
+    QString graphObjNamePrefix() const override { return GraphObjTypeName(); }
     int getNumberOfCreatedGraphObjects() const override;
     CGraphObj* createGraphObj(
         CDrawingScene* i_pDrawingScene,

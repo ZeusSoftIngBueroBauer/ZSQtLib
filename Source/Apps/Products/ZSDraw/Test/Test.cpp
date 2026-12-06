@@ -41,6 +41,7 @@ ZeusSoft, Ing. Buero Bauer does not assume any liability for any damages which
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
@@ -1694,12 +1695,12 @@ void CTest::createTestGroupAddPlugins(ZS::Test::CTestStepGroup* i_pTestStepGroup
     ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
 
 #if TEST_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryElectricity::GroupName())) {
+    if (CObjFactories::isFactoryGroupRegistered(CObjFactoryElectricity::GroupName())) {
         createTestGroupAddPluginElectricityShapes(pGrpPlugins);
     }
 #endif
 #if TEST_PLUGINS_QTWIDGETS == 1
-    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryWdgt::GroupName())) {
+    if (CObjFactories::isFactoryGroupRegistered(CObjFactoryWdgt::GroupName())) {
         createTestGroupAddPluginQtWidgets(pGrpPlugins);
     }
 #endif
@@ -2027,12 +2028,12 @@ void CTest::createTestGroupDrawPlugins(ZS::Test::CTestStepGroup* i_pTestStepGrou
     ZS::Test::CTestStepGroup* pGrpPlugins = i_pTestStepGroupParent;
 
 #if TEST_PLUGINS_ELECTRICITY == 1
-    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryElectricity::GroupName())) {
+    if (CObjFactories::isFactoryGroupRegistered(CObjFactoryElectricity::GroupName())) {
         createTestGroupDrawPluginElectricityShapes(pGrpPlugins);
     }
 #endif
 #if TEST_PLUGINS_QTWIDGETS == 1
-    if (CObjFactory::isFactoryGroupRegistered(CObjFactoryWdgt::GroupName())) {
+    if (CObjFactories::isFactoryGroupRegistered(CObjFactoryWdgt::GroupName())) {
         createTestGroupDrawPluginQtWidgets(pGrpPlugins);
     }
 #endif
@@ -4083,7 +4084,7 @@ void CTest::doTestStepAddGraphObj(ZS::Test::CTestStep* i_pTestStep)
     //QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     //QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         if (pObjFactory->graphObjType() == EGraphObjTypeLine) {
             doTestStepAddGraphObjLine(i_pTestStep);
@@ -4159,7 +4160,7 @@ void CTest::doTestStepAddGraphObjByDropEvent(ZS::Test::CTestStep* i_pTestStep)
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         QPointF pt1 = i_pTestStep->getConfigValue("P1").toPointF();
         Qt::KeyboardModifiers keyboardModifiers = Qt::NoModifier;
@@ -4228,7 +4229,7 @@ void CTest::doTestStepAddGraphObjLine(ZS::Test::CTestStep* i_pTestStep)
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(EGraphObjTypeLine);
         CGraphObj* pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
@@ -4291,7 +4292,7 @@ void CTest::doTestStepAddGraphObjRect(ZS::Test::CTestStep* i_pTestStep)
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         QRectF rect = i_pTestStep->getConfigValue("Rect").value<QRectF>();
         CUnit unit = drawingSize.unit();
@@ -4344,7 +4345,7 @@ void CTest::doTestStepAddGraphObjEllipse(ZS::Test::CTestStep* i_pTestStep)
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         QRectF rect = i_pTestStep->getConfigValue("Rect").value<QRectF>();
         CUnit unit = drawingSize.unit();
@@ -4397,7 +4398,7 @@ void CTest::doTestStepAddGraphObjText(ZS::Test::CTestStep* i_pTestStep)
     QString strEntryType = CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         QRectF rect = i_pTestStep->getConfigValue("Rect").value<QRectF>();
         CUnit unit = drawingSize.unit();
@@ -4479,7 +4480,7 @@ void CTest::doTestStepAddGraphObjPolygon(ZS::Test::CTestStep* i_pTestStep)
 
     QPolygonF polygon = i_pTestStep->getConfigValue("Points").value<QPolygonF>();
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(graphObjType);
         CGraphObj* pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
@@ -4530,7 +4531,7 @@ void CTest::doTestStepAddGraphObjPixmap(ZS::Test::CTestStep* i_pTestStep)
     QString strImageFilePath = i_pTestStep->getConfigValue("ImageFilePath").toString();
     QPointF pos = i_pTestStep->getConfigValue("setPos").toPointF();
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(graphObjType);
         CGraphObj* pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
@@ -4584,7 +4585,7 @@ void CTest::doTestStepAddGraphObjConnectionPoint(ZS::Test::CTestStep* i_pTestSte
         pGraphObjParent = m_pDrawingScene->getGraphObj(strKeyInTreeParent);
     }
     if (pGraphObjParent == nullptr) {
-        CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+        CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
         if (pObjFactory != nullptr) {
             QPointF ptPos = i_pTestStep->getConfigValue("Point").value<QPointF>();
             CUnit unit = drawingSize.unit();
@@ -4665,7 +4666,7 @@ void CTest::doTestStepAddGraphObjConnectionLine(ZS::Test::CTestStep* i_pTestStep
     CGraphObjConnectionPoint* pCnctPt1 = dynamic_cast<CGraphObjConnectionPoint*>(m_pDrawingScene->getGraphObj(strKeyInTreeCnctPt1));
     CGraphObjConnectionPoint* pCnctPt2 = dynamic_cast<CGraphObjConnectionPoint*>(m_pDrawingScene->getGraphObj(strKeyInTreeCnctPt2));
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
 
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(EGraphObjTypeConnectionLine);
@@ -4725,7 +4726,7 @@ void CTest::doTestStepAddGraphObjGroup(ZS::Test::CTestStep* i_pTestStep)
     }
 
     CGraphObjGroup* pGraphObjGroup = nullptr;
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(EGraphObjTypeGroup);
         pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pObjFactory->createGraphObj(m_pDrawingScene, drawSettings));
@@ -4793,7 +4794,7 @@ void CTest::doTestStepAddGraphObjUserDefined(ZS::Test::CTestStep* i_pTestStep)
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
     CGraphObj* pGraphObj = nullptr;
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(EGraphObjTypeGroup);
         pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
@@ -4836,7 +4837,7 @@ void CTest::doTestStepAddGraphObjPluginQtWidget(ZS::Test::CTestStep* i_pTestStep
     QString strKeyInTree = pIdxTree->buildKeyInTreeStr(strEntryType, strGraphObjName);
 
     CGraphObj* pGraphObj = nullptr;
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         CDrawSettings drawSettings(EGraphObjTypeGroup);
         pGraphObj = pObjFactory->createGraphObj(m_pDrawingScene, drawSettings);
@@ -4936,7 +4937,7 @@ void CTest::doTestStepDrawGraphObj(ZS::Test::CTestStep* i_pTestStep)
         }
     }
 
-    CObjFactory* pObjFactory = CObjFactory::findObjFactory(strFactoryGroupName, strGraphObjType);
+    CObjFactory* pObjFactory = CObjFactories::getObjFactory(strFactoryGroupName, strGraphObjType);
     if (pObjFactory != nullptr) {
         QPointF pt1 = i_pTestStep->getConfigValue("P1").toPointF();
         QPointF pt2 = pt1;

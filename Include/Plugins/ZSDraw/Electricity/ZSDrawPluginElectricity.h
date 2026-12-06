@@ -31,14 +31,6 @@ may result in using the software modules.
 
 namespace ZS::Draw::Plugins::Electricity
 {
-class CObjFactoryCapacitor;
-class CObjFactoryDiode;
-class CObjFactoryInductor;
-class CObjFactoryResistor;
-class CObjFactorySwitch;
-class CObjFactoryTransistor;
-class CObjFactoryVoltageSource;
-
 class CDrawPluginElectricity : public QObject, public IDrawPluginInterface
 {
     Q_OBJECT
@@ -52,14 +44,6 @@ public: // ctors and dtor
     ~CDrawPluginElectricity() override;
 public: // interface methods of IDrawPluginInterface
     void createObjFactories() override;
-private: // instance members
-    CObjFactoryCapacitor* m_pObjFactoryElectricityCapacitor = nullptr;
-    CObjFactoryDiode* m_pObjFactoryElectricityDiode = nullptr;
-    CObjFactoryInductor* m_pObjFactoryElectricityInductor = nullptr;
-    CObjFactoryResistor* m_pObjFactoryElectricityResistor = nullptr;
-    CObjFactorySwitch* m_pObjFactoryElectricitySwitch = nullptr;
-    CObjFactoryTransistor* m_pObjFactoryElectricityTransistor = nullptr;
-    CObjFactoryVoltageSource* m_pObjFactoryElectricityVoltageSource = nullptr;
 };
 
 } // namespace ZS::Draw::Plugins::Electricity

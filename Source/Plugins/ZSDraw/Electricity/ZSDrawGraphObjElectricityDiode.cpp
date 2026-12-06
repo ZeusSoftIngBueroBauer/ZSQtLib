@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjPolygon.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -156,9 +157,9 @@ CGraphObjDiode::CGraphObjDiode(
     m_drawSettings.setLineStyle(ELineStyle::NoLine);
 
     CObjFactory* pObjFactoryPolygon =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypePolygon);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypePolygon);
     CObjFactory* pObjFactoryLine =
-        CObjFactory::findObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
+        CObjFactories::getObjFactory(CObjFactory::c_strGroupNameStandardShapes, EGraphObjTypeLine);
 
     CPhysValRect physValRectBody = physValRectGroup;
     physValRectBody.setWidth(physValRectGroup.width().getVal() / 2.0);

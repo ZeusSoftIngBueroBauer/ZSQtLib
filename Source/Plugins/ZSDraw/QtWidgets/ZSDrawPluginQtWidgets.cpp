@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "QtWidgets/ZSDrawObjFactoryWdgtLabel.h"
 #include "QtWidgets/ZSDrawObjFactoryWdgtLineEdit.h"
 #include "QtWidgets/ZSDrawObjFactoryWdgtPushButton.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
@@ -45,16 +46,6 @@ using namespace ZS::System;
 /*******************************************************************************
 class CDrawPluginQtWidgets : public QObject, public IDrawPluginInterface
 *******************************************************************************/
-
-//const QString CMainWindow::c_strActionNameDrawWdgtCheckBox   = c_strMenuNameDrawWidgets + ":C&heck Box";
-//const QString CMainWindow::c_strActionNameDrawWdgtComboBox   = c_strMenuNameDrawWidgets + ":&Combo Box";
-//const QString CMainWindow::c_strActionNameDrawWdgtGroupBox   = c_strMenuNameDrawWidgets + ":&Group Box";
-//const QString CMainWindow::c_strActionNameDrawWdgtLabel      = c_strMenuNameDrawWidgets + ":&Label";
-//const QString CMainWindow::c_strActionNameDrawWdgtLineEdit   = c_strMenuNameDrawWidgets + ":Line &Edit";
-//const QString CMainWindow::c_strActionNameDrawWdgtPushButton = c_strMenuNameDrawWidgets + ":&Push Button";
-
-//const QString CMainWindow::c_strMenuNameDrawWidgets = "Draw:&Widgets";
-//const QString CMainWindow::c_strObjFactoryQtWidgets = "QtWidgets";
 
 /*==============================================================================
 public: // ctors and dtor
@@ -89,48 +80,6 @@ CDrawPluginQtWidgets::~CDrawPluginQtWidgets()
 
     mthTracer.onAdminObjAboutToBeReleased();
 
-    try {
-        delete m_pObjFactoryWdgtCheckBox;
-    }
-    catch(...) {
-    }
-    m_pObjFactoryWdgtCheckBox = nullptr;
-
-    try {
-        delete m_pObjFactoryWdgtComboBox;
-    }
-    catch(...) {
-    }
-    m_pObjFactoryWdgtComboBox = nullptr;
-
-    try {
-        delete m_pObjFactoryWdgtGroupBox;
-    }
-    catch(...) {
-    }
-    m_pObjFactoryWdgtGroupBox = nullptr;
-
-    try {
-        delete m_pObjFactoryWdgtLabel;
-    }
-    catch(...) {
-    }
-    m_pObjFactoryWdgtLabel = nullptr;
-
-    try {
-        delete m_pObjFactoryWdgtLineEdit;
-    }
-    catch(...) {
-    }
-    m_pObjFactoryWdgtLineEdit = nullptr;
-
-    try {
-        delete m_pObjFactoryWdgtPushButton;
-    }
-    catch(...) {
-    }
-    m_pObjFactoryWdgtPushButton = nullptr;
-
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     m_pTrcAdminObj = nullptr;
 }
@@ -145,20 +94,20 @@ void CDrawPluginQtWidgets::createObjFactories()
 {
     QPixmap pxmDrawWdgtCheckBox16x16(":/ZS/Draw/Plugins/QtWidgets/CheckBox16x16.bmp");
     pxmDrawWdgtCheckBox16x16.setMask(pxmDrawWdgtCheckBox16x16.createHeuristicMask());
-    m_pObjFactoryWdgtCheckBox = new CObjFactoryWdgtCheckBox(pxmDrawWdgtCheckBox16x16);
+    ZS::Draw::CObjFactories::addObjFactory(new CObjFactoryWdgtCheckBox(pxmDrawWdgtCheckBox16x16));
     QPixmap pxmDrawWdgtComboBox16x16(":/ZS/Draw/Plugins/QtWidgets/ComboBox16x16.bmp");
     pxmDrawWdgtComboBox16x16.setMask(pxmDrawWdgtComboBox16x16.createHeuristicMask());
-    m_pObjFactoryWdgtComboBox = new CObjFactoryWdgtComboBox(pxmDrawWdgtComboBox16x16);
+    ZS::Draw::CObjFactories::addObjFactory(new CObjFactoryWdgtComboBox(pxmDrawWdgtComboBox16x16));
     QPixmap pxmDrawWdgtGroupBox16x16(":/ZS/Draw/Plugins/QtWidgets/GroupBox16x16.bmp");
     pxmDrawWdgtGroupBox16x16.setMask(pxmDrawWdgtGroupBox16x16.createHeuristicMask());
-    m_pObjFactoryWdgtGroupBox = new CObjFactoryWdgtGroupBox(pxmDrawWdgtGroupBox16x16);
+    ZS::Draw::CObjFactories::addObjFactory(new CObjFactoryWdgtGroupBox(pxmDrawWdgtGroupBox16x16));
     QPixmap pxmDrawWdgtLabel16x16(":/ZS/Draw/Plugins/QtWidgets/Label16x16.bmp");
     pxmDrawWdgtLabel16x16.setMask(pxmDrawWdgtLabel16x16.createHeuristicMask());
-    m_pObjFactoryWdgtLabel = new CObjFactoryWdgtLabel(pxmDrawWdgtLabel16x16);
+    ZS::Draw::CObjFactories::addObjFactory(new CObjFactoryWdgtLabel(pxmDrawWdgtLabel16x16));
     QPixmap pxmDrawWdgtLineEdit16x16(":/ZS/Draw/Plugins/QtWidgets/LineEdit16x16.bmp");
     pxmDrawWdgtLineEdit16x16.setMask(pxmDrawWdgtLineEdit16x16.createHeuristicMask());
-    m_pObjFactoryWdgtLineEdit = new CObjFactoryWdgtLineEdit(pxmDrawWdgtLineEdit16x16);
+    ZS::Draw::CObjFactories::addObjFactory(new CObjFactoryWdgtLineEdit(pxmDrawWdgtLineEdit16x16));
     QPixmap pxmDrawWdgtPushButton16x16(":/ZS/Draw/Plugins/QtWidgets/PushButton16x16.bmp");
     pxmDrawWdgtPushButton16x16.setMask(pxmDrawWdgtPushButton16x16.createHeuristicMask());
-    m_pObjFactoryWdgtPushButton = new CObjFactoryWdgtPushButton(pxmDrawWdgtPushButton16x16);
+    ZS::Draw::CObjFactories::addObjFactory(new CObjFactoryWdgtPushButton(pxmDrawWdgtPushButton16x16));
 }
