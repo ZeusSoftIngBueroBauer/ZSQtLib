@@ -61,12 +61,12 @@ public: // ctors and dtor
 CObjFactoryConnectionLine::CObjFactoryConnectionLine( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ c_strGroupNameConnections,
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::Connections",
-        /* strClassName    */ ClassName(),
-        /* iGraphObjType   */ EGraphObjTypeConnectionLine,
-        /* strGraphObjType */ ZS::Draw::graphObjType2Str(EGraphObjTypeConnectionLine),
-        /* toolIcon        */ i_pxmToolIcon )
+        /* strGroupName         */ c_strGroupNameConnections,
+        /* strTrcAdminNameSpace */ "ZS::Draw::Drawing::ObjFactories::Connections",
+        /* strClassName         */ ClassName(),
+        /* iGraphObjType        */ EGraphObjTypeConnectionLine,
+        /* strGraphObjType      */ ZS::Draw::graphObjType2Str(EGraphObjTypeConnectionLine),
+        /* toolIcon             */ i_pxmToolIcon )
 {
 }
 

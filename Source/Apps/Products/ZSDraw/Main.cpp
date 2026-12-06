@@ -32,6 +32,8 @@ may result in using the software modules.
 #include "ZSSys/ZSSysVersion.h"
 #include "ZSSysGUI/ZSSysLastUsedFileDlg.h"
 
+#include <QtCore/qfileinfo.h>
+
 #include "ZSSys/ZSSysMemLeakDump.h"
 
 
@@ -40,6 +42,39 @@ Entry point for the DLL application.
 *******************************************************************************/
 
 //------------------------------------------------------------------------------
+/*! @brief Entry point of the ZS Draw application.
+
+    Parses the command line arguments and either converts a drawing from XML to
+    PNG (without showing a GUI) or starts the interactive drawing application.
+
+    Supported command line arguments:
+    - `Test`:
+        Starts the application in test mode. The dialog to open the most recently
+        used files is skipped.
+    - `ConvertXmlToPng`:
+        Converts the drawing given by `XmlFile` into a PNG image and exits.
+        Requires `XmlFile`.
+    - `XmlFile=<XmlFileName>`:
+        Name of the XML file to be converted. The extension ".xml" is appended
+        if missing.
+    - `PngFile=<PngFileName>`:
+        Name of the PNG file to be created. If omitted, the name of the XML file
+        is used. The extension ".png" is appended if missing.
+
+    Without `ConvertXmlToPng` and `Test` the dialog to open the most recently
+    used files is shown before the main window is created.
+
+    @param [in] i_argc
+        Number of command line arguments.
+    @param [in] i_argv
+        Array with the command line arguments.
+
+    @return Exit code of the application.
+        - 0: Application (or conversion) finished successfully.
+        - -1: Invalid arguments, the application could not be created or the
+              conversion failed.
+        - Otherwise: the result of the Qt event loop (`QApplication::exec`).
+*/
 int main( int i_argc, char* i_argv[] )
 //------------------------------------------------------------------------------
 {
@@ -53,11 +88,51 @@ int main( int i_argc, char* i_argv[] )
     ZS::System::parseAppArgs(i_argc, i_argv, strlstArgsPar, strlstArgsVal);
 
     bool bTest = false;
-    for (int idxArg = 0; idxArg < strlstArgsPar.size() && idxArg < strlstArgsPar.size(); idxArg++) {
+    bool bConvertXmlToPng = false;
+    QString strXmlFileName;
+    QString strPngFileName;
+    for (int idxArg = 0; idxArg < strlstArgsPar.size(); idxArg++) {
         QString strArg = strlstArgsPar[idxArg];
         QString strVal = strlstArgsVal[idxArg];
         if (strArg.compare("Test",Qt::CaseInsensitive) == 0) {
             bTest = true;
+        }
+        else if (strArg.compare("ConvertXmlToPng",Qt::CaseInsensitive) == 0) {
+            bConvertXmlToPng = true;
+        }
+        else if (strArg.compare("XmlFile",Qt::CaseInsensitive) == 0) {
+            strXmlFileName = strVal;
+        }
+        else if (strArg.compare("PngFile",Qt::CaseInsensitive) == 0) {
+            strPngFileName = strVal;
+        }
+    }
+
+    // Check the command arguments
+    //----------------------------
+
+    if (bConvertXmlToPng) {
+        if (strXmlFileName.isEmpty()) {
+            fprintf(stderr, "Error: Argument \"ConvertXmlToPng\" requires the argument \"XmlFile\" to be specified.\n");
+            fprintf(stderr, "Usage: ConvertXmlToPng XmlFile=<XmlFileName> [PngFile=<PngFileName>]\n");
+            return -1;
+        }
+        if (strPngFileName.isEmpty()) {
+            strPngFileName = strXmlFileName;
+        }
+        if (!strXmlFileName.endsWith(".xml", Qt::CaseInsensitive)) {
+            strXmlFileName += ".xml";
+        }
+        if (strPngFileName.endsWith(".xml", Qt::CaseInsensitive)) {
+            strPngFileName.remove(strPngFileName.length() - 4, 4);
+        }
+        if (!strPngFileName.endsWith(".png", Qt::CaseInsensitive)) {
+            strPngFileName += ".png";
+        }
+        QFileInfo fileInfoXml(strXmlFileName);
+        if (!fileInfoXml.exists() || !fileInfoXml.isFile()) {
+            fprintf(stderr, "Error: XmlFile \"%s\" does not exist.\n", qPrintable(fileInfoXml.absoluteFilePath()));
+            return -1;
         }
     }
 
@@ -76,6 +151,16 @@ int main( int i_argc, char* i_argv[] )
     }
     catch (...) {
         return -1;
+    }
+
+    if (bConvertXmlToPng) {
+        ZS::System::SErrResultInfo errResultInfo = pApp->convertXmlToPng(strXmlFileName, strPngFileName);
+        delete pApp;
+        pApp = nullptr;
+        if (errResultInfo.isErrorResult()) {
+            fprintf(stderr, "Error: %s", + qPrintable(errResultInfo.toString()));
+        }
+        return errResultInfo.isErrorResult() ? -1 : 0;
     }
 
     // Open most recently used files

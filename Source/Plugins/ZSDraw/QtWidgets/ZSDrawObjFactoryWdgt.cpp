@@ -49,12 +49,12 @@ CObjFactoryWdgt::CObjFactoryWdgt(
     const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ GroupName(),
-        /* strNameSpace    */ TrcAdminNameSpace(),
-        /* strClassName    */ i_strClassName,
-        /* graphObjType    */ EGraphObjTypeUserDefined,
-        /* strGraphObjType */ i_strGraphObjType,
-        /* toolIcon        */ i_pxmToolIcon)
+        /* strGroupName         */ GroupName(),
+        /* strTrcAdminNameSpace */ TrcAdminNameSpace(),
+        /* strClassName         */ i_strClassName,
+        /* graphObjType         */ EGraphObjTypeUserDefined,
+        /* strGraphObjType      */ i_strGraphObjType,
+        /* toolIcon             */ i_pxmToolIcon)
 {
 }
 

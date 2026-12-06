@@ -49,11 +49,11 @@ CObjFactoryElectricity::CObjFactoryElectricity(
     const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactoryGroup(
-        /* strGroupName    */ GroupName(),
-        /* strNameSpace    */ TrcAdminNameSpace(),
-        /* strClassName    */ i_strClassName,
-        /* strGraphObjType */ i_strGraphObjType,
-        /* toolIcon        */ i_pxmToolIcon )
+        /* strGroupName         */ GroupName(),
+        /* strTrcAdminNameSpace */ TrcAdminNameSpace(),
+        /* strClassName         */ i_strClassName,
+        /* strGraphObjType      */ i_strGraphObjType,
+        /* toolIcon             */ i_pxmToolIcon )
 {
 }
 

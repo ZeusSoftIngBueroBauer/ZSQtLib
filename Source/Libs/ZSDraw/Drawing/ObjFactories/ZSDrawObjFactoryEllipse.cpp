@@ -60,12 +60,12 @@ public: // ctors and dtor
 CObjFactoryEllipse::CObjFactoryEllipse(const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ c_strGroupNameStandardShapes,
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::StandardShapes",
-        /* strClassName    */ ClassName(),
-        /* iGraphObjType   */ EGraphObjTypeEllipse,
-        /* strGraphObjType */ ZS::Draw::graphObjType2Str(EGraphObjTypeEllipse),
-        /* toolIcon        */ i_pxmToolIcon )
+        /* strGroupName         */ c_strGroupNameStandardShapes,
+        /* strTrcAdminNameSpace */ "ZS::Draw::Drawing::ObjFactories::StandardShapes",
+        /* strClassName         */ ClassName(),
+        /* iGraphObjType        */ EGraphObjTypeEllipse,
+        /* strGraphObjType      */ ZS::Draw::graphObjType2Str(EGraphObjTypeEllipse),
+        /* toolIcon             */ i_pxmToolIcon )
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,

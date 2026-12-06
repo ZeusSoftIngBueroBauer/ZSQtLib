@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Drawing DimensionUnit="Pixels" Width="800" Height="600">
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text0">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="224.500, 125.000" Size="203.000, 90.000" Angle="0.0 °"/>
+        <Text>CRequest</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+</Drawing>

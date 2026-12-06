@@ -61,12 +61,12 @@ public: // ctors and dtor
 CObjFactoryPolygon::CObjFactoryPolygon( const QPixmap& i_pxmToolIcon ) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ c_strGroupNameStandardShapes,
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::StandardShapes",
-        /* strClassName    */ ClassName(),
-        /* iGraphObjType   */ EGraphObjTypePolygon,
-        /* strGraphObjType */ ZS::Draw::graphObjType2Str(EGraphObjTypePolygon),
-        /* toolIcon        */ i_pxmToolIcon )
+        /* strGroupName         */ c_strGroupNameStandardShapes,
+        /* strTrcAdminNameSpace */ "ZS::Draw::Drawing::ObjFactories::StandardShapes",
+        /* strClassName         */ ClassName(),
+        /* iGraphObjType        */ EGraphObjTypePolygon,
+        /* strGraphObjType      */ ZS::Draw::graphObjType2Str(EGraphObjTypePolygon),
+        /* toolIcon             */ i_pxmToolIcon )
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -98,12 +98,12 @@ CObjFactoryPolygon::CObjFactoryPolygon(
     const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ c_strGroupNameStandardShapes,
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::StandardShapes",
-        /* strClassName    */ i_strClassName,
-        /* iGraphObjType   */ i_eGraphObjType,
-        /* strGraphObjType */ i_strGraphObjType,
-        /* toolIcon        */ i_pxmToolIcon )
+        /* strGroupName         */ c_strGroupNameStandardShapes,
+        /* strTrcAdminNameSpace */ "ZS::Draw::Drawing::ObjFactories::StandardShapes",
+        /* strClassName         */ i_strClassName,
+        /* iGraphObjType        */ i_eGraphObjType,
+        /* strGraphObjType      */ i_strGraphObjType,
+        /* toolIcon             */ i_pxmToolIcon )
 {
 }
 

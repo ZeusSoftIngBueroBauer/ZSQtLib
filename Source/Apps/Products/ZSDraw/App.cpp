@@ -29,6 +29,7 @@ may result in using the software modules.
 #include "Test/Test.h"
 #include "ZSDrawPluginInterface.h"
 
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryConnectionLine.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryConnectionPoint.h"
@@ -56,26 +57,8 @@ may result in using the software modules.
 
 #include <QtCore/qdir.h>
 #include <QtCore/qpluginloader.h>
-//#include <QtCore/qfileinfo.h>
-//#include <QtCore/qsettings.h>
-//#include <QtCore/qthread.h>
-//#include <QtCore/qtimer.h>
-//#include <QtGui/qbitmap.h>
-//#include <QtGui/qevent.h>
 #include <QtWidgets/qstyle.h>
 #include <QtWidgets/qstylefactory.h>
-
-//#if QT_VERSION < 0x050000
-//#include <QtGui/qlabel.h>
-//#include <QtGui/qmenubar.h>
-//#include <QtGui/qmessagebox.h>
-//#include <QtGui/qstatusbar.h>
-//#else
-//#include <QtWidgets/qlabel.h>
-//#include <QtWidgets/qmenubar.h>
-//#include <QtWidgets/qmessagebox.h>
-//#include <QtWidgets/qstatusbar.h>
-//#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -95,6 +78,11 @@ public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the singleton instance of the application.
+
+    @return Pointer to the application instance or nullptr if no instance
+            exists or the instance is not of type CApplication.
+*/
 CApplication* CApplication::GetInstance()
 //------------------------------------------------------------------------------
 {
@@ -106,6 +94,24 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Creates the application instance.
+
+    Sets up organization and application names, the window icon, the error log
+    and the trace server. Parses the command line arguments ("Test" creates the
+    test instance, "Style" selects the Qt widget style, default is "Fusion") and
+    registers the graphical object factories.
+
+    @param [in] i_argc
+        Number of command line arguments.
+    @param [in] i_argv
+        Array with the command line arguments.
+    @param [in] i_strOrganizationName
+        Name of the organization (used e.g. for the settings).
+    @param [in] i_strOrganizationDomain
+        Domain of the organization.
+    @param [in] i_strAppName
+        Name of the application.
+*/
 CApplication::CApplication(
     int i_argc,
     char* i_argv[],
@@ -113,11 +119,7 @@ CApplication::CApplication(
     const QString& i_strOrganizationDomain,
     const QString& i_strAppName ) :
 //------------------------------------------------------------------------------
-    CGUIApp(i_argc,i_argv),
-    m_pTrcServer(nullptr),
-    m_pTest(nullptr),
-    m_pMainWindow(nullptr),
-    m_pTrcAdminObj(nullptr)
+    CGUIApp(i_argc,i_argv)
 {
     setObjectName("theApp");
     if (thread()->objectName().isEmpty()) {
@@ -218,6 +220,12 @@ CApplication::CApplication(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the application instance.
+
+    Saves the trace admin objects, destroys the object factories, unloads the
+    plugins, deletes the main window and the test instance and finally releases
+    the trace server and the error log.
+*/
 CApplication::~CApplication()
 //------------------------------------------------------------------------------
 {
@@ -285,6 +293,13 @@ public: // instance methods
 
 //------------------------------------------------------------------------------
 /*! Registers (adds) the graphical object factories used in the application.
+
+    Registers the standard shapes (line, rect, ellipse, polyline, polygon, text,
+    pixmap, group) and the connection factories (connection point and line).
+    Afterwards the plugins found in the directory "plugins/zsdraw" below the
+    application directory are loaded and get the chance to register their own
+    object factories. Plugins which cannot be loaded or which do not implement
+    the draw plugin interface are reported to the error log and skipped.
 */
 void CApplication::registerObjectFactories()
 //------------------------------------------------------------------------------
@@ -374,6 +389,20 @@ void CApplication::registerObjectFactories()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Creates and shows the main window.
+
+    If a test instance exists the main window is passed to the test and the
+    test is started. Otherwise the given file is opened or, if the file name is
+    empty, the page setup dialog is shown.
+
+    The application is not quit automatically when the last window is closed.
+    Instead onLastWindowClosed() is called.
+
+    @param [in] i_strMainWindowTitle
+        Title of the main window.
+    @param [in] i_strFileName
+        Name of the drawing file to be opened. May be empty.
+*/
 void CApplication::createAndShowMainWindow(
     const QString& i_strMainWindowTitle, const QString& i_strFileName)
 //------------------------------------------------------------------------------
@@ -385,7 +414,7 @@ void CApplication::createAndShowMainWindow(
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "showMainWindow",
+        /* strMethod    */ "createAndShowMainWindow",
         /* strAddInfo   */ strMthInArgs );
 
     setQuitOnLastWindowClosed(false);
@@ -411,11 +440,60 @@ void CApplication::createAndShowMainWindow(
     }
 }
 
+//------------------------------------------------------------------------------
+/*! @brief Loads a drawing from an XML file and saves it as PNG image.
+
+    @param [in] i_strXmlFileName
+        Name of the XML file containing the drawing.
+    @param [in] i_strPngFileName
+        Name of the PNG file to be created.
+
+    @return Error result info. If loading the drawing or saving the image
+            failed, the result is an error result.
+*/
+SErrResultInfo CApplication::convertXmlToPng(const QString& i_strXmlFileName, const QString& i_strPngFileName)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "XmlFileName: " + i_strXmlFileName + ", PngFileName: " + i_strPngFileName;
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "convertXmlToPng",
+        /* strAddInfo   */ strMthInArgs );
+
+    ZS::Draw::CDrawingScene drawingScene("DrawingScene");
+    SErrResultInfo errResultInfo = drawingScene.load(i_strXmlFileName);
+    if (!errResultInfo.isErrorResult()) {
+        const ZS::Draw::CDrawingSize& drawingSize = drawingScene.drawingSize();
+        QImage img(
+            drawingSize.imageSizeInPixels().width(),
+            drawingSize.imageSizeInPixels().height(),
+            QImage::Format_ARGB32_Premultiplied);
+        //img.fill(Qt::transparent);
+        img.fill(Qt::white);
+        QPainter painter(&img);
+        drawingScene.render(&painter);
+        painter.end();
+        if (!img.save(i_strPngFileName)) {
+            errResultInfo = ErrResultInfoError(
+                "save", EResultFileWriteContent, "Could not save image to file " + i_strPngFileName);
+        }
+    }
+    return errResultInfo;
+}
+
 /*==============================================================================
 protected slots: // instance methods of system shutdown
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called when the last window of the application has been closed.
+
+    Quits the application by terminating the main event loop.
+*/
 void CApplication::onLastWindowClosed()
 //------------------------------------------------------------------------------
 {

@@ -38,26 +38,30 @@ may result in using the software modules.
 
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CDrawingView;
 class CWdgtDrawing;
 }
 
-namespace Apps
-{
-namespace Products
-{
-namespace Draw
+namespace ZS::Apps::Products::Draw
 {
 //******************************************************************************
+/*! @brief Central widget of the main window of the ZS Draw application.
+
+    The widget is set as the central widget of CMainWindow. It contains the
+    drawing widget (ZS::Draw::CWdgtDrawing), which in turn holds the drawing view
+    and the drawing scene. The widget gives the main window access to these
+    objects through drawingWidget(), drawingView() and drawingScene().
+
+    The class is a singleton. Creating a second instance throws an exception.
+    The one and only instance can be accessed by GetInstance().
+*/
 class CWidgetCentral : public QWidget
 //******************************************************************************
 {
@@ -80,18 +84,18 @@ protected: // overridables of base class QWidget
 protected: // class members
     static CWidgetCentral* s_pThis; // singleton class
 protected: // instance members
+    /*! Vertical layout of the central widget. Contains the drawing widget. */
     QVBoxLayout* m_pLyt = nullptr;
+    /*! Widget containing the drawing view and the drawing scene.
+        Created in the ctor and accessible by drawingWidget(), drawingView()
+        and drawingScene(). */
     ZS::Draw::CWdgtDrawing* m_pWdgtDrawing = nullptr;
+    /*! Trace admin object used to trace the method calls of the central widget.
+        Released in the dtor. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWidgetCentral
 
-} // namespace Draw
-
-} // namespace Products
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Products::Draw
 
 #endif // #ifndef ZSApps_Draw_WidgetCentral_h

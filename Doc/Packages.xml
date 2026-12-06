@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Drawing DimensionUnit="Pixels" Width="800" Height="600">
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text0">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="371.000, 72.000" Size="100.000, 30.000" Angle="0.0 °"/>
+        <Text>Apps</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text1">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="125.500, 107.000" Size="99.000, 30.000" Angle="0.0 °"/>
+        <Text>Products</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text2">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="519.000, 104.000" Size="106.000, 30.000" Angle="0.0 °"/>
+        <Text>Tests</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text3">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="145.000, 141.000" Size="134.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSTrcMthClient</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text4">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="143.000, 178.000" Size="132.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSDraw</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text5">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="110.000, 256.000" Size="100.000, 30.000" Angle="0.0 °"/>
+        <Text>Libs</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text6">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="642.500, 288.000" Size="91.000, 30.000" Angle="0.0 °"/>
+        <Text>Plugins</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text7">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="225.500, 482.000" Size="69.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSSys</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text8">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="126.500, 461.000" Size="91.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSSysGUI</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text9">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="227.000, 428.000" Size="68.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSIpc</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text10">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="364.500, 428.000" Size="71.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSTest</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text11">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="469.500, 406.000" Size="101.000, 32.000" Angle="0.0 °"/>
+        <Text>ZSTestGUI</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text12">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="645.000, 332.000" Size="100.000, 30.000" Angle="0.0 °"/>
+        <Text>Electricity</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text13">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="646.500, 368.000" Size="101.000, 30.000" Angle="0.0 °"/>
+        <Text>QtWidgets</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text14">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="127.500, 403.000" Size="91.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSIpcGUI</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text15">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="242.000, 373.500" Size="100.000, 31.000" Angle="0.0 °"/>
+        <Text>ZSIpcTrace</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text16">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="119.000, 342.000" Size="120.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSIpcTraceGUI</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text17">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="378.500, 475.000" Size="99.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSPhysVal</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text18">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="511.000, 458.000" Size="128.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSPhysValGUI</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text19">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="241.500, 315.000" Size="101.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSDraw</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text20">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="383.000, 355.000" Size="110.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSDiagram</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Text" ObjectName="Text21">
+        <DrawSettings TextStyle="Bold" TextSize="14"/>
+        <Geometry Center="477.500, 310.000" Size="141.000, 30.000" Angle="0.0 °"/>
+        <Text>ZSDiagramGUI</Text>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect1">
+        <Geometry Center="392.000, 128.000" Size="684.000, 164.000" Angle="0.0 °"/>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect2">
+        <Geometry Center="317.000, 373.500" Size="534.000, 299.000" Angle="0.0 °"/>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect3">
+        <Geometry Center="660.500, 372.500" Size="143.000, 297.000" Angle="0.0 °"/>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+</Drawing>

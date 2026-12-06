@@ -60,12 +60,12 @@ public: // ctors and dtor
 CObjFactoryConnectionPoint::CObjFactoryConnectionPoint(const QPixmap& i_pxmToolIcon) :
 //------------------------------------------------------------------------------
     CObjFactory(
-        /* strGroupName    */ c_strGroupNameConnections,
-        /* strNameSpace    */ "ZS::Draw::Drawing::ObjFactories::Connections",
-        /* strClassName    */ ClassName(),
-        /* iGraphObjType   */ EGraphObjTypeConnectionPoint,
-        /* strGraphObjType */ ZS::Draw::graphObjType2Str(EGraphObjTypeConnectionPoint),
-        /* toolIcon        */ i_pxmToolIcon )
+        /* strGroupName         */ c_strGroupNameConnections,
+        /* strTrcAdminNameSpace */ "ZS::Draw::Drawing::ObjFactories::Connections",
+        /* strClassName         */ ClassName(),
+        /* iGraphObjType        */ EGraphObjTypeConnectionPoint,
+        /* strGraphObjType      */ ZS::Draw::graphObjType2Str(EGraphObjTypeConnectionPoint),
+        /* toolIcon             */ i_pxmToolIcon )
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,

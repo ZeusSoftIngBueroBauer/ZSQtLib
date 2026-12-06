@@ -107,8 +107,6 @@ using namespace ZS::Trace::GUI;
 using namespace ZS::PhysVal;
 using namespace ZS::PhysVal::GUI;
 using namespace ZS::Draw;
-using namespace ZS::Draw::QtWidgets;
-using namespace ZS::Draw::Electricity;
 using namespace ZS::Apps::Products::Draw;
 
 
@@ -122,7 +120,6 @@ public: // class members
 
 const QString CMainWindow::c_strMenuNameFile               = "&File";
 const QString CMainWindow::c_strMenuNameFileOpenLastUsed   = "Last Used Files ...";
-//const QString CMainWindow::c_strMenuNameMode               = "&Mode";
 const QString CMainWindow::c_strMenuNameDraw               = "&Draw";
 const QString CMainWindow::c_strMenuNameDrawSettings       = "Draw:S&ettings";
 const QString CMainWindow::c_strMenuNameDrawStandardShapes = "Draw:&Standard Shapes";
@@ -139,11 +136,8 @@ const QString CMainWindow::c_strActionNameFileNew                    = c_strMenu
 const QString CMainWindow::c_strActionNameFileOpen                   = c_strMenuNameFile + ":&Open ...";
 const QString CMainWindow::c_strActionNameFileSave                   = c_strMenuNameFile + ":&Save ...";
 const QString CMainWindow::c_strActionNameFileSaveAs                 = c_strMenuNameFile + ":Save &As ...";
-//const QString CMainWindow::c_strActionNameFileOpenLastUsed           = c_strMenuNameFile + ":Last Used Files ...";
 const QString CMainWindow::c_strActionNameFilePageSetup              = c_strMenuNameFile + ":Page Set&up ...";
 const QString CMainWindow::c_strActionNameFileQuit                   = c_strMenuNameFile + ":&Quit";
-//const QString CMainWindow::c_strActionNameModeEdit                   = c_strMenuNameMode + ":&Edit";
-//const QString CMainWindow::c_strActionNameModeView                   = c_strMenuNameMode + ":&View";
 const QString CMainWindow::c_strActionNameDrawSettingsLine           = c_strMenuNameDrawSettings + ":&Line";
 const QString CMainWindow::c_strActionNameDrawSettingsFill           = c_strMenuNameDrawSettings + ":&Fill";
 const QString CMainWindow::c_strActionNameDrawSettingsText           = c_strMenuNameDrawSettings + ":&Text";
@@ -183,6 +177,10 @@ public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the singleton instance of the main window.
+
+    @return Pointer to the main window or nullptr if no instance exists.
+*/
 CMainWindow* CMainWindow::GetInstance()
 //------------------------------------------------------------------------------
 {
@@ -315,6 +313,13 @@ CMainWindow::CMainWindow(
 } // ctor
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the main window.
+
+    Destroys all dialogs, disconnects the signals of the drawing scene (to avoid
+    crashes while the scene is cleared), destroys the dock widgets and the object
+    factories model, removes the status bar sections and releases the trace
+    admin objects.
+*/
 CMainWindow::~CMainWindow()
 //------------------------------------------------------------------------------
 {
@@ -463,6 +468,18 @@ protected: // overridables of base class QWidget
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Handles the close event of the main window.
+
+    If the drawing has been modified since it was saved last, the user is asked
+    whether the changes should be saved. The user may save, discard the changes
+    or cancel closing the window.
+
+    If the window is closed, the geometry and the window state are saved to the
+    settings and all dialogs and dock widgets are hidden.
+
+    @param [in,out] i_pEv
+        Close event. It is ignored if the user cancels closing the window.
+*/
 void CMainWindow::closeEvent( QCloseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -528,6 +545,11 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the window title.
+
+    The title consists of the application name and the absolute file path of the
+    current drawing file or "Unnamed" if the drawing has not been saved yet.
+*/
 void CMainWindow::updateWindowTitle()
 //------------------------------------------------------------------------------
 {
@@ -1603,6 +1625,16 @@ void CMainWindow::createToolBars()
 } // createToolBars
 
 //------------------------------------------------------------------------------
+/*! @brief Creates the dock widgets of the main window.
+
+    Creates the dock widget with the tool box (tree view of the object
+    factories) on the left side and the dock widget with the tree view of the
+    graphical objects of the drawing on the right side. The toggle view actions
+    of the dock widgets are added to the view menu.
+
+    @note The menus must have been created before.
+    @see createMenus
+*/
 void CMainWindow::createDockWidgets()
 //------------------------------------------------------------------------------
 {
@@ -1675,6 +1707,8 @@ void CMainWindow::createDockWidgets()
 } // createDockWidgets
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the dock widgets of the main window.
+*/
 void CMainWindow::destroyDockWidgets()
 //------------------------------------------------------------------------------
 {
@@ -1696,6 +1730,19 @@ protected: // overridables of base class QWidget
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Event filter of the main window.
+
+    A double click on the errors label in the status bar opens the error log
+    dialog. All other events are passed to the base class.
+
+    @param [in] i_pObjWatched
+        Object the event was sent to.
+    @param [in,out] i_pEv
+        Event to be filtered.
+
+    @return true if the event has been handled and should not be processed
+            any further, false otherwise.
+*/
 bool CMainWindow::eventFilter( QObject* i_pObjWatched, QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -1732,6 +1779,15 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Shows the page setup dialog of the drawing.
+
+    If the dialog does not yet exist it is created. Otherwise the existing dialog
+    is shown and brought to the front.
+
+    @param [in] i_bModal
+        true if the dialog should be modal, false otherwise. The flag is only
+        applied if the dialog is newly created.
+*/
 void CMainWindow::showFilePageSetupDialog( bool i_bModal )
 //------------------------------------------------------------------------------
 {
@@ -1765,6 +1821,19 @@ void CMainWindow::showFilePageSetupDialog( bool i_bModal )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Loads the drawing from the given file and sets it as the current file.
+
+    The current drawing is cleared before the file is loaded. If the file has
+    been loaded successfully, the file is added to the list of last used files
+    and the window title is updated.
+
+    If the file cannot be loaded, an error message is shown. If the file does not
+    exist, the user is asked whether the file should be removed from the list of
+    last used files.
+
+    @param [in] i_strAbsFilePath
+        Absolute file path of the drawing file. If empty, nothing is done.
+*/
 void CMainWindow::setCurrentUsedFile( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
 {
@@ -1830,338 +1899,17 @@ void CMainWindow::setCurrentUsedFile( const QString& i_strAbsFilePath )
 } // setCurrentUsedFile
 
 /*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionModeEdit(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionModeEdit",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if( m_pActModeEdit != nullptr )
-//    {
-//        m_pActModeEdit->setChecked(i_bChecked);
-//    }
-//}
-//
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionModeView(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionModeView",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if( m_pActModeView != nullptr )
-//    {
-//        m_pActModeView->setChecked(i_bChecked);
-//    }
-//}
-
-/*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawStandardShapeLine(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawStandardShapeLine",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawStandardShapeLine != nullptr) {
-//        m_pActDrawStandardShapeLine->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawStandardShapeRect(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawStandardShapeRect",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawStandardShapeRect != nullptr) {
-//        m_pActDrawStandardShapeRect->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawStandardShapeEllipse(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawStandardShapeEllipse",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawStandardShapeEllipse != nullptr) {
-//        m_pActDrawStandardShapeEllipse->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawStandardShapePolyline(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawStandardShapePolyline",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawStandardShapePolyline != nullptr) {
-//        m_pActDrawStandardShapePolyline->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawStandardShapePolygon(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawStandardShapePolygon",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawStandardShapePolygon != nullptr) {
-//        m_pActDrawStandardShapePolygon->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawStandardShapeText(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawStandardShapeText",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawStandardShapeText != nullptr) {
-//        m_pActDrawStandardShapeText->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionDrawGraphicsPixmap()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionDrawGraphicsPixmap",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActDrawGraphicsPixmap != nullptr) {
-//        m_pActDrawGraphicsPixmap->trigger();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawConnectionPoint(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawConnectionPoint",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawConnectionPoint != nullptr) {
-//        m_pActDrawConnectionPoint->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionDrawConnectionLine(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionDrawConnectionLine",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActDrawConnectionLine != nullptr) {
-//        m_pActDrawConnectionLine->setChecked(i_bChecked);
-//    }
-//}
-
-/*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CMainWindow::setCheckedActionEditSelect(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "setCheckedActionEditSelect",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (m_pActEditSelect != nullptr) {
-//        m_pActEditSelect->setChecked(i_bChecked);
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionEditRotateLeft()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionEditRotateLeft",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActEditRotateLeft != nullptr) {
-//        m_pActEditRotateLeft->trigger();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionEditRotateRight()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionEditRotateRight",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActEditRotateRight != nullptr) {
-//        m_pActEditRotateRight->trigger();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionEditMirrorVertical()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionEditMirrorVertical",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActEditMirrorVertical != nullptr) {
-//        m_pActEditMirrorVertical->trigger();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionEditMirrorHorizontal()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionEditMirrorHorizontal",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActEditMirrorHorizontal != nullptr) {
-//        m_pActEditMirrorHorizontal->trigger();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionEditGroup()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionEditGroup",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActEditGroup != nullptr) {
-//        m_pActEditGroup->trigger();
-//    }
-//}
-
-////------------------------------------------------------------------------------
-//void CMainWindow::triggerActionEditUngroup()
-////------------------------------------------------------------------------------
-//{
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "triggerActionEditUngroup",
-//        /* strAddInfo   */ "" );
-//
-//    if (m_pActEditUngroup != nullptr) {
-//        m_pActEditUngroup->trigger();
-//    }
-//}
-
-/*==============================================================================
 public slots: // Menu - File
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "File - New" has been triggered.
+
+    Clears the drawing and resets the current file name.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFileNewTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2180,6 +1928,15 @@ void CMainWindow::onActionFileNewTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "File - Open" has been triggered.
+
+    Lets the user choose an XML file and loads the drawing from the file.
+    The file dialog starts in the directory of the current file or, if there is
+    none, in the documents directory.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFileOpenTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2214,6 +1971,14 @@ void CMainWindow::onActionFileOpenTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "File - Save" has been triggered.
+
+    Saves the drawing to the current file. If there is no current file, the
+    "Save As" slot is called instead. If saving fails, an error message is shown.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFileSaveTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2259,6 +2024,16 @@ void CMainWindow::onActionFileSaveTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "File - Save As" has been triggered.
+
+    Lets the user choose a file name and saves the drawing. Files with the
+    extension ".xml" are saved as drawing files. For other extensions
+    (png, jpg, bmp) the drawing is rendered into an image and saved as image.
+    If saving fails, an error message is shown.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFileSaveAsTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2333,6 +2108,13 @@ void CMainWindow::onActionFileSaveAsTriggered(bool i_bChecked)
 } // onActionFileSaveAsTriggered
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "File - Page Setup" has been triggered.
+
+    Shows the (non modal) page setup dialog.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFilePageSetupTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2350,6 +2132,15 @@ void CMainWindow::onActionFilePageSetupTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if one of the entries of the list of last used files has
+           been triggered.
+
+    The file path is taken from the data of the sending action and the file is
+    loaded.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFileLastUsedFilesTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2369,6 +2160,13 @@ void CMainWindow::onActionFileLastUsedFilesTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "File - Quit" has been triggered.
+
+    Closes the main window. See closeEvent().
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionFileQuitTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2386,64 +2184,17 @@ void CMainWindow::onActionFileQuitTriggered(bool i_bChecked)
 }
 
 /*==============================================================================
-public slots: // Menu - Mode
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CMainWindow::onActionModeEditToggled(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "onActionModeEditToggled",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-//    if( i_bChecked && pDrawingScene->getMode() != EMode::Edit ) {
-//        pDrawingScene->setCurrentDrawingTool(nullptr);
-//        pDrawingScene->setMode(EMode::Edit);
-//    }
-//    else if( !i_bChecked && pDrawingScene->getMode() != EMode::View ) {
-//        pDrawingScene->setCurrentDrawingTool(nullptr);
-//        pDrawingScene->setMode(EMode::View);
-//    }
-//}
-//
-////------------------------------------------------------------------------------
-//void CMainWindow::onActionModeViewToggled(bool i_bChecked)
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "onActionModeViewToggled",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-//    if( i_bChecked && pDrawingScene->getMode() != EMode::View ) {
-//        pDrawingScene->setCurrentDrawingTool(nullptr);
-//        pDrawingScene->setMode(EMode::View);
-//    }
-//    else if( !i_bChecked && pDrawingScene->getMode() != EMode::Edit ) {
-//        pDrawingScene->setCurrentDrawingTool(nullptr);
-//        pDrawingScene->setMode(EMode::Edit);
-//    }
-//} // onActionModeViewToggled
-
-/*==============================================================================
 public slots: // Menu - Draw - Settings
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Settings - Line" has been triggered.
+
+    Shows the draw settings dialog with the line style page.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDrawSettingsLineTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2478,6 +2229,13 @@ void CMainWindow::onActionDrawSettingsLineTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Settings - Fill" has been triggered.
+
+    Shows the draw settings dialog with the fill style page.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDrawSettingsFillTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2512,6 +2270,13 @@ void CMainWindow::onActionDrawSettingsFillTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Settings - Text" has been triggered.
+
+    Shows the draw settings dialog with the text style page.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDrawSettingsTextTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2550,6 +2315,15 @@ public slots: // Menu - Draw - Standard Shapes
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Standard Shapes - Line" has been toggled.
+
+    If checked, the line factory becomes the current drawing tool of the drawing
+    scene and a previously checked draw action is unchecked. If unchecked, the
+    drawing tool is reset if it was the line factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawStandardShapeLineToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2584,6 +2358,15 @@ void CMainWindow::onActionDrawStandardShapeLineToggled(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Standard Shapes - Rectangle" has been toggled.
+
+    If checked, the rectangle factory becomes the current drawing tool of the
+    drawing scene and a previously checked draw action is unchecked. If
+    unchecked, the drawing tool is reset if it was the rectangle factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawStandardShapeRectToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2618,6 +2401,15 @@ void CMainWindow::onActionDrawStandardShapeRectToggled(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Standard Shapes - Ellipse" has been toggled.
+
+    If checked, the ellipse factory becomes the current drawing tool of the
+    drawing scene and a previously checked draw action is unchecked. If
+    unchecked, the drawing tool is reset if it was the ellipse factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawStandardShapeEllipseToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2652,6 +2444,15 @@ void CMainWindow::onActionDrawStandardShapeEllipseToggled(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Standard Shapes - Polyline" has been toggled.
+
+    If checked, the polyline factory becomes the current drawing tool of the
+    drawing scene and a previously checked draw action is unchecked. If
+    unchecked, the drawing tool is reset if it was the polyline factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawStandardShapePolylineToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2686,6 +2487,15 @@ void CMainWindow::onActionDrawStandardShapePolylineToggled(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Standard Shapes - Polygon" has been toggled.
+
+    If checked, the polygon factory becomes the current drawing tool of the
+    drawing scene and a previously checked draw action is unchecked. If
+    unchecked, the drawing tool is reset if it was the polygon factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawStandardShapePolygonToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2720,6 +2530,15 @@ void CMainWindow::onActionDrawStandardShapePolygonToggled(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Standard Shapes - Text" has been toggled.
+
+    If checked, the text factory becomes the current drawing tool of the drawing
+    scene and a previously checked draw action is unchecked. If unchecked, the
+    drawing tool is reset if it was the text factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawStandardShapeTextToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2758,6 +2577,14 @@ public slots: // Menu - Draw - Graphics
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Graphics - Pixmap" has been triggered.
+
+    Lets the user choose an image file (bmp, jpg) and sets the pixmap factory as
+    the current drawing tool of the drawing scene. The action is not checkable.
+
+    @param [in] i_bChecked
+        Checked state of the action. Always false as the action is not checkable.
+*/
 void CMainWindow::onActionDrawGraphicsPixmapTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2799,6 +2626,15 @@ public slots: // Menu - Draw - Connections
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Connections - Connection Point" has been toggled.
+
+    If checked, the connection point factory becomes the current drawing tool of
+    the drawing scene and a previously checked draw action is unchecked. If
+    unchecked, the drawing tool is reset if it was the connection point factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawConnectionPointToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2814,7 +2650,7 @@ void CMainWindow::onActionDrawConnectionPointToggled(bool i_bChecked)
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
-        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryConnectionPoint::GraphObjTypeName());
+        CObjFactories::c_strGroupNameConnections, CObjFactoryConnectionPoint::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionPoint ) {
             m_pActDrawChecked->setChecked(false);
@@ -2833,6 +2669,15 @@ void CMainWindow::onActionDrawConnectionPointToggled(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Draw - Connections - Connection Line" has been toggled.
+
+    If checked, the connection line factory becomes the current drawing tool of
+    the drawing scene and a previously checked draw action is unchecked. If
+    unchecked, the drawing tool is reset if it was the connection line factory.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionDrawConnectionLineToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2848,7 +2693,7 @@ void CMainWindow::onActionDrawConnectionLineToggled(bool i_bChecked)
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
-        CObjFactories::c_strGroupNameStandardShapes, CObjFactoryConnectionLine::GraphObjTypeName());
+        CObjFactories::c_strGroupNameConnections, CObjFactoryConnectionLine::GraphObjTypeName());
     if( i_bChecked ) {
         if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionLine ) {
             m_pActDrawChecked->setChecked(false);
@@ -2871,6 +2716,14 @@ public slots: // Menu - Edit - Select/RotateFree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Select" has been toggled.
+
+    If checked, the current drawing tool of the drawing scene is reset so that
+    objects can be selected and a previously checked draw action is unchecked.
+
+    @param [in] i_bChecked
+        true if the action has been checked, false if it has been unchecked.
+*/
 void CMainWindow::onActionEditSelectToggled(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2910,6 +2763,13 @@ public slots: // Menu - Edit - Group
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Group" has been triggered.
+
+    Groups the graphical objects selected in the drawing scene.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionEditGroupTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2928,6 +2788,13 @@ void CMainWindow::onActionEditGroupTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Ungroup" has been triggered.
+
+    Ungroups the groups selected in the drawing scene.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionEditUngroupTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2950,6 +2817,17 @@ public slots: // Menu - Edit - Rotate
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Rotate - Left" has been triggered.
+
+    Determines the rotation angle from the edit field in the tool bar and walks
+    through the selected graphical objects.
+
+    @note Rotating is currently not implemented. The selected objects are not
+          changed.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionEditRotateLeftTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -2988,6 +2866,17 @@ void CMainWindow::onActionEditRotateLeftTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Rotate - Right" has been triggered.
+
+    Determines the (negative) rotation angle from the edit field in the tool bar
+    and walks through the selected graphical objects.
+
+    @note Rotating is currently not implemented. The selected objects are not
+          changed.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionEditRotateRightTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3030,6 +2919,13 @@ public slots: // Menu - Edit - Mirror
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Mirror - Vertical" has been triggered.
+
+    @note Mirroring is not yet supported. An information message is shown.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionEditMirrorVerticalTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3052,6 +2948,13 @@ void CMainWindow::onActionEditMirrorVerticalTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Edit - Mirror - Horizontal" has been triggered.
+
+    @note Mirroring is not yet supported. An information message is shown.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionEditMirrorHorizontalTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3078,6 +2981,15 @@ public slots: // Menu - View - Zoom
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "View - Zoom In" has been triggered.
+
+    Increases the zoom factor to the next step (1, 2, 5, 10, 25, 50, 100, 250,
+    500, 1000, 2500, 5000 %). Above 5000 % the factor is doubled up to a
+    maximum of 10000 %. The new factor is applied to the drawing view.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionViewZoomInTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3139,6 +3051,15 @@ void CMainWindow::onActionViewZoomInTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "View - Zoom Out" has been triggered.
+
+    Decreases the zoom factor to the previous step (10000, 5000, 2500, 1000, 500,
+    250, 100, 50, 25, 10, 5, 2, 1 %). The new factor is applied to the drawing
+    view.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionViewZoomOutTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3200,6 +3121,11 @@ void CMainWindow::onActionViewZoomOutTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the user finished editing the zoom factor.
+
+    If the value of the zoom factor edit field differs from the current zoom
+    factor, the new zoom factor is applied to the drawing view.
+*/
 void CMainWindow::onEdtViewZoomFactorEditingFinished()
 //------------------------------------------------------------------------------
 {
@@ -3226,6 +3152,14 @@ public slots: // Menu - Debug
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Debug - Error Log" has been triggered.
+
+    Shows the error log dialog. If the dialog already exists it is brought to
+    the front.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDebugErrLogTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3257,6 +3191,14 @@ void CMainWindow::onActionDebugErrLogTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Debug - Units" has been triggered.
+
+    Shows the dialog listing the physical units. If the dialog already exists it
+    is brought to the front.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDebugUnitsTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3288,6 +3230,14 @@ void CMainWindow::onActionDebugUnitsTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Debug - Trace Server" has been triggered.
+
+    Shows the method trace server dialog. If the dialog already exists it is
+    brought to the front.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDebugTraceServerTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3320,6 +3270,15 @@ void CMainWindow::onActionDebugTraceServerTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Debug - Trace Admin Objects" has been triggered.
+
+    Shows the dialog with the index tree of the trace admin objects. If the
+    dialog already exists it is brought to the front. Nothing is done if the
+    trace server has no admin objects tree.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDebugTraceAdminObjsTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3359,6 +3318,13 @@ void CMainWindow::onActionDebugTraceAdminObjsTriggered(bool i_bChecked)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the action "Debug - Subsystem Test" has been triggered.
+
+    Creates the test dialog if necessary and brings it to the front.
+
+    @param [in] i_bChecked
+        Checked state of the action. Not used.
+*/
 void CMainWindow::onActionDebugTestTriggered(bool i_bChecked)
 //------------------------------------------------------------------------------
 {
@@ -3388,6 +3354,13 @@ public slots: // Drawing Scene
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the size of the drawing has been changed.
+
+    Marks the drawing as modified, updates the status bar labels and the actions.
+
+    @param [in] i_drawingSize
+        New size of the drawing.
+*/
 void CMainWindow::onDrawingSceneSizeChanged(const CDrawingSize& i_drawingSize)
 //------------------------------------------------------------------------------
 {
@@ -3422,6 +3395,13 @@ void CMainWindow::onDrawingSceneSizeChanged(const CDrawingSize& i_drawingSize)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the grid settings of the drawing have been changed.
+
+    Marks the drawing as modified and updates the actions.
+
+    @param [in] i_settings
+        New grid settings.
+*/
 void CMainWindow::onDrawingSceneGridSettingsChanged( const CDrawGridSettings& i_settings)
 //------------------------------------------------------------------------------
 {
@@ -3442,6 +3422,13 @@ void CMainWindow::onDrawingSceneGridSettingsChanged( const CDrawGridSettings& i_
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the content of the drawing scene has been changed.
+
+    Marks the drawing as modified and updates the actions.
+
+    @param [in] i_region
+        List of rectangles of the scene which have been changed.
+*/
 void CMainWindow::onDrawingSceneChanged( const QList<QRectF>& i_region )
 //------------------------------------------------------------------------------
 {
@@ -3488,6 +3475,17 @@ void CMainWindow::onDrawingSceneChanged( const QList<QRectF>& i_region )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the focus item of the drawing scene has been changed.
+
+    The method currently only writes the trace output.
+
+    @param [in] i_pNewFocusItem
+        Item which got the focus. May be nullptr.
+    @param [in] i_pOldFocusItem
+        Item which lost the focus. May be nullptr.
+    @param [in] reason
+        Reason for the focus change.
+*/
 void CMainWindow::onDrawingSceneFocusItemChanged(
     QGraphicsItem* i_pNewFocusItem,
     QGraphicsItem* i_pOldFocusItem,
@@ -3511,6 +3509,10 @@ void CMainWindow::onDrawingSceneFocusItemChanged(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the selection of the drawing scene has been changed.
+
+    Updates the actions, e.g. to enable or disable group and ungroup.
+*/
 void CMainWindow::onDrawingSceneSelectionChanged()
 //------------------------------------------------------------------------------
 {
@@ -3524,6 +3526,14 @@ void CMainWindow::onDrawingSceneSelectionChanged()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the mouse position in the drawing scene has changed.
+
+    Stores the position and updates the status bar labels showing the mouse
+    position in pixels and in metric units.
+
+    @param [in] i_ptMousePos
+        Mouse position in scene coordinates (pixels).
+*/
 void CMainWindow::onDrawingSceneMousePosChanged( const QPointF& i_ptMousePos )
 //------------------------------------------------------------------------------
 {
@@ -3553,18 +3563,25 @@ void CMainWindow::onDrawingSceneMousePosChanged( const QPointF& i_ptMousePos )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the mode of the drawing scene has been changed.
+
+    Updates the window title, the actions and the status bar.
+
+    @param [in] i_mode
+        New mode of the drawing scene (e.g. Edit or View).
+*/
 void CMainWindow::onDrawingSceneModeChanged(const CEnumMode& i_mode)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if( areMethodCallsActive(m_pTrcAdminObjMouseEvents, EMethodTraceDetailLevel::ArgsNormal) )  {
+    if( areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal) )  {
         strMthInArgs = i_mode.toString();
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneModeChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ strMthInArgs );
 
     updateWindowTitle();
     updateActions();
@@ -3572,12 +3589,22 @@ void CMainWindow::onDrawingSceneModeChanged(const CEnumMode& i_mode)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the drawing tool of the drawing scene has been changed.
+
+    Updates the window title, the actions and the status bar.
+
+    @param [in] i_strFactoryGrpName
+        Name of the group of the object factory which became the drawing tool.
+        Empty if no drawing tool is selected.
+    @param [in] i_strGraphObjType
+        Graphical object type created by the drawing tool.
+*/
 void CMainWindow::onDrawingSceneDrawingToolChanged(
     const QString& i_strFactoryGrpName, const QString& i_strGraphObjType)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if( areMethodCallsActive(m_pTrcAdminObjMouseEvents, EMethodTraceDetailLevel::ArgsNormal) )  {
+    if( areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal) )  {
         strMthInArgs = i_strFactoryGrpName + ", " + i_strGraphObjType;
     }
     CMethodTracer mthTracer(
@@ -3592,6 +3619,14 @@ void CMainWindow::onDrawingSceneDrawingToolChanged(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the draw settings of the drawing scene have been changed.
+
+    Updates the icons of the draw settings actions (line, fill and text) so that
+    they show the currently selected pen, fill and text colors.
+
+    @param [in] i_drawSettings
+        New draw settings.
+*/
 void CMainWindow::onDrawingSceneDrawSettingsChanged( const CDrawSettings& i_drawSettings )
 //------------------------------------------------------------------------------
 {
@@ -3692,6 +3727,11 @@ void CMainWindow::onDrawingViewMousePosChanged( const QPointF& i_ptMousePos )
 } // onDrawingViewMousePosChanged
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the content area of the drawing view has been changed.
+
+    Updates the status bar labels showing the scene rectangle in pixels and the
+    size of the drawing in metric units.
+*/
 void CMainWindow::onDrawingViewContentAreaChanged()
 //------------------------------------------------------------------------------
 {
@@ -3725,6 +3765,13 @@ protected slots: // Tree View Object Factories (ToolBox)
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if a node of the object factories tree view has been expanded.
+
+    Resizes the column of the expanded node to fit its contents.
+
+    @param [in] i_modelIdx
+        Model index of the expanded node.
+*/
 void CMainWindow::onTreeViewObjFactoriesExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
@@ -3743,6 +3790,17 @@ void CMainWindow::onTreeViewObjFactoriesExpanded( const QModelIndex& i_modelIdx 
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if the current node of the object factories tree view has
+           been changed.
+
+    If the new current node is an object factory, the current drawing tool of the
+    drawing scene is reset, as objects are then created by drag and drop.
+
+    @param [in] i_modelIdxCurr
+        Model index of the new current node.
+    @param [in] i_modelIdxPrev
+        Model index of the previous node. Not used.
+*/
 void CMainWindow::onTreeViewObjFactoriesCurrentChanged(
     const QModelIndex& i_modelIdxCurr,
     const QModelIndex& /*i_modelIdxPrev*/ )
@@ -3785,6 +3843,15 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Selects the tree node of the given object factory in the tool box.
+
+    The signal of the selection model is disconnected while the selection is
+    changed so that the change does not reset the drawing tool.
+
+    @param [in] i_pObjFactory
+        Object factory whose node should be selected. If nullptr, the selection
+        in the tree view is cleared.
+*/
 void CMainWindow::selectTreeViewObjFactoryNode( ZS::Draw::CObjFactory* i_pObjFactory )
 //------------------------------------------------------------------------------
 {
@@ -3848,6 +3915,13 @@ protected: // overridables of base class QWidget
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Resize event handler.
+
+    Updates the status bar label showing the size of the main window.
+
+    @param [in,out] i_pEv
+        Resize event.
+*/
 void CMainWindow::resizeEvent( QResizeEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -3870,6 +3944,13 @@ void CMainWindow::resizeEvent( QResizeEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Show event handler.
+
+    Passes the event on to the base class.
+
+    @param [in,out] i_pEv
+        Show event.
+*/
 void CMainWindow::showEvent( QShowEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -3890,6 +3971,11 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the status bar.
+
+    @note The code that updated the edit tool, edit mode and edit info labels is
+          currently commented out. The method therefore has no visible effect.
+*/
 void CMainWindow::updateStatusBar()
 //------------------------------------------------------------------------------
 {
@@ -3973,6 +4059,14 @@ void CMainWindow::updateStatusBar()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the enabled and checked states of the actions.
+
+    The states depend on the mode of the drawing scene (actions to draw and edit
+    are disabled in view mode), the current drawing tool and the selected
+    graphical objects (e.g. group and ungroup). In view mode the tool box dock
+    widget is hidden, otherwise it is shown. The selection in the tool box is
+    cleared if a drawing tool is active or the scene is in view mode.
+*/
 void CMainWindow::updateActions()
 //------------------------------------------------------------------------------
 {
@@ -4389,6 +4483,12 @@ void CMainWindow::updateActions()
 } // updateActions
 
 //------------------------------------------------------------------------------
+/*! @brief Recreates the entries of the "last used files" menu.
+
+    Deletes the existing actions and creates one action for each entry in the
+    list of last used files. The action of the file which is currently used is
+    disabled.
+*/
 void CMainWindow::updateActionsLastUsedFiles()
 //------------------------------------------------------------------------------
 {
@@ -4435,6 +4535,17 @@ void CMainWindow::updateActionsLastUsedFiles()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Sets the file which is currently used.
+
+    Resets the modified flag if the file name changes, updates the window title,
+    adds the file to the list of last used files (limited to
+    c_iLastUsedFilesCountMax entries), writes the list to the settings and
+    updates the "last used files" menu.
+
+    @param [in] i_strAbsFilePath
+        Absolute file path of the current file. An empty string indicates that
+        the drawing has no file (e.g. after "File - New").
+*/
 void CMainWindow::updateCurrentUsedFile( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
 {
@@ -4488,6 +4599,13 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if an entry has been added to the error log.
+
+    Updates the errors label in the status bar.
+
+    @param [in] i_errResultInfo
+        Added entry. Not used.
+*/
 void CMainWindow::onErrLogEntryAdded( const ZS::System::SErrResultInfo& /*i_errResultInfo*/ )
 //------------------------------------------------------------------------------
 {
@@ -4495,6 +4613,13 @@ void CMainWindow::onErrLogEntryAdded( const ZS::System::SErrResultInfo& /*i_errR
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot called if an entry of the error log has been changed.
+
+    Updates the errors label in the status bar.
+
+    @param [in] i_errResultInfo
+        Changed entry. Not used.
+*/
 void CMainWindow::onErrLogEntryChanged( const ZS::System::SErrResultInfo& /*i_errResultInfo*/ )
 //------------------------------------------------------------------------------
 {
@@ -4513,6 +4638,13 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the errors label in the status bar.
+
+    Counts the entries of the error log by severity (info, warning, error,
+    critical). If there are no entries the label is hidden. Otherwise it is
+    shown with the icon of the highest severity and a tool tip such as
+    "There are 2 Warnings and 1 Error.".
+*/
 void CMainWindow::updateErrorsStatus()
 //------------------------------------------------------------------------------
 {

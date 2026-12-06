@@ -48,38 +48,34 @@ class QTreeView;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 struct SErrResultInfo;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CDlgErrLog;
 }
-}
 
-namespace Trace
-{
-namespace GUI
+
+namespace ZS::System::Trace::GUI
 {
 class CDlgTrcServer;
 }
-}
 
-namespace Test
+namespace ZS::Test
 {
 class CTest;
+}
 
-namespace GUI
+namespace ZS::Test::GUI
 {
 class CDlgTest;
 }
-}
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawGridSettings;
 class CDrawingScene;
@@ -100,8 +96,9 @@ class CObjFactoryConnectionPoint;
 class CObjFactoryConnectionLine;
 class CObjFactoryGroup;
 class CWdgtGraphObjs;
+}
 
-namespace QtWidgets
+namespace ZS::Draw::Plugins::QtWidgets
 {
 class CObjFactoryWdgtCheckBox;
 class CObjFactoryWdgtComboBox;
@@ -111,7 +108,7 @@ class CObjFactoryWdgtLineEdit;
 class CObjFactoryWdgtPushButton;
 }
 
-namespace Electricity
+namespace ZS::Draw::Plugins::Electricity
 {
 class CObjFactoryCapacitor;
 class CObjFactoryDiode;
@@ -122,13 +119,7 @@ class CObjFactoryTransistor;
 class CObjFactoryVoltageSource;
 }
 
-} // namespace Draw
-
-namespace Apps
-{
-namespace Products
-{
-namespace Draw
+namespace ZS::Apps::Products::Draw
 {
 class CWidgetCentral;
 
@@ -145,7 +136,6 @@ public: // class methods
 public: // class members
     static const QString c_strMenuNameFile;
     static const QString c_strMenuNameFileOpenLastUsed;
-    //static const QString c_strMenuNameMode;
     static const QString c_strMenuNameDraw;
     static const QString c_strMenuNameDrawSettings;
     static const QString c_strMenuNameDrawStandardShapes;
@@ -161,11 +151,8 @@ public: // class members
     static const QString c_strActionNameFileOpen;
     static const QString c_strActionNameFileSave;
     static const QString c_strActionNameFileSaveAs;
-    //static const QString c_strActionNameFileOpenLastUsed;
     static const QString c_strActionNameFilePageSetup;
     static const QString c_strActionNameFileQuit;
-    //static const QString c_strActionNameModeEdit;
-    //static const QString c_strActionNameModeView;
     static const QString c_strActionNameDrawSettingsLine;
     static const QString c_strActionNameDrawSettingsFill;
     static const QString c_strActionNameDrawSettingsText;
@@ -217,27 +204,6 @@ protected: // overridables of base class QWidget
 public: // instance methods
     void showFilePageSetupDialog(bool i_bModal);
     void setCurrentUsedFile( const QString& i_strAbsFilePath );
-//public: // instance methods
-//    void setCheckedActionModeEdit(bool i_bChecked);
-//    void setCheckedActionModeView(bool i_bChecked);
-//public: // instance methods
-//    void setCheckedActionDrawStandardShapeLine(bool i_bChecked);
-//    void setCheckedActionDrawStandardShapeRect(bool i_bChecked);
-//    void setCheckedActionDrawStandardShapeEllipse(bool i_bChecked);
-//    void setCheckedActionDrawStandardShapePolyline(bool i_bChecked);
-//    void setCheckedActionDrawStandardShapePolygon(bool i_bChecked);
-//    void setCheckedActionDrawStandardShapeText(bool i_bChecked);
-//    void triggerActionDrawGraphicsPixmap();
-//    void setCheckedActionDrawConnectionPoint(bool i_bChecked);
-//    void setCheckedActionDrawConnectionLine(bool i_bChecked);
-//public: // instance methods
-//    void setCheckedActionEditSelect(bool i_bChecked);
-//    void triggerActionEditRotateLeft();
-//    void triggerActionEditRotateRight();
-//    void triggerActionEditMirrorVertical();
-//    void triggerActionEditMirrorHorizontal();
-//    void triggerActionEditGroup();
-//    void triggerActionEditUngroup();
 public slots: // Menu - File
     void onActionFileNewTriggered(bool i_bChecked = false);
     void onActionFileOpenTriggered(bool i_bChecked = false);
@@ -246,9 +212,6 @@ public slots: // Menu - File
     void onActionFilePageSetupTriggered(bool i_bChecked = false);
     void onActionFileLastUsedFilesTriggered(bool i_bChecked = false);
     void onActionFileQuitTriggered(bool i_bChecked = false);
-public slots: // Menu - Mode
-    //void onActionModeEditToggled(bool i_bChecked = false);
-    //void onActionModeViewToggled(bool i_bChecked = false);
 public slots: // Menu - Draw - Settings
     void onActionDrawSettingsLineTriggered(bool i_bChecked = false);
     void onActionDrawSettingsFillTriggered(bool i_bChecked = false);
@@ -324,127 +287,185 @@ protected: // type definitions and constants
 protected: // class members
     static CMainWindow* s_pThis; // singleton class
 protected: // instance members
+    /*! Name of the application used as part of the window title. */
     QString m_strWindowTitleAppName;
+    /*! Test instance (nullptr if the application is not started in test mode). Not owned by the main window. */
     ZS::Test::CTest* m_pTest = nullptr;
-    // Menus and Actions
+    /*! Menu bar of the main window. */
     QMenuBar* m_pMenuBar = nullptr;
-    // Menu - File
+    /*! Menu "File". */
     QMenu* m_pMenuFile = nullptr;
+    /*! Submenu of the file menu listing the most recently used files. */
     QMenu* m_pMenuLastUsedFiles = nullptr;
+    /*! Tool bar with the file actions. */
     QToolBar* m_pToolBarFile = nullptr;
+    /*! Action to create a new drawing. */
     QAction* m_pActFileNew = nullptr;
+    /*! Action to open a drawing from a file. */
     QAction* m_pActFileOpen = nullptr;
+    /*! Action to save the drawing. */
     QAction* m_pActFileSave = nullptr;
+    /*! Action to save the drawing under a new file name. */
     QAction* m_pActFileSaveAs = nullptr;
+    /*! Action to open the page setup dialog (drawing size and grid settings). */
     QAction* m_pActFilePageSetup = nullptr;
+    /*! List of the most recently used files. */
     QList<ZS::System::SLastUsedFile> m_arLastUsedFiles;
+    /*! Actions in the "last used files" menu. One action for each entry in m_arLastUsedFiles. */
     QList<QAction*> m_arpActsLastUsedFiles;
+    /*! true if the drawing has been changed since it was saved the last time. */
     bool m_bDrawingChangedSinceLastSave = false;
+    /*! Absolute file path of the currently used drawing file. Empty if the drawing has not been saved yet. */
     QString m_strCurrentFileAbsFilePath;
+    /*! Date and time the currently used file was last used. */
     QDateTime m_dtCurrentFileLastUsed;
+    /*! Action to quit the application. */
     QAction* m_pActFileQuit = nullptr;
-    // Menu - Draw
+    /*! Menu "Draw". */
     QMenu* m_pMenuDraw = nullptr;
-    /*!< Currently active (checked) draw action */
+    /*! Currently active (checked) draw action. */
     QAction* m_pActDrawChecked = nullptr;
-    // Menu - Draw - Settings
+    /*! Submenu "Settings" of the draw menu. */
     QMenu* m_pMenuDrawSettings = nullptr;
+    /*! Tool bar with the draw settings actions. */
     QToolBar* m_pToolBarDrawSettings = nullptr;
+    /*! Action to edit the line settings (pen) used for drawing. */
     QAction* m_pActDrawSettingsLine = nullptr;
+    /*! Action to edit the fill settings (brush) used for drawing. */
     QAction* m_pActDrawSettingsFill = nullptr;
+    /*! Action to edit the text settings (font, color) used for drawing. */
     QAction* m_pActDrawSettingsText = nullptr;
-    // Menu - Draw - Standard Shapes
+    /*! Submenu "Standard Shapes" of the draw menu. */
     QMenu* m_pMenuDrawStandardShapes = nullptr;
+    /*! Tool bar with the standard shape actions. */
     QToolBar* m_pToolBarDrawStandardShapes = nullptr;
+    /*! Action to draw lines. */
     QAction* m_pActDrawStandardShapeLine = nullptr;
+    /*! Action to draw rectangles. */
     QAction* m_pActDrawStandardShapeRect = nullptr;
+    /*! Action to draw ellipses. */
     QAction* m_pActDrawStandardShapeEllipse = nullptr;
+    /*! Action to draw polylines. */
     QAction* m_pActDrawStandardShapePolyline = nullptr;
+    /*! Action to draw polygons. */
     QAction* m_pActDrawStandardShapePolygon = nullptr;
+    /*! Action to draw texts. */
     QAction* m_pActDrawStandardShapeText = nullptr;
-    // Menu - Draw - Graphics
+    /*! Submenu "Graphics" of the draw menu. */
     QMenu* m_pMenuDrawGraphics = nullptr;
+    /*! Tool bar with the graphics actions. */
     QToolBar* m_pToolBarDrawGraphics = nullptr;
+    /*! Action to insert a pixmap (image). */
     QAction* m_pActDrawGraphicsPixmap = nullptr;
-    // Menu - Draw - Connections
+    /*! Submenu "Connections" of the draw menu. */
     QMenu* m_pMenuDrawConnections = nullptr;
+    /*! Tool bar with the connection actions. */
     QToolBar* m_pToolBarDrawConnections = nullptr;
+    /*! Action to draw connection points. */
     QAction* m_pActDrawConnectionPoint = nullptr;
+    /*! Action to draw connection lines. */
     QAction* m_pActDrawConnectionLine = nullptr;
-    // Menu - Edit
+    /*! Menu "Edit". */
     QMenu* m_pMenuEdit = nullptr;
-    // Menu - Edit - Select
+    /*! Tool bar with the select action. */
     QToolBar* m_pToolBarEditSelect = nullptr;
+    /*! Action to switch to selection mode (select, move, resize and rotate objects). */
     QAction* m_pActEditSelect = nullptr;
-    // Menu - Edit - Group
+    /*! Tool bar with the group actions. */
     QToolBar* m_pToolBarEditGroup = nullptr;
+    /*! Action to group the selected objects. */
     QAction* m_pActEditGroup = nullptr;
+    /*! Action to ungroup the selected group. */
     QAction* m_pActEditUngroup = nullptr;
-    // Menu - Edit - Rotate and Mirror
+    /*! Tool bar with the rotate and mirror actions. */
     QToolBar* m_pToolBarEditRotateAndMirror = nullptr;
-    // Menu - Edit - Rotate
+    /*! Submenu "Rotate" of the edit menu. */
     QMenu* m_pMenuEditRotate = nullptr;
+    /*! Action to rotate the selected objects to the left. */
     QAction* m_pActEditRotateLeft = nullptr;
+    /*! Action to rotate the selected objects to the right. */
     QAction* m_pActEditRotateRight = nullptr;
+    /*! Edit field for the angle by which objects are rotated. */
     QDoubleSpinBox* m_pEdtEditRotateAngle = nullptr;
-    // Menu - Edit - Mirror
+    /*! Submenu "Mirror" of the edit menu. */
     QMenu* m_pMenuEditMirror = nullptr;
+    /*! Action to mirror the selected objects vertically. */
     QAction* m_pActEditMirrorVertical = nullptr;
+    /*! Action to mirror the selected objects horizontally. */
     QAction* m_pActEditMirrorHorizontal = nullptr;
-    // Menu - View
+    /*! Menu "View". */
     QMenu* m_pMenuView = nullptr;
+    /*! Tool bar with the view (zoom) actions. */
     QToolBar* m_pToolBarView = nullptr;
+    /*! Action to zoom in. */
     QAction* m_pActViewZoomIn = nullptr;
+    /*! Action to zoom out. */
     QAction* m_pActViewZoomOut = nullptr;
+    /*! Edit field to enter the zoom factor in percent. */
     QSpinBox* m_pEdtViewZoomFactor_perCent = nullptr;
+    /*! Current zoom factor of the drawing view in percent. */
     int m_iViewZoomFactor_perCent = 100;
-    // Menu - Debug
+    /*! Menu "Debug". */
     QMenu* m_pMenuDebug = nullptr;
+    /*! Action to show the error log dialog. */
     QAction* m_pActDebugErrLog = nullptr;
+    /*! Action to show the units dialog. */
     QAction* m_pActDebugUnits = nullptr;
+    /*! Action to show the trace server dialog. */
     QAction* m_pActDebugTraceServer = nullptr;
+    /*! Action to show the trace admin objects. */
     QAction* m_pActDebugTraceAdminObjs = nullptr;
+    /*! Action to show the test dialog. */
     QAction* m_pActDebugTest = nullptr;
-    // Menu - Info
+    /*! Menu "Info". */
     QMenu* m_pMenuInfo = nullptr;
+    /*! Action to show the version information. */
     QAction* m_pActInfoVersion = nullptr;
+    /*! Action to show the location of the settings file. */
     QAction* m_pActInfoSettingsFile = nullptr;
-    // Dock Widgets
-    // Dock Widget - Object Factories
+    /*! Dock widget containing the tool box with the object factories. */
     QDockWidget* m_pDockWdgtObjFactories = nullptr;
+    /*! Tree view listing the object factories (tool box). */
     QTreeView* m_pTreeViewObjFactories = nullptr;
+    /*! Model providing the data for the object factories tree view. */
     ZS::Draw::CObjFactoriesModel* m_pModelObjFactories = nullptr;
-    // Dock Widget - GraphObjs
+    /*! Dock widget containing the widget listing the graphical objects of the drawing. */
     QDockWidget* m_pDockWdgtGraphObjs = nullptr;
+    /*! Widget listing the graphical objects of the drawing. */
     ZS::Draw::CWdgtGraphObjs* m_pWdgtGraphObjs = nullptr;
-    // Dialogs
+    /*! Dialog to control the test (only created in test mode). */
     ZS::Test::GUI::CDlgTest* m_pDlgTest = nullptr;
-    // Status Bar
+    /*! Status bar label showing the size of the main window. */
     QLabel* m_pLblStatusBarMainWindowSize = nullptr;
+    /*! Status bar label showing the rectangle of the drawing scene. */
     QLabel* m_pLblStatusBarDrawingSceneRect = nullptr;
+    /*! Status bar label showing the size of the drawing. */
     QLabel* m_pLblStatusBarDrawingSize = nullptr;
+    /*! Last known mouse cursor position in scene coordinates. */
     QPointF m_ptDrawingSceneMouseCursorPos;
+    /*! Status bar label showing the mouse cursor position in the scene in pixels. */
     QLabel* m_pLblStatusBarDrawingSceneMouseCursorPos_px = nullptr;
+    /*! Status bar label showing the mouse cursor position in the scene in metric units. */
     QLabel* m_pLblStatusBarDrawingSceneMouseCursorPos_metric = nullptr;
+    /*! Status bar label showing the mouse cursor position in the drawing view. */
     QLabel* m_pLblStatusBarDrawingViewMouseCursorPos = nullptr;
+    /*! Status bar label showing the currently selected drawing tool. */
     QLabel* m_pLblStatusBarDrawingSceneEditTool = nullptr;
+    /*! Status bar label showing the current edit mode of the drawing scene. */
     QLabel* m_pLblStatusBarDrawingSceneEditMode = nullptr;
+    /*! Status bar label showing additional information on the graphical object being edited. */
     QLabel* m_pLblStatusBarDrawingSceneGraphObjEditInfo = nullptr;
+    /*! Status bar label indicating pending entries in the error log. */
     QLabel* m_pLblErrors = nullptr;
-    // Central Widget with Drawing
-    CWidgetCentral* m_pWdgtCentral;
-    // Trace
+    /*! Central widget containing the drawing view. */
+    CWidgetCentral* m_pWdgtCentral = nullptr;
+    /*! Trace admin object used to trace the method calls of the main window. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
+    /*! Trace admin object used to trace mouse events. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObjMouseEvents = nullptr;
 
 }; // class CMainWindow
 
-} // namespace Draw
-
-} // namespace Products
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Products::Draw
 
 #endif // #ifndef ZSApps_Draw_MainWindow_h

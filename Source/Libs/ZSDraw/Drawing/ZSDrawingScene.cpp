@@ -4045,22 +4045,32 @@ void CDrawingScene::mouseReleaseEvent( QGraphicsSceneMouseEvent* i_pEv )
 
                 QList<QGraphicsItem*> arpGraphicsItemsSelected = selectedItems();
                 if (arpGraphicsItemsSelected.size() > 1) {
-                    // Selection points, labels and connection lines will not become part of a group
-                    // will be removed from the list of selected items.
+                    // Connection lines, selection points and labels and connection lines will not become0
+                    // part of a group and will be removed from the list of selected items.
                     // In addition items which already belong as childs to a group got to be removed
                     // from the list of selected items as those childs will be added to the new group
                     // as childs of the item.
                     QList<QGraphicsItem*> arpGraphicsItemsToBeRemoved;
                     for (QGraphicsItem* pGraphicsItemSelected : arpGraphicsItemsSelected) {
+                        bool bKeepItem = false;
                         CGraphObj* pGraphObjSelected = dynamic_cast<CGraphObj*>(pGraphicsItemSelected);
-                        if (pGraphObjSelected->isConnectionLine() || pGraphObjSelected->isSelectionPoint() || pGraphObjSelected->isLabel()) {
-                            arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
-                        }
-                        else if (pGraphicsItemSelected->parentItem() != nullptr) {
-                            CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pGraphicsItemSelected->parentItem());
-                            if (pGraphObjGroup != nullptr) {
-                                arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
+                        // Note: QGraphicsTextItem, which is encapsulated in CGraphObjText, may be part of
+                        //       of the selected items list and must not become part of the group.
+                        //       This is ensured as the dynamic_cast to CGraphObj* fails in this case.
+                        if (pGraphObjSelected != nullptr) {
+                            bKeepItem = true;
+                            if (pGraphObjSelected->isConnectionLine() || pGraphObjSelected->isSelectionPoint() || pGraphObjSelected->isLabel()) {
+                                bKeepItem = false;
                             }
+                            else if (pGraphicsItemSelected->parentItem() != nullptr) {
+                                CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pGraphicsItemSelected->parentItem());
+                                if (pGraphObjGroup != nullptr) {
+                                    bKeepItem = false;
+                                }
+                            }
+                        }
+                        if (!bKeepItem) {
+                            arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
                         }
                     }
                     for (QGraphicsItem* pGraphicsItemSelected : arpGraphicsItemsToBeRemoved) {
