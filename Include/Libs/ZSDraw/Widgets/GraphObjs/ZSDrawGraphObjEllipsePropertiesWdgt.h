@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObjEllipse;
@@ -39,8 +37,25 @@ class CWdgtGraphObjEllipseGeometryProperties;
 class CWdgtGraphObjFillStyleProperties;
 class CWdgtGraphObjLineStyleProperties;
 class CWdgtGraphObjLabelsProperties;
+class CWdgtGraphObjStackingOrderProperties;
 
 //******************************************************************************
+/*! @brief Composite properties widget used to view and edit the properties of
+           an ellipse graphical object (CGraphObjEllipse).
+
+    The widget aggregates several sub widgets, each responsible for editing a
+    specific aspect of the ellipse's properties:
+    - Stacking order (z-value within the drawing scene)
+    - Labels (name, description, etc.)
+    - Geometry (position and size of the ellipse)
+    - Line style (pen color, width, line style)
+    - Fill style (fill color, brush pattern)
+
+    Each sub widget emits a contentChanged signal whenever its content is
+    modified by the user. This composite widget forwards those changes by
+    emitting its own contentChanged signal and keeps the enabled state of the
+    Apply and Reset buttons up to date.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjEllipseProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -49,6 +64,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtGraphObjEllipseProperties"; }
     enum class EWidget {
+        StackingOrder,
         Labels,
         Geometry,
         LineStyle,
@@ -72,6 +88,7 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     void acceptChanges() override;
     void rejectChanges() override;
 protected slots:
+    void onWdgtStackingOrderContentChanged();
     void onWdgtLabelsContentChanged();
     void onWdgtGeometryContentChanged();
     void onWdgtLineStyleContentChanged();
@@ -79,18 +96,25 @@ protected slots:
 protected slots:
     void onGraphObjNameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
 protected: // instance members
-    QWidget* m_pWdgtHeadLine;
-    QHBoxLayout* m_pLytHeadLine;
-    QLabel* m_pLblHeadLine;
-    CWdgtGraphObjLabelsProperties* m_pWdgtLabels;
-    CWdgtGraphObjEllipseGeometryProperties* m_pWdgtGeometry;
-    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle;
-    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle;
+    /*!< Head line widget containing the label showing the path of the graphical object. */
+    QWidget* m_pWdgtHeadLine = nullptr;
+    /*!< Layout of the head line widget. */
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    /*!< Label within the head line widget showing the path of the graphical object. */
+    QLabel* m_pLblHeadLine = nullptr;
+    /*!< Sub widget used to edit the stacking order of the object. */
+    CWdgtGraphObjStackingOrderProperties* m_pWdgtStackingOrder = nullptr;
+    /*!< Sub widget used to edit the labels (name, description, ...) of the object. */
+    CWdgtGraphObjLabelsProperties* m_pWdgtLabels = nullptr;
+    /*!< Sub widget used to edit the geometry (position and size) of the ellipse. */
+    CWdgtGraphObjEllipseGeometryProperties* m_pWdgtGeometry = nullptr;
+    /*!< Sub widget used to edit the line style (pen color, width, line style) of the object. */
+    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle = nullptr;
+    /*!< Sub widget used to edit the fill style (fill color, brush pattern) of the object. */
+    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle = nullptr;
 
 }; // class CWdgtGraphObjEllipseProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjEllipsePropertiesWdgt_h

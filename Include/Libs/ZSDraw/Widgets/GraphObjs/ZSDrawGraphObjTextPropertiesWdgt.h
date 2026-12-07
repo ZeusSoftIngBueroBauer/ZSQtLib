@@ -29,19 +29,40 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObjText;
-class CWdgtGraphObjLabelsProperties;
-class CWdgtGraphObjTextGeometryProperties;
 class CWdgtGraphObjFillStyleProperties;
+class CWdgtGraphObjLabelsProperties;
 class CWdgtGraphObjLineStyleProperties;
+class CWdgtGraphObjStackingOrderProperties;
+class CWdgtGraphObjTextGeometryProperties;
 class CWdgtGraphObjTextStyleProperties;
 
 //******************************************************************************
+/*! @brief Properties widget used to show and edit the properties of a text
+           graphical object (CGraphObjText).
+
+    The widget combines several sub widgets, each responsible for editing a
+    specific aspect of the text object:
+    - Labels (CWdgtGraphObjLabelsProperties)
+    - Geometry (CWdgtGraphObjTextGeometryProperties)
+    - Line style (CWdgtGraphObjLineStyleProperties)
+    - Fill style (CWdgtGraphObjFillStyleProperties)
+    - Text style (CWdgtGraphObjTextStyleProperties)
+
+    Each sub widget may be expanded or collapsed individually (see `expand`).
+    Changes made in the sub widgets are forwarded via their `contentChanged`
+    signals to this widget, which in turn emits its own `contentChanged`
+    signal and updates the enabled state of the Apply and Reset buttons
+    (if present). `hasErrors`, `hasChanges`, `acceptChanges` and
+    `rejectChanges` delegate to the corresponding methods of the sub widgets.
+
+    A headline label above the sub widgets shows the path of the currently
+    edited graphical object and is kept up to date when the object is
+    renamed.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjTextProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -50,6 +71,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtGraphObjTextProperties"; }
     enum class EWidget {
+        StackingOrder,
         Labels,
         Geometry,
         LineStyle,
@@ -74,6 +96,7 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     void acceptChanges() override;
     void rejectChanges() override;
 protected slots:
+    void onWdgtStackingOrderContentChanged();
     void onWdgtLabelsContentChanged();
     void onWdgtGeometryContentChanged();
     void onWdgtLineStyleContentChanged();
@@ -82,19 +105,29 @@ protected slots:
 protected slots:
     void onGraphObjNameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
 protected: // instance members
-    QWidget* m_pWdgtHeadLine;
-    QHBoxLayout* m_pLytHeadLine;
-    QLabel* m_pLblHeadLine;
-    CWdgtGraphObjLabelsProperties* m_pWdgtLabels;
-    CWdgtGraphObjTextGeometryProperties* m_pWdgtGeometry;
-    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle;
-    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle;
-    CWdgtGraphObjTextStyleProperties* m_pWdgtTextStyle;
+    /*!< Widget containing the headline label showing the path of the
+         currently edited graphical object. */
+    QWidget* m_pWdgtHeadLine = nullptr;
+    /*!< Horizontal layout of m_pWdgtHeadLine. */
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    /*!< Label within m_pWdgtHeadLine showing the path of the currently
+         edited graphical object (or "---" if no object is set). */
+    QLabel* m_pLblHeadLine = nullptr;
+    /*!< Sub widget used to edit the stacking order of the object. */
+    CWdgtGraphObjStackingOrderProperties* m_pWdgtStackingOrder = nullptr;
+    /*!< Sub widget used to edit the labels of the text object. */
+    CWdgtGraphObjLabelsProperties* m_pWdgtLabels = nullptr;
+    /*!< Sub widget used to edit the geometry of the text object. */
+    CWdgtGraphObjTextGeometryProperties* m_pWdgtGeometry = nullptr;
+    /*!< Sub widget used to edit the line style of the text object. */
+    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle = nullptr;
+    /*!< Sub widget used to edit the fill style of the text object. */
+    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle = nullptr;
+    /*!< Sub widget used to edit the text style of the text object. */
+    CWdgtGraphObjTextStyleProperties* m_pWdgtTextStyle = nullptr;
 
 }; // class CWdgtGraphObjTextProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjTextPropertiesWdgt_h

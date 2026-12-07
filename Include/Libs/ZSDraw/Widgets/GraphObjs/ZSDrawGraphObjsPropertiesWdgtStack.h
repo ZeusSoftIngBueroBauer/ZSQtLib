@@ -29,11 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Common/ZSDrawCommon.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
 #include <QtWidgets/qwidget.h>
-#endif
 
 class QLineEdit;
 class QScrollArea;
@@ -41,20 +37,30 @@ class QSettings;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingView;
 class CWdgtGraphObjPropertiesAbstract;
 
 //******************************************************************************
+/*! @brief Widget stack showing the properties widget matching the type of the
+           currently selected graphical object (or the drawing view itself if
+           nothing is selected).
+
+    Depending on the key of the tree entry (graphical object) passed to
+    `setKeyInTree`, the corresponding properties widget (e.g. for lines,
+    rectangles, ellipses, text, groups, connection points or connection lines)
+    is created and shown within a scroll area. If the previously shown
+    properties widget contains unsaved changes, the user is asked whether to
+    resume editing, apply or discard the changes before switching to the new
+    properties widget.
+*/
 class ZSDRAWDLL_API CWdgtStackGraphObjsProperties : public QWidget
 //******************************************************************************
 {
@@ -66,28 +72,31 @@ public: // ctors and dtor
     CWdgtStackGraphObjsProperties(
         CDrawingView* i_pDrawingView,
         QWidget* i_pWdgtParent = nullptr,
-        Qt::WindowFlags i_wflags = Qt::WindowFlags() );
+        Qt::WindowFlags i_wflags = Qt::WindowFlags());
     virtual ~CWdgtStackGraphObjsProperties();
 public: // instance methods
-    bool setKeyInTree( const QString& i_strKeyInTree );
+    bool setKeyInTree(const QString& i_strKeyInTree);
     QString getKeyInTree() const;
 protected: // instance methods
     CWdgtGraphObjPropertiesAbstract* createGraphObjPropertiesWidget(const QString& i_strGraphObjType) const;
 protected slots: // overridables
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CDrawingView* m_pDrawingView;
-    ZS::System::CIdxTree* m_pIdxTree;
+    /*!< Drawing view whose graphical objects' properties are shown by this widget stack. */
+    CDrawingView* m_pDrawingView = nullptr;
+    /*!< Index tree containing the graphical objects of the drawing scene. Set to nullptr once the index tree is about to be destroyed. */
+    ZS::System::CIdxTree* m_pIdxTree = nullptr;
+    /*!< Key of the tree entry (graphical object or drawing view) whose properties are currently shown. */
     QString m_strKeyInTree;
-    QVBoxLayout* m_pLyt;
-    QScrollArea* m_pScrollArea;
+    /*!< Vertical layout of this widget containing the scroll area with the properties widget. */
+    QVBoxLayout* m_pLyt = nullptr;
+    /*!< Scroll area containing the properties widget matching the currently selected graphical object's type. */
+    QScrollArea* m_pScrollArea = nullptr;
     /*!< Trace admin object for method tracing. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtStackGraphObjsProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjsPropertiesWdgtStack_h

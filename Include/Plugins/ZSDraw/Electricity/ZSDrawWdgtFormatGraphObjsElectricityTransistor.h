@@ -27,60 +27,60 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsElectricityTransistor_h
 #define ZSDraw_WdgtFormatGraphObjsElectricityTransistor_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QCheckBox;
-class QComboBox;
-class QLabel;
-
-class QLayout;
-class QBoxLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS::System
-{
-class CTrcAdminObj;
-}
-
-namespace ZS::Draw::Plugins::Electricity
-{
-//******************************************************************************
-class CWdgtFormatGraphObjsTransistor : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsTransistor"; }
-public: // ctors and dtor
-    CWdgtFormatGraphObjsTransistor(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj,
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsTransistor();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-private: // instance members
-    QVBoxLayout*             m_pLyt;
-    QLabel*                  m_pLblHeadLine;
-    QHBoxLayout*             m_pLytDopingType;
-    QLabel*                  m_pLblDopingType;
-    QComboBox*               m_pCmbDopingType;
-    QCheckBox*               m_pChkDopingTypeVisible;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsTransistor
-
-} // namespace ZS::Draw::Plugins::Electricity
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QCheckBox;
+//class QComboBox;
+//class QLabel;
+//
+//class QLayout;
+//class QBoxLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS::System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace ZS::Draw::Plugins::Electricity
+//{
+////******************************************************************************
+//class CWdgtFormatGraphObjsTransistor : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsTransistor"; }
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsTransistor(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj,
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsTransistor();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//private: // instance members
+//    QVBoxLayout*             m_pLyt;
+//    QLabel*                  m_pLblHeadLine;
+//    QHBoxLayout*             m_pLytDopingType;
+//    QLabel*                  m_pLblDopingType;
+//    QComboBox*               m_pCmbDopingType;
+//    QCheckBox*               m_pChkDopingTypeVisible;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsTransistor
+//
+//} // namespace ZS::Draw::Plugins::Electricity
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsElectricityTransistor_h

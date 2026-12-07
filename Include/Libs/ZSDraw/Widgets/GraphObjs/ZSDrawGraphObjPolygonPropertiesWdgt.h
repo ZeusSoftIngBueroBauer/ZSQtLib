@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObjPolygon;
@@ -39,8 +37,20 @@ class CWdgtGraphObjPolygonGeometryProperties;
 class CWdgtGraphObjFillStyleProperties;
 class CWdgtGraphObjLineStyleProperties;
 class CWdgtGraphObjLabelsProperties;
+class CWdgtGraphObjStackingOrderProperties;
 
 //******************************************************************************
+/*! @brief Widget used to view and modify all properties of a polygon or
+           polyline graphical object (stacking order, labels, geometry, line
+           style and, for polygons, also the fill style).
+
+    The widget combines several sub widgets (CWdgtGraphObjStackingOrderProperties,
+    CWdgtGraphObjLabelsProperties, CWdgtGraphObjPolygonGeometryProperties,
+    CWdgtGraphObjLineStyleProperties and CWdgtGraphObjFillStyleProperties) and
+    a combo box to switch the graphical object's type between polyline and
+    polygon. Depending on the selected type the fill style sub widget is shown
+    or hidden as a polyline does not use a fill style.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjPolygonProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -49,6 +59,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtGraphObjPolygonProperties"; }
     enum class EWidget {
+        StackingOrder,
         Labels,
         Geometry,
         LineStyle,
@@ -74,6 +85,7 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     void fillEditControls() override;
 protected slots:
+    void onWdgtStackingOrderContentChanged();
     void onCmbGraphObjTypeCurrentIndexChanged(int i_idx);
     void onWdgtLabelsContentChanged();
     void onWdgtGeometryContentChanged();
@@ -82,22 +94,33 @@ protected slots:
 protected slots:
     void onGraphObjNameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
 protected: // instance members
+    /*! Widget containing the headline showing the path of the graphical object. */
     QWidget* m_pWdgtHeadLine = nullptr;
+    /*! Horizontal layout arranging the controls within the headline widget. */
     QHBoxLayout* m_pLytHeadLine = nullptr;
+    /*! Label showing the path of the graphical object as headline text. */
     QLabel* m_pLblHeadLine = nullptr;
+    /*! Widget containing the graphical object type label and combo box. */
     QWidget* m_pWdgtGraphObjType = nullptr;
+    /*! Horizontal layout arranging the controls within the graphical object type widget. */
     QHBoxLayout* m_pLytWdgtGraphObjType = nullptr;
+    /*! Label captioning the graphical object type combo box ("Type:"). */
     QLabel* m_pLblGraphObjType = nullptr;
+    /*! Combo box used to switch the graphical object's type between polyline and polygon. */
     QComboBox* m_pCmbGraphObjType = nullptr;
+    /*!< Sub widget used to edit the stacking order of the object. */
+    CWdgtGraphObjStackingOrderProperties* m_pWdgtStackingOrder = nullptr;
+    /*! Sub widget used to edit the labels of the graphical object. */
     CWdgtGraphObjLabelsProperties* m_pWdgtLabels = nullptr;
+    /*! Sub widget used to edit the geometry (points) of the polygon/polyline. */
     CWdgtGraphObjPolygonGeometryProperties* m_pWdgtGeometry = nullptr;
+    /*! Sub widget used to edit the line style draw settings of the graphical object. */
     CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle = nullptr;
+    /*! Sub widget used to edit the fill style draw settings of the graphical object (only used if the type is Polygon). */
     CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle = nullptr;
 
 }; // class CWdgtGraphObjPolygonProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjPolygonPropertiesWdgt_h

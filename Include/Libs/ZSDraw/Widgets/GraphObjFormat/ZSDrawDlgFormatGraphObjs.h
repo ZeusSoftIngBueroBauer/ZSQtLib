@@ -27,118 +27,118 @@ may result in using the software modules.
 #ifndef ZSDraw_DlgFormatGraphObjs_h
 #define ZSDraw_DlgFormatGraphObjs_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qdialog.h>
-#else
-#include <QtWidgets/qdialog.h>
-#endif
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Common/ZSDrawSettings.h"
-
-class QButtonGroup;
-class QFrame;
-class QGroupBox;
-class QLabel;
-class QListWidget;
-class QListWidgetItem;
-class QPushButton;
-class QStackedWidget;
-class QTimer;
-
-class QLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-namespace GUI
-{
-class CPushButton;
-}
-}
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-class CDrawingScene;
-class CGraphObj;
-class CWdgtFormatGraphObjs;
-
-//******************************************************************************
-class ZSDRAWDLL_API CDlgFormatGraphObjs : public QDialog
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CDlgFormatGraphObjs"; }
-public: // type definitions and constants
-    //static const QString c_strWdgtLabels;
-    static const QString c_strWdgtLineStyle;
-    static const QString c_strWdgtFillStyle;
-    static const QString c_strWdgtTextStyle;
-    //static const QString c_strWdgtGeometry;
-    //static const QString c_strWdgtText;
-    //static const QString c_strWdgtLabelVisibilities;
-public: // ctors and dtor
-    CDlgFormatGraphObjs(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CDlgFormatGraphObjs();
-public: // instance methods
-    void addWidget( const QIcon& i_icon, const QString& i_strWdgtName, CWdgtFormatGraphObjs* i_pWdgt );
-    void setCurrentWidget( const QString& i_strWdgtName );
-protected: // overridables of base class QDialog
-    virtual void closeEvent( QCloseEvent* i_pEv );
-    virtual void showEvent( QShowEvent* i_pEv );
-protected slots: // overridables of base class QDialog
-    virtual void accept();
-    virtual void reject();
-protected slots: // instance methods
-    void onBtnAcceptClicked();
-    void onBtnResetClicked();
-protected slots:
-    void onTmrBtnsStateRefreshTimeout();
-protected slots: // List Widget
-    void onListWdgtCurrentRowChanged( int i_iRow );
-protected: // instance methods
-    void hidePopups();
-    void setWindowTitle();
-private: // instance members
-    CDrawingScene* m_pDrawingScene;
-    CGraphObj* m_pGraphObj;
-    QVBoxLayout* m_pLyt;
-    QHBoxLayout* m_pLytSettings;
-    QListWidget* m_pListWdgt;
-    QStackedWidget* m_pStackedWdgt;
-    // Format Widgets
-    QHash<QString,QListWidgetItem*> m_arpListWdgtItems;
-    QHash<QString,CWdgtFormatGraphObjs*> m_arpWdgtsFormatGraphObjs;
-    // Buttons
-    QHBoxLayout* m_pLytBtns;
-    QPushButton* m_pBtnOk;
-    QPushButton* m_pBtnAccept;
-    QPushButton* m_pBtnReset;
-    QPushButton* m_pBtnCancel;
-    QTimer* m_pTmrBtnsStateRefresh;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CDlgFormatGraphObjs
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#if QT_VERSION < 0x050000
+//#include <QtGui/qdialog.h>
+//#else
+//#include <QtWidgets/qdialog.h>
+//#endif
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Common/ZSDrawSettings.h"
+//
+//class QButtonGroup;
+//class QFrame;
+//class QGroupBox;
+//class QLabel;
+//class QListWidget;
+//class QListWidgetItem;
+//class QPushButton;
+//class QStackedWidget;
+//class QTimer;
+//
+//class QLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//namespace GUI
+//{
+//class CPushButton;
+//}
+//}
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+//class CDrawingScene;
+//class CGraphObj;
+//class CWdgtFormatGraphObjs;
+//
+////******************************************************************************
+//class ZSDRAWDLL_API CDlgFormatGraphObjs : public QDialog
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CDlgFormatGraphObjs"; }
+//public: // type definitions and constants
+//    //static const QString c_strWdgtLabels;
+//    static const QString c_strWdgtLineStyle;
+//    static const QString c_strWdgtFillStyle;
+//    static const QString c_strWdgtTextStyle;
+//    //static const QString c_strWdgtGeometry;
+//    //static const QString c_strWdgtText;
+//    //static const QString c_strWdgtLabelVisibilities;
+//public: // ctors and dtor
+//    CDlgFormatGraphObjs(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CDlgFormatGraphObjs();
+//public: // instance methods
+//    void addWidget( const QIcon& i_icon, const QString& i_strWdgtName, CWdgtFormatGraphObjs* i_pWdgt );
+//    void setCurrentWidget( const QString& i_strWdgtName );
+//protected: // overridables of base class QDialog
+//    virtual void closeEvent( QCloseEvent* i_pEv );
+//    virtual void showEvent( QShowEvent* i_pEv );
+//protected slots: // overridables of base class QDialog
+//    virtual void accept();
+//    virtual void reject();
+//protected slots: // instance methods
+//    void onBtnAcceptClicked();
+//    void onBtnResetClicked();
+//protected slots:
+//    void onTmrBtnsStateRefreshTimeout();
+//protected slots: // List Widget
+//    void onListWdgtCurrentRowChanged( int i_iRow );
+//protected: // instance methods
+//    void hidePopups();
+//    void setWindowTitle();
+//private: // instance members
+//    CDrawingScene* m_pDrawingScene;
+//    CGraphObj* m_pGraphObj;
+//    QVBoxLayout* m_pLyt;
+//    QHBoxLayout* m_pLytSettings;
+//    QListWidget* m_pListWdgt;
+//    QStackedWidget* m_pStackedWdgt;
+//    // Format Widgets
+//    QHash<QString,QListWidgetItem*> m_arpListWdgtItems;
+//    QHash<QString,CWdgtFormatGraphObjs*> m_arpWdgtsFormatGraphObjs;
+//    // Buttons
+//    QHBoxLayout* m_pLytBtns;
+//    QPushButton* m_pBtnOk;
+//    QPushButton* m_pBtnAccept;
+//    QPushButton* m_pBtnReset;
+//    QPushButton* m_pBtnCancel;
+//    QTimer* m_pTmrBtnsStateRefresh;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CDlgFormatGraphObjs
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_DlgFormatGraphObjs_h

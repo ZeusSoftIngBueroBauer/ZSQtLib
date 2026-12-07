@@ -27,108 +27,108 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsTextStyle_h
 #define ZSDraw_WdgtFormatGraphObjsTextStyle_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QComboBox;
-class QCheckBox;
-class QFontComboBox;
-class QFrame;
-class QLabel;
-class QLineEdit;
-class QPixmap;
-class QPushButton;
-class QStandardItemModel;
-class QTableView;
-
-class QLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-//******************************************************************************
-class ZSDRAWDLL_API CWdgtFormatGraphObjsTextStyle : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsTextStyle"; }
-public: // ctors and dtor
-    CWdgtFormatGraphObjsTextStyle(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsTextStyle();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-protected slots: // Fill Style
-    void onBtnTextColorClicked();
-    void onCmbFontCurrentFontChanged( const QFont& );
-    void onCmbSizeCurrentIndexChanged( int );
-    void onChkFontStyleItalicStateChanged( int );
-    void onChkFontStyleBoldStateChanged( int );
-    void onChkTextEffectStrikeoutStateChanged( int );
-    void onChkTextEffectUnderlineStateChanged( int );
-protected: // instance methods
-    void setTextColor( const CDrawSettings& i_drawSettings );
-    void setFont( const CDrawSettings& i_drawSettings );
-protected: // instance members
-    QVBoxLayout*             m_pLyt;
-    QLabel*                  m_pLblHeadLine;
-    QHBoxLayout*             m_pLytTextColor;
-    QLabel*                  m_pLblTextColor;
-    QPixmap*                 m_pPxmBtnTextColor;
-    QRect                    m_rctBtnTextColor;
-    QPushButton*             m_pBtnTextColor;
-    QHBoxLayout*             m_pLytFont;
-    QLabel*                  m_pLblFont;
-    QFontComboBox*           m_pCmbFont;
-    QHBoxLayout*             m_pLytSize;
-    QLabel*                  m_pLblSize;
-    QComboBox*               m_pCmbSize;
-    QHBoxLayout*             m_pLytSepLineFontStyles;
-    QLabel*                  m_pLblSepLineFontStyles;
-    QFrame*                  m_pSepLineFontStyles;
-    QHBoxLayout*             m_pLytFontStyleItalic;
-    QCheckBox*               m_pChkFontStyleItalic;
-    QHBoxLayout*             m_pLytFontStyleBold;
-    QCheckBox*               m_pChkFontStyleBold;
-    QHBoxLayout*             m_pLytSepLineTextEffects;
-    QLabel*                  m_pLblSepLineTextEffects;
-    QFrame*                  m_pSepLineTextEffects;
-    QHBoxLayout*             m_pLytTextEffectStrikeout;
-    QCheckBox*               m_pChkTextEffectStrikeout;
-    QHBoxLayout*             m_pLytTextEffectUnderline;
-    QCheckBox*               m_pChkTextEffectUnderline;
-    QHBoxLayout*             m_pLytSepLineSample;
-    QLabel*                  m_pLblSepLineSample;
-    QFrame*                  m_pSepLineSample;
-    QHBoxLayout*             m_pLytSample;
-    QLabel*                  m_pLblSample;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsTextStyle
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QComboBox;
+//class QCheckBox;
+//class QFontComboBox;
+//class QFrame;
+//class QLabel;
+//class QLineEdit;
+//class QPixmap;
+//class QPushButton;
+//class QStandardItemModel;
+//class QTableView;
+//
+//class QLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+////******************************************************************************
+//class ZSDRAWDLL_API CWdgtFormatGraphObjsTextStyle : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsTextStyle"; }
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsTextStyle(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsTextStyle();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//protected slots: // Fill Style
+//    void onBtnTextColorClicked();
+//    void onCmbFontCurrentFontChanged( const QFont& );
+//    void onCmbSizeCurrentIndexChanged( int );
+//    void onChkFontStyleItalicStateChanged( int );
+//    void onChkFontStyleBoldStateChanged( int );
+//    void onChkTextEffectStrikeoutStateChanged( int );
+//    void onChkTextEffectUnderlineStateChanged( int );
+//protected: // instance methods
+//    void setTextColor( const CDrawSettings& i_drawSettings );
+//    void setFont( const CDrawSettings& i_drawSettings );
+//protected: // instance members
+//    QVBoxLayout*             m_pLyt;
+//    QLabel*                  m_pLblHeadLine;
+//    QHBoxLayout*             m_pLytTextColor;
+//    QLabel*                  m_pLblTextColor;
+//    QPixmap*                 m_pPxmBtnTextColor;
+//    QRect                    m_rctBtnTextColor;
+//    QPushButton*             m_pBtnTextColor;
+//    QHBoxLayout*             m_pLytFont;
+//    QLabel*                  m_pLblFont;
+//    QFontComboBox*           m_pCmbFont;
+//    QHBoxLayout*             m_pLytSize;
+//    QLabel*                  m_pLblSize;
+//    QComboBox*               m_pCmbSize;
+//    QHBoxLayout*             m_pLytSepLineFontStyles;
+//    QLabel*                  m_pLblSepLineFontStyles;
+//    QFrame*                  m_pSepLineFontStyles;
+//    QHBoxLayout*             m_pLytFontStyleItalic;
+//    QCheckBox*               m_pChkFontStyleItalic;
+//    QHBoxLayout*             m_pLytFontStyleBold;
+//    QCheckBox*               m_pChkFontStyleBold;
+//    QHBoxLayout*             m_pLytSepLineTextEffects;
+//    QLabel*                  m_pLblSepLineTextEffects;
+//    QFrame*                  m_pSepLineTextEffects;
+//    QHBoxLayout*             m_pLytTextEffectStrikeout;
+//    QCheckBox*               m_pChkTextEffectStrikeout;
+//    QHBoxLayout*             m_pLytTextEffectUnderline;
+//    QCheckBox*               m_pChkTextEffectUnderline;
+//    QHBoxLayout*             m_pLytSepLineSample;
+//    QLabel*                  m_pLblSepLineSample;
+//    QFrame*                  m_pSepLineSample;
+//    QHBoxLayout*             m_pLytSample;
+//    QLabel*                  m_pLblSample;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsTextStyle
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsTextStyle_h

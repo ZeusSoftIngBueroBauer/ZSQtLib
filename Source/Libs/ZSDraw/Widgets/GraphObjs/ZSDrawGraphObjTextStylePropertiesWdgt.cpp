@@ -44,16 +44,6 @@ may result in using the software modules.
 #include <QtGui/qpainter.h>
 #include <QtGui/qstandarditemmodel.h>
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qcolordialog.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qfontcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qspinbox.h>
-#else
 #include <QtWidgets/qcolordialog.h>
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qfontcombobox.h>
@@ -62,7 +52,6 @@ may result in using the software modules.
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qspinbox.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -81,6 +70,25 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the text style properties widget and creates the
+           collapsible headline as well as the grid of edit controls for font,
+           font size, text color and text effects (bold, italic, underline,
+           strikeout).
+
+    @param i_pDrawingScene [in]
+        Drawing scene containing the graphical objects whose text style
+        should be shown and edited. Also used as fallback if no graphical
+        object is set.
+    @param i_strNameSpace [in]
+        Namespace used to create the trace admin object.
+    @param i_strGraphObjType [in]
+        Type of the graphical object as string, used to create the trace
+        admin object.
+    @param i_strObjName [in]
+        Object name used to create the trace admin object.
+    @param i_pWdgtParent [in]
+        Parent widget.
+*/
 CWdgtGraphObjTextStyleProperties::CWdgtGraphObjTextStyleProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
@@ -92,40 +100,19 @@ CWdgtGraphObjTextStyleProperties::CWdgtGraphObjTextStyleProperties(
         i_pDrawingScene,
         i_strNameSpace, i_strGraphObjType,
         ClassName(), i_strObjName, i_pWdgtParent),
-    // Caching values
-    m_textColor(Qt::black),
-    m_font(),
-    m_textSize(ETextSize11),
-    m_textStyle(ETextStyle::Normal),
-    m_textEffect(ETextEffect::None),
-    // Edit Controls
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
-    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    m_pWdgtTextStyleSettings(nullptr),
-    m_pLytWdgtTextStyleSettings(nullptr),
-    // Text Style
-    m_pLblFont(nullptr),
-    m_pCmbFont(nullptr),
-    m_pCmbFontSize(nullptr),
-    m_pPxmBtnTextColor(nullptr),
-    m_pBtnTextColor(nullptr),
-    m_pLblEffects(nullptr),
-    m_pBtnFontStyleBold(nullptr),
-    m_pBtnFontStyleItalic(nullptr),
-    m_pBtnTextEffectUnderline(nullptr),
-    m_pBtnTextEffectStrikeout(nullptr)
+    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "NameSpace: " + i_strNameSpace + ", GraphObjType: " + i_strGraphObjType +
+            ", ObjName: " + i_strObjName;
+    }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ strMthInArgs);
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
     // The flag is checked if "setKeyInTree" is called.
@@ -141,7 +128,7 @@ CWdgtGraphObjTextStyleProperties::CWdgtGraphObjTextStyleProperties(
     m_pLyt->addWidget(m_pWdgtHeadline);
 
     m_pBtnCollapse = new QPushButton();
-    if (s_bWdgtLineStyleVisible) {
+    if (s_bWdgtTextStyleVisible) {
         m_pBtnCollapse->setIcon(m_pxmBtnUp);
     }
     else {
@@ -289,10 +276,11 @@ CWdgtGraphObjTextStyleProperties::CWdgtGraphObjTextStyleProperties(
     if (!s_bWdgtTextStyleVisible) {
         m_pWdgtTextStyleSettings->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the widget and releases the cached pixmap.
+*/
 CWdgtGraphObjTextStyleProperties::~CWdgtGraphObjTextStyleProperties()
 //------------------------------------------------------------------------------
 {
@@ -307,33 +295,6 @@ CWdgtGraphObjTextStyleProperties::~CWdgtGraphObjTextStyleProperties()
     }
     catch(...) {
     }
-
-    //m_textColor;
-    //m_font;
-    m_textSize = static_cast<ETextSize>(0);
-    m_textStyle = static_cast<ETextStyle>(0);
-    m_textEffect = static_cast<ETextEffect>(0);
-    m_pWdgtHeadline = nullptr;
-    m_pLytWdgtHeadline = nullptr;
-    //m_pxmBtnDown;
-    //m_pxmBtnUp;
-    m_pBtnCollapse = nullptr;
-    m_pLblHeadlineIcon = nullptr;
-    m_pLblHeadline = nullptr;
-    m_pSepHeadline = nullptr;
-    m_pWdgtTextStyleSettings = nullptr;
-    m_pLytWdgtTextStyleSettings = nullptr;
-    // Text Style
-    m_pLblFont = nullptr;
-    m_pCmbFont = nullptr;
-    m_pCmbFontSize = nullptr;
-    m_pPxmBtnTextColor = nullptr;
-    m_pBtnTextColor = nullptr;
-    m_pLblEffects = nullptr;
-    m_pBtnFontStyleBold = nullptr;
-    m_pBtnFontStyleItalic = nullptr;
-    m_pBtnTextEffectUnderline = nullptr;
-    m_pBtnTextEffectStrikeout = nullptr;
 }
 
 /*==============================================================================
@@ -341,6 +302,12 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Expands or collapses the grid of text style edit controls and
+           updates the collapse/expand icon accordingly.
+
+    @param i_bExpand [in]
+        true to expand, false to collapse the text style settings widget.
+*/
 void CWdgtGraphObjTextStyleProperties::expand(bool i_bExpand)
 //------------------------------------------------------------------------------
 {
@@ -357,15 +324,15 @@ void CWdgtGraphObjTextStyleProperties::expand(bool i_bExpand)
     if (i_bExpand && m_pWdgtTextStyleSettings->isHidden()) {
         m_pBtnCollapse->setIcon(m_pxmBtnUp);
         m_pWdgtTextStyleSettings->show();
-        s_bWdgtLineStyleVisible = true;
+        s_bWdgtTextStyleVisible = true;
     }
     else if (!i_bExpand && !m_pWdgtTextStyleSettings->isHidden()) {
         m_pBtnCollapse->setIcon(m_pxmBtnDown);
         m_pWdgtTextStyleSettings->hide();
-        s_bWdgtLineStyleVisible = false;
+        s_bWdgtTextStyleVisible = false;
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn("Expanded: " + bool2Str(s_bWdgtLineStyleVisible));
+        mthTracer.setMethodReturn("Expanded: " + bool2Str(s_bWdgtTextStyleVisible));
     }
 }
 
@@ -374,6 +341,14 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns whether the cached text style settings differ from the
+           current draw settings of the graphical object (or drawing scene
+           if no object is set).
+
+    @return true, if at least one of the cached settings (color, font, style,
+            size, effect) differs from the current draw settings, false
+            otherwise.
+*/
 bool CWdgtGraphObjTextStyleProperties::hasChanges() const
 //------------------------------------------------------------------------------
 {

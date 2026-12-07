@@ -34,6 +34,14 @@ namespace ZS
 namespace Draw
 {
 //******************************************************************************
+/*! @brief Widget used to view and modify the fill style draw settings (fill
+           color and fill style/brush pattern) either of the drawing scene
+           itself or of a selected graphical object.
+
+    The widget is composed of a collapsible headline section and a grid of
+    edit controls (a combo box for the fill style/brush pattern and a color
+    button) used to modify the fill related draw attributes.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjFillStyleProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -73,26 +81,41 @@ private: // auxiliary instance methods
 protected: // instance methods (method tracing)
     void traceValues(ZS::System::CMethodTracer& i_mthTracer, ZS::System::EMethodDir i_methodDir);
 private: // instance members
-    /*!< Cached draw settings of the graphical object. */
-    QColor m_fillColor;
-    CEnumFillStyle m_fillStyle;
+    /*! Current fill color used to fill the graphical object. */
+    QColor m_fillColor = Qt::white;
+    /*! Current fill style (e.g. no fill, solid pattern, hatch patterns, texture pattern) of the graphical object. */
+    CEnumFillStyle m_fillStyle = EFillStyle::NoFill;
     /*!< Edit controls. */
-    QWidget* m_pWdgtHeadline;
-    QHBoxLayout* m_pLytWdgtHeadline;
+    /*! Widget containing the collapsible headline (icon, title, separator line and collapse button). */
+    QWidget* m_pWdgtHeadline = nullptr;
+    /*! Horizontal layout arranging the controls within the headline widget. */
+    QHBoxLayout* m_pLytWdgtHeadline = nullptr;
+    /*! Pixmap used for the collapse button icon indicating the collapsed state (pointing down). */
     QPixmap m_pxmBtnDown;
+    /*! Pixmap used for the collapse button icon indicating the expanded state (pointing up). */
     QPixmap m_pxmBtnUp;
-    QPushButton* m_pBtnCollapse;
-    QLabel* m_pLblHeadlineIcon;
-    QLabel* m_pLblHeadline;
-    ZS::System::GUI::CSepLine* m_pSepHeadline;
-    QWidget* m_pWdgtFillStyleSettings;
-    QGridLayout* m_pLytWdgtFillStyleSettings;
-    // Fill Style and Color
-    QLabel* m_pLblFillStyle;
-    QStandardItemModel* m_pModelFillStyles;
-    QComboBox* m_pCmbFillStyle;
-    QPixmap* m_pPxmBtnFillColor;
-    QPushButton* m_pBtnFillColor;
+    /*! Button used to collapse or expand the fill style settings widget. */
+    QPushButton* m_pBtnCollapse = nullptr;
+    /*! Label showing the headline icon. */
+    QLabel* m_pLblHeadlineIcon = nullptr;
+    /*! Label showing the headline text ("Fill Style"). */
+    QLabel* m_pLblHeadline = nullptr;
+    /*! Separator line shown within the headline next to the headline text. */
+    ZS::System::GUI::CSepLine* m_pSepHeadline = nullptr;
+    /*! Widget containing the grid layout with all fill style edit controls. */
+    QWidget* m_pWdgtFillStyleSettings = nullptr;
+    /*! Grid layout arranging the fill style edit controls (fill style combo box and color button). */
+    QGridLayout* m_pLytWdgtFillStyleSettings = nullptr;
+    /*! Label captioning the fill style combo box ("Brush:"). */
+    QLabel* m_pLblFillStyle = nullptr;
+    /*! Model holding the available fill styles (no fill, solid pattern, hatch patterns, ...) together with preview icons. */
+    QStandardItemModel* m_pModelFillStyles = nullptr;
+    /*! Combo box used to select the fill style. */
+    QComboBox* m_pCmbFillStyle = nullptr;
+    /*! Pixmap used as icon for the fill color button, dynamically updated to reflect the current fill color. */
+    QPixmap* m_pPxmBtnFillColor = nullptr;
+    /*! Button used to open the color dialog to select the fill color. */
+    QPushButton* m_pBtnFillColor = nullptr;
 
 }; // class CWdgtGraphObjFillStyleProperties
 

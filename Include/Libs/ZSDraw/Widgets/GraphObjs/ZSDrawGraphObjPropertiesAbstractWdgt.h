@@ -31,11 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Common/ZSDrawPhysValRect.h"
 #include "ZSDraw/Common/ZSDrawSettings.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
 #include <QtWidgets/qwidget.h>
-#endif
 
 class QCheckBox;
 class QComboBox;
@@ -53,26 +49,57 @@ class QGridLayout;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS {
-namespace System {
+namespace ZS::System
+{
 class CTrcAdminObj;
+}
 
-namespace GUI {
+namespace ZS::System::GUI
+{
 class CSepLine; // as often used forward declaration here in base widget
-} } // System::GUI
+}
 
-namespace PhysVal {
+namespace ZS::PhysVal
+{
 class CPhysVal;
-namespace GUI {
-class CWdgtEditPhysVal;
-} } // PhysVal::GUI
+}
 
-namespace Draw
+namespace ZS::PhysVal::GUI
+{
+class CWdgtEditPhysVal;
+}
+
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObj;
 
 //******************************************************************************
+/*! @brief Abstract base class for widgets showing and editing the properties
+           of a graphical object (or the drawing view itself) managed within
+           a drawing scene.
+
+    Derived classes implement the editing controls specific to the respective
+    graphical object type (e.g. lines, rectangles, ellipses, text, groups,
+    connection points or connection lines) while this base class provides the
+    common infrastructure such as:
+    - Tracking the graphical object to be edited via its unique key in the
+      index tree (`setKeyInTree`, `getKeyInTree`).
+    - Applying ("Apply") or discarding ("Reset") pending changes made to the
+      edit controls (`acceptChanges`, `rejectChanges`, `hasChanges`,
+      `hasErrors`).
+    - Reacting to changes of the drawing scene's drawing size or draw
+      settings as well as to changes of the edited graphical object itself
+      (type, selection state, geometry, draw settings) and updating the edit
+      controls accordingly.
+    - Emitting the `contentChanged` signal whenever the edited content
+      changes.
+
+    The visibility state of several optional sub widgets (labels, geometry,
+    line style, fill style, text style) is remembered across changes of the
+    edited object's type by means of static class members, so that the user's
+    choice of expanded/collapsed sections is preserved.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjPropertiesAbstract : public QWidget
 //******************************************************************************
 {
@@ -128,6 +155,9 @@ private slots:
 protected: // instance methods (tracing emitting signals)
     void emit_contentChanged();
 protected: // class members
+    /*!< Class variable to store the current state of the stacking order widget.
+         Used to restore the widget state after changing node types. */
+    static bool s_bWdgtStackingOrderVisible;
     /*!< Class variable to store the current state of the labels widget.
          Used to restore the widget state after changing node types. */
     static bool s_bWdgtLabelsVisible;
@@ -145,62 +175,62 @@ protected: // class members
     static bool s_bWdgtTextStyleVisible;
 protected: // instance members
     /*!< Pointer to drawing scene. */
-    CDrawingScene* m_pDrawingScene;
+    CDrawingScene* m_pDrawingScene = nullptr;
     /*!< Unique key of the graphical to be edited. Stored and set as key string to also
          support changing geometry of CDrawingView. */
     QString m_strKeyInTree;
     /*!< If the unique key is set the drawing scene is queried to get the pointer to
          graphical object which should be edited. */
-    CGraphObj* m_pGraphObj;
+    CGraphObj* m_pGraphObj = nullptr;
     /*!< Current graphical object type of the edited object. This member together with
          m_graphObjTypePrev may be used by derived classed to decide whether the current
          object type has also been changed when the object to be edited is changed.
          Not all of the edit controls need to be filled with new settings if the type does
          not change. E.g. the combo box with the different possible anchor types for labels
          don't need to refilled with new items if the type does not changed. */
-    EGraphObjType m_graphObjTypeCurr;
+    EGraphObjType m_graphObjTypeCurr = EGraphObjTypeUndefined;
     /*!< This member together with m_graphObjTypeCurr may be used by derived classed to
          decide whether the current object type has also been changed when the object to be
          edited is changed. After fillEditControls has been called the member
          m_graphObjTypePrev is set to m_graphObjTypeCurr. */
-    EGraphObjType m_graphObjTypePrev;
+    EGraphObjType m_graphObjTypePrev = EGraphObjTypeUndefined;
     /*!< Flag to filter the indicated properties to the selected state of the graphical object.
          This flag is set to false as default. If the property widget has to react on
          "selectedChanged" signal the flag has to be set in the constructor of the derived class.
          If set to true the widget connects to the "selectedChanged" signal of the graphical object. */
-    bool m_bContentUpdateOnSelectedChanged;
+    bool m_bContentUpdateOnSelectedChanged = false;
     /*!< Flag to filter the indicated properties to the geometry of the graphical object.
          This flag is set to false as default. If the property widget has to react on
          "selectedChanged" signal the flag has to be set in the constructor of the derived class.
          If set to true the widget connects to the "geometryOnSceneChanged" signal of the graphical object. */
-    bool m_bContentUpdateOnGeometryChanged;
+    bool m_bContentUpdateOnGeometryChanged = false;
     /*!< Flag to filter the indicated properties to the draw settings of the graphical object.
          This flag is set to false as default. If the property widget has to react on
          "drawSettingsChanged" signal the flag has to be set in the constructor of the derived class.
          If set to true the widget connects to the "drawSettingsChanged" signal of the graphical object. */
-    bool m_bContentUpdateOnDrawSettingsChanged;
+    bool m_bContentUpdateOnDrawSettingsChanged = false;
     /*!< Flag to indicate that the content of an edit control has been changed while the "contentChanged"
          signal was blocked by the "contentChanged" counter. */
-    bool m_bContentChanged;
+    bool m_bContentChanged = false;
     /*!< Counts how ofter the "contentChanged" signal has been blocked. A value greater than 0
          for the counter means that the signal "contentChanged" should not be emitted. Instead
          the flag m_bContentChanged should be set to true.
          If the counter is decremented and reaches 0 the flag "m_bContentChanged" is checked and
          the signal "contentChanged" is emitted if the flag is set. */
-    int m_iContentChangedSignalBlockedCounter;
+    int m_iContentChangedSignalBlockedCounter = 0;
     /*!< Flag to indicate whether the widget is connected to the drawingSizeChanged signal of
          the drawing scene to avoid multiple connections or disconnections if not connected. */
-    bool m_bDrawingSceneDrawingSizeChangedSignalConnected;
+    bool m_bDrawingSceneDrawingSizeChangedSignalConnected = false;
     /*!< Flag to indicate whether the widget is connected to the drawSettingsChanged signal of
          the drawing scene to avoid multiple connections or disconnections if not connected. */
-    bool m_bDrawingSceneDrawSettingsChangedSignalConnected;
+    bool m_bDrawingSceneDrawSettingsChangedSignalConnected = false;
     /*!< Main Layout for the Edit Controls. */
-    QVBoxLayout* m_pLyt;
+    QVBoxLayout* m_pLyt = nullptr;
     /*!<  As several property widgets may be combined in a parent widget (the GraphObjLine
           property widget contains property widgets to modify Labels, Geometry and LineStyle)
           those widgets should be organized in a grid layout with equal column widths.
           The columns should have the same spacing which is defined here. */
-    int m_cxSpacing;
+    int m_cxSpacing = 5;
     /*!<  As several property widgets may be combined in a parent widget (the GraphObjLine
           property widget contains property widgets to modify Labels, Geometry and LineStyle)
           those widgets should be organized in a grid layout with equal column widths.
@@ -222,20 +252,18 @@ protected: // instance members
            1 |Effects:  | |   | |Bold | |Kursiv| |UnderL| |StrikeT|<--> */
     QVector<int> m_ariClmWidths;
     /*!< Widget containing the buttons. */
-    QWidget* m_pWdgtButtons;
+    QWidget* m_pWdgtButtons = nullptr;
     /*!< Layout for the widget containing the buttons. */
-    QHBoxLayout* m_pLytWdgtButtons;
+    QHBoxLayout* m_pLytWdgtButtons = nullptr;
     /*!< Apply button. */
-    QPushButton* m_pBtnApply;
+    QPushButton* m_pBtnApply = nullptr;
     /*!< Reset button. */
-    QPushButton* m_pBtnReset;
+    QPushButton* m_pBtnReset = nullptr;
     /*!< Trace admin object for method tracing. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtGraphObjPropertiesAbstract
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjPropertiesAbstractWdgt_h

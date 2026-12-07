@@ -27,32 +27,33 @@ may result in using the software modules.
 #ifndef ZSDraw_GraphObjsTreeView_h
 #define ZSDraw_GraphObjsTreeView_h
 
-#include <QtCore/qglobal.h>
+#include "ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeModel.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qstyleditemdelegate.h>
 #include <QtWidgets/qtreeview.h>
-#endif
-
-#include "ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeModel.h"
 
 class QLineEdit;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
-namespace Draw
+
+namespace ZS::Draw
 {
 class CGraphObj;
 class CModelIdxTreeGraphObjs;
 
 //******************************************************************************
+/*! @brief Item delegate used by CTreeViewGraphObjs to edit the name column of
+           graphical objects shown in the tree view.
+
+    The delegate creates a QLineEdit editor for the name column (overriding
+    createEditor()) and keeps track of the currently created name editor so
+    that it can be accessed from outside (e.g. for test purposes) via
+    nameColumnEditor(). The editor instance is reset to nullptr once it gets
+    destroyed (see onEdtNameDestroyed()).
+*/
 class ZSDRAWDLL_API CDelegateGraphObjsTreeView : public QStyledItemDelegate
 //******************************************************************************
 {
@@ -88,13 +89,42 @@ private: // copy ctor not implemented
 private: // assignment operator not implemented
     CDelegateGraphObjsTreeView& operator = ( const CDelegateGraphObjsTreeView& );
 private: // instance members
-    QLineEdit* m_pEdtName;
-    bool m_bEdtNameDestroyedSignalConnected;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    /*! Line edit widget currently used to edit the name column of a
+        graphical object. Set by createEditor() and reset to nullptr once
+        the editor gets destroyed (see onEdtNameDestroyed()). */
+    QLineEdit* m_pEdtName = nullptr;
+    /*! Flag indicating whether the destroyed() signal of m_pEdtName has
+        already been connected to onEdtNameDestroyed(), avoiding multiple
+        connections if createEditor() is called several times. */
+    bool m_bEdtNameDestroyedSignalConnected = false;
+    /*! Trace admin object to control trace outputs of the class. */
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CDelegateGraphObjsTreeView
 
+
 //******************************************************************************
+/*! @brief Tree view showing the graphical objects of a drawing scene in a
+           hierarchical (index tree based) view.
+
+    The tree view uses a CModelIdxTreeGraphObjs model built upon the given
+    drawing scene's index tree of graphical objects and a
+    CDelegateGraphObjsTreeView item delegate to allow editing the name of
+    graphical objects.
+
+    The tree view keeps the selection of graphical objects on the drawing
+    scene and the selection of rows within the tree view synchronized: selecting
+    an item in the tree view selects the corresponding graphical object on the
+    drawing scene (see selectionChanged()) and selecting a graphical object on
+    the drawing scene selects the corresponding row in the tree view (see
+    onDrawingSceneSelectionChanged()). A reference counter
+    (m_iSelectionChangedBlockedCounter) is used to prevent infinite recursion
+    between those two directions of synchronization.
+
+    A context menu is provided (via mouse press/release events) offering
+    actions to expand, collapse or delete the graphical object(s) currently
+    selected in the tree view.
+*/
 class ZSDRAWDLL_API CTreeViewGraphObjs : public QTreeView
 //******************************************************************************
 {
@@ -143,30 +173,51 @@ protected slots:
     void onActionGraphObjCollapseTriggered( bool i_bChecked );
     void onActionGraphObjDeleteTriggered( bool i_bChecked );
 protected: // instance members
-    CDrawingScene* m_pDrawingScene;
-    CDelegateGraphObjsTreeView* m_pDelegate;
-    ZS::Draw::CModelIdxTreeGraphObjs* m_pModelIdxTreeGraphObjs;
-    QMenu* m_pMenuGraphObjContext;
-    QAction* m_pActionGraphObjTitle;
-    QAction* m_pActionGraphObjExpand;
-    QAction* m_pActionGraphObjCollapse;
-    QAction* m_pActionGraphObjDelete;
+    /*! Drawing scene whose graphical objects are shown in the tree view. */
+    CDrawingScene* m_pDrawingScene = nullptr;
+    /*! Item delegate used to edit the name column of graphical objects. */
+    CDelegateGraphObjsTreeView* m_pDelegate = nullptr;
+    /*! Index tree model built upon the drawing scene's index tree of
+        graphical objects and set as the tree view's model. */
+    ZS::Draw::CModelIdxTreeGraphObjs* m_pModelIdxTreeGraphObjs = nullptr;
+    /*! Context menu shown on a mouse right-click on a graphical object
+        within the tree view. */
+    QMenu* m_pMenuGraphObjContext = nullptr;
+    /*! Disabled action at the top of the context menu showing the title
+        (e.g. name) of the graphical object the context menu applies to. */
+    QAction* m_pActionGraphObjTitle = nullptr;
+    /*! Context menu action to expand the selected graphical object(s). */
+    QAction* m_pActionGraphObjExpand = nullptr;
+    /*! Context menu action to collapse the selected graphical object(s). */
+    QAction* m_pActionGraphObjCollapse = nullptr;
+    /*! Context menu action to delete the selected graphical object(s). */
+    QAction* m_pActionGraphObjDelete = nullptr;
+    /*! Model index of the item that was selected when the mouse press
+        event occurred. Used to detect and handle selection changes caused
+        by mouse interaction (e.g. for the context menu). */
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
+    /*! Model index of the item that was selected when the mouse release
+        event occurred. Used to detect and handle selection changes caused
+        by mouse interaction (e.g. for the context menu). */
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
-    bool m_bSilentlyExecuteDeleteRequests;
-    /*!< Reference counter to avoid recursive calls of "onDrawingSceneSelectionChanged" and "selectionChanged".
-         "selectionChanged" is called if the selection state of items on the drawing scene are changed and also,
-         if the user clicked on an item in the tree view whereupon the selection state of the graphics item
-         may be changed and "onDrawingSceneSelectionChanged" is called and .... This recursion will be
-         interrupted by the reference counter using CRefCountGuard. */
-    int m_iSelectionChangedBlockedCounter;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjEvent;
+    /*! Flag indicating whether delete requests triggered via the context
+        menu action m_pActionGraphObjDelete are executed without showing a
+        confirmation dialog beforehand. */
+    bool m_bSilentlyExecuteDeleteRequests = false;
+    /*! Reference counter to avoid recursive calls of "onDrawingSceneSelectionChanged" and "selectionChanged".
+        "selectionChanged" is called if the selection state of items on the drawing scene are changed and also,
+        if the user clicked on an item in the tree view whereupon the selection state of the graphics item
+        may be changed and "onDrawingSceneSelectionChanged" is called and ....
+        This recursion will be interrupted by the reference counter using CRefCountGuard. */
+    int m_iSelectionChangedBlockedCounter = 0;
+    /*! Trace admin object to control trace outputs of the class. */
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
+    /*! Trace admin object to control trace outputs of events processed by
+         the overridden event() method. */
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjEvent = nullptr;
 
 }; // class CTreeViewGraphObjs
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjsTreeView_h

@@ -27,149 +27,149 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsLineStyle_h
 #define ZSDraw_WdgtFormatGraphObjsLineStyle_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QFrame;
-class QLabel;
-class QLineEdit;
-class QListView;
-class QListWidgetItem;
-class QPixmap;
-class QPushButton;
-class QStandardItemModel;
-class QTableView;
-
-class QLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-namespace GUI
-{
-class CPushButton;
-}
-}
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-//******************************************************************************
-class ZSDRAWDLL_API CWdgtFormatGraphObjsLineStyle : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsLineStyle"; }
-protected: // type definitions and constants
-    enum EItemDataRole
-    {
-        EItemDataRoleLineStyle    = Qt::UserRole+1,
-        EItemDataRoleLineEndStyle,
-        EItemDataRoleLineEndBaseLineType,
-        EItemDataRoleLineEndFillStyle,
-        EItemDataRoleLineEndWidth,
-        EItemDataRoleLineEndLength,
-        EItemDataRoleCount,
-        EItemDataRoleUndefined
-    };
-public: // ctors and dtor
-    CWdgtFormatGraphObjsLineStyle(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsLineStyle();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-protected: // instance methods
-    void fillLineStylesModel( QStandardItemModel* i_pModel );
-    void fillLineEndStylesModel( ELinePoint i_linePoint, QStandardItemModel* i_pModel );
-    void fillLineEndSizesModel( ELinePoint i_linePoint, QStandardItemModel* i_pModel );
-protected: // overridables of base class QWidget
-    virtual void mousePressEvent( QMouseEvent* i_pEv );
-protected slots: // Line Style
-    void onBtnPenColorClicked();
-    void onEdtPenWidthTextChanged( const QString& i_strText );
-    void onBtnLineStyleClicked();
-    void onViewLineStylesClicked( const QModelIndex& i_modelIdx );
-protected slots: // Line End Styles
-    void onBtnLineEndStylesLineStartClicked();
-    void onViewLineEndStylesLineStartClicked( const QModelIndex& i_modelIdx );
-    void onBtnLineEndStylesLineEndClicked();
-    void onViewLineEndStylesLineEndClicked( const QModelIndex& i_modelIdx );
-protected slots: // Line End Sizes
-    void onBtnLineEndSizesLineStartClicked();
-    void onViewLineEndSizesLineStartClicked( const QModelIndex& i_modelIdx );
-    void onBtnLineEndSizesLineEndClicked();
-    void onViewLineEndSizesLineEndClicked( const QModelIndex& i_modelIdx );
-protected: // instance methods
-    void setPenColor( const CDrawSettings& i_drawSettings );
-    void setLineStyle( const CDrawSettings& i_drawSettings );
-    void setLineEndStyle( ELinePoint i_linePoint, const CDrawSettings& i_drawSettings );
-    void setLineEndSize( ELinePoint i_linePoint, const CDrawSettings& i_drawSettings );
-protected: // instance members
-    QVBoxLayout*                  m_pLyt;
-    QLabel*                       m_pLblHeadLine;
-    QHBoxLayout*                  m_pLytPenColor;
-    QLabel*                       m_pLblPenColor;
-    QPixmap*                      m_pPxmBtnPenColor;
-    QRect                         m_rctBtnPenColor;
-    QPushButton*                  m_pBtnPenColor;
-    QHBoxLayout*                  m_pLytPenWidth;
-    QLabel*                       m_pLblPenWidth;
-    QLineEdit*                    m_pEdtPenWidth;
-    QWidget*                      m_pWdgtLineStyle;
-    QVBoxLayout*                  m_pLytWdgtLineStyle;
-    QHBoxLayout*                  m_pLytLineStyle;
-    QLabel*                       m_pLblLineStyle;
-    ZS::System::GUI::CPushButton* m_pBtnLineStyle;
-    QListView*                    m_pViewLineStyles;
-    QStandardItemModel*           m_pModelLineStyles;
-    QWidget*                      m_pWdgtLineEndSettings;
-    QVBoxLayout*                  m_pLytWdgtLineEndSettings;
-    QHBoxLayout*                  m_pLytLineEndSettings;
-    QLabel*                       m_pLblLineEndSettings;
-    QFrame*                       m_pSepLineEndSettings;
-    QHBoxLayout*                  m_pLytLineEndStyles;
-    QLabel*                       m_pLblLineEndStylesLineStart;
-    ZS::System::GUI::CPushButton* m_pBtnLineEndStylesLineStart;
-    QTableView*                   m_pViewLineEndStylesLineStart;
-    QStandardItemModel*           m_pModelLineEndStylesLineStart;
-    QLabel*                       m_pLblLineEndStylesLineEnd;
-    ZS::System::GUI::CPushButton* m_pBtnLineEndStylesLineEnd;
-    QTableView*                   m_pViewLineEndStylesLineEnd;
-    QStandardItemModel*           m_pModelLineEndStylesLineEnd;
-    QHBoxLayout*                  m_pLytLineEndSizes;
-    QLabel*                       m_pLblLineEndSizesLineStart;
-    ZS::System::GUI::CPushButton* m_pBtnLineEndSizesLineStart;
-    QTableView*                   m_pViewLineEndSizesLineStart;
-    QStandardItemModel*           m_pModelLineEndSizesLineStart;
-    QLabel*                       m_pLblLineEndSizesLineEnd;
-    ZS::System::GUI::CPushButton* m_pBtnLineEndSizesLineEnd;
-    QTableView*                   m_pViewLineEndSizesLineEnd;
-    QStandardItemModel*           m_pModelLineEndSizesLineEnd;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsLineStyle
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QFrame;
+//class QLabel;
+//class QLineEdit;
+//class QListView;
+//class QListWidgetItem;
+//class QPixmap;
+//class QPushButton;
+//class QStandardItemModel;
+//class QTableView;
+//
+//class QLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//namespace GUI
+//{
+//class CPushButton;
+//}
+//}
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+////******************************************************************************
+//class ZSDRAWDLL_API CWdgtFormatGraphObjsLineStyle : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsLineStyle"; }
+//protected: // type definitions and constants
+//    enum EItemDataRole
+//    {
+//        EItemDataRoleLineStyle    = Qt::UserRole+1,
+//        EItemDataRoleLineEndStyle,
+//        EItemDataRoleLineEndBaseLineType,
+//        EItemDataRoleLineEndFillStyle,
+//        EItemDataRoleLineEndWidth,
+//        EItemDataRoleLineEndLength,
+//        EItemDataRoleCount,
+//        EItemDataRoleUndefined
+//    };
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsLineStyle(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsLineStyle();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//protected: // instance methods
+//    void fillLineStylesModel( QStandardItemModel* i_pModel );
+//    void fillLineEndStylesModel( ELinePoint i_linePoint, QStandardItemModel* i_pModel );
+//    void fillLineEndSizesModel( ELinePoint i_linePoint, QStandardItemModel* i_pModel );
+//protected: // overridables of base class QWidget
+//    virtual void mousePressEvent( QMouseEvent* i_pEv );
+//protected slots: // Line Style
+//    void onBtnPenColorClicked();
+//    void onEdtPenWidthTextChanged( const QString& i_strText );
+//    void onBtnLineStyleClicked();
+//    void onViewLineStylesClicked( const QModelIndex& i_modelIdx );
+//protected slots: // Line End Styles
+//    void onBtnLineEndStylesLineStartClicked();
+//    void onViewLineEndStylesLineStartClicked( const QModelIndex& i_modelIdx );
+//    void onBtnLineEndStylesLineEndClicked();
+//    void onViewLineEndStylesLineEndClicked( const QModelIndex& i_modelIdx );
+//protected slots: // Line End Sizes
+//    void onBtnLineEndSizesLineStartClicked();
+//    void onViewLineEndSizesLineStartClicked( const QModelIndex& i_modelIdx );
+//    void onBtnLineEndSizesLineEndClicked();
+//    void onViewLineEndSizesLineEndClicked( const QModelIndex& i_modelIdx );
+//protected: // instance methods
+//    void setPenColor( const CDrawSettings& i_drawSettings );
+//    void setLineStyle( const CDrawSettings& i_drawSettings );
+//    void setLineEndStyle( ELinePoint i_linePoint, const CDrawSettings& i_drawSettings );
+//    void setLineEndSize( ELinePoint i_linePoint, const CDrawSettings& i_drawSettings );
+//protected: // instance members
+//    QVBoxLayout*                  m_pLyt;
+//    QLabel*                       m_pLblHeadLine;
+//    QHBoxLayout*                  m_pLytPenColor;
+//    QLabel*                       m_pLblPenColor;
+//    QPixmap*                      m_pPxmBtnPenColor;
+//    QRect                         m_rctBtnPenColor;
+//    QPushButton*                  m_pBtnPenColor;
+//    QHBoxLayout*                  m_pLytPenWidth;
+//    QLabel*                       m_pLblPenWidth;
+//    QLineEdit*                    m_pEdtPenWidth;
+//    QWidget*                      m_pWdgtLineStyle;
+//    QVBoxLayout*                  m_pLytWdgtLineStyle;
+//    QHBoxLayout*                  m_pLytLineStyle;
+//    QLabel*                       m_pLblLineStyle;
+//    ZS::System::GUI::CPushButton* m_pBtnLineStyle;
+//    QListView*                    m_pViewLineStyles;
+//    QStandardItemModel*           m_pModelLineStyles;
+//    QWidget*                      m_pWdgtLineEndSettings;
+//    QVBoxLayout*                  m_pLytWdgtLineEndSettings;
+//    QHBoxLayout*                  m_pLytLineEndSettings;
+//    QLabel*                       m_pLblLineEndSettings;
+//    QFrame*                       m_pSepLineEndSettings;
+//    QHBoxLayout*                  m_pLytLineEndStyles;
+//    QLabel*                       m_pLblLineEndStylesLineStart;
+//    ZS::System::GUI::CPushButton* m_pBtnLineEndStylesLineStart;
+//    QTableView*                   m_pViewLineEndStylesLineStart;
+//    QStandardItemModel*           m_pModelLineEndStylesLineStart;
+//    QLabel*                       m_pLblLineEndStylesLineEnd;
+//    ZS::System::GUI::CPushButton* m_pBtnLineEndStylesLineEnd;
+//    QTableView*                   m_pViewLineEndStylesLineEnd;
+//    QStandardItemModel*           m_pModelLineEndStylesLineEnd;
+//    QHBoxLayout*                  m_pLytLineEndSizes;
+//    QLabel*                       m_pLblLineEndSizesLineStart;
+//    ZS::System::GUI::CPushButton* m_pBtnLineEndSizesLineStart;
+//    QTableView*                   m_pViewLineEndSizesLineStart;
+//    QStandardItemModel*           m_pModelLineEndSizesLineStart;
+//    QLabel*                       m_pLblLineEndSizesLineEnd;
+//    ZS::System::GUI::CPushButton* m_pBtnLineEndSizesLineEnd;
+//    QTableView*                   m_pViewLineEndSizesLineEnd;
+//    QStandardItemModel*           m_pModelLineEndSizesLineEnd;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsLineStyle
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsLineStyle_h

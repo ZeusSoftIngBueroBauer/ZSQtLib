@@ -44,9 +44,20 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the index tree model for the graphical objects of the
+           given drawing scene.
+
+    Initializes the icons used to decorate the root entry, selection point
+    entries, label entries, branch entries and leave entries of the tree view.
+
+    @param i_pDrawingScene [in]
+        Drawing scene whose index tree of graphical objects (CIdxTree) should
+        be presented by this model. Must not be nullptr.
+    @param i_pObjParent [in]
+        Parent object (default nullptr).
+*/
 CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
-    CDrawingScene* i_pDrawingScene,
-    QObject* i_pObjParent ) :
+    CDrawingScene* i_pDrawingScene, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
     CModelIdxTree(
         i_pDrawingScene->getGraphObjsIdxTree(),
@@ -99,6 +110,8 @@ CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the index tree model.
+*/
 CModelIdxTreeGraphObjs::~CModelIdxTreeGraphObjs()
 //------------------------------------------------------------------------------
 {
@@ -114,6 +127,24 @@ public: // must overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the data stored under the given role for the item referred
+           to by the given model index.
+
+    For the name column the entry's name is returned for the display and edit
+    roles and the corresponding icon (root, graphical object tool icon,
+    selection point, label, branch or leave icon) is returned for the
+    decoration role. The tool icon of graphical objects is decorated with a
+    small red/white selection marker if the graphics item is currently
+    selected. For all other columns the base class implementation is used.
+
+    @param i_modelIdx [in]
+        Model index of the item for which data is requested.
+    @param i_iRole [in]
+        Data role (e.g. Qt::DisplayRole, Qt::EditRole, Qt::DecorationRole).
+
+    @return The requested data as QVariant or an invalid QVariant if no data
+            is available for the given index and role.
+*/
 QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {

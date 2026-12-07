@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObjGroup;
@@ -40,8 +38,21 @@ class CWdgtGraphObjFillStyleProperties;
 class CWdgtGraphObjGridStyleProperties;
 class CWdgtGraphObjLineStyleProperties;
 class CWdgtGraphObjLabelsProperties;
+class CWdgtGraphObjStackingOrderProperties;
 
 //******************************************************************************
+/*! @brief Widget used to view and modify all properties of a group graphical
+           object (stacking order, labels, geometry, line style, fill style
+           and grid style).
+
+    The widget combines several sub widgets (CWdgtGraphObjStackingOrderProperties,
+    CWdgtGraphObjLabelsProperties, CWdgtGraphObjGroupGeometryProperties,
+    CWdgtGraphObjLineStyleProperties, CWdgtGraphObjFillStyleProperties and
+    CWdgtGraphObjGridStyleProperties), each responsible for editing a distinct
+    group of properties of the group graphical object. Changes made in any of
+    the sub widgets are forwarded via the contentChanged signal and can either
+    be applied immediately or explicitly via Apply/Reset buttons.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjGroupProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -50,6 +61,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtGraphObjGroupProperties"; }
     enum class EWidget {
+        StackingOrder,
         Labels,
         Geometry,
         LineStyle,
@@ -74,6 +86,7 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     void acceptChanges() override;
     void rejectChanges() override;
 protected slots:
+    void onWdgtStackingOrderContentChanged();
     void onWdgtLabelsContentChanged();
     void onWdgtGeometryContentChanged();
     void onWdgtLineStyleContentChanged();
@@ -82,19 +95,27 @@ protected slots:
 protected slots:
     void onGraphObjNameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
 protected: // instance members
-    QWidget* m_pWdgtHeadLine;
-    QHBoxLayout* m_pLytHeadLine;
-    QLabel* m_pLblHeadLine;
-    CWdgtGraphObjLabelsProperties* m_pWdgtLabels;
-    CWdgtGraphObjGroupGeometryProperties* m_pWdgtGeometry;
-    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle;
-    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle;
-    CWdgtGraphObjGridStyleProperties* m_pWdgtGridStyle;
+    /*! Widget containing the headline showing the path of the graphical object. */
+    QWidget* m_pWdgtHeadLine = nullptr;
+    /*! Horizontal layout arranging the controls within the headline widget. */
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    /*! Label showing the path of the graphical object as headline text. */
+    QLabel* m_pLblHeadLine = nullptr;
+    /*!< Sub widget used to edit the stacking order of the object. */
+    CWdgtGraphObjStackingOrderProperties* m_pWdgtStackingOrder = nullptr;
+    /*! Sub widget used to edit the labels of the graphical object. */
+    CWdgtGraphObjLabelsProperties* m_pWdgtLabels = nullptr;
+    /*! Sub widget used to edit the geometry (bounding rectangle) of the group. */
+    CWdgtGraphObjGroupGeometryProperties* m_pWdgtGeometry = nullptr;
+    /*! Sub widget used to edit the line style draw settings of the graphical object. */
+    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle = nullptr;
+    /*! Sub widget used to edit the fill style draw settings of the graphical object. */
+    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle = nullptr;
+    /*! Sub widget used to edit the grid style draw settings of the graphical object. */
+    CWdgtGraphObjGridStyleProperties* m_pWdgtGridStyle = nullptr;
 
 }; // class CWdgtGraphObjGroupProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjGroupPropertiesWdgt_h

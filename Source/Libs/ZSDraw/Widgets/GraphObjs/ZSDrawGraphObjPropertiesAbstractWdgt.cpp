@@ -32,13 +32,8 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -55,6 +50,7 @@ class CWdgtGraphObjPropertiesAbstract : public QWidget
 public: // class members
 ==============================================================================*/
 
+bool CWdgtGraphObjPropertiesAbstract::s_bWdgtStackingOrderVisible = false;
 bool CWdgtGraphObjPropertiesAbstract::s_bWdgtLabelsVisible = false;
 bool CWdgtGraphObjPropertiesAbstract::s_bWdgtGeometryVisible = false;
 bool CWdgtGraphObjPropertiesAbstract::s_bWdgtLineStyleVisible = false;
@@ -66,6 +62,26 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the base widget for showing and editing the properties
+           of a graphical object.
+
+    @param i_pDrawingScene [in]
+        Drawing scene containing the graphical objects whose properties
+        should be shown and edited.
+    @param i_strNameSpace [in]
+        Namespace used together with i_strGraphObjType to create the trace
+        admin object (e.g. "ZS::Draw::Widgets::GraphObjs").
+    @param i_strGraphObjType [in]
+        Type of the graphical object as string, used together with
+        i_strNameSpace to create the trace admin object.
+    @param i_strClassName [in]
+        Name of the (derived) class, used to create the trace admin object.
+    @param i_strObjName [in]
+        Object name used to create the trace admin object and set as the
+        widget's object name.
+    @param i_pWdgtParent [in]
+        Parent widget.
+*/
 CWdgtGraphObjPropertiesAbstract::CWdgtGraphObjPropertiesAbstract(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
@@ -75,40 +91,23 @@ CWdgtGraphObjPropertiesAbstract::CWdgtGraphObjPropertiesAbstract(
     QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
-    m_pDrawingScene(i_pDrawingScene),
-    m_strKeyInTree(),
-    m_pGraphObj(nullptr),
-    m_graphObjTypeCurr(EGraphObjTypeUndefined),
-    m_graphObjTypePrev(EGraphObjTypeUndefined),
-    m_bContentUpdateOnSelectedChanged(false),
-    m_bContentUpdateOnGeometryChanged(false),
-    m_bContentUpdateOnDrawSettingsChanged(false),
-    m_bContentChanged(false),
-    m_iContentChangedSignalBlockedCounter(0),
-    m_bDrawingSceneDrawingSizeChangedSignalConnected(false),
-    m_bDrawingSceneDrawSettingsChangedSignalConnected(false),
-    // Edit Controls
-    m_pLyt(nullptr),
-    m_cxSpacing(5),
-    m_ariClmWidths(),
-    // Button Line
-    m_pWdgtButtons(nullptr),
-    m_pLytWdgtButtons(nullptr),
-    m_pBtnApply(nullptr),
-    m_pBtnReset(nullptr),
-    // Trace admin object for method tracing
-    m_pTrcAdminObj(nullptr)
+    m_pDrawingScene(i_pDrawingScene)
 {
     setObjectName(i_strObjName);
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(
         i_strNameSpace + "::" + i_strGraphObjType, i_strClassName, i_strObjName);
 
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "NameSpace: " + i_strNameSpace + ", GraphObjType: " + i_strGraphObjType +
+            ", ClassName: " + i_strClassName + ", ObjName: " + i_strObjName;
+    }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::ctor",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ strMthInArgs);
 
     m_pLyt = new QVBoxLayout();
     setLayout(m_pLyt);
@@ -146,6 +145,8 @@ CWdgtGraphObjPropertiesAbstract::CWdgtGraphObjPropertiesAbstract(
 } // ctor
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the widget and releases the trace admin object.
+*/
 CWdgtGraphObjPropertiesAbstract::~CWdgtGraphObjPropertiesAbstract()
 //------------------------------------------------------------------------------
 {
@@ -157,32 +158,8 @@ CWdgtGraphObjPropertiesAbstract::~CWdgtGraphObjPropertiesAbstract()
 
     mthTracer.onAdminObjAboutToBeReleased();
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
-
-    m_pDrawingScene = nullptr;
-    //m_strKeyInTree;
-    m_pGraphObj = nullptr;
-    m_graphObjTypeCurr = static_cast<EGraphObjType>(0);
-    m_graphObjTypePrev = static_cast<EGraphObjType>(0);
-    m_bContentUpdateOnSelectedChanged = false;
-    m_bContentUpdateOnGeometryChanged = false;
-    m_bContentUpdateOnDrawSettingsChanged = false;
-    m_bContentChanged = false;
-    m_iContentChangedSignalBlockedCounter = 0;
-    m_bDrawingSceneDrawingSizeChangedSignalConnected = false;
-    m_bDrawingSceneDrawSettingsChangedSignalConnected = false;
-    // Edit Controls
-    m_pLyt = nullptr;
-    m_cxSpacing = 0;
-    //m_ariClmWidths;
-    // Button Line
-    m_pWdgtButtons = nullptr;
-    m_pLytWdgtButtons = nullptr;
-    m_pBtnApply = nullptr;
-    m_pBtnReset = nullptr;
-    // Trace admin object for method tracing
     m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected: // ctor auxiliary methods
@@ -578,6 +555,14 @@ protected slots: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the "Apply" button has been clicked.
+
+    Forwards the call to acceptChanges to apply the changes made in the edit
+    controls to the graphical object.
+
+    @param i_bChecked [in]
+        Unused (button is not checkable).
+*/
 void CWdgtGraphObjPropertiesAbstract::onBtnApplyClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
@@ -591,6 +576,15 @@ void CWdgtGraphObjPropertiesAbstract::onBtnApplyClicked(bool /*i_bChecked*/)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the "Reset" button has been clicked.
+
+    Forwards the call to rejectChanges to discard the changes made in the
+    edit controls and to restore the current settings of the graphical
+    object.
+
+    @param i_bChecked [in]
+        Unused (button is not checkable).
+*/
 void CWdgtGraphObjPropertiesAbstract::onBtnResetClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
@@ -808,6 +802,15 @@ protected slots: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot method connected to the aboutToBeDestroyed signal of the
+           graphical object.
+
+    Resets the internal pointer to the graphical object to nullptr and calls
+    fillEditControls to update the edit controls accordingly.
+
+    @param i_pGraphObj [in]
+        Unused. The graphical object which is about to be destroyed.
+*/
 void CWdgtGraphObjPropertiesAbstract::onGraphObjAboutToBeDestroyed(CGraphObj*)
 //------------------------------------------------------------------------------
 {
@@ -823,6 +826,18 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjAboutToBeDestroyed(CGraphObj*)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot method connected to the typeChanged signal of the graphical
+           object.
+
+    See description of method onGraphObjSelectedChanged on how derived
+    classes should handle the content changed flag and the content changed
+    signal blocked counter in method fillEditControls.
+
+    @param i_pGraphObj [in]
+        Unused. The graphical object whose type has changed.
+    @param i_graphObjType [in]
+        Unused. The new type of the graphical object.
+*/
 void CWdgtGraphObjPropertiesAbstract::onGraphObjTypeChanged(CGraphObj*, EGraphObjType)
 //------------------------------------------------------------------------------
 {
@@ -886,7 +901,7 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjSelectedChanged(CGraphObj*, bool
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjSelectedChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     // When applying the changes from the edit controls by invoking "acceptChanges"
     // the ContentChangedSignalBlockedCounter is incremented to avoid that
@@ -929,7 +944,7 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjGeometryOnSceneChanged(CGraphObj
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjGeometryOnSceneChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     // When applying the changes from the edit controls by invoking "acceptChanges"
     // the ContentChangedSignalBlockedCounter is incremented to avoid that
@@ -964,6 +979,10 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjGeometryOnSceneChanged(CGraphObj
     See description of method onGraphObjSelectedChanged on how derived classes
     should handle the content changed flag and the content changed signal blocked
     counter in method fillEditControls.
+    @param i_pGraphObj [in]
+        Unused. The graphical object whose type has changed.
+    @param i_graphObjType [in]
+        Unused. The new type of the graphical object.
 */
 void CWdgtGraphObjPropertiesAbstract::onGraphObjDrawSettingsChanged(CGraphObj*)
 //------------------------------------------------------------------------------
@@ -972,7 +991,7 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjDrawSettingsChanged(CGraphObj*)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjDrawSettingsChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     // When applying the changes from the edit controls by invoking "acceptChanges"
     // the ContentChangedSignalBlockedCounter is incremented to avoid that

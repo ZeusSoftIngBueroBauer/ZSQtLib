@@ -40,17 +40,10 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qscrollarea.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qmessagebox.h>
 #include <QtWidgets/qscrollarea.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -68,6 +61,18 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the widget stack and creates the initial properties
+           widget showing the properties of the drawing view itself (as no
+           graphical object is selected yet).
+
+    @param i_pDrawingView [in]
+        Drawing view whose graphical objects' properties should be shown by
+        this widget stack.
+    @param i_pWdgtParent [in]
+        Parent widget.
+    @param i_wflags [in]
+        Window flags passed to the base class QWidget.
+*/
 CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
     CDrawingView* i_pDrawingView,
     QWidget* i_pWdgtParent,
@@ -75,10 +80,7 @@ CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
     m_pDrawingView(i_pDrawingView),
-    m_pIdxTree(i_pDrawingView->drawingScene()->getGraphObjsIdxTree()),
-    m_strKeyInTree(),
-    m_pLyt(nullptr),
-    m_pScrollArea(nullptr)
+    m_pIdxTree(i_pDrawingView->drawingScene()->getGraphObjsIdxTree())
 {
     setObjectName(i_pDrawingView->objectName());
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(
@@ -88,6 +90,7 @@ CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
         /* strAddInfo   */ "" );
+
     QObject::connect(
         m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
         this, &CWdgtStackGraphObjsProperties::onIdxTreeAboutToBeDestroyed);
@@ -102,6 +105,8 @@ CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the widget stack and releases the trace admin object.
+*/
 CWdgtStackGraphObjsProperties::~CWdgtStackGraphObjsProperties()
 //------------------------------------------------------------------------------
 {
@@ -115,11 +120,6 @@ CWdgtStackGraphObjsProperties::~CWdgtStackGraphObjsProperties()
 
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     m_pTrcAdminObj = nullptr;
-
-    m_pDrawingView = nullptr;
-    m_pIdxTree = nullptr;
-    m_pLyt = nullptr;
-    m_pScrollArea = nullptr;
 }
 
 /*==============================================================================
@@ -127,6 +127,25 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Sets the key of the tree entry (graphical object or drawing view)
+           whose properties should be shown.
+
+    If the previously shown properties widget contains unsaved changes, the
+    user is asked whether to resume editing (Retry), apply or discard the
+    changes. If the user chooses to resume editing, the key is not changed
+    and the method returns false. Otherwise, if the type of the newly
+    selected object differs from the previously selected object's type, a new
+    properties widget matching the new object's type is created and shown.
+
+    @param i_strKeyInTree [in]
+        Key of the tree entry (graphical object or drawing view) whose
+        properties should be shown.
+
+    @return true if the key has been applied and the properties widget has
+            been updated accordingly, false if the user chose to resume
+            editing the previous object's unsaved changes (in which case the
+            key remains unchanged).
+*/
 bool CWdgtStackGraphObjsProperties::setKeyInTree( const QString& i_strKeyInTree )
 //------------------------------------------------------------------------------
 {
@@ -228,6 +247,11 @@ bool CWdgtStackGraphObjsProperties::setKeyInTree( const QString& i_strKeyInTree 
 } // setKeyInTree
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the key of the tree entry (graphical object or drawing
+           view) whose properties are currently shown.
+
+    @return Key of the currently selected tree entry.
+*/
 QString CWdgtStackGraphObjsProperties::getKeyInTree() const
 //------------------------------------------------------------------------------
 {
@@ -239,7 +263,21 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CWdgtGraphObjPropertiesAbstract* CWdgtStackGraphObjsProperties::createGraphObjPropertiesWidget(const QString& i_strGraphObjType) const
+/*! @brief Creates the properties widget matching the given graphical object type.
+
+    @param i_strGraphObjType [in]
+        Type of the graphical object as string (e.g. "Line", "Rect",
+        "Ellipse", "Text", "Group", "Polyline", "Polygon",
+        "ConnectionPoint", "ConnectionLine") or "DrawingView" to create the
+        properties widget for the drawing view itself. If the type does not
+        match any known graphical object type, a dummy properties widget is
+        created.
+
+    @return Newly created properties widget matching the given graphical
+            object type. Ownership is passed to the caller.
+*/
+CWdgtGraphObjPropertiesAbstract* CWdgtStackGraphObjsProperties::createGraphObjPropertiesWidget(
+    const QString& i_strGraphObjType) const
 //------------------------------------------------------------------------------
 {
     CWdgtGraphObjPropertiesAbstract* pWidget = nullptr;
@@ -296,6 +334,12 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked just before the index tree of the drawing scene is
+           destroyed.
+
+    Resets the internal pointer to the index tree to nullptr so that it is
+    no longer accessed after being destroyed.
+*/
 void CWdgtStackGraphObjsProperties::onIdxTreeAboutToBeDestroyed()
 //------------------------------------------------------------------------------
 {
@@ -307,4 +351,3 @@ void CWdgtStackGraphObjsProperties::onIdxTreeAboutToBeDestroyed()
 
     m_pIdxTree = nullptr;
 }
-

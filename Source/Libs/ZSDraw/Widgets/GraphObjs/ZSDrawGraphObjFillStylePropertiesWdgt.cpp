@@ -77,6 +77,24 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the widget used to view and modify the fill style draw
+           settings either of the drawing scene itself or of a selected
+           graphical object.
+
+    @param [in] i_pDrawingScene
+        Drawing scene the widget belongs to.
+    @param [in] i_strNameSpace
+        Namespace of the graphical object class (or the drawing scene if
+        i_strGraphObjType is empty).
+    @param [in] i_strGraphObjType
+        Type of the graphical object the widget is used for (or empty if the
+        widget is used to modify the draw settings of the drawing scene itself).
+    @param [in] i_strObjName
+        Name of the graphical object instance (or the drawing scene if
+        i_strGraphObjType is empty).
+    @param [in] i_pWdgtParent
+        Parent widget.
+*/
 CWdgtGraphObjFillStyleProperties::CWdgtGraphObjFillStyleProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
@@ -88,32 +106,19 @@ CWdgtGraphObjFillStyleProperties::CWdgtGraphObjFillStyleProperties(
         i_pDrawingScene,
         i_strNameSpace, i_strGraphObjType,
         ClassName(), i_strObjName, i_pWdgtParent),
-    // Caching values
-    m_fillColor(Qt::white),
-    m_fillStyle(EFillStyle::NoFill),
-    // Edit Controls
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
-    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    m_pWdgtFillStyleSettings(nullptr),
-    m_pLytWdgtFillStyleSettings(nullptr),
-    // Fill Style
-    m_pLblFillStyle(nullptr),
-    m_pModelFillStyles(nullptr),
-    m_pCmbFillStyle(nullptr),
-    m_pPxmBtnFillColor(nullptr),
-    m_pBtnFillColor(nullptr)
+    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "NameSpace: " + i_strNameSpace + ", GraphObjType: " + i_strGraphObjType +
+            ", ObjName: " + i_strObjName;
+    }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ strMthInArgs);
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
     // The flag is checked if "setKeyInTree" is called.
@@ -220,10 +225,12 @@ CWdgtGraphObjFillStyleProperties::CWdgtGraphObjFillStyleProperties(
     if (!s_bWdgtFillStyleVisible) {
         m_pWdgtFillStyleSettings->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
+/*! @brief Destructs the widget and releases the dynamically allocated item
+           model and pixmap.
+*/
 CWdgtGraphObjFillStyleProperties::~CWdgtGraphObjFillStyleProperties()
 //------------------------------------------------------------------------------
 {
@@ -243,25 +250,6 @@ CWdgtGraphObjFillStyleProperties::~CWdgtGraphObjFillStyleProperties()
     }
     catch(...) {
     }
-
-    //m_fillColor;
-    m_fillStyle = static_cast<EFillStyle>(0);
-    m_pWdgtHeadline = nullptr;
-    m_pLytWdgtHeadline = nullptr;
-    //m_pxmBtnDown;
-    //m_pxmBtnUp;
-    m_pBtnCollapse = nullptr;
-    m_pLblHeadlineIcon = nullptr;
-    m_pLblHeadline = nullptr;
-    m_pSepHeadline = nullptr;
-    m_pWdgtFillStyleSettings = nullptr;
-    m_pLytWdgtFillStyleSettings = nullptr;
-    // Fill Style
-    m_pLblFillStyle = nullptr;
-    m_pModelFillStyles = nullptr;
-    m_pCmbFillStyle = nullptr;
-    m_pPxmBtnFillColor = nullptr;
-    m_pBtnFillColor = nullptr;
 }
 
 /*==============================================================================
@@ -269,6 +257,11 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Expands or collapses the fill style settings widget.
+
+    @param [in] i_bExpand
+        true to show the fill style settings widget, false to hide it.
+*/
 void CWdgtGraphObjFillStyleProperties::expand(bool i_bExpand)
 //------------------------------------------------------------------------------
 {
@@ -302,6 +295,12 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns whether the edit controls contain changes compared to the
+           current draw settings of the drawing scene or the graphical object.
+
+    @return true if the fill color or the fill style has been changed in the
+            edit controls, false otherwise.
+*/
 bool CWdgtGraphObjFillStyleProperties::hasChanges() const
 //------------------------------------------------------------------------------
 {
@@ -394,6 +393,10 @@ protected: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the edit controls (fill style combo box and fill color
+           button) with the current draw settings of the drawing scene or the
+           graphical object.
+*/
 void CWdgtGraphObjFillStyleProperties::fillEditControls()
 //------------------------------------------------------------------------------
 {
@@ -431,6 +434,16 @@ protected slots: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the draw settings of the drawing scene have been
+           changed externally (e.g. by another properties widget).
+
+    Refills the edit controls with the changed draw settings unless the
+    "contentChanged" signal is currently blocked (e.g. while applying settings
+    from this widget itself).
+
+    @param [in] i_drawSettings
+        The changed draw settings of the drawing scene.
+*/
 void CWdgtGraphObjFillStyleProperties::onDrawingSceneDrawSettingsChanged(const CDrawSettings& i_drawSettings)
 //------------------------------------------------------------------------------
 {
@@ -479,6 +492,13 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the collapse/expand button has been clicked.
+
+    Toggles the visibility of the fill style settings widget.
+
+    @param [in] i_bChecked
+        Not used.
+*/
 void CWdgtGraphObjFillStyleProperties::onBtnCollapseClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
@@ -501,6 +521,12 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the fill style combo box has
+           changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the fill style combo box.
+*/
 void CWdgtGraphObjFillStyleProperties::onCmbFillStyleCurrentIndexChanged(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -531,6 +557,14 @@ void CWdgtGraphObjFillStyleProperties::onCmbFillStyleCurrentIndexChanged(int i_i
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the fill color button has been clicked.
+
+    Opens a color dialog to let the user select the fill color and updates
+    the fill color button icon and the internal fill color member accordingly.
+
+    @param [in] i_bChecked
+        Not used.
+*/
 void CWdgtGraphObjFillStyleProperties::onBtnFillColorClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
@@ -572,6 +606,13 @@ private: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the fill styles model with all available fill styles (except
+           gradient patterns), each entry decorated with a small preview icon
+           showing the corresponding Qt brush style.
+
+    @return Size of the preview icons used in the model (and in turn the icon
+            size to be set at the combo box).
+*/
 QSize CWdgtGraphObjFillStyleProperties::fillFillStylesModel()
 //------------------------------------------------------------------------------
 {
@@ -620,6 +661,12 @@ private: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the fill style combo box to show the given fill style as
+           the currently selected item.
+
+    @param [in] i_fillStyle
+        Fill style to be selected in the combo box.
+*/
 void CWdgtGraphObjFillStyleProperties::updateCmbFillStyle(const CEnumFillStyle& i_fillStyle)
 //------------------------------------------------------------------------------
 {
@@ -640,6 +687,13 @@ void CWdgtGraphObjFillStyleProperties::updateCmbFillStyle(const CEnumFillStyle& 
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the fill color button icon to visualize the given color by
+           repainting a diagonal border and a filled rectangle onto the
+           button's pixmap.
+
+    @param [in] i_clr
+        Fill color to be visualized at the button.
+*/
 void CWdgtGraphObjFillStyleProperties::updateBtnFillColor(const QColor& i_clr)
 //------------------------------------------------------------------------------
 {
@@ -671,6 +725,15 @@ protected: // instance methods (method tracing)
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Traces the current member values of the widget for diagnostic
+           purposes.
+
+    @param [in] mthTracer
+        Method tracer instance used to output the traced information.
+    @param [in] i_methodDir
+        Indicates whether the values are traced upon entering or leaving the
+        calling method.
+*/
 void CWdgtGraphObjFillStyleProperties::traceValues(CMethodTracer& mthTracer, EMethodDir i_methodDir)
 //------------------------------------------------------------------------------
 {

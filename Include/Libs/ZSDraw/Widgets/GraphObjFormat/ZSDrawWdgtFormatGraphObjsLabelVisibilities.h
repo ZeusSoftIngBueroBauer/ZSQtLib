@@ -27,153 +27,153 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsLabelVisibilities_h
 #define ZSDraw_WdgtFormatGraphObjsLabelVisibilities_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QCheckBox;
-class QComboBox;
-class QFrame;
-class QLabel;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-namespace GUI
-{
-class CPushButton;
-}
-}
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-//******************************************************************************
-class ZSDRAWDLL_API CWdgtFormatGraphObjsLabelVisibilities : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsLabelVisibilities"; }
-public: // type definitions and constants
-    enum EClmModelShapePoints
-    {
-        EClmX = 0,
-        EClmY = 1,
-        EClmCount
-    };
-public: // ctors and dtor
-    CWdgtFormatGraphObjsLabelVisibilities(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj,
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsLabelVisibilities();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-protected slots:
-    void onCmbNameLabelAnchorSelPtCurrentIndexChanged( int );
-    void onChkNameLabelVisibleStateChanged( int );
-    void onChkNameLabelAnchorLineVisibleStateChanged( int );
-    void onCmbDimensionPosLabelAnchorSelPtCurrentIndexChanged( int );
-    void onChkDimensionPosLabelVisibleStateChanged( int );
-    void onChkDimensionPosLabelAnchorLineVisibleStateChanged( int );
-    void onCmbDimensionWidthLabelAnchorSelPtCurrentIndexChanged( int );
-    void onChkDimensionWidthLabelVisibleStateChanged( int );
-    void onChkDimensionWidthLabelAnchorLineVisibleStateChanged( int );
-    void onCmbDimensionHeightLabelAnchorSelPtCurrentIndexChanged( int );
-    void onChkDimensionHeightLabelVisibleStateChanged( int );
-    void onChkDimensionHeightLabelAnchorLineVisibleStateChanged( int );
-    void onCmbDimensionRotationAngleLabelAnchorSelPtCurrentIndexChanged( int );
-    void onChkDimensionRotationAngleLabelVisibleStateChanged( int );
-    void onChkDimensionRotationAngleLabelAnchorLineVisibleStateChanged( int );
-    void onChkDimensionLinesBoundingRectVisibleStateChanged( int );
-    void onChkDimensionLinesBoundingRectDiagonalsVisibleStateChanged( int );
-    void onChkDimensionLinesBoundingRectHorizontalSymmetryAxisVisibleStateChanged( int );
-    void onChkDimensionLinesBoundingRectVerticalSymmetryAxisVisibleStateChanged( int );
-protected: // auxiliary methods
-    void fillComboAnchorSelPt( QComboBox* i_pCmb );
-    void updateVisibilityCheckStates( QComboBox* i_pCmbSelPt, QCheckBox* i_pChkLabelVisible, QCheckBox* i_pChkLabelAnchorLineVisible );
-private: // instance members
-    QVBoxLayout*             m_pLyt;
-    QLabel*                  m_pLblHeadLine;
-    QWidget*                 m_pWdgtNameLabelVisibilities;
-    QVBoxLayout*             m_pLytWdgtNameLabelVisibilities;
-    QHBoxLayout*             m_pLytHeadLineWdgtNameLabelVisibilities;
-    QLabel*                  m_pLblHeadLineNameLabelVisibilities;
-    QFrame*                  m_pSepHeadLineNameLabelVisibilities;
-    QHBoxLayout*             m_pLytLineNameLabelVisibilities;
-    QLabel*                  m_pLblNameLabel;
-    QComboBox*               m_pCmbNameLabelAnchorSelPt;
-    QCheckBox*               m_pChkNameLabelVisible;
-    QLabel*                  m_pLblNameLabelAnchorLineVisible;
-    QCheckBox*               m_pChkNameLabelAnchorLineVisible;
-    QWidget*                 m_pWdgtDimensionLabelVisibilities;
-    QVBoxLayout*             m_pLytWdgtDimensionLabelVisibilities;
-    QHBoxLayout*             m_pLytHeadLineWdgtDimensionLabelVisibilities;
-    QLabel*                  m_pLblHeadLineDimensionLabelVisibilities;
-    QFrame*                  m_pSepHeadLineDimensionLabelVisibilities;
-    QHBoxLayout*             m_pLytLineDimensionPosLabelVisibilities;
-    QLabel*                  m_pLblDimensionPosLabel;
-    QComboBox*               m_pCmbDimensionPosLabelAnchorSelPt;
-    QCheckBox*               m_pChkDimensionPosLabelVisible;
-    QLabel*                  m_pLblDimensionPosLabelAnchorLineVisible;
-    QCheckBox*               m_pChkDimensionPosLabelAnchorLineVisible;
-    QHBoxLayout*             m_pLytLineDimensionWidthLabelVisibilities;
-    QLabel*                  m_pLblDimensionWidthLabel;
-    QComboBox*               m_pCmbDimensionWidthLabelAnchorSelPt;
-    QCheckBox*               m_pChkDimensionWidthLabelVisible;
-    QLabel*                  m_pLblDimensionWidthLabelAnchorLineVisible;
-    QCheckBox*               m_pChkDimensionWidthLabelAnchorLineVisible;
-    QHBoxLayout*             m_pLytLineDimensionHeightLabelVisibilities;
-    QLabel*                  m_pLblDimensionHeightLabel;
-    QComboBox*               m_pCmbDimensionHeightLabelAnchorSelPt;
-    QCheckBox*               m_pChkDimensionHeightLabelVisible;
-    QLabel*                  m_pLblDimensionHeightLabelAnchorLineVisible;
-    QCheckBox*               m_pChkDimensionHeightLabelAnchorLineVisible;
-    QHBoxLayout*             m_pLytLineDimensionRotationAngleLabelVisible;
-    QLabel*                  m_pLblDimensionRotationAngleLabel;
-    QComboBox*               m_pCmbDimensionRotationAngleLabelAnchorSelPt;
-    QCheckBox*               m_pChkDimensionRotationAngleLabelVisible;
-    QLabel*                  m_pLblDimensionRotationAngleLabelAnchorLineVisible;
-    QCheckBox*               m_pChkDimensionRotationAngleLabelAnchorLineVisible;
-    QWidget*                 m_pWdgtDimensionLinesVisibilities;
-    QVBoxLayout*             m_pLytWdgtDimensionLinesVisibilities;
-    QHBoxLayout*             m_pLytHeadLineWdgtDimensionLinesVisibilities;
-    QLabel*                  m_pLblHeadLineDimensionLinesVisibilities;
-    QFrame*                  m_pSepHeadLineDimensionLinesVisibilities;
-    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectVisibile;
-    QLabel*                  m_pLblDimensionLinesBoundingRectVisible;
-    QCheckBox*               m_pChkDimensionLinesBoundingRectVisible;
-    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectDiagonalsVisible;
-    QLabel*                  m_pLblDimensionLinesBoundingRectDiagonalsVisible;
-    QCheckBox*               m_pChkDimensionLinesBoundingRectDiagonalsVisible;
-    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectHorizontalSymmetryAxisVisible;
-    QLabel*                  m_pLblDimensionLinesBoundingRectHorizontalSymmetryAxisVisible;
-    QCheckBox*               m_pChkDimensionLinesBoundingRectHorizontalSymmetryAxisVisible;
-    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectVerticalSymmetryAxisVisible;
-    QLabel*                  m_pLblDimensionLinesBoundingRectVerticalSymmetryAxisVisible;
-    QCheckBox*               m_pChkDimensionLinesBoundingRectVerticalSymmetryAxisVisible;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsLabelVisibilities
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QCheckBox;
+//class QComboBox;
+//class QFrame;
+//class QLabel;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//namespace GUI
+//{
+//class CPushButton;
+//}
+//}
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+////******************************************************************************
+//class ZSDRAWDLL_API CWdgtFormatGraphObjsLabelVisibilities : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsLabelVisibilities"; }
+//public: // type definitions and constants
+//    enum EClmModelShapePoints
+//    {
+//        EClmX = 0,
+//        EClmY = 1,
+//        EClmCount
+//    };
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsLabelVisibilities(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj,
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsLabelVisibilities();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//protected slots:
+//    void onCmbNameLabelAnchorSelPtCurrentIndexChanged( int );
+//    void onChkNameLabelVisibleStateChanged( int );
+//    void onChkNameLabelAnchorLineVisibleStateChanged( int );
+//    void onCmbDimensionPosLabelAnchorSelPtCurrentIndexChanged( int );
+//    void onChkDimensionPosLabelVisibleStateChanged( int );
+//    void onChkDimensionPosLabelAnchorLineVisibleStateChanged( int );
+//    void onCmbDimensionWidthLabelAnchorSelPtCurrentIndexChanged( int );
+//    void onChkDimensionWidthLabelVisibleStateChanged( int );
+//    void onChkDimensionWidthLabelAnchorLineVisibleStateChanged( int );
+//    void onCmbDimensionHeightLabelAnchorSelPtCurrentIndexChanged( int );
+//    void onChkDimensionHeightLabelVisibleStateChanged( int );
+//    void onChkDimensionHeightLabelAnchorLineVisibleStateChanged( int );
+//    void onCmbDimensionRotationAngleLabelAnchorSelPtCurrentIndexChanged( int );
+//    void onChkDimensionRotationAngleLabelVisibleStateChanged( int );
+//    void onChkDimensionRotationAngleLabelAnchorLineVisibleStateChanged( int );
+//    void onChkDimensionLinesBoundingRectVisibleStateChanged( int );
+//    void onChkDimensionLinesBoundingRectDiagonalsVisibleStateChanged( int );
+//    void onChkDimensionLinesBoundingRectHorizontalSymmetryAxisVisibleStateChanged( int );
+//    void onChkDimensionLinesBoundingRectVerticalSymmetryAxisVisibleStateChanged( int );
+//protected: // auxiliary methods
+//    void fillComboAnchorSelPt( QComboBox* i_pCmb );
+//    void updateVisibilityCheckStates( QComboBox* i_pCmbSelPt, QCheckBox* i_pChkLabelVisible, QCheckBox* i_pChkLabelAnchorLineVisible );
+//private: // instance members
+//    QVBoxLayout*             m_pLyt;
+//    QLabel*                  m_pLblHeadLine;
+//    QWidget*                 m_pWdgtNameLabelVisibilities;
+//    QVBoxLayout*             m_pLytWdgtNameLabelVisibilities;
+//    QHBoxLayout*             m_pLytHeadLineWdgtNameLabelVisibilities;
+//    QLabel*                  m_pLblHeadLineNameLabelVisibilities;
+//    QFrame*                  m_pSepHeadLineNameLabelVisibilities;
+//    QHBoxLayout*             m_pLytLineNameLabelVisibilities;
+//    QLabel*                  m_pLblNameLabel;
+//    QComboBox*               m_pCmbNameLabelAnchorSelPt;
+//    QCheckBox*               m_pChkNameLabelVisible;
+//    QLabel*                  m_pLblNameLabelAnchorLineVisible;
+//    QCheckBox*               m_pChkNameLabelAnchorLineVisible;
+//    QWidget*                 m_pWdgtDimensionLabelVisibilities;
+//    QVBoxLayout*             m_pLytWdgtDimensionLabelVisibilities;
+//    QHBoxLayout*             m_pLytHeadLineWdgtDimensionLabelVisibilities;
+//    QLabel*                  m_pLblHeadLineDimensionLabelVisibilities;
+//    QFrame*                  m_pSepHeadLineDimensionLabelVisibilities;
+//    QHBoxLayout*             m_pLytLineDimensionPosLabelVisibilities;
+//    QLabel*                  m_pLblDimensionPosLabel;
+//    QComboBox*               m_pCmbDimensionPosLabelAnchorSelPt;
+//    QCheckBox*               m_pChkDimensionPosLabelVisible;
+//    QLabel*                  m_pLblDimensionPosLabelAnchorLineVisible;
+//    QCheckBox*               m_pChkDimensionPosLabelAnchorLineVisible;
+//    QHBoxLayout*             m_pLytLineDimensionWidthLabelVisibilities;
+//    QLabel*                  m_pLblDimensionWidthLabel;
+//    QComboBox*               m_pCmbDimensionWidthLabelAnchorSelPt;
+//    QCheckBox*               m_pChkDimensionWidthLabelVisible;
+//    QLabel*                  m_pLblDimensionWidthLabelAnchorLineVisible;
+//    QCheckBox*               m_pChkDimensionWidthLabelAnchorLineVisible;
+//    QHBoxLayout*             m_pLytLineDimensionHeightLabelVisibilities;
+//    QLabel*                  m_pLblDimensionHeightLabel;
+//    QComboBox*               m_pCmbDimensionHeightLabelAnchorSelPt;
+//    QCheckBox*               m_pChkDimensionHeightLabelVisible;
+//    QLabel*                  m_pLblDimensionHeightLabelAnchorLineVisible;
+//    QCheckBox*               m_pChkDimensionHeightLabelAnchorLineVisible;
+//    QHBoxLayout*             m_pLytLineDimensionRotationAngleLabelVisible;
+//    QLabel*                  m_pLblDimensionRotationAngleLabel;
+//    QComboBox*               m_pCmbDimensionRotationAngleLabelAnchorSelPt;
+//    QCheckBox*               m_pChkDimensionRotationAngleLabelVisible;
+//    QLabel*                  m_pLblDimensionRotationAngleLabelAnchorLineVisible;
+//    QCheckBox*               m_pChkDimensionRotationAngleLabelAnchorLineVisible;
+//    QWidget*                 m_pWdgtDimensionLinesVisibilities;
+//    QVBoxLayout*             m_pLytWdgtDimensionLinesVisibilities;
+//    QHBoxLayout*             m_pLytHeadLineWdgtDimensionLinesVisibilities;
+//    QLabel*                  m_pLblHeadLineDimensionLinesVisibilities;
+//    QFrame*                  m_pSepHeadLineDimensionLinesVisibilities;
+//    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectVisibile;
+//    QLabel*                  m_pLblDimensionLinesBoundingRectVisible;
+//    QCheckBox*               m_pChkDimensionLinesBoundingRectVisible;
+//    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectDiagonalsVisible;
+//    QLabel*                  m_pLblDimensionLinesBoundingRectDiagonalsVisible;
+//    QCheckBox*               m_pChkDimensionLinesBoundingRectDiagonalsVisible;
+//    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectHorizontalSymmetryAxisVisible;
+//    QLabel*                  m_pLblDimensionLinesBoundingRectHorizontalSymmetryAxisVisible;
+//    QCheckBox*               m_pChkDimensionLinesBoundingRectHorizontalSymmetryAxisVisible;
+//    QHBoxLayout*             m_pLytLineDimensionLinesBoundingRectVerticalSymmetryAxisVisible;
+//    QLabel*                  m_pLblDimensionLinesBoundingRectVerticalSymmetryAxisVisible;
+//    QCheckBox*               m_pChkDimensionLinesBoundingRectVerticalSymmetryAxisVisible;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsLabelVisibilities
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsLabelVisibilities_h

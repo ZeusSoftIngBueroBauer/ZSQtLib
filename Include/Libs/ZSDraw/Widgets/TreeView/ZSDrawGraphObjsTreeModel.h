@@ -30,18 +30,24 @@ may result in using the software modules.
 #include "ZSDraw/Common/ZSDrawDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 
 //******************************************************************************
+/*! @brief Index tree model used to present the graphical objects of a drawing
+           scene (ZS::Draw::CDrawingScene) within a Qt tree view.
+
+    The model wraps the index tree of graphical objects (CIdxTree) managed by
+    the given drawing scene and provides the data (names, icons) required by
+    QAbstractItemModel to display the hierarchy of graphical objects, their
+    labels and selection points within a QTreeView.
+*/
 class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CModelIdxTree
 //******************************************************************************
 {
@@ -59,17 +65,21 @@ public:
 public: // overridables of base class QAbstractItemModel
     virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const;
 protected: // instance members
+    /*! Drawing scene whose graphical objects index tree is presented by this model. */
     CDrawingScene* m_pDrawingScene = nullptr;
+    /*! Icon used for the root entry of the tree (normal, active, disabled, selected states). */
     QIcon m_iconRootEntry;
+    /*! Icon used for tree entries representing selection points of graphical objects. */
     QIcon m_iconSelectionPointEntry;
+    /*! Icon used for tree entries representing labels of graphical objects. */
     QIcon m_iconLabelEntry;
+    /*! Icon used for tree entries representing branch nodes (graphical objects with children). */
     QIcon m_iconBranchEntry;
+    /*! Icon used for tree entries representing leave nodes (graphical objects without children). */
     QIcon m_iconLeaveEntry;
 
 }; // class CModelIdxTreeGraphObjs
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjsTreeModel_h

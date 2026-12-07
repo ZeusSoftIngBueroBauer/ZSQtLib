@@ -27,149 +27,149 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsGeometry_h
 #define ZSDraw_WdgtFormatGraphObjsGeometry_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QCheckBox;
-class QComboBox;
-class QDoubleSpinBox;
-class QFrame;
-class QLabel;
-class QStandardItem;
-class QStandardItemModel;
-class QTableView;
-class QLayout;
-class QBoxLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-namespace GUI
-{
-class CPushButton;
-}
-}
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-//******************************************************************************
-class ZSDRAWDLL_API CWdgtFormatGraphObjsGeometry : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsGeometry"; }
-public: // type definitions and constants
-    enum EClmModelShapePoints
-    {
-        EClmX = 0,
-        EClmY = 1,
-        EClmCount
-    };
-public: // ctors and dtor
-    CWdgtFormatGraphObjsGeometry(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsGeometry();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-protected: // instance methods
-    void fillShapePointsModel();
-protected slots:
-    void onEdtPositionXValueChanged( double );
-    void onEdtPositionYValueChanged( double );
-    void onEdtSizeWidthValueChanged( double );
-    void onEdtSizeWidthEditingFinished();
-    void onEdtSizeHeightValueChanged( double );
-    void onEdtSizeHeightEditingFinished();
-    void onModelShapePointsItemChanged( QStandardItem* );
-    void onBtnShapePointAddClicked();
-    void onBtnShapePointDeleteClicked();
-    void onBtnShapePointUpClicked();
-    void onBtnShapePointDownClicked();
-    void onEdtRotationAngleValueChanged( double );
-    void onEdtZValueValueChanged( double );
-private: // instance members
-    QPointF                       m_ptPos;   // Values (pos, size, plg, angle, zValue) are used to  detect whether coordinates have been changed.
-    QSizeF                        m_size;    // Changing the size of a polygon also changes the shape points of the polygon.
-    QPolygonF                     m_plg;     // Changing the shape points of a polygon may also change the size of the object.
-    double                        m_fRotAngle_deg;
-    double                        m_fZValue;
-    bool                          m_bIsChangingValue;
-    QVBoxLayout*                  m_pLyt;
-    QLabel*                       m_pLblHeadLine;
-    QWidget*                      m_pWdgtPosSize;
-    QVBoxLayout*                  m_pLytWdgtPosSize;
-    QHBoxLayout*                  m_pLytHeadLineWdgtPosSize;
-    QLabel*                       m_pLblHeadLinePosSize;
-    QFrame*                       m_pSepHeadLinePosSize;
-    QHBoxLayout*                  m_pLytLinePos;
-    QLabel*                       m_pLblPos;
-    QLabel*                       m_pLblPosX;
-    QDoubleSpinBox*               m_pEdtPosX;
-    QLabel*                       m_pLblPosY;
-    QDoubleSpinBox*               m_pEdtPosY;
-    QHBoxLayout*                  m_pLytLineSize;
-    QLabel*                       m_pLblSize;
-    QLabel*                       m_pLblSizeWidth;
-    QDoubleSpinBox*               m_pEdtSizeWidth;
-    QLabel*                       m_pLblSizeHeight;
-    QDoubleSpinBox*               m_pEdtSizeHeight;
-    QWidget*                      m_pWdgtShapePoints;
-    QVBoxLayout*                  m_pLytWdgtShapePoints;
-    QHBoxLayout*                  m_pLytHeadLineShapePoints;
-    QLabel*                       m_pLblHeadLineShapePoints;
-    QFrame*                       m_pSepHeadLineShapePoints;
-    QHBoxLayout*                  m_pLytShapePoints;
-    QStandardItemModel*           m_pModelShapePoints;
-    QTableView*                   m_pViewShapePoints;
-    QWidget*                      m_pWdgtShapePointButtons;
-    QVBoxLayout*                  m_pLytWdgtShapePointButtons;
-    ZS::System::GUI::CPushButton* m_pBtnShapePointAdd;
-    ZS::System::GUI::CPushButton* m_pBtnShapePointDelete;
-    ZS::System::GUI::CPushButton* m_pBtnShapePointUp;
-    ZS::System::GUI::CPushButton* m_pBtnShapePointDown;
-    bool                          m_bOnModelShapePointsItemChangedInProcess;
-    QWidget*                      m_pWdgtRotation;
-    QVBoxLayout*                  m_pLytWdgtRotation;
-    QHBoxLayout*                  m_pLytHeadLineRotation;
-    QLabel*                       m_pLblHeadLineRotation;
-    QFrame*                       m_pSepHeadLineRotation;
-    QHBoxLayout*                  m_pLytLineRotationAngle;
-    QLabel*                       m_pLblRotationAngle;
-    QDoubleSpinBox*               m_pEdtRotationAngle;
-    QWidget*                      m_pWdgtStackingOrder;
-    QVBoxLayout*                  m_pLytWdgtStackingOrder;
-    QHBoxLayout*                  m_pLytHeadLineStackingOrder;
-    QLabel*                       m_pLblHeadLineStackingOrder;
-    QFrame*                       m_pSepHeadLineStackingOrder;
-    QHBoxLayout*                  m_pLytLineZValue;
-    QLabel*                       m_pLblZValue;
-    QDoubleSpinBox*               m_pEdtZValue;
-    // Trace
-    ZS::System::CTrcAdminObj*      m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsGeometry
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QCheckBox;
+//class QComboBox;
+//class QDoubleSpinBox;
+//class QFrame;
+//class QLabel;
+//class QStandardItem;
+//class QStandardItemModel;
+//class QTableView;
+//class QLayout;
+//class QBoxLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//namespace GUI
+//{
+//class CPushButton;
+//}
+//}
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+////******************************************************************************
+//class ZSDRAWDLL_API CWdgtFormatGraphObjsGeometry : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsGeometry"; }
+//public: // type definitions and constants
+//    enum EClmModelShapePoints
+//    {
+//        EClmX = 0,
+//        EClmY = 1,
+//        EClmCount
+//    };
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsGeometry(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsGeometry();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//protected: // instance methods
+//    void fillShapePointsModel();
+//protected slots:
+//    void onEdtPositionXValueChanged( double );
+//    void onEdtPositionYValueChanged( double );
+//    void onEdtSizeWidthValueChanged( double );
+//    void onEdtSizeWidthEditingFinished();
+//    void onEdtSizeHeightValueChanged( double );
+//    void onEdtSizeHeightEditingFinished();
+//    void onModelShapePointsItemChanged( QStandardItem* );
+//    void onBtnShapePointAddClicked();
+//    void onBtnShapePointDeleteClicked();
+//    void onBtnShapePointUpClicked();
+//    void onBtnShapePointDownClicked();
+//    void onEdtRotationAngleValueChanged( double );
+//    void onEdtZValueValueChanged( double );
+//private: // instance members
+//    QPointF                       m_ptPos;   // Values (pos, size, plg, angle, zValue) are used to  detect whether coordinates have been changed.
+//    QSizeF                        m_size;    // Changing the size of a polygon also changes the shape points of the polygon.
+//    QPolygonF                     m_plg;     // Changing the shape points of a polygon may also change the size of the object.
+//    double                        m_fRotAngle_deg;
+//    double                        m_fZValue;
+//    bool                          m_bIsChangingValue;
+//    QVBoxLayout*                  m_pLyt;
+//    QLabel*                       m_pLblHeadLine;
+//    QWidget*                      m_pWdgtPosSize;
+//    QVBoxLayout*                  m_pLytWdgtPosSize;
+//    QHBoxLayout*                  m_pLytHeadLineWdgtPosSize;
+//    QLabel*                       m_pLblHeadLinePosSize;
+//    QFrame*                       m_pSepHeadLinePosSize;
+//    QHBoxLayout*                  m_pLytLinePos;
+//    QLabel*                       m_pLblPos;
+//    QLabel*                       m_pLblPosX;
+//    QDoubleSpinBox*               m_pEdtPosX;
+//    QLabel*                       m_pLblPosY;
+//    QDoubleSpinBox*               m_pEdtPosY;
+//    QHBoxLayout*                  m_pLytLineSize;
+//    QLabel*                       m_pLblSize;
+//    QLabel*                       m_pLblSizeWidth;
+//    QDoubleSpinBox*               m_pEdtSizeWidth;
+//    QLabel*                       m_pLblSizeHeight;
+//    QDoubleSpinBox*               m_pEdtSizeHeight;
+//    QWidget*                      m_pWdgtShapePoints;
+//    QVBoxLayout*                  m_pLytWdgtShapePoints;
+//    QHBoxLayout*                  m_pLytHeadLineShapePoints;
+//    QLabel*                       m_pLblHeadLineShapePoints;
+//    QFrame*                       m_pSepHeadLineShapePoints;
+//    QHBoxLayout*                  m_pLytShapePoints;
+//    QStandardItemModel*           m_pModelShapePoints;
+//    QTableView*                   m_pViewShapePoints;
+//    QWidget*                      m_pWdgtShapePointButtons;
+//    QVBoxLayout*                  m_pLytWdgtShapePointButtons;
+//    ZS::System::GUI::CPushButton* m_pBtnShapePointAdd;
+//    ZS::System::GUI::CPushButton* m_pBtnShapePointDelete;
+//    ZS::System::GUI::CPushButton* m_pBtnShapePointUp;
+//    ZS::System::GUI::CPushButton* m_pBtnShapePointDown;
+//    bool                          m_bOnModelShapePointsItemChangedInProcess;
+//    QWidget*                      m_pWdgtRotation;
+//    QVBoxLayout*                  m_pLytWdgtRotation;
+//    QHBoxLayout*                  m_pLytHeadLineRotation;
+//    QLabel*                       m_pLblHeadLineRotation;
+//    QFrame*                       m_pSepHeadLineRotation;
+//    QHBoxLayout*                  m_pLytLineRotationAngle;
+//    QLabel*                       m_pLblRotationAngle;
+//    QDoubleSpinBox*               m_pEdtRotationAngle;
+//    QWidget*                      m_pWdgtStackingOrder;
+//    QVBoxLayout*                  m_pLytWdgtStackingOrder;
+//    QHBoxLayout*                  m_pLytHeadLineStackingOrder;
+//    QLabel*                       m_pLblHeadLineStackingOrder;
+//    QFrame*                       m_pSepHeadLineStackingOrder;
+//    QHBoxLayout*                  m_pLytLineZValue;
+//    QLabel*                       m_pLblZValue;
+//    QDoubleSpinBox*               m_pEdtZValue;
+//    // Trace
+//    ZS::System::CTrcAdminObj*      m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsGeometry
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsGeometry_h

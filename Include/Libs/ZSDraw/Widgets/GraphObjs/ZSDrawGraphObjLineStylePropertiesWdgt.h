@@ -29,11 +29,20 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 //******************************************************************************
+/*! @brief Widget used to view and modify the line style draw settings (pen color,
+           pen width, line style, line end styles and arrow head properties for
+           the start and end point of a line) either of the drawing scene itself
+           or of a selected graphical object.
+
+    The widget is composed of a collapsible headline section and a grid of edit
+    controls (combo boxes, spin box and a color button) used to modify the line
+    related draw attributes. Depending on which draw attributes are used by the
+    drawing scene or the selected graphical object the corresponding edit
+    controls are shown or hidden.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjLineStyleProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -101,63 +110,101 @@ private: // auxiliary instance methods
 protected: // instance methods (method tracing)
     void traceValues(ZS::System::CMethodTracer& i_mthTracer, ZS::System::EMethodDir i_methodDir);
 private: // instance members
-    /*!< Cached draw settings of the graphical object. */
+    /*! Current pen color used to draw the line. */
     QColor m_penColor;
-    int m_iPenWidth;
-    CEnumLineStyle m_lineStyle;
-    CEnumLineRecordType m_lineRecordType;
-    int m_iLineExtent;
-    CEnumLineEndStyle m_lineEndStyleP1;
-    CEnumArrowHeadBaseLineType m_arrowHeadBaseLineTypeP1;
-    CEnumArrowHeadFillStyle m_arrowHeadFillStyleP1;
-    CEnumArrowHeadWidth m_arrowHeadWidthP1;
-    CEnumArrowHeadLength m_arrowHeadLengthP1;
-    CEnumLineEndStyle m_lineEndStyleP2;
-    CEnumArrowHeadBaseLineType m_arrowHeadBaseLineTypeP2;
-    CEnumArrowHeadFillStyle m_arrowHeadFillStyleP2;
-    CEnumArrowHeadWidth m_arrowHeadWidthP2;
-    CEnumArrowHeadLength m_arrowHeadLengthP2;
-    /*!< Edit controls. */
-    QWidget* m_pWdgtHeadline;
-    QHBoxLayout* m_pLytWdgtHeadline;
+    /*! Current pen width (in pixels) used to draw the line. */
+    int m_iPenWidth = 1;
+    /*! Current line style (e.g. solid, dashed, dotted) of the line. */
+    CEnumLineStyle m_lineStyle = ELineStyle::SolidLine;
+    /*! Current line record type (e.g. normal, polyline) of the line. */
+    CEnumLineRecordType m_lineRecordType = ELineRecordType::Normal;
+    /*! Current line extent (e.g. used for polylines with several line segments). */
+    int m_iLineExtent = 1;
+    /*! Current line end style (e.g. normal, arrow head) of the start point (P1). */
+    CEnumLineEndStyle m_lineEndStyleP1 = ELineEndStyle::Normal;
+    /*! Current arrow head base line type (e.g. no line, normal, indented) of the start point (P1). */
+    CEnumArrowHeadBaseLineType m_arrowHeadBaseLineTypeP1 = EArrowHeadBaseLineType::NoLine;
+    /*! Current arrow head fill style (e.g. no fill, solid pattern) of the start point (P1). */
+    CEnumArrowHeadFillStyle m_arrowHeadFillStyleP1 = EArrowHeadFillStyle::NoFill;
+    /*! Current arrow head width (e.g. small, medium, large) of the start point (P1). */
+    CEnumArrowHeadWidth m_arrowHeadWidthP1 = EArrowHeadWidth::Medium;
+    /*! Current arrow head length (e.g. small, medium, large) of the start point (P1). */
+    CEnumArrowHeadLength m_arrowHeadLengthP1 = EArrowHeadLength::Medium;
+    /*! Current line end style (e.g. normal, arrow head) of the end point (P2). */
+    CEnumLineEndStyle m_lineEndStyleP2 = ELineEndStyle::Normal;
+    /*! Current arrow head base line type (e.g. no line, normal, indented) of the end point (P2). */
+    CEnumArrowHeadBaseLineType m_arrowHeadBaseLineTypeP2 = EArrowHeadBaseLineType::NoLine;
+    /*! Current arrow head fill style (e.g. no fill, solid pattern) of the end point (P2). */
+    CEnumArrowHeadFillStyle m_arrowHeadFillStyleP2 = EArrowHeadFillStyle::NoFill;
+    /*! Current arrow head width (e.g. small, medium, large) of the end point (P2). */
+    CEnumArrowHeadWidth m_arrowHeadWidthP2 = EArrowHeadWidth::Medium;
+    /*! Current arrow head length (e.g. small, medium, large) of the end point (P2). */
+    CEnumArrowHeadLength m_arrowHeadLengthP2 = EArrowHeadLength::Medium;
+    /*! Widget containing the collapsible headline (icon, title, separator line and collapse button). */
+    QWidget* m_pWdgtHeadline = nullptr;
+    /*! Horizontal layout arranging the controls within the headline widget. */
+    QHBoxLayout* m_pLytWdgtHeadline = nullptr;
+    /*! Pixmap used for the collapse button icon indicating the collapsed state (pointing down). */
     QPixmap m_pxmBtnDown;
+    /*! Pixmap used for the collapse button icon indicating the expanded state (pointing up). */
     QPixmap m_pxmBtnUp;
-    QPushButton* m_pBtnCollapse;
-    QLabel* m_pLblHeadlineIcon;
-    QLabel* m_pLblHeadline;
-    ZS::System::GUI::CSepLine* m_pSepHeadline;
-    QWidget* m_pWdgtLineStyleSettings;
-    QGridLayout* m_pLytWdgtLineStyleSettings;
-    // Whole Line
-    QLabel* m_pLblLineStyle;
-    QStandardItemModel* m_pModelLineStyles;
-    QComboBox* m_pCmbLineStyle;
-    QSpinBox* m_pEdtLineWidth;
-    QPixmap* m_pPxmBtnLineColor;
-    QPushButton* m_pBtnLineColor;
-    // Arrow Heads
-    QLabel* m_pLblLineEndStyles;
-    // P1 (LineStart)
-    QLabel* m_pLblP1LineEndStyles;
-    QStandardItemModel* m_pModelP1LineEndStyles;
-    QComboBox* m_pCmbP1LineEndStyle;
-    QStandardItemModel* m_pModelP1ArrowHeadWidth;
-    QComboBox* m_pCmbP1ArrowHeadWidth;
-    QStandardItemModel* m_pModelP1ArrowHeadLength;
-    QComboBox* m_pCmbP1ArrowHeadLength;
-    // P2 (LineEnd)
-    QLabel* m_pLblP2LineEndStyles;
-    QStandardItemModel* m_pModelP2LineEndStyles;
-    QComboBox* m_pCmbP2LineEndStyle;
-    QStandardItemModel* m_pModelP2ArrowHeadWidth;
-    QComboBox* m_pCmbP2ArrowHeadWidth;
-    QStandardItemModel* m_pModelP2ArrowHeadLength;
-    QComboBox* m_pCmbP2ArrowHeadLength;
+    /*! Button used to collapse or expand the line style settings widget. */
+    QPushButton* m_pBtnCollapse = nullptr;
+    /*! Label showing the headline icon. */
+    QLabel* m_pLblHeadlineIcon = nullptr;
+    /*! Label showing the headline text ("Line Style"). */
+    QLabel* m_pLblHeadline = nullptr;
+    /*! Separator line shown within the headline next to the headline text. */
+    ZS::System::GUI::CSepLine* m_pSepHeadline = nullptr;
+    /*! Widget containing the grid layout with all line style edit controls. */
+    QWidget* m_pWdgtLineStyleSettings = nullptr;
+    /*! Grid layout arranging the line style edit controls (line style, width, color, end styles). */
+    QGridLayout* m_pLytWdgtLineStyleSettings = nullptr;
+    /*! Label captioning the line style combo box ("Line Style:"). */
+    QLabel* m_pLblLineStyle = nullptr;
+    /*! Model holding the available line styles (solid, dashed, dotted, ...) together with preview icons. */
+    QStandardItemModel* m_pModelLineStyles = nullptr;
+    /*! Combo box used to select the line style. */
+    QComboBox* m_pCmbLineStyle = nullptr;
+    /*! Spin box used to enter the pen width (in pixels). */
+    QSpinBox* m_pEdtLineWidth = nullptr;
+    /*! Pixmap used as icon for the pen color button, dynamically updated to reflect the current pen color. */
+    QPixmap* m_pPxmBtnLineColor = nullptr;
+    /*! Button used to open the color dialog to select the pen color. */
+    QPushButton* m_pBtnLineColor = nullptr;
+    /*! Label captioning the end point line end style section ("End Points"). */
+    QLabel* m_pLblLineEndStyles = nullptr;
+    /*! Label captioning the start point (P1) line end style controls ("P1:"). */
+    QLabel* m_pLblP1LineEndStyles = nullptr;
+    /*! Model holding the available line end styles (normal, arrow head variants) for the start point (P1). */
+    QStandardItemModel* m_pModelP1LineEndStyles = nullptr;
+    /*! Combo box used to select the line end style of the start point (P1). */
+    QComboBox* m_pCmbP1LineEndStyle = nullptr;
+    /*! Model holding the available arrow head widths for the start point (P1). */
+    QStandardItemModel* m_pModelP1ArrowHeadWidth = nullptr;
+    /*! Combo box used to select the arrow head width of the start point (P1). */
+    QComboBox* m_pCmbP1ArrowHeadWidth = nullptr;
+    /*! Model holding the available arrow head lengths for the start point (P1). */
+    QStandardItemModel* m_pModelP1ArrowHeadLength = nullptr;
+    /*! Combo box used to select the arrow head length of the start point (P1). */
+    QComboBox* m_pCmbP1ArrowHeadLength = nullptr;
+    /*! Label captioning the end point (P2) line end style controls ("P2:"). */
+    QLabel* m_pLblP2LineEndStyles = nullptr;
+    /*! Model holding the available line end styles (normal, arrow head variants) for the end point (P2). */
+    QStandardItemModel* m_pModelP2LineEndStyles = nullptr;
+    /*! Combo box used to select the line end style of the end point (P2). */
+    QComboBox* m_pCmbP2LineEndStyle = nullptr;
+    /*! Model holding the available arrow head widths for the end point (P2). */
+    QStandardItemModel* m_pModelP2ArrowHeadWidth = nullptr;
+    /*! Combo box used to select the arrow head width of the end point (P2). */
+    QComboBox* m_pCmbP2ArrowHeadWidth = nullptr;
+    /*! Model holding the available arrow head lengths for the end point (P2). */
+    QStandardItemModel* m_pModelP2ArrowHeadLength = nullptr;
+    /*! Combo box used to select the arrow head length of the end point (P2). */
+    QComboBox* m_pCmbP2ArrowHeadLength = nullptr;
 
 }; // class CWdgtGraphObjLineStyleProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjLineStylePropertiesWdgt_h

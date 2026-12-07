@@ -27,63 +27,63 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsText_h
 #define ZSDraw_WdgtFormatGraphObjsText_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QLabel;
-class QTextEdit;
-
-class QLayout;
-class QBoxLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-//******************************************************************************
-class ZSDRAWDLL_API CWdgtFormatGraphObjsText : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsText"; }
-public: // ctors and dtor
-    CWdgtFormatGraphObjsText(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsText();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-private: // instance members
-    QVBoxLayout*             m_pLyt;
-    QLabel*                  m_pLblHeadLine;
-    QWidget*                 m_pWdgtText;
-    QVBoxLayout*             m_pLytWdgtText;
-    QTextEdit*               m_pEdtText;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsText
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QLabel;
+//class QTextEdit;
+//
+//class QLayout;
+//class QBoxLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+////******************************************************************************
+//class ZSDRAWDLL_API CWdgtFormatGraphObjsText : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsText"; }
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsText(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsText();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//private: // instance members
+//    QVBoxLayout*             m_pLyt;
+//    QLabel*                  m_pLblHeadLine;
+//    QWidget*                 m_pWdgtText;
+//    QVBoxLayout*             m_pLytWdgtText;
+//    QTextEdit*               m_pEdtText;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsText
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsText_h

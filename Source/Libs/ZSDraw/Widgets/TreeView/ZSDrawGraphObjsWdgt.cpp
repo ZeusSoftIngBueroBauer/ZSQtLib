@@ -68,19 +68,23 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the widget showing the tree view of graphical objects
+           together with the stacked properties widget for the given drawing view.
+
+    @param i_pDrawingView [in]
+        Drawing view whose graphical objects are shown in the tree view.
+    @param i_pWdgtParent [in]
+        Parent widget (may be nullptr).
+    @param i_wflags [in]
+        Window flags passed on to the base class QWidget.
+*/
 CWdgtGraphObjs::CWdgtGraphObjs(
     CDrawingView* i_pDrawingView,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
-    m_pDrawingView(i_pDrawingView),
-    m_pLytMain(nullptr),
-    m_pSplitter(nullptr),
-    m_pWdgtTreeView(nullptr),
-    m_modelIdxPrev(),
-    m_pWdgtStackGraphObjsProperties(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_pDrawingView(i_pDrawingView)
 {
     setObjectName(i_pDrawingView->objectName());
 
@@ -88,29 +92,20 @@ CWdgtGraphObjs::CWdgtGraphObjs(
         NameSpace() + "::Widgets::TreeView", ClassName(), objectName());
 
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs =  QString(i_pDrawingView->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ strMthInArgs);
 
     m_pLytMain = new QVBoxLayout;
     setLayout(m_pLytMain);
 
-    // Split View with Tree View and Node Content
-    //===========================================
-
     m_pSplitter = new QSplitter(Qt::Horizontal);
     m_pLytMain->addWidget(m_pSplitter, 1);
-
-    // <TreeView>
-    //-----------
 
     m_pWdgtTreeView = new CWdgtGraphObjsTree(m_pDrawingView);
     m_pWdgtTreeView->setMinimumWidth(180);
@@ -124,27 +119,23 @@ CWdgtGraphObjs::CWdgtGraphObjs(
         m_pWdgtTreeView, &CWdgtGraphObjsTree::currentRowChanged,
         this, &CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged );
 
-    // <NodeContent>
-    //--------------
-
     m_pWdgtStackGraphObjsProperties = new CWdgtStackGraphObjsProperties(m_pDrawingView);
     m_pWdgtStackGraphObjsProperties->setMinimumWidth(180);
     m_pSplitter->addWidget(m_pWdgtStackGraphObjsProperties);
 
     CWdgtGraphObjsTree::EViewMode viewMode = m_pWdgtTreeView->viewMode();
 
-    if( viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelOnly ) {
+    if (viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelOnly) {
         m_pWdgtStackGraphObjsProperties->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the widget and releases the trace admin object.
+*/
 CWdgtGraphObjs::~CWdgtGraphObjs()
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -152,45 +143,59 @@ CWdgtGraphObjs::~CWdgtGraphObjs()
         /* strAddInfo   */ "" );
 
     mthTracer.onAdminObjAboutToBeReleased();
-
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
-
-    m_pDrawingView = nullptr;
-    m_pLytMain = nullptr;
-    m_pSplitter = nullptr;
-    m_pWdgtTreeView = nullptr;
-    //m_modelIdxPrev;
-    m_pWdgtStackGraphObjsProperties = nullptr;
     m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Saves the state of the widget (splitter sizes and tree view state)
+           to the given settings object.
+
+    @param i_settings [in]
+        Settings object the state is stored in.
+*/
 void CWdgtGraphObjs::saveState(QSettings& i_settings) const
 //------------------------------------------------------------------------------
 {
-    if( m_pSplitter != nullptr ) {
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "saveState",
+        /* strAddInfo   */ "");
+
+    if (m_pSplitter != nullptr) {
         QList<int> listSizes = m_pSplitter->sizes();
         for( int idx = 0; idx < listSizes.count(); idx++ ) {
             i_settings.setValue(
                 ClassName() + "/" + objectName() + "/SplitterHeight" + QString::number(idx), listSizes[idx]);
         }
     }
-
     m_pWdgtTreeView->saveState(i_settings);
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Restores the state of the widget (splitter sizes and tree view state)
+           from the given settings object.
+
+    @param i_settings [in]
+        Settings object the state is restored from.
+*/
 void CWdgtGraphObjs::restoreState(const QSettings& i_settings)
 //------------------------------------------------------------------------------
 {
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "restoreState",
+        /* strAddInfo   */ "");
+
     m_pWdgtTreeView->restoreState(i_settings);
 
-    if( m_pSplitter != nullptr ) {
+    if (m_pSplitter != nullptr) {
         QList<int> listSizes = m_pSplitter->sizes();
         for( int idx = 0; idx < listSizes.count(); idx++ ) {
             listSizes[idx] = i_settings.value(
@@ -205,16 +210,20 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the view mode of the tree view has changed.
+
+    Shows or hides the stacked properties widget depending on the new view mode.
+
+    @param i_strViewMode [in]
+        String representation of the new view mode of the tree view.
+*/
 void CWdgtGraphObjs::onWdgtTreeViewModeChanged( const QString& i_strViewMode )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = i_strViewMode;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ViewMode: " + i_strViewMode;
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -223,8 +232,7 @@ void CWdgtGraphObjs::onWdgtTreeViewModeChanged( const QString& i_strViewMode )
 
     CWdgtGraphObjsTree::EViewMode viewMode =
         CWdgtGraphObjsTree::str2ViewMode(i_strViewMode);
-
-    if( viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelAndNodeContent ) {
+    if (viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelAndNodeContent) {
         m_pWdgtTreeView->setMinimumWidth(180);
         m_pWdgtStackGraphObjsProperties->show();
     }
@@ -235,6 +243,18 @@ void CWdgtGraphObjs::onWdgtTreeViewModeChanged( const QString& i_strViewMode )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the current row selected in the tree view has changed.
+
+    Updates the stacked properties widget to show the properties page of the
+    newly selected graphical object. If the stacked properties widget rejects
+    switching to the new graphical object (e.g. due to pending unsaved changes),
+    the previous selection is restored via a queued call to selectModelIdxPrev().
+
+    @param i_modelIdxCurr [in]
+        Model index of the newly selected row.
+    @param i_modelIdxPrev [in]
+        Model index of the previously selected row.
+*/
 void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
     const QModelIndex& i_modelIdxCurr,
     const QModelIndex& i_modelIdxPrev )
@@ -251,12 +271,11 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
         /* strMethod    */ "onWdgtTreeViewCurrentRowChanged",
         /* strMthInArgs */ strMthInArgs );
 
-    if( i_modelIdxCurr.isValid() )
-    {
+    if (i_modelIdxCurr.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntryCurr = static_cast<CModelIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
         CModelIdxTreeEntry* pModelTreeEntryPrev = static_cast<CModelIdxTreeEntry*>(i_modelIdxPrev.internalPointer());
         bool bObjectChanged = false;
-        if( pModelTreeEntryCurr != nullptr ) {
+        if (pModelTreeEntryCurr != nullptr) {
             bObjectChanged = m_pWdgtStackGraphObjsProperties->setKeyInTree(pModelTreeEntryCurr->keyInTree());
         }
         else {
@@ -274,6 +293,10 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked via a queued single shot timer to restore the previously
+           selected row in the tree view after the stacked properties widget
+           rejected switching to the newly selected graphical object.
+*/
 void CWdgtGraphObjs::selectModelIdxPrev()
 //------------------------------------------------------------------------------
 {
@@ -282,8 +305,8 @@ void CWdgtGraphObjs::selectModelIdxPrev()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "selectModelIdxPrev",
         /* strMthInArgs */ "" );
-    if (m_modelIdxPrev.isValid())
-    {
+
+    if (m_modelIdxPrev.isValid()) {
         m_pWdgtTreeView->treeView()->setCurrentIndex(m_modelIdxPrev);
     }
     m_modelIdxPrev = QModelIndex();

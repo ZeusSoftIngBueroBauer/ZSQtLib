@@ -27,60 +27,60 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsElectricityCapacitor_h
 #define ZSDraw_WdgtFormatGraphObjsElectricityCapacitor_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QCheckBox;
-class QDoubleSpinBox;
-class QLabel;
-
-class QLayout;
-class QBoxLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS::System
-{
-class CTrcAdminObj;
-}
-
-namespace ZS::Draw::Plugins::Electricity
-{
-//******************************************************************************
-class CWdgtFormatGraphObjsCapacitor : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsCapacitor"; }
-public: // ctors and dtor
-    CWdgtFormatGraphObjsCapacitor(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj,
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsCapacitor();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-private: // instance members
-    QVBoxLayout*             m_pLyt;
-    QLabel*                  m_pLblHeadLine;
-    QHBoxLayout*             m_pLytCapacitance;
-    QLabel*                  m_pLblCapacitance;
-    QDoubleSpinBox*          m_pEdtCapacitance;
-    QCheckBox*               m_pChkCapacitanceVisible;
-    // Trace
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsCapacitor
-
-} // namespace ZS::Draw::Plugins::Electricity
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QCheckBox;
+//class QDoubleSpinBox;
+//class QLabel;
+//
+//class QLayout;
+//class QBoxLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS::System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace ZS::Draw::Plugins::Electricity
+//{
+////******************************************************************************
+//class CWdgtFormatGraphObjsCapacitor : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw::Plugins::Electricity"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsCapacitor"; }
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsCapacitor(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj,
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsCapacitor();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//private: // instance members
+//    QVBoxLayout*             m_pLyt;
+//    QLabel*                  m_pLblHeadLine;
+//    QHBoxLayout*             m_pLytCapacitance;
+//    QLabel*                  m_pLblCapacitance;
+//    QDoubleSpinBox*          m_pEdtCapacitance;
+//    QCheckBox*               m_pChkCapacitanceVisible;
+//    // Trace
+//    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsCapacitor
+//
+//} // namespace ZS::Draw::Plugins::Electricity
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsElectricityCapacitor_h

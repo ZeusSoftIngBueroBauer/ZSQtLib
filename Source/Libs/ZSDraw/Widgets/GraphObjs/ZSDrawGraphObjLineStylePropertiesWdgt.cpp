@@ -77,6 +77,24 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the widget used to view and modify the line style draw
+           settings either of the drawing scene itself or of a selected
+           graphical object.
+
+    @param [in] i_pDrawingScene
+        Drawing scene the widget belongs to.
+    @param [in] i_strNameSpace
+        Namespace of the graphical object class (or the drawing scene if
+        i_strGraphObjType is empty).
+    @param [in] i_strGraphObjType
+        Type of the graphical object the widget is used for (or empty if the
+        widget is used to modify the draw settings of the drawing scene itself).
+    @param [in] i_strObjName
+        Name of the graphical object instance (or the drawing scene if
+        i_strGraphObjType is empty).
+    @param [in] i_pWdgtParent
+        Parent widget.
+*/
 CWdgtGraphObjLineStyleProperties::CWdgtGraphObjLineStyleProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
@@ -88,64 +106,19 @@ CWdgtGraphObjLineStyleProperties::CWdgtGraphObjLineStyleProperties(
         i_pDrawingScene,
         i_strNameSpace, i_strGraphObjType,
         ClassName(), i_strObjName, i_pWdgtParent),
-    // Caching values
-    m_penColor(),
-    m_iPenWidth(1),
-    m_lineStyle(ELineStyle::SolidLine),
-    m_lineRecordType(ELineRecordType::Normal),
-    m_iLineExtent(1),
-    m_lineEndStyleP1(ELineEndStyle::Normal),
-    m_arrowHeadBaseLineTypeP1(EArrowHeadBaseLineType::NoLine),
-    m_arrowHeadFillStyleP1(EArrowHeadFillStyle::NoFill),
-    m_arrowHeadWidthP1(EArrowHeadWidth::Medium),
-    m_arrowHeadLengthP1(EArrowHeadLength::Medium),
-    m_lineEndStyleP2(ELineEndStyle::Normal),
-    m_arrowHeadBaseLineTypeP2(EArrowHeadBaseLineType::NoLine),
-    m_arrowHeadFillStyleP2(EArrowHeadFillStyle::NoFill),
-    m_arrowHeadWidthP2(EArrowHeadWidth::Medium),
-    m_arrowHeadLengthP2(EArrowHeadLength::Medium),
-    // Edit Controls
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
-    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    m_pWdgtLineStyleSettings(nullptr),
-    m_pLytWdgtLineStyleSettings(nullptr),
-    // Whole Line
-    m_pLblLineStyle(nullptr),
-    m_pModelLineStyles(nullptr),
-    m_pCmbLineStyle(nullptr),
-    m_pEdtLineWidth(nullptr),
-    m_pPxmBtnLineColor(nullptr),
-    m_pBtnLineColor(nullptr),
-    // Arrow Heads
-    m_pLblLineEndStyles(nullptr),
-    // P1 (LineStart)
-    m_pLblP1LineEndStyles(nullptr),
-    m_pModelP1LineEndStyles(nullptr),
-    m_pCmbP1LineEndStyle(nullptr),
-    m_pModelP1ArrowHeadWidth(nullptr),
-    m_pCmbP1ArrowHeadWidth(nullptr),
-    m_pModelP1ArrowHeadLength(nullptr),
-    m_pCmbP1ArrowHeadLength(nullptr),
-    // P2 (LineEnd)
-    m_pLblP2LineEndStyles(nullptr),
-    m_pModelP2LineEndStyles(nullptr),
-    m_pCmbP2LineEndStyle(nullptr),
-    m_pModelP2ArrowHeadWidth(nullptr),
-    m_pCmbP2ArrowHeadWidth(nullptr),
-    m_pModelP2ArrowHeadLength(nullptr),
-    m_pCmbP2ArrowHeadLength(nullptr)
+    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "NameSpace: " + i_strNameSpace + ", GraphObjType: " + i_strGraphObjType +
+            ", ObjName: " + i_strObjName;
+    }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ strMthInArgs);
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
     // The flag is checked if "setKeyInTree" is called.
@@ -371,6 +344,9 @@ CWdgtGraphObjLineStyleProperties::CWdgtGraphObjLineStyleProperties(
 } // ctor
 
 //------------------------------------------------------------------------------
+/*! @brief Destructs the widget and releases the dynamically allocated item
+           models and pixmaps.
+*/
 CWdgtGraphObjLineStyleProperties::~CWdgtGraphObjLineStyleProperties()
 //------------------------------------------------------------------------------
 {
@@ -420,57 +396,6 @@ CWdgtGraphObjLineStyleProperties::~CWdgtGraphObjLineStyleProperties()
     }
     catch(...) {
     }
-
-    m_penColor;
-    m_iPenWidth = 0;
-    m_lineStyle = static_cast<ELineStyle>(0);
-    m_lineRecordType = static_cast<ELineRecordType>(0);
-    m_iLineExtent = 0;
-    m_lineEndStyleP1 = static_cast<ELineEndStyle>(0);
-    m_arrowHeadBaseLineTypeP1 = static_cast<EArrowHeadBaseLineType>(0);
-    m_arrowHeadFillStyleP1 = static_cast<EArrowHeadFillStyle>(0);
-    m_arrowHeadWidthP1 = static_cast<EArrowHeadWidth>(0);
-    m_arrowHeadLengthP1 = static_cast<EArrowHeadLength>(0);
-    m_lineEndStyleP2 = static_cast<ELineEndStyle>(0);
-    m_arrowHeadBaseLineTypeP2 = static_cast<EArrowHeadBaseLineType>(0);
-    m_arrowHeadFillStyleP2 = static_cast<EArrowHeadFillStyle>(0);
-    m_arrowHeadWidthP2 = static_cast<EArrowHeadWidth>(0);
-    m_arrowHeadLengthP2 = static_cast<EArrowHeadLength>(0);
-    m_pWdgtHeadline = nullptr;
-    m_pLytWdgtHeadline = nullptr;
-    //m_pxmBtnDown;
-    //m_pxmBtnUp;
-    m_pBtnCollapse = nullptr;
-    m_pLblHeadlineIcon = nullptr;
-    m_pLblHeadline = nullptr;
-    m_pSepHeadline = nullptr;
-    m_pWdgtLineStyleSettings = nullptr;
-    m_pLytWdgtLineStyleSettings = nullptr;
-    // Whole Line
-    m_pLblLineStyle = nullptr;
-    m_pModelLineStyles = nullptr;
-    m_pCmbLineStyle = nullptr;
-    m_pEdtLineWidth = nullptr;
-    m_pPxmBtnLineColor = nullptr;
-    m_pBtnLineColor = nullptr;
-    // Arrow Heads
-    m_pLblLineEndStyles = nullptr;
-    // P1 (LineStart)
-    m_pLblP1LineEndStyles = nullptr;
-    m_pModelP1LineEndStyles = nullptr;
-    m_pCmbP1LineEndStyle = nullptr;
-    m_pModelP1ArrowHeadWidth = nullptr;
-    m_pCmbP1ArrowHeadWidth = nullptr;
-    m_pModelP1ArrowHeadLength = nullptr;
-    m_pCmbP1ArrowHeadLength = nullptr;
-    // P2 (LineEnd)
-    m_pLblP2LineEndStyles = nullptr;
-    m_pModelP2LineEndStyles = nullptr;
-    m_pCmbP2LineEndStyle = nullptr;
-    m_pModelP2ArrowHeadWidth = nullptr;
-    m_pCmbP2ArrowHeadWidth = nullptr;
-    m_pModelP2ArrowHeadLength = nullptr;
-    m_pCmbP2ArrowHeadLength = nullptr;
 }
 
 /*==============================================================================
@@ -478,6 +403,11 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Expands or collapses the line style settings widget.
+
+    @param [in] i_bExpand
+        true to show the line style settings widget, false to hide it.
+*/
 void CWdgtGraphObjLineStyleProperties::expand(bool i_bExpand)
 //------------------------------------------------------------------------------
 {
@@ -511,6 +441,12 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns whether the edit controls contain changes compared to the
+           current draw settings of the drawing scene or the graphical object.
+
+    @return true if at least one of the used draw attributes has been changed
+            in the edit controls, false otherwise.
+*/
 bool CWdgtGraphObjLineStyleProperties::hasChanges() const
 //------------------------------------------------------------------------------
 {
@@ -699,6 +635,11 @@ protected: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the edit controls (combo boxes, spin box, color button) with
+           the current draw settings of the drawing scene or the graphical
+           object and shows or hides the edit controls depending on whether
+           the corresponding draw attribute is used.
+*/
 void CWdgtGraphObjLineStyleProperties::fillEditControls()
 //------------------------------------------------------------------------------
 {
@@ -880,6 +821,16 @@ protected slots: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the draw settings of the drawing scene have been
+           changed externally (e.g. by another properties widget).
+
+    Refills the edit controls with the changed draw settings unless the
+    "contentChanged" signal is currently blocked (e.g. while applying settings
+    from this widget itself).
+
+    @param [in] i_drawSettings
+        The changed draw settings of the drawing scene.
+*/
 void CWdgtGraphObjLineStyleProperties::onDrawingSceneDrawSettingsChanged(const CDrawSettings& i_drawSettings)
 //------------------------------------------------------------------------------
 {
@@ -928,6 +879,13 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the collapse/expand button has been clicked.
+
+    Toggles the visibility of the line style settings widget.
+
+    @param [in] i_bChecked
+        Not used.
+*/
 void CWdgtGraphObjLineStyleProperties::onBtnCollapseClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
@@ -950,6 +908,12 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the line style combo box has
+           changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the line style combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbLineStyleCurrentIndexChanged(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -980,6 +944,11 @@ void CWdgtGraphObjLineStyleProperties::onCmbLineStyleCurrentIndexChanged(int i_i
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the value of the line width spin box has changed.
+
+    @param [in] i_iVal
+        New pen width value (in pixels).
+*/
 void CWdgtGraphObjLineStyleProperties::onEdtLineWidthValueChanged(int i_iVal)
 //------------------------------------------------------------------------------
 {
@@ -1009,6 +978,14 @@ void CWdgtGraphObjLineStyleProperties::onEdtLineWidthValueChanged(int i_iVal)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the pen color button has been clicked.
+
+    Opens a color dialog to let the user select the pen color and updates
+    the pen color button icon and the internal pen color member accordingly.
+
+    @param [in] i_bChecked
+        Not used.
+*/
 void CWdgtGraphObjLineStyleProperties::onBtnPenColorClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
@@ -1046,6 +1023,12 @@ void CWdgtGraphObjLineStyleProperties::onBtnPenColorClicked(bool /*i_bChecked*/)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the P1 line end style combo
+           box has changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the P1 line end style combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbP1LineEndStyleCurrentIndexChanged(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -1080,6 +1063,12 @@ void CWdgtGraphObjLineStyleProperties::onCmbP1LineEndStyleCurrentIndexChanged(in
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the P1 arrow head width combo
+           box has changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the P1 arrow head width combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbP1ArrowHeadWidthClicked(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -1110,6 +1099,12 @@ void CWdgtGraphObjLineStyleProperties::onCmbP1ArrowHeadWidthClicked(int i_idx)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the P1 arrow head length combo
+           box has changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the P1 arrow head length combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbP1ArrowHeadLengthClicked(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -1140,6 +1135,12 @@ void CWdgtGraphObjLineStyleProperties::onCmbP1ArrowHeadLengthClicked(int i_idx)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the P2 line end style combo
+           box has changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the P2 line end style combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbP2LineEndStyleCurrentIndexChanged(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -1174,6 +1175,12 @@ void CWdgtGraphObjLineStyleProperties::onCmbP2LineEndStyleCurrentIndexChanged(in
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the P2 arrow head width combo
+           box has changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the P2 arrow head width combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbP2ArrowHeadWidthClicked(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -1204,6 +1211,12 @@ void CWdgtGraphObjLineStyleProperties::onCmbP2ArrowHeadWidthClicked(int i_idx)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the current index of the P2 arrow head length combo
+           box has changed.
+
+    @param [in] i_idx
+        Index of the newly selected item in the P2 arrow head length combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::onCmbP2ArrowHeadLengthClicked(int i_idx)
 //------------------------------------------------------------------------------
 {
@@ -1238,6 +1251,13 @@ private: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the line styles model with all available line styles
+           (except NoLine), each entry decorated with a small preview icon
+           showing the corresponding Qt pen style.
+
+    @return Size of the preview icons used in the model (and in turn the icon
+            size to be set at the combo box).
+*/
 QSize CWdgtGraphObjLineStyleProperties::fillLineStylesModel()
 //------------------------------------------------------------------------------
 {
@@ -1275,6 +1295,17 @@ QSize CWdgtGraphObjLineStyleProperties::fillLineStylesModel()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the line end styles model for the given line point (start or
+           end) with all available combinations of line end style, arrow head
+           fill style and arrow head base line type, each entry decorated with
+           a preview icon illustrating the corresponding line end.
+
+    @param [in] i_linePoint
+        Line point (Start or End) the model is created for.
+
+    @return Size of the preview icons used in the model (and in turn the icon
+            size to be set at the combo box).
+*/
 QSize CWdgtGraphObjLineStyleProperties::fillLineEndStylesModel(const CEnumLinePoint& i_linePoint)
 //------------------------------------------------------------------------------
 {
@@ -1553,6 +1584,12 @@ QSize CWdgtGraphObjLineStyleProperties::fillLineEndStylesModel(const CEnumLinePo
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the arrow head width model for the given line point (start or
+           end) with all available arrow head width enum values.
+
+    @param [in] i_linePoint
+        Line point (Start or End) the model is created for.
+*/
 void CWdgtGraphObjLineStyleProperties::fillArrowHeadWidthModel(const CEnumLinePoint& i_linePoint)
 //------------------------------------------------------------------------------
 {
@@ -1583,6 +1620,12 @@ void CWdgtGraphObjLineStyleProperties::fillArrowHeadWidthModel(const CEnumLinePo
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Fills the arrow head length model for the given line point (start
+           or end) with all available arrow head length enum values.
+
+    @param [in] i_linePoint
+        Line point (Start or End) the model is created for.
+*/
 void CWdgtGraphObjLineStyleProperties::fillArrowHeadLengthModel(const CEnumLinePoint& i_linePoint)
 //------------------------------------------------------------------------------
 {
@@ -1617,6 +1660,12 @@ private: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the line style combo box to show the given line style as
+           the currently selected item.
+
+    @param [in] i_lineStyle
+        Line style to be selected in the combo box.
+*/
 void CWdgtGraphObjLineStyleProperties::updateCmbLineStyle(const CEnumLineStyle& i_lineStyle)
 //------------------------------------------------------------------------------
 {
@@ -1637,6 +1686,13 @@ void CWdgtGraphObjLineStyleProperties::updateCmbLineStyle(const CEnumLineStyle& 
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the pen color button icon to visualize the given color by
+           repainting a diagonal line and a small color checker pattern onto
+           the button's pixmap.
+
+    @param [in] i_clr
+        Pen color to be visualized by the button.
+*/
 void CWdgtGraphObjLineStyleProperties::updateBtnPenColor(const QColor& i_clr)
 //------------------------------------------------------------------------------
 {
@@ -1668,6 +1724,19 @@ void CWdgtGraphObjLineStyleProperties::updateBtnPenColor(const QColor& i_clr)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the line end style combo box of the given line point to
+           show the item matching the given line end style, arrow head fill
+           style and arrow head base line type as the currently selected item.
+
+    @param [in] i_linePoint
+        Line point (Start or End) whose combo box is to be updated.
+    @param [in] i_lineEndStyle
+        Line end style to be selected.
+    @param [in] i_arrowHeadFillStyle
+        Arrow head fill style to be selected.
+    @param [in] i_arrowHeadBaseLineType
+        Arrow head base line type to be selected.
+*/
 void CWdgtGraphObjLineStyleProperties::updateCmbLineEndStyle(
     const CEnumLinePoint& i_linePoint,
     const CEnumLineEndStyle& i_lineEndStyle,
@@ -1705,6 +1774,15 @@ void CWdgtGraphObjLineStyleProperties::updateCmbLineEndStyle(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the arrow head width combo box of the given line point to
+           show the item matching the given arrow head width as the currently
+           selected item.
+
+    @param [in] i_linePoint
+        Line point (Start or End) whose combo box is to be updated.
+    @param [in] i_lineEndWidth
+        Arrow head width to be selected.
+*/
 void CWdgtGraphObjLineStyleProperties::updateCmbArrowHeadWidth(
     const CEnumLinePoint& i_linePoint,
     const CEnumArrowHeadWidth& i_lineEndWidth)
@@ -1734,6 +1812,15 @@ void CWdgtGraphObjLineStyleProperties::updateCmbArrowHeadWidth(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the arrow head length combo box of the given line point to
+           show the item matching the given arrow head length as the currently
+           selected item.
+
+    @param [in] i_linePoint
+        Line point (Start or End) whose combo box is to be updated.
+    @param [in] i_lineEndLength
+        Arrow head length to be selected.
+*/
 void CWdgtGraphObjLineStyleProperties::updateCmbArrowHeadLength(
     const CEnumLinePoint& i_linePoint,
     const CEnumArrowHeadLength& i_lineEndLength)
@@ -1767,6 +1854,15 @@ protected: // instance methods (method tracing)
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Traces the current member values and edit control contents of the
+           widget for diagnostic purposes.
+
+    @param [in] mthTracer
+        Method tracer instance used to output the traced information.
+    @param [in] i_methodDir
+        Indicates whether the values are traced upon entering or leaving the
+        calling method.
+*/
 void CWdgtGraphObjLineStyleProperties::traceValues(CMethodTracer& mthTracer, EMethodDir i_methodDir)
 //------------------------------------------------------------------------------
 {

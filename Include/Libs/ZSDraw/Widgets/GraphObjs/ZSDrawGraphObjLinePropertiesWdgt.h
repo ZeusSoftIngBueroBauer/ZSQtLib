@@ -29,17 +29,26 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObjLine;
 class CWdgtGraphObjLineGeometryProperties;
 class CWdgtGraphObjLineStyleProperties;
 class CWdgtGraphObjLabelsProperties;
+class CWdgtGraphObjStackingOrderProperties;
 
 //******************************************************************************
+/*! @brief Widget used to view and modify all properties of a line graphical
+           object (stacking order, labels, geometry and line style).
+
+    The widget combines several sub widgets (CWdgtGraphObjStackingOrderProperties,
+    CWdgtGraphObjLabelsProperties, CWdgtGraphObjLineGeometryProperties and
+    CWdgtGraphObjLineStyleProperties), each responsible for editing a distinct
+    group of properties of the line graphical object. Changes made in any of
+    the sub widgets are forwarded via the contentChanged signal and can either
+    be applied immediately or explicitly via Apply/Reset buttons.
+*/
 class ZSDRAWDLL_API CWdgtGraphObjLineProperties : public CWdgtGraphObjPropertiesAbstract
 //******************************************************************************
 {
@@ -48,6 +57,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtGraphObjLineProperties"; }
     enum class EWidget {
+        StackingOrder,
         Labels,
         Geometry,
         LineStyle
@@ -70,23 +80,30 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     void acceptChanges() override;
     void rejectChanges() override;
 protected slots:
+    void onWdgtStackingOrderContentChanged();
     void onWdgtLabelsContentChanged();
     void onWdgtGeometryContentChanged();
     void onWdgtLineStyleContentChanged();
 protected slots:
     void onGraphObjNameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
 protected: // instance members
-    QWidget* m_pWdgtHeadLine;
-    QHBoxLayout* m_pLytHeadLine;
-    QLabel* m_pLblHeadLine;
-    CWdgtGraphObjLabelsProperties* m_pWdgtLabels;
-    CWdgtGraphObjLineGeometryProperties* m_pWdgtGeometry;
-    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle;
+    /*! Widget containing the headline showing the path of the graphical object. */
+    QWidget* m_pWdgtHeadLine = nullptr;
+    /*! Horizontal layout arranging the controls within the headline widget. */
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    /*! Label showing the path of the graphical object as headline text. */
+    QLabel* m_pLblHeadLine = nullptr;
+    /*!< Sub widget used to edit the stacking order of the object. */
+    CWdgtGraphObjStackingOrderProperties* m_pWdgtStackingOrder = nullptr;
+    /*! Sub widget used to edit the labels of the graphical object. */
+    CWdgtGraphObjLabelsProperties* m_pWdgtLabels = nullptr;
+    /*! Sub widget used to edit the geometry (start and end point) of the line. */
+    CWdgtGraphObjLineGeometryProperties* m_pWdgtGeometry = nullptr;
+    /*! Sub widget used to edit the line style draw settings of the graphical object. */
+    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle = nullptr;
 
 }; // class CWdgtGraphObjLineProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjLinePropertiesWdgt_h

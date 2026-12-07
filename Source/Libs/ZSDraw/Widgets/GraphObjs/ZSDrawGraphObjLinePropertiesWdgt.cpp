@@ -28,6 +28,7 @@ may result in using the software modules.
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryPropertiesWdgt.h"
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjLineStylePropertiesWdgt.h"
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjLabelsPropertiesWdgt.h"
+#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjStackingOrderPropertiesWdgt.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
@@ -36,17 +37,10 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qpushbutton.h>
-#else
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qmessagebox.h>
 #include <QtWidgets/qpushbutton.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -65,11 +59,22 @@ public: // type definitions and constants
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the string representation of the given sub widget enum value.
+
+    @param [in] i_widget
+        Sub widget to get the name for.
+
+    @return Name of the sub widget ("StackingOrder", "Labels", "Geometry" or
+            "LineStyle").
+*/
 QString CWdgtGraphObjLineProperties::widgetName(EWidget i_widget)
 //------------------------------------------------------------------------------
 {
     QString str;
-    if (i_widget == EWidget::Labels) {
+    if (i_widget == EWidget::StackingOrder) {
+        str = "StackingOrder";
+    }
+    else if (i_widget == EWidget::Labels) {
         str = "Labels";
     }
     else if (i_widget == EWidget::Geometry) {
@@ -86,6 +91,20 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the widget used to view and modify the properties of a
+           line graphical object.
+
+    @param [in] i_pDrawingScene
+        Drawing scene the widget belongs to.
+    @param [in] i_strObjName
+        Name of the graphical object instance.
+    @param [in] i_bAddApplyResetButtons
+        If true, an Apply and a Reset button are added at the bottom of the
+        widget to let the user explicitly apply or discard the changes made
+        in the edit controls.
+    @param [in] i_pWdgtParent
+        Parent widget.
+*/
 CWdgtGraphObjLineProperties::CWdgtGraphObjLineProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strObjName,
@@ -94,13 +113,7 @@ CWdgtGraphObjLineProperties::CWdgtGraphObjLineProperties(
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
         i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Line",
-        ClassName(), i_strObjName, i_pWdgtParent),
-    m_pWdgtHeadLine(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pLblHeadLine(nullptr),
-    m_pWdgtLabels(nullptr),
-    m_pWdgtGeometry(nullptr),
-    m_pWdgtLineStyle(nullptr)
+        ClassName(), i_strObjName, i_pWdgtParent)
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -125,6 +138,14 @@ CWdgtGraphObjLineProperties::CWdgtGraphObjLineProperties(
     m_pLytHeadLine->addWidget(m_pLblHeadLine, 1);
     m_pLyt->addWidget(m_pWdgtHeadLine);
     m_pLyt->addSpacing(4);
+
+    m_pWdgtStackingOrder = new CWdgtGraphObjStackingOrderProperties(
+        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs",
+        "StandardShapes::Text", i_strObjName);
+    m_pLyt->addWidget(m_pWdgtStackingOrder);
+    QObject::connect(
+        m_pWdgtStackingOrder, &CWdgtGraphObjStackingOrderProperties::contentChanged,
+        this, &CWdgtGraphObjLineProperties::onWdgtStackingOrderContentChanged);
 
     m_pWdgtLabels = new CWdgtGraphObjLabelsProperties(
         i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs",
@@ -162,6 +183,8 @@ CWdgtGraphObjLineProperties::CWdgtGraphObjLineProperties(
 } // ctor
 
 //------------------------------------------------------------------------------
+/*! @brief Destructs the widget.
+*/
 CWdgtGraphObjLineProperties::~CWdgtGraphObjLineProperties()
 //------------------------------------------------------------------------------
 {
@@ -170,13 +193,6 @@ CWdgtGraphObjLineProperties::~CWdgtGraphObjLineProperties()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
-    m_pWdgtHeadLine = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pLblHeadLine = nullptr;
-    m_pWdgtLabels = nullptr;
-    m_pWdgtGeometry = nullptr;
-    m_pWdgtLineStyle = nullptr;
 }
 
 /*==============================================================================
@@ -184,6 +200,13 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Expands or collapses the given sub widget.
+
+    @param [in] i_widget
+        Sub widget to be expanded or collapsed.
+    @param [in] i_bExpand
+        true to show the settings of the given sub widget, false to hide them.
+*/
 void CWdgtGraphObjLineProperties::expand(EWidget i_widget, bool i_bExpand)
 //------------------------------------------------------------------------------
 {
@@ -197,7 +220,10 @@ void CWdgtGraphObjLineProperties::expand(EWidget i_widget, bool i_bExpand)
         /* strMethod    */ "expand",
         /* strAddInfo   */ strMthInArgs );
 
-    if (i_widget == EWidget::Labels) {
+    if (i_widget == EWidget::StackingOrder) {
+        m_pWdgtStackingOrder->expand(i_bExpand);
+    }
+    else if (i_widget == EWidget::Labels) {
         m_pWdgtLabels->expand(i_bExpand);
     }
     else if (i_widget == EWidget::Geometry) {
@@ -213,6 +239,17 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Sets the key in the tree view identifying the graphical object
+           whose properties are to be edited and refills the edit controls
+           and all sub widgets accordingly.
+
+    @param [in] i_strKeyInTree
+        Key in the tree view identifying the graphical object (or empty if
+        no graphical object is to be edited).
+
+    @return true if the graphical object has been changed by calling this
+            method, false otherwise.
+*/
 bool CWdgtGraphObjLineProperties::setKeyInTree(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
@@ -238,6 +275,7 @@ bool CWdgtGraphObjLineProperties::setKeyInTree(const QString& i_strKeyInTree)
 
             CWdgtGraphObjPropertiesAbstract::setKeyInTree(i_strKeyInTree);
             m_pLblHeadLine->setText(m_pGraphObj == nullptr ? "---" : m_pGraphObj->path());
+            m_pWdgtStackingOrder->setKeyInTree(i_strKeyInTree);
             m_pWdgtLabels->setKeyInTree(i_strKeyInTree);
             m_pWdgtGeometry->setKeyInTree(i_strKeyInTree);
             m_pWdgtLineStyle->setKeyInTree(i_strKeyInTree);
@@ -260,6 +298,12 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Returns whether any of the sub widgets currently contains erroneous
+           input.
+
+    @return true if at least one of the sub widgets reports an error, false
+            otherwise.
+*/
 bool CWdgtGraphObjLineProperties::hasErrors() const
 //------------------------------------------------------------------------------
 {
@@ -269,7 +313,10 @@ bool CWdgtGraphObjLineProperties::hasErrors() const
         /* strMethod    */ "hasErrors",
         /* strAddInfo   */ "" );
 
-    bool bHasErrors = m_pWdgtLabels->hasErrors();
+    bool bHasErrors = m_pWdgtStackingOrder->hasErrors();
+    if (!bHasErrors) {
+        bHasErrors = m_pWdgtLabels->hasErrors();
+    }
     if (!bHasErrors) {
         bHasErrors = m_pWdgtGeometry->hasErrors();
     }
@@ -284,6 +331,12 @@ bool CWdgtGraphObjLineProperties::hasErrors() const
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Returns whether any of the sub widgets currently contains changes
+           compared to the graphical object.
+
+    @return true if at least one of the sub widgets reports changes, false
+            otherwise.
+*/
 bool CWdgtGraphObjLineProperties::hasChanges() const
 //------------------------------------------------------------------------------
 {
@@ -301,7 +354,10 @@ bool CWdgtGraphObjLineProperties::hasChanges() const
 
     bool bHasChanges = false;
     if (m_pGraphObj != nullptr) {
-        bHasChanges = m_pWdgtLabels->hasChanges();
+        bHasChanges = m_pWdgtStackingOrder->hasChanges();
+        if (!bHasChanges) {
+            bHasChanges = m_pWdgtLabels->hasChanges();
+        }
         if (!bHasChanges) {
             bHasChanges = m_pWdgtGeometry->hasChanges();
         }
@@ -316,6 +372,12 @@ bool CWdgtGraphObjLineProperties::hasChanges() const
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Applies the changes made in all sub widgets to the graphical object.
+
+    If the widget currently has errors, a message box is shown and the
+    changes are not applied. Otherwise, if there are changes, "acceptChanges"
+    is called on all sub widgets.
+*/
 void CWdgtGraphObjLineProperties::acceptChanges()
 //------------------------------------------------------------------------------
 {
@@ -344,6 +406,7 @@ void CWdgtGraphObjLineProperties::acceptChanges()
                 // This is not a problem as the method does nothing. But the method is not
                 // expected to be called so we avoid it for the sake of clarification
                 // (and to have a clear method trace output where the unexpected call is not listed).
+                m_pWdgtStackingOrder->acceptChanges();
                 m_pWdgtLabels->acceptChanges();
                 m_pWdgtGeometry->acceptChanges();
                 m_pWdgtLineStyle->acceptChanges();
@@ -362,6 +425,9 @@ void CWdgtGraphObjLineProperties::acceptChanges()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Rejects the changes made in all sub widgets and refills the edit
+           controls with the current properties of the graphical object.
+*/
 void CWdgtGraphObjLineProperties::rejectChanges()
 //------------------------------------------------------------------------------
 {
@@ -373,6 +439,7 @@ void CWdgtGraphObjLineProperties::rejectChanges()
 
     {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
 
+        m_pWdgtStackingOrder->rejectChanges();
         m_pWdgtLabels->rejectChanges();
         m_pWdgtGeometry->rejectChanges();
         m_pWdgtLineStyle->rejectChanges();
@@ -393,6 +460,39 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the content of the stacking order sub widget has changed.
+
+    If the contentChanged signal is currently not blocked, the enabled state
+    of the Apply and Reset buttons is updated and the contentChanged signal
+    is emitted. Otherwise, the m_bContentChanged flag is set so the signal
+    can be emitted later once the block is released.
+*/
+void CWdgtGraphObjLineProperties::onWdgtStackingOrderContentChanged()
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "onWdgtStackingOrderContentChanged",
+        /* strAddInfo   */ "");
+
+    if (m_iContentChangedSignalBlockedCounter == 0) {
+        updateButtonsEnabled();
+        emit_contentChanged();
+    }
+    else {
+        m_bContentChanged = true;
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot invoked when the content of the labels sub widget has changed.
+
+    If the contentChanged signal is currently not blocked, the enabled state
+    of the Apply and Reset buttons is updated and the contentChanged signal
+    is emitted. Otherwise, the m_bContentChanged flag is set so the signal
+    can be emitted later once the block is released.
+*/
 void CWdgtGraphObjLineProperties::onWdgtLabelsContentChanged()
 //------------------------------------------------------------------------------
 {
@@ -412,6 +512,13 @@ void CWdgtGraphObjLineProperties::onWdgtLabelsContentChanged()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the content of the geometry sub widget has changed.
+
+    If the contentChanged signal is currently not blocked, the enabled state
+    of the Apply and Reset buttons is updated and the contentChanged signal
+    is emitted. Otherwise, the m_bContentChanged flag is set so the signal
+    can be emitted later once the block is released.
+*/
 void CWdgtGraphObjLineProperties::onWdgtGeometryContentChanged()
 //------------------------------------------------------------------------------
 {
@@ -431,6 +538,13 @@ void CWdgtGraphObjLineProperties::onWdgtGeometryContentChanged()
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the content of the line style sub widget has changed.
+
+    If the contentChanged signal is currently not blocked, the enabled state
+    of the Apply and Reset buttons is updated and the contentChanged signal
+    is emitted. Otherwise, the m_bContentChanged flag is set so the signal
+    can be emitted later once the block is released.
+*/
 void CWdgtGraphObjLineProperties::onWdgtLineStyleContentChanged()
 //------------------------------------------------------------------------------
 {
@@ -454,6 +568,18 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked if the name of the graphical object currently being
+           edited by this widget has changed.
+
+    Updates the headline label to show the new path of the graphical object.
+
+    @param [in] i_pGraphObj
+        Graphical object whose name has changed.
+    @param [in] i_strNameNew
+        New name of the graphical object.
+    @param [in] i_strNameOld
+        Previous name of the graphical object.
+*/
 void CWdgtGraphObjLineProperties::onGraphObjNameChanged(
     CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld)
 //------------------------------------------------------------------------------

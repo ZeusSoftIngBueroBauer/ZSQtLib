@@ -33,7 +33,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactories.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -335,19 +335,19 @@ public: // overridables of base class CGraphObj
 void CGraphObjVoltageSource::openFormatGraphObjsDialog()
 //------------------------------------------------------------------------------
 {
-    CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene,this);
+    //CDlgFormatGraphObjs* pDlgFormatGraphObjs = new CDlgFormatGraphObjs(m_pDrawingScene,this);
 
-    QIcon icon;
-    QPixmap pxm(":/ZS/Draw/Electricity/VoltageSource16x16.bmp");
-    pxm.setMask(pxm.createHeuristicMask());
-    icon.addPixmap(pxm);
+    //QIcon icon;
+    //QPixmap pxm(":/ZS/Draw/Electricity/VoltageSource16x16.bmp");
+    //pxm.setMask(pxm.createHeuristicMask());
+    //icon.addPixmap(pxm);
 
-    CWdgtFormatGraphObjsVoltageSource* pWdgt = new CWdgtFormatGraphObjsVoltageSource(m_pDrawingScene,this);
-    pDlgFormatGraphObjs->addWidget( icon, "VoltageSource", pWdgt );
-    pDlgFormatGraphObjs->setCurrentWidget("VoltageSource");
-    pDlgFormatGraphObjs->exec();
-    delete pDlgFormatGraphObjs;
-    pDlgFormatGraphObjs = nullptr;
+    //CWdgtFormatGraphObjsVoltageSource* pWdgt = new CWdgtFormatGraphObjsVoltageSource(m_pDrawingScene,this);
+    //pDlgFormatGraphObjs->addWidget( icon, "VoltageSource", pWdgt );
+    //pDlgFormatGraphObjs->setCurrentWidget("VoltageSource");
+    //pDlgFormatGraphObjs->exec();
+    //delete pDlgFormatGraphObjs;
+    //pDlgFormatGraphObjs = nullptr;
 }
 
 /*==============================================================================

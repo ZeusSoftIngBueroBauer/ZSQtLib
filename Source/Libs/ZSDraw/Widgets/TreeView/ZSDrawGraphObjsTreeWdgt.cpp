@@ -70,6 +70,15 @@ static const SEnumEntry s_arEnumStrWdgtIdxTreeViewModes[] = {
 };
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given view mode into its string representation.
+
+    @param i_eVal [in]
+        View mode to be converted.
+    @param i_alias [in]
+        Alias of the enum string to be returned (e.g. name, symbol, ...).
+
+    @return String representation of the given view mode.
+*/
 QString CWdgtGraphObjsTree::viewMode2Str( EViewMode i_eVal, int i_alias )
 //------------------------------------------------------------------------------
 {
@@ -77,6 +86,15 @@ QString CWdgtGraphObjsTree::viewMode2Str( EViewMode i_eVal, int i_alias )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the pixmap (icon) representing the given view mode.
+
+    @param i_eVal [in]
+        View mode the pixmap is requested for.
+    @param i_sz [in]
+        Desired size of the pixmap.
+
+    @return Pixmap scaled to the given size representing the given view mode.
+*/
 QPixmap CWdgtGraphObjsTree::viewMode2Pixmap( EViewMode i_eVal, const QSize& i_sz )
 //------------------------------------------------------------------------------
 {
@@ -90,6 +108,14 @@ QPixmap CWdgtGraphObjsTree::viewMode2Pixmap( EViewMode i_eVal, const QSize& i_sz
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given string into the corresponding view mode.
+
+    @param i_str [in]
+        String to be converted.
+
+    @return View mode corresponding to the given string or EViewMode::Undefined
+            if the string could not be converted.
+*/
 CWdgtGraphObjsTree::EViewMode CWdgtGraphObjsTree::str2ViewMode( const QString& i_str )
 //------------------------------------------------------------------------------
 {
@@ -109,6 +135,18 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the tree widget showing the graphical objects of the
+           drawing scene belonging to the given drawing view together with a
+           header line of push buttons to control the tree view.
+
+    @param i_pDrawingView [in]
+        Drawing view whose drawing scene's graphical objects are shown in the
+        tree view.
+    @param i_pWdgtParent [in]
+        Parent widget (may be nullptr).
+    @param i_wflags [in]
+        Window flags passed on to the base class QWidget.
+*/
 CWdgtGraphObjsTree::CWdgtGraphObjsTree(
     CDrawingView* i_pDrawingView,
     QWidget* i_pWdgtParent,
@@ -116,17 +154,7 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
     m_pDrawingView(i_pDrawingView),
-    m_szBtns(24, 24),
-    m_viewMode(EViewMode::NavPanelOnly),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnViewMode(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pBtnSortOrder(nullptr),
-    m_pTreeView(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_szBtns(24, 24)
 {
     setObjectName(i_pDrawingView->objectName());
 
@@ -134,12 +162,9 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
         NameSpace() + "::Widgets::TreeView", ClassName(), objectName());
 
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_pDrawingView->objectName();
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -255,6 +280,15 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
 } // ctor
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the widget.
+
+    Disconnects the currentRowChanged signal of the tree view's selection
+    model before destruction. This is necessary because the tree view is a
+    child widget and is destroyed only after this destructor has run; without
+    explicitly disconnecting, Qt would detect the (not yet destroyed) signal
+    endpoint as invalid while tearing down the index tree model, causing an
+    exception/crash.
+*/
 CWdgtGraphObjsTree::~CWdgtGraphObjsTree()
 //------------------------------------------------------------------------------
 {
@@ -279,43 +313,52 @@ CWdgtGraphObjsTree::~CWdgtGraphObjsTree()
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtGraphObjsTree::onTreeViewCurrentRowChanged );
 
-    if( m_pTrcAdminObj != nullptr )
-    {
-        mthTracer.onAdminObjAboutToBeReleased();
-        CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
-    }
-
-    m_pDrawingView = nullptr;
-    m_szBtns = QSize(0, 0);
-    m_viewMode = static_cast<EViewMode>(0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnViewMode = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pBtnSortOrder = nullptr;
-    m_pTreeView = nullptr;
+    mthTracer.onAdminObjAboutToBeReleased();
+    CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Saves the current view mode of the widget to the given settings object.
+
+    @param i_settings [in]
+        Settings object the state is stored in.
+*/
 void CWdgtGraphObjsTree::saveState(QSettings& i_settings) const
 //------------------------------------------------------------------------------
 {
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "saveState",
+        /* strMethodInArgs    */ "");
+
     i_settings.setValue(
         ClassName() + "/" + objectName() + "/ViewMode", viewMode2Str(m_viewMode));
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Restores the view mode of the widget from the given settings object.
+
+    If the restored view mode differs from the current view mode, the view
+    mode button icon is updated and the viewModeChanged() signal is emitted.
+
+    @param i_settings [in]
+        Settings object the state is restored from.
+*/
 void CWdgtGraphObjsTree::restoreState(const QSettings& i_settings)
 //------------------------------------------------------------------------------
 {
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "restoreState",
+        /* strMethodInArgs    */ "");
+
     QString strViewMode = i_settings.value(
         ClassName() + "/" + objectName() + "/ViewMode", viewMode2Str(m_viewMode)).toString();
     EViewMode viewMode = str2ViewMode(strViewMode);
@@ -328,51 +371,25 @@ void CWdgtGraphObjsTree::restoreState(const QSettings& i_settings)
 }
 
 /*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-////------------------------------------------------------------------------------
-//void CWdgtGraphObjsTree::setExcludeLeaves( bool i_bExcludeLeaves )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-//    {
-//        strMthInArgs = bool2Str(i_bExcludeLeaves);
-//    }
-//
-//    CMethodTracer mthTracer(
-//        /* pTrcAdminObj       */ m_pTrcAdminObj,
-//        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod          */ "setExcludeLeaves",
-//        /* strMethodInArgs    */ strMthInArgs );
-//
-//    m_pTreeView->setExcludeLeaves(i_bExcludeLeaves);
-//}
-//
-////------------------------------------------------------------------------------
-//bool CWdgtGraphObjsTree::areLeavesExcluded() const
-////------------------------------------------------------------------------------
-//{
-//    return m_pTreeView->areLeavesExcluded();
-//}
-
-/*==============================================================================
 protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the view mode push button has been clicked.
+
+    Toggles the view mode between NavPanelOnly and NavPanelAndNodeContent,
+    updates the button icon and emits the viewModeChanged() signal.
+
+    @param i_bChecked [in]
+        Checked state of the push button (unused, button is not checkable).
+*/
 void CWdgtGraphObjsTree::onBtnViewModeClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -388,12 +405,19 @@ void CWdgtGraphObjsTree::onBtnViewModeClicked( bool i_bChecked )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the "resize to contents" push button has been
+           clicked.
+
+    Resizes all rows and columns of the tree view to their contents.
+
+    @param i_bChecked [in]
+        Checked state of the push button (unused, button is not checkable).
+*/
 void CWdgtGraphObjsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
     CMethodTracer mthTracer(
@@ -410,12 +434,18 @@ void CWdgtGraphObjsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( boo
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the "expand all" push button has been clicked.
+
+    Expands all branches of the tree view.
+
+    @param i_bChecked [in]
+        Checked state of the push button (unused, button is not checkable).
+*/
 void CWdgtGraphObjsTree::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
     CMethodTracer mthTracer(
@@ -426,19 +456,22 @@ void CWdgtGraphObjsTree::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 
     if( m_pTreeView != nullptr ) {
         m_pTreeView->expandAll();
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ ) {
-            m_pTreeView->resizeColumnToContents(idxClm);
-        }
     }
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the "collapse all" push button has been clicked.
+
+    Collapses all branches of the tree view.
+
+    @param i_bChecked [in]
+        Checked state of the push button (unused, button is not checkable).
+*/
 void CWdgtGraphObjsTree::onBtnTreeViewCollapseAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
     CMethodTracer mthTracer(
@@ -453,12 +486,20 @@ void CWdgtGraphObjsTree::onBtnTreeViewCollapseAllClicked( bool i_bChecked )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the sort order push button has been clicked.
+
+    Toggles the sort order of the tree view in the cycle
+    Config -> Ascending -> Descending -> Config, updates the button's stored
+    current sort order property and the button icon accordingly.
+
+    @param i_bChecked [in]
+        Checked state of the push button (unused, button is not checkable).
+*/
 void CWdgtGraphObjsTree::onBtnSortOrderClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
     CMethodTracer mthTracer(
@@ -493,12 +534,20 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the sort order of the tree view has changed
+           (e.g. triggered by the tree view itself).
+
+    Updates the sort order button's stored current sort order property and
+    the button icon to reflect the new sort order.
+
+    @param i_sortOrder [in]
+        New sort order of the tree view.
+*/
 void CWdgtGraphObjsTree::onTreeViewSortOrderChanged( EIdxTreeSortOrder i_sortOrder )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
     }
     CMethodTracer mthTracer(
@@ -514,16 +563,26 @@ void CWdgtGraphObjsTree::onTreeViewSortOrderChanged( EIdxTreeSortOrder i_sortOrd
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Slot invoked when the current row of the tree view's selection
+           model has changed.
+
+    Forwards the change by emitting the currentRowChanged() signal via the
+    tracing auxiliary method emit_currentRowChanged().
+
+    @param i_modelIdxCurr [in]
+        Model index of the newly selected row.
+    @param i_modelIdxPrev [in]
+        Model index of the previously selected row.
+*/
 void CWdgtGraphObjsTree::onTreeViewCurrentRowChanged(
     const QModelIndex& i_modelIdxCurr,
     const QModelIndex& i_modelIdxPrev )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}" +
+            ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -539,16 +598,22 @@ private: // auxiliary methods (tracing)
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Emits the currentRowChanged() signal with method tracing support.
+
+    @param i_modelIdxCurr [in]
+        Model index of the newly selected row to be passed on with the signal.
+    @param i_modelIdxPrev [in]
+        Model index of the previously selected row to be passed on with the signal.
+*/
 void CWdgtGraphObjsTree::emit_currentRowChanged(
     const QModelIndex& i_modelIdxCurr,
     const QModelIndex& i_modelIdxPrev )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}" +
+            ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,

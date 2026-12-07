@@ -159,5 +159,5 @@ For string arguments a non empty string activates, an empty string deactivates t
 
 **Install Log Client Application**
 
-Create the installer following @ref _PAGE_Main_BuildInstructions.
+Create the installer following @ref _PAGE_Building.
 

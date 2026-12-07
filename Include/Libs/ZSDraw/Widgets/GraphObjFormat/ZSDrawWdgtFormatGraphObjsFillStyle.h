@@ -27,102 +27,102 @@ may result in using the software modules.
 #ifndef ZSDraw_WdgtFormatGraphObjsFillStyle_h
 #define ZSDraw_WdgtFormatGraphObjsFillStyle_h
 
-#include <QtCore/qglobal.h>
-
-#include "ZSDraw/Common/ZSDrawDllMain.h"
-#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
-
-class QLabel;
-class QLineEdit;
-class QListWidgetItem;
-class QPixmap;
-class QPushButton;
-class QStandardItemModel;
-class QTableView;
-
-class QLayout;
-class QHBoxLayout;
-class QVBoxLayout;
-
-namespace ZS
-{
-namespace System
-{
-namespace GUI
-{
-class CPushButton;
-}
-}
-namespace System
-{
-class CTrcAdminObj;
-}
-
-namespace Draw
-{
-//******************************************************************************
-class ZSDRAWDLL_API CWdgtFormatGraphObjsFillStyle : public CWdgtFormatGraphObjs
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    /*! Returns the namespace the class belongs to. */
-    static QString NameSpace() { return "ZS::Draw"; }
-    /*! Returns the class name. */
-    static QString ClassName() { return "CWdgtFormatGraphObjsFillStyle"; }
-protected: // type definitions and constants
-    enum EItemDataRole
-    {
-        EItemDataRoleFillStyle = Qt::UserRole+1,
-        EItemDataRoleCount,
-        EItemDataRoleUndefined
-    };
-public: // ctors and dtor
-    CWdgtFormatGraphObjsFillStyle(
-        CDrawingScene* i_pDrawingScene,
-        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
-        QWidget*       i_pWdgtParent = nullptr );
-    virtual ~CWdgtFormatGraphObjsFillStyle();
-public: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void applyChanges() override;
-    virtual void resetChanges() override;
-    virtual bool hasChanges() const override;
-protected: // must overridables of base class CWdgtFormatGraphObjs
-    virtual void onGraphObjChanged() override;
-protected: // instance methods
-    void fillFillStylesModel( QStandardItemModel* i_pModel );
-protected: // overridables of base class QDialog
-    virtual void mousePressEvent( QMouseEvent* i_pEv );
-protected slots: // Fill Style
-    void onBtnFillColorClicked();
-    void onBtnFillStyleClicked();
-    void onViewFillStylesClicked( const QModelIndex& i_modelIdx );
-protected: // instance methods
-    void setFillColor();
-    void setFillStyle();
-protected: // instance members
-    QVBoxLayout*                  m_pLyt;
-    QLabel*                       m_pLblHeadLine;
-    QHBoxLayout*                  m_pLytFillColor;
-    QLabel*                       m_pLblFillColor;
-    QPixmap*                      m_pPxmBtnFillColor;
-    QRect                         m_rctBtnFillColor;
-    QLine                         m_lineBtnFillColor1;
-    QLine                         m_lineBtnFillColor2;
-    QLine                         m_lineBtnFillColor3;
-    QPushButton*                  m_pBtnFillColor;
-    QHBoxLayout*                  m_pLytFillStyle;
-    QLabel*                       m_pLblFillStyle;
-    ZS::System::GUI::CPushButton* m_pBtnFillStyle;
-    QTableView*                   m_pViewFillStyles;
-    QStandardItemModel*           m_pModelFillStyles;
-    // Trace
-    ZS::System::CTrcAdminObj*      m_pTrcAdminObj;
-
-}; // class CWdgtFormatGraphObjsFillStyle
-
-} // namespace Draw
-
-} // namespace ZS
+//#include <QtCore/qglobal.h>
+//
+//#include "ZSDraw/Common/ZSDrawDllMain.h"
+//#include "ZSDraw/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjs.h"
+//
+//class QLabel;
+//class QLineEdit;
+//class QListWidgetItem;
+//class QPixmap;
+//class QPushButton;
+//class QStandardItemModel;
+//class QTableView;
+//
+//class QLayout;
+//class QHBoxLayout;
+//class QVBoxLayout;
+//
+//namespace ZS
+//{
+//namespace System
+//{
+//namespace GUI
+//{
+//class CPushButton;
+//}
+//}
+//namespace System
+//{
+//class CTrcAdminObj;
+//}
+//
+//namespace Draw
+//{
+////******************************************************************************
+//class ZSDRAWDLL_API CWdgtFormatGraphObjsFillStyle : public CWdgtFormatGraphObjs
+////******************************************************************************
+//{
+//    Q_OBJECT
+//public: // class methods
+//    /*! Returns the namespace the class belongs to. */
+//    static QString NameSpace() { return "ZS::Draw"; }
+//    /*! Returns the class name. */
+//    static QString ClassName() { return "CWdgtFormatGraphObjsFillStyle"; }
+//protected: // type definitions and constants
+//    enum EItemDataRole
+//    {
+//        EItemDataRoleFillStyle = Qt::UserRole+1,
+//        EItemDataRoleCount,
+//        EItemDataRoleUndefined
+//    };
+//public: // ctors and dtor
+//    CWdgtFormatGraphObjsFillStyle(
+//        CDrawingScene* i_pDrawingScene,
+//        CGraphObj*     i_pGraphObj = nullptr,  // if nullptr the draw settings of the drawing scene are edited, if != nullptr the attributes of the grapic item are edited
+//        QWidget*       i_pWdgtParent = nullptr );
+//    virtual ~CWdgtFormatGraphObjsFillStyle();
+//public: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void applyChanges() override;
+//    virtual void resetChanges() override;
+//    virtual bool hasChanges() const override;
+//protected: // must overridables of base class CWdgtFormatGraphObjs
+//    virtual void onGraphObjChanged() override;
+//protected: // instance methods
+//    void fillFillStylesModel( QStandardItemModel* i_pModel );
+//protected: // overridables of base class QDialog
+//    virtual void mousePressEvent( QMouseEvent* i_pEv );
+//protected slots: // Fill Style
+//    void onBtnFillColorClicked();
+//    void onBtnFillStyleClicked();
+//    void onViewFillStylesClicked( const QModelIndex& i_modelIdx );
+//protected: // instance methods
+//    void setFillColor();
+//    void setFillStyle();
+//protected: // instance members
+//    QVBoxLayout*                  m_pLyt;
+//    QLabel*                       m_pLblHeadLine;
+//    QHBoxLayout*                  m_pLytFillColor;
+//    QLabel*                       m_pLblFillColor;
+//    QPixmap*                      m_pPxmBtnFillColor;
+//    QRect                         m_rctBtnFillColor;
+//    QLine                         m_lineBtnFillColor1;
+//    QLine                         m_lineBtnFillColor2;
+//    QLine                         m_lineBtnFillColor3;
+//    QPushButton*                  m_pBtnFillColor;
+//    QHBoxLayout*                  m_pLytFillStyle;
+//    QLabel*                       m_pLblFillStyle;
+//    ZS::System::GUI::CPushButton* m_pBtnFillStyle;
+//    QTableView*                   m_pViewFillStyles;
+//    QStandardItemModel*           m_pModelFillStyles;
+//    // Trace
+//    ZS::System::CTrcAdminObj*      m_pTrcAdminObj;
+//
+//}; // class CWdgtFormatGraphObjsFillStyle
+//
+//} // namespace Draw
+//
+//} // namespace ZS
 
 #endif // #ifndef ZSDraw_WdgtFormatGraphObjsFillStyle_h
