@@ -444,20 +444,28 @@ void CTest::createTestGroupAddStandardShapes(ZS::Test::CTestStepGroup* i_pTestSt
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Lines",
         /* pTSGrpParent */ pGrpGroups);
 
+    // Crosses
+    //--------------
+
+#if TEST_STANDARDSHAPES_GROUPS_LINES_CROSSES == 1
+    ZS::Test::CTestStepGroup* pGrpGroupsLinesCrosses = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Lines",
+        /* pTSGrpParent */ pGrpGroupsLines);
+
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
         /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpGroupsLines,
+        /* pGrpParent      */ pGrpGroupsLinesCrosses,
         /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
     pTestStep->setExpectedValue("");
 
-#if TEST_STANDARDSHAPES_GROUPS_LINES_CROSSES == 1
     initInstCounts();
     initObjectCoors();
 
-    createTestGroupAddStandardShapesGroupLines(pGrpGroupsLines);
-    createTestStepSaveLoadFile(pGrpGroupsLines);
+    createTestGroupAddStandardShapesGroupLinesCrosses(pGrpGroupsLinesCrosses);
+    createTestStepSaveLoadFile(pGrpGroupsLinesCrosses);
 #endif
 
     // SmallPlusSign
@@ -467,7 +475,7 @@ void CTest::createTestGroupAddStandardShapes(ZS::Test::CTestStepGroup* i_pTestSt
     ZS::Test::CTestStepGroup* pGrpGroupsSmallPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameSmallPlusSign,
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -497,7 +505,7 @@ void CTest::createTestGroupAddStandardShapes(ZS::Test::CTestStepGroup* i_pTestSt
     ZS::Test::CTestStepGroup* pGrpGroupsBigPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameBigPlusSign,
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -527,7 +535,7 @@ void CTest::createTestGroupAddStandardShapes(ZS::Test::CTestStepGroup* i_pTestSt
     ZS::Test::CTestStepGroup* pGrpGroupsPlusSigns = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " PlusSigns",
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -557,7 +565,7 @@ void CTest::createTestGroupAddStandardShapes(ZS::Test::CTestStepGroup* i_pTestSt
     ZS::Test::CTestStepGroup* pGrpGroupsCheckmark = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameCheckmark,
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -588,7 +596,7 @@ void CTest::createTestGroupAddStandardShapes(ZS::Test::CTestStepGroup* i_pTestSt
     ZS::Test::CTestStepGroup* pGrpGroupsRectangles = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Rectangles",
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines );
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -18829,7 +18837,7 @@ void CTest::createTestGroupAddStandardShapesConnectionPointsAnchoredToGroupsModi
 }
 
 //------------------------------------------------------------------------------
-void CTest::createTestGroupAddStandardShapesGroupLines(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
+void CTest::createTestGroupAddStandardShapesGroupLinesCrosses(ZS::Test::CTestStepGroup* i_pTestStepGroupParent)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -18839,7 +18847,7 @@ void CTest::createTestGroupAddStandardShapesGroupLines(ZS::Test::CTestStepGroup*
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjDrawTestSteps,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "createTestGroupAddStandardShapesGroupLines",
+        /* strMethod    */ "createTestGroupAddStandardShapesGroupLinesCrosses",
         /* strAddInfo   */ strMthInArgs);
 
     CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();

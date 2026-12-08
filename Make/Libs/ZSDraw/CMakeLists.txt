@@ -112,53 +112,86 @@ list(APPEND _HeadersWidgetsGraphObjFormat
     ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjsTextStyle.h
 )
 
+list(APPEND _HeadersWidgetsGraphObjsCommon
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjFillStylePropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjGridStylePropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjLabelsModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjLabelsPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjLineStylePropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjPaintOptionsModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjPaintOptionsPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjsPropertiesWdgtStack.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjStackingOrderPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjTextStylePropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsConnectionsConnectionLine
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLineGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLineGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLineGeometryTableView.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLinePropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLinePropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsConnectionsConnectionPoint
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointPropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointPropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsConnections
+    ${_HeadersWidgetsGraphObjsConnectionsConnectionLine}
+    ${_HeadersWidgetsGraphObjsConnectionsConnectionPoint}
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapesEllipse
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipseGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipseGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipsePropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipsePropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapesGroup
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupPropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupPropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapesLine
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLineGeometryEditPropertyDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLineGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLineGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLinePropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLinePropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapesPolygon
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonGeometryTableView.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonPropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonPropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapesRect
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectPropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectPropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapesText
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextGeometryModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextGeometryPropertiesWdgt.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextPropertiesDlg.h
+    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextPropertiesWdgt.h
+)
+list(APPEND _HeadersWidgetsGraphObjsStandardShapes
+    ${_HeadersWidgetsGraphObjsStandardShapesEllipse}
+    ${_HeadersWidgetsGraphObjsStandardShapesGroup}
+    ${_HeadersWidgetsGraphObjsStandardShapesLine}
+    ${_HeadersWidgetsGraphObjsStandardShapesPolygon}
+    ${_HeadersWidgetsGraphObjsStandardShapesRect}
+    ${_HeadersWidgetsGraphObjsStandardShapesText}
+)
 list(APPEND _HeadersWidgetsGraphObjs
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLineGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLineGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLineGeometryTableView.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLinePropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLinePropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointPropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipseGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipseGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipsePropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipsePropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjFillStylePropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGridStylePropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupPropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLabelsModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLabelsPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryEditPropertyDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineStylePropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLinePropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLinePropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPaintOptionsModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPaintOptionsPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonGeometryTableView.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonPropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectPropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjsPropertiesWdgtStack.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjStackingOrderPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextGeometryModel.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextGeometryPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextPropertiesDlg.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextPropertiesWdgt.h
-    ${_HeadersPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextStylePropertiesWdgt.h
+    ${_HeadersWidgetsGraphObjsCommon}
+    ${_HeadersWidgetsGraphObjsConnections}
+    ${_HeadersWidgetsGraphObjsStandardShapes}
 )
 
 list(APPEND _HeadersWidgetsObjFactories
@@ -265,53 +298,86 @@ list(APPEND _SourcesWidgetsGraphObjFormat
     ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjFormat/ZSDrawWdgtFormatGraphObjsTextStyle.cpp
 )
 
+list(APPEND _SourcesWidgetsGraphObjsCommon
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjFillStylePropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjGridStylePropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjLabelsModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjLabelsPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjLineStylePropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjPaintOptionsModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjPaintOptionsPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjsPropertiesWdgtStack.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjStackingOrderPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Common/ZSDrawGraphObjTextStylePropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsConnectionsConnectionLine
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLineGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLineGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLineGeometryTableView.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLinePropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionLine/ZSDrawGraphObjConnectionLinePropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsConnectionsConnectionPoint
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointPropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/Connections/ConnectionPoint/ZSDrawGraphObjConnectionPointPropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsConnections
+    ${_SourcesWidgetsGraphObjsConnectionsConnectionLine}
+    ${_SourcesWidgetsGraphObjsConnectionsConnectionPoint}
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapesEllipse
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipseGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipseGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipsePropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Ellipse/ZSDrawGraphObjEllipsePropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapesGroup
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupPropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Group/ZSDrawGraphObjGroupPropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapesLine
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLineGeometryEditPropertyDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLineGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLineGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLinePropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Line/ZSDrawGraphObjLinePropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapesPolygon
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonGeometryTableView.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonPropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonPropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapesRect
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectPropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Rect/ZSDrawGraphObjRectPropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapesText
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextGeometryModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextGeometryPropertiesWdgt.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextPropertiesDlg.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/StandardShapes/Text/ZSDrawGraphObjTextPropertiesWdgt.cpp
+)
+list(APPEND _SourcesWidgetsGraphObjsStandardShapes
+    ${_SourcesWidgetsGraphObjsStandardShapesEllipse}
+    ${_SourcesWidgetsGraphObjsStandardShapesGroup}
+    ${_SourcesWidgetsGraphObjsStandardShapesLine}
+    ${_SourcesWidgetsGraphObjsStandardShapesPolygon}
+    ${_SourcesWidgetsGraphObjsStandardShapesRect}
+    ${_SourcesWidgetsGraphObjsStandardShapesText}
+)
 list(APPEND _SourcesWidgetsGraphObjs
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLineGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLineGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLineGeometryTableView.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLinePropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionLinePropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointPropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipseGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipseGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipsePropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjEllipsePropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjFillStylePropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGridStylePropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupPropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjGroupPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLabelsModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLabelsPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryEditPropertyDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLineStylePropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLinePropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjLinePropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPaintOptionsModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPaintOptionsPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonGeometryTableView.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonPropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPolygonPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectPropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjRectPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjsPropertiesWdgtStack.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjStackingOrderPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextGeometryModel.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextGeometryPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextPropertiesDlg.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextPropertiesWdgt.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/Widgets/GraphObjs/ZSDrawGraphObjTextStylePropertiesWdgt.cpp
+    ${_SourcesWidgetsGraphObjsCommon}
+    ${_SourcesWidgetsGraphObjsConnections}
+    ${_SourcesWidgetsGraphObjsStandardShapes}
 )
 
 list(APPEND _SourcesWidgetsObjFactories
@@ -404,7 +470,15 @@ source_group("Header Files/Drawing/ObjFactories" FILES ${_HeadersDrawingObjFacto
 source_group("Header Files/Drawing" FILES ${_HeadersDrawing})
 source_group("Header Files/Widgets/Drawing" FILES ${_HeadersWidgetsDrawing})
 source_group("Header Files/Widgets/GraphObjFormat" FILES ${_HeadersWidgetsGraphObjFormat})
-source_group("Header Files/Widgets/GraphObjs" FILES ${_HeadersWidgetsGraphObjs})
+source_group("Header Files/Widgets/GraphObjs/Common" FILES ${_HeadersWidgetsGraphObjsCommon})
+source_group("Header Files/Widgets/GraphObjs/Connections/ConnectionLine" FILES ${_HeadersWidgetsGraphObjsConnectionsConnectionLine})
+source_group("Header Files/Widgets/GraphObjs/Connections/ConnectionPoint" FILES ${_HeadersWidgetsGraphObjsConnectionsConnectionPoint})
+source_group("Header Files/Widgets/GraphObjs/StandardShapes/Ellipse" FILES ${_HeadersWidgetsGraphObjsStandardShapesEllipse})
+source_group("Header Files/Widgets/GraphObjs/StandardShapes/Group" FILES ${_HeadersWidgetsGraphObjsStandardShapesGroup})
+source_group("Header Files/Widgets/GraphObjs/StandardShapes/Line" FILES ${_HeadersWidgetsGraphObjsStandardShapesLine})
+source_group("Header Files/Widgets/GraphObjs/StandardShapes/Polygon" FILES ${_HeadersWidgetsGraphObjsStandardShapesPolygon})
+source_group("Header Files/Widgets/GraphObjs/StandardShapes/Rect" FILES ${_HeadersWidgetsGraphObjsStandardShapesRect})
+source_group("Header Files/Widgets/GraphObjs/StandardShapes/Text" FILES ${_HeadersWidgetsGraphObjsStandardShapesText})
 source_group("Header Files/Widgets/ObjFactories" FILES ${_HeadersWidgetsObjFactories})
 source_group("Header Files/Widgets/TreeView" FILES ${_HeadersWidgetsTreeView})
 source_group("Source Files/Common" FILES ${_SourcesCommon})
@@ -413,7 +487,15 @@ source_group("Source Files/Drawing/ObjFactories" FILES ${_SourcesDrawingObjFacto
 source_group("Source Files/Drawing" FILES ${_SourcesDrawing})
 source_group("Source Files/Widgets/Drawing" FILES ${_SourcesWidgetsDrawing})
 source_group("Source Files/Widgets/GraphObjFormat" FILES ${_SourcesWidgetsGraphObjFormat})
-source_group("Source Files/Widgets/GraphObjs" FILES ${_SourcesWidgetsGraphObjs})
+source_group("Source Files/Widgets/GraphObjs/Common" FILES ${_SourcesWidgetsGraphObjsCommon})
+source_group("Source Files/Widgets/GraphObjs/Connections/ConnectionLine" FILES ${_SourcesWidgetsGraphObjsConnectionsConnectionLine})
+source_group("Source Files/Widgets/GraphObjs/Connections/ConnectionPoint" FILES ${_SourcesWidgetsGraphObjsConnectionsConnectionPoint})
+source_group("Source Files/Widgets/GraphObjs/StandardShapes/Ellipse" FILES ${_SourcesWidgetsGraphObjsStandardShapesEllipse})
+source_group("Source Files/Widgets/GraphObjs/StandardShapes/Group" FILES ${_SourcesWidgetsGraphObjsStandardShapesGroup})
+source_group("Source Files/Widgets/GraphObjs/StandardShapes/Line" FILES ${_SourcesWidgetsGraphObjsStandardShapesLine})
+source_group("Source Files/Widgets/GraphObjs/StandardShapes/Polygon" FILES ${_SourcesWidgetsGraphObjsStandardShapesPolygon})
+source_group("Source Files/Widgets/GraphObjs/StandardShapes/Rect" FILES ${_SourcesWidgetsGraphObjsStandardShapesRect})
+source_group("Source Files/Widgets/GraphObjs/StandardShapes/Text" FILES ${_SourcesWidgetsGraphObjsStandardShapesText})
 source_group("Source Files/Widgets/ObjFactories" FILES ${_SourcesWidgetsObjFactories})
 source_group("Source Files/Widgets/TreeView" FILES ${_SourcesWidgetsTreeView})
 source_group("Resource Files" FILES ${_Resources})

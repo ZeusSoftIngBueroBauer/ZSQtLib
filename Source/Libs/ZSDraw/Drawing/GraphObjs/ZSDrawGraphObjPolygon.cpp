@@ -30,7 +30,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
-#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPolygonPropertiesDlg.h"
+#include "ZSDraw/Widgets/GraphObjs/StandardShapes/Polygon/ZSDrawGraphObjPolygonPropertiesDlg.h"
 #include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
 #include "ZSSys/ZSSysAux.h"

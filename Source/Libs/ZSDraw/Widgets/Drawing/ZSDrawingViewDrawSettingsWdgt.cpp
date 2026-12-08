@@ -25,9 +25,9 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSDraw/Widgets/Drawing/ZSDrawingViewDrawSettingsWdgt.h"
-#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjFillStylePropertiesWdgt.h"
-#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjLineStylePropertiesWdgt.h"
-#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjTextStylePropertiesWdgt.h"
+#include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjFillStylePropertiesWdgt.h"
+#include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjLineStylePropertiesWdgt.h"
+#include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjTextStylePropertiesWdgt.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
@@ -176,7 +176,7 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-bool CWdgtDrawingViewDrawSettings::setKeyInTree(const QString& i_strKeyInTree)
+void CWdgtDrawingViewDrawSettings::setGraphObj(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -186,22 +186,14 @@ bool CWdgtDrawingViewDrawSettings::setKeyInTree(const QString& i_strKeyInTree)
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setKeyInTree",
+        /* strMethod    */ "setGraphObj",
         /* strAddInfo   */ strMthInArgs );
 
-    bool bObjectChanged = false;
-
     if (m_strKeyInTree != i_strKeyInTree) {
-        bObjectChanged = true;
-        m_pWdgtLineStyle->setKeyInTree(i_strKeyInTree);
-        m_pWdgtFillStyle->setKeyInTree(i_strKeyInTree);
-        m_pWdgtTextStyle->setKeyInTree(i_strKeyInTree);
+        m_pWdgtLineStyle->setGraphObj(i_strKeyInTree);
+        m_pWdgtFillStyle->setGraphObj(i_strKeyInTree);
+        m_pWdgtTextStyle->setGraphObj(i_strKeyInTree);
     }
-
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bObjectChanged);
-    }
-    return bObjectChanged;
 }
 
 /*==============================================================================

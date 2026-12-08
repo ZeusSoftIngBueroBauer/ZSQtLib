@@ -410,6 +410,32 @@ class CGraphObjSelectionPoint;
                           | points at the bounding rectangle.
     ModifyingPolygonPoints| The item is highlighted and indicates selection
                           | points a the polygon points.
+
+    Sorting using the Stacking Order
+    ================================
+
+    All items are drawn in a defined, stable order, and this same order decides
+    which items will receive mouse input first when you click on the scene.
+    Normally you don't have to worry about sorting, as the items follow a "natural order",
+    following the logical structure of the scene.
+
+    An item's children are stacked on top of the parent, and sibling items are stacked by
+    insertion order (i.e., in the same order that they were either added to the scene,
+    or added to the same parent). If you add item A, and then B, then B will be on top of A.
+    If you then add C, the items' stacking order will be A, then B, then C.
+
+    The drawing scenes implementation ensures that the order the items are added to the
+    grahics scene is the same as the graphic objects are added to the index tree of
+    the drawing scene. This way the property "indexInParentBranch" defines the stacking
+    order of the items.
+
+    If the list of graphics items should be reordered (e.g. in order to put one item
+    below or above another or to move one item to the bottom or top of the stacking order),
+    the graphics object is moved within its parent in the index tree of the graphic objects.
+    Also the graphics item method "stackBefore" is applied to follow this order.
+
+    For this, the method "setIndexInParentBranch" is reimplmented by class
+    CGraphObj emitting the signal "indexInParentBranchChanged".
 */
 class ZSDRAWDLL_API CGraphObj : public QObject, public ZS::System::CIdxTreeEntry
 //******************************************************************************
@@ -466,6 +492,13 @@ signals:
     void aboutToBeDestroyed(CGraphObj* i_pGraphObj);
     /*!< This signal is emitted if the name of the graphic object has been changed. */
     void nameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
+    /*!< This signal is emitted if the unique key of the object has been changed.
+         If this signal is emitted the entry already has been moved or renamed.
+         For this the unique key and the index of the entry in tree valid before removing the entry from
+         the index tree are provided as arguments with the signal. */
+    void keyInTreeChanged(CGraphObj* i_pGraphObj, const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
+    /*!< This signal is emitted if the index of the graphic object within its parent has been changed. */
+    void indexInParentBranchChanged(CGraphObj* i_pGraphObj, int i_idxNew, int i_idxOld);
     /*!< This signal is emitted if the type of the graphic object has been changed. */
     void typeChanged(CGraphObj* i_pGraphObj, EGraphObjType i_graphObjType);
     /*!< This signal is emitted if the edit mode of the object has been changed providing
@@ -551,8 +584,9 @@ public: // overridables
     virtual QString pathNameOfLinkedObject() const;
     virtual void rename(const QString& i_strNameNew);
 public: // overridables of base class CIdxTreeEntry
-    virtual void setName(const QString& i_strName) override;
-    virtual void setKeyInTree(const QString& i_strKey) override;
+    void setName(const QString& i_strName) override;
+    void setKeyInTree(const QString& i_strKey) override;
+    void setIndexInParentBranch(int i_idx) override;
 public: // instance methods
     QString factoryGroupName() const;
 public: // overridables
@@ -839,6 +873,8 @@ protected: // overridable auxiliary instance methods (method tracing)
 protected: // auxiliary instance methods (method tracing)
     void emit_aboutToBeDestroyed();
     void emit_nameChanged(const QString& i_strNameNew, const QString& i_strNameOld);
+    void emit_keyInTreeChanged(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
+    void emit_indexInParentBranchChanged(int i_idxNew, int i_idxOld);
     void emit_typeChanged(EGraphObjType i_graphObjType);
     void emit_editModeChanged(const CEnumEditMode& i_eModeCurr, const CEnumEditMode& i_eModePrev);
     void emit_selectedChanged(bool i_bIsSelected);

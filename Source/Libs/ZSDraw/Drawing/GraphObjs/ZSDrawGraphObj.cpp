@@ -849,6 +849,7 @@ void CGraphObj::setKeyInTree( const QString& i_strKey )
 
     if (m_strKeyInTree != i_strKey)
     {
+        QString strKeyInTreeOld = m_strKeyInTree;
         CIdxTreeEntry::setKeyInTree(i_strKey);
         if (m_hshTextLabelDscrs.contains(c_strLabelName)) {
             m_hshTextLabelDscrs[c_strLabelName].m_strText = name();
@@ -857,8 +858,42 @@ void CGraphObj::setKeyInTree( const QString& i_strKey )
         if (pGraphObjLabel != nullptr) {
             pGraphObjLabel->setText(name());
         }
+        emit_keyInTreeChanged(m_strKeyInTree, strKeyInTreeOld);
         //updateEditInfo();
         //updateToolTip();
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! Sets the key of the entry in the index tree.
+
+    This method is for internal use only and is implicitely called by the
+    index tree if the name or the parent of an entry is changed.
+
+    If the name or the parent of the object is changed the name and path indicated
+    in visible labels must be updated.
+
+    @param i_strKey [in] New key of the tree entry.
+*/
+void CGraphObj::setIndexInParentBranch(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::setIndexInParentBranch",
+        /* strAddInfo   */ strMthInArgs);
+
+    if (m_idxInParentBranch != i_idx)
+    {
+        int idxOld = m_idxInParentBranch;
+        CIdxTreeEntry::setIndexInParentBranch(i_idx);
+        emit_indexInParentBranchChanged(m_idxInParentBranch, idxOld);
     }
 }
 
@@ -9166,6 +9201,40 @@ void CGraphObj::emit_nameChanged(const QString& i_strNameNew, const QString& i_s
         /* strMethod    */ "CGraphObj::emit_nameChanged",
         /* strAddInfo   */ strMthInArgs );
     emit nameChanged(this, i_strNameNew, i_strNameOld);
+}
+
+//------------------------------------------------------------------------------
+void CGraphObj::emit_keyInTreeChanged(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Key {New: " + i_strKeyInTreeNew + ", Old: " + i_strKeyInTreeOld + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::emit_keyInTreeChanged",
+        /* strAddInfo   */ strMthInArgs);
+    emit keyInTreeChanged(this, i_strKeyInTreeNew, i_strKeyInTreeOld);
+}
+
+//------------------------------------------------------------------------------
+void CGraphObj::emit_indexInParentBranchChanged(int i_idxNew, int i_idxOld)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx {New: " + QString::number(i_idxNew) + ", Old: " + QString::number(i_idxOld) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::emit_indexInParentBranchChanged",
+        /* strAddInfo   */ strMthInArgs);
+    emit indexInParentBranchChanged(this, i_idxNew, i_idxOld);
 }
 
 //------------------------------------------------------------------------------

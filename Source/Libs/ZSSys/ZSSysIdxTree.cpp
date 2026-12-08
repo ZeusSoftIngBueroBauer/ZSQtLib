@@ -3055,24 +3055,16 @@ void CIdxTree::move(
         /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strSourcePath);
     }
-
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strTargetPath);
     }
-
     return move(pTreeEntry, pTargetBranch, i_idxInTargetBranch);
-
-} // move
+}
 
 //------------------------------------------------------------------------------
 /*! Moves the given branch to the given target branch by inserting the entry as a
@@ -3124,17 +3116,12 @@ void CIdxTree::move(
         /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strTargetPath);
     }
-
     return move(i_pTreeEntry, pTargetBranch, i_idxInTargetBranch);
-
-} // move
+}
 
 //------------------------------------------------------------------------------
 /*! Moves the given tree entry to the given target branch by inserting the entry as a
@@ -3185,47 +3172,30 @@ void CIdxTree::move(
         /* strMethod          */ "move",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-
+    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
-
-    CMutexLocker mtxLocker(m_pMtx);
-
     QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
-
     emit_treeEntryAboutToBeMoved(strKeyInTreePrev, pTargetBranch->keyInTree());
-
     CIdxTreeEntry* pParentBranch = i_pTreeEntry->parentBranch();
-
     pParentBranch->removeChild(i_pTreeEntry);
-
     int idxInParentBranch = -1;
-
-    if( i_idxInTargetBranch >= 0 )
-    {
+    if (i_idxInTargetBranch >= 0) {
         idxInParentBranch = pTargetBranch->insertChild(i_idxInTargetBranch, i_pTreeEntry);
     }
-    else
-    {
+    else {
         idxInParentBranch = pTargetBranch->addChild(i_pTreeEntry);
     }
-
-    if( idxInParentBranch >= 0 )
-    {
+    if (idxInParentBranch >= 0) {
         updateKeyInTree(i_pTreeEntry);
     }
-
     emit_treeEntryMoved(i_pTreeEntry->keyInTree(), strKeyInTreePrev, pTargetBranch->keyInTree());
-
-} // move
+}
 
 /*==============================================================================
 public: // instance methods

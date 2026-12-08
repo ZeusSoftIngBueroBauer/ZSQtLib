@@ -27,7 +27,7 @@ may result in using the software modules.
 #ifndef ZSDraw_DrawingViewDrawSettingsWdgt_h
 #define ZSDraw_DrawingViewDrawSettingsWdgt_h
 
-#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
+#include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
 namespace ZS
 {
@@ -58,11 +58,11 @@ public: // ctors and dtor
         CDrawingScene* i_pDrawingScene,
         const QString& i_strObjName,
         QWidget* i_pWdgtParent = nullptr);
-    virtual ~CWdgtDrawingViewDrawSettings();
+    ~CWdgtDrawingViewDrawSettings() override;
 public: // instance methods
     void expand(EWidget i_widget, bool i_bExpand);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
-    virtual bool setKeyInTree(const QString& i_strKeyInTree) override;
+    void setGraphObj(const QString& i_strKeyInTree) override;
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     bool hasErrors() const override;
     bool hasChanges() const override;

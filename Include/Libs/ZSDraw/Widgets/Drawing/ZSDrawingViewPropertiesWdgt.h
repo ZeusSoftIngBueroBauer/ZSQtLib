@@ -27,7 +27,7 @@ may result in using the software modules.
 #ifndef ZSDraw_DrawingViewPropertiesWdgt_h
 #define ZSDraw_DrawingViewPropertiesWdgt_h
 
-#include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPropertiesAbstractWdgt.h"
+#include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 #include "ZSDraw/Common/ZSDrawGridSettings.h"
 
 namespace ZS
@@ -127,7 +127,7 @@ protected: // instance methods
     void updateGridLabelsTextEffectUnderlineButton();
     void updateGridLabelsTextEffectStrikeoutButton();
 protected: // instance methods (method tracing)
-    void traceValues(ZS::System::CMethodTracer& i_mthTracer, ZS::System::EMethodDir i_methodDir);
+    void traceValues(ZS::System::CMethodTracer& i_mthTracer, ZS::System::EMethodDir i_mthDir, const QString& i_strFilter = "Common") const override;
 protected: // instance members
     CDrawingView* m_pDrawingView;
     /*!< Caching values. */

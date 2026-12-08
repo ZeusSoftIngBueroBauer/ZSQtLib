@@ -304,7 +304,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
 #endif
 
     createTestStepSaveLoadFile(pGrpPolygons);
-#endif
+#endif // TEST_STANDARDSHAPES_POLYGONS
 
     // Groups
     //=======
@@ -325,19 +325,28 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Lines",
         /* pTSGrpParent */ pGrpGroups);
 
+    // Crosses
+    //--------------
+
+#if TEST_STANDARDSHAPES_GROUPS_LINES_CROSSES == 1
+    ZS::Test::CTestStepGroup* pGrpGroupsLinesCrosses = new ZS::Test::CTestStepGroup(
+        /* pTest        */ this,
+        /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " Lines",
+        /* pTSGrpParent */ pGrpGroupsLines);
+
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
         /* strName         */ "Step " + QString::number(ZS::Test::CTestStep::testStepCount()) + " Clear Drawing",
         /* strOperation    */ "DrawingScene.clear",
-        /* pGrpParent      */ pGrpGroupsLines,
+        /* pGrpParent      */ pGrpGroupsLinesCrosses,
         /* szDoTestStepFct */ SLOT(doTestStepClearDrawingScene(ZS::Test::CTestStep*)));
     pTestStep->setExpectedValue("");
 
     initInstCounts();
     initObjectCoors();
 
-    createTestGroupDrawStandardShapesGroupLines(pGrpGroupsLines);
-    createTestStepSaveLoadFile(pGrpGroupsLines);
+    createTestGroupDrawStandardShapesGroupLines(pGrpGroupsLinesCrosses);
+    createTestStepSaveLoadFile(pGrpGroupsLinesCrosses);
 #endif
 
     // SmallPlusSign
@@ -347,7 +356,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     ZS::Test::CTestStepGroup* pGrpGroupsSmallPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameSmallPlusSign,
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines );
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -377,7 +386,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     ZS::Test::CTestStepGroup* pGrpGroupsBigPlusSign = new ZS::Test::CTestStepGroup(
         /* pTest        */ this,
         /* strName      */ "Group " + QString::number(ZS::Test::CTestStepGroup::testGroupCount()) + " "  + c_strGraphObjNameBigPlusSign,
-        /* pTSGrpParent */ pGrpGroups );
+        /* pTSGrpParent */ pGrpGroupsLines);
 
     pTestStep = new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -399,6 +408,7 @@ void CTest::createTestGroupDrawStandardShapes(ZS::Test::CTestStepGroup* i_pTestS
     createTestGroupDrawStandardShapesGroupLinesBigPlusSignModifications(pGrpGroupsBigPlusSign);
     createTestStepSaveLoadFile(pGrpGroupsBigPlusSign, 1);
 #endif
+#endif // TEST_STANDARDSHAPES_GROUPS_LINES == 1
 #endif // TEST_STANDARDSHAPES_GROUPS
 }
 

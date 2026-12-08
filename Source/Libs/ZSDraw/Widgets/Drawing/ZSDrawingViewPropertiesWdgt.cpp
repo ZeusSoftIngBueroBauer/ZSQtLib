@@ -192,7 +192,7 @@ CWdgtDrawingViewProperties::CWdgtDrawingViewProperties(
         /* strAddInfo   */ strMthInArgs );
 
     // We need to fill the edit controls if the graphical object emits the geometryOnSceneChanged signal.
-    // The flag is checked if "setKeyInTree" is called.
+    // The flag is checked if "setGraphObj" is called.
     m_bContentUpdateOnGeometryChanged = true;
 
     QObject::connect(
@@ -2611,7 +2611,8 @@ protected: // instance methods (method tracing)
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtDrawingViewProperties::traceValues(CMethodTracer& mthTracer, EMethodDir i_methodDir)
+void CWdgtDrawingViewProperties::traceValues(
+    CMethodTracer& i_mthTracer, EMethodDir i_methodDir, const QString& i_strFilter) const
 //------------------------------------------------------------------------------
 {
     QString strMthLog = QString(i_methodDir == EMethodDir::Enter ? "-+ " : "+- ")
@@ -2626,5 +2627,5 @@ void CWdgtDrawingViewProperties::traceValues(CMethodTracer& mthTracer, EMethodDi
             + " * " + QString::number(m_pEdtImageSizeHeight_px->value()) + " px)"
         + ", ButtonsEnabled (Apply: " + bool2Str(m_pBtnApply->isEnabled())
             + ", Reset: " + bool2Str(m_pBtnReset->isEnabled()) + ")";
-    mthTracer.trace(strMthLog);
+    i_mthTracer.trace(strMthLog);
 }

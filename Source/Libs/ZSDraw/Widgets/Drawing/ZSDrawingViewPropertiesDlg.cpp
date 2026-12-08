@@ -141,7 +141,7 @@ CDlgDrawingViewProperties::CDlgDrawingViewProperties(
     CDrawingScene* pDrawingScene = m_pDrawingView->drawingScene();
 
     m_pWdgtDrawingViewProperties = new CWdgtDrawingViewProperties(m_pDrawingView, "DialogPageSetup", false);
-    m_pWdgtDrawingViewProperties->setKeyInTree(pDrawingScene->getGraphObjsIdxTree()->root()->keyInTree());
+    m_pWdgtDrawingViewProperties->setGraphObj(pDrawingScene->getGraphObjsIdxTree()->root()->keyInTree());
     m_pLyt->addWidget(m_pWdgtDrawingViewProperties);
     QObject::connect(
         m_pWdgtDrawingViewProperties, &CWdgtDrawingViewProperties::contentChanged,

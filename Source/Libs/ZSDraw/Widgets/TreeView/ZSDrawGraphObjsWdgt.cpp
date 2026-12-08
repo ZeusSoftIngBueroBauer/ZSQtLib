@@ -276,10 +276,10 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
         CModelIdxTreeEntry* pModelTreeEntryPrev = static_cast<CModelIdxTreeEntry*>(i_modelIdxPrev.internalPointer());
         bool bObjectChanged = false;
         if (pModelTreeEntryCurr != nullptr) {
-            bObjectChanged = m_pWdgtStackGraphObjsProperties->setKeyInTree(pModelTreeEntryCurr->keyInTree());
+            bObjectChanged = m_pWdgtStackGraphObjsProperties->setGraphObj(pModelTreeEntryCurr->keyInTree());
         }
         else {
-            bObjectChanged = m_pWdgtStackGraphObjsProperties->setKeyInTree("");
+            bObjectChanged = m_pWdgtStackGraphObjsProperties->setGraphObj("");
         }
         if (!bObjectChanged) {
             // Bug in Qt or just impossible to change the current index recursively while
