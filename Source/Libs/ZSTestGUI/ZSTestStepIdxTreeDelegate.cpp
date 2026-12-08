@@ -24,14 +24,14 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-#include <QtGui/qpainter.h>
-
 #include "ZSTestGUI/ZSTestStepIdxTreeDelegate.h"
 #include "ZSTestGUI/ZSTestStepIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSTest/ZSTestStep.h"
 #include "ZSTest/ZSTestStepGroup.h"
+
+#include <QtCore/qglobal.h>
+#include <QtGui/qpainter.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -84,36 +84,28 @@ bool CDelegateIdxTreeTestSteps::isCheckBoxBreakpointHit(
     {
         bIsHit = true;
     }
-
     // If the check box is smaller than the visual rect ..
-    else
-    {
+    else {
         QRect rectCheckBox = m_rectChkBoxBreakpoint;
-
         rectCheckBox.moveLeft(i_rectVisual.left());
         rectCheckBox.moveTop(i_rectVisual.top());
-
-        if( i_rectVisual.width() > m_rectChkBoxBreakpoint.width() )
-        {
+        if (i_rectVisual.width() > m_rectChkBoxBreakpoint.width()) {
             rectCheckBox.moveLeft(i_rectVisual.left()+(i_rectVisual.width()-m_rectChkBoxBreakpoint.width())/2);
         }
-        if( i_rectVisual.height() > m_rectChkBoxBreakpoint.height() )
-        {
+        if (i_rectVisual.height() > m_rectChkBoxBreakpoint.height()) {
             rectCheckBox.moveTop(i_rectVisual.top()+(i_rectVisual.height()-m_rectChkBoxBreakpoint.height())/2);
         }
-        if( rectCheckBox.contains(i_ptPos) )
-        {
+        if (rectCheckBox.contains(i_ptPos)) {
             bIsHit = true;
         }
     }
     return bIsHit;
-
-} // isCheckBoxBreakpointHit
+}
 
 //------------------------------------------------------------------------------
 bool CDelegateIdxTreeTestSteps::isCheckBoxEnabledHit(
-    const QRect&       i_rectVisual,
-    const QPoint&      i_ptPos,
+    const QRect& i_rectVisual,
+    const QPoint& i_ptPos,
     const QModelIndex& /*i_modelIdx*/ )
 //------------------------------------------------------------------------------
 {
@@ -125,31 +117,23 @@ bool CDelegateIdxTreeTestSteps::isCheckBoxEnabledHit(
     {
         bIsHit = true;
     }
-
     // If the check box is smaller than the visual rect ..
-    else
-    {
+    else {
         QRect rectCheckBox = m_rectChkBoxEnabled;
-
         rectCheckBox.moveLeft(i_rectVisual.left());
         rectCheckBox.moveTop(i_rectVisual.top());
-
-        if( i_rectVisual.width() > m_rectChkBoxEnabled.width() )
-        {
+        if (i_rectVisual.width() > m_rectChkBoxEnabled.width()) {
             rectCheckBox.moveLeft(i_rectVisual.left()+(i_rectVisual.width()-m_rectChkBoxEnabled.width())/2);
         }
-        if( i_rectVisual.height() > m_rectChkBoxEnabled.height() )
-        {
+        if (i_rectVisual.height() > m_rectChkBoxEnabled.height()) {
             rectCheckBox.moveTop(i_rectVisual.top()+(i_rectVisual.height()-m_rectChkBoxEnabled.height())/2);
         }
-        if( rectCheckBox.contains(i_ptPos) )
-        {
+        if (rectCheckBox.contains(i_ptPos)) {
             bIsHit = true;
         }
     }
     return bIsHit;
-
-} // isCheckBoxEnabledHit
+}
 
 /*==============================================================================
 public: // overridables of base class QItemDelegate
@@ -157,43 +141,35 @@ public: // overridables of base class QItemDelegate
 
 //------------------------------------------------------------------------------
 void CDelegateIdxTreeTestSteps::paint(
-    QPainter*                   i_pPainter,
+    QPainter* i_pPainter,
     const QStyleOptionViewItem& i_styleOption,
-    const QModelIndex&          i_modelIdx ) const
+    const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     bool bPainted = false;
 
-    const CModelIdxTreeEntry* pCModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-    CModelIdxTreeEntry*       pModelTreeEntry = const_cast<CModelIdxTreeEntry*>(pCModelTreeEntry);
+    const CModelIdxTreeEntry* pCModelTreeEntry =
+        static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    CModelIdxTreeEntry* pModelTreeEntry =
+        const_cast<CModelIdxTreeEntry*>(pCModelTreeEntry);
 
     QStyleOptionViewItem styleOption = i_styleOption;
-
     CIdxTreeEntry* pIdxTreeEntry = nullptr;
-
-    if( pModelTreeEntry != nullptr )
-    {
+    if (pModelTreeEntry != nullptr) {
         pIdxTreeEntry = dynamic_cast<CIdxTreeEntry*>(pModelTreeEntry->getIdxTreeEntry());
     }
-
-    if( pIdxTreeEntry != nullptr )
-    {
+    if (pIdxTreeEntry != nullptr) {
         i_pPainter->save();
-
         CAbstractTestStepIdxTreeEntry* pTestStepEntry = nullptr;
-        CTestStep*                     pTestStep = nullptr;
-
-        if( !pIdxTreeEntry->isRoot() )
-        {
+        CTestStep* pTestStep = nullptr;
+        if (!pIdxTreeEntry->isRoot()) {
             pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
-
-            if( pTestStepEntry->isLeave() )
-            {
+            if (pTestStepEntry->isLeave()) {
                 pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
             }
         }
 
-        switch(i_modelIdx.column())
+        switch (i_modelIdx.column())
         {
             case CModeldxTreeTestSteps::EColumnName:
             {
@@ -222,102 +198,71 @@ void CDelegateIdxTreeTestSteps::paint(
                 //bPainted = true;
                 break;
             }
-
             case CModeldxTreeTestSteps::EColumnBreakpoint:
             {
-                if( pTestStep != nullptr )
-                {
+                if (pTestStep != nullptr) {
                     QRect rectCheckBox = m_rectChkBoxBreakpoint;
                     Qt::CheckState checkState = Qt::Unchecked;
-
                     rectCheckBox.moveLeft(styleOption.rect.left());
                     rectCheckBox.moveTop(styleOption.rect.top());
-
-                    if( pModelTreeEntry->isSelected() )
-                    {
+                    if (pModelTreeEntry->isSelected()) {
                         styleOption.state |= QStyle::State_Selected;
                     }
-                    if( styleOption.rect.width() > m_rectChkBoxBreakpoint.width() )
-                    {
+                    if (styleOption.rect.width() > m_rectChkBoxBreakpoint.width()) {
                         rectCheckBox.moveLeft(styleOption.rect.left() + (styleOption.rect.width() - m_rectChkBoxBreakpoint.width()) / 2);
                     }
-                    if( styleOption.rect.height() > m_rectChkBoxBreakpoint.height() )
-                    {
+                    if (styleOption.rect.height() > m_rectChkBoxBreakpoint.height()) {
                         rectCheckBox.moveTop(styleOption.rect.top() + (styleOption.rect.height() - m_rectChkBoxBreakpoint.height()) / 2);
                     }
-
-                    if( pTestStep->isBreakpointSet() )
-                    {
+                    if (pTestStep->isBreakpointSet()) {
                         checkState = Qt::Checked;
-
                         i_pPainter->setPen(Qt::red);
                         i_pPainter->setBrush(Qt::red);
                         i_pPainter->drawEllipse(rectCheckBox);
                     }
-                    else // if( !pTestStep->isBreakpointSet() )
-                    {
+                    else {
                         checkState = Qt::Unchecked;
-
                         QItemDelegate::drawBackground(i_pPainter, styleOption, i_modelIdx);
                         QItemDelegate::drawCheck(i_pPainter, styleOption, rectCheckBox, checkState);
                     }
-
-                    if( styleOption.state & QStyle::State_HasFocus )
-                    {
+                    if (styleOption.state & QStyle::State_HasFocus) {
                         QItemDelegate::drawFocus(i_pPainter, styleOption, styleOption.rect);
                     }
-
                     bPainted = true;
-
-                } // if( pTestStep != nullptr )
+                }
                 break;
-            } // case CModeldxTreeTestSteps::EColumnBreakpoint
-
+            }
             case CModeldxTreeTestSteps::EColumnEnabled:
             {
-                if( pTestStepEntry != nullptr )
-                {
-                    QRect          rectCheckBox = m_rectChkBoxEnabled;
+                if (pTestStepEntry != nullptr) {
+                    QRect rectCheckBox = m_rectChkBoxEnabled;
                     Qt::CheckState checkState = Qt::Unchecked;
-
                     rectCheckBox.moveLeft(styleOption.rect.left());
                     rectCheckBox.moveTop(styleOption.rect.top());
-
-                    if( pModelTreeEntry->isSelected() )
-                    {
+                    if (pModelTreeEntry->isSelected()) {
                         styleOption.state |= QStyle::State_Selected;
                     }
-                    if( styleOption.rect.width() > m_rectChkBoxEnabled.width() )
-                    {
+                    if (styleOption.rect.width() > m_rectChkBoxEnabled.width()) {
                         rectCheckBox.moveLeft(styleOption.rect.left() + (styleOption.rect.width() - m_rectChkBoxEnabled.width()) / 2);
                     }
-                    if( styleOption.rect.height() > m_rectChkBoxEnabled.height() )
-                    {
+                    if (styleOption.rect.height() > m_rectChkBoxEnabled.height()) {
                         rectCheckBox.moveTop(styleOption.rect.top() + (styleOption.rect.height() - m_rectChkBoxEnabled.height()) / 2);
                     }
-                    if( pTestStepEntry->getEnabled() == EEnabled::Yes )
-                    {
+                    if (pTestStepEntry->getEnabled() == EEnabled::Yes) {
                         checkState = Qt::Checked;
                     }
-                    else
-                    {
+                    else {
                         checkState = Qt::Unchecked;
                     }
-
                     QItemDelegate::drawBackground(i_pPainter, styleOption, i_modelIdx);
                     QItemDelegate::drawCheck(i_pPainter, styleOption, rectCheckBox, checkState);
-
-                    if( styleOption.state & QStyle::State_HasFocus )
-                    {
+                    if (styleOption.state & QStyle::State_HasFocus) {
                         QItemDelegate::drawFocus(i_pPainter, styleOption, styleOption.rect);
                     }
-
                     bPainted = true;
-
-                } // if( pTestStepIdxTreeEntry != nullptr )
+                }
                 break;
-            } // case CModeldxTreeTestSteps::EColumnEnabled
-
+            }
             case CModeldxTreeTestSteps::EColumnResult:
             case CModeldxTreeTestSteps::EColumnDuration:
             case CModeldxTreeTestSteps::EColumnOperation:
@@ -328,15 +273,10 @@ void CDelegateIdxTreeTestSteps::paint(
             {
                 break;
             }
-        } // switch(i_modelIdx.column())
-
+        }
         i_pPainter->restore();
-
-    } // if( pIdxTreeEntry != nullptr )
-
-    if( !bPainted )
-    {
+    }
+    if (!bPainted) {
         QItemDelegate::paint(i_pPainter, styleOption, i_modelIdx);
     }
-
-} // paint
+}

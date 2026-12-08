@@ -83,9 +83,9 @@ private: // copy ctor not allowed
 private: // assignment operator not allowed
     CModeldxTreeTestSteps& operator = ( const CModeldxTreeTestSteps& );
 protected: // instance members
-    CTest*     m_pTest;
-    CTestStep* m_pTestStepCurr;
-    bool       m_bShowExpectedAndResultValuesOnlyIfTestStepFailed;
+    CTest* m_pTest = nullptr;
+    CTestStep* m_pTestStepCurr = nullptr;
+    bool m_bShowExpectedAndResultValuesOnlyIfTestStepFailed = true;
 
 }; // class CModeldxTreeTestSteps
 

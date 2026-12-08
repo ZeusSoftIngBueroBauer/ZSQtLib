@@ -30,13 +30,10 @@ may result in using the software modules.
 #include "ZSSys/ZSSysApp.h"
 #include "ZSSys/ZSSysCommon.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qmainwindow.h>
-#else
 #include <QtWidgets/qmainwindow.h>
-#endif
 
 class QAction;
+class QComboBox;
 class QDockWidget;
 class QDoubleSpinBox;
 class QGraphicsItem;
@@ -56,6 +53,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
+class CComboBoxIconOnly;
 class CDlgErrLog;
 }
 
@@ -96,27 +94,6 @@ class CObjFactoryConnectionPoint;
 class CObjFactoryConnectionLine;
 class CObjFactoryGroup;
 class CWdgtGraphObjs;
-}
-
-namespace ZS::Draw::Plugins::QtWidgets
-{
-class CObjFactoryWdgtCheckBox;
-class CObjFactoryWdgtComboBox;
-class CObjFactoryWdgtGroupBox;
-class CObjFactoryWdgtLabel;
-class CObjFactoryWdgtLineEdit;
-class CObjFactoryWdgtPushButton;
-}
-
-namespace ZS::Draw::Plugins::Electricity
-{
-class CObjFactoryCapacitor;
-class CObjFactoryDiode;
-class CObjFactoryInductor;
-class CObjFactoryResistor;
-class CObjFactorySwitch;
-class CObjFactoryTransistor;
-class CObjFactoryVoltageSource;
 }
 
 namespace ZS::Apps::Products::Draw
@@ -236,6 +213,9 @@ public slots: // Menu - Edit - Rotate
 public slots: // Menu - Edit - Mirror
     void onActionEditMirrorVerticalTriggered(bool i_bChecked = false);
     void onActionEditMirrorHorizontalTriggered(bool i_bChecked = false);
+public slots: // Menu - Edit - MoveToFront/Back
+    void onActionEditMoveToFrontCurrentIndexChanged(int i_idx);
+    void onActionEditMoveToBackCurrentIndexChanged(int i_idx);
 public slots: // Menu - Draw - Connections
     void onActionDrawConnectionPointToggled(bool i_bChecked = false);
     void onActionDrawConnectionLineToggled(bool i_bChecked = false);
@@ -393,6 +373,12 @@ protected: // instance members
     QAction* m_pActEditMirrorVertical = nullptr;
     /*! Action to mirror the selected objects horizontally. */
     QAction* m_pActEditMirrorHorizontal = nullptr;
+    /*! Tool bar with the bring to front and back actions. */
+    QToolBar* m_pToolBarEditChangeStackingOrder = nullptr;
+    /*! Actions combined in a combobox to move the selected item one item to front or on top of all items. */
+    ZS::System::GUI::CComboBoxIconOnly* m_pCmbEditMoveToFront = nullptr;
+    /*! Actions combined in a combobox to move the selected item one item to back or behind all items. */
+    ZS::System::GUI::CComboBoxIconOnly* m_pCmbEditMoveToBack = nullptr;
     /*! Menu "View". */
     QMenu* m_pMenuView = nullptr;
     /*! Tool bar with the view (zoom) actions. */

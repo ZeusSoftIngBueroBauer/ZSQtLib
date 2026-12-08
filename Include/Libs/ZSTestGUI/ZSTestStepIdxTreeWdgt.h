@@ -27,16 +27,10 @@ may result in using the software modules.
 #ifndef ZSTestGUI_TestStepIdxTreeWdgt_h
 #define ZSTestGUI_TestStepIdxTreeWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSTestGUI/ZSTestGUIDllMain.h"
 #include "ZSTest/ZSTest.h"
+
+#include <QtWidgets/qwidget.h>
 
 class QGroupBox;
 class QLabel;
@@ -47,17 +41,17 @@ class QTreeView;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeEntry;
 }
-namespace Test
+
+namespace ZS::Test
 {
 class CTestStep;
+}
 
-namespace GUI
+namespace ZS::Test::GUI
 {
 class CModeldxTreeTestSteps;
 class CWdgtTestStep;
@@ -78,8 +72,8 @@ public: // type definitions and constants
     static QPixmap viewMode2Pixmap( EViewMode i_eVal, const QSize& i_sz = QSize(24,24));
 public: // ctors and dtor
     CWdgtIdxTreeTestSteps(
-        CTest*          i_pTest,
-        QWidget*        i_pWdgtParent = nullptr,
+        CTest* i_pTest,
+        QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags());
     virtual ~CWdgtIdxTreeTestSteps();
 public: // instance methods
@@ -110,37 +104,33 @@ protected slots:
 private: // auxiliary methods
     CTestStep* getSelectedTestStep() const;
 protected: // instance members
-    QString                m_strSettingsKey;
-    CTest*                 m_pTest;
-    EViewMode              m_viewMode;
-    QSize                  m_szBtns;
-    QVBoxLayout*           m_pLytMain;
-    QHBoxLayout*           m_pLytHeadLine;
-    QPushButton*           m_pBtnStart;
-    QPushButton*           m_pBtnStep;
-    QPushButton*           m_pBtnPause;
-    QPushButton*           m_pBtnStop;
-    QPushButton*           m_pBtnViewMode;
-    QPushButton*           m_pBtnTreeViewResizeRowsAndColumnsToContents;
-    QPushButton*           m_pBtnTreeViewExpandAll;
-    QPushButton*           m_pBtnTreeViewCollapseAll;
-    QLabel*                m_pLblTestStepIntervalInMs;
-    QLineEdit*             m_pEdtTestStepIntervalInMs;
-    QLabel*                m_pLblTestStepCurr;
-    QLineEdit*             m_pEdtTestStepCurr;
-    CModeldxTreeTestSteps* m_pTestStepsModel;
-    QSplitter*             m_pSplitter;
-    QTreeView*             m_pTreeViewTestSteps;
-    QGroupBox*             m_pGrpWdgtTestStep;
-    QVBoxLayout*           m_pLytGrpWdgtTestStep;
-    CWdgtTestStep*         m_pWdgtTestStep;
+    QString m_strSettingsKey;
+    CTest* m_pTest;
+    EViewMode m_viewMode = EViewMode::NavPanelOnly;
+    QSize m_szBtns;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnStart = nullptr;
+    QPushButton* m_pBtnStep = nullptr;
+    QPushButton* m_pBtnPause = nullptr;
+    QPushButton* m_pBtnStop = nullptr;
+    QPushButton* m_pBtnViewMode = nullptr;
+    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnTreeViewExpandAll = nullptr;
+    QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
+    QLabel* m_pLblTestStepIntervalInMs = nullptr;
+    QLineEdit* m_pEdtTestStepIntervalInMs = nullptr;
+    QLabel* m_pLblTestStepCurr = nullptr;
+    QLineEdit* m_pEdtTestStepCurr = nullptr;
+    CModeldxTreeTestSteps* m_pTestStepsModel = nullptr;
+    QSplitter* m_pSplitter = nullptr;
+    QTreeView* m_pTreeViewTestSteps = nullptr;
+    QGroupBox* m_pGrpWdgtTestStep = nullptr;
+    QVBoxLayout* m_pLytGrpWdgtTestStep = nullptr;
+    CWdgtTestStep* m_pWdgtTestStep = nullptr;
 
 }; // class CWdgtIdxTreeTestSteps
 
-} // namespace GUI
-
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test::GUI
 
 #endif // #ifndef ZSTestGUI_TestStepIdxTreeWdgt_h

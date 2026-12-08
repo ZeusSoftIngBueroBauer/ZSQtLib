@@ -28,6 +28,10 @@
         <file alias="GraphObjSelectionPoint16x16.png">Images/GraphObjSelectionPoint16x16.png</file>
         <file alias="GraphObjText16x16.png">Images/GraphObjText16x16.png</file>
         <file alias="EditGroup16x16.png">Images/EditGroup16x16.png</file>
+        <file alias="EditMoveToBack16x16.png">Images/EditMoveToBack16x16.png</file>
+        <file alias="EditMoveToBottom16x16.png">Images/EditMoveToBottom16x16.png</file>
+        <file alias="EditMoveToFront16x16.png">Images/EditMoveToFront16x16.png</file>
+        <file alias="EditMoveToTop16x16.png">Images/EditMoveToTop16x16.png</file>
         <file alias="EditUngroup16x16.png">Images/EditUngroup16x16.png</file>
         <file alias="PageSetup16x16.png">Images/PageSetup16x16.png</file>
         <file alias="Pen16x16.png">Images/Pen16x16.png</file>

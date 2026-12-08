@@ -27,21 +27,10 @@ may result in using the software modules.
 #ifndef ZSTestGUI_TestStepIdxTreeDelegate_h
 #define ZSTestGUI_TestStepIdxTreeDelegate_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qitemdelegate.h>
-#else
-#include <QtWidgets/qitemdelegate.h>
-#endif
-
 #include "ZSTestGUI/ZSTestGUIDllMain.h"
+#include <QtWidgets/qitemdelegate.h>
 
-namespace ZS
-{
-namespace Test
-{
-namespace GUI
+namespace ZS::Test::GUI
 {
 //******************************************************************************
 class ZSTESTGUIDLL_API CDelegateIdxTreeTestSteps : public QItemDelegate
@@ -55,18 +44,18 @@ public: // ctors and dtor
     virtual ~CDelegateIdxTreeTestSteps();
 public: // instance methods
     bool isCheckBoxBreakpointHit(
-        const QRect&       i_rectVisual,
-        const QPoint&      i_ptPos,
+        const QRect& i_rectVisual,
+        const QPoint& i_ptPos,
         const QModelIndex& i_modelIdx );
     bool isCheckBoxEnabledHit(
-        const QRect&       i_rectVisual,
-        const QPoint&      i_ptPos,
+        const QRect& i_rectVisual,
+        const QPoint& i_ptPos,
         const QModelIndex& i_modelIdx );
 public: // overridables of base class QItemDelegate
-    virtual void paint(
-        QPainter*                   i_pPainter,
+    void paint(
+        QPainter* i_pPainter,
         const QStyleOptionViewItem& i_styleOption,
-        const QModelIndex&          i_modelIdx ) const;
+        const QModelIndex& i_modelIdx ) const override;
 private: // copy ctor not implemented
     CDelegateIdxTreeTestSteps( const CDelegateIdxTreeTestSteps& );
 private: // assignment operator not implemented
@@ -77,10 +66,6 @@ protected: // instance members
 
 }; // class CDelegateIdxTreeTestSteps
 
-} // namespace GUI
-
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test::GUI
 
 #endif // #ifndef ZSTestGUI_TestStepIdxTreeDelegate_h

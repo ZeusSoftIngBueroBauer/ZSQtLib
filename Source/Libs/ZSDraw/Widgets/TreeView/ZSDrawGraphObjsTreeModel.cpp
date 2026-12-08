@@ -64,11 +64,13 @@ CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
         true, (Qt::CopyAction | Qt::MoveAction),
         i_pObjParent, NameSpace() + "::Widgets::TreeView", ClassName())
 {
+    #ifdef ZS_TRACE_GUI_MODELS
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
         /* strAddInfo   */ "" );
+    #endif
 
     QPixmap pxmRootEntryNormalOff(":/ZS/TreeView/FileExplorer/TreeViewFileExplorerBranchEntryNormalOff.png");
     QPixmap pxmRootEntryNormalOn(":/ZS/TreeView/FileExplorer/TreeViewFileExplorerBranchEntryNormalOn.png");
@@ -115,11 +117,13 @@ CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
 CModelIdxTreeGraphObjs::~CModelIdxTreeGraphObjs()
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
+    #endif
 }
 
 /*==============================================================================
@@ -148,6 +152,7 @@ public: // must overridables of base class QAbstractItemModel
 QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "ModelIdx {" + modelIdx2Str(i_modelIdx) + "}" + ", Role: " + qItemDataRole2Str(i_iRole);
@@ -157,6 +162,7 @@ QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRol
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "data",
         /* strAddInfo   */ strMthInArgs );
+    #endif
 
     QVariant varData;
     CModelIdxTreeEntry* pModelTreeEntry = nullptr;

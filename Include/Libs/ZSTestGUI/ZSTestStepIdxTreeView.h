@@ -27,27 +27,17 @@ may result in using the software modules.
 #ifndef ZSTestGUI_TestStepIdxTreeView_h
 #define ZSTestGUI_TestStepIdxTreeView_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "ZSTestGUI/ZSTestGUIDllMain.h"
+#include <QtWidgets/qtreeview.h>
 
 class QItemDelegate;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeEntry;
 }
-namespace Test
-{
-namespace GUI
+
+namespace ZS::Test::GUI
 {
 class CModeldxTreeTestSteps;
 
@@ -69,20 +59,15 @@ protected slots:
     void onActionEnableTestGroupsTriggered( bool i_bChecked );
     void onActionDisableTestGroupsTriggered( bool i_bChecked );
 protected: // instance members
-    QItemDelegate*             m_pDelegate;
-    QMenu*                     m_pMenuGroupContext;
-    QAction*                   m_pActionTitle;
-    QAction*                   m_pActionEnableTestGroups;
-    QAction*                   m_pActionDisableTestGroups;
-    ZS::System::CIdxTreeEntry* m_pTreeEntryGroupContextAction;
+    QItemDelegate* m_pDelegate = nullptr;
+    QMenu* m_pMenuGroupContext = nullptr;
+    QAction* m_pActionTitle = nullptr;
+    QAction* m_pActionEnableTestGroups = nullptr;
+    QAction* m_pActionDisableTestGroups = nullptr;
+    ZS::System::CIdxTreeEntry* m_pTreeEntryGroupContextAction = nullptr;
 
 }; // class CTreeViewIdxTreeTestSteps
 
-
-} // namespace GUI
-
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test::GUI
 
 #endif // #ifndef ZSTestGUI_TestStepIdxTreeView_h

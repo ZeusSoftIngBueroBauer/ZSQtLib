@@ -995,19 +995,18 @@ public: // instance methods
 int CModelIdxTreeBranchContent::columnWidthByColumn(int i_iClm, int i_iFontPixelSize)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-
-    if( areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal) )
-    {
-        strMthInArgs = "Clm: " + column2Str(static_cast<EColumn>(i_iClm));
-        strMthInArgs += ", FontPixelSize: " + QString::number(i_iFontPixelSize);
+    if (areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Clm: " + column2Str(static_cast<EColumn>(i_iClm)) +
+            ", FontPixelSize: " + QString::number(i_iFontPixelSize);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjNoisyMethods,
         /* eDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "columnWidthByColumn",
         /* strMthInArgs */ strMthInArgs );
+    #endif
 
     int iClmWidth = 1;
 
@@ -1080,33 +1079,30 @@ int CModelIdxTreeBranchContent::columnWidthByColumn(int i_iClm, int i_iFontPixel
             }
         }
     }
-
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
+    #ifdef ZS_TRACE_GUI_MODELS
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(iClmWidth);
     }
-
+    #endif
     return iClmWidth;
-
-} // columnWidthByColumn
+}
 
 //------------------------------------------------------------------------------
 int CModelIdxTreeBranchContent::columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-
-    if( areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal) )
-    {
-        strMthInArgs = "Role: " + i_byteArrRole;
-        strMthInArgs += ", FontPixelSize: " + QString::number(i_iFontPixelSize);
+    if (areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Role: " + i_byteArrRole +
+            ", FontPixelSize: " + QString::number(i_iFontPixelSize);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjNoisyMethods,
         /* eDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "columnWidthByRole",
         /* strMthInArgs */ strMthInArgs );
+    #endif
 
     int iClmWidth = 1;
 
@@ -1117,10 +1113,11 @@ int CModelIdxTreeBranchContent::columnWidthByRole(const QByteArray& i_byteArrRol
     {
         iClmWidth = columnWidthByColumn(static_cast<int>(clm), i_iFontPixelSize);
     }
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
+    #ifdef ZS_TRACE_GUI_MODELS
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(iClmWidth);
     }
+    #endif
     return iClmWidth;
 }
 

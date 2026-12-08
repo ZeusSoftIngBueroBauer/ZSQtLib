@@ -30,11 +30,6 @@ may result in using the software modules.
 #include "ZSDraw/Common/ZSDrawDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS::System
-{
-class CTrcAdminObj;
-}
-
 namespace ZS::Draw
 {
 class CDrawingScene;

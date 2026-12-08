@@ -2049,9 +2049,9 @@ int CModelIdxTree::columnWidthByColumn(
     #ifdef ZS_TRACE_GUI_MODELS
     if( areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal) )
     {
-        strMthInArgs = "Clm: " + column2Str(static_cast<EColumn>(i_iClm));
-        strMthInArgs += ", FontPixelSize: " + QString::number(i_iFontPixelSize);
-        strMthInArgs += ", ModelIdxParent: " + modelIdx2Str(i_modelIdxParent);
+        strMthInArgs = "Clm: " + column2Str(static_cast<EColumn>(i_iClm)) +
+            ", FontPixelSize: " + QString::number(i_iFontPixelSize) +
+            ", ModelIdxParent: " + modelIdx2Str(i_modelIdxParent);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjNoisyMethods,
