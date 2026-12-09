@@ -136,6 +136,8 @@ ZSDRAWDLL_API QLineF getPerpendicularLine(const QLineF& i_line, const QPointF& i
 ZSDRAWDLL_API QString qPolygon2Str(const QPolygon& i_polygon, const QString& i_strSeparator = ", ");
 ZSDRAWDLL_API QString qPolygon2Str(const QPolygonF& i_polygon, const QString& i_strSeparator = ", ", char i_cF = 'f', int i_iPrecision = 1, bool i_bRound2Nearest = true);
 
+ZSDRAWDLL_API QList<CGraphObj*> sortItems(CGraphObjGroup* i_pGraphObjGroupParent, QList<QGraphicsItem*> i_arpGraphicItems, EGraphObjSortOrder i_sortOrder);
+
 namespace XmlStreamParser
 {
 const QString c_strXmlElemNameDrawing = "Drawing";

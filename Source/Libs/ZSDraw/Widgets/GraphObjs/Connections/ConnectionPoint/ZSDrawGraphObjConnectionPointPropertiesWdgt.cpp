@@ -97,7 +97,7 @@ CWdgtGraphObjConnectionPointProperties::CWdgtGraphObjConnectionPointProperties(
     QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Line",
+        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "Connections::ConnectionPoint",
         ClassName(), i_strObjName, i_pWdgtParent),
     m_pWdgtHeadLine(nullptr),
     m_pLytHeadLine(nullptr),

@@ -207,7 +207,7 @@ CGraphObjConnectionLine::CGraphObjConnectionLine(
     setAcceptedMouseButtons(Qt::LeftButton|Qt::RightButton|Qt::MiddleButton|Qt::XButton1|Qt::XButton2);
     QGraphicsItem_setAcceptHoverEvents(true);
 
-    setStackingOrderValue(c_fStackingOrderOffsetConnectionLines, ERowVersion::Original);
+    setStackingOrderZValue(c_fStackingOrderOffsetConnectionLines, ERowVersion::Original);
 }
 
 //------------------------------------------------------------------------------
@@ -2452,7 +2452,7 @@ QVariant CGraphObjConnectionLine::itemChange( GraphicsItemChange i_change, const
     else if (i_change == ItemSelectedHasChanged) {
         //QGraphicsItem_prepareGeometryChange();
         if (m_pDrawingScene->getMode() == EMode::Edit && isSelected()) {
-            bringToFront();
+            bringToFrontByIncreasingZValue();
             if (m_editMode == EEditMode::CreatingByMouseEvents || m_editMode == EEditMode::ModifyingPolygonPoints) {
                 showSelectionPoints(c_uSelectionPointsPolygonPoints);
                 hideSelectionPoints(c_uSelectionPointsBoundingRectAll);
@@ -2468,7 +2468,7 @@ QVariant CGraphObjConnectionLine::itemChange( GraphicsItemChange i_change, const
         else {
             setEditMode(EEditMode::None);
             hideSelectionPoints();
-            resetStackingOrderValueToOriginalValue(); // restore ZValue as before selecting the object
+            resetStackingOrderZValueToOriginalValue(); // restore ZValue as before selecting the object
         }
         bSelectedChanged = true;
         bTreeEntryChanged = true;
@@ -2576,8 +2576,8 @@ void CGraphObjConnectionLine::onConnectionPointGeometryOnSceneChanged(CGraphObj*
 //        /* strAddInfo   */ strMthInArgs );
 //
 //    // The connection lines should be drawn above the connection points.
-//    double fZValueParent = i_pGraphObjCnctPt->getStackingOrderValue();
-//    setStackingOrderValue(fZValueParent + 0.1);
+//    double fZValueParent = i_pGraphObjCnctPt->getStackingOrderZValue();
+//    setStackingOrderZValue(fZValueParent + 0.1);
 //}
 
 /*==============================================================================

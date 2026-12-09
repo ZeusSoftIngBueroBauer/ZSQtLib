@@ -109,7 +109,7 @@ CWdgtGraphObjEllipseProperties::CWdgtGraphObjEllipseProperties(
     QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Line",
+        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Ellipse",
         ClassName(), i_strObjName, i_pWdgtParent)
 {
     QString strMthInArgs;

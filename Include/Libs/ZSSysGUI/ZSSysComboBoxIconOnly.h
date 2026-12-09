@@ -34,13 +34,32 @@ may result in using the software modules.
 namespace ZS::System::GUI
 {
 //******************************************************************************
-/*! @brief Combo box which only shows the icon of the current item if the combo
-           box is closed. The text of the current item is only shown within the
-           pull down menu of the combo box.
+/*! @brief Combo box which only shows the icon of the currently selected item
+           while the combo box is closed.
 
-    This is useful for toolbars where the combo box should not take more space
-    than necessary and the icons of the items are self-explanatory (e.g. combo
-    boxes used to select an action like "move to front" or "move to top").
+    The text of the current item is only shown within the pull down menu of
+    the combo box. This is achieved by overriding paintEvent() and clearing
+    the current text in the QStyleOptionComboBox used to paint the combo box
+    before it is drawn, so the style does not reserve or render any space for
+    the text while the combo box is closed.
+
+    In addition sizeHint() and minimumSizeHint() are overridden to reduce the
+    width of the closed combo box to the size needed to display the icon (plus
+    the drop down arrow and the frame), ignoring the width which would
+    otherwise be reserved for the longest item text. The width of the pull
+    down list itself is not affected by this and is still calculated by Qt
+    based on the width needed to display the text of the items contained in
+    the list.
+
+    This combo box is useful for toolbars where the combo box should not take
+    more horizontal space than necessary and the icons of the items are
+    self-explanatory (e.g. combo boxes used to select an action like
+    "move to front" or "move to top").
+
+    @note As the text of the current item is not shown while the combo box is
+          closed, each item added to the combo box should be given a
+          meaningful icon via QComboBox::addItem so the user can still
+          recognize the currently selected item.
 */
 class ZSSYSGUIDLL_API CComboBoxIconOnly : public QComboBox
 //******************************************************************************
@@ -51,9 +70,12 @@ public: // class methods
     static QString ClassName() { return "CComboBoxIconOnly"; }
 public: // ctors and dtor
     CComboBoxIconOnly(QWidget* i_pWdgtParent = nullptr);
-    virtual ~CComboBoxIconOnly();
+    ~CComboBoxIconOnly() override;
+public: // overridables of base class QWidget
+    QSize sizeHint() const override;
+    QSize minimumSizeHint() const override;
 protected: // overridables of base class QWidget
-    virtual void paintEvent(QPaintEvent* i_pEv) override;
+    void paintEvent(QPaintEvent* i_pEv) override;
 
 }; // class CComboBoxIconOnly
 

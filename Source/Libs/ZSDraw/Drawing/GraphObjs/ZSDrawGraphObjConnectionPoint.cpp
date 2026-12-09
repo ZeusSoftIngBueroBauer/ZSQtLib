@@ -183,7 +183,7 @@ CGraphObjConnectionPoint::CGraphObjConnectionPoint(
     setAcceptedMouseButtons(Qt::LeftButton|Qt::RightButton|Qt::MiddleButton|Qt::XButton1|Qt::XButton2);
     QGraphicsItem_setAcceptHoverEvents(true);
 
-    setStackingOrderValue(c_fStackingOrderOffsetConnectionPoints, ERowVersion::Original);
+    setStackingOrderZValue(c_fStackingOrderOffsetConnectionPoints, ERowVersion::Original);
 }
 
 //------------------------------------------------------------------------------
@@ -1296,8 +1296,8 @@ void CGraphObjConnectionPoint::setLinkedObjectSelectionPoint(const SGraphObjSele
 
         m_pDrawingScene->getGraphObjsIdxTree()->move(this, i_selPt.m_pGraphObj);
 
-        double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderValue();
-        setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
+        double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderZValue();
+        setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
 
         QObject::connect(
             m_selPtLinkedObject.m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
@@ -2216,7 +2216,7 @@ QVariant CGraphObjConnectionPoint::itemChange( GraphicsItemChange i_change, cons
     else if (i_change == ItemSelectedHasChanged) {
         //QGraphicsItem_prepareGeometryChange();
         if (m_pDrawingScene->getMode() == EMode::Edit && isSelected()) {
-            bringToFront();
+            bringToFrontByIncreasingZValue();
             // If not resizable, the connection point does not have selection points
             // but is a selection point itself.
             if (isResizable()) {
@@ -2236,7 +2236,7 @@ QVariant CGraphObjConnectionPoint::itemChange( GraphicsItemChange i_change, cons
         else {
             setEditMode(EEditMode::None);
             hideSelectionPoints();
-            resetStackingOrderValueToOriginalValue(); // restore ZValue as before selecting the object
+            resetStackingOrderZValueToOriginalValue(); // restore ZValue as before selecting the object
         }
         bSelectedChanged = true;
         bTreeEntryChanged = true;
@@ -2406,8 +2406,8 @@ void CGraphObjConnectionPoint::onParentGroupZValueChanged(CGraphObj* i_pGraphObj
 
     // The labels anchor line should be drawn above the parent object.
     // Otherwise the anchor lines may be covered by the painting of the parent object.
-    double fZValueParent = pGraphObjGroupParent->getStackingOrderValue();
-    setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetConnectionPoints);
+    double fZValueParent = pGraphObjGroupParent->getStackingOrderZValue();
+    setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetConnectionPoints);
 }
 
 /*==============================================================================
@@ -2475,8 +2475,8 @@ void CGraphObjConnectionPoint::onLinkedObjectZValueChanged(CGraphObj* i_pGraphOb
 
     // The labels anchor line should be drawn above the parent object.
     // Otherwise the anchor lines may be covered by the painting of the parent object.
-    double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderValue();
-    setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetConnectionPoints);
+    double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderZValue();
+    setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetConnectionPoints);
 }
 
 /*==============================================================================

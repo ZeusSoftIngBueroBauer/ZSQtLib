@@ -47,6 +47,11 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the combo box.
+
+    @param [in] i_pWdgtParent
+        Parent widget. May be nullptr.
+*/
 CComboBoxIconOnly::CComboBoxIconOnly( QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QComboBox(i_pWdgtParent)
@@ -54,9 +59,51 @@ CComboBoxIconOnly::CComboBoxIconOnly( QWidget* i_pWdgtParent ) :
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the combo box.
+*/
 CComboBoxIconOnly::~CComboBoxIconOnly()
 //------------------------------------------------------------------------------
 {
+}
+
+/*==============================================================================
+public: // overridables of base class QWidget
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! @brief Returns the size hint of the combo box reduced to the size needed to
+           display only the icon (and the drop down arrow) of the current item.
+
+    The text of the current item is cleared in the style option so that the
+    width required for the text is not taken into account. This way the closed
+    combo box only takes as much space as needed to show the icon, while the
+    pull down list is not affected and still shows the full text of each item
+    (the pull down list's width is computed separately by Qt based on the
+    content of the view and is always at least as wide as the combo box).
+*/
+QSize CComboBoxIconOnly::sizeHint() const
+//------------------------------------------------------------------------------
+{
+    QStyleOptionComboBox styleOption;
+    initStyleOption(&styleOption);
+    styleOption.currentText.clear();
+
+    QSize sizeContent = iconSize();
+    QSize sz = style()->sizeFromContents(
+        QStyle::CT_ComboBox, &styleOption, sizeContent, this);
+    return sz;
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Returns the minimum size hint of the combo box.
+
+    Simply forwards to sizeHint() as the combo box should never become smaller
+    than the space needed to show the icon.
+*/
+QSize CComboBoxIconOnly::minimumSizeHint() const
+//------------------------------------------------------------------------------
+{
+    return sizeHint();
 }
 
 /*==============================================================================
@@ -64,6 +111,18 @@ protected: // overridables of base class QWidget
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Paints the combo box, omitting the text of the current item.
+
+    The current text is cleared in the style option passed to the style before
+    the combo box frame, background and icon (complex control) as well as the
+    label (icon) are drawn. This way the style does not reserve or render any
+    space for the text while the combo box is closed. The text of the items is
+    still shown within the pull down list as this list is drawn by the view
+    assigned to the combo box and is not affected by this method.
+
+    @param i_pEv
+        Paint event. Not used.
+*/
 void CComboBoxIconOnly::paintEvent( QPaintEvent* /*i_pEv*/ )
 //------------------------------------------------------------------------------
 {

@@ -82,7 +82,7 @@ CWdgtGraphObjRectGeometryProperties::CWdgtGraphObjRectGeometryProperties(
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
         i_pDrawingScene,
-        i_strNameSpace, "StandardShapes::Group", ClassName(),
+        i_strNameSpace, "StandardShapes::Rect", ClassName(),
         i_strObjName, i_pWdgtParent),
     // Headline with collapse button.
     m_pWdgtHeadline(nullptr),
@@ -185,7 +185,7 @@ CWdgtGraphObjRectGeometryProperties::CWdgtGraphObjRectGeometryProperties(
     m_pLytWdgtGeometry->addLayout(m_pLytGeometryTableView, 1);
 
     m_pModelGeometry = new CModelGraphObjRectGeometry(
-        m_pDrawingScene, i_strNameSpace, "StandardShapes::Group",
+        m_pDrawingScene, i_strNameSpace, "StandardShapes::Rect",
         i_strObjName, CEnumScaleDimensionUnit(), this);
     m_pTableViewGeometry = new CTableView(i_strObjName);
     m_pTableViewGeometry->setModel(m_pModelGeometry);

@@ -1073,8 +1073,7 @@ void CDrawingScene::clear()
     //m_arpGraphicsItemsAcceptingHoverEvents.clear();
     //m_arpGraphicsItemsBroughtToFront.clear();
     update();
-
-} // clear
+}
 
 //------------------------------------------------------------------------------
 /*! Adds the given graph object as an entry to the index tree of graphical objects
@@ -1162,11 +1161,11 @@ void CDrawingScene::addGraphObj( CGraphObj* i_pGraphObj, CGraphObj* i_pGraphObjP
         CGraphObjGroup* pGraphObjGroupParent = dynamic_cast<CGraphObjGroup*>(i_pGraphObjParent);
         pGraphObjGroupParent->addToGroup(i_pGraphObj, true);
     }
+
     QObject::connect(
         i_pGraphObj, &CGraphObj::aboutToBeDestroyed,
         this, &CDrawingScene::onGraphObjAboutToBeDestroyed);
-
-} // addGraphObj
+}
 
 //------------------------------------------------------------------------------
 /*! Deletes the given graph object.
@@ -1724,25 +1723,8 @@ void CDrawingScene::setMode(const ZS::System::CEnumMode& i_mode)
     if (i_mode != EMode::Undefined && m_mode != i_mode) {
         bModeChanged = true;
         m_mode = i_mode;
-        if (m_mode == EMode::View) {
-            //if (i_editTool == EEditTool::Undefined) {
-            //    m_editTool = EEditTool::None;
-            //}
-            //if (i_editMode == EEditMode::Undefined) {
-            //    m_editMode = EEditMode::None;
-            //}
-            //if (i_editResizeMode == EEditResizeMode::Undefined) {
-            //    m_editResizeMode = EEditResizeMode::None;
-            //}
-        }
         QGraphicsScene_clearSelection(m_pTrcAdminObj);
     }
-
-    //if (i_editTool != EEditTool::Undefined && m_editTool != i_editTool) {
-    //    bModeChanged = true;
-    //    m_editTool = i_editTool;
-    //    QGraphicsScene_clearSelection(m_pTrcAdminObj);
-    //}
 
     //QString strObjFactory;
 
@@ -1754,23 +1736,6 @@ void CDrawingScene::setMode(const ZS::System::CEnumMode& i_mode)
     //    QObject::disconnect(
     //        m_pGraphObjUnderConstruction, &CGraphObj::editModeChanged,
     //        this, &CDrawingScene::onGraphObjEditModeChanged );
-    //}
-
-    //if (m_editTool != EEditTool::CreateObjects) {
-    //    //m_pGraphObjUnderConstruction = nullptr;
-    //    QObject::disconnect(
-    //        m_pGraphObjUnderConstruction, &CGraphObj::editModeChanged,
-    //        this, &CDrawingScene::onGraphObjEditModeChanged );
-    //}
-
-    //if (i_editMode != EEditMode::Undefined && m_editMode != i_editMode) {
-    //    bModeChanged = true;
-    //    m_editMode = i_editMode;
-    //}
-
-    //if (i_editResizeMode != EEditResizeMode::Undefined && m_editResizeMode != i_editResizeMode) {
-    //    bModeChanged = true;
-    //    m_editResizeMode = i_editResizeMode;
     //}
 
     if (bModeChanged /*|| i_bObjFactoryTypeChanged*/) {
@@ -1909,19 +1874,6 @@ void CDrawingScene::setCurrentDrawingTool( CObjFactory* i_pObjFactory )
         }
         emit_drawingToolChanged(strFactoryGrpName, strGraphObjType);
     }
-    //if (iGraphObjTypePrev != iGraphObjTypeCurr) {
-    //    if (iGraphObjTypeCurr == static_cast<int>(EGraphObjTypeUndefined)) {
-    //        CEnumEditTool editTool = m_editTool;
-    //        if (m_editTool != EEditTool::Select) {
-    //            editTool = EEditTool::Select;
-    //        }
-    //        setMode(EMode::Undefined, editTool, EEditMode::None, EEditResizeMode::None, true);
-    //    }
-    //    else {
-    //        setMode(EMode::Undefined, EEditTool::CreateObjects, EEditMode::None, EEditResizeMode::None, true);
-    //    }
-    //}
-
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
         traceInternalStates(mthTracer, EMethodDir::Leave, "States");
     }
@@ -2047,7 +1999,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-double CDrawingScene::bringToFront( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos )
+double CDrawingScene::bringToFrontByIncreasingZValue( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2059,15 +2011,15 @@ double CDrawingScene::bringToFront( QGraphicsItem* i_pGraphicsItem, const QPoint
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "bringToFront",
+        /* strMethod    */ "bringToFrontByIncreasingZValue",
         /* strAddInfo   */ strMthInArgs );
 
     QList<QGraphicsItem*> arpGraphicsItems = items(i_ptScenePos);
-    return bringToFront(i_pGraphicsItem, arpGraphicsItems);
+    return bringToFrontByIncreasingZValue(i_pGraphicsItem, arpGraphicsItems);
 }
 
 //------------------------------------------------------------------------------
-double CDrawingScene::sendToBack( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos )
+double CDrawingScene::sendToBackByDecreasingZValue( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2083,7 +2035,7 @@ double CDrawingScene::sendToBack( QGraphicsItem* i_pGraphicsItem, const QPointF&
         /* strAddInfo   */ strMthInArgs );
 
     QList<QGraphicsItem*> arpGraphicsItems = items(i_ptScenePos);
-    return sendToBack(i_pGraphicsItem, arpGraphicsItems);
+    return sendToBackByDecreasingZValue(i_pGraphicsItem, arpGraphicsItems);
 }
 
 /*==============================================================================
@@ -2108,7 +2060,7 @@ public: // instance methods
 
     @return Resulting zValue assigned to the given graphic item.
 */
-double CDrawingScene::bringToFront( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems )
+double CDrawingScene::bringToFrontByIncreasingZValue( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2131,7 +2083,7 @@ double CDrawingScene::bringToFront( QGraphicsItem* i_pGraphicsItem, const QList<
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "bringToFront",
+        /* strMethod    */ "bringToFrontByIncreasingZValue",
         /* strAddInfo   */ strMthInArgs );
 
     QList<QGraphicsItem*> arpGraphicsItems;
@@ -2155,7 +2107,7 @@ double CDrawingScene::bringToFront( QGraphicsItem* i_pGraphicsItem, const QList<
         // The zValue of Selection points and Labels are updated if the
         // zValue of their parent object is changed.
         if (pGraphObj != nullptr && !pGraphObj->isSelectionPoint() && !pGraphObj->isLabel()) {
-            pGraphObj->setStackingOrderValue(fZValue);
+            pGraphObj->setStackingOrderZValue(fZValue);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -2182,7 +2134,7 @@ double CDrawingScene::bringToFront( QGraphicsItem* i_pGraphicsItem, const QList<
 
     @return Resulting zValue assigned to the given graphic item.
 */
-double CDrawingScene::sendToBack( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems )
+double CDrawingScene::sendToBackByDecreasingZValue( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2205,7 +2157,7 @@ double CDrawingScene::sendToBack( QGraphicsItem* i_pGraphicsItem, const QList<QG
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "sendToBack",
+        /* strMethod    */ "sendToBackByDecreasingZValue",
         /* strAddInfo   */ strMthInArgs );
 
     QList<QGraphicsItem*> arpGraphicsItems;
@@ -2229,7 +2181,7 @@ double CDrawingScene::sendToBack( QGraphicsItem* i_pGraphicsItem, const QList<QG
         // The zValue of Selection points and Labels are updated if the
         // zValue of their parent object is changed.
         if (!pGraphObj->isSelectionPoint() && !pGraphObj->isLabel()) {
-            pGraphObj->setStackingOrderValue(fZValue);
+            pGraphObj->setStackingOrderZValue(fZValue);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -2237,157 +2189,6 @@ double CDrawingScene::sendToBack( QGraphicsItem* i_pGraphicsItem, const QList<QG
     }
     return fZValue;
 }
-
-/*==============================================================================
-public: // to be called by graphical objects (as graphical objects are not derived from QObject and cannot emit signals)
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-/*! This method has to be called by graphical objects (polygons and connection lines)
-    if new shape points will be inserted at the beginning or appended at the end
-    of the polygons so that the drawing scene will further on dispatch mouse events
-    "directly" to the object "under construction". On extended polygons the object
-    is not hit and the graphics scene does not dispatch the mouse event to the objects
-    or their selection points (similar to newly creating objects).
-
-    @param i_pGraphObj [in] Pointer to graphic item.
-*/
-//void CDrawingScene::onGraphObjAddingShapePointsStarted( CGraphObj* i_pGraphObj )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = QString(i_pGraphObj == nullptr ? "nullptr" : i_pGraphObj->keyInTree());
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "onGraphObjAddingShapePointsStarted",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-//    //    traceInternalStates(mthTracer, EMethodDir::Enter);
-//    //}
-//
-//    if( i_pGraphObj == nullptr )
-//    {
-//        throw CException( __FILE__, __LINE__, EResultArgOutOfRange, "i_pGraphObj == nullptr" );
-//    }
-//
-//    //if( m_pGraphObjAddingShapePoints != nullptr )
-//    //{
-//    //    throw CException( __FILE__, __LINE__, EResultInternalProgramError, "pGraphObjAddingShapePoints != nullptr" );
-//    //}
-//
-//    //m_pGraphObjAddingShapePoints = i_pGraphObj;
-//    //m_pGraphicsItemAddingShapePoints = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
-//
-//    //if( m_pGraphicsItemAddingShapePoints == nullptr )
-//    //{
-//    //    throw CException( __FILE__, __LINE__, EResultInvalidDynamicTypeCast, "pGraphicsItemAddingShapePoints == nullptr" );
-//    //}
-//
-//    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-//    //    traceInternalStates(mthTracer, EMethodDir::Leave);
-//    //}
-//} // onGraphObjAddingShapePointsStarted
-
-//------------------------------------------------------------------------------
-/*! This method has to be called by graphical objects (polygons and connection lines)
-    if new shape points will be inserted at the beginning or appended at the end
-    of the polygons so that the drawing scene will further on dispatch mouse events
-    "directly" to the object "under construction". On extended polygons the object
-    is not hit and the graphics scene does not dispatch the mouse event to the objects
-    or their selection points (similar to newly creating objects).
-
-    @param i_pGraphObj [in] Pointer to graphic item.
-*/
-//void CDrawingScene::onGraphObjAddingShapePointsFinished( CGraphObj* i_pGraphObj )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = QString(i_pGraphObj == nullptr ? "nullptr" : i_pGraphObj->keyInTree());
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "onGraphObjAddingShapePointsFinished",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-//    //    traceInternalStates(mthTracer, EMethodDir::Enter);
-//    //}
-//
-//    if( i_pGraphObj == nullptr )
-//    {
-//        throw CException( __FILE__, __LINE__, EResultArgOutOfRange, "i_pGraphObj == nullptr" );
-//    }
-//
-//    if( m_pGraphObjAddingShapePoints != nullptr && m_pGraphObjAddingShapePoints != i_pGraphObj )
-//    {
-//        throw CException( __FILE__, __LINE__, EResultInternalProgramError, "pGraphObjAddingShapePoints != i_pGraphObj" );
-//    }
-//
-//    m_pGraphObjAddingShapePoints = nullptr;
-//    m_pGraphicsItemAddingShapePoints = nullptr;
-//
-//    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-//    //    traceInternalStates(mthTracer, EMethodDir::Leave);
-//    //}
-//} // onGraphObjAddingShapePointsFinished
-
-/*==============================================================================
-public: // to be called by graphical objects (as graphical objects are not derived from QObject and cannot emit signals)
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-/*! This method has to be called by graphical objects AFTER they have been
-    initially created (after they have been completely created e.g. after
-    a rectangle has been resized and the mouse button has been released).
-    After creating the object via mouse events the edit mode of the drawing
-    has to be reset.
-
-    @param i_pGraphObj [in] Pointer to graphic item.
-*/
-//void CDrawingScene::onGraphObjCreationFinished( CGraphObj* i_pGraphObj )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = QString(i_pGraphObj == nullptr ? "nullptr" : i_pGraphObj->keyInTree());
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObj,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strMethod    */ "onGraphObjCreationFinished",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    if(i_pGraphObj == nullptr) {
-//        throw CException(__FILE__, __LINE__, EResultArgOutOfRange, "i_pGraphObj == nullptr");
-//    }
-//
-//    // Reset drawings scenes edit modes:
-//    //----------------------------------
-//
-//    //if (m_mode == EMode::Edit) {
-//    //    if (m_editTool == EEditTool::CreateObjects) {
-//    //        if (m_pGraphObjUnderConstruction == i_pGraphObj) {
-//    //            m_pGraphObjUnderConstruction->setSelected(false);
-//    //            m_pGraphObjUnderConstruction->setAcceptHoverEvents(false);
-//    //            m_pGraphObjUnderConstruction->setAcceptedMouseButtons(Qt::NoButton);
-//    //            m_pGraphObjUnderConstruction = nullptr;
-//    //            QObject::disconnect(
-//    //                m_pGraphObjUnderConstruction, &CGraphObj::editModeChanged,
-//    //                this, &CDrawingScene::onGraphObjEditModeChanged );
-//    //            m_pGraphicsItemAddingShapePoints = nullptr;
-//    //            m_pGraphObjAddingShapePoints = nullptr;
-//    //            setMode(EMode::Undefined, EEditTool::Undefined, EEditMode::None, EEditResizeMode::None, false);
-//    //        }
-//    //    }
-//    //}
-//    //emit_graphObjCreated(i_pGraphObj);
-//}
 
 /*==============================================================================
 public: // instance methods
@@ -2510,11 +2311,14 @@ CGraphObjGroup* CDrawingScene::groupGraphObjsSelected()
         QList<QGraphicsItem*> arpGraphicsItemsToBeRemoved;
         for (QGraphicsItem* pGraphicsItemSelected : arpGraphicsItemsSelected) {
             CGraphObj* pGraphObjSelected = dynamic_cast<CGraphObj*>(pGraphicsItemSelected);
-            if (pGraphObjSelected->isConnectionLine() || pGraphObjSelected->isSelectionPoint() || pGraphObjSelected->isLabel()) {
-                arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
-            }
-            else if (pGraphObjSelected->parentGroup() != nullptr) {
-                arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
+            // Could also have been a QGraphicsTextItem which is encapsulated by CGraphObjText.
+            if (pGraphObjSelected != nullptr) {
+                if (pGraphObjSelected->isConnectionLine() || pGraphObjSelected->isSelectionPoint() || pGraphObjSelected->isLabel()) {
+                    arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
+                }
+                else if (pGraphObjSelected->parentGroup() != nullptr) {
+                    arpGraphicsItemsToBeRemoved.append(pGraphicsItemSelected);
+                }
             }
         }
         for (QGraphicsItem* pGraphicsItemSelected : arpGraphicsItemsToBeRemoved) {
@@ -2648,72 +2452,14 @@ CGraphObjGroup* CDrawingScene::groupGraphObjs(QList<QGraphicsItem*> i_arpGraphic
         // Add new (empty) group to graphics scene.
         addGraphObj(pGraphObjGroup);
 
-        // A newly created object will be positioned relative to the top left corner of the
-        // drawing scene. On adding an item as a child to a parent item (group) the child
-        // item are positioned relative to the center point of the parent's bounding rectangle.
+        // The stacking order of the items should be kept. So we sort the by their indexInParentBranch
+        // before adding the items to the group.
+        QList<CGraphObj*> arpGraphObjsSorted =
+            ZS::Draw::sortItems(nullptr, i_arpGraphicsItems, EGraphObjSortOrder::StackingOrderAscending);
 
-        // ConnectionLines are treated special. If one of the line's connection points don't
-        // belong to the group, the connection line also does not belong to the group.
-        // If both connection points of a connection line are selected and will be grouped
-        // the connection line may not have been selected.
-        // Should connection lines belong to groups at all?
-        // No, not directly. They are linked to connection points. If a connection point
-        // is part of a group also the connection line is part of the group. And if the
-        // line's connection points belong to different groups the connection line
-        // indirectly belongs to two different groups.
-
-        //SGraphObjAlignment alignmentWidth(
-        //    /* refChild  */ EAlignmentRef::Width,
-        //    /* refParent */ EAlignmentRef::Width,
-        //    /* bAbsolute */ false );
-        //SGraphObjAlignment alignmentHeight(
-        //    /* refChild  */ EAlignmentRef::Height,
-        //    /* refParent */ EAlignmentRef::Height,
-        //    /* bAbsolute */ false );
-        //SGraphObjAlignment alignmentLeft(
-        //    /* refChild  */ EAlignmentRef::Left,
-        //    /* refParent */ EAlignmentRef::Left,
-        //    /* bAbsolute */ false );
-        //SGraphObjAlignment alignmentTop(
-        //    /* refChild  */ EAlignmentRef::Top,
-        //    /* refParent */ EAlignmentRef::Top,
-        //    /* bAbsolute */ false );
-
-        //CPhysValRect physValRect(rctGroupSceneCoors, m_drawingSize.imageCoorsResolutionInPx(), Units.Length.px);
-        //physValRect = convert(physValRect);
-        //pGraphObjGroup->setRect(physValRect);
-
-        // Add child items to group.
-        for (QGraphicsItem* pGraphicsItem : i_arpGraphicsItems) {
-            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
+        for (CGraphObj* pGraphObj : arpGraphObjsSorted) {
             if (pGraphObj != nullptr) {
                 pGraphObjGroup->addToGroup(pGraphObj);
-
-                //alignmentLeft.m_fVal = 0.0;
-                //alignmentTop.m_fVal = 0.0;
-                //alignmentWidth.m_fVal = 0.0;
-                //alignmentHeight.m_fVal = 0.0;
-
-                //if (rctGroupSceneCoors.width() != 0.0) {
-                //    alignmentLeft.m_fVal = posItem.x() / rctGroupSceneCoors.width();
-                //}
-                //if (rctGroupSceneCoors.height() != 0.0) {
-                //    alignmentTop.m_fVal = posItem.y() / rctGroupSceneCoors.height();
-                //}
-                //if (rctGroupSceneCoors.width() != 0.0) {
-                //    alignmentWidth.m_fVal = sizItem.width() / rctGroupSceneCoors.width();
-                //}
-                //if (rctGroupSceneCoors.height() != 0.0) {
-                //    alignmentHeight.m_fVal = sizItem.height() / rctGroupSceneCoors.height();
-                //}
-
-                //// The alignments will be adjusted in the order they are added. The order
-                //// takes effect on the result. Usually the size should be adjusted before
-                //// the positions to get relative adjustments working as expected.
-                //pGraphObj->addAlignment(alignmentWidth);
-                //pGraphObj->addAlignment(alignmentHeight);
-                //pGraphObj->addAlignment(alignmentLeft);
-                //pGraphObj->addAlignment(alignmentTop);
             }
         }
     }
@@ -3942,7 +3688,6 @@ void CDrawingScene::mousePressEvent( QGraphicsSceneMouseEvent* i_pEv )
                 // If no object has been selected ...
                 if (selectedItems().size() == 0) {
                     // .. create selection rectangle area if not yet existing.
-                    //setMode(EMode::Undefined, EEditTool::Undefined, EEditMode::None, EEditResizeMode::None, false);
                     QRectF rctSelectionArea(
                         /* x      */ i_pEv->scenePos().x(),
                         /* y      */ i_pEv->scenePos().y(),
@@ -4353,63 +4098,59 @@ void CDrawingScene::keyPressEvent( QKeyEvent* i_pEv )
 
         // Pressed any key for moving or changing the shape of the objects ...
         if (i_pEv->key() == Qt::Key_Left || i_pEv->key() == Qt::Key_Right || i_pEv->key() == Qt::Key_Up || i_pEv->key() == Qt::Key_Down) {
-            //if (m_editTool == EEditTool::Select) {
-                QList<QGraphicsItem*> arpGraphicsItemsSelected = selectedItems();
-                // If at least one object has been selected which can be moved, resized or rotated ...
-                if (arpGraphicsItemsSelected.size() > 0) {
-                    // We are going to change the position or rotate the objects.
-                    double fXOffs = 0;
-                    double fYOffs = 0;
-                    if (i_pEv->key() == Qt::Key_Left) {
-                        fXOffs = -1.0;
-                    }
-                    else if (i_pEv->key() == Qt::Key_Right) {
-                        fXOffs = 1.0;
-                    }
-                    else if (i_pEv->key() == Qt::Key_Up) {
-                        fYOffs = -1.0;
-                    }
-                    else if (i_pEv->key() == Qt::Key_Down) {
-                        fYOffs = 1.0;
-                    }
-                    for (QGraphicsItem* pGraphicsItem : arpGraphicsItemsSelected) {
-                        // Children will be moved together with their parents ...
-                        if (pGraphicsItem->parentItem() == nullptr) {
-                            QPointF ptPos = pGraphicsItem->pos();
-                            ptPos.setX(ptPos.x() + fXOffs);
-                            ptPos.setY(ptPos.y() + fYOffs);
-                            pGraphicsItem->setPos(ptPos);
-                        }
+            QList<QGraphicsItem*> arpGraphicsItemsSelected = selectedItems();
+            // If at least one object has been selected which can be moved, resized or rotated ...
+            if (arpGraphicsItemsSelected.size() > 0) {
+                // We are going to change the position or rotate the objects.
+                double fXOffs = 0;
+                double fYOffs = 0;
+                if (i_pEv->key() == Qt::Key_Left) {
+                    fXOffs = -1.0;
+                }
+                else if (i_pEv->key() == Qt::Key_Right) {
+                    fXOffs = 1.0;
+                }
+                else if (i_pEv->key() == Qt::Key_Up) {
+                    fYOffs = -1.0;
+                }
+                else if (i_pEv->key() == Qt::Key_Down) {
+                    fYOffs = 1.0;
+                }
+                for (QGraphicsItem* pGraphicsItem : arpGraphicsItemsSelected) {
+                    // Children will be moved together with their parents ...
+                    if (pGraphicsItem->parentItem() == nullptr) {
+                        QPointF ptPos = pGraphicsItem->pos();
+                        ptPos.setX(ptPos.x() + fXOffs);
+                        ptPos.setY(ptPos.y() + fYOffs);
+                        pGraphicsItem->setPos(ptPos);
                     }
                 }
-            //} // if( m_editTool == EEditTool::Select )
+            }
         }
 
         // Pressed any key for moving or changing the shape of the objects ...
         else if (i_pEv->key() == Qt::Key_Plus || i_pEv->key() == Qt::Key_Minus) {
-            //if (m_editTool == EEditTool::Select) {
-                QList<QGraphicsItem*> arpGraphicsItemsSelected = selectedItems();
-                // If at least one object has been selected which can be rotated ...
-                if (arpGraphicsItemsSelected.size() > 0) {
-                    double fRotAngleOffs_deg = 0.0;
-                    double fRotAngle_deg = 0.0;
-                    if (i_pEv->key() == Qt::Key_Plus) {
-                        fRotAngleOffs_deg = 1.0; // by one degree
-                    }
-                    else {
-                        fRotAngleOffs_deg = -1.0; // be one degree
-                    }
-                    for (QGraphicsItem* pGraphicsItem : arpGraphicsItemsSelected) {
-                        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
-                        // Children will be moved together with their parents ...
-                        if (pGraphObj != nullptr && pGraphicsItem->parentItem() == nullptr) {
-                            fRotAngle_deg = 0.0; //pGraphObj->getRotationAngleInDegree();
-                            fRotAngle_deg += fRotAngleOffs_deg;
-                            //pGraphObj->setRotationAngleInDegree(fRotAngle_deg);
-                        }
+            QList<QGraphicsItem*> arpGraphicsItemsSelected = selectedItems();
+            // If at least one object has been selected which can be rotated ...
+            if (arpGraphicsItemsSelected.size() > 0) {
+                double fRotAngleOffs_deg = 0.0;
+                double fRotAngle_deg = 0.0;
+                if (i_pEv->key() == Qt::Key_Plus) {
+                    fRotAngleOffs_deg = 1.0; // by one degree
+                }
+                else {
+                    fRotAngleOffs_deg = -1.0; // be one degree
+                }
+                for (QGraphicsItem* pGraphicsItem : arpGraphicsItemsSelected) {
+                    CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
+                    // Children will be moved together with their parents ...
+                    if (pGraphObj != nullptr && pGraphicsItem->parentItem() == nullptr) {
+                        fRotAngle_deg = 0.0; //pGraphObj->getRotationAngleInDegree();
+                        fRotAngle_deg += fRotAngleOffs_deg;
+                        //pGraphObj->setRotationAngleInDegree(fRotAngle_deg);
                     }
                 }
-            //} // if( m_editTool == EEditTool::Select )
+            }
         }
 
         // Pressed key to delete selected objects ...
@@ -5210,7 +4951,7 @@ protected: // auxiliary methods
 //                            }
 //                        }
 //                        if (bBringToFront) {
-//                            bringToFront(pGraphicsItemHit, arpGraphicsItemsIntersected);
+//                            bringToFrontByIncreasingZValue(pGraphicsItemHit, arpGraphicsItemsIntersected);
 //                            pGraphicsItemHit->setAcceptedMouseButtons(Qt::LeftButton|Qt::RightButton|Qt::MiddleButton|Qt::XButton1|Qt::XButton2);
 //                            // Append object hit by mouse cursor to list of objects temporarily brought to front.
 //                            bool bGraphObjBroughtToFrontFound = false;
@@ -5242,7 +4983,7 @@ protected: // auxiliary methods
 //    for (QGraphicsItem* pGraphicsItem : m_arpGraphicsItemsBroughtToFront) {
 //        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
 //        if (pGraphObj != nullptr) {
-//            pGraphObj->resetStackingOrderValueToOriginalValue();
+//            pGraphObj->resetStackingOrderZValueToOriginalValue();
 //        }
 //    }
 //    m_arpGraphicsItemsBroughtToFront.clear();
@@ -5252,7 +4993,6 @@ protected: // auxiliary methods
 //        // If no item has been hit ...
 //        if (selectedItems().size() == 0) {
 //            // .. create selection rectangle area if not yet existing.
-//            //setMode(EMode::Undefined, EEditTool::Undefined, EEditMode::None, EEditResizeMode::None, false);
 //            QRectF rctSelectionArea(
 //                /* x      */ i_pEv->scenePos().x(),
 //                /* y      */ i_pEv->scenePos().y(),

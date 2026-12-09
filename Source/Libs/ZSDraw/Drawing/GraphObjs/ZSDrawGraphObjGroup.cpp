@@ -595,9 +595,9 @@ void CGraphObjGroup::addToGroup(CGraphObj* i_pGraphObj, bool i_bGraphObjCoordina
         // moved to its new position in the tree of objects before adding the item to the GraphicsItemGroup.
         // In addition the signal/slot connection of geometryOnSceneChanged need to be newly set.
         CGraphObjGroup* pGraphObjGroupPrev = i_pGraphObj->parentGroup();
-        m_pDrawingScene->getGraphObjsIdxTree()->move(i_pGraphObj, this);
         i_pGraphObj->blockItemChangeUpdatePhysValCoors(true);
         QGraphicsItemGroup_addToGroup(pGraphicsItemChild);
+        m_pDrawingScene->getGraphObjsIdxTree()->move(i_pGraphObj, this);
         i_pGraphObj->blockItemChangeUpdatePhysValCoors(false);
         i_pGraphObj->changeParent(pGraphObjGroupPrev, this);
     }
@@ -809,9 +809,9 @@ void CGraphObjGroup::removeFromGroup( CGraphObj* i_pGraphObj )
         // moved to its new position in the tree of objects before removing the item from the GraphicsItemGroup.
         // In addition the signal/slot connection of geometryOnSceneChanged need to be newly set.
         CGraphObjGroup* pGraphObjGroupNew = parentGroup();
-        m_pDrawingScene->getGraphObjsIdxTree()->move(i_pGraphObj, pGraphObjGroupNew);
         i_pGraphObj->blockItemChangeUpdatePhysValCoors(true);
         QGraphicsItemGroup_removeFromGroup(pGraphicsItemChild);
+        m_pDrawingScene->getGraphObjsIdxTree()->move(i_pGraphObj, pGraphObjGroupNew);
         i_pGraphObj->blockItemChangeUpdatePhysValCoors(false);
         i_pGraphObj->changeParent(this, pGraphObjGroupNew);
     }
@@ -3298,7 +3298,7 @@ QVariant CGraphObjGroup::itemChange( GraphicsItemChange i_change, const QVariant
     else if (i_change == ItemSelectedHasChanged) {
         QGraphicsItem_prepareGeometryChange();
         if (m_pDrawingScene->getMode() == EMode::Edit && isSelected()) {
-            bringToFront();
+            bringToFrontByIncreasingZValue();
             if (m_editMode == EEditMode::CreatingByMouseEvents || m_editMode == EEditMode::ModifyingPolygonPoints) {
                 showSelectionPoints(c_uSelectionPointsPolygonPoints);
                 hideSelectionPoints(c_uSelectionPointsBoundingRectAll);
@@ -3317,7 +3317,7 @@ QVariant CGraphObjGroup::itemChange( GraphicsItemChange i_change, const QVariant
         else {
             setEditMode(EEditMode::None);
             hideSelectionPoints();
-            resetStackingOrderValueToOriginalValue(); // restore ZValue as before selecting the object
+            resetStackingOrderZValueToOriginalValue(); // restore ZValue as before selecting the object
         }
         bSelectedChanged = true;
         bTreeEntryChanged = true;

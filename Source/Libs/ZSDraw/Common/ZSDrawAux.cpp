@@ -67,6 +67,14 @@ const SEnumEntry s_arEnumStrPainterPathElemType[] =
 };
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given QPainterPath::ElementType enum value into a
+           human readable string.
+
+    @param [in] i_type
+       Element type (QPainterPath::ElementType) to be converted.
+
+    @return String representation of the element type.
+*/
 QString ZS::Draw::qPainterPathElemType2Str( int i_type )
 //------------------------------------------------------------------------------
 {
@@ -74,6 +82,20 @@ QString ZS::Draw::qPainterPathElemType2Str( int i_type )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given (simplified) painter path into a human readable
+           string listing all of its elements mapped to scene coordinates.
+
+    @param [in] i_pGraphObj
+        Graphics item used to map the painter path element coordinates
+        (which are in item coordinates) to scene coordinates.
+    @param [in] i_painterPath
+        Painter path to be converted. The path is simplified before being
+        converted.
+
+    @return String containing the number of elements followed by a
+            comma separated list of the element type and position (in scene
+            coordinates) of each element.
+*/
 QString ZS::Draw::qPainterPath2Str( QGraphicsItem* i_pGraphObj, const QPainterPath& i_painterPath )
 //------------------------------------------------------------------------------
 {
@@ -100,6 +122,16 @@ QTransform
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given QTransform::TransformationType bit mask into a
+           human readable, pipe separated string (e.g. "Translate|Rotate").
+
+    @param [in] i_type
+        Bit mask of transformation types (QTransform::TransformationType) to
+        be converted.
+
+    @return String representation of the transformation type(s), or "None" if
+            no transformation type bit is set.
+*/
 QString ZS::Draw::qTransformationType2Str( int i_type )
 //------------------------------------------------------------------------------
 {
@@ -141,6 +173,21 @@ QString ZS::Draw::qTransformationType2Str( int i_type )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given transformation matrix into a human readable list
+           of formulas describing the transformation.
+
+    The returned string list contains the type of the transformation (idx 0),
+    the formula to calculate x' (idx 1) and the formula to calculate y' (idx 2).
+    If the transformation is not affine, the formula to calculate w' (idx 3) and
+    two additional entries indicating that x' and y' have to be divided by w'
+    (idx 4 and 5) are appended.
+
+    @param [in] i_transform
+        Transformation matrix to be converted.
+
+    @return String list with the formulas describing the transformation (see
+            above).
+*/
 QStringList ZS::Draw::qTransformation2StrList( const QTransform& i_transform )
 //------------------------------------------------------------------------------
 {
@@ -300,6 +347,22 @@ const ZS::System::SEnumEntry s_arEnumStrGraphicsItemChange[] =
 };
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given QGraphicsItem::GraphicsItemChange enum value
+           together with the associated value into a human readable string.
+
+    Depending on the given change type the value is converted differently
+    (e.g. as boolean, as graphics item flags, as path of the linked graph obj
+    or drawing scene, as point, as transformation or simply as string).
+
+    @param [in] i_change
+        Change type (QGraphicsItem::GraphicsItemChange) that occurred.
+    @param [in] i_value
+        Value associated with the change.
+    @param [in] i_bIncludeChange
+        If true, the change type itself is included in the returned string.
+
+    @return String representation of the change type and/or its value.
+*/
 QString ZS::Draw::qGraphicsItemChange2Str(int i_change, const QVariant& i_value, bool i_bIncludeChange)
 //------------------------------------------------------------------------------
 {
@@ -372,6 +435,14 @@ QString ZS::Draw::qGraphicsItemChange2Str(int i_change, const QVariant& i_value,
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given QGraphicsItem::GraphicsItemFlags into a human
+           readable, pipe separated string (e.g. "IsMovable|IsSelectable").
+
+    @param [in] i_flags
+        Graphics item flags to be converted.
+
+    @return String representation of the flags set in the given bit mask.
+*/
 QString ZS::Draw::qGraphicsItemFlags2Str(const QGraphicsItem::GraphicsItemFlags& i_flags)
 //------------------------------------------------------------------------------
 {
@@ -480,6 +551,14 @@ const SEnumEntry s_arEnumStrGraphicsItemType[] =
 };
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given QGraphicsItem::Type into a human readable string.
+
+    @param [in] i_type
+        Graphics item type to be converted. May also be QGraphicsItem::UserType
+        or any value defined by a derived class.
+
+    @return String representation of the graphics item type.
+*/
 QString ZS::Draw::qGraphicsItemType2Str(int i_type)
 //------------------------------------------------------------------------------
 {
@@ -499,6 +578,14 @@ QGraphicsItem::QGraphicsSceneEvents
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given event is a QGraphicsSceneEvent.
+
+    @param [in] i_pEv
+        Event to be checked.
+
+    @return true if the event can be dynamically casted to a
+            QGraphicsSceneEvent, false otherwise.
+*/
 bool ZS::Draw::isGraphicsSceneEvent( QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -506,6 +593,14 @@ bool ZS::Draw::isGraphicsSceneEvent( QEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given graphics scene event into a human readable string.
+
+    @param [in] i_pEv
+        Event to be converted.
+
+    @return String containing the event type and whether the event has been
+            accepted.
+*/
 QString ZS::Draw::qGraphicsSceneEvent2Str( QGraphicsSceneEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -513,6 +608,14 @@ QString ZS::Draw::qGraphicsSceneEvent2Str( QGraphicsSceneEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given event is a QGraphicsSceneDragDropEvent.
+
+    @param [in] i_pEv
+        Event to be checked.
+
+    @return true if the event can be dynamically casted to a
+            QGraphicsSceneDragDropEvent, false otherwise.
+*/
 bool ZS::Draw::isGraphicsSceneDragDropEvent( QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -520,6 +623,18 @@ bool ZS::Draw::isGraphicsSceneDragDropEvent( QEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given graphics scene drag and drop event into a human
+           readable string.
+
+    @param [in] i_pEv
+        Event to be converted.
+    @param [in] i_bIncludeMimeData
+        If true, the mime data carried by the event is included in the
+        returned string.
+
+    @return String containing the event's position, buttons, modifiers,
+            possible and proposed drop actions and, if requested, its mime data.
+*/
 QString ZS::Draw::qGraphicsSceneDragDropEvent2Str( QGraphicsSceneDragDropEvent* i_pEv, bool i_bIncludeMimeData )
 //------------------------------------------------------------------------------
 {
@@ -539,6 +654,14 @@ QString ZS::Draw::qGraphicsSceneDragDropEvent2Str( QGraphicsSceneDragDropEvent* 
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given event is a QGraphicsSceneHoverEvent.
+
+    @param [in] i_pEv
+        Event to be checked.
+
+    @return true if the event can be dynamically casted to a
+            QGraphicsSceneHoverEvent, false otherwise.
+*/
 bool ZS::Draw::isGraphicsSceneHoverEvent( QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -546,6 +669,15 @@ bool ZS::Draw::isGraphicsSceneHoverEvent( QEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given graphics scene hover event into a human readable
+           string.
+
+    @param [in] i_pEv
+        Event to be converted.
+
+    @return String containing the event's current and last position (in item,
+            scene and screen coordinates) and the keyboard modifiers.
+*/
 QString ZS::Draw::qGraphicsSceneHoverEvent2Str( QGraphicsSceneHoverEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -557,6 +689,14 @@ QString ZS::Draw::qGraphicsSceneHoverEvent2Str( QGraphicsSceneHoverEvent* i_pEv 
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given event is a QGraphicsSceneMouseEvent.
+
+    @param [in] i_pEv
+        Event to be checked.
+
+    @return true if the event can be dynamically casted to a
+            QGraphicsSceneMouseEvent, false otherwise.
+*/
 bool ZS::Draw::isGraphicsSceneMouseEvent( QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -564,6 +704,16 @@ bool ZS::Draw::isGraphicsSceneMouseEvent( QEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given graphics scene mouse event into a human readable
+           string.
+
+    @param [in] i_pEv
+        Event to be converted.
+
+    @return String containing the event's position (in item, scene and screen
+            coordinates), the button that caused the event, the currently
+            pressed buttons and the keyboard modifiers.
+*/
 QString ZS::Draw::qGraphicsSceneMouseEvent2Str( QGraphicsSceneMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -577,6 +727,14 @@ QString ZS::Draw::qGraphicsSceneMouseEvent2Str( QGraphicsSceneMouseEvent* i_pEv 
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given event is a QGraphicsSceneResizeEvent.
+
+    @param [in] i_pEv
+        Event to be checked.
+
+    @return true if the event can be dynamically casted to a
+            QGraphicsSceneResizeEvent, false otherwise.
+*/
 bool ZS::Draw::isGraphicsSceneResizeEvent( QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -584,6 +742,14 @@ bool ZS::Draw::isGraphicsSceneResizeEvent( QEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given graphics scene resize event into a human
+           readable string.
+
+    @param [in] i_pEv
+        Event to be converted.
+
+    @return String containing the event's new and old size.
+*/
 QString ZS::Draw::qGraphicsSceneResizeEvent2Str( QGraphicsSceneResizeEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -593,6 +759,14 @@ QString ZS::Draw::qGraphicsSceneResizeEvent2Str( QGraphicsSceneResizeEvent* i_pE
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given event is a QGraphicsSceneContextMenuEvent.
+
+    @param [in] i_pEv
+        Event to be checked.
+
+    @return true if the event can be dynamically casted to a
+            QGraphicsSceneContextMenuEvent, false otherwise.
+*/
 bool ZS::Draw::isGraphicsSceneContextMenuEvent( QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -600,6 +774,15 @@ bool ZS::Draw::isGraphicsSceneContextMenuEvent( QEvent* i_pEv )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given context menu event reason into a human readable
+           string.
+
+    @param [in] i_reason
+        Reason (QGraphicsSceneContextMenuEvent::Reason) to be converted.
+
+    @return String representation of the reason, or "? (<value>)" if the
+            reason is out of range.
+*/
 QString ZS::Draw::qGraphicsSceneContextMenuEventReason2Str( QGraphicsSceneContextMenuEvent::Reason i_reason )
 //------------------------------------------------------------------------------
 {
@@ -616,6 +799,15 @@ QString ZS::Draw::qGraphicsSceneContextMenuEventReason2Str( QGraphicsSceneContex
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given context menu event into a human readable string.
+
+    @param [in] i_pEv
+        Event to be converted.
+
+    @return String containing the event's position (in item, scene and screen
+            coordinates) and the reason the context menu event has been
+            triggered.
+*/
 QString ZS::Draw::qGraphicsSceneContextMenuEvent2Str( QGraphicsSceneContextMenuEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
@@ -1174,6 +1366,14 @@ QRectF ZS::Draw::boundingRect(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given line into a polygon with the two end points
+           of the line (P1 and P2) as polygon points.
+
+    @param [in] i_line
+        Line to be converted.
+
+    @return Polygon with 2 points (P1 and P2 of the line).
+*/
 QPolygonF ZS::Draw::line2Polygon(const QLineF& i_line)
 //------------------------------------------------------------------------------
 {
@@ -1183,6 +1383,23 @@ QPolygonF ZS::Draw::line2Polygon(const QLineF& i_line)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given rectangle into a polygon using either the default
+           order of corner and/or center selection points (TopLeft, TopRight,
+           BottomRight, BottomLeft) or the given list of selection points.
+
+    @param [in] i_rct
+        Rectangle to be converted.
+    @param [in] i_iSelPtsCount
+        Number of selection points in i_pSelPts. Ignored if i_pSelPts is nullptr.
+    @param [in] i_pSelPts
+        Optional array of selection points defining which points of the
+        rectangle (corners and/or center points) should be added to the
+        resulting polygon and in which order. If nullptr, the default order
+        (TopLeft, TopRight, BottomRight, BottomLeft) is used.
+
+    @return Polygon containing the coordinates of the requested selection
+            points of the rectangle.
+*/
 QPolygonF ZS::Draw::rect2Polygon(const QRectF& i_rct, int i_iSelPtsCount, const ESelectionPoint* i_pSelPts)
 //------------------------------------------------------------------------------
 {
@@ -1461,6 +1678,26 @@ bool ZS::Draw::isLineHit(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given rectangle (incl. corner and center
+           selection points as well as its border lines) is hit by the given
+           point taking the given tolerance into account.
+
+    @param [in] i_rct
+        Rectangle to be checked.
+    @param [in] i_fillStyle
+        Fill style used to draw the rectangle. For solid pattern, the
+        rectangle is also hit if the point is within the enclosed area.
+    @param [in] i_pt
+        Point to be checked.
+    @param [in] i_fTolerance
+        Tolerance in pixels.
+    @param [out] o_pHitInfo
+        If a valid pointer is passed the hit info is filled with additional
+        info about the hit point (selection point, hit line segment, etc.).
+
+    @return true if the given point hits the rectangle within the given
+            tolerance, false otherwise.
+*/
 bool ZS::Draw::isRectHit(
     const QRectF& i_rct,
     const CEnumFillStyle& i_fillStyle,
@@ -1568,6 +1805,26 @@ bool ZS::Draw::isRectHit(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Checks whether the given ellipse (incl. center selection points as
+           well as its outline) is hit by the given point taking the given
+           tolerance into account.
+
+    @param [in] i_rct
+        Bounding rectangle of the ellipse to be checked.
+    @param [in] i_fillStyle
+        Fill style used to draw the ellipse. For solid pattern, the ellipse
+        is also hit if the point is within the enclosed area.
+    @param [in] i_pt
+        Point to be checked.
+    @param [in] i_fTolerance
+        Tolerance in pixels.
+    @param [out] o_pHitInfo
+        If a valid pointer is passed the hit info is filled with additional
+        info about the hit point (selection point, cursor, etc.).
+
+    @return true if the given point hits the ellipse within the given
+            tolerance, false otherwise.
+*/
 bool ZS::Draw::isEllipseHit(
     const QRectF& i_rct,
     const CEnumFillStyle& i_fillStyle,
@@ -2175,6 +2432,21 @@ QPointF ZS::Draw::rotatePoint(const QPointF& i_ptCenter, const QPointF& i_pt, do
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Rotates the given line around the given center point by the given
+           angle.
+
+    @param [in] i_ptCenter
+        Center point around which the line is rotated.
+    @param [in] i_line
+        Line to be rotated.
+    @param [in] i_fAngle_rad
+        Angle in radiants by which the line's end points have to be rotated
+        around the center point. The angle is counted counter clockwise
+        (3 o'clock = 0°, 12 o'clock = 90°).
+
+    @return Line with both end points (P1 and P2) rotated around the given
+            center point by the given angle.
+*/
 QLineF ZS::Draw::rotateLine(const QPointF& i_ptCenter, const QLineF& i_line, double i_fAngle_rad)
 //------------------------------------------------------------------------------
 {
@@ -2185,6 +2457,21 @@ QLineF ZS::Draw::rotateLine(const QPointF& i_ptCenter, const QLineF& i_line, dou
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Rotates the corner points of the given rectangle around the given
+           center point by the given angle.
+
+    @param [in] i_ptCenter
+        Center point around which the rectangle's corners are rotated.
+    @param [in] i_rct
+        Rectangle whose corners have to be rotated.
+    @param [in] i_fAngle_rad
+        Angle in radiants by which the corner points have to be rotated
+        around the center point. The angle is counted counter clockwise
+        (3 o'clock = 0°, 12 o'clock = 90°).
+
+    @return Polygon with 4 points (TopLeft, TopRight, BottomRight, BottomLeft)
+            each rotated around the given center point by the given angle.
+*/
 QPolygonF ZS::Draw::rotateRect(const QPointF& i_ptCenter, const QRectF& i_rct, double i_fAngle_rad)
 //------------------------------------------------------------------------------
 {
@@ -2198,6 +2485,21 @@ QPolygonF ZS::Draw::rotateRect(const QPointF& i_ptCenter, const QRectF& i_rct, d
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Rotates all points of the given polygon around the given center
+           point by the given angle.
+
+    @param [in] i_ptCenter
+        Center point around which the polygon's points are rotated.
+    @param [in] i_polygon
+        Polygon whose points have to be rotated.
+    @param [in] i_fAngle_rad
+        Angle in radiants by which the points have to be rotated around the
+        center point. The angle is counted counter clockwise (3 o'clock = 0°,
+        12 o'clock = 90°). If 0.0, the points are copied unchanged.
+
+    @return Polygon with the same number of points as the given polygon, each
+            rotated around the given center point by the given angle.
+*/
 QPolygonF ZS::Draw::rotatePolygon(const QPointF& i_ptCenter, const QPolygonF& i_polygon, double i_fAngle_rad)
 //------------------------------------------------------------------------------
 {
@@ -2217,6 +2519,18 @@ QPolygonF ZS::Draw::rotatePolygon(const QPointF& i_ptCenter, const QPolygonF& i_
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Normalizes the given polygon by removing "identical" points
+           (rounded to integer precision) and points lying on a direct line
+           between two of their neighbor points.
+
+    @param [in] i_plg
+        Polygon to be normalized.
+    @param [in] i_iPrecision
+        Tolerance (in pixels) used to detect whether a point lies on the
+        direct line between two of its neighbor points (see isLineHit()).
+
+    @return Normalized polygon with redundant points removed.
+*/
 QPolygonF ZS::Draw::normalizePolygon(const QPolygonF& i_plg, int i_iPrecision)
 //------------------------------------------------------------------------------
 {
@@ -2332,6 +2646,17 @@ QPolygonF ZS::Draw::normalizePolygon(const QPolygonF& i_plg, int i_iPrecision)
 //} // rotatePolygonRectSelectionPoints2HorRectSelectionPoints
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the center point of the bounding rectangle defined by the
+           given polygon (expected to contain 4 points of a, possibly rotated,
+           rectangle).
+
+    @param [in] i_polygonRect
+        Polygon with 4 points describing a (possibly rotated) rectangle.
+
+    @return Center point of the bounding rectangle of the given polygon, or
+            a default constructed (0, 0) point if the polygon does not
+            contain exactly 4 points.
+*/
 QPointF ZS::Draw::getCenterPointOfPolygonRect( const QPolygonF& i_polygonRect )
 //------------------------------------------------------------------------------
 {
@@ -2374,6 +2699,18 @@ QPointF ZS::Draw::getCenterPointOfPolygonRect( const QPolygonF& i_polygonRect )
 } // getCenterPointOfPolygonRect
 
 //------------------------------------------------------------------------------
+/*! @brief Calculates the mass center (centroid) point of the given polygon.
+
+    For polygons with just one or two points the mass center is simply the
+    point itself respectively the center of the line between the two points.
+    For polygons with more than two points the mass center is calculated using
+    the standard centroid formula based on the signed area of the polygon.
+
+    @param [in] i_polygon
+        Polygon for which the mass center point should be calculated.
+
+    @return Mass center (centroid) point of the polygon.
+*/
 QPointF ZS::Draw::getMassCenterPointOfPolygon( const QPolygonF& i_polygon )
 //------------------------------------------------------------------------------
 {
@@ -2406,6 +2743,17 @@ QPointF ZS::Draw::getMassCenterPointOfPolygon( const QPolygonF& i_polygon )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the (axis aligned, not rotated) bounding rectangle of the
+           given polygon as a 4 point polygon (TopLeft, TopRight, BottomRight,
+           BottomLeft).
+
+    @param [in] i_polygon
+        Polygon for which the bounding rectangle should be calculated.
+
+    @return Polygon with 4 points describing the bounding rectangle of the
+            given polygon. If the given polygon is empty, all 4 points are
+            default constructed (0, 0) points.
+*/
 QPolygonF ZS::Draw::getBoundingRectPolygon( const QPolygonF& i_polygon )
 //------------------------------------------------------------------------------
 {
@@ -2449,6 +2797,18 @@ QPolygonF ZS::Draw::getBoundingRectPolygon( const QPolygonF& i_polygon )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the two focus points of the ellipse defined by the given
+           bounding rectangle.
+
+    If the ellipse is a circle (width equals height) both focus points are
+    identical and located at the center of the rectangle.
+
+    @param [in] i_rct
+        Bounding rectangle of the ellipse.
+
+    @return Polygon with 2 points containing the coordinates of the two focus
+            points of the ellipse.
+*/
 QPolygonF ZS::Draw::getEllipseFocusPoints( const QRectF& i_rct )
 //------------------------------------------------------------------------------
 {
@@ -2472,6 +2832,15 @@ QPolygonF ZS::Draw::getEllipseFocusPoints( const QRectF& i_rct )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Calculates the distance between the center point of the ellipse
+           defined by the given bounding rectangle and one of its focus points.
+
+    @param [in] i_rct
+        Bounding rectangle of the ellipse.
+
+    @return Distance between the ellipse's center and either of its focus
+            points.
+*/
 double ZS::Draw::getEllipseCenterFocusDist( const QRectF& i_rct )
 //------------------------------------------------------------------------------
 {
@@ -2486,6 +2855,20 @@ double ZS::Draw::getEllipseCenterFocusDist( const QRectF& i_rct )
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the coordinates of the given selection point on the given
+           line.
+
+    Only ESelectionPoint::Center, ESelectionPoint::TopLeft (interpreted as P1)
+    and ESelectionPoint::BottomRight (interpreted as P2) are supported.
+
+    @param [in] i_lin
+        Line with the given selection point.
+    @param [in] i_selPt
+        Selection point at the line whose coordinates have to be returned.
+
+    @return Coordinates of the selection point, or a default constructed
+            (0, 0) point if the given selection point is not supported.
+*/
 QPointF ZS::Draw::getSelectionPointCoors( const QLineF& i_lin, ESelectionPoint i_selPt )
 //------------------------------------------------------------------------------
 {
@@ -2931,6 +3314,16 @@ QLineF ZS::Draw::getPerpendicularLine(
 //}
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given integer polygon into a human readable string.
+
+    @param [in] i_polygon
+        Polygon to be converted.
+    @param [in] i_strSeparator
+        Separator to be used between the individual polygon points.
+
+    @return String containing the number of points followed by a list of the
+            index and coordinates of each polygon point.
+*/
 QString ZS::Draw::qPolygon2Str( const QPolygon& i_polygon, const QString& i_strSeparator )
 //------------------------------------------------------------------------------
 {
@@ -2947,6 +3340,25 @@ QString ZS::Draw::qPolygon2Str( const QPolygon& i_polygon, const QString& i_strS
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Converts the given floating point polygon into a human readable
+           string.
+
+    @param [in] i_polygon
+        Polygon to be converted.
+    @param [in] i_strSeparator
+        Separator to be used between the individual polygon points.
+    @param [in] i_cF
+        Format character forwarded to qPoint2Str() to format each coordinate.
+    @param [in] i_iPrecision
+        Number of decimal digits forwarded to qPoint2Str() to format each
+        coordinate.
+    @param [in] i_bRound2Nearest
+        If true, forwarded to qPoint2Str() to round each coordinate to the
+        nearest representable value at the given precision.
+
+    @return String containing the number of points followed by a list of the
+            index and coordinates of each polygon point.
+*/
 QString ZS::Draw::qPolygon2Str( const QPolygonF& i_polygon, const QString& i_strSeparator, char i_cF, int i_iPrecision, bool i_bRound2Nearest )
 //------------------------------------------------------------------------------
 {
@@ -3004,11 +3416,110 @@ QString ZS::Draw::qPolygon2Str( const QPolygonF& i_polygon, const QString& i_str
 //    return plg;
 //}
 
+//------------------------------------------------------------------------------
+/*! @brief Returns the graphical objects contained in the given list of
+           graphics items, filtered by the given parent group and sorted by
+           the given sort order.
+
+    Items which are not graphical objects (CGraphObj), selection points or
+    labels are ignored. Only items whose parent branch matches the given
+    parent group (or, if i_pGraphObjGroupParent is nullptr, items without a
+    parent branch) are included in the result.
+
+    @param [in] i_pGraphObjGroupParent
+        Parent group the items must belong to in order to be included in the
+        result. If nullptr, only items without a parent branch are included.
+    @param [in] i_arpGraphicItems
+        List of graphics items to be filtered and sorted.
+    @param [in] i_sortOrder
+        Desired sort order of the resulting list. For stacking order the
+        items are sorted by their index within the parent branch, for name
+        order the items are sorted alphabetically by their name.
+
+    @return List of graphical objects matching the given parent group, sorted
+            according to the given sort order.
+*/
+QList<CGraphObj*> ZS::Draw::sortItems(
+    CGraphObjGroup* i_pGraphObjGroupParent,
+    QList<QGraphicsItem*> i_arpGraphicItems,
+    EGraphObjSortOrder i_sortOrder)
+//------------------------------------------------------------------------------
+{
+    QList<CGraphObj*> arpGraphObjsSorted;
+    if (    (i_sortOrder == EGraphObjSortOrder::StackingOrderAscending)
+        ||  (i_sortOrder == EGraphObjSortOrder::StackingOrderDescending))
+    {
+        std::map<int, CGraphObj*> arpMapGraphObjsSorted;
+        for (QGraphicsItem* pGraphicsItem : i_arpGraphicItems) {
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
+            if ((pGraphObj != nullptr) && !pGraphObj->isSelectionPoint() && !pGraphObj->isLabel()) {
+                if (i_pGraphObjGroupParent == nullptr) {
+                    if (pGraphObj->parentGroup() == nullptr) {
+                        arpMapGraphObjsSorted.emplace(pGraphObj->indexInParentBranch(), pGraphObj);
+                    }
+                }
+                else  {
+                    if (pGraphObj->parentGroup() == i_pGraphObjGroupParent) {
+                        arpMapGraphObjsSorted.emplace(pGraphObj->indexInParentBranch(), pGraphObj);
+                    }
+                }
+            }
+        }
+        if (i_sortOrder == EGraphObjSortOrder::StackingOrderDescending) {
+            for (auto it = arpMapGraphObjsSorted.rbegin(); it != arpMapGraphObjsSorted.rend(); ++it) {
+                arpGraphObjsSorted.append(it->second);
+            }
+        }
+        else {
+            for (auto it = arpMapGraphObjsSorted.cbegin(); it != arpMapGraphObjsSorted.cend(); ++it) {
+                arpGraphObjsSorted.append(it->second);
+            }
+        }
+    }
+    else {
+        std::map<QString, CGraphObj*> arpMapGraphObjsSorted;
+        for (QGraphicsItem* pGraphicsItem : i_arpGraphicItems) {
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
+            if (i_pGraphObjGroupParent == nullptr) {
+                if (pGraphObj->parentBranch() == nullptr) {
+                    arpMapGraphObjsSorted.emplace(pGraphObj->name(), pGraphObj);
+                }
+            }
+            else  {
+                if (pGraphObj->parentBranch() == i_pGraphObjGroupParent) {
+                    arpMapGraphObjsSorted.emplace(pGraphObj->name(), pGraphObj);
+                }
+            }
+        }
+        if (i_sortOrder == EGraphObjSortOrder::NameDescending) {
+            for (auto it = arpMapGraphObjsSorted.rbegin(); it != arpMapGraphObjsSorted.rend(); ++it) {
+                arpGraphObjsSorted.append(it->second);
+            }
+        }
+        else {
+            for (auto it = arpMapGraphObjsSorted.cbegin(); it != arpMapGraphObjsSorted.cend(); ++it) {
+                arpGraphObjsSorted.append(it->second);
+            }
+        }
+    }
+    return arpGraphObjsSorted;
+}
+
 //==============================================================================
 // namespace ZS::Draw::XmlStreamParser
 //==============================================================================
 
 //------------------------------------------------------------------------------
+/*! @brief Raises an error on the given XML stream reader indicating that a
+           mandatory attribute has not been defined for the given element.
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader on which the error is raised.
+    @param [in] i_strElemName
+        Name of the XML element the attribute belongs to.
+    @param [in] i_strAttrName
+        Name of the missing attribute.
+*/
 void ZS::Draw::XmlStreamParser::raiseErrorAttributeNotDefined(
     QXmlStreamReader& i_xmlStreamReader,
     const QString& i_strElemName,
@@ -3020,6 +3531,18 @@ void ZS::Draw::XmlStreamParser::raiseErrorAttributeNotDefined(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Raises an error on the given XML stream reader indicating that an
+           attribute's value could not be converted or is out of range.
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader on which the error is raised.
+    @param [in] i_strElemName
+        Name of the XML element the attribute belongs to.
+    @param [in] i_strAttrName
+        Name of the attribute whose value is invalid.
+    @param [in] i_strAttrVal
+        Invalid value read for the attribute.
+*/
 void ZS::Draw::XmlStreamParser::raiseErrorAttributeOutOfRange(
     QXmlStreamReader& i_xmlStreamReader,
     const QString& i_strElemName,
@@ -3032,6 +3555,29 @@ void ZS::Draw::XmlStreamParser::raiseErrorAttributeOutOfRange(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the scale dimension unit from the given
+           attribute of the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Scale dimension unit read from the attribute, or i_eDefaultVal if
+            the attribute was missing and not mandatory.
+*/
 CEnumScaleDimensionUnit ZS::Draw::XmlStreamParser::getDimensionUnit(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3062,6 +3608,29 @@ CEnumScaleDimensionUnit ZS::Draw::XmlStreamParser::getDimensionUnit(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the Y axis scale orientation from the given
+           attribute of the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Y axis scale orientation read from the attribute, or i_eDefaultVal
+            if the attribute was missing and not mandatory.
+*/
 CEnumYScaleAxisOrientation ZS::Draw::XmlStreamParser::getYScaleAxisOrientation(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3092,6 +3661,29 @@ CEnumYScaleAxisOrientation ZS::Draw::XmlStreamParser::getYScaleAxisOrientation(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the normed paper size from the given attribute
+           of the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Normed paper size read from the attribute, or i_eDefaultVal if the
+            attribute was missing and not mandatory.
+*/
 CEnumNormedPaperSize ZS::Draw::XmlStreamParser::getNormedPaperSize(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3122,6 +3714,29 @@ CEnumNormedPaperSize ZS::Draw::XmlStreamParser::getNormedPaperSize(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the orientation from the given attribute of the
+           given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Orientation read from the attribute, or i_eDefaultVal if the
+            attribute was missing and not mandatory.
+*/
 CEnumOrientation ZS::Draw::XmlStreamParser::getOrientation(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3152,6 +3767,29 @@ CEnumOrientation ZS::Draw::XmlStreamParser::getOrientation(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the line style from the given attribute of the
+           given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Line style read from the attribute, or i_eDefaultVal if the
+            attribute was missing and not mandatory.
+*/
 CEnumLineStyle ZS::Draw::XmlStreamParser::getLineStyle(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3182,6 +3820,29 @@ CEnumLineStyle ZS::Draw::XmlStreamParser::getLineStyle(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the text size from the given attribute of the
+           given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Text size read from the attribute, or i_eDefaultVal if the
+            attribute was missing and not mandatory.
+*/
 ETextSize ZS::Draw::XmlStreamParser::getTextSize(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3212,6 +3873,29 @@ ETextSize ZS::Draw::XmlStreamParser::getTextSize(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the text style from the given attribute of the
+           given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaulVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Text style read from the attribute, or i_eDefaulVal if the
+            attribute was missing and not mandatory.
+*/
 CEnumTextStyle ZS::Draw::XmlStreamParser::getTextStyle(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3242,6 +3926,29 @@ CEnumTextStyle ZS::Draw::XmlStreamParser::getTextStyle(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the text effect from the given attribute of the
+           given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_eDefaultVal
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Text effect read from the attribute, or i_eDefaultVal if the
+            attribute was missing and not mandatory.
+*/
 CEnumTextEffect ZS::Draw::XmlStreamParser::getTextEffect(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3272,6 +3979,30 @@ CEnumTextEffect ZS::Draw::XmlStreamParser::getTextEffect(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the unit from the given attribute of the given
+           element's attributes.
+
+    If the attribute is missing and marked as mandatory, an error is raised
+    on the XML stream reader (see raiseErrorAttributeNotDefined()). If the
+    attribute value does not represent a valid unit, an error is raised via
+    raiseErrorAttributeOutOfRange().
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_unitDefault
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Unit read from the attribute, or i_unitDefault if the attribute
+            was missing and not mandatory.
+*/
 CUnit ZS::Draw::XmlStreamParser::getUnit(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3301,6 +4032,30 @@ CUnit ZS::Draw::XmlStreamParser::getUnit(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the physical value from the given attribute of
+           the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, an error is raised
+    on the XML stream reader (see raiseErrorAttributeNotDefined()). If the
+    attribute value does not represent a valid physical value, an error is
+    raised via raiseErrorAttributeOutOfRange().
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_physValDefault
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Physical value read from the attribute, or i_physValDefault if
+            the attribute was missing and not mandatory.
+*/
 CPhysVal ZS::Draw::XmlStreamParser::getPhysVal(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3331,6 +4086,29 @@ CPhysVal ZS::Draw::XmlStreamParser::getPhysVal(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads the font family from the given attribute of the given
+           element's attributes.
+
+    If the attribute is missing and marked as mandatory, an error is raised
+    on the XML stream reader (see raiseErrorAttributeNotDefined()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_fntDefault
+        Default font (and family) returned if the attribute is missing and
+        not mandatory.
+
+    @return Font with the family set to the attribute's value, or i_fntDefault
+            if the attribute was missing and not mandatory.
+*/
 QFont ZS::Draw::XmlStreamParser::getFont(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3354,6 +4132,29 @@ QFont ZS::Draw::XmlStreamParser::getFont(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the color from the given attribute of the given
+           element's attributes.
+
+    If the attribute is missing and marked as mandatory, an error is raised
+    on the XML stream reader (see raiseErrorAttributeNotDefined()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_clrDefault
+        Default color returned if the attribute is missing and not mandatory.
+
+    @return Color read from the attribute (parsed via QColor::setNamedColor()
+            or QColor::fromString() depending on the Qt version), or
+            i_clrDefault if the attribute was missing and not mandatory.
+*/
 QColor ZS::Draw::XmlStreamParser::getColor(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3381,6 +4182,29 @@ QColor ZS::Draw::XmlStreamParser::getColor(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the boolean value from the given attribute of
+           the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_bValDefault
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Boolean value read from the attribute, or i_bValDefault if the
+            attribute was missing and not mandatory.
+*/
 bool ZS::Draw::XmlStreamParser::getBoolVal(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3411,6 +4235,29 @@ bool ZS::Draw::XmlStreamParser::getBoolVal(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the integer value from the given attribute of
+           the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_iValDefault
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Integer value read from the attribute, or i_iValDefault if the
+            attribute was missing and not mandatory.
+*/
 int ZS::Draw::XmlStreamParser::getIntVal(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3441,6 +4288,34 @@ int ZS::Draw::XmlStreamParser::getIntVal(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts a pair of two integer values, separated by the
+           given delimiter, from the given attribute of the given element's
+           attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value does
+    not consist of exactly two integer values separated by the given
+    delimiter, an error is raised on the XML stream reader (see
+    raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_strDelimiter
+        Delimiter used to split the attribute's value into the two integer
+        values.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_valDefault
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Pair of integer values read from the attribute, or i_valDefault if
+            the attribute was missing and not mandatory.
+*/
 std::pair<int, int> ZS::Draw::XmlStreamParser::getIntPair(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,
@@ -3487,6 +4362,29 @@ std::pair<int, int> ZS::Draw::XmlStreamParser::getIntPair(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Reads and converts the double value from the given attribute of
+           the given element's attributes.
+
+    If the attribute is missing and marked as mandatory, or if its value
+    cannot be converted, an error is raised on the XML stream reader
+    (see raiseErrorAttributeNotDefined() and raiseErrorAttributeOutOfRange()).
+
+    @param [in,out] i_xmlStreamReader
+        XML stream reader used to raise an error if necessary.
+    @param [in] i_xmlStreamAttrs
+        Attributes of the current XML element.
+    @param [in] i_strElemName
+        Name of the XML element (used for error messages).
+    @param [in] i_strAttrName
+        Name of the attribute to be read.
+    @param [in] i_bAttrIsMandatory
+        If true, an error is raised if the attribute is missing.
+    @param [in] i_fValDefault
+        Default value returned if the attribute is missing and not mandatory.
+
+    @return Double value read from the attribute, or i_fValDefault if the
+            attribute was missing and not mandatory.
+*/
 double ZS::Draw::XmlStreamParser::getDoubleVal(
     QXmlStreamReader& i_xmlStreamReader,
     QXmlStreamAttributes& i_xmlStreamAttrs,

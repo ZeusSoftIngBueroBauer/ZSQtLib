@@ -575,7 +575,7 @@ may result in using the software modules.
 //        // <Widget> Stacking Order
 //        //========================
 //
-//        m_fZValue = m_pGraphObj->getStackingOrderValue();
+//        m_fZValue = m_pGraphObj->getStackingOrderZValue();
 //
 //        m_pWdgtStackingOrder = new QWidget();
 //        m_pLytWdgtStackingOrder = new QVBoxLayout();
@@ -805,10 +805,10 @@ may result in using the software modules.
 //
 //    if( m_pWdgtStackingOrder != nullptr )
 //    {
-//        m_pGraphObj->setStackingOrderValue(m_fZValue);
+//        m_pGraphObj->setStackingOrderZValue(m_fZValue);
 //    }
 //} // applyChanges
-//
+
 ////------------------------------------------------------------------------------
 //void CWdgtFormatGraphObjsGeometry::resetChanges()
 ////------------------------------------------------------------------------------
@@ -929,7 +929,7 @@ may result in using the software modules.
 //
 //        if( !bHasChanges && m_pWdgtStackingOrder != nullptr )
 //        {
-//            double fZValue = m_pGraphObj->getStackingOrderValue();
+//            double fZValue = m_pGraphObj->getStackingOrderZValue();
 //
 //            if( fZValue != m_fZValue )
 //            {
@@ -970,7 +970,7 @@ may result in using the software modules.
 //    m_ptPos = m_pGraphicsItem->pos();
 //    //m_size = m_pGraphObj->getSize(Units.Length.px).toQSizeF();
 //    m_fRotAngle_deg = 0.0; //m_pGraphObj->getRotationAngleInDegree();
-//    m_fZValue = m_pGraphObj->getStackingOrderValue();
+//    m_fZValue = m_pGraphObj->getStackingOrderZValue();
 //
 //    if( m_pEdtPosX != nullptr )
 //    {

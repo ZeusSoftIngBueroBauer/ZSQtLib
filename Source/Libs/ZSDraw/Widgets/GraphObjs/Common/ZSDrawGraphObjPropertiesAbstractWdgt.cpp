@@ -250,6 +250,12 @@ void CWdgtGraphObjPropertiesAbstract::setGraphObj(const QString& i_strKeyInTree)
                 m_pGraphObj, &CGraphObj::indexInParentBranchChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjIndexInParentBranchChanged);
             QObject::disconnect(
+                m_pGraphObj, &CGraphObj::zValueChanged,
+                this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderZValueChanged);
+            QObject::disconnect(
+                m_pGraphObj, &CGraphObj::stackingOrderChanged,
+                this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderChanged);
+            QObject::disconnect(
                 m_pGraphObj, &CGraphObj::typeChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjTypeChanged);
         }
@@ -315,6 +321,12 @@ void CWdgtGraphObjPropertiesAbstract::setGraphObj(const QString& i_strKeyInTree)
             QObject::connect(
                 m_pGraphObj, &CGraphObj::indexInParentBranchChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjIndexInParentBranchChanged);
+            QObject::connect(
+                m_pGraphObj, &CGraphObj::zValueChanged,
+                this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderZValueChanged);
+            QObject::connect(
+                m_pGraphObj, &CGraphObj::stackingOrderChanged,
+                this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderChanged);
             QObject::connect(
                 m_pGraphObj, &CGraphObj::typeChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjTypeChanged);
@@ -975,6 +987,109 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjIndexInParentBranchChanged(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjIndexInParentBranchChanged",
+        /* strAddInfo   */ strMthInArgs);
+
+    // When applying the changes from the edit controls by invoking "acceptChanges"
+    // the ContentChangedSignalBlockedCounter is incremented to avoid that
+    // "onGraphObjChanged" overwrites settings in edit controls which haven't been
+    // applied yet. E.g. if the line width and the pen color are changed, both values
+    // will be set one after another at the graphical object. When applying line width
+    // "onGraphObjChanged" is called and the current pen color setting of the user
+    // control would be overwritten with the current pen color of the graphical object.
+    if (m_iContentChangedSignalBlockedCounter == 0)
+    {
+        {
+            CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
+
+            // Here the derived class should apply the properties from the graphical
+            // object to the edit controls.
+            fillEditControls();
+        }
+
+        // If the "contentChanged" signal is no longer blocked and the content of
+        // properties widget has been changed ...
+        if (m_iContentChangedSignalBlockedCounter == 0 && m_bContentChanged) {
+            // .. emit the contentChanged signal and update the enabled state
+            // of the Apply and Reset buttons.
+            updateButtonsEnabled();
+            emit_contentChanged();
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderZValueChanged(
+    CGraphObj* i_pGraphObj, double i_fZValue)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "GraphObj: " + QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path()) +
+            ", ZValue: " + QString::number(i_fZValue);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderZValueChanged",
+        /* strAddInfo   */ strMthInArgs);
+
+    // When applying the changes from the edit controls by invoking "acceptChanges"
+    // the ContentChangedSignalBlockedCounter is incremented to avoid that
+    // "onGraphObjChanged" overwrites settings in edit controls which haven't been
+    // applied yet. E.g. if the line width and the pen color are changed, both values
+    // will be set one after another at the graphical object. When applying line width
+    // "onGraphObjChanged" is called and the current pen color setting of the user
+    // control would be overwritten with the current pen color of the graphical object.
+    if (m_iContentChangedSignalBlockedCounter == 0)
+    {
+        {
+            CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
+
+            // Here the derived class should apply the properties from the graphical
+            // object to the edit controls.
+            fillEditControls();
+        }
+
+        // If the "contentChanged" signal is no longer blocked and the content of
+        // properties widget has been changed ...
+        if (m_iContentChangedSignalBlockedCounter == 0 && m_bContentChanged) {
+            // .. emit the contentChanged signal and update the enabled state
+            // of the Apply and Reset buttons.
+            updateButtonsEnabled();
+            emit_contentChanged();
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot method connected to the stackingOrderChanged signal of the
+           graphical object.
+
+    @param i_pGraphObj [in]
+        The graphical object whose key has changed.
+    @param i_pGraphObjPredecessorNew [in]
+        The new predecessor in the stacking order.
+    @param i_pGraphObjPredecessorOld [in]
+        The previous predecessor in the stacking order.
+    @param i_pGraphObjSuccessorNew [in]
+        The new successor in the stacking order.
+    @param i_pGraphObjSuccessorOld [in]
+        The previous successor in the stacking order.
+*/
+void CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderChanged(
+    CGraphObj* i_pGraphObj, CGraphObj* i_pGraphObjPredecessor, CGraphObj* i_pGraphObjSuccessor)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "GraphObj: " + QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path()) +
+            ", Predecessor: " + QString(i_pGraphObjPredecessor == nullptr ? "null" : i_pGraphObjPredecessor->path()) +
+            ", Successsor: " + QString(i_pGraphObjSuccessor == nullptr ? "null" : i_pGraphObjSuccessor->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderChanged",
         /* strAddInfo   */ strMthInArgs);
 
     // When applying the changes from the edit controls by invoking "acceptChanges"

@@ -139,8 +139,8 @@ CGraphObjLabel::CGraphObjLabel(
     setAcceptedMouseButtons(Qt::LeftButton | Qt::RightButton | Qt::MiddleButton | Qt::XButton1 | Qt::XButton2);
     QGraphicsItem_setAcceptHoverEvents(true);
 
-    double fZValueParent = i_selPt.m_pGraphObj->getStackingOrderValue(ERowVersion::Original);
-    setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
+    double fZValueParent = i_selPt.m_pGraphObj->getStackingOrderZValue(ERowVersion::Original);
+    setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
 
     QObject::connect(
         m_selPtLinkedObject.m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
@@ -180,8 +180,8 @@ CGraphObjLabel::CGraphObjLabel(
     setAcceptedMouseButtons(Qt::LeftButton | Qt::RightButton | Qt::MiddleButton | Qt::XButton1 | Qt::XButton2);
     QGraphicsItem_setAcceptHoverEvents(true);
 
-    double fZValueParent = i_selPt.m_pGraphObj->getStackingOrderValue(ERowVersion::Original);
-    setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
+    double fZValueParent = i_selPt.m_pGraphObj->getStackingOrderZValue(ERowVersion::Original);
+    setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
 
     QObject::connect(
         m_selPtLinkedObject.m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
@@ -325,8 +325,8 @@ void CGraphObjLabel::setLinkedObjectSelectionPoint(const SGraphObjSelectionPoint
 
         m_selPtLinkedObject = i_selPt;
 
-        double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderValue();
-        setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
+        double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderZValue();
+        setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetLabels, ERowVersion::Original);
 
         QObject::connect(
             m_selPtLinkedObject.m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
@@ -941,8 +941,8 @@ void CGraphObjLabel::onLinkedObjectZValueChanged(CGraphObj* i_pGraphObjLinked)
 
     // The labels anchor line should be drawn above the parent object.
     // Otherwise the anchor lines may be covered by the painting of the parent object.
-    double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderValue();
-    setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetLabels);
+    double fZValueParent = m_selPtLinkedObject.m_pGraphObj->getStackingOrderZValue();
+    setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetLabels);
 }
 
 /*==============================================================================

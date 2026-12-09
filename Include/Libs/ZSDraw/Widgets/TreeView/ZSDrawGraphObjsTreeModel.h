@@ -27,7 +27,7 @@ may result in using the software modules.
 #ifndef ZSDraw_GraphObjsTreeModel_h
 #define ZSDraw_GraphObjsTreeModel_h
 
-#include "ZSDraw/Common/ZSDrawDllMain.h"
+#include "ZSDraw/Common/ZSDrawCommon.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
 namespace ZS::Draw
@@ -55,8 +55,11 @@ public: // class methods
 public: // ctors and dtor
     CModelIdxTreeGraphObjs( CDrawingScene* i_pDrawingScene, QObject* i_pObjParent = nullptr );
     virtual ~CModelIdxTreeGraphObjs();
-public:
+public: // instance methods
     CDrawingScene* drawingScene() { return m_pDrawingScene; }
+public: // instance methods
+    void setGraphObjSortOrder(EGraphObjSortOrder i_sortOrder);
+    EGraphObjSortOrder graphObjSortOrder() const;
 public: // overridables of base class QAbstractItemModel
     virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const;
 protected: // instance members
@@ -72,6 +75,8 @@ protected: // instance members
     QIcon m_iconBranchEntry;
     /*! Icon used for tree entries representing leave nodes (graphical objects without children). */
     QIcon m_iconLeaveEntry;
+    /*!< Sort order in which the entries should be indicated by the tree view. */
+    EGraphObjSortOrder m_graphObjSortOrder = EGraphObjSortOrder::StackingOrderAscending;
 
 }; // class CModelIdxTreeGraphObjs
 

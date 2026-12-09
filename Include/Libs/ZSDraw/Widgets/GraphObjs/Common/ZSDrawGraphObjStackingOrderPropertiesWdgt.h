@@ -31,6 +31,11 @@ may result in using the software modules.
 
 class QFont;
 
+namespace ZS::System::GUI
+{
+class CComboBoxIconOnly;
+}
+
 namespace ZS::Draw
 {
 //******************************************************************************
@@ -61,12 +66,18 @@ protected: // overridables of base class CWdgtGraphObjPropertiesAbstract
 protected slots:
     void onBtnCollapseClicked(bool i_bChecked = false);
 protected slots:
-    void onEdtStackingOrderValueChanged(int i_iVal);
+    void onEdtStackingOrderZValueChanged(double i_fZValue);
+    void onCmbStackingOrderMoveToFrontActivated(int i_idx);
+    void onCmbStackingOrderMoveToBackActivated(int i_idx);
 private: // auxiliary instance methods
-    void updateEditStackingOrderValue(int i_iStackingOrder);
+    void updateEditStackingOrderZValue(double i_fZValue);
+    void updateEditStackingOrderPredecessor(const QString& i_strPath);
+    void updateEditStackingOrderSuccessor(const QString& i_strPath);
+    void updateEditIndexInParentBranch(int i_idx);
 protected: // instance methods (method tracing)
     void traceValues(ZS::System::CMethodTracer& i_mthTracer, ZS::System::EMethodDir i_mthDir, const QString& i_strFilter = "Common") const override;
 private: // instance members
+    int m_idxInParentBranch = -1;
     /*! Stacking order value of the item.
         All items are drawn in a defined, stable order, and this same order decides which items will
         receive mouse input first when you click on the scene. 
@@ -78,7 +89,9 @@ private: // instance members
         the stacking order value correspondens to the tree items index in the parent branch.
         When changing the stacking order for the item, not just the items got to be moved by invoking
         "QGraphicsItem::stackBefore" but also the tree item got to be moved correspondingly. */
-    int m_iStackingOrder = -1;
+    double m_fStackingOrderZValue = 0.0;
+    QString m_strGraphObjPredecessor;
+    QString m_strGraphObjSuccessor;
     /*! Widget containing the collapsible headline (icon, caption, separator
         line and collapse/expand button). */
     QWidget* m_pWdgtHeadline = nullptr;
@@ -99,12 +112,28 @@ private: // instance members
     /*! Widget containing the grid of edit controls for the text style
         settings. May be hidden/shown via `expand`. */
     QWidget* m_pWdgtStackingOrderSettings = nullptr;
-    /*! Grid layout of m_pWdgtTextStyleSettings. */
-    QHBoxLayout* m_pLytWdgtStackingOrderSettings = nullptr;
-    /*! Label captioned "Font:". */
-    QLabel* m_pLblStackingOrderValue = nullptr;
-    /*! Combo box used to select the font family. */
-    QSpinBox* m_pEdtStackingOrderValue = nullptr;
+    /*! Grid layout arranging the labels and edit controls. */
+    QGridLayout* m_pLytWdgtStackingOrderSettings = nullptr;
+    /*! Label for ZValue. */
+    QLabel* m_pLblStackingOrderZValue = nullptr;
+    /*! Field to indicate and edit the ZValue. */
+    QDoubleSpinBox* m_pEdtStackingOrderZValue = nullptr;
+    /*! Actions combined in a combobox to move the selected item one item to front or on top of all items. */
+    ZS::System::GUI::CComboBoxIconOnly* m_pCmbStackingOrderMoveToFront = nullptr;
+    /*! Label for predecessor in stacking order of the items */
+    QLabel* m_pLblStackingOrderPredecessor = nullptr;
+    /*! Field to indicate the predecessor in stacking order of the item. */
+    QLabel* m_pEdtStackingOrderPredecessor = nullptr;
+    /*! Label for successor in stacking order of the items */
+    QLabel* m_pLblStackingOrderSuccessor = nullptr;
+    /*! Field to indicate the successor in stacking order of the item. */
+    QLabel* m_pEdtStackingOrderSuccessor = nullptr;
+    /*! Actions combined in a combobox to move the selected item one item to back or behind all items. */
+    ZS::System::GUI::CComboBoxIconOnly* m_pCmbStackingOrderMoveToBack = nullptr;
+    /*! Label for IndexInParentBranch. */
+    QLabel* m_pLblIndexInParentBranch = nullptr;
+    /*! Field to indicate the index of the item in its parent branch. */
+    QLabel* m_pEdtIndexInParentBranch = nullptr;
 
 }; // class CWdgtGraphObjStackingOrderProperties
 

@@ -217,8 +217,8 @@ SErrResultInfo CObjFactoryConnectionPoint::saveGraphObj(
     i_xmlStreamWriter.writeAttribute(XmlStreamParser::c_strXmlElemNameSize, physValRect.size().toString(false, ", ", iDecimals));
     i_xmlStreamWriter.writeEndElement();
 
-    if (pGraphObj->getStackingOrderValue() != 0.0) {
-        i_xmlStreamWriter.writeTextElement(XmlStreamParser::c_strXmlElemNameZValue, QString::number(pGraphObj->getStackingOrderValue()));
+    if (pGraphObj->getStackingOrderZValue() != 0.0) {
+        i_xmlStreamWriter.writeTextElement(XmlStreamParser::c_strXmlElemNameZValue, QString::number(pGraphObj->getStackingOrderZValue()));
     }
 
     if (!i_pGraphObj->getTextLabelNames().isEmpty()) {
@@ -352,7 +352,7 @@ CGraphObj* CObjFactoryConnectionPoint::loadGraphObj(
                     }
                     else {
                         fZValue = fTmp;
-                        pGraphObj->setStackingOrderValue(fZValue);
+                        pGraphObj->setStackingOrderZValue(fZValue);
                     }
                 }
                 else if (strElemName == XmlStreamParser::c_strXmlElemNameTextLabels) {

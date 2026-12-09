@@ -29,8 +29,9 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
-#include "ZSSysGUI/ZSSysSepLine.h"
+#include "ZSSysGUI/ZSSysComboBoxIconOnly.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
+#include "ZSSysGUI/ZSSysSepLine.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysMath.h"
 #include "ZSSys/ZSSysRefCountGuard.h"
@@ -155,23 +156,141 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
     //========================
 
     m_pWdgtStackingOrderSettings = new QWidget();
-    m_pLytWdgtStackingOrderSettings = new QHBoxLayout();
+    m_pLytWdgtStackingOrderSettings = new QGridLayout();
     m_pLytWdgtStackingOrderSettings->setContentsMargins(0, 0, 0, 0);
     m_pWdgtStackingOrderSettings->setLayout(m_pLytWdgtStackingOrderSettings);
     m_pLyt->addWidget(m_pWdgtStackingOrderSettings);
 
-    m_pLblStackingOrderValue = new QLabel("Stacking Order:");
-    m_pLytWdgtStackingOrderSettings->addWidget(m_pLblStackingOrderValue);
+    /* Grid Layout (see m_ariClmWidths initialization in ctor of base class CWdgtGraphObjPropertiesAbstract)
 
-    m_pEdtStackingOrderValue = new QSpinBox();
-    m_pEdtStackingOrderValue->setMinimumWidth(40);
-    m_pEdtStackingOrderValue->setMinimum(0);
-    m_pEdtStackingOrderValue->setMaximum(0);
-    m_pEdtStackingOrderValue->setValue(0);
-    m_pLytWdgtStackingOrderSettings->addWidget(m_pEdtStackingOrderValue);
+          |     0    |1| 2 |3|  4  |5| 6   |7| 8    | 
+        --+----------+-+---+-+-----+-+-----+-+------+----
+        0 |          | |   | |     | |     | |      |<-->
+        1 |          | |   | |     | |     | |      |<-->
+        2 |          | |   | |     | |     | |      |<-->
+        3 |IndexInPar| |   | |     | |     | |      |<-->
+    */
+
+    int iClmCount = 9;
+    for (int idxClm = 0; idxClm < iClmCount; ++idxClm) {
+        m_pLytWdgtStackingOrderSettings->setColumnMinimumWidth(idxClm, m_ariClmWidths[idxClm]);
+    }
+    m_pLytWdgtStackingOrderSettings->setColumnStretch(iClmCount, 1);
+
+    // Row 0:
+    const int iClmLblStackingOrderZValue = 0;
+    const int iClmEdtStackingOrderZValue = 3;
+    // Row 1:
+    const int iClmLblStackingOrderPredecessor = 0;
+    const int iClmCmbStackingOrderMoveToFront = 3;
+    const int iClmEdtStackingOrderPredecessor = 4;
+    // Row 2:
+    const int iClmLblStackingOrderSuccessor = 0;
+    const int iClmCmbStackingOrderMoveToBack = 3;
+    const int iClmEdtStackingOrderSuccessor = 4;
+    // Row 3:
+    const int iClmLblIndexInParentBranch = 0;
+    const int iClmEdtIndexInParentBranch = 3;
+
+    // <Row 0> ZValue
+    //----------------------------
+
+    int iRow = 0;
+
+    int iClm = iClmLblStackingOrderZValue;
+    m_pLblIndexInParentBranch = new QLabel("ZValue:");
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pLblIndexInParentBranch, iRow, iClm);
+
+    iClm = iClmEdtStackingOrderZValue;
+    m_pEdtStackingOrderZValue = new QDoubleSpinBox();
+    m_pEdtStackingOrderZValue->setRange(0.0, 1000.0);
+    m_pEdtStackingOrderZValue->setSingleStep(0.1);
+    m_pEdtStackingOrderZValue->setValue(0.0);
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pEdtStackingOrderZValue, iRow, iClm);
     QObject::connect(
-        m_pEdtStackingOrderValue, &QSpinBox::valueChanged,
-        this, &CWdgtGraphObjStackingOrderProperties::onEdtStackingOrderValueChanged);
+        m_pEdtStackingOrderZValue, static_cast<void (QDoubleSpinBox::*)(double)>(&QDoubleSpinBox::valueChanged),
+        this, &CWdgtGraphObjStackingOrderProperties::onEdtStackingOrderZValueChanged);
+
+    // <Row 1> StackingOrderPredecessor
+    //---------------------------------
+
+    iRow = 1;
+
+    iClm = iClmLblStackingOrderPredecessor;
+    m_pLblStackingOrderPredecessor = new QLabel("Predecessor:");
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pLblStackingOrderPredecessor, iRow, iClm);
+
+    QIcon iconEditMoveToFront;
+    QPixmap pxmEditMoveToFront(":/ZS/Draw/EditMoveToFront16x16.png");
+    iconEditMoveToFront.addPixmap(pxmEditMoveToFront);
+
+    QIcon iconEditMoveToTop;
+    QPixmap pxmEditMoveToTop(":/ZS/Draw/EditMoveToTop16x16.png");
+    iconEditMoveToTop.addPixmap(pxmEditMoveToTop);
+
+    iClm = iClmCmbStackingOrderMoveToFront;
+    m_pCmbStackingOrderMoveToFront = new ZS::System::GUI::CComboBoxIconOnly();
+    m_pCmbStackingOrderMoveToFront->addItem(iconEditMoveToFront, "Move one level up");
+    m_pCmbStackingOrderMoveToFront->addItem(iconEditMoveToTop, "Move to top");
+    m_pCmbStackingOrderMoveToFront->setStatusTip(tr("Move the selected item(s) to front"));
+    m_pCmbStackingOrderMoveToFront->setEnabled(true);
+    m_pCmbStackingOrderMoveToFront->setMaximumWidth(64);
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pCmbStackingOrderMoveToFront, iRow, iClm);
+
+    QObject::connect(
+        m_pCmbStackingOrderMoveToFront, &QComboBox::activated,
+        this, &CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivated);
+
+    iClm = iClmEdtStackingOrderPredecessor;
+    m_pEdtStackingOrderPredecessor = new QLabel();
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pEdtStackingOrderPredecessor, iRow, iClm);
+
+    // <Row 2> StackingOrderSuccessor
+    //---------------------------------
+
+    iRow = 2;
+
+    iClm = iClmLblStackingOrderSuccessor;
+    m_pLblStackingOrderSuccessor = new QLabel("Successor:");
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pLblStackingOrderSuccessor, iRow, iClm);
+
+    QIcon iconEditMoveToBack;
+    QPixmap pxmEditMoveToBack(":/ZS/Draw/EditMoveToBack16x16.png");
+    iconEditMoveToBack.addPixmap(pxmEditMoveToBack);
+
+    QIcon iconEditMoveToBottom;
+    QPixmap pxmEditMoveToBottom(":/ZS/Draw/EditMoveToBottom16x16.png");
+    iconEditMoveToBottom.addPixmap(pxmEditMoveToBottom);
+
+    iClm = iClmCmbStackingOrderMoveToBack;
+    m_pCmbStackingOrderMoveToBack = new ZS::System::GUI::CComboBoxIconOnly();
+    m_pCmbStackingOrderMoveToBack->addItem(iconEditMoveToBack, "Move one level down");
+    m_pCmbStackingOrderMoveToBack->addItem(iconEditMoveToBottom, "Move to bottom");
+    m_pCmbStackingOrderMoveToBack->setStatusTip(tr("Move the selected item(s) to back"));
+    m_pCmbStackingOrderMoveToBack->setEnabled(true);
+    m_pCmbStackingOrderMoveToBack->setMaximumWidth(64);
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pCmbStackingOrderMoveToBack, iRow, iClm);
+
+    QObject::connect(
+        m_pCmbStackingOrderMoveToBack, &QComboBox::activated,
+        this, &CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToBackActivated);
+
+    iClm = iClmEdtStackingOrderSuccessor;
+    m_pEdtStackingOrderSuccessor = new QLabel();
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pEdtStackingOrderSuccessor, iRow, iClm);
+
+    // <Row 3> IndexInParentBranch
+    //----------------------------
+
+    iRow = 3;
+
+    iClm = iClmLblIndexInParentBranch;
+    m_pLblIndexInParentBranch = new QLabel("Index in Parent Branch:");
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pLblIndexInParentBranch, iRow, iClm);
+
+    iClm = iClmEdtIndexInParentBranch;
+    m_pEdtIndexInParentBranch = new QLabel();
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pEdtIndexInParentBranch, iRow, iClm);
 
     // Restore visibility
     //-------------------
@@ -255,13 +374,38 @@ bool CWdgtGraphObjStackingOrderProperties::hasChanges() const
 
     bool bHasChanges = false;
 
-    int iStackingOrder = -1;
+    double iIndexInParentBranch = m_idxInParentBranch;
     if (m_pGraphObj != nullptr) {
-        iStackingOrder = m_pGraphObj->indexInParentBranch();
+        iIndexInParentBranch = m_pGraphObj->indexInParentBranch();
     }
-    if (m_iStackingOrder != iStackingOrder) {
+    if (m_idxInParentBranch != iIndexInParentBranch) {
         bHasChanges = true;
     }
+
+    double fStackingOrderZValue = m_fStackingOrderZValue;
+    if (m_pGraphObj != nullptr) {
+        fStackingOrderZValue = m_pGraphObj->getStackingOrderZValue();
+    }
+    if (m_fStackingOrderZValue != fStackingOrderZValue) {
+        bHasChanges = true;
+    }
+
+    QString strPredecessor = m_strGraphObjPredecessor;
+    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderPredecessor() != nullptr)) {
+        strPredecessor = m_pGraphObj->getStackingOrderPredecessor()->path();
+    }
+    if (m_strGraphObjPredecessor != strPredecessor) {
+        bHasChanges = true;
+    }
+
+    QString strSuccessor = m_strGraphObjSuccessor;
+    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderSuccessor() != nullptr)) {
+        strSuccessor = m_pGraphObj->getStackingOrderSuccessor()->path();
+    }
+    if (m_strGraphObjSuccessor != strSuccessor) {
+        bHasChanges = true;
+    }
+
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(bHasChanges);
     }
@@ -301,10 +445,7 @@ void CWdgtGraphObjStackingOrderProperties::applySettings(bool i_bImmediatelyAppl
 
     if (!hasErrors() && hasChanges()) {
         if (m_pGraphObj != nullptr) {
-            //m_pGraphObj->setStackingOrder(m_iStackingOrder, false);
-            //if (i_bImmediatelyApplySettings) {
-            //    m_pGraphObj->updateDrawSettings();
-            //}
+            //m_pGraphObj->setStackingOrderZValue(m_fStackingOrderZValue);
         }
     }
 
@@ -330,17 +471,29 @@ void CWdgtGraphObjStackingOrderProperties::fillEditControls()
         traceValues(mthTracer, EMethodDir::Enter);
     }
 
-    m_iStackingOrder = -1;
-    int iMaxStackingOrder = m_pDrawingScene->getGraphObjsIdxTree()->root()->count();
+    m_idxInParentBranch = -1;
     if (m_pGraphObj != nullptr) {
-        m_iStackingOrder = m_pGraphObj->indexInParentBranch();
-        if (m_pGraphObj->parentBranch() != nullptr) {
-            iMaxStackingOrder = m_pGraphObj->parentBranch()->count() - 1;
-        }
+        m_idxInParentBranch = m_pGraphObj->indexInParentBranch();
     }
-    m_pEdtStackingOrderValue->setMaximum(iMaxStackingOrder);
+    updateEditIndexInParentBranch(m_idxInParentBranch);
 
-    updateEditStackingOrderValue(m_iStackingOrder);
+    m_fStackingOrderZValue = 0.0;
+    if (m_pGraphObj != nullptr) {
+        m_fStackingOrderZValue = m_pGraphObj->getStackingOrderZValue();
+    }
+    updateEditStackingOrderZValue(m_fStackingOrderZValue);
+
+    m_strGraphObjPredecessor = "";
+    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderPredecessor() != nullptr)) {
+        m_strGraphObjPredecessor = m_pGraphObj->getStackingOrderPredecessor()->path();
+    }
+    updateEditStackingOrderPredecessor(m_strGraphObjPredecessor);
+
+    m_strGraphObjSuccessor = "";
+    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderSuccessor() != nullptr)) {
+        m_strGraphObjSuccessor = m_pGraphObj->getStackingOrderSuccessor()->path();
+    }
+    updateEditStackingOrderSuccessor(m_strGraphObjSuccessor);
 
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
         traceValues(mthTracer, EMethodDir::Leave);
@@ -374,17 +527,17 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjStackingOrderProperties::onEdtStackingOrderValueChanged(int i_iVal)
+void CWdgtGraphObjStackingOrderProperties::onEdtStackingOrderZValueChanged(double i_fZValue)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = QString::number(i_iVal);
+        strMthInArgs = QString::number(i_fZValue);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "onEdtStackingOrderValueChanged",
+        /* strMethod    */ "onEdtStackingOrderZValueChanged",
         /* strAddInfo   */ strMthInArgs);
 
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
@@ -394,11 +547,73 @@ void CWdgtGraphObjStackingOrderProperties::onEdtStackingOrderValueChanged(int i_
         m_bContentChanged = true;
     }
     else {
-        m_iStackingOrder = i_iVal;
+        m_fStackingOrderZValue = i_fZValue;
         emit_contentChanged();
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
         traceValues(mthTracer, EMethodDir::Leave);
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot called if an item of the combo box "Edit - Move - ToFront" has been selected.
+
+    @param [in] i_idx
+        Index of the selected item.
+*/
+void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivated(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx: " + QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "onCmbStackingOrderMoveToFrontActivated",
+        /* strAddInfo   */ strMthInArgs);
+
+    bool bMoveOneStepUp = (i_idx == 0);
+    m_pCmbStackingOrderMoveToFront->setCurrentIndex(0);
+
+    if ((m_pGraphObj != nullptr) && (m_pGraphObj->parentBranch() != nullptr)) {
+        if (bMoveOneStepUp && (m_idxInParentBranch > 0)) {
+            int idxPredecessor = m_idxInParentBranch - 1;
+            m_pDrawingScene->getGraphObjsIdxTree()->move(
+                m_pGraphObj, m_pGraphObj->parentBranch(), idxPredecessor);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot called if an item of the combo box "Edit - Move - ToBack" has been selected.
+
+    @param [in] i_idx
+        Index of the selected item.
+*/
+void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToBackActivated(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx: " + QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "onCmbStackingOrderMoveToBackActivated",
+        /* strAddInfo   */ strMthInArgs);
+
+    bool bMoveOneStepDown = (i_idx == 0);
+    m_pCmbStackingOrderMoveToBack->setCurrentIndex(0);
+
+    if ((m_pGraphObj != nullptr) && (m_pGraphObj->parentBranch() != nullptr)) {
+        if (bMoveOneStepDown && (m_idxInParentBranch < (m_pGraphObj->parentBranch()->count() - 1))) {
+            int idxSuccessor = m_idxInParentBranch + 1;
+            m_pDrawingScene->getGraphObjsIdxTree()->move(
+                m_pGraphObj, m_pGraphObj->parentBranch(), idxSuccessor);
+        }
     }
 }
 
@@ -407,20 +622,71 @@ private: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjStackingOrderProperties::updateEditStackingOrderValue(int i_iStackingOrder)
+void CWdgtGraphObjStackingOrderProperties::updateEditStackingOrderZValue(double i_fZValue)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = QString::number(i_iStackingOrder);
+        strMthInArgs = QString::number(i_fZValue);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "updateEditStackingOrderValue",
+        /* strMethod    */ "updateEditStackingOrderZValue",
         /* strAddInfo   */ strMthInArgs );
 
-    m_pEdtStackingOrderValue->setValue(i_iStackingOrder);
+    m_pEdtStackingOrderZValue->setValue(i_fZValue);
+}
+
+//------------------------------------------------------------------------------
+void CWdgtGraphObjStackingOrderProperties::updateEditStackingOrderPredecessor(const QString& i_strPath)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_strPath;
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "updateEditStackingOrderPredecessor",
+        /* strAddInfo   */ strMthInArgs );
+
+    m_pEdtStackingOrderPredecessor->setText(i_strPath);
+}
+
+//------------------------------------------------------------------------------
+void CWdgtGraphObjStackingOrderProperties::updateEditStackingOrderSuccessor(const QString& i_strPath)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_strPath;
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "updateEditStackingOrderSuccessor",
+        /* strAddInfo   */ strMthInArgs );
+
+    m_pEdtStackingOrderSuccessor->setText(i_strPath);
+}
+
+//------------------------------------------------------------------------------
+void CWdgtGraphObjStackingOrderProperties::updateEditIndexInParentBranch(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "updateEditIndexInParentBranch",
+        /* strAddInfo   */ strMthInArgs );
+
+    m_pEdtIndexInParentBranch->setText(QString::number(i_idx));
 }
 
 /*==============================================================================
@@ -438,9 +704,27 @@ void CWdgtGraphObjStackingOrderProperties::traceValues(
         if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
         else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
         else strRuntimeInfo = "   ";
-        strRuntimeInfo += "StackingOrder: " + QString::number(m_iStackingOrder) +
-            ", GraphObj.StackingOrder: " +
-                QString(m_pGraphObj == nullptr ? "?" : QString::number(m_pGraphObj->indexInParentBranch()));
+        strRuntimeInfo += "Cached {IndexInParentBranch: " + QString::number(m_idxInParentBranch) + 
+            ", ZValue: " + QString::number(m_fStackingOrderZValue) +
+            ", Predecessor: " + m_strGraphObjPredecessor +
+            ", Sucessor: " + m_strGraphObjSuccessor + "}";
+        i_mthTracer.trace(strRuntimeInfo);
+        if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
+        else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
+        else strRuntimeInfo = "   ";
+        if (m_pGraphObj == nullptr) {
+            strRuntimeInfo += "GraphObj {null}";
+        }
+        else {
+            QString strPredecessor = m_pGraphObj->getStackingOrderPredecessor() == nullptr ?
+                "null" : m_pGraphObj->getStackingOrderPredecessor()->path();
+            QString strSucccessor = m_pGraphObj->getStackingOrderSuccessor() == nullptr ?
+                "null" : m_pGraphObj->getStackingOrderSuccessor()->path();
+            strRuntimeInfo += "GraphObj {IndexInParentBranch: " + QString::number(m_pGraphObj->indexInParentBranch()) + 
+                ", ZValue: " + QString::number(m_pGraphObj->getStackingOrderZValue()) +
+                ", Predecessor: " + strPredecessor +
+                ", Sucessor: " + strSucccessor + "}";
+        }
         i_mthTracer.trace(strRuntimeInfo);
     }
 }

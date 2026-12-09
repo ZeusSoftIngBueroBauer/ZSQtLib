@@ -29,19 +29,14 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#else
 #include <QtWidgets/qstyleditemdelegate.h>
-#endif
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
 struct SComboBoxItem
@@ -62,14 +57,26 @@ struct SComboBoxItem
 //******************************************************************************
 /*! @brief Delegate for a combo box in an item view.
 
+    @class ZS::System::GUI::CComboBoxItemDelegate
+
+    This delegate allows an item view (e.g. a QTreeView or QTableView) to show
+    a combo box as the editor for a specific column, offering a predefined,
+    fixed list of selectable items (texts combined with an optional icon and
+    an optional user data value).
+
     To use this delegate the model assigned to the item view must return the
-    combo box items via the data method as a list of SComboBoxItems.
-    As default the combo box delegate will use Qt::AccessibleTextRole" to get the
+    combo box items via the data() method as a list of SComboBoxItem (QList<SComboBoxItem>).
+    As default the combo box delegate will use Qt::AccessibleTextRole to get the
     list of combo box items. The AccessibleTextRole is used as this role
     is rarely used and is a predefined role. This default role can be changed
-    to any other role by invoking the "setItemDataRole".
+    to any other role by invoking setItemDataRole().
 
-    @note The data method for the column the combo box is assigned to, must return
+    The delegate also takes care of painting the icon of the currently selected
+    item (if any) when the editor is not active, and of forwarding the
+    QComboBox::currentTextChanged signal of the created editor to update the
+    model data as soon as the user selects a different item.
+
+    @note The data() method for the column the combo box is assigned to, must return
           a QString for the value (the current text of the combo box) instead of
           an integer value (the current index of the combo box). Returning the
           current text is more flexible than returning an index value as the list of
@@ -114,11 +121,7 @@ protected: // instance members
 
 }; // class ComboBoxItemDelegate
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 Q_DECLARE_METATYPE(ZS::System::GUI::SComboBoxItem);
 Q_DECLARE_METATYPE(QList<ZS::System::GUI::SComboBoxItem>);

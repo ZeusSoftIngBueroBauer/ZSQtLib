@@ -520,7 +520,7 @@ void CWdgtGraphObjsTree::onBtnSortOrderClicked( bool i_bChecked )
     }
 
     if( m_pTreeView != nullptr ) {
-        m_pTreeView->setSortOrder(sortOrderNew);
+        //m_pTreeView->setSortOrder(sortOrderNew);
     }
 
     m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(sortOrderNew));

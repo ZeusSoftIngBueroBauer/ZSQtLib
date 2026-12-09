@@ -867,13 +867,13 @@ void CGraphObj::setKeyInTree( const QString& i_strKey )
 //------------------------------------------------------------------------------
 /*! Sets the key of the entry in the index tree.
 
-    This method is for internal use only and is implicitely called by the
-    index tree if the name or the parent of an entry is changed.
+This method is for internal use only and is implicitely called by the
+index tree if the name or the parent of an entry is changed.
 
-    If the name or the parent of the object is changed the name and path indicated
-    in visible labels must be updated.
+If the name or the parent of the object is changed the name and path indicated
+in visible labels must be updated.
 
-    @param i_strKey [in] New key of the tree entry.
+@param i_strKey [in] New key of the tree entry.
 */
 void CGraphObj::setIndexInParentBranch(int i_idx)
 //------------------------------------------------------------------------------
@@ -894,7 +894,116 @@ void CGraphObj::setIndexInParentBranch(int i_idx)
         int idxOld = m_idxInParentBranch;
         CIdxTreeEntry::setIndexInParentBranch(i_idx);
         emit_indexInParentBranchChanged(m_idxInParentBranch, idxOld);
+
+        if (parentBranch() != nullptr) {
+            int idxPredecessor = m_idxInParentBranch - 1;
+            int idxSuccessor = m_idxInParentBranch + 1;
+            CGraphObj* pGraphObjPredecessor = nullptr;
+            CGraphObj* pGraphObjSuccessor = nullptr;
+            if (idxPredecessor >= 0)  {
+                pGraphObjPredecessor =
+                    dynamic_cast<CGraphObj*>(parentBranch()->at(idxPredecessor));
+            }
+            if (idxSuccessor < (parentBranch()->count())) {
+                pGraphObjSuccessor =
+                    dynamic_cast<CGraphObj*>(parentBranch()->at(idxSuccessor));
+            }
+            setStackingOrderPredecessor(pGraphObjPredecessor);
+            setStackingOrderSuccessor(pGraphObjSuccessor);
+            if (pGraphObjPredecessor != nullptr) {
+                pGraphObjPredecessor->setStackingOrderSuccessor(this);
+            }
+            if (pGraphObjSuccessor != nullptr) {
+                pGraphObjSuccessor->setStackingOrderPredecessor(this);
+            }
+        }
     }
+}
+
+//------------------------------------------------------------------------------
+void CGraphObj::setStackingOrderPredecessor(CGraphObj* i_pGraphObj)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::setStackingOrderPredecessor",
+        /* strAddInfo   */ strMthInArgs );
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceStackingOrder(mthTracer, EMethodDir::Enter);
+    }
+
+    QGraphicsItem* pGraphicsItemPredecessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
+    QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
+    if (pGraphicsItemThis == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
+    }
+    if (pGraphicsItemPredecessor != nullptr) {
+        pGraphicsItemPredecessor->stackBefore(pGraphicsItemThis);
+    }
+
+    if (m_pGraphObjStackingOrderPredecessor != i_pGraphObj) {
+        m_pGraphObjStackingOrderPredecessor = i_pGraphObj;
+        emit_stackingOrderChanged(m_pGraphObjStackingOrderPredecessor, m_pGraphObjStackingOrderSuccessor);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceStackingOrder(mthTracer, EMethodDir::Leave);
+    }
+}
+
+//------------------------------------------------------------------------------
+void CGraphObj::setStackingOrderSuccessor(CGraphObj* i_pGraphObj)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::setStackingOrderSuccessor",
+        /* strAddInfo   */ strMthInArgs );
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceStackingOrder(mthTracer, EMethodDir::Enter);
+    }
+
+    QGraphicsItem* pGraphicsItemSuccessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
+    QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
+    if (pGraphicsItemThis == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
+    }
+    if (pGraphicsItemSuccessor != nullptr) {
+        pGraphicsItemThis->stackBefore(pGraphicsItemSuccessor);
+    }
+
+    if (m_pGraphObjStackingOrderSuccessor != i_pGraphObj) {
+        m_pGraphObjStackingOrderSuccessor = i_pGraphObj;
+        emit_stackingOrderChanged(m_pGraphObjStackingOrderPredecessor, m_pGraphObjStackingOrderSuccessor);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        traceStackingOrder(mthTracer, EMethodDir::Leave);
+    }
+}
+
+//------------------------------------------------------------------------------
+CGraphObj* CGraphObj::getStackingOrderPredecessor()
+//------------------------------------------------------------------------------
+{
+    return m_pGraphObjStackingOrderPredecessor;
+}
+
+//------------------------------------------------------------------------------
+CGraphObj* CGraphObj::getStackingOrderSuccessor()
+//------------------------------------------------------------------------------
+{
+    return m_pGraphObjStackingOrderSuccessor;
 }
 
 /*==============================================================================
@@ -3115,77 +3224,6 @@ CPhysVal CGraphObj::getEffectiveRotationAngleOnScene(const ZS::PhysVal::CUnit& i
 public: // overridables
 ==============================================================================*/
 
-////------------------------------------------------------------------------------
-//void CGraphObj::setScaleFacX( double i_fScaleFacX )
-////------------------------------------------------------------------------------
-//{
-//    m_fScaleFacXCurr = i_fScaleFacX;
-//
-//    updateTransform();
-//
-//} // setScaleFacX
-
-////------------------------------------------------------------------------------
-//void CGraphObj::setScaleFacY( double i_fScaleFacY )
-////------------------------------------------------------------------------------
-//{
-//    m_fScaleFacYCurr = i_fScaleFacY;
-//
-//    updateTransform();
-//
-//} // setScaleFacY
-
-////------------------------------------------------------------------------------
-//void CGraphObj::setScaleFactors( double i_fScaleFacX, double i_fScaleFacY )
-////------------------------------------------------------------------------------
-//{
-//    m_fScaleFacXCurr = i_fScaleFacX;
-//    m_fScaleFacYCurr = i_fScaleFacY;
-//
-//    updateTransform();
-//
-//} // setScaleFactors
-
-////------------------------------------------------------------------------------
-//double CGraphObj::getScaleFacX( ECoordinatesVersion i_version )
-////------------------------------------------------------------------------------
-//{
-//    double fScaleFacX = 0.0;
-//
-//    if( i_version == ECoordinatesVersion::Original )
-//    {
-//        fScaleFacX = m_fScaleFacXOrig;
-//    }
-//    else
-//    {
-//        fScaleFacX = m_fScaleFacXCurr;
-//    }
-//    return fScaleFacX;
-//
-//} // getScaleFacX
-
-////------------------------------------------------------------------------------
-//double CGraphObj::getScaleFacY( ECoordinatesVersion i_version )
-////------------------------------------------------------------------------------
-//{
-//    double fScaleFacY = 0.0;
-//
-//    if( i_version == ECoordinatesVersion::Original )
-//    {
-//        fScaleFacY = m_fScaleFacYOrig;
-//    }
-//    else
-//    {
-//        fScaleFacY = m_fScaleFacYCurr;
-//    }
-//    return fScaleFacY;
-//
-//} // getScaleFacY
-
-/*==============================================================================
-public: // overridables
-==============================================================================*/
-
 //------------------------------------------------------------------------------
 /*! @brief Maps the given point given in local coordinates relative to the origin
            point of the item's bounding rectangle to the top left corner of the
@@ -4075,36 +4113,6 @@ CEnumEditMode CGraphObj::editMode() const
     return m_editMode;
 }
 
-////------------------------------------------------------------------------------
-//void CGraphObj::setEditResizeMode( EEditResizeMode i_editResizeMode )
-////------------------------------------------------------------------------------
-//{
-//    QString strMthInArgs;
-//    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
-//        strMthInArgs = CEnumEditResizeMode(i_editResizeMode).toString();
-//    }
-//    CMethodTracer mthTracer(
-//        /* pAdminObj    */ m_pTrcAdminObjItemChange,
-//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-//        /* strObjName   */ path(),
-//        /* strMethod    */ "CGraphObj::setEditResizeMode",
-//        /* strAddInfo   */ strMthInArgs );
-//
-//    m_editResizeMode = i_editResizeMode;
-//}
-
-//------------------------------------------------------------------------------
-/*! @brief Returns the current edit mode of the object.
-
-    If the object is currently being resized (editMode == Resize) the resize mode
-    defines how the object will be resized.
-*/
-//CEnumEditResizeMode CGraphObj::editResizeMode() const
-////------------------------------------------------------------------------------
-//{
-//    return m_editResizeMode;
-//}
-
 /*==============================================================================
 public: // overridables
 ==============================================================================*/
@@ -4298,14 +4306,14 @@ public: // overridables
 
     @return The new ZValue.
 */
-double CGraphObj::bringToFront()
+double CGraphObj::bringToFrontByIncreasingZValue()
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ path(),
-        /* strMethod    */ "CGraphObj::bringToFront",
+        /* strMethod    */ "CGraphObj::bringToFrontByIncreasingZValue",
         /* strAddInfo   */ "" );
 
     double fZValue = 0.0;
@@ -4315,7 +4323,7 @@ double CGraphObj::bringToFront()
         rctBounding = pGraphicsItemThis->mapRectToScene(rctBounding);
         QList<QGraphicsItem*> arpGraphicsItemsIntersected = m_pDrawingScene->items(rctBounding);
         arpGraphicsItemsIntersected.removeOne(pGraphicsItemThis);
-        m_pDrawingScene->bringToFront(pGraphicsItemThis, arpGraphicsItemsIntersected);
+        m_pDrawingScene->bringToFrontByIncreasingZValue(pGraphicsItemThis, arpGraphicsItemsIntersected);
         fZValue = pGraphicsItemThis->zValue();
         m_arfZValues[static_cast<int>(ERowVersion::Current)] = fZValue;
     }
@@ -4333,7 +4341,7 @@ double CGraphObj::bringToFront()
     @param [in] i_fZValue
     @param [in] i_version
          Two values are stored. The original version is the ZValue which
-         will be initially used and if resetStackingOrderValueToOriginalValue
+         will be initially used and if resetStackingOrderZValueToOriginalValue
          is called. The current version is the ZValue which is currently set
          at the graphics item. The current and original versions are mainly
          used to temporarily modify the ZValue to bring the object in front
@@ -4341,7 +4349,7 @@ double CGraphObj::bringToFront()
 
     @return zValue which was set before at the graphics item
 */
-double CGraphObj::setStackingOrderValue(double i_fZValue, ERowVersion i_version)
+double CGraphObj::setStackingOrderZValue(double i_fZValue, ERowVersion i_version)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4352,7 +4360,7 @@ double CGraphObj::setStackingOrderValue(double i_fZValue, ERowVersion i_version)
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ path(),
-        /* strMethod    */ "CGraphObj::setStackingOrderValue",
+        /* strMethod    */ "CGraphObj::setStackingOrderZValue",
         /* strAddInfo   */ strMthInArgs );
 
     double fZValuePrev = 0.0;
@@ -4369,7 +4377,7 @@ double CGraphObj::setStackingOrderValue(double i_fZValue, ERowVersion i_version)
 }
 
 //------------------------------------------------------------------------------
-double CGraphObj::getStackingOrderValue(ERowVersion i_version) const
+double CGraphObj::getStackingOrderZValue(ERowVersion i_version) const
 //------------------------------------------------------------------------------
 {
     return m_arfZValues[static_cast<int>(i_version)];
@@ -4380,7 +4388,7 @@ double CGraphObj::getStackingOrderValue(ERowVersion i_version) const
            to the original value.
 
     Two values are stored. The original version is the ZValue which
-    will be initially used and if resetStackingOrderValueToOriginalValue
+    will be initially used and if resetStackingOrderZValueToOriginalValue
     is called. The current version is the ZValue which is currently set
     at the graphics item. The current and original versions are mainly
     used to temporarily modify the ZValue to bring the object in front
@@ -4388,7 +4396,7 @@ double CGraphObj::getStackingOrderValue(ERowVersion i_version) const
 
     @return zValue which was set before at the graphics item
 */
-double CGraphObj::resetStackingOrderValueToOriginalValue()
+double CGraphObj::resetStackingOrderZValueToOriginalValue()
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4399,7 +4407,7 @@ double CGraphObj::resetStackingOrderValueToOriginalValue()
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strObjName   */ path(),
-        /* strMethod    */ "CGraphObj::resetStackingOrderValueToOriginalValue",
+        /* strMethod    */ "CGraphObj::resetStackingOrderZValueToOriginalValue",
         /* strAddInfo   */ strMthInArgs );
 
     double fZValuePrev = 0.0;
@@ -5016,7 +5024,7 @@ void CGraphObj::disconnectGeometryOnSceneChangedSlotFromSelectionPoints()
 //                    QRectF rct = pGraphObjSelPt->rect();
 //                    rct = pGraphObjSelPt->mapRectToScene(rct);
 //                    QList<QGraphicsItem*> arpGraphicsItemsIntersected = m_pDrawingScene->items(rct);
-//                    m_pDrawingScene->bringToFront(pGraphObjSelPt, arpGraphicsItemsIntersected);
+//                    m_pDrawingScene->bringToFrontByIncreasingZValue(pGraphObjSelPt, arpGraphicsItemsIntersected);
 //                }
 //            }
 //        }
@@ -5028,7 +5036,7 @@ void CGraphObj::disconnectGeometryOnSceneChangedSlotFromSelectionPoints()
 //                    QRectF rct = pGraphObjSelPt->rect();
 //                    rct = pGraphObjSelPt->mapRectToScene(rct);
 //                    QList<QGraphicsItem*> arpGraphicsItemsIntersected = m_pDrawingScene->items(rct);
-//                    m_pDrawingScene->bringToFront(pGraphObjSelPt, arpGraphicsItemsIntersected);
+//                    m_pDrawingScene->bringToFrontByIncreasingZValue(pGraphObjSelPt, arpGraphicsItemsIntersected);
 //                }
 //            }
 //        }
@@ -9238,6 +9246,26 @@ void CGraphObj::emit_indexInParentBranchChanged(int i_idxNew, int i_idxOld)
 }
 
 //------------------------------------------------------------------------------
+void CGraphObj::emit_stackingOrderChanged(
+    CGraphObj* i_pGraphObjPredecessor, CGraphObj* i_pGraphObjSuccessor)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs =
+            "Predecessor: " + QString(i_pGraphObjPredecessor == nullptr ? "null" : i_pGraphObjPredecessor->path()) +
+            ", Successsor: " + QString(i_pGraphObjSuccessor == nullptr ? "null" : i_pGraphObjSuccessor->path());
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjItemChange,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "CGraphObj::emit_stackingOrderChanged",
+        /* strAddInfo   */ strMthInArgs);
+    emit stackingOrderChanged(this, i_pGraphObjPredecessor, i_pGraphObjSuccessor);
+}
+
+//------------------------------------------------------------------------------
 void CGraphObj::emit_typeChanged(EGraphObjType i_graphObjType)
 //------------------------------------------------------------------------------
 {
@@ -10219,6 +10247,26 @@ void CGraphObj::traceGraphObjStates(
             ", ItemChangeUpdatePhysValCoors: " + QString::number(m_iItemChangeUpdatePhysValCoorsBlockedCounter) +
             ", GeometryOnSceneChanged: " + QString::number(m_iGeometryOnSceneChangedSignalBlockedCounter) +
             ", IgnoreParentGeometryChange: " + QString::number(m_iIgnoreParentGeometryChange) + "}";
+        i_mthTracer.trace(strRuntimeInfo);
+    }
+}
+
+//------------------------------------------------------------------------------
+void CGraphObj::traceStackingOrder(
+    CMethodTracer& i_mthTracer, EMethodDir i_mthDir, const QString& i_strFilter) const
+//------------------------------------------------------------------------------
+{
+    if (m_iTraceBlockedCounter > 0) {
+        return;
+    }
+    QString strRuntimeInfo;
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Common")) {
+        if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
+        else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
+        else strRuntimeInfo = "   ";
+        strRuntimeInfo += "StackingOrder {Prev: " +
+            QString(m_pGraphObjStackingOrderPredecessor == nullptr ? "null" : m_pGraphObjStackingOrderPredecessor->path()) +
+            ", Next: " + QString(m_pGraphObjStackingOrderSuccessor == nullptr ? "null" : m_pGraphObjStackingOrderSuccessor->path());
         i_mthTracer.trace(strRuntimeInfo);
     }
 }

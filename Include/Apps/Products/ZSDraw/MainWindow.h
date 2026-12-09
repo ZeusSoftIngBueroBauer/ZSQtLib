@@ -57,7 +57,6 @@ class CComboBoxIconOnly;
 class CDlgErrLog;
 }
 
-
 namespace ZS::System::Trace::GUI
 {
 class CDlgTrcServer;
@@ -214,8 +213,8 @@ public slots: // Menu - Edit - Mirror
     void onActionEditMirrorVerticalTriggered(bool i_bChecked = false);
     void onActionEditMirrorHorizontalTriggered(bool i_bChecked = false);
 public slots: // Menu - Edit - MoveToFront/Back
-    void onActionEditMoveToFrontCurrentIndexChanged(int i_idx);
-    void onActionEditMoveToBackCurrentIndexChanged(int i_idx);
+    void onActionEditMoveToFrontActivated(int i_idx);
+    void onActionEditMoveToBackActivated(int i_idx);
 public slots: // Menu - Draw - Connections
     void onActionDrawConnectionPointToggled(bool i_bChecked = false);
     void onActionDrawConnectionLineToggled(bool i_bChecked = false);

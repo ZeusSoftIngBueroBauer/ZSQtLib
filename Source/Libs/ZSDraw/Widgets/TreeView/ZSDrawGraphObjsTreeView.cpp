@@ -505,27 +505,19 @@ public: // instance methods
 
     @param i_sortOrder [in]
         New sort order to be applied to the model.
-
-    @throws CException
-        If i_sortOrder is out of the valid range of EIdxTreeSortOrder.
 */
-void CTreeViewGraphObjs::setSortOrder(EIdxTreeSortOrder i_sortOrder)
+void CTreeViewGraphObjs::setSortOrder(EGraphObjSortOrder i_sortOrder)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "SortOrder: " + idxTreeSortOrder2Str(i_sortOrder);
+        strMthInArgs = "SortOrder: " + CEnumGraphObjSortOrder(i_sortOrder).toString();
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "setSortOrder",
         /* strMthInArgs */ strMthInArgs);
-
-    if (static_cast<int>(i_sortOrder) < 0 || i_sortOrder >= EIdxTreeSortOrder::Count) {
-        QString strAddErrInfo = "SortOrder: " + idxTreeSortOrder2Str(i_sortOrder);
-        throw CException(__FILE__, __LINE__, EResultArgOutOfRange, strAddErrInfo);
-    }
 
     CModelIdxTreeGraphObjs* pModel = dynamic_cast<CModelIdxTreeGraphObjs*>(model());
 
@@ -540,7 +532,6 @@ void CTreeViewGraphObjs::setSortOrder(EIdxTreeSortOrder i_sortOrder)
     QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = pModel->treeEntriesMap();
     QStringList strlstKeysOfExpandedModelEntries;
     CModelIdxTreeEntry* pModelBranch;
-
     for (auto pModelTreeEntry : mappTreeEntries) {
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             pModelBranch = pModelTreeEntry;
@@ -549,7 +540,8 @@ void CTreeViewGraphObjs::setSortOrder(EIdxTreeSortOrder i_sortOrder)
             }
         }
     }
-    pModel->setSortOrder(i_sortOrder);
+
+    pModel->setGraphObjSortOrder(i_sortOrder);
 
     QModelIndex modelIdx;
     for (auto strKey : strlstKeysOfExpandedModelEntries) {
@@ -563,11 +555,11 @@ void CTreeViewGraphObjs::setSortOrder(EIdxTreeSortOrder i_sortOrder)
 
     @return Current sort order.
 */
-EIdxTreeSortOrder CTreeViewGraphObjs::sortOrder() const
+EGraphObjSortOrder CTreeViewGraphObjs::sortOrder() const
 //------------------------------------------------------------------------------
 {
-    CModelIdxTree* pModel = dynamic_cast<CModelIdxTree*>(model());
-    return pModel->sortOrder();
+    CModelIdxTreeGraphObjs* pModel = dynamic_cast<CModelIdxTreeGraphObjs*>(model());
+    return pModel->graphObjSortOrder();
 }
 
 /*==============================================================================

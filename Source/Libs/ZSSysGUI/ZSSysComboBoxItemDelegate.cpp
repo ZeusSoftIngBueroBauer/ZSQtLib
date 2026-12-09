@@ -32,12 +32,7 @@ may result in using the software modules.
 #include <QtWidgets/qapplication.h>
 #include <QtGui/qevent.h>
 #include <QtGui/qpainter.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qcombobox.h>
-#else
 #include <QtWidgets/qcombobox.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -54,6 +49,17 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Constructs the combo box item delegate.
+
+    @param [in] i_pModel
+        Model the delegate is assigned to. The model is used to query the list
+        of available combo box items (as QList<SComboBoxItem>) via the item
+        data role set by setItemDataRole() (defaults to Qt::AccessibleTextRole)
+        and to set the current text selected by the user as the model data for
+        the edited index (Qt::EditRole).
+    @param [in] i_pWdgtParent
+        Parent widget. May be nullptr.
+*/
 CComboBoxItemDelegate::CComboBoxItemDelegate(QAbstractItemModel* i_pModel, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QStyledItemDelegate(i_pWdgtParent),
@@ -76,10 +82,12 @@ CComboBoxItemDelegate::CComboBoxItemDelegate(QAbstractItemModel* i_pModel, QWidg
         /* strObjName         */ objectName(),
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ "" );
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
+/*! @brief Destroys the combo box item delegate and releases the trace admin
+           objects used for method tracing.
+*/
 CComboBoxItemDelegate::~CComboBoxItemDelegate()
 //------------------------------------------------------------------------------
 {
@@ -97,20 +105,21 @@ CComboBoxItemDelegate::~CComboBoxItemDelegate()
     if( m_pTrcAdminObjPaint != nullptr ) {
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObjPaint);
     }
-
-    m_pModel = nullptr;
-    m_iItemDataRole = 0;
-    //m_modelIdxEditorCreated;
-    m_pTrcAdminObj = nullptr;
-    m_pTrcAdminObjPaint = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Sets the item data role used to query the list of available combo
+           box items from the model.
+
+    @param [in] i_iRole
+        Item data role (e.g. Qt::UserRole or a custom role) under which the
+        model returns the QList<SComboBoxItem> for the edited index. Defaults
+        to Qt::AccessibleTextRole if not changed via this method.
+*/
 void CComboBoxItemDelegate::setItemDataRole(int i_iRole)
 //------------------------------------------------------------------------------
 {
@@ -129,6 +138,11 @@ void CComboBoxItemDelegate::setItemDataRole(int i_iRole)
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Returns the item data role used to query the list of available combo
+           box items from the model.
+
+    @return Item data role currently set (defaults to Qt::AccessibleTextRole).
+*/
 int CComboBoxItemDelegate::itemDataRole() const
 //------------------------------------------------------------------------------
 {
@@ -140,6 +154,24 @@ public: // overridables of base class QObject
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Event filter installed on the combo box editor to open the pull
+           down list as soon as the editor receives the focus.
+
+    Without this event filter the user would have to click the combo box a
+    second time (once to give it the focus by starting to edit the cell and
+    once more to open the pull down list) to select an item. The event filter
+    is removed from the combo box right after the popup has been shown for the
+    first time to avoid focus glitches on subsequent focus events.
+
+    @param [in] i_pObjSrc
+        Object the event was sent to. Expected to be the QComboBox created by
+        createEditor().
+    @param [in] i_pEv
+        Event to be filtered.
+
+    @return Return value of the base class implementation
+            QStyledItemDelegate::eventFilter().
+*/
 bool CComboBoxItemDelegate::eventFilter(QObject* i_pObjSrc, QEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
@@ -160,6 +192,21 @@ public: // overridables of base class QStyledItemDelegate
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Paints the item.
+
+    Currently just forwards to the base class implementation
+    QStyledItemDelegate::paint(). This method uses its own, separate trace
+    admin object (m_pTrcAdminObjPaint) as it may be called very frequently
+    (e.g. on every repaint of the view) and tracing it together with the other,
+    less frequently called methods of this class would flood the trace output.
+
+    @param [in] i_pPainter
+        Painter to be used to paint the item.
+    @param [in] i_option
+        Style options used to paint the item.
+    @param [in] i_modelIdx
+        Model index of the item to be painted.
+*/
 void CComboBoxItemDelegate::paint(
     QPainter* i_pPainter, const QStyleOptionViewItem& i_option, const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
@@ -177,12 +224,36 @@ void CComboBoxItemDelegate::paint(
         /* strMethodInArgs    */ strMthInArgs );
 
     //QStyleOptionViewItem option = i_option;
-    //option.text = "Hello World"; //i_modelIdx.model()->data(i_modelIdx, Qt::DisplayRole).toString();
+    //option.text = "Hello World";
+    //i_modelIdx.model()->data(i_modelIdx, Qt::DisplayRole).toString();
     //QApplication::style()->drawControl(QStyle::CE_ItemViewItem, &option, i_pPainter);
     QStyledItemDelegate::paint(i_pPainter, i_option, i_modelIdx);
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Creates the combo box editor used to edit the given index.
+
+    The combo box is populated with the list of SComboBoxItem returned by the
+    model for the item data role set by setItemDataRole() (defaults to
+    Qt::AccessibleTextRole). Items with a valid icon are added together with
+    their icon, items without an icon are added as plain text entries.
+
+    An event filter is installed on the created combo box (see eventFilter())
+    to automatically open the pull down list as soon as the combo box receives
+    the focus, and the QComboBox::currentTextChanged signal is connected to
+    onCmbCurrentTextChanged() to immediately update the model as soon as the
+    user selects a different item.
+
+    @param [in] i_pWdgtParent
+        Parent widget to be used for the created combo box.
+    @param [in] i_option
+        Style options used to create the editor. Not used.
+    @param [in] i_modelIdx
+        Model index for which the editor is created. Used to query the list
+        of available combo box items from the model.
+
+    @return Pointer to the created QComboBox.
+*/
 QWidget* CComboBoxItemDelegate::createEditor(
     QWidget* i_pWdgtParent, const QStyleOptionViewItem& i_option, const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
@@ -220,6 +291,17 @@ QWidget* CComboBoxItemDelegate::createEditor(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Sets the data to be shown by the combo box editor.
+
+    Sets the current text of the combo box to the value returned by the model
+    for the Qt::EditRole of the given index.
+
+    @param [in,out] i_pWdgtEditor
+        Combo box editor created by createEditor() whose current text is to be
+        set.
+    @param [in] i_modelIdx
+        Model index for which the editor data is to be set.
+*/
 void CComboBoxItemDelegate::setEditorData(
     QWidget* i_pWdgtEditor, const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
@@ -241,6 +323,20 @@ void CComboBoxItemDelegate::setEditorData(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Sets the data entered by the user via the combo box editor as the
+           model data.
+
+    @param [in] i_pWdgtEditor
+        Combo box editor created by createEditor() whose current text is to be
+        written to the model.
+    @param [in,out] i_pModel
+        Model the data is to be written to. Must be the same model the
+        delegate was constructed with, otherwise an exception
+        (EResultInternalProgramError) is thrown.
+    @param [in] i_modelIdx
+        Model index the current text of the combo box is to be set for
+        (Qt::EditRole).
+*/
 void CComboBoxItemDelegate::setModelData(
     QWidget* i_pWdgtEditor, QAbstractItemModel* i_pModel, const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
@@ -263,6 +359,19 @@ void CComboBoxItemDelegate::setModelData(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief Updates the geometry of the combo box editor.
+
+    Simply applies the rectangle provided by the style options to the editor.
+
+    @param [in,out] i_pWdgtEditor
+        Combo box editor created by createEditor() whose geometry is to be
+        updated.
+    @param [in] i_option
+        Style options providing the rectangle (i_option.rect) the editor
+        should be placed at.
+    @param [in] i_modelIdx
+        Model index the editor is assigned to. Not used.
+*/
 void CComboBoxItemDelegate::updateEditorGeometry(
     QWidget* i_pWdgtEditor, const QStyleOptionViewItem& i_option, const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
@@ -286,6 +395,16 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! @brief Slot connected to the QComboBox::currentTextChanged signal of the
+           combo box editor created by createEditor().
+
+    Writes the newly selected text directly into the model (Qt::EditRole) for
+    the model index the editor was created for, so the change becomes visible
+    immediately without the user having to close the editor first.
+
+    @param [in] i_strText
+        Text of the item newly selected by the user.
+*/
 void CComboBoxItemDelegate::onCmbCurrentTextChanged(const QString& i_strText)
 //------------------------------------------------------------------------------
 {

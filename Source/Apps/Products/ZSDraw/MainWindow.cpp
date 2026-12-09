@@ -51,6 +51,7 @@ may result in using the software modules.
 #include "ZSIpcTraceGUI/ZSIpcTrcServerDlg.h"
 #include "ZSTestGUI/ZSTestDlg.h"
 #include "ZSTest/ZSTest.h"
+#include "ZSSysGUI/ZSSysComboBoxIconOnly.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
 #include "ZSSysGUI/ZSSysErrLogDlg.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
@@ -74,19 +75,8 @@ may result in using the software modules.
 
 #include <QtGui/qevent.h>
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qaction.h>
-#include <QtGui/qdockwidget.h>
-#include <QtGui/qfiledialog.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qmenubar.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qspinbox.h>
-#include <QtGui/qstatusbar.h>
-#include <QtGui/qtoolbar.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qaction.h>
+#include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qdockwidget.h>
 #include <QtWidgets/qfiledialog.h>
 #include <QtWidgets/qlabel.h>
@@ -96,7 +86,6 @@ may result in using the software modules.
 #include <QtWidgets/qstatusbar.h>
 #include <QtWidgets/qtoolbar.h>
 #include <QtWidgets/qtreeview.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -118,53 +107,53 @@ class CMainWindow : public QMainWindow
 public: // class members
 ==============================================================================*/
 
-const QString CMainWindow::c_strMenuNameFile               = "&File";
-const QString CMainWindow::c_strMenuNameFileOpenLastUsed   = "Last Used Files ...";
-const QString CMainWindow::c_strMenuNameDraw               = "&Draw";
-const QString CMainWindow::c_strMenuNameDrawSettings       = "Draw:S&ettings";
+const QString CMainWindow::c_strMenuNameFile = "&File";
+const QString CMainWindow::c_strMenuNameFileOpenLastUsed = "Last Used Files ...";
+const QString CMainWindow::c_strMenuNameDraw = "&Draw";
+const QString CMainWindow::c_strMenuNameDrawSettings = "Draw:S&ettings";
 const QString CMainWindow::c_strMenuNameDrawStandardShapes = "Draw:&Standard Shapes";
-const QString CMainWindow::c_strMenuNameDrawGraphics       = "Draw:&Graphics";
-const QString CMainWindow::c_strMenuNameDrawConnections    = "Draw:&Connections";
-const QString CMainWindow::c_strMenuNameEdit               = "&Edit";
-const QString CMainWindow::c_strMenuNameEditRotate         = "Edit:&Rotate";
-const QString CMainWindow::c_strMenuNameEditMirror         = "Edit:&Mirror";
-const QString CMainWindow::c_strMenuNameView               = "&View";
-const QString CMainWindow::c_strMenuNameDebug              = "Debug";
-const QString CMainWindow::c_strMenuNameInfo               = "&Info";
+const QString CMainWindow::c_strMenuNameDrawGraphics = "Draw:&Graphics";
+const QString CMainWindow::c_strMenuNameDrawConnections = "Draw:&Connections";
+const QString CMainWindow::c_strMenuNameEdit = "&Edit";
+const QString CMainWindow::c_strMenuNameEditRotate = "Edit:&Rotate";
+const QString CMainWindow::c_strMenuNameEditMirror = "Edit:&Mirror";
+const QString CMainWindow::c_strMenuNameView = "&View";
+const QString CMainWindow::c_strMenuNameDebug = "Debug";
+const QString CMainWindow::c_strMenuNameInfo = "&Info";
 
-const QString CMainWindow::c_strActionNameFileNew                    = c_strMenuNameFile + ":&New ...";
-const QString CMainWindow::c_strActionNameFileOpen                   = c_strMenuNameFile + ":&Open ...";
-const QString CMainWindow::c_strActionNameFileSave                   = c_strMenuNameFile + ":&Save ...";
-const QString CMainWindow::c_strActionNameFileSaveAs                 = c_strMenuNameFile + ":Save &As ...";
-const QString CMainWindow::c_strActionNameFilePageSetup              = c_strMenuNameFile + ":Page Set&up ...";
-const QString CMainWindow::c_strActionNameFileQuit                   = c_strMenuNameFile + ":&Quit";
-const QString CMainWindow::c_strActionNameDrawSettingsLine           = c_strMenuNameDrawSettings + ":&Line";
-const QString CMainWindow::c_strActionNameDrawSettingsFill           = c_strMenuNameDrawSettings + ":&Fill";
-const QString CMainWindow::c_strActionNameDrawSettingsText           = c_strMenuNameDrawSettings + ":&Text";
-const QString CMainWindow::c_strActionNameDrawStandardShapeLine      = c_strMenuNameDrawStandardShapes + ":&Line";
-const QString CMainWindow::c_strActionNameDrawStandardShapeRect      = c_strMenuNameDrawStandardShapes + ":&Rectangle";
-const QString CMainWindow::c_strActionNameDrawStandardShapeEllipse   = c_strMenuNameDrawStandardShapes + ":&Ellipse";
-const QString CMainWindow::c_strActionNameDrawStandardShapePolyline  = c_strMenuNameDrawStandardShapes + ":&Polyline";
-const QString CMainWindow::c_strActionNameDrawStandardShapePolygon   = c_strMenuNameDrawStandardShapes + ":Poly&gon";
-const QString CMainWindow::c_strActionNameDrawStandardShapeText      = c_strMenuNameDrawStandardShapes + ":&Text";
-const QString CMainWindow::c_strActionNameDrawGraphicsPixmap         = c_strMenuNameDrawGraphics + ":&Pixmap";
-const QString CMainWindow::c_strActionNameDrawConnectionPoint        = c_strMenuNameDrawConnections + ":Connection &Point";
-const QString CMainWindow::c_strActionNameDrawConnectionLine         = c_strMenuNameDrawConnections + ":Connection &Line";
-const QString CMainWindow::c_strActionNameEditSelect                 = c_strMenuNameDraw + ":&Select";
-const QString CMainWindow::c_strActionNameEditRotateLeft             = c_strMenuNameEdit + ":Rotate &Left by ";
-const QString CMainWindow::c_strActionNameEditRotateRight            = c_strMenuNameEdit + ":Rotate &Right by ";
-const QString CMainWindow::c_strActionNameEditMirrorVertical         = c_strMenuNameEdit + ":Mirror &Vertical";
-const QString CMainWindow::c_strActionNameEditMirrorHorizontal       = c_strMenuNameEdit + ":Mirror &Horizontal";
-const QString CMainWindow::c_strActionNameEditGroup                  = c_strMenuNameEdit + ":Group";
-const QString CMainWindow::c_strActionNameEditUngroup                = c_strMenuNameEdit + ":Ungroup";
-const QString CMainWindow::c_strActionNameViewZoomIn                 = c_strMenuNameView + ":&Zoom In";
-const QString CMainWindow::c_strActionNameViewZoomOut                = c_strMenuNameView + ":&Zoom Out";
-const QString CMainWindow::c_strActionNameViewZoom                   = c_strMenuNameView + ":&Zoom";
-const QString CMainWindow::c_strActionNameDebugErrLog                = c_strMenuNameDebug + ":&Error Log";
-const QString CMainWindow::c_strActionNameDebugUnits                 = c_strMenuNameDebug + ":&Units";
-const QString CMainWindow::c_strActionNameDebugTraceServer           = c_strMenuNameDebug + ":&Trace Server";
-const QString CMainWindow::c_strActionNameDebugTraceAdminObjs        = c_strMenuNameDebug + ":&Trace Admin Objects";
-const QString CMainWindow::c_strActionNameInfoVersion                = c_strMenuNameInfo + ":&Version";
+const QString CMainWindow::c_strActionNameFileNew = c_strMenuNameFile + ":&New ...";
+const QString CMainWindow::c_strActionNameFileOpen = c_strMenuNameFile + ":&Open ...";
+const QString CMainWindow::c_strActionNameFileSave = c_strMenuNameFile + ":&Save ...";
+const QString CMainWindow::c_strActionNameFileSaveAs = c_strMenuNameFile + ":Save &As ...";
+const QString CMainWindow::c_strActionNameFilePageSetup = c_strMenuNameFile + ":Page Set&up ...";
+const QString CMainWindow::c_strActionNameFileQuit = c_strMenuNameFile + ":&Quit";
+const QString CMainWindow::c_strActionNameDrawSettingsLine = c_strMenuNameDrawSettings + ":&Line";
+const QString CMainWindow::c_strActionNameDrawSettingsFill = c_strMenuNameDrawSettings + ":&Fill";
+const QString CMainWindow::c_strActionNameDrawSettingsText = c_strMenuNameDrawSettings + ":&Text";
+const QString CMainWindow::c_strActionNameDrawStandardShapeLine = c_strMenuNameDrawStandardShapes + ":&Line";
+const QString CMainWindow::c_strActionNameDrawStandardShapeRect = c_strMenuNameDrawStandardShapes + ":&Rectangle";
+const QString CMainWindow::c_strActionNameDrawStandardShapeEllipse = c_strMenuNameDrawStandardShapes + ":&Ellipse";
+const QString CMainWindow::c_strActionNameDrawStandardShapePolyline = c_strMenuNameDrawStandardShapes + ":&Polyline";
+const QString CMainWindow::c_strActionNameDrawStandardShapePolygon = c_strMenuNameDrawStandardShapes + ":Poly&gon";
+const QString CMainWindow::c_strActionNameDrawStandardShapeText = c_strMenuNameDrawStandardShapes + ":&Text";
+const QString CMainWindow::c_strActionNameDrawGraphicsPixmap = c_strMenuNameDrawGraphics + ":&Pixmap";
+const QString CMainWindow::c_strActionNameDrawConnectionPoint = c_strMenuNameDrawConnections + ":Connection &Point";
+const QString CMainWindow::c_strActionNameDrawConnectionLine = c_strMenuNameDrawConnections + ":Connection &Line";
+const QString CMainWindow::c_strActionNameEditSelect = c_strMenuNameDraw + ":&Select";
+const QString CMainWindow::c_strActionNameEditRotateLeft = c_strMenuNameEdit + ":Rotate &Left by ";
+const QString CMainWindow::c_strActionNameEditRotateRight = c_strMenuNameEdit + ":Rotate &Right by ";
+const QString CMainWindow::c_strActionNameEditMirrorVertical = c_strMenuNameEdit + ":Mirror &Vertical";
+const QString CMainWindow::c_strActionNameEditMirrorHorizontal = c_strMenuNameEdit + ":Mirror &Horizontal";
+const QString CMainWindow::c_strActionNameEditGroup = c_strMenuNameEdit + ":Group";
+const QString CMainWindow::c_strActionNameEditUngroup = c_strMenuNameEdit + ":Ungroup";
+const QString CMainWindow::c_strActionNameViewZoomIn = c_strMenuNameView + ":&Zoom In";
+const QString CMainWindow::c_strActionNameViewZoomOut = c_strMenuNameView + ":&Zoom Out";
+const QString CMainWindow::c_strActionNameViewZoom = c_strMenuNameView + ":&Zoom";
+const QString CMainWindow::c_strActionNameDebugErrLog = c_strMenuNameDebug + ":&Error Log";
+const QString CMainWindow::c_strActionNameDebugUnits = c_strMenuNameDebug + ":&Units";
+const QString CMainWindow::c_strActionNameDebugTraceServer = c_strMenuNameDebug + ":&Trace Server";
+const QString CMainWindow::c_strActionNameDebugTraceAdminObjs = c_strMenuNameDebug + ":&Trace Admin Objects";
+const QString CMainWindow::c_strActionNameInfoVersion = c_strMenuNameInfo + ":&Version";
 
 /*==============================================================================
 protected: // class members
@@ -196,15 +185,15 @@ CMainWindow::CMainWindow(
     const QString& i_strWindowTitleAppName,
     ZS::Test::CTest* i_pTest,
     QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
-//------------------------------------------------------------------------------
+    Qt::WindowFlags i_wflags) :
+    //------------------------------------------------------------------------------
     QMainWindow(i_pWdgtParent, i_wflags),
     m_strWindowTitleAppName(i_strWindowTitleAppName),
     m_pTest(i_pTest),
     m_iViewZoomFactor_perCent(100)
 {
     if (s_pThis != nullptr) {
-        throw CException(__FILE__,__LINE__,EResultSingletonClassAlreadyInstantiated);
+        throw CException(__FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated);
     }
     s_pThis = this;
 
@@ -222,7 +211,7 @@ CMainWindow::CMainWindow(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     updateWindowTitle();
 
@@ -236,31 +225,31 @@ CMainWindow::CMainWindow(
 
     QObject::connect(
         pDrawingScene, &CDrawingScene::drawingSizeChanged,
-        this, &CMainWindow::onDrawingSceneSizeChanged );
+        this, &CMainWindow::onDrawingSceneSizeChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::gridSettingsChanged,
-        this, &CMainWindow::onDrawingSceneGridSettingsChanged );
+        this, &CMainWindow::onDrawingSceneGridSettingsChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::changed,
-        this, &CMainWindow::onDrawingSceneChanged );
+        this, &CMainWindow::onDrawingSceneChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::focusItemChanged,
-        this, &CMainWindow::onDrawingSceneFocusItemChanged );
+        this, &CMainWindow::onDrawingSceneFocusItemChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::selectionChanged,
-        this, &CMainWindow::onDrawingSceneSelectionChanged );
+        this, &CMainWindow::onDrawingSceneSelectionChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::mousePosChanged,
-        this, &CMainWindow::onDrawingSceneMousePosChanged );
+        this, &CMainWindow::onDrawingSceneMousePosChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::modeChanged,
-        this, &CMainWindow::onDrawingSceneModeChanged );
+        this, &CMainWindow::onDrawingSceneModeChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::drawingToolChanged,
-        this, &CMainWindow::onDrawingSceneDrawingToolChanged );
+        this, &CMainWindow::onDrawingSceneDrawingToolChanged);
     QObject::connect(
         pDrawingScene, &CDrawingScene::drawSettingsChanged,
-        this, &CMainWindow::onDrawingSceneDrawSettingsChanged );
+        this, &CMainWindow::onDrawingSceneDrawSettingsChanged);
 
     setUnifiedTitleAndToolBarOnMac(true);
 
@@ -268,10 +257,10 @@ CMainWindow::CMainWindow(
 
     QObject::connect(
         pDrawingView, &CDrawingView::mousePosChanged,
-        this, &CMainWindow::onDrawingViewMousePosChanged );
+        this, &CMainWindow::onDrawingViewMousePosChanged);
     QObject::connect(
         pDrawingView, &CDrawingView::contentAreaChanged,
-        this, &CMainWindow::onDrawingViewContentAreaChanged );
+        this, &CMainWindow::onDrawingViewContentAreaChanged);
 
     // Actions/Menu/StatusBar/ToolBars/DockWidgets
     //--------------------------------------------
@@ -292,8 +281,8 @@ CMainWindow::CMainWindow(
     // Restore Geometry
     //-----------------
 
-    restoreGeometry(settings.value(objectName()+"/Geometry").toByteArray());
-    restoreState(settings.value(objectName()+"/WindowState").toByteArray());
+    restoreGeometry(settings.value(objectName() + "/Geometry").toByteArray());
+    restoreState(settings.value(objectName() + "/WindowState").toByteArray());
 
     // Initialize Status Settings
     //---------------------------
@@ -327,7 +316,7 @@ CMainWindow::~CMainWindow()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
         QString strRuntimeInfo = __FILE__ + QString(":") + QString::number(__LINE__);
@@ -357,39 +346,39 @@ CMainWindow::~CMainWindow()
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::drawingSizeChanged,
-        this, &CMainWindow::onDrawingSceneSizeChanged );
+        this, &CMainWindow::onDrawingSceneSizeChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::gridSettingsChanged,
-        this, &CMainWindow::onDrawingSceneGridSettingsChanged );
+        this, &CMainWindow::onDrawingSceneGridSettingsChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::changed,
-        this, &CMainWindow::onDrawingSceneChanged );
+        this, &CMainWindow::onDrawingSceneChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::focusItemChanged,
-        this, &CMainWindow::onDrawingSceneFocusItemChanged );
+        this, &CMainWindow::onDrawingSceneFocusItemChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::selectionChanged,
-        this, &CMainWindow::onDrawingSceneSelectionChanged );
+        this, &CMainWindow::onDrawingSceneSelectionChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::mousePosChanged,
-        this, &CMainWindow::onDrawingSceneMousePosChanged );
+        this, &CMainWindow::onDrawingSceneMousePosChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::modeChanged,
-        this, &CMainWindow::onDrawingSceneModeChanged );
+        this, &CMainWindow::onDrawingSceneModeChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::drawingToolChanged,
-        this, &CMainWindow::onDrawingSceneDrawingToolChanged );
+        this, &CMainWindow::onDrawingSceneDrawingToolChanged);
     QObject::disconnect(
         pDrawingScene, &CDrawingScene::drawSettingsChanged,
-        this, &CMainWindow::onDrawingSceneDrawSettingsChanged );
+        this, &CMainWindow::onDrawingSceneDrawSettingsChanged);
 
     CDrawingView* pDrawingView = m_pWdgtCentral->drawingView();
     QObject::disconnect(
         pDrawingView, &CDrawingView::mousePosChanged,
-        this, &CMainWindow::onDrawingViewMousePosChanged );
+        this, &CMainWindow::onDrawingViewMousePosChanged);
     QObject::disconnect(
         pDrawingView, &CDrawingView::contentAreaChanged,
-        this, &CMainWindow::onDrawingViewContentAreaChanged );
+        this, &CMainWindow::onDrawingViewContentAreaChanged);
 
     destroyDockWidgets();
 
@@ -406,47 +395,47 @@ CMainWindow::~CMainWindow()
     m_pModelObjFactories = nullptr;
 
     // Remove status bar section.
-    if( m_pLblStatusBarMainWindowSize != nullptr ) {
+    if (m_pLblStatusBarMainWindowSize != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarMainWindowSize);
         delete m_pLblStatusBarMainWindowSize;
         m_pLblStatusBarMainWindowSize = nullptr;
     }
-    if( m_pLblStatusBarDrawingSceneRect != nullptr ) {
+    if (m_pLblStatusBarDrawingSceneRect != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSceneRect);
         delete m_pLblStatusBarDrawingSceneRect;
         m_pLblStatusBarDrawingSceneRect = nullptr;
     }
-    if( m_pLblStatusBarDrawingSize != nullptr ) {
+    if (m_pLblStatusBarDrawingSize != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSize);
         delete m_pLblStatusBarDrawingSize;
         m_pLblStatusBarDrawingSize = nullptr;
     }
-    if( m_pLblStatusBarDrawingSceneMouseCursorPos_px != nullptr ) {
+    if (m_pLblStatusBarDrawingSceneMouseCursorPos_px != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSceneMouseCursorPos_px);
         delete m_pLblStatusBarDrawingSceneMouseCursorPos_px;
         m_pLblStatusBarDrawingSceneMouseCursorPos_px = nullptr;
     }
-    if( m_pLblStatusBarDrawingSceneMouseCursorPos_metric != nullptr ) {
+    if (m_pLblStatusBarDrawingSceneMouseCursorPos_metric != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSceneMouseCursorPos_metric);
         delete m_pLblStatusBarDrawingSceneMouseCursorPos_metric;
         m_pLblStatusBarDrawingSceneMouseCursorPos_metric = nullptr;
     }
-    if( m_pLblStatusBarDrawingViewMouseCursorPos != nullptr ) {
+    if (m_pLblStatusBarDrawingViewMouseCursorPos != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingViewMouseCursorPos);
         delete m_pLblStatusBarDrawingViewMouseCursorPos;
         m_pLblStatusBarDrawingViewMouseCursorPos = nullptr;
     }
-    if( m_pLblStatusBarDrawingSceneEditTool != nullptr ) {
+    if (m_pLblStatusBarDrawingSceneEditTool != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSceneEditTool);
         delete m_pLblStatusBarDrawingSceneEditTool;
         m_pLblStatusBarDrawingSceneEditTool = nullptr;
     }
-    if( m_pLblStatusBarDrawingSceneEditMode != nullptr ) {
+    if (m_pLblStatusBarDrawingSceneEditMode != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSceneEditMode);
         delete m_pLblStatusBarDrawingSceneEditMode;
         m_pLblStatusBarDrawingSceneEditMode = nullptr;
     }
-    if( m_pLblStatusBarDrawingSceneGraphObjEditInfo != nullptr ) {
+    if (m_pLblStatusBarDrawingSceneGraphObjEditInfo != nullptr) {
         statusBar()->removeWidget(m_pLblStatusBarDrawingSceneGraphObjEditInfo);
         delete m_pLblStatusBarDrawingSceneGraphObjEditInfo;
         m_pLblStatusBarDrawingSceneGraphObjEditInfo = nullptr;
@@ -480,16 +469,16 @@ protected: // overridables of base class QWidget
     @param [in,out] i_pEv
         Close event. It is ignored if the user cancels closing the window.
 */
-void CMainWindow::closeEvent( QCloseEvent* i_pEv )
+void CMainWindow::closeEvent(QCloseEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "closeEvent",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
-    if( m_bDrawingChangedSinceLastSave ) {
+    if (m_bDrawingChangedSinceLastSave) {
         QString strMsgText =
             "The drawing has been modified.\n"
             "Do you want to save your changes?";
@@ -497,8 +486,8 @@ void CMainWindow::closeEvent( QCloseEvent* i_pEv )
             /* pWdgtParent */ this,
             /* strTitle    */ ZS::System::GUI::getMainWindowTitle(),
             /* strText     */ strMsgText,
-            /* buttons     */ QMessageBox::Save | QMessageBox::No | QMessageBox::Cancel );
-        if( msgBoxBtn == QMessageBox::Save ) {
+            /* buttons     */ QMessageBox::Save | QMessageBox::No | QMessageBox::Cancel);
+        if (msgBoxBtn == QMessageBox::Save) {
             if (m_strCurrentFileAbsFilePath.isEmpty()) {
                 onActionFileSaveAsTriggered();
             }
@@ -507,7 +496,7 @@ void CMainWindow::closeEvent( QCloseEvent* i_pEv )
             }
             i_pEv->accept();
         }
-        else if( msgBoxBtn == QMessageBox::Cancel ) {
+        else if (msgBoxBtn == QMessageBox::Cancel) {
             i_pEv->ignore();
         }
         else {
@@ -515,25 +504,25 @@ void CMainWindow::closeEvent( QCloseEvent* i_pEv )
         }
     }
 
-    if( i_pEv->isAccepted() ) {
+    if (i_pEv->isAccepted()) {
         QSettings settings;
         settings.setValue(objectName() + "/Geometry", saveGeometry());
         settings.setValue(objectName() + "/WindowState", saveState());
 
         CDialog::HideAllInstances();
 
-        if( m_pDlgTest != nullptr && m_pDlgTest->isVisible() ) {
+        if (m_pDlgTest != nullptr && m_pDlgTest->isVisible()) {
             m_pDlgTest->hide();
         }
 
-        if( m_pDockWdgtGraphObjs != nullptr ) {
+        if (m_pDockWdgtGraphObjs != nullptr) {
             m_pWdgtGraphObjs->saveState(settings);
-            if( m_pDockWdgtGraphObjs->isVisible() ) {
+            if (m_pDockWdgtGraphObjs->isVisible()) {
                 m_pDockWdgtGraphObjs->hide();
             }
         }
-        if( m_pDockWdgtObjFactories != nullptr ) {
-            if( m_pDockWdgtObjFactories->isVisible() ) {
+        if (m_pDockWdgtObjFactories != nullptr) {
+            if (m_pDockWdgtObjFactories->isVisible()) {
                 m_pDockWdgtObjFactories->hide();
             }
         }
@@ -557,7 +546,7 @@ void CMainWindow::updateWindowTitle()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "updateWindowTitle",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     QString strWindowTitle = m_strWindowTitleAppName;
     QString strAbsFilePath = tr("Unnamed");
@@ -589,7 +578,7 @@ void CMainWindow::createActions()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createActions",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     // <Menu> File
     //============
@@ -602,13 +591,13 @@ void CMainWindow::createActions()
     pxmFileNew16x16.setMask(pxmFileNew16x16.createHeuristicMask());
     iconFileNew.addPixmap(pxmFileNew16x16);
 
-    m_pActFileNew = new QAction( iconFileNew, c_strActionNameFileNew.section(":",-1,-1), this );
+    m_pActFileNew = new QAction(iconFileNew, c_strActionNameFileNew.section(":", -1, -1), this);
     m_pActFileNew->setShortcuts(QKeySequence::New);
     m_pActFileNew->setStatusTip(tr("Create a new file"));
 
     QObject::connect(
         m_pActFileNew, &QAction::triggered,
-        this, &CMainWindow::onActionFileNewTriggered );
+        this, &CMainWindow::onActionFileNewTriggered);
 
     // <MenuItem> File::Open
     //----------------------
@@ -618,13 +607,13 @@ void CMainWindow::createActions()
     pxmFileOpen16x16.setMask(pxmFileOpen16x16.createHeuristicMask());
     iconFileOpen.addPixmap(pxmFileOpen16x16);
 
-    m_pActFileOpen = new QAction( iconFileOpen, c_strActionNameFileOpen.section(":",-1,-1), this );
+    m_pActFileOpen = new QAction(iconFileOpen, c_strActionNameFileOpen.section(":", -1, -1), this);
     m_pActFileOpen->setShortcuts(QKeySequence::Open);
     m_pActFileOpen->setStatusTip(tr("Open an existing file"));
 
     QObject::connect(
         m_pActFileOpen, &QAction::triggered,
-        this, &CMainWindow::onActionFileOpenTriggered );
+        this, &CMainWindow::onActionFileOpenTriggered);
 
     // <MenuItem> File::Save
     //----------------------
@@ -634,13 +623,13 @@ void CMainWindow::createActions()
     pxmFileSave16x16.setMask(pxmFileSave16x16.createHeuristicMask());
     iconFileSave.addPixmap(pxmFileSave16x16);
 
-    m_pActFileSave = new QAction( iconFileSave, c_strActionNameFileSave.section(":",-1,-1), this );
+    m_pActFileSave = new QAction(iconFileSave, c_strActionNameFileSave.section(":", -1, -1), this);
     m_pActFileSave->setShortcuts(QKeySequence::Save);
     m_pActFileSave->setStatusTip(tr("Save current file"));
 
     QObject::connect(
         m_pActFileSave, &QAction::triggered,
-        this, &CMainWindow::onActionFileSaveTriggered );
+        this, &CMainWindow::onActionFileSaveTriggered);
 
     // <MenuItem> File::Save As
     //-------------------------
@@ -650,13 +639,13 @@ void CMainWindow::createActions()
     pxmFileSaveAs16x16.setMask(pxmFileSaveAs16x16.createHeuristicMask());
     iconFileSaveAs.addPixmap(pxmFileSaveAs16x16);
 
-    m_pActFileSaveAs = new QAction( iconFileSaveAs, c_strActionNameFileSaveAs.section(":",-1,-1), this );
+    m_pActFileSaveAs = new QAction(iconFileSaveAs, c_strActionNameFileSaveAs.section(":", -1, -1), this);
     m_pActFileSaveAs->setShortcuts(QKeySequence::SaveAs);
     m_pActFileSaveAs->setStatusTip(tr("Save current file choosing a different file name"));
 
     QObject::connect(
         m_pActFileSaveAs, &QAction::triggered,
-        this, &CMainWindow::onActionFileSaveAsTriggered );
+        this, &CMainWindow::onActionFileSaveAsTriggered);
 
     // <MenuItem> File::Page Setup
     //----------------------------
@@ -665,23 +654,23 @@ void CMainWindow::createActions()
     QPixmap pxmFilePageSetup16x16(":/ZS/Draw/PageSetup16x16.png");
     iconFilePageSetup.addPixmap(pxmFilePageSetup16x16);
 
-    m_pActFilePageSetup = new QAction( iconFilePageSetup, c_strActionNameFilePageSetup.section(":",-1,-1), this );
+    m_pActFilePageSetup = new QAction(iconFilePageSetup, c_strActionNameFilePageSetup.section(":", -1, -1), this);
     m_pActFilePageSetup->setShortcuts(QKeySequence::Preferences);
     m_pActFilePageSetup->setStatusTip(tr("Set properties of current page"));
 
     QObject::connect(
         m_pActFilePageSetup, &QAction::triggered,
-        this, &CMainWindow::onActionFilePageSetupTriggered );
+        this, &CMainWindow::onActionFilePageSetupTriggered);
 
     // <MenuItem> File::Quit
     //----------------------
 
-    m_pActFileQuit = new QAction( c_strActionNameFileQuit.section(":",-1,-1), this );
-    m_pActFileQuit->setStatusTip( tr("Quit application") );
+    m_pActFileQuit = new QAction(c_strActionNameFileQuit.section(":", -1, -1), this);
+    m_pActFileQuit->setStatusTip(tr("Quit application"));
 
     QObject::connect(
         m_pActFileQuit, &QAction::triggered,
-        this, &CMainWindow::onActionFileQuitTriggered );
+        this, &CMainWindow::onActionFileQuitTriggered);
 
     // <Menu> Mode
     //============
@@ -728,12 +717,12 @@ void CMainWindow::createActions()
     QPixmap pxmEditDrawSettingsLine(":/ZS/Draw/DrawSettingsLineStyle16x16.png");
     iconEditDrawSettingsLine.addPixmap(pxmEditDrawSettingsLine);
 
-    m_pActDrawSettingsLine = new QAction( iconEditDrawSettingsLine, c_strActionNameDrawSettingsLine.section(":",-1,-1), this );
-    m_pActDrawSettingsLine->setStatusTip( tr("Draw Settings Line Style") );
+    m_pActDrawSettingsLine = new QAction(iconEditDrawSettingsLine, c_strActionNameDrawSettingsLine.section(":", -1, -1), this);
+    m_pActDrawSettingsLine->setStatusTip(tr("Draw Settings Line Style"));
 
     QObject::connect(
         m_pActDrawSettingsLine, &QAction::triggered,
-        this, &CMainWindow::onActionDrawSettingsLineTriggered );
+        this, &CMainWindow::onActionDrawSettingsLineTriggered);
 
     // <MenuItem> Draw::Settings::Fill
     //---------------------------------
@@ -742,12 +731,12 @@ void CMainWindow::createActions()
     QPixmap pxmEditDrawSettingsFill(":/ZS/Draw/DrawSettingsBrushStyle16x16.png");
     iconEditDrawSettingsFill.addPixmap(pxmEditDrawSettingsFill);
 
-    m_pActDrawSettingsFill = new QAction(iconEditDrawSettingsFill, c_strActionNameDrawSettingsFill.section(":",-1,-1), this);
-    m_pActDrawSettingsFill->setStatusTip( tr("Draw Settings Fill Style") );
+    m_pActDrawSettingsFill = new QAction(iconEditDrawSettingsFill, c_strActionNameDrawSettingsFill.section(":", -1, -1), this);
+    m_pActDrawSettingsFill->setStatusTip(tr("Draw Settings Fill Style"));
 
     QObject::connect(
         m_pActDrawSettingsFill, &QAction::triggered,
-        this, &CMainWindow::onActionDrawSettingsFillTriggered );
+        this, &CMainWindow::onActionDrawSettingsFillTriggered);
 
     // <MenuItem> Draw::Settings::Text
     //---------------------------------
@@ -756,12 +745,12 @@ void CMainWindow::createActions()
     QPixmap pxmEditDrawSettingsText(":/ZS/Draw/DrawSettingsTextStyle16x16.png");
     iconEditDrawSettingsText.addPixmap(pxmEditDrawSettingsText);
 
-    m_pActDrawSettingsText = new QAction( iconEditDrawSettingsText, c_strActionNameDrawSettingsText.section(":",-1,-1), this );
-    m_pActDrawSettingsText->setStatusTip( tr("Draw Settings Text Style") );
+    m_pActDrawSettingsText = new QAction(iconEditDrawSettingsText, c_strActionNameDrawSettingsText.section(":", -1, -1), this);
+    m_pActDrawSettingsText->setStatusTip(tr("Draw Settings Text Style"));
 
     QObject::connect(
         m_pActDrawSettingsText, &QAction::triggered,
-        this, &CMainWindow::onActionDrawSettingsTextTriggered );
+        this, &CMainWindow::onActionDrawSettingsTextTriggered);
 
     // <Menu> Draw::Standard Shapes
     //---------------------------------------------
@@ -773,13 +762,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawLine(":/ZS/Draw/GraphObjLine16x16.png");
     iconDrawLine.addPixmap(pxmDrawLine);
 
-    m_pActDrawStandardShapeLine = new QAction(iconDrawLine, c_strActionNameDrawStandardShapeLine.section(":",-1,-1), this);
+    m_pActDrawStandardShapeLine = new QAction(iconDrawLine, c_strActionNameDrawStandardShapeLine.section(":", -1, -1), this);
     m_pActDrawStandardShapeLine->setStatusTip(tr("Draw Lines"));
     m_pActDrawStandardShapeLine->setCheckable(true);
 
     QObject::connect(
         m_pActDrawStandardShapeLine, &QAction::triggered,
-        this, &CMainWindow::onActionDrawStandardShapeLineToggled );
+        this, &CMainWindow::onActionDrawStandardShapeLineToggled);
 
     // <MenuItem> Draw::Standard Shapes::Draw Rect
     //--------------------------------------------
@@ -788,13 +777,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawRect(":/ZS/Draw/GraphObjRect16x16.png");
     iconDrawRect.addPixmap(pxmDrawRect);
 
-    m_pActDrawStandardShapeRect = new QAction(iconDrawRect, c_strActionNameDrawStandardShapeRect.section(":",-1,-1), this);
+    m_pActDrawStandardShapeRect = new QAction(iconDrawRect, c_strActionNameDrawStandardShapeRect.section(":", -1, -1), this);
     m_pActDrawStandardShapeRect->setStatusTip(tr("Draw Rectangles"));
     m_pActDrawStandardShapeRect->setCheckable(true);
 
     QObject::connect(
         m_pActDrawStandardShapeRect, &QAction::triggered,
-        this, &CMainWindow::onActionDrawStandardShapeRectToggled );
+        this, &CMainWindow::onActionDrawStandardShapeRectToggled);
 
     // <MenuItem> Draw::Standard Shapes::Draw Ellipse
     //-----------------------------------------------
@@ -803,13 +792,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawEllipse(":/ZS/Draw/GraphObjEllipse16x16.png");
     iconDrawEllipse.addPixmap(pxmDrawEllipse);
 
-    m_pActDrawStandardShapeEllipse = new QAction(iconDrawEllipse, c_strActionNameDrawStandardShapeEllipse.section(":",-1,-1), this);
+    m_pActDrawStandardShapeEllipse = new QAction(iconDrawEllipse, c_strActionNameDrawStandardShapeEllipse.section(":", -1, -1), this);
     m_pActDrawStandardShapeEllipse->setStatusTip(tr("Draw Ellipses"));
     m_pActDrawStandardShapeEllipse->setCheckable(true);
 
     QObject::connect(
         m_pActDrawStandardShapeEllipse, &QAction::triggered,
-        this, &CMainWindow::onActionDrawStandardShapeEllipseToggled );
+        this, &CMainWindow::onActionDrawStandardShapeEllipseToggled);
 
     // <MenuItem> Draw::Standard Shapes::Draw Polyline
     //------------------------------------------------
@@ -818,13 +807,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawPolyline(":/ZS/Draw/GraphObjPolyline16x16.png");
     iconDrawPolyline.addPixmap(pxmDrawPolyline);
 
-    m_pActDrawStandardShapePolyline = new QAction(iconDrawPolyline, c_strActionNameDrawStandardShapePolyline.section(":",-1,-1), this);
+    m_pActDrawStandardShapePolyline = new QAction(iconDrawPolyline, c_strActionNameDrawStandardShapePolyline.section(":", -1, -1), this);
     m_pActDrawStandardShapePolyline->setStatusTip(tr("Draw Polylines"));
     m_pActDrawStandardShapePolyline->setCheckable(true);
 
     QObject::connect(
         m_pActDrawStandardShapePolyline, &QAction::triggered,
-        this, &CMainWindow::onActionDrawStandardShapePolylineToggled );
+        this, &CMainWindow::onActionDrawStandardShapePolylineToggled);
 
     // <MenuItem> Draw::Standard Shapes::Draw Polygon
     //------------------------------------------------
@@ -833,13 +822,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawPolygon(":/ZS/Draw/GraphObjPolygon16x16.png");
     iconDrawPolygon.addPixmap(pxmDrawPolygon);
 
-    m_pActDrawStandardShapePolygon = new QAction(iconDrawPolygon, c_strActionNameDrawStandardShapePolygon.section(":",-1,-1), this);
+    m_pActDrawStandardShapePolygon = new QAction(iconDrawPolygon, c_strActionNameDrawStandardShapePolygon.section(":", -1, -1), this);
     m_pActDrawStandardShapePolygon->setStatusTip(tr("Draw Polygons"));
     m_pActDrawStandardShapePolygon->setCheckable(true);
 
     QObject::connect(
         m_pActDrawStandardShapePolygon, &QAction::triggered,
-        this, &CMainWindow::onActionDrawStandardShapePolygonToggled );
+        this, &CMainWindow::onActionDrawStandardShapePolygonToggled);
 
     // <MenuItem> Draw::Standard Shapes::Draw Text
     //------------------------------------------------
@@ -848,13 +837,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawText(":/ZS/Draw/GraphObjText16x16.png");
     iconDrawText.addPixmap(pxmDrawText);
 
-    m_pActDrawStandardShapeText = new QAction(iconDrawText, c_strActionNameDrawStandardShapeText.section(":",-1,-1), this);
+    m_pActDrawStandardShapeText = new QAction(iconDrawText, c_strActionNameDrawStandardShapeText.section(":", -1, -1), this);
     m_pActDrawStandardShapeText->setStatusTip(tr("Draw Texts"));
     m_pActDrawStandardShapeText->setCheckable(true);
 
     QObject::connect(
         m_pActDrawStandardShapeText, &QAction::triggered,
-        this, &CMainWindow::onActionDrawStandardShapeTextToggled );
+        this, &CMainWindow::onActionDrawStandardShapeTextToggled);
 
     // <Menu> Draw::Graphics
     //----------------------
@@ -866,13 +855,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawPixmap(":/ZS/Draw/GraphObjPixmap16x16.png");
     iconDrawPixmap.addPixmap(pxmDrawPixmap);
 
-    m_pActDrawGraphicsPixmap = new QAction(iconDrawPixmap, c_strActionNameDrawGraphicsPixmap.section(":",-1,-1), this);
+    m_pActDrawGraphicsPixmap = new QAction(iconDrawPixmap, c_strActionNameDrawGraphicsPixmap.section(":", -1, -1), this);
     m_pActDrawGraphicsPixmap->setStatusTip(tr("Insert Pixmaps"));
     m_pActDrawGraphicsPixmap->setCheckable(false);
 
     QObject::connect(
         m_pActDrawGraphicsPixmap, &QAction::triggered,
-        this, &CMainWindow::onActionDrawGraphicsPixmapTriggered );
+        this, &CMainWindow::onActionDrawGraphicsPixmapTriggered);
 
     // <Menu> Draw::Connections
     //-------------------------
@@ -884,13 +873,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawConnectionPoint(":/ZS/Draw/GraphObjConnectionPoint16x16.png");
     iconDrawConnectionPoint.addPixmap(pxmDrawConnectionPoint);
 
-    m_pActDrawConnectionPoint = new QAction(iconDrawConnectionPoint, c_strActionNameDrawConnectionPoint.section(":",-1,-1), this);
+    m_pActDrawConnectionPoint = new QAction(iconDrawConnectionPoint, c_strActionNameDrawConnectionPoint.section(":", -1, -1), this);
     m_pActDrawConnectionPoint->setStatusTip(tr("Draw Connection Point"));
     m_pActDrawConnectionPoint->setCheckable(true);
 
     QObject::connect(
         m_pActDrawConnectionPoint, &QAction::triggered,
-        this, &CMainWindow::onActionDrawConnectionPointToggled );
+        this, &CMainWindow::onActionDrawConnectionPointToggled);
 
     // <MenuItem> Draw::Connections::Draw Connection Line
     //----------------------------------------------------
@@ -899,13 +888,13 @@ void CMainWindow::createActions()
     QPixmap pxmDrawConnectionLine(":/ZS/Draw/GraphObjConnectionLine16x16.png");
     iconDrawConnectionLine.addPixmap(pxmDrawConnectionLine);
 
-    m_pActDrawConnectionLine = new QAction(iconDrawConnectionLine, c_strActionNameDrawConnectionLine.section(":",-1,-1), this);
+    m_pActDrawConnectionLine = new QAction(iconDrawConnectionLine, c_strActionNameDrawConnectionLine.section(":", -1, -1), this);
     m_pActDrawConnectionLine->setStatusTip(tr("Draw Connection Line"));
     m_pActDrawConnectionLine->setCheckable(true);
 
     QObject::connect(
         m_pActDrawConnectionLine, &QAction::triggered,
-        this, &CMainWindow::onActionDrawConnectionLineToggled );
+        this, &CMainWindow::onActionDrawConnectionLineToggled);
 
     // <Menu> Edit
     //============
@@ -917,13 +906,13 @@ void CMainWindow::createActions()
     QPixmap pxmEditSelect16x16(":/ZS/Draw/CursorSelect16x16.png");
     iconEditSelect.addPixmap(pxmEditSelect16x16);
 
-    m_pActEditSelect = new QAction( iconEditSelect, c_strActionNameEditSelect.section(":",-1,-1), this );
-    m_pActEditSelect->setStatusTip( tr("Select Object(s)") );
+    m_pActEditSelect = new QAction(iconEditSelect, c_strActionNameEditSelect.section(":", -1, -1), this);
+    m_pActEditSelect->setStatusTip(tr("Select Object(s)"));
     m_pActEditSelect->setCheckable(true);
 
     QObject::connect(
         m_pActEditSelect, &QAction::triggered,
-        this, &CMainWindow::onActionEditSelectToggled );
+        this, &CMainWindow::onActionEditSelectToggled);
 
     // <MenuItem> Edit::Group
     //-----------------------
@@ -932,13 +921,13 @@ void CMainWindow::createActions()
     QPixmap pxmEditGroup16x16(":/ZS/Draw/EditGroup16x16.png");
     iconEditGroup.addPixmap(pxmEditGroup16x16);
 
-    m_pActEditGroup = new QAction(iconEditGroup, c_strActionNameEditGroup.section(":",-1,-1), this);
+    m_pActEditGroup = new QAction(iconEditGroup, c_strActionNameEditGroup.section(":", -1, -1), this);
     m_pActEditGroup->setStatusTip(tr("Group Selected Objects"));
     m_pActEditGroup->setEnabled(false);
 
     QObject::connect(
         m_pActEditGroup, &QAction::triggered,
-        this, &CMainWindow::onActionEditGroupTriggered );
+        this, &CMainWindow::onActionEditGroupTriggered);
 
     // <MenuItem> Edit::Ungroup
     //-------------------------
@@ -947,13 +936,13 @@ void CMainWindow::createActions()
     QPixmap pxmEditUngroup16x16(":/ZS/Draw/EditUngroup16x16.png");
     iconEditUngroup.addPixmap(pxmEditUngroup16x16);
 
-    m_pActEditUngroup = new QAction( iconEditUngroup, c_strActionNameEditUngroup.section(":",-1,-1), this );
-    m_pActEditUngroup->setStatusTip( tr("Ungroup Selected Group(s)") );
+    m_pActEditUngroup = new QAction(iconEditUngroup, c_strActionNameEditUngroup.section(":", -1, -1), this);
+    m_pActEditUngroup->setStatusTip(tr("Ungroup Selected Group(s)"));
     m_pActEditUngroup->setEnabled(false);
 
     QObject::connect(
         m_pActEditUngroup, &QAction::triggered,
-        this, &CMainWindow::onActionEditUngroupTriggered );
+        this, &CMainWindow::onActionEditUngroupTriggered);
 
     // <MenuItem> Edit::Rotate::Left
     //------------------------------
@@ -962,13 +951,13 @@ void CMainWindow::createActions()
     QPixmap pxmEditRotateLeft(":/ZS/Draw/DrawToolRotateLeftBy90Degrees16x16.png");
     iconEditRotateLeft.addPixmap(pxmEditRotateLeft);
 
-    m_pActEditRotateLeft = new QAction( iconEditRotateLeft, c_strActionNameEditRotateLeft.section(":",-1,-1), this );
-    m_pActEditRotateLeft->setStatusTip( tr("Rotate Selected Object(s) Left (counterclockwise)") );
+    m_pActEditRotateLeft = new QAction(iconEditRotateLeft, c_strActionNameEditRotateLeft.section(":", -1, -1), this);
+    m_pActEditRotateLeft->setStatusTip(tr("Rotate Selected Object(s) Left (counterclockwise)"));
     m_pActEditRotateLeft->setEnabled(false);
 
     QObject::connect(
         m_pActEditRotateLeft, &QAction::triggered,
-        this, &CMainWindow::onActionEditRotateLeftTriggered );
+        this, &CMainWindow::onActionEditRotateLeftTriggered);
 
     // <MenuItem> Edit::Rotate::Right
     //-------------------------------
@@ -977,13 +966,13 @@ void CMainWindow::createActions()
     QPixmap pxmEditRotateRight(":/ZS/Draw/DrawToolRotateRightBy90Degrees16x16.png");
     iconEditRotateRight.addPixmap(pxmEditRotateRight);
 
-    m_pActEditRotateRight = new QAction( iconEditRotateRight, c_strActionNameEditRotateRight.section(":",-1,-1), this );
-    m_pActEditRotateRight->setStatusTip( tr("Rotate Selected Object(s) Right (clockwise)") );
+    m_pActEditRotateRight = new QAction(iconEditRotateRight, c_strActionNameEditRotateRight.section(":", -1, -1), this);
+    m_pActEditRotateRight->setStatusTip(tr("Rotate Selected Object(s) Right (clockwise)"));
     m_pActEditRotateRight->setEnabled(false);
 
     QObject::connect(
         m_pActEditRotateRight, &QAction::triggered,
-        this, &CMainWindow::onActionEditRotateRightTriggered );
+        this, &CMainWindow::onActionEditRotateRightTriggered);
 
     // <MenuItem> Edit::Rotate::Angle
     //-------------------------------
@@ -997,13 +986,13 @@ void CMainWindow::createActions()
     QPixmap pxmEditMirrorVertical(":/ZS/Draw/DrawToolMirrorVertical16x16.png");
     iconEditMirrorVertical.addPixmap(pxmEditMirrorVertical);
 
-    m_pActEditMirrorVertical = new QAction( iconEditMirrorVertical, c_strActionNameEditMirrorVertical.section(":",-1,-1), this );
-    m_pActEditMirrorVertical->setStatusTip( tr("Vertically Mirror Selected Object(s)") );
+    m_pActEditMirrorVertical = new QAction(iconEditMirrorVertical, c_strActionNameEditMirrorVertical.section(":", -1, -1), this);
+    m_pActEditMirrorVertical->setStatusTip(tr("Vertically Mirror Selected Object(s)"));
     m_pActEditMirrorVertical->setEnabled(false);
 
     QObject::connect(
         m_pActEditMirrorVertical, &QAction::triggered,
-        this, &CMainWindow::onActionEditMirrorVerticalTriggered );
+        this, &CMainWindow::onActionEditMirrorVerticalTriggered);
 
     // <MenuItem> Edit::Mirror::Horizontal
     //------------------------------------
@@ -1012,13 +1001,55 @@ void CMainWindow::createActions()
     QPixmap pxmEditMirrorHorizontal(":/ZS/Draw/DrawToolMirrorHorizontal16x16.png");
     iconEditMirrorHorizontal.addPixmap(pxmEditMirrorHorizontal);
 
-    m_pActEditMirrorHorizontal = new QAction( iconEditMirrorHorizontal, c_strActionNameEditMirrorHorizontal.section(":",-1,-1), this );
-    m_pActEditMirrorHorizontal->setStatusTip( tr("Horizontally Mirror Selected Object(s)") );
+    m_pActEditMirrorHorizontal = new QAction(iconEditMirrorHorizontal, c_strActionNameEditMirrorHorizontal.section(":", -1, -1), this);
+    m_pActEditMirrorHorizontal->setStatusTip(tr("Horizontally Mirror Selected Object(s)"));
     m_pActEditMirrorHorizontal->setEnabled(false);
 
     QObject::connect(
         m_pActEditMirrorHorizontal, &QAction::triggered,
-        this, &CMainWindow::onActionEditMirrorHorizontalTriggered );
+        this, &CMainWindow::onActionEditMirrorHorizontalTriggered);
+
+    // <MenuItem> Edit::Move::ToFront
+    //------------------------------------
+
+    QIcon iconEditMoveToFront;
+    QPixmap pxmEditMoveToFront(":/ZS/Draw/EditMoveToFront16x16.png");
+    iconEditMoveToFront.addPixmap(pxmEditMoveToFront);
+
+    QIcon iconEditMoveToTop;
+    QPixmap pxmEditMoveToTop(":/ZS/Draw/EditMoveToTop16x16.png");
+    iconEditMoveToTop.addPixmap(pxmEditMoveToTop);
+
+    m_pCmbEditMoveToFront = new ZS::System::GUI::CComboBoxIconOnly();
+    m_pCmbEditMoveToFront->addItem(iconEditMoveToFront, "Move one level up");
+    m_pCmbEditMoveToFront->addItem(iconEditMoveToTop, "Move to top");
+    m_pCmbEditMoveToFront->setStatusTip(tr("Move the selected item(s) to front"));
+    m_pCmbEditMoveToFront->setEnabled(false);
+
+    QObject::connect(
+        m_pCmbEditMoveToFront, &QComboBox::activated,
+        this, &CMainWindow::onActionEditMoveToFrontActivated);
+
+    // <MenuItem> Edit::Move::ToBack
+    //------------------------------------
+
+    QIcon iconEditMoveToBack;
+    QPixmap pxmEditMoveToBack(":/ZS/Draw/EditMoveToBack16x16.png");
+    iconEditMoveToBack.addPixmap(pxmEditMoveToBack);
+
+    QIcon iconEditMoveToBottom;
+    QPixmap pxmEditMoveToBottom(":/ZS/Draw/EditMoveToBottom16x16.png");
+    iconEditMoveToBottom.addPixmap(pxmEditMoveToBottom);
+
+    m_pCmbEditMoveToBack = new ZS::System::GUI::CComboBoxIconOnly();
+    m_pCmbEditMoveToBack->addItem(iconEditMoveToBack, "Move one level down");
+    m_pCmbEditMoveToBack->addItem(iconEditMoveToBottom, "Move to bottom");
+    m_pCmbEditMoveToBack->setStatusTip(tr("Move the selected item(s) to back"));
+    m_pCmbEditMoveToBack->setEnabled(false);
+
+    QObject::connect(
+        m_pCmbEditMoveToBack, &QComboBox::activated,
+        this, &CMainWindow::onActionEditMoveToBackActivated);
 
     // <Menu> View
     //============
@@ -1027,31 +1058,29 @@ void CMainWindow::createActions()
     //------------------------
 
     QIcon iconViewZoomIn;
-    QPixmap pxmViewZoomIn16x16(":/ZS/Button/ButtonZoomIn16x16.bmp");
-    pxmViewZoomIn16x16.setMask(pxmViewZoomIn16x16.createHeuristicMask());
+    QPixmap pxmViewZoomIn16x16(":/ZS/Button/ButtonZoomIn16x16.png");
     iconViewZoomIn.addPixmap(pxmViewZoomIn16x16);
 
-    m_pActViewZoomIn = new QAction(iconViewZoomIn, c_strActionNameViewZoomIn.section(":",-1,-1), this);
-    m_pActViewZoomIn->setStatusTip( tr("Zoom In") );
+    m_pActViewZoomIn = new QAction(iconViewZoomIn, c_strActionNameViewZoomIn.section(":", -1, -1), this);
+    m_pActViewZoomIn->setStatusTip(tr("Zoom In"));
 
     QObject::connect(
         m_pActViewZoomIn, &QAction::triggered,
-        this, &CMainWindow::onActionViewZoomInTriggered );
+        this, &CMainWindow::onActionViewZoomInTriggered);
 
     // <MenuItem> View::ZoomOut
     //-------------------------
 
     QIcon iconViewZoomOut;
-    QPixmap pxmViewZoomOut16x16(":/ZS/Button/ButtonZoomOut16x16.bmp");
-    pxmViewZoomOut16x16.setMask(pxmViewZoomOut16x16.createHeuristicMask());
+    QPixmap pxmViewZoomOut16x16(":/ZS/Button/ButtonZoomOut16x16.png");
     iconViewZoomOut.addPixmap(pxmViewZoomOut16x16);
 
-    m_pActViewZoomOut = new QAction(iconViewZoomOut, c_strActionNameViewZoomOut.section(":",-1,-1), this);
-    m_pActViewZoomOut->setStatusTip( tr("Zoom Out") );
+    m_pActViewZoomOut = new QAction(iconViewZoomOut, c_strActionNameViewZoomOut.section(":", -1, -1), this);
+    m_pActViewZoomOut->setStatusTip(tr("Zoom Out"));
 
     QObject::connect(
         m_pActViewZoomOut, &QAction::triggered,
-        this, &CMainWindow::onActionViewZoomOutTriggered );
+        this, &CMainWindow::onActionViewZoomOutTriggered);
 
     // <Menu> Debug & Trace
     //=====================
@@ -1059,58 +1088,58 @@ void CMainWindow::createActions()
     // <MenuItem> DebugTrace::Error Log
     //---------------------------------
 
-    if( CErrLog::GetInstance() != nullptr )
+    if (CErrLog::GetInstance() != nullptr)
     {
-        m_pActDebugErrLog = new QAction(c_strActionNameDebugErrLog.section(":",-1,-1),this);
+        m_pActDebugErrLog = new QAction(c_strActionNameDebugErrLog.section(":", -1, -1), this);
 
         QObject::connect(
             m_pActDebugErrLog, &QAction::triggered,
-            this, &CMainWindow::onActionDebugErrLogTriggered );
+            this, &CMainWindow::onActionDebugErrLogTriggered);
     }
 
     // <MenuItem> DebugTrace::Units
     //---------------------------------
 
-    m_pActDebugUnits = new QAction(c_strActionNameDebugUnits.section(":",-1,-1),this);
+    m_pActDebugUnits = new QAction(c_strActionNameDebugUnits.section(":", -1, -1), this);
 
     QObject::connect(
         m_pActDebugUnits, &QAction::triggered,
-        this, &CMainWindow::onActionDebugUnitsTriggered );
+        this, &CMainWindow::onActionDebugUnitsTriggered);
 
     // <MenuItem> DebugTrace::Trace Server
     //------------------------------------
 
-    if( CTrcServer::GetInstance() != nullptr )
+    if (CTrcServer::GetInstance() != nullptr)
     {
-        m_pActDebugTraceServer = new QAction(c_strActionNameDebugTraceServer.section(":",-1,-1),this);
+        m_pActDebugTraceServer = new QAction(c_strActionNameDebugTraceServer.section(":", -1, -1), this);
 
         QObject::connect(
             m_pActDebugTraceServer, &QAction::triggered,
-            this, &CMainWindow::onActionDebugTraceServerTriggered );
+            this, &CMainWindow::onActionDebugTraceServerTriggered);
     }
 
     // <MenuItem> DebugTrace::Trace Admin Objects
     //-------------------------------------------
 
-    if( CTrcServer::GetInstance() != nullptr )
+    if (CTrcServer::GetInstance() != nullptr)
     {
-        m_pActDebugTraceAdminObjs = new QAction(c_strActionNameDebugTraceAdminObjs.section(":",-1,-1),this);
+        m_pActDebugTraceAdminObjs = new QAction(c_strActionNameDebugTraceAdminObjs.section(":", -1, -1), this);
 
         QObject::connect(
             m_pActDebugTraceAdminObjs, &QAction::triggered,
-            this, &CMainWindow::onActionDebugTraceAdminObjsTriggered );
+            this, &CMainWindow::onActionDebugTraceAdminObjsTriggered);
     }
 
     // <MenuItem> DebugTrace::Test
     //-----------------------------------------------------------------------
 
-    if( m_pTest != nullptr )
+    if (m_pTest != nullptr)
     {
-        m_pActDebugTest = new QAction( "Subsystem Test", this );
+        m_pActDebugTest = new QAction("Subsystem Test", this);
 
         QObject::connect(
             m_pActDebugTest, &QAction::triggered,
-            this, &CMainWindow::onActionDebugTestTriggered );
+            this, &CMainWindow::onActionDebugTestTriggered);
     }
 
     // <Menu> Info
@@ -1121,11 +1150,11 @@ void CMainWindow::createActions()
 
     QString strActionInfoVersion = "Version: " + ZS::System::c_strSysVersionNr;
 
-    #ifdef _DEBUG
+#ifdef _DEBUG
     strActionInfoVersion += " (Debug)";
-    #endif
+#endif
 
-    m_pActInfoVersion = new QAction(strActionInfoVersion,this);
+    m_pActInfoVersion = new QAction(strActionInfoVersion, this);
 
     // <MenuItem> Info::Settings File
     //-------------------------------
@@ -1152,7 +1181,7 @@ void CMainWindow::createMenus()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createMenus",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     m_pMenuBar = menuBar();
 
@@ -1176,11 +1205,11 @@ void CMainWindow::createMenus()
     m_pMenuFile->addSeparator();
     m_pMenuFile->addAction(m_pActFilePageSetup);
 
-    if( m_arLastUsedFiles.size() == 0 ) {
+    if (m_arLastUsedFiles.size() == 0) {
         m_pMenuLastUsedFiles->setEnabled(false);
     }
 
-    if( m_pActFileQuit != nullptr ) {
+    if (m_pActFileQuit != nullptr) {
         m_pMenuFile->addSeparator();
         m_pMenuFile->addAction(m_pActFileQuit);
     }
@@ -1202,51 +1231,51 @@ void CMainWindow::createMenus()
 
     m_pMenuDraw = m_pMenuBar->addMenu(c_strMenuNameDraw);
 
-    m_pMenuDrawSettings = m_pMenuDraw->addMenu(c_strMenuNameDrawSettings.section(":",-1,-1));
+    m_pMenuDrawSettings = m_pMenuDraw->addMenu(c_strMenuNameDrawSettings.section(":", -1, -1));
 
-    if( m_pActDrawSettingsLine != nullptr ) {
+    if (m_pActDrawSettingsLine != nullptr) {
         m_pMenuDrawSettings->addAction(m_pActDrawSettingsLine);
     }
-    if( m_pActDrawSettingsFill != nullptr ) {
+    if (m_pActDrawSettingsFill != nullptr) {
         m_pMenuDrawSettings->addAction(m_pActDrawSettingsFill);
     }
-    if( m_pActDrawSettingsText != nullptr ) {
+    if (m_pActDrawSettingsText != nullptr) {
         m_pMenuDrawSettings->addAction(m_pActDrawSettingsText);
     }
 
-    m_pMenuDrawStandardShapes = m_pMenuDraw->addMenu(c_strMenuNameDrawStandardShapes.section(":",-1,-1));
+    m_pMenuDrawStandardShapes = m_pMenuDraw->addMenu(c_strMenuNameDrawStandardShapes.section(":", -1, -1));
 
-    if( m_pActDrawStandardShapeLine != nullptr ) {
+    if (m_pActDrawStandardShapeLine != nullptr) {
         m_pMenuDrawStandardShapes->addAction(m_pActDrawStandardShapeLine);
     }
-    if( m_pActDrawStandardShapeRect != nullptr ) {
+    if (m_pActDrawStandardShapeRect != nullptr) {
         m_pMenuDrawStandardShapes->addAction(m_pActDrawStandardShapeRect);
     }
-    if( m_pActDrawStandardShapeEllipse != nullptr ) {
+    if (m_pActDrawStandardShapeEllipse != nullptr) {
         m_pMenuDrawStandardShapes->addAction(m_pActDrawStandardShapeEllipse);
     }
-    if( m_pActDrawStandardShapePolyline != nullptr ) {
+    if (m_pActDrawStandardShapePolyline != nullptr) {
         m_pMenuDrawStandardShapes->addAction(m_pActDrawStandardShapePolyline);
     }
-    if( m_pActDrawStandardShapePolygon != nullptr ) {
+    if (m_pActDrawStandardShapePolygon != nullptr) {
         m_pMenuDrawStandardShapes->addAction(m_pActDrawStandardShapePolygon);
     }
-    if( m_pActDrawStandardShapeText != nullptr ) {
+    if (m_pActDrawStandardShapeText != nullptr) {
         m_pMenuDrawStandardShapes->addAction(m_pActDrawStandardShapeText);
     }
 
-    m_pMenuDrawGraphics = m_pMenuDraw->addMenu(c_strMenuNameDrawGraphics.section(":",-1,-1));
+    m_pMenuDrawGraphics = m_pMenuDraw->addMenu(c_strMenuNameDrawGraphics.section(":", -1, -1));
 
-    if( m_pActDrawGraphicsPixmap != nullptr ) {
+    if (m_pActDrawGraphicsPixmap != nullptr) {
         m_pMenuDrawGraphics->addAction(m_pActDrawGraphicsPixmap);
     }
 
-    m_pMenuDrawConnections = m_pMenuDraw->addMenu(c_strMenuNameDrawConnections.section(":",-1,-1));
+    m_pMenuDrawConnections = m_pMenuDraw->addMenu(c_strMenuNameDrawConnections.section(":", -1, -1));
 
-    if( m_pActDrawConnectionPoint != nullptr ) {
+    if (m_pActDrawConnectionPoint != nullptr) {
         m_pMenuDrawConnections->addAction(m_pActDrawConnectionPoint);
     }
-    if( m_pActDrawConnectionLine != nullptr ) {
+    if (m_pActDrawConnectionLine != nullptr) {
         m_pMenuDrawConnections->addAction(m_pActDrawConnectionLine);
     }
 
@@ -1255,32 +1284,32 @@ void CMainWindow::createMenus()
 
     m_pMenuEdit = m_pMenuBar->addMenu(c_strMenuNameEdit);
 
-    if( m_pActEditSelect != nullptr ) {
+    if (m_pActEditSelect != nullptr) {
         m_pMenuEdit->addAction(m_pActEditSelect);
     }
 
-    m_pMenuEditRotate = m_pMenuEdit->addMenu(c_strMenuNameEditRotate.section(":",-1,-1));
+    m_pMenuEditRotate = m_pMenuEdit->addMenu(c_strMenuNameEditRotate.section(":", -1, -1));
 
-    if( m_pActEditRotateLeft != nullptr ) {
+    if (m_pActEditRotateLeft != nullptr) {
         m_pMenuEditRotate->addAction(m_pActEditRotateLeft);
     }
-    if( m_pActEditRotateRight != nullptr ) {
+    if (m_pActEditRotateRight != nullptr) {
         m_pMenuEditRotate->addAction(m_pActEditRotateRight);
     }
 
-    m_pMenuEditMirror = m_pMenuEdit->addMenu(c_strMenuNameEditMirror.section(":",-1,-1));
+    m_pMenuEditMirror = m_pMenuEdit->addMenu(c_strMenuNameEditMirror.section(":", -1, -1));
 
-    if( m_pActEditMirrorVertical != nullptr ) {
+    if (m_pActEditMirrorVertical != nullptr) {
         m_pMenuEditMirror->addAction(m_pActEditMirrorVertical);
     }
-    if( m_pActEditMirrorHorizontal != nullptr ) {
+    if (m_pActEditMirrorHorizontal != nullptr) {
         m_pMenuEditMirror->addAction(m_pActEditMirrorHorizontal);
     }
 
-    if( m_pActEditGroup != nullptr ) {
+    if (m_pActEditGroup != nullptr) {
         m_pMenuEdit->addAction(m_pActEditGroup);
     }
-    if( m_pActEditUngroup != nullptr ) {
+    if (m_pActEditUngroup != nullptr) {
         m_pMenuEdit->addAction(m_pActEditUngroup);
     }
 
@@ -1289,36 +1318,36 @@ void CMainWindow::createMenus()
 
     m_pMenuView = m_pMenuBar->addMenu(c_strMenuNameView);
 
-    if( m_pActViewZoomIn != nullptr ) {
+    if (m_pActViewZoomIn != nullptr) {
         m_pMenuView->addAction(m_pActViewZoomIn);
     }
-    if( m_pActViewZoomOut != nullptr ) {
+    if (m_pActViewZoomOut != nullptr) {
         m_pMenuView->addAction(m_pActViewZoomOut);
     }
 
     // <Menu> Debug & Trace
     //------------
 
-    if( m_pActDebugErrLog != nullptr || m_pActDebugUnits != nullptr
-     || m_pActDebugTraceServer != nullptr || m_pActDebugTraceAdminObjs != nullptr
-     || m_pActDebugTest != nullptr )
+    if (m_pActDebugErrLog != nullptr || m_pActDebugUnits != nullptr
+        || m_pActDebugTraceServer != nullptr || m_pActDebugTraceAdminObjs != nullptr
+        || m_pActDebugTest != nullptr)
     {
         m_pMenuDebug = m_pMenuBar->addMenu(c_strMenuNameDebug);
 
-        if( m_pActDebugErrLog != nullptr ) {
+        if (m_pActDebugErrLog != nullptr) {
             m_pMenuDebug->addAction(m_pActDebugErrLog);
         }
-        if( m_pActDebugUnits != nullptr ) {
+        if (m_pActDebugUnits != nullptr) {
             m_pMenuDebug->addAction(m_pActDebugUnits);
         }
-        if( m_pActDebugTraceServer != nullptr ) {
+        if (m_pActDebugTraceServer != nullptr) {
             m_pMenuDebug->addAction(m_pActDebugTraceServer);
         }
-        if( m_pActDebugTraceAdminObjs != nullptr ) {
+        if (m_pActDebugTraceAdminObjs != nullptr) {
             m_pMenuDebug->addAction(m_pActDebugTraceAdminObjs);
         }
-        if( m_pActDebugTest != nullptr ) {
-            if( !m_pMenuDebug->isEmpty() ) {
+        if (m_pActDebugTest != nullptr) {
+            if (!m_pMenuDebug->isEmpty()) {
                 m_pMenuDebug->addSeparator();
             }
             m_pMenuDebug->addAction(m_pActDebugTest);
@@ -1330,10 +1359,10 @@ void CMainWindow::createMenus()
 
     m_pMenuInfo = m_pMenuBar->addMenu(c_strMenuNameInfo);
 
-    if( m_pActInfoVersion != nullptr ) {
+    if (m_pActInfoVersion != nullptr) {
         m_pMenuInfo->addAction(m_pActInfoVersion);
     }
-    if( m_pActInfoSettingsFile != nullptr ) {
+    if (m_pActInfoSettingsFile != nullptr) {
         m_pMenuInfo->addAction(m_pActInfoSettingsFile);
     }
 } // createMenus
@@ -1348,13 +1377,13 @@ void CMainWindow::createStatusBar()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createStatusBar",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     QString strStyleSheet = "QStatusBar { " \
         "background: qlineargradient( " \
-            "x1: 0, y1: 0, x2: 0, y2: 1, " \
-            "stop: 0 #E1E1E1, stop: 0.4 #DDDDDD, " \
-            "stop: 0.5 #D8D8D8, stop: 1.0 #D3D3D3); } ";
+        "x1: 0, y1: 0, x2: 0, y2: 1, " \
+        "stop: 0 #E1E1E1, stop: 0.4 #DDDDDD, " \
+        "stop: 0.5 #D8D8D8, stop: 1.0 #D3D3D3); } ";
     statusBar()->setStyleSheet(strStyleSheet);
 
     //CPageSetup* pageSetup = m_pDrawingView->getPageSetup();
@@ -1409,7 +1438,7 @@ void CMainWindow::createStatusBar()
     // <Label> Errors
     //---------------
 
-    if( CErrLog::GetInstance() != nullptr ) {
+    if (CErrLog::GetInstance() != nullptr) {
         m_pLblErrors = new QLabel("Errors");
         m_pLblErrors->installEventFilter(this);
         statusBar()->addPermanentWidget(m_pLblErrors);
@@ -1419,18 +1448,18 @@ void CMainWindow::createStatusBar()
 
         QObject::connect(
             CErrLog::GetInstance(), &CErrLog::entryAdded,
-            this, &CMainWindow::onErrLogEntryAdded );
+            this, &CMainWindow::onErrLogEntryAdded);
         QObject::connect(
             CErrLog::GetInstance(), &CErrLog::entryChanged,
-            this, &CMainWindow::onErrLogEntryChanged );
+            this, &CMainWindow::onErrLogEntryChanged);
         QObject::connect(
             CErrLog::GetInstance(), &CErrLog::entryRemoved,
-            this, &CMainWindow::onErrLogEntryRemoved );
+            this, &CMainWindow::onErrLogEntryRemoved);
     }
 } // createStatusBar
 
 //------------------------------------------------------------------------------
-/*! Creates the tool bars of the application.
+/*! @brief Creates the tool bars of the application.
 
     The actions used by the toolbars must have been created before.
     @see createActions
@@ -1442,7 +1471,7 @@ void CMainWindow::createToolBars()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createToolBars",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     // <Menu> File
     //------------
@@ -1450,21 +1479,21 @@ void CMainWindow::createToolBars()
     m_pToolBarFile = addToolBar("File Operations");
     m_pToolBarFile->setObjectName("File Operations");
     //m_pToolBarFile->setMaximumHeight(24);
-    m_pToolBarFile->setIconSize( QSize(16,16) );
+    m_pToolBarFile->setIconSize(QSize(16, 16));
 
-    if( m_pActFileNew != nullptr ) {
+    if (m_pActFileNew != nullptr) {
         m_pToolBarFile->addAction(m_pActFileNew);
     }
-    if( m_pActFileOpen != nullptr ) {
+    if (m_pActFileOpen != nullptr) {
         m_pToolBarFile->addAction(m_pActFileOpen);
     }
-    if( m_pActFileSave != nullptr ) {
+    if (m_pActFileSave != nullptr) {
         m_pToolBarFile->addAction(m_pActFileSave);
     }
-    if( m_pActFileSaveAs != nullptr ) {
+    if (m_pActFileSaveAs != nullptr) {
         m_pToolBarFile->addAction(m_pActFileSaveAs);
     }
-    if( m_pActFilePageSetup != nullptr ) {
+    if (m_pActFilePageSetup != nullptr) {
         m_pToolBarFile->addAction(m_pActFilePageSetup);
     }
 
@@ -1489,60 +1518,60 @@ void CMainWindow::createToolBars()
     m_pToolBarDrawSettings = addToolBar("Draw Settings");
     m_pToolBarDrawSettings->setObjectName("Draw Settings");
     //m_pToolBarDrawSettings->setMaximumHeight(24);
-    m_pToolBarDrawSettings->setIconSize( QSize(16,16) );
+    m_pToolBarDrawSettings->setIconSize(QSize(16, 16));
 
-    if( m_pActDrawSettingsLine != nullptr ) {
+    if (m_pActDrawSettingsLine != nullptr) {
         m_pToolBarDrawSettings->addAction(m_pActDrawSettingsLine);
     }
-    if( m_pActDrawSettingsFill != nullptr ) {
+    if (m_pActDrawSettingsFill != nullptr) {
         m_pToolBarDrawSettings->addAction(m_pActDrawSettingsFill);
     }
-    if( m_pActDrawSettingsText != nullptr ) {
+    if (m_pActDrawSettingsText != nullptr) {
         m_pToolBarDrawSettings->addAction(m_pActDrawSettingsText);
     }
 
     m_pToolBarDrawStandardShapes = addToolBar("Draw Standard Shapes");
     m_pToolBarDrawStandardShapes->setObjectName("Draw Standard Shapes");
     //m_pToolBarDrawStandardShapes->setMaximumHeight(24);
-    m_pToolBarDrawStandardShapes->setIconSize( QSize(16,16) );
+    m_pToolBarDrawStandardShapes->setIconSize(QSize(16, 16));
 
-    if( m_pActDrawStandardShapeLine != nullptr ) {
+    if (m_pActDrawStandardShapeLine != nullptr) {
         m_pToolBarDrawStandardShapes->addAction(m_pActDrawStandardShapeLine);
     }
-    if( m_pActDrawStandardShapeRect != nullptr ) {
+    if (m_pActDrawStandardShapeRect != nullptr) {
         m_pToolBarDrawStandardShapes->addAction(m_pActDrawStandardShapeRect);
     }
-    if( m_pActDrawStandardShapeEllipse != nullptr ) {
+    if (m_pActDrawStandardShapeEllipse != nullptr) {
         m_pToolBarDrawStandardShapes->addAction(m_pActDrawStandardShapeEllipse);
     }
-    if( m_pActDrawStandardShapePolyline != nullptr ) {
+    if (m_pActDrawStandardShapePolyline != nullptr) {
         m_pToolBarDrawStandardShapes->addAction(m_pActDrawStandardShapePolyline);
     }
-    if( m_pActDrawStandardShapePolygon != nullptr ) {
+    if (m_pActDrawStandardShapePolygon != nullptr) {
         m_pToolBarDrawStandardShapes->addAction(m_pActDrawStandardShapePolygon);
     }
-    if( m_pActDrawStandardShapeText != nullptr ) {
+    if (m_pActDrawStandardShapeText != nullptr) {
         m_pToolBarDrawStandardShapes->addAction(m_pActDrawStandardShapeText);
     }
 
     m_pToolBarDrawGraphics = addToolBar("Draw Graphics");
     m_pToolBarDrawGraphics->setObjectName("Draw Graphics");
     //m_pToolBarDrawGraphics->setMaximumHeight(24);
-    m_pToolBarDrawGraphics->setIconSize( QSize(16,16) );
+    m_pToolBarDrawGraphics->setIconSize(QSize(16, 16));
 
-    if( m_pActDrawGraphicsPixmap != nullptr ) {
+    if (m_pActDrawGraphicsPixmap != nullptr) {
         m_pToolBarDrawGraphics->addAction(m_pActDrawGraphicsPixmap);
     }
 
     m_pToolBarDrawConnections = addToolBar("Draw Connections");
     m_pToolBarDrawConnections->setObjectName("Draw Connections");
     //m_pToolBarDrawConnections->setMaximumHeight(24);
-    m_pToolBarDrawConnections->setIconSize( QSize(16,16) );
+    m_pToolBarDrawConnections->setIconSize(QSize(16, 16));
 
-    if( m_pActDrawConnectionPoint != nullptr ) {
+    if (m_pActDrawConnectionPoint != nullptr) {
         m_pToolBarDrawConnections->addAction(m_pActDrawConnectionPoint);
     }
-    if( m_pActDrawConnectionLine != nullptr ) {
+    if (m_pActDrawConnectionLine != nullptr) {
         m_pToolBarDrawConnections->addAction(m_pActDrawConnectionLine);
     }
 
@@ -1552,48 +1581,59 @@ void CMainWindow::createToolBars()
     m_pToolBarEditSelect = addToolBar("Edit Select and Rotate Free");
     m_pToolBarEditSelect->setObjectName("Edit Select and Rotate Free");
     //m_pToolBarEditSelect->setMaximumHeight(24);
-    m_pToolBarEditSelect->setIconSize( QSize(16,16) );
+    m_pToolBarEditSelect->setIconSize(QSize(16, 16));
 
-    if( m_pActEditSelect != nullptr ) {
+    if (m_pActEditSelect != nullptr) {
         m_pToolBarEditSelect->addAction(m_pActEditSelect);
     }
 
     m_pToolBarEditRotateAndMirror = addToolBar("Edit Rotate and Mirror");
     m_pToolBarEditRotateAndMirror->setObjectName("Edit Rotate and Mirror");
-    m_pToolBarEditRotateAndMirror->setIconSize( QSize(16,16) );
+    m_pToolBarEditRotateAndMirror->setIconSize(QSize(16, 16));
 
-    if( m_pActEditRotateLeft != nullptr ) {
+    if (m_pActEditRotateLeft != nullptr) {
         m_pToolBarEditRotateAndMirror->addAction(m_pActEditRotateLeft);
     }
-    if( m_pActEditRotateRight != nullptr ) {
+    if (m_pActEditRotateRight != nullptr) {
         m_pToolBarEditRotateAndMirror->addAction(m_pActEditRotateRight);
     }
 
     m_pEdtEditRotateAngle = new QDoubleSpinBox();
-    m_pEdtEditRotateAngle->setRange(0.0,360.0);
+    m_pEdtEditRotateAngle->setRange(0.0, 360.0);
     m_pEdtEditRotateAngle->setDecimals(1);
     m_pEdtEditRotateAngle->setSingleStep(1.0);
-    m_pEdtEditRotateAngle->setSuffix(" " +  QString(ZS::System::Math::c_chSymbolDegree));
+    m_pEdtEditRotateAngle->setSuffix(" " + QString(ZS::System::Math::c_chSymbolDegree));
     m_pEdtEditRotateAngle->setValue(90.0);
     m_pToolBarEditRotateAndMirror->addWidget(m_pEdtEditRotateAngle);
 
-    if( m_pActEditMirrorVertical != nullptr ) {
+    if (m_pActEditMirrorVertical != nullptr) {
         m_pToolBarEditRotateAndMirror->addAction(m_pActEditMirrorVertical);
     }
-    if( m_pActEditMirrorHorizontal != nullptr ) {
+    if (m_pActEditMirrorHorizontal != nullptr) {
         m_pToolBarEditRotateAndMirror->addAction(m_pActEditMirrorHorizontal);
     }
 
     m_pToolBarEditGroup = addToolBar("Edit Group and Ungroup");
     m_pToolBarEditGroup->setObjectName("Edit Group and Ungroup");
     //m_pToolBarEditGroup->setMaximumHeight(24);
-    m_pToolBarEditGroup->setIconSize( QSize(16,16) );
+    m_pToolBarEditGroup->setIconSize(QSize(16, 16));
 
-    if( m_pActEditGroup != nullptr ) {
+    if (m_pActEditGroup != nullptr) {
         m_pToolBarEditGroup->addAction(m_pActEditGroup);
     }
-    if( m_pActEditGroup != nullptr ) {
+    if (m_pActEditGroup != nullptr) {
         m_pToolBarEditGroup->addAction(m_pActEditUngroup);
+    }
+
+    m_pToolBarEditChangeStackingOrder = addToolBar("Edit Stacking Order");
+    m_pToolBarEditChangeStackingOrder->setObjectName("Edit Stacking Order");
+    m_pToolBarEditChangeStackingOrder->setIconSize(QSize(16, 16));
+
+    if (m_pCmbEditMoveToFront != nullptr) {
+        m_pToolBarEditChangeStackingOrder->addWidget(m_pCmbEditMoveToFront);
+    }
+    if (m_pCmbEditMoveToBack != nullptr) {
+        m_pToolBarEditChangeStackingOrder->addWidget(m_pCmbEditMoveToBack);
     }
 
     // <Menu> View
@@ -1602,15 +1642,15 @@ void CMainWindow::createToolBars()
     m_pToolBarView = addToolBar("View");
     m_pToolBarView->setObjectName("View");
     //m_pToolBarView->setMaximumHeight(24);
-    m_pToolBarView->setIconSize( QSize(16,16) );
+    m_pToolBarView->setIconSize(QSize(16, 16));
 
-    if( m_pActViewZoomIn != nullptr ) {
+    if (m_pActViewZoomIn != nullptr) {
         m_pToolBarView->addAction(m_pActViewZoomIn);
     }
-    if( m_pActViewZoomOut != nullptr ) {
+    if (m_pActViewZoomOut != nullptr) {
         m_pToolBarView->addAction(m_pActViewZoomOut);
     }
-    if( m_pActViewZoomIn != nullptr || m_pActViewZoomOut != nullptr ) {
+    if (m_pActViewZoomIn != nullptr || m_pActViewZoomOut != nullptr) {
         m_pEdtViewZoomFactor_perCent = new QSpinBox();
         m_pEdtViewZoomFactor_perCent->setMinimumWidth(80);
         m_pEdtViewZoomFactor_perCent->setMinimum(1);
@@ -1620,7 +1660,7 @@ void CMainWindow::createToolBars()
         m_pToolBarView->addWidget(m_pEdtViewZoomFactor_perCent);
         QObject::connect(
             m_pEdtViewZoomFactor_perCent, &QSpinBox::editingFinished,
-            this, &CMainWindow::onEdtViewZoomFactorEditingFinished );
+            this, &CMainWindow::onEdtViewZoomFactorEditingFinished);
     }
 } // createToolBars
 
@@ -1642,14 +1682,14 @@ void CMainWindow::createDockWidgets()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "createDockWidgets",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     // <DockWidget> Tree View Object Factories
     //----------------------------------------
 
     m_pDockWdgtObjFactories = new QDockWidget("Tool Box");
     m_pDockWdgtObjFactories->setObjectName("Object Factories");
-    m_pDockWdgtObjFactories->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
+    m_pDockWdgtObjFactories->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
 
     m_pModelObjFactories = new CObjFactoriesModel(CObjFactories::idxTree());
     m_pTreeViewObjFactories = new QTreeView(this);
@@ -1670,10 +1710,10 @@ void CMainWindow::createDockWidgets()
 
     QObject::connect(
         m_pTreeViewObjFactories, &QTreeView::expanded,
-        this, &CMainWindow::onTreeViewObjFactoriesExpanded );
+        this, &CMainWindow::onTreeViewObjFactoriesExpanded);
     QObject::connect(
         m_pTreeViewObjFactories->selectionModel(), &QItemSelectionModel::currentChanged,
-        this, &CMainWindow::onTreeViewObjFactoriesCurrentChanged );
+        this, &CMainWindow::onTreeViewObjFactoriesCurrentChanged);
 
     if (m_pMenuView != nullptr) {
         if (!m_pMenuView->isEmpty()) {
@@ -1687,7 +1727,7 @@ void CMainWindow::createDockWidgets()
 
     m_pDockWdgtGraphObjs = new QDockWidget("Graphical Objects");
     m_pDockWdgtGraphObjs->setObjectName("Graphical Objects");
-    m_pDockWdgtGraphObjs->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
+    m_pDockWdgtGraphObjs->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
 
     // Tree View with graphics items as in drawing scene's items list
     m_pWdgtGraphObjs = new CWdgtGraphObjs(m_pWdgtCentral->drawingView());
@@ -1698,8 +1738,8 @@ void CMainWindow::createDockWidgets()
     QSettings settings;
     m_pWdgtGraphObjs->restoreState(settings);
 
-    if( m_pMenuView != nullptr ) {
-        if( !m_pMenuView->isEmpty() ) {
+    if (m_pMenuView != nullptr) {
+        if (!m_pMenuView->isEmpty()) {
             m_pMenuView->addSeparator();
         }
         m_pMenuView->addAction(m_pDockWdgtGraphObjs->toggleViewAction());
@@ -1716,7 +1756,7 @@ void CMainWindow::destroyDockWidgets()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "destroyDockWidgets",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     delete m_pDockWdgtObjFactories;
     m_pDockWdgtObjFactories = nullptr;
@@ -1743,7 +1783,7 @@ protected: // overridables of base class QWidget
     @return true if the event has been handled and should not be processed
             any further, false otherwise.
 */
-bool CMainWindow::eventFilter( QObject* i_pObjWatched, QEvent* i_pEv )
+bool CMainWindow::eventFilter(QObject* i_pObjWatched, QEvent* i_pEv)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1754,7 +1794,7 @@ bool CMainWindow::eventFilter( QObject* i_pObjWatched, QEvent* i_pEv )
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "eventFilter",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     bool bHandled = false;
 
@@ -1766,7 +1806,7 @@ bool CMainWindow::eventFilter( QObject* i_pObjWatched, QEvent* i_pEv )
     }
     else {
         // pass the event on to the parent class
-        bHandled = QMainWindow::eventFilter(i_pObjWatched,i_pEv);
+        bHandled = QMainWindow::eventFilter(i_pObjWatched, i_pEv);
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(bHandled);
@@ -1788,7 +1828,7 @@ public: // instance methods
         true if the dialog should be modal, false otherwise. The flag is only
         applied if the dialog is newly created.
 */
-void CMainWindow::showFilePageSetupDialog( bool i_bModal )
+void CMainWindow::showFilePageSetupDialog(bool i_bModal)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1799,12 +1839,12 @@ void CMainWindow::showFilePageSetupDialog( bool i_bModal )
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "showFilePageSetupDialog",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingView* pDrawingView = m_pWdgtCentral->drawingView();
     QString strDlgTitle = ZS::System::GUI::getMainWindowTitle() + ": Page Setup";
     CDlgDrawingViewProperties* pDlg = CDlgDrawingViewProperties::GetInstance(pDrawingView);
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         pDlg = CDlgDrawingViewProperties::CreateInstance(strDlgTitle, pDrawingView);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
         pDlg->adjustSize();
@@ -1812,7 +1852,7 @@ void CMainWindow::showFilePageSetupDialog( bool i_bModal )
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
@@ -1834,7 +1874,7 @@ void CMainWindow::showFilePageSetupDialog( bool i_bModal )
     @param [in] i_strAbsFilePath
         Absolute file path of the drawing file. If empty, nothing is done.
 */
-void CMainWindow::setCurrentUsedFile( const QString& i_strAbsFilePath )
+void CMainWindow::setCurrentUsedFile(const QString& i_strAbsFilePath)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1845,7 +1885,7 @@ void CMainWindow::setCurrentUsedFile( const QString& i_strAbsFilePath )
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "setCurrentUsedFile",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     if (!i_strAbsFilePath.isEmpty()) {
         SErrResultInfo errResultInfo;
@@ -1867,7 +1907,7 @@ void CMainWindow::setCurrentUsedFile( const QString& i_strAbsFilePath )
         else {
             QMessageBox::StandardButtons msgBoxBtns = QMessageBox::Ok;
             QString strMsg;
-            strMsg  = "Error on reading file \"" + i_strAbsFilePath + "\"";
+            strMsg = "Error on reading file \"" + i_strAbsFilePath + "\"";
             strMsg += "\n\nErrorCode:\t" + errResultInfo.getResultStr();
             if (errResultInfo.getAddErrInfoDscr() != i_strAbsFilePath) {
                 strMsg += "\n\n" + errResultInfo.getAddErrInfoDscr();
@@ -1921,7 +1961,7 @@ void CMainWindow::onActionFileNewTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFileNewTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     m_pWdgtCentral->drawingScene()->clear();
     updateCurrentUsedFile("");
@@ -1948,7 +1988,7 @@ void CMainWindow::onActionFileOpenTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFileOpenTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     QDir dir;
     if (m_strCurrentFileAbsFilePath.isEmpty()) {
@@ -1963,7 +2003,7 @@ void CMainWindow::onActionFileOpenTriggered(bool i_bChecked)
         /* pWdgtParent */ this,
         /* strCaption  */ "Choose a file to open",
         /* strDir      */ dir.absolutePath(),
-        /* strFilter   */ "Drawings (*.xml)" );
+        /* strFilter   */ "Drawings (*.xml)");
 
     if (!strAbsFilePath.isEmpty()) {
         setCurrentUsedFile(strAbsFilePath);
@@ -1990,9 +2030,9 @@ void CMainWindow::onActionFileSaveTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFileSaveTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( m_strCurrentFileAbsFilePath.isEmpty() ) {
+    if (m_strCurrentFileAbsFilePath.isEmpty()) {
         onActionFileSaveAsTriggered();
     }
     else {
@@ -2000,21 +2040,22 @@ void CMainWindow::onActionFileSaveTriggered(bool i_bChecked)
         SErrResultInfo errResultInfo = pDrawingScene->save(m_strCurrentFileAbsFilePath);
         if (errResultInfo.isErrorResult()) {
             QString strMsg;
-            strMsg  = "Error on saving file \"" + m_strCurrentFileAbsFilePath + "\"";
+            strMsg = "Error on writing file \"" + m_strCurrentFileAbsFilePath + "\"";
             strMsg += "\n\nErrorCode:\t" + errResultInfo.getResultStr();
             strMsg += "\n\n" + errResultInfo.getAddErrInfoDscr();
-            if( errResultInfo.getSeverity() == EResultSeverityCritical ) {
+            if (errResultInfo.getSeverity() == EResultSeverityCritical) {
                 QMessageBox::critical(
                     /* pWdgtParent */ this,
                     /* strTitly    */ windowTitle(),
                     /* strText     */ strMsg,
-                    /* buttons     */ QMessageBox::Ok );
-            } else {
+                    /* buttons     */ QMessageBox::Ok);
+            }
+            else {
                 QMessageBox::warning(
                     /* pWdgtParent */ this,
                     /* strTitly    */ windowTitle(),
                     /* strText     */ strMsg,
-                    /* buttons     */ QMessageBox::Ok );
+                    /* buttons     */ QMessageBox::Ok);
             }
         }
         else {
@@ -2045,7 +2086,7 @@ void CMainWindow::onActionFileSaveAsTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFileSaveAsTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     QDir dir;
     if (m_strCurrentFileAbsFilePath.isEmpty()) {
@@ -2060,12 +2101,12 @@ void CMainWindow::onActionFileSaveAsTriggered(bool i_bChecked)
         /* pWdgtParent */ this,
         /* strCaption  */ "Choose a filename to save under",
         /* strDir      */ dir.absolutePath(),
-        /* strFilter   */ "XML File (*.xml);; Image (*.png);; Image (*.jpg);; Image (*.bmp)" );
+        /* strFilter   */ "XML File (*.xml);; Image (*.png);; Image (*.jpg);; Image (*.bmp)");
 
-    if( !strAbsFilePath.isEmpty() ) {
+    if (!strAbsFilePath.isEmpty()) {
         SErrResultInfo errResultInfo;
         CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-        if( strAbsFilePath.toLower().endsWith(".xml") ) {
+        if (strAbsFilePath.toLower().endsWith(".xml")) {
             errResultInfo = pDrawingScene->save(strAbsFilePath);
         }
         else {
@@ -2077,31 +2118,32 @@ void CMainWindow::onActionFileSaveAsTriggered(bool i_bChecked)
             QPainter painter(&img);
             pDrawingScene->render(&painter);
             painter.end();
-            if( !img.save(strAbsFilePath) ) {
+            if (!img.save(strAbsFilePath)) {
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultFileWriteContent);
             }
         }
-        if( !errResultInfo.isErrorResult() ) {
+        if (!errResultInfo.isErrorResult()) {
             updateCurrentUsedFile(strAbsFilePath);
         }
         else {
             QString strMsg;
-            strMsg  = "Error on writing file \"" + strAbsFilePath + "\"";
+            strMsg = "Error on writing file \"" + strAbsFilePath + "\"";
             strMsg += "\n\nErrorCode:\t" + errResultInfo.getResultStr();
             strMsg += "\n\n" + errResultInfo.getAddErrInfoDscr();
-            if( errResultInfo.getSeverity() == EResultSeverityCritical ) {
+            if (errResultInfo.getSeverity() == EResultSeverityCritical) {
                 QMessageBox::critical(
                     /* pWdgtParent */ this,
                     /* strTitly    */ windowTitle(),
                     /* strText     */ strMsg,
-                    /* buttons     */ QMessageBox::Ok );
-            } else {
+                    /* buttons     */ QMessageBox::Ok);
+            }
+            else {
                 QMessageBox::warning(
                     /* pWdgtParent */ this,
                     /* strTitly    */ windowTitle(),
                     /* strText     */ strMsg,
-                    /* buttons     */ QMessageBox::Ok );
+                    /* buttons     */ QMessageBox::Ok);
             }
         }
     }
@@ -2126,7 +2168,7 @@ void CMainWindow::onActionFilePageSetupTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFilePageSetupTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     showFilePageSetupDialog(false);
 }
@@ -2152,7 +2194,7 @@ void CMainWindow::onActionFileLastUsedFilesTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFileLastUsedFilesTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     QAction* pAct = dynamic_cast<QAction*>(sender());
     QString strAbsFilePath = pAct->data().toString();
@@ -2178,7 +2220,7 @@ void CMainWindow::onActionFileQuitTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionFileQuitTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     close();
 }
@@ -2206,12 +2248,12 @@ void CMainWindow::onActionDrawSettingsLineTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawSettingsLineTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingView* pDrawingView = m_pWdgtCentral->drawingView();
     QString strDlgTitle = ZS::System::GUI::getMainWindowTitle() + ": Draw Settings";
     CDlgDrawingViewDrawSettings* pDlg = CDlgDrawingViewDrawSettings::GetInstance(pDrawingView);
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         pDlg = CDlgDrawingViewDrawSettings::CreateInstance(strDlgTitle, pDrawingView);
         pDlg->setCurrentWidget(CWdgtDrawingViewDrawSettings::EWidget::LineStyle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -2219,7 +2261,7 @@ void CMainWindow::onActionDrawSettingsLineTriggered(bool i_bChecked)
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->setCurrentWidget(CWdgtDrawingViewDrawSettings::EWidget::LineStyle);
@@ -2247,12 +2289,12 @@ void CMainWindow::onActionDrawSettingsFillTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawSettingsFillTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingView* pDrawingView = m_pWdgtCentral->drawingView();
     QString strDlgTitle = ZS::System::GUI::getMainWindowTitle() + ": Draw Settings";
     CDlgDrawingViewDrawSettings* pDlg = CDlgDrawingViewDrawSettings::GetInstance(pDrawingView);
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         pDlg = CDlgDrawingViewDrawSettings::CreateInstance(strDlgTitle, pDrawingView);
         pDlg->setCurrentWidget(CWdgtDrawingViewDrawSettings::EWidget::FillStyle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -2260,7 +2302,7 @@ void CMainWindow::onActionDrawSettingsFillTriggered(bool i_bChecked)
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->setCurrentWidget(CWdgtDrawingViewDrawSettings::EWidget::FillStyle);
@@ -2288,12 +2330,12 @@ void CMainWindow::onActionDrawSettingsTextTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawSettingsTextTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingView* pDrawingView = m_pWdgtCentral->drawingView();
     QString strDlgTitle = ZS::System::GUI::getMainWindowTitle() + ": Draw Settings";
     CDlgDrawingViewDrawSettings* pDlg = CDlgDrawingViewDrawSettings::GetInstance(pDrawingView);
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         pDlg = CDlgDrawingViewDrawSettings::CreateInstance(strDlgTitle, pDrawingView);
         pDlg->setCurrentWidget(CWdgtDrawingViewDrawSettings::EWidget::TextStyle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -2301,7 +2343,7 @@ void CMainWindow::onActionDrawSettingsTextTriggered(bool i_bChecked)
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->setCurrentWidget(CWdgtDrawingViewDrawSettings::EWidget::TextStyle);
@@ -2335,7 +2377,7 @@ void CMainWindow::onActionDrawStandardShapeLineToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawStandardShapeLineToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
@@ -2378,23 +2420,23 @@ void CMainWindow::onActionDrawStandardShapeRectToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawStandardShapeRectToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameStandardShapes, CObjFactoryRect::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeRect ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeRect) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeRect;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawStandardShapeRect ) {
+        if (m_pActDrawChecked == m_pActDrawStandardShapeRect) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2421,23 +2463,23 @@ void CMainWindow::onActionDrawStandardShapeEllipseToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawStandardShapeEllipseToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameStandardShapes, CObjFactoryEllipse::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeEllipse ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeEllipse) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeEllipse;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawStandardShapeEllipse ) {
+        if (m_pActDrawChecked == m_pActDrawStandardShapeEllipse) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2464,23 +2506,23 @@ void CMainWindow::onActionDrawStandardShapePolylineToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawStandardShapePolylineToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPolyline::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapePolyline ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapePolyline) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapePolyline;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawStandardShapePolyline ) {
+        if (m_pActDrawChecked == m_pActDrawStandardShapePolyline) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2507,23 +2549,23 @@ void CMainWindow::onActionDrawStandardShapePolygonToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawStandardShapePolygonToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPolygon::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapePolygon ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapePolygon) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapePolygon;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawStandardShapePolygon ) {
+        if (m_pActDrawChecked == m_pActDrawStandardShapePolygon) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2550,23 +2592,23 @@ void CMainWindow::onActionDrawStandardShapeTextToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawStandardShapeTextToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameStandardShapes, CObjFactoryText::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeText ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawStandardShapeText) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawStandardShapeText;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawStandardShapeText ) {
+        if (m_pActDrawChecked == m_pActDrawStandardShapeText) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2597,11 +2639,11 @@ void CMainWindow::onActionDrawGraphicsPixmapTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawGraphicsPixmapTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     // Please note that the graphics image button is not a checkable button
     // and i_bChecked is always false.
-    if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawGraphicsPixmap ) {
+    if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawGraphicsPixmap) {
         m_pActDrawChecked->setChecked(false);
     }
     m_pActDrawChecked = m_pActDrawGraphicsPixmap;
@@ -2610,9 +2652,9 @@ void CMainWindow::onActionDrawGraphicsPixmapTriggered(bool i_bChecked)
         /* pWdgtParent */ this,
         /* strCaption  */ "Choose image file",
         /* strDir      */ "",
-        /* strFilter   */ "Image Files (*.bmp *.jpg)" );
+        /* strFilter   */ "Image Files (*.bmp *.jpg)");
 
-    if( !strFileName.isEmpty() ) {
+    if (!strFileName.isEmpty()) {
         CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
         CObjFactory* pObjFactory = CObjFactories::getObjFactory(
             CObjFactories::c_strGroupNameStandardShapes, CObjFactoryPixmap::GraphObjTypeName());
@@ -2626,7 +2668,8 @@ public slots: // Menu - Draw - Connections
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-/*! @brief Slot called if the action "Draw - Connections - Connection Point" has been toggled.
+/*! @brief Slot called if the action "Draw - Connections - Draw Connection Point"
+           has been triggered.
 
     If checked, the connection point factory becomes the current drawing tool of
     the drawing scene and a previously checked draw action is unchecked. If
@@ -2646,30 +2689,30 @@ void CMainWindow::onActionDrawConnectionPointToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawConnectionPointToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameConnections, CObjFactoryConnectionPoint::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionPoint ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionPoint) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawConnectionPoint;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawConnectionPoint ) {
+        if (m_pActDrawChecked == m_pActDrawConnectionPoint) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Slot called if the action "Draw - Connections - Connection Line" has been toggled.
+/*! @brief Slot called if the action "Draw - Connections - Draw Connection Line" has been triggered.
 
     If checked, the connection line factory becomes the current drawing tool of
     the drawing scene and a previously checked draw action is unchecked. If
@@ -2689,23 +2732,23 @@ void CMainWindow::onActionDrawConnectionLineToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDrawConnectionLineToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     CObjFactory* pObjFactory = CObjFactories::getObjFactory(
         CObjFactories::c_strGroupNameConnections, CObjFactoryConnectionLine::GraphObjTypeName());
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionLine ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActDrawConnectionLine) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActDrawConnectionLine;
         pDrawingScene->setCurrentDrawingTool(pObjFactory);
     }
     else {
-        if( m_pActDrawChecked == m_pActDrawConnectionLine ) {
+        if (m_pActDrawChecked == m_pActDrawConnectionLine) {
             m_pActDrawChecked = nullptr;
         }
-        if( pDrawingScene->getCurrentDrawingTool() == pObjFactory ) {
+        if (pDrawingScene->getCurrentDrawingTool() == pObjFactory) {
             pDrawingScene->setCurrentDrawingTool(nullptr);
         }
     }
@@ -2735,11 +2778,11 @@ void CMainWindow::onActionEditSelectToggled(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditSelectToggled",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
-    if( i_bChecked ) {
-        if( m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActEditSelect ) {
+    if (i_bChecked) {
+        if (m_pActDrawChecked != nullptr && m_pActDrawChecked != m_pActEditSelect) {
             m_pActDrawChecked->setChecked(false);
         }
         m_pActDrawChecked = m_pActEditSelect;
@@ -2748,7 +2791,7 @@ void CMainWindow::onActionEditSelectToggled(bool i_bChecked)
         //    EMode::Undefined, EEditTool::Select, EEditMode::None, EEditResizeMode::None);
     }
     else {
-        if( m_pActDrawChecked == m_pActEditSelect ) {
+        if (m_pActDrawChecked == m_pActEditSelect) {
             m_pActDrawChecked = nullptr;
         }
         //if( pDrawingScene->getEditTool() == EEditTool::Select ) {
@@ -2781,7 +2824,7 @@ void CMainWindow::onActionEditGroupTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditGroupTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     pDrawingScene->groupGraphObjsSelected();
@@ -2806,7 +2849,7 @@ void CMainWindow::onActionEditUngroupTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditUngroupTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
     pDrawingScene->ungroupGraphObjsSelected();
@@ -2839,10 +2882,10 @@ void CMainWindow::onActionEditRotateLeftTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditRotateLeftTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     double fAngle_deg = 90.0;
-    if( m_pEdtEditRotateAngle != nullptr ) {
+    if (m_pEdtEditRotateAngle != nullptr) {
         fAngle_deg = m_pEdtEditRotateAngle->value();
     }
 
@@ -2850,13 +2893,13 @@ void CMainWindow::onActionEditRotateLeftTriggered(bool i_bChecked)
     QList<QGraphicsItem*> arpGraphicsItemsSelected = pDrawingScene->selectedItems();
 
     // If graphical objects are selected ...
-    if( arpGraphicsItemsSelected.size() > 0 ) {
+    if (arpGraphicsItemsSelected.size() > 0) {
         // .. all selected graphical objects will be changed according to the new settings.
-        for( int idxGraphObj = 0; idxGraphObj < arpGraphicsItemsSelected.size(); idxGraphObj++ ) {
+        for (int idxGraphObj = 0; idxGraphObj < arpGraphicsItemsSelected.size(); idxGraphObj++) {
             QGraphicsItem* pGraphicsItem = arpGraphicsItemsSelected[idxGraphObj];
             CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
-            if( pGraphObj != nullptr ) {
-                if( !pGraphObj->isLabel() && !pGraphObj->isSelectionPoint() ) {
+            if (pGraphObj != nullptr) {
+                if (!pGraphObj->isLabel() && !pGraphObj->isSelectionPoint()) {
                     double fAngleTmp_deg = 0.0; //pGraphObj->getRotationAngleInDegree();
                     //pGraphObj->setRotationAngleInDegree(fAngleTmp_deg+fAngle_deg);
                 }
@@ -2888,10 +2931,10 @@ void CMainWindow::onActionEditRotateRightTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditRotateRightTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     double fAngle_deg = -90.0;
-    if( m_pEdtEditRotateAngle != nullptr ) {
+    if (m_pEdtEditRotateAngle != nullptr) {
         fAngle_deg = -m_pEdtEditRotateAngle->value();
     }
 
@@ -2899,13 +2942,13 @@ void CMainWindow::onActionEditRotateRightTriggered(bool i_bChecked)
     QList<QGraphicsItem*> arpGraphicsItemsSelected = pDrawingScene->selectedItems();
 
     // If graphical objects are selected ...
-    if( arpGraphicsItemsSelected.size() > 0 ) {
+    if (arpGraphicsItemsSelected.size() > 0) {
         // .. all selected graphical objects will be changed according to the new settings.
-        for( int idxGraphObj = 0; idxGraphObj < arpGraphicsItemsSelected.size(); idxGraphObj++ ) {
+        for (int idxGraphObj = 0; idxGraphObj < arpGraphicsItemsSelected.size(); idxGraphObj++) {
             QGraphicsItem* pGraphicsItem = arpGraphicsItemsSelected[idxGraphObj];
             CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pGraphicsItem);
-            if( pGraphObj != nullptr ) {
-                if( !pGraphObj->isLabel() && !pGraphObj->isSelectionPoint() ) {
+            if (pGraphObj != nullptr) {
+                if (!pGraphObj->isLabel() && !pGraphObj->isSelectionPoint()) {
                     double fAngleTmp_deg = 0.0; //pGraphObj->getRotationAngleInDegree();
                     //pGraphObj->setRotationAngleInDegree(fAngleTmp_deg+fAngle_deg);
                 }
@@ -2937,14 +2980,14 @@ void CMainWindow::onActionEditMirrorVerticalTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditMirrorVerticalTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     //graphicsItem->scale(1,-1);
 
     QMessageBox::information(
         /* pWdgtParent */ this,
         /* strTitle    */ QApplication::applicationName() + ": Unsupported Feature",
-        /* strText     */ "Sorry but mirroring is not yet supported." );
+        /* strText     */ "Sorry but mirroring is not yet supported.");
 }
 
 //------------------------------------------------------------------------------
@@ -2966,14 +3009,77 @@ void CMainWindow::onActionEditMirrorHorizontalTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionEditMirrorHorizontalTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     //graphicsItem->scale(-1,1);
 
     QMessageBox::information(
         /* pWdgtParent */ this,
         /* strTitle    */ QApplication::applicationName() + ": Unsupported Feature",
-        /* strText     */ "Sorry but mirroring is not yet supported." );
+        /* strText     */ "Sorry but mirroring is not yet supported.");
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot called if an item of the combo box "Edit - Move - ToFront" has been selected.
+
+    @param [in] i_idx
+        Index of the selected item.
+*/
+void CMainWindow::onActionEditMoveToFrontActivated(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx: " + QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "onActionEditMoveToFrontActivated",
+        /* strAddInfo   */ strMthInArgs);
+
+    bool bMoveOneStepUp = (i_idx == 0);
+    m_pCmbEditMoveToFront->setCurrentIndex(0);
+
+    CDrawingScene* pDrawingScene = m_pWdgtCentral->drawingScene();
+    QList<QGraphicsItem*> arpGraphicItemsSelected = pDrawingScene->selectedItems();
+
+    QList<CGraphObj*> arpGraphObjsSelected =
+        sortItems(nullptr, arpGraphicItemsSelected, EGraphObjSortOrder::StackingOrderAscending);
+
+    if (bMoveOneStepUp) {
+        for (CGraphObj* pGraphObj : arpGraphObjsSelected) {
+        }
+    }
+    else {
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot called if an item of the combo box "Edit - Move - ToBack" has been selected.
+
+    @param [in] i_idx
+        Index of the selected item.
+*/
+void CMainWindow::onActionEditMoveToBackActivated(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx: " + QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "onActionEditMoveToBackActivated",
+        /* strAddInfo   */ strMthInArgs);
+
+    QMessageBox::information(
+        /* pWdgtParent */ this,
+        /* strTitle    */ QApplication::applicationName() + ": Unsupported Feature",
+        /* strText     */ "Sorry but moving items downwards in the stacking order is not yet supported.");
+
+    m_pCmbEditMoveToBack->setCurrentIndex(0);
 }
 
 /*==============================================================================
@@ -2984,7 +3090,7 @@ public slots: // Menu - View - Zoom
 /*! @brief Slot called if the action "View - Zoom In" has been triggered.
 
     Increases the zoom factor to the next step (1, 2, 5, 10, 25, 50, 100, 250,
-    500, 1000, 2500, 5000 %). Above 5000 % the factor is doubled up to a
+    500, 1000, 2500, 5000, 10000 %). Above 5000 % the factor is doubled up to a
     maximum of 10000 %. The new factor is applied to the drawing view.
 
     @param [in] i_bChecked
@@ -3001,44 +3107,44 @@ void CMainWindow::onActionViewZoomInTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionViewZoomInTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     int iZoomFactor_perCent = m_iViewZoomFactor_perCent;
 
-    if( iZoomFactor_perCent == 1 ) {
+    if (iZoomFactor_perCent == 1) {
         iZoomFactor_perCent = 2;
     }
-    else if( iZoomFactor_perCent == 2 ) {
+    else if (iZoomFactor_perCent == 2) {
         iZoomFactor_perCent = 5;
     }
-    else if( iZoomFactor_perCent == 5 ) {
+    else if (iZoomFactor_perCent == 5) {
         iZoomFactor_perCent = 10;
     }
-    else if( iZoomFactor_perCent == 10 ) {
+    else if (iZoomFactor_perCent == 10) {
         iZoomFactor_perCent = 25;
     }
-    else if( iZoomFactor_perCent == 25 ) {
+    else if (iZoomFactor_perCent == 25) {
         iZoomFactor_perCent = 50;
     }
-    else if( iZoomFactor_perCent == 50 ) {
+    else if (iZoomFactor_perCent == 50) {
         iZoomFactor_perCent = 100;
     }
-    else if( iZoomFactor_perCent == 100 ) {
+    else if (iZoomFactor_perCent == 100) {
         iZoomFactor_perCent = 250;
     }
-    else if( iZoomFactor_perCent == 250 ) {
+    else if (iZoomFactor_perCent == 250) {
         iZoomFactor_perCent = 500;
     }
-    else if( iZoomFactor_perCent == 500 ) {
+    else if (iZoomFactor_perCent == 500) {
         iZoomFactor_perCent = 1000;
     }
-    else if( iZoomFactor_perCent == 1000 ) {
+    else if (iZoomFactor_perCent == 1000) {
         iZoomFactor_perCent = 2500;
     }
-    else if( iZoomFactor_perCent == 2500 ) {
+    else if (iZoomFactor_perCent == 2500) {
         iZoomFactor_perCent = 5000;
     }
-    else if( 2*iZoomFactor_perCent <= 5000 ) {
+    else if (2 * iZoomFactor_perCent <= 5000) {
         iZoomFactor_perCent *= 2;
     }
     else {
@@ -3071,44 +3177,44 @@ void CMainWindow::onActionViewZoomOutTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionViewZoomOutTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     int iZoomFactor_perCent = m_iViewZoomFactor_perCent;
 
-    if( iZoomFactor_perCent == 10000 ) {
+    if (iZoomFactor_perCent == 10000) {
         iZoomFactor_perCent = 5000;
     }
-    else if( iZoomFactor_perCent == 5000 ) {
+    else if (iZoomFactor_perCent == 5000) {
         iZoomFactor_perCent = 2500;
     }
-    else if( iZoomFactor_perCent == 2500 ) {
+    else if (iZoomFactor_perCent == 2500) {
         iZoomFactor_perCent = 1000;
     }
-    else if( iZoomFactor_perCent == 1000 ) {
+    else if (iZoomFactor_perCent == 1000) {
         iZoomFactor_perCent = 500;
     }
-    else if( iZoomFactor_perCent == 500 ) {
+    else if (iZoomFactor_perCent == 500) {
         iZoomFactor_perCent = 250;
     }
-    else if( iZoomFactor_perCent == 250 ) {
+    else if (iZoomFactor_perCent == 250) {
         iZoomFactor_perCent = 100;
     }
-    else if( iZoomFactor_perCent == 100 ) {
+    else if (iZoomFactor_perCent == 100) {
         iZoomFactor_perCent = 50;
     }
-    else if( iZoomFactor_perCent == 50 ) {
+    else if (iZoomFactor_perCent == 50) {
         iZoomFactor_perCent = 25;
     }
-    else if( iZoomFactor_perCent == 25 ) {
+    else if (iZoomFactor_perCent == 25) {
         iZoomFactor_perCent = 10;
     }
-    else if( iZoomFactor_perCent == 10 ) {
+    else if (iZoomFactor_perCent == 10) {
         iZoomFactor_perCent = 5;
     }
-    else if( iZoomFactor_perCent == 5 ) {
+    else if (iZoomFactor_perCent == 5) {
         iZoomFactor_perCent = 2;
     }
-    else if( iZoomFactor_perCent >= 2 ) {
+    else if (iZoomFactor_perCent >= 2) {
         iZoomFactor_perCent /= 2;
     }
     else {
@@ -3138,9 +3244,9 @@ void CMainWindow::onEdtViewZoomFactorEditingFinished()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onEdtViewZoomFactorEditingFinished",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( m_iViewZoomFactor_perCent != iZoomFactor_perCent ) {
+    if (m_iViewZoomFactor_perCent != iZoomFactor_perCent) {
         CDrawingView* pDrawingView = m_pWdgtCentral->drawingView();
         pDrawingView->setZoomFactorInPerCent(iZoomFactor_perCent);
         m_iViewZoomFactor_perCent = iZoomFactor_perCent;
@@ -3171,18 +3277,18 @@ void CMainWindow::onActionDebugErrLogTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDebugErrLogTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     QString strDlgTitle = QCoreApplication::applicationName() + ": Error Log";
     CDlgErrLog* pDlg = dynamic_cast<CDlgErrLog*>(CDlgErrLog::GetInstance(strDlgTitle));
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         pDlg = CDlgErrLog::CreateInstance(strDlgTitle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
         pDlg->adjustSize();
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
@@ -3210,10 +3316,10 @@ void CMainWindow::onActionDebugUnitsTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDebugUnitsTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDlgPhysUnits* pDlg = CDlgPhysUnits::GetInstance();
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         QString strDlgTitle = QCoreApplication::applicationName() + ": Units";
         pDlg = CDlgPhysUnits::CreateInstance(strDlgTitle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -3221,7 +3327,7 @@ void CMainWindow::onActionDebugUnitsTriggered(bool i_bChecked)
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
@@ -3249,11 +3355,11 @@ void CMainWindow::onActionDebugTraceServerTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDebugTraceServerTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     CDlgTrcServer* pDlg = CDlgTrcServer::GetInstance();
 
-    if( pDlg == nullptr ) {
+    if (pDlg == nullptr) {
         QString strDlgTitle = QCoreApplication::applicationName() + ": Method Trace Server";
         pDlg = CDlgTrcServer::CreateInstance(strDlgTitle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -3261,7 +3367,7 @@ void CMainWindow::onActionDebugTraceServerTriggered(bool i_bChecked)
         pDlg->show();
     }
     else {
-        if( pDlg->isHidden() ) {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
@@ -3290,9 +3396,9 @@ void CMainWindow::onActionDebugTraceAdminObjsTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDebugTraceAdminObjsTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( CTrcServer::GetTraceAdminObjIdxTree() != nullptr )
+    if (CTrcServer::GetTraceAdminObjIdxTree() != nullptr)
     {
         QString strDlgTitle = QCoreApplication::applicationName() + ": Trace Admin Objects";
 
@@ -3300,7 +3406,7 @@ void CMainWindow::onActionDebugTraceAdminObjsTriggered(bool i_bChecked)
             CDlgIdxTreeTrcAdminObjs::GetInstance(
                 CTrcServer::GetTraceAdminObjIdxTree()->objectName());
 
-        if( pDlg == nullptr ) {
+        if (pDlg == nullptr) {
             pDlg = CDlgIdxTreeTrcAdminObjs::CreateInstance(
                 strDlgTitle, CTrcServer::GetTraceAdminObjIdxTree());
             pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -3308,7 +3414,7 @@ void CMainWindow::onActionDebugTraceAdminObjsTriggered(bool i_bChecked)
             pDlg->show();
         }
         else {
-            if( pDlg->isHidden() ) {
+            if (pDlg->isHidden()) {
                 pDlg->show();
             }
             pDlg->raise();
@@ -3336,9 +3442,9 @@ void CMainWindow::onActionDebugTestTriggered(bool i_bChecked)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onActionDebugTestTriggered",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( m_pDlgTest == nullptr ) {
+    if (m_pDlgTest == nullptr) {
         m_pDlgTest = new ZS::Test::GUI::CDlgTest(
             "Test", m_pTest, nullptr,
             Qt::WindowFlags() /*| Qt::WindowMinMaxButtonsHint*/);
@@ -3372,9 +3478,9 @@ void CMainWindow::onDrawingSceneSizeChanged(const CDrawingSize& i_drawingSize)
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneSizeChanged",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( !m_bDrawingChangedSinceLastSave ) {
+    if (!m_bDrawingChangedSinceLastSave) {
         m_bDrawingChangedSinceLastSave = true;
         updateActions();
     }
@@ -3402,7 +3508,7 @@ void CMainWindow::onDrawingSceneSizeChanged(const CDrawingSize& i_drawingSize)
     @param [in] i_settings
         New grid settings.
 */
-void CMainWindow::onDrawingSceneGridSettingsChanged( const CDrawGridSettings& i_settings)
+void CMainWindow::onDrawingSceneGridSettingsChanged(const CDrawGridSettings& i_settings)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3413,9 +3519,9 @@ void CMainWindow::onDrawingSceneGridSettingsChanged( const CDrawGridSettings& i_
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneGridSettingsChanged",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( !m_bDrawingChangedSinceLastSave ) {
+    if (!m_bDrawingChangedSinceLastSave) {
         m_bDrawingChangedSinceLastSave = true;
         updateActions();
     }
@@ -3429,43 +3535,44 @@ void CMainWindow::onDrawingSceneGridSettingsChanged( const CDrawGridSettings& i_
     @param [in] i_region
         List of rectangles of the scene which have been changed.
 */
-void CMainWindow::onDrawingSceneChanged( const QList<QRectF>& i_region )
+void CMainWindow::onDrawingSceneChanged(const QList<QRectF>& i_region)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "RectsCount:" + QString::number(i_region.size());
-        for( int idx = 0; idx < i_region.size(); idx++ ) {
+        for (int idx = 0; idx < i_region.size(); idx++) {
             QRectF rct = i_region[idx];
-            if( idx == 0 ) {
+            if (idx == 0) {
                 strMthInArgs += " " + QString::number(idx);
-            } else {
+            }
+            else {
                 strMthInArgs += ", " + QString::number(idx);
             }
-            strMthInArgs += ":(" + QString::number(rct.left(),'f',1);
-            strMthInArgs += "," + QString::number(rct.top(),'f',1);
-            strMthInArgs += "," + QString::number(rct.width(),'f',1);
-            strMthInArgs += "," + QString::number(rct.height(),'f',1) + ")";
+            strMthInArgs += ":(" + QString::number(rct.left(), 'f', 1);
+            strMthInArgs += "," + QString::number(rct.top(), 'f', 1);
+            strMthInArgs += "," + QString::number(rct.width(), 'f', 1);
+            strMthInArgs += "," + QString::number(rct.height(), 'f', 1) + ")";
         }
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneChanged",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
-    if( !m_bDrawingChangedSinceLastSave ) {
+    if (!m_bDrawingChangedSinceLastSave) {
         //if( !m_strCurrentFileAbsFilePath.isEmpty() ) {
         //    m_bDrawingChangedSinceLastSave = true;
         //}
-        if( i_region.size() != 1 ) {
+        if (i_region.size() != 1) {
             m_bDrawingChangedSinceLastSave = true;
         }
         else { // if( i_region.size() == 1 )
             QRectF rct = i_region[0];
             CDrawingScene* pDrawingScene = CWidgetCentral::GetInstance()->drawingScene();
-            if( rct.size() == pDrawingScene->sceneRect().size() ) {
-                if( pDrawingScene->items().size() > 0 ) {
+            if (rct.size() == pDrawingScene->sceneRect().size()) {
+                if (pDrawingScene->items().size() > 0) {
                     m_bDrawingChangedSinceLastSave = true;
                 }
             }
@@ -3489,14 +3596,14 @@ void CMainWindow::onDrawingSceneChanged( const QList<QRectF>& i_region )
 void CMainWindow::onDrawingSceneFocusItemChanged(
     QGraphicsItem* i_pNewFocusItem,
     QGraphicsItem* i_pOldFocusItem,
-    Qt::FocusReason reason )
-//------------------------------------------------------------------------------
+    Qt::FocusReason reason)
+    //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         CGraphObj* pGraphObjNew = dynamic_cast<CGraphObj*>(i_pNewFocusItem);
         CGraphObj* pGraphObjOld = dynamic_cast<CGraphObj*>(i_pOldFocusItem);
-        strMthInArgs  = "NewItem:" + QString(pGraphObjNew == nullptr ? "nullptr" : pGraphObjNew->path());
+        strMthInArgs = "NewItem:" + QString(pGraphObjNew == nullptr ? "nullptr" : pGraphObjNew->path());
         strMthInArgs += ", OldItem:" + QString(pGraphObjOld == nullptr ? "nullptr" : pGraphObjOld->path());
         strMthInArgs += ", Reason: " + qFocusReason2Str(reason);
     }
@@ -3505,7 +3612,7 @@ void CMainWindow::onDrawingSceneFocusItemChanged(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneFocusItemChanged",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 }
 
 //------------------------------------------------------------------------------
@@ -3520,7 +3627,7 @@ void CMainWindow::onDrawingSceneSelectionChanged()
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneSelectionChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     updateActions();
 }
@@ -3534,18 +3641,18 @@ void CMainWindow::onDrawingSceneSelectionChanged()
     @param [in] i_ptMousePos
         Mouse position in scene coordinates (pixels).
 */
-void CMainWindow::onDrawingSceneMousePosChanged( const QPointF& i_ptMousePos )
+void CMainWindow::onDrawingSceneMousePosChanged(const QPointF& i_ptMousePos)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if( areMethodCallsActive(m_pTrcAdminObjMouseEvents, EMethodTraceDetailLevel::ArgsNormal) )  {
+    if (areMethodCallsActive(m_pTrcAdminObjMouseEvents, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = qPoint2Str(i_ptMousePos);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjMouseEvents,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneMousePosChanged",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     m_ptDrawingSceneMouseCursorPos = i_ptMousePos;
 
@@ -3574,14 +3681,14 @@ void CMainWindow::onDrawingSceneModeChanged(const CEnumMode& i_mode)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if( areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal) )  {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_mode.toString();
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneModeChanged",
-        /* strAddInfo   */ strMthInArgs );
+        /* strAddInfo   */ strMthInArgs);
 
     updateWindowTitle();
     updateActions();
@@ -3601,17 +3708,17 @@ void CMainWindow::onDrawingSceneModeChanged(const CEnumMode& i_mode)
 */
 void CMainWindow::onDrawingSceneDrawingToolChanged(
     const QString& i_strFactoryGrpName, const QString& i_strGraphObjType)
-//------------------------------------------------------------------------------
+    //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if( areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal) )  {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_strFactoryGrpName + ", " + i_strGraphObjType;
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneDrawingToolChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
     updateWindowTitle();
     updateActions();
@@ -3627,16 +3734,16 @@ void CMainWindow::onDrawingSceneDrawingToolChanged(
     @param [in] i_drawSettings
         New draw settings.
 */
-void CMainWindow::onDrawingSceneDrawSettingsChanged( const CDrawSettings& i_drawSettings )
+void CMainWindow::onDrawingSceneDrawSettingsChanged(const CDrawSettings& i_drawSettings)
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onDrawingSceneDrawSettingsChanged",
-        /* strAddInfo   */ "" );
+        /* strAddInfo   */ "");
 
-    if( m_pActDrawSettingsLine != nullptr )
+    if (m_pActDrawSettingsLine != nullptr)
     {
         QIcon iconEditDrawSettingsLine;
         QPixmap pxmEditDrawSettingsLine(":/ZS/Draw/DrawSettingsLineStyle16x16.png");
@@ -3645,20 +3752,20 @@ void CMainWindow::onDrawingSceneDrawSettingsChanged( const CDrawSettings& i_draw
         QPen pen(i_drawSettings.penColor(), 2);
         painter.setPen(pen);
         painter.setRenderHints(QPainter::Antialiasing, true);
-        painter.drawLine(2, 5, sizePxm.width()-6, sizePxm.height()-3);
+        painter.drawLine(2, 5, sizePxm.width() - 6, sizePxm.height() - 3);
         iconEditDrawSettingsLine.addPixmap(pxmEditDrawSettingsLine);
         m_pActDrawSettingsLine->setIcon(iconEditDrawSettingsLine);
     }
-    if( m_pActDrawSettingsFill != nullptr )
+    if (m_pActDrawSettingsFill != nullptr)
     {
         QIcon   iconEditDrawSettingsFill;
         QPixmap pxmEditDrawSettingsFill(":/ZS/Draw/DrawSettingsBrushStyle16x16.png");
 
         QPainter painter(&pxmEditDrawSettingsFill);
-        QLine    lineBtnFillColor1( QPoint(13,5), QPoint(13,10) );
-        QLine    lineBtnFillColor2( QPoint(14,6), QPoint(14,9) );
-        QLine    lineBtnFillColor3( QPoint(15,7), QPoint(15,8) );
-        QRect    rctBtnFillColor(0,11,16,5);
+        QLine    lineBtnFillColor1(QPoint(13, 5), QPoint(13, 10));
+        QLine    lineBtnFillColor2(QPoint(14, 6), QPoint(14, 9));
+        QLine    lineBtnFillColor3(QPoint(15, 7), QPoint(15, 8));
+        QRect    rctBtnFillColor(0, 11, 16, 5);
 
         painter.setPen(i_drawSettings.fillColor());
         painter.setBrush(Qt::NoBrush);
@@ -3674,7 +3781,7 @@ void CMainWindow::onDrawingSceneDrawSettingsChanged( const CDrawSettings& i_draw
 
         m_pActDrawSettingsFill->setIcon(iconEditDrawSettingsFill);
     }
-    if( m_pActDrawSettingsText != nullptr )
+    if (m_pActDrawSettingsText != nullptr)
     {
         QIcon iconEditDrawSettingsText;
         QPixmap pxmEditDrawSettingsText(":/ZS/Draw/DrawSettingsTextStyle16x16.png");
@@ -4408,29 +4515,43 @@ void CMainWindow::updateActions()
                 if(m_pActEditUngroup != nullptr) {
                     m_pActEditUngroup->setEnabled(false);
                 }
-            }
-            else if (arpGraphicItemsSelected.size() == 1) {
-                if (m_pActEditGroup != nullptr) {
-                    m_pActEditGroup->setEnabled(false);
+                if (m_pCmbEditMoveToFront != nullptr) {
+                    m_pCmbEditMoveToFront->setEnabled(false);
                 }
-                QGraphicsItem* pGraphicsItem = arpGraphicItemsSelected[0];
-                if (pGraphicsItem->type() == EGraphObjTypeGroup) {
-                    if (m_pActEditUngroup != nullptr) {
-                        m_pActEditUngroup->setEnabled(true);
+                if (m_pCmbEditMoveToBack != nullptr) {
+                    m_pCmbEditMoveToBack->setEnabled(false);
+                }
+            }
+            else {
+                if (arpGraphicItemsSelected.size() == 1) {
+                    if (m_pActEditGroup != nullptr) {
+                        m_pActEditGroup->setEnabled(false);
+                    }
+                    QGraphicsItem* pGraphicsItem = arpGraphicItemsSelected[0];
+                    if (pGraphicsItem->type() == EGraphObjTypeGroup) {
+                        if (m_pActEditUngroup != nullptr) {
+                            m_pActEditUngroup->setEnabled(true);
+                        }
+                    }
+                    else {
+                        if (m_pActEditUngroup != nullptr) {
+                            m_pActEditUngroup->setEnabled(false);
+                        }
                     }
                 }
                 else {
+                    if (m_pActEditGroup != nullptr) {
+                        m_pActEditGroup->setEnabled(true);
+                    }
                     if (m_pActEditUngroup != nullptr) {
                         m_pActEditUngroup->setEnabled(false);
                     }
                 }
-            }
-            else {
-                if (m_pActEditGroup != nullptr) {
-                    m_pActEditGroup->setEnabled(true);
+                if (m_pCmbEditMoveToFront != nullptr) {
+                    m_pCmbEditMoveToFront->setEnabled(true);
                 }
-                if (m_pActEditUngroup != nullptr) {
-                    m_pActEditUngroup->setEnabled(false);
+                if (m_pCmbEditMoveToBack != nullptr) {
+                    m_pCmbEditMoveToBack->setEnabled(true);
                 }
             }
         }

@@ -2107,7 +2107,7 @@ QVariant CGraphObjEllipse::itemChange( GraphicsItemChange i_change, const QVaria
     else if (i_change == ItemSelectedHasChanged) {
         //QGraphicsItem_prepareGeometryChange();
         if (m_pDrawingScene->getMode() == EMode::Edit && isSelected()) {
-            bringToFront();
+            bringToFrontByIncreasingZValue();
             if (m_editMode == EEditMode::CreatingByMouseEvents || m_editMode == EEditMode::ModifyingPolygonPoints) {
                 hideSelectionPoints(c_uSelectionPointsPolygonPoints);
                 showSelectionPoints(c_uSelectionPointsBoundingRectAll);
@@ -2123,7 +2123,7 @@ QVariant CGraphObjEllipse::itemChange( GraphicsItemChange i_change, const QVaria
         else {
             setEditMode(EEditMode::None);
             hideSelectionPoints();
-            resetStackingOrderValueToOriginalValue(); // restore ZValue as before selecting the object
+            resetStackingOrderZValueToOriginalValue(); // restore ZValue as before selecting the object
         }
         bSelectedChanged = true;
         bTreeEntryChanged = true;

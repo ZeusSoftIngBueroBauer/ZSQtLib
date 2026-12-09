@@ -120,7 +120,7 @@ CWdgtGraphObjTextProperties::CWdgtGraphObjTextProperties(
     QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Line",
+        i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Text",
         ClassName(), i_strObjName, i_pWdgtParent)
 {
     QString strMthInArgs;

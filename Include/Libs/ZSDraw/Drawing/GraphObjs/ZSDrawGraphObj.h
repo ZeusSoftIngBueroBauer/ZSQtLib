@@ -38,15 +38,13 @@ may result in using the software modules.
 class QAction;
 class QMenu;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 class CMethodTracer;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CDrawingSize;
@@ -55,6 +53,14 @@ class CGraphObjConnectionPoint;
 class CGraphObjGroup;
 class CGraphObjLabel;
 class CGraphObjSelectionPoint;
+
+/*==============================================================================
+Signatures for simulation event methods
+==============================================================================*/
+
+typedef void (*TFctMouseEvent)( void* i_pvThis, void* i_pvData, CGraphObj* i_pGraphObj, QGraphicsSceneMouseEvent* i_pEv );
+typedef void (*TFctKeyEvent)( void* i_pvThis, void* i_pvData, CGraphObj* i_pGraphObj, QKeyEvent* i_pEv );
+
 
 //******************************************************************************
 /*! @brief Abstract base class for all graphical objects within ZS::Draw.
@@ -411,31 +417,40 @@ class CGraphObjSelectionPoint;
     ModifyingPolygonPoints| The item is highlighted and indicates selection
                           | points a the polygon points.
 
-    Sorting using the Stacking Order
-    ================================
+    Stacking Order
+    ==============
 
     All items are drawn in a defined, stable order, and this same order decides
     which items will receive mouse input first when you click on the scene.
-    Normally you don't have to worry about sorting, as the items follow a "natural order",
-    following the logical structure of the scene.
 
     An item's children are stacked on top of the parent, and sibling items are stacked by
     insertion order (i.e., in the same order that they were either added to the scene,
     or added to the same parent). If you add item A, and then B, then B will be on top of A.
     If you then add C, the items' stacking order will be A, then B, then C.
 
-    The drawing scenes implementation ensures that the order the items are added to the
-    grahics scene is the same as the graphic objects are added to the index tree of
-    the drawing scene. This way the property "indexInParentBranch" defines the stacking
-    order of the items.
+    The index tree of the graphical objects may be reordered and sorted by
 
-    If the list of graphics items should be reordered (e.g. in order to put one item
-    below or above another or to move one item to the bottom or top of the stacking order),
-    the graphics object is moved within its parent in the index tree of the graphic objects.
-    Also the graphics item method "stackBefore" is applied to follow this order.
+    - their names in ascending or descending order
+    - the stacking order in ascending or descending order.
 
-    For this, the method "setIndexInParentBranch" is reimplmented by class
-    CGraphObj emitting the signal "indexInParentBranchChanged".
+    The "indexInParentBranch" of the base class CIdxTreeEntry class defines the
+    configured order of the entries - the order in which the items are added to
+    the index tree. The "indexInParentBranch" of the entries is not changed if
+    the tree is sorted. Sorting must be applied to a "proxy model".
+
+    For the drawing order the sibling items (graphical objects with the same parent)
+    are kept in a linked list with a start and an end object. The items are linked
+    to a predecessor and successor (each group has its own linked list of items).
+
+    If items are added, deleted, grouped or ungrouped the "indexInParentBranch"
+    of the modified item and all items, whose "indexInParentBranch" has changed,
+    is updated. On updating the "indexInParentBranch" the stacking order of the
+    QGraphics items is updated.
+
+    For temporarily change the stacking order of an item, e.g. to bring the item
+    in front of other objects because the item has been selected for modifying its
+    shape, the ZValue is changed. If the item is deselected again, the original
+    ZValue is restored.
 */
 class ZSDRAWDLL_API CGraphObj : public QObject, public ZS::System::CIdxTreeEntry
 //******************************************************************************
@@ -499,6 +514,8 @@ signals:
     void keyInTreeChanged(CGraphObj* i_pGraphObj, const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
     /*!< This signal is emitted if the index of the graphic object within its parent has been changed. */
     void indexInParentBranchChanged(CGraphObj* i_pGraphObj, int i_idxNew, int i_idxOld);
+    /*!< This signal is emitted if the stacking order of the graphic object within its parent has been changed. */
+    void stackingOrderChanged(CGraphObj* i_pGraphObj, CGraphObj* i_pGraphObjPredecessor, CGraphObj* i_pGraphObjSuccessor);
     /*!< This signal is emitted if the type of the graphic object has been changed. */
     void typeChanged(CGraphObj* i_pGraphObj, EGraphObjType i_graphObjType);
     /*!< This signal is emitted if the edit mode of the object has been changed providing
@@ -587,6 +604,10 @@ public: // overridables of base class CIdxTreeEntry
     void setName(const QString& i_strName) override;
     void setKeyInTree(const QString& i_strKey) override;
     void setIndexInParentBranch(int i_idx) override;
+    void setStackingOrderPredecessor(CGraphObj* i_pGraphObj);
+    void setStackingOrderSuccessor(CGraphObj* i_pGraphObj);
+    CGraphObj* getStackingOrderPredecessor();
+    CGraphObj* getStackingOrderSuccessor();
 public: // instance methods
     QString factoryGroupName() const;
 public: // overridables
@@ -669,13 +690,6 @@ public: // overridables
     virtual bool isResizable() const;
     virtual void setFixedSize( const CPhysValSize& i_physValSize );
     virtual CPhysValSize fixedSize(const ZS::PhysVal::CUnit& i_unit) const;
-//public: // overridables
-//    virtual int addAlignment(const SGraphObjAlignment& i_alignment);
-//    virtual int getAlignmentCount() const;
-//    virtual SGraphObjAlignment getAlignment(int i_idx) const;
-//    virtual void setAlignment(int i_idx, const SGraphObjAlignment& i_alignment);
-//    virtual void removeAlignment(int i_idx);
-//    virtual void clearAlignments();
 public: // must overridables
     virtual QRectF getBoundingRect() const;
     virtual CPhysValRect getPhysValBoundingRect(const ZS::PhysVal::CUnit& i_unit) const;
@@ -705,20 +719,15 @@ public: // overridables
 public: // overridables
     virtual void setEditMode(const CEnumEditMode& i_eMode);
     CEnumEditMode editMode() const;
-    //virtual void setEditResizeMode(CEnumEditResizeMode i_eMode);
-    //CEnumEditResizeMode editResizeMode() const;
-    //virtual void setIsHit(bool i_bIsHit);
-    //bool isHit() const;
-    //virtual bool isHit(const QPointF& i_pt, SGraphObjHitInfo* o_pHitInfo = nullptr) const;
     virtual void setIsHighlighted(bool i_bIsHighlighted);
     bool isHighlighted() const;
 public: // overridables
     virtual QCursor getProposedCursor(const QPointF& i_pt) const;
 public: // overridables
-    virtual double bringToFront();
-    virtual double setStackingOrderValue(double i_fZValue, ZS::System::ERowVersion i_version = ZS::System::ERowVersion::Current);
-    double getStackingOrderValue(ZS::System::ERowVersion i_version = ZS::System::ERowVersion::Current) const;
-    double resetStackingOrderValueToOriginalValue();
+    virtual double bringToFrontByIncreasingZValue();
+    virtual double setStackingOrderZValue(double i_fZValue, ZS::System::ERowVersion i_version = ZS::System::ERowVersion::Current);
+    double getStackingOrderZValue(ZS::System::ERowVersion i_version = ZS::System::ERowVersion::Current) const;
+    double resetStackingOrderZValueToOriginalValue();
 public: // overridables
     virtual CGraphObjSelectionPoint* getSelectionPointHit(const QPointF& i_pt) const;
     virtual SGraphObjHitInfo getSelectionPointHitInfo(const QPointF& i_pt) const;
@@ -729,11 +738,6 @@ public: // overridables
     virtual CPhysValPoint getPositionOfSelectionPoint(ESelectionPointType i_selPtType, int i_idxPt, const ZS::PhysVal::CUnit& i_unit) const;
     virtual QPointF getPositionOfSelectionPointInSceneCoors(ESelectionPointType i_selPtType, ESelectionPoint i_selPt) const;
     virtual QPointF getPositionOfSelectionPointInSceneCoors(ESelectionPointType i_selPtType, int i_idxPt) const;
-public: // must overridables
-    //virtual SPolarCoors getPolarCoorsToSelectionPointFromSceneCoors(const QPointF& i_pt, ESelectionPointType i_selPtType, ESelectionPoint i_selPt) const;
-    //virtual SPolarCoors getPolarCoorsToSelectionPointFromSceneCoors(const QPointF& i_pt, ESelectionPointType i_selPtType, int i_idxPt) const;
-    //virtual QLineF getAnchorLineToSelectionPointFromPolarInSceneCoors(const SPolarCoors& i_polarCoors, ESelectionPointType i_selPtType, ESelectionPoint i_selPt) const;
-    //virtual QLineF getAnchorLineToSelectionPointFromPolarInSceneCoors(const SPolarCoors& i_polarCoors, ESelectionPointType i_selPtType, int i_idxPt) const;
 protected: // must overridables
     virtual void showSelectionPoints(TSelectionPointTypes i_selPts = c_uSelectionPointsAll) = 0;
 protected: // overridables
@@ -815,19 +819,6 @@ public: // overridables (connection points)
     virtual void showConnectionPointAnchorLine(const QString& i_strName);
     virtual void hideConnectionPointAnchorLine(const QString& i_strName);
     virtual bool isConnectionPointAnchorLineVisible(const QString& i_strName) const;
-public: // instance methods (simulation methods)
-    //void addMousePressEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void removeMousePressEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void addMouseReleaseEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void removeMouseReleaseEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void addMouseDoubleClickEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void removeMouseDoubleClickEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void addMouseMoveEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void removeMouseMoveEventFunction(TFctMouseEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void addKeyPressEventFunction(TFctKeyEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void removeKeyPressEventFunction(TFctKeyEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void addKeyReleaseEventFunction(TFctKeyEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
-    //void removeKeyReleaseEventFunction(TFctKeyEvent i_pFct, void* i_pvThis = nullptr, void* i_pvData = nullptr);
 protected slots: // overridables
     virtual void onDrawingSizeChanged(const CDrawingSize& i_drawingSize);
     virtual void onParentGroupGeometryOnSceneChanged(CGraphObj* i_pGraphObjGroupParent, bool i_bParentOfParentChanged = false);
@@ -854,10 +845,6 @@ protected: // auxiliary instance methods
     QPointF getItemPosAndLocalCoors(const CPhysValLine& i_physValLine, QLineF& o_line) const;
     QPointF getItemPosAndLocalCoors(const CPhysValRect& i_physValRect, QRectF& o_rect, ZS::PhysVal::CPhysVal& o_physValAngle) const;
     QPointF getItemPosAndLocalCoors(const CPhysValPolygon& i_physValPolygon, QPolygonF& o_polygon, ZS::PhysVal::CPhysVal& o_physValAngle) const;
-protected: // overridables
-    //virtual void updateTransform();
-    //virtual void updateToolTip();
-    //virtual void updateEditInfo();
 public: // auxiliary instance methods (paint options for debugging)
     bool isPaintBoundingRectSet() const;
     void setPaintBoundingRect(bool i_bPaintRect);
@@ -875,12 +862,11 @@ protected: // auxiliary instance methods (method tracing)
     void emit_nameChanged(const QString& i_strNameNew, const QString& i_strNameOld);
     void emit_keyInTreeChanged(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
     void emit_indexInParentBranchChanged(int i_idxNew, int i_idxOld);
+    void emit_stackingOrderChanged(CGraphObj* i_pGraphObjPredecessor, CGraphObj* i_pGraphObjSuccessor);
     void emit_typeChanged(EGraphObjType i_graphObjType);
     void emit_editModeChanged(const CEnumEditMode& i_eModeCurr, const CEnumEditMode& i_eModePrev);
     void emit_selectedChanged(bool i_bIsSelected);
-    //void emit_scenePosChanged();
     void emit_geometryOnSceneChanged(bool i_bParentOfParentChanged = false);
-    //void emit_geometryValuesUnitChanged();
     void emit_zValueChanged(double i_fZValue);
     void emit_drawSettingsChanged();
     void emit_textLabelAdded(const QString& i_strName);
@@ -935,6 +921,10 @@ public: // overridable auxiliary instance methods (method tracing)
         ZS::System::CMethodTracer& i_mthTracer,
         ZS::System::EMethodDir i_mthDir = ZS::System::EMethodDir::Undefined,
         const QString& i_strFilter = "") const;
+    virtual void traceStackingOrder(
+        ZS::System::CMethodTracer& i_mthTracer,
+        ZS::System::EMethodDir i_mthDir = ZS::System::EMethodDir::Undefined,
+        const QString& i_strFilter = "") const;
     virtual void traceDrawSettings(
         ZS::System::CMethodTracer& i_mthTracer,
         ZS::System::EMethodDir i_mthDir = ZS::System::EMethodDir::Undefined) const;
@@ -963,13 +953,9 @@ protected: // instance members
          The name of the factories group name is stored here. */
     QString m_strFactoryGroupName;
     /*!< Type of the graphical object. */
-    EGraphObjType m_type;
+    EGraphObjType m_type = EGraphObjTypeUndefined;
     /*!< Type of the graphical object. */
     QString m_strType;
-    /*!< Graphical parent object.
-         nullptr, if the object is not added as a child to a group.
-         If the object is added as a child to a group the parent is the group object. */
-    //CGraphObj* m_pGraphObjParent;
     /*!< Draw settings like pen and brush used to draw the graphical object.
          Set by ctor or setSettings. Changed also by graphics items methods "setPen", "setBrush", etc..
          Call "updateSettings" before accessing settings to keep this struct up to date with graphics
@@ -993,11 +979,6 @@ protected: // instance members
     CPhysValSize m_physValSizeMaximum;
     /*!< If valid, defines the fixed size of the graphical object. */
     CPhysValSize m_physValSizeFixed;
-    /*!< Alignments of the graphical object to the parent group.. */
-    //QList<SGraphObjAlignment> m_arAlignments;
-    /*!< Flag indicating whether the graphical object is hit by the mouse cursor
-         (between hoverEnterEvent and hoverLeaveEvent). */
-    //bool m_bIsHit;
     /*!< Flag indicating whether the graphical object is highlighted.
          Objects are highlighted if they are selected via the graph objects index tree.
          A highlighted but not selected object does not show selection points. */
@@ -1005,18 +986,24 @@ protected: // instance members
     /*!< Current edit mode. The current edit mode defines how the graphical object for example
          handels mouse events passed to the selection points. */
     CEnumEditMode m_editMode = EEditMode::None;
-    ///*!< If the graphical object is currently being resized this member defines how the object
-    //     will be resized. */
-    //CEnumEditResizeMode m_editResizeMode;
-    /*!< Flag indicating whether a mouse release event finishes the object creation.
-         Default value is true but for polygons the object creation is not finished if
-         the mouse is released but instead a mouse double click is used to add the last
-         polygon point which finishes creation of the object. */
-    //bool m_bMouseReleaseEventFinishesObjectCreation;
+    /*!< For the drawing order the sibling items (graphical objects with the same parent)
+         are kept in a linked list with a start and an end object. The items are linked
+         to a predecessor and successor (each group has its own linked list of items).
+         The Prev item points to the predecessor which is painted before this object.
+         nullptr if there is no predecessor because the item is the first in a group
+         or the first item to be drawing on the drawing scene. */
+    CGraphObj* m_pGraphObjStackingOrderPredecessor = nullptr;
+    /*!< For the drawing order the sibling items (graphical objects with the same parent)
+        are kept in a linked list with a start and an end object. The items are linked
+        to a predecessor and successor (each group has its own linked list of items).
+        The Next item points to the successor which is painted after this object.
+        nullptr if there is no successor because the item is the last in a group
+        or the last item to be drawn on the drawing scene. */
+    CGraphObj* m_pGraphObjStackingOrderSuccessor = nullptr;
     /*!< Defines the Z-Value which again defines the drawing order within the list of graphics item
          of the drawing scene.
          Two values are stored. The original version is the ZValue which will be initially used
-         and if resetStackingOrderValueToOriginalValue is called. The current version is the ZValue
+         and if resetStackingOrderZValueToOriginalValue is called. The current version is the ZValue
          which is currently set at the graphics item. The current and original versions are mainly
          used to temporarily modify the ZValue to bring the object in front and back again. */
     QVector<double> m_arfZValues;
@@ -1172,8 +1159,6 @@ protected: // instance members (method tracing)
 
 }; // class CGraphObj
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObj_h

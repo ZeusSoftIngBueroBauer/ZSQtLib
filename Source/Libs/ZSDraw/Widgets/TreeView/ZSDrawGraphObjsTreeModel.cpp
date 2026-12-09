@@ -127,6 +127,38 @@ CModelIdxTreeGraphObjs::~CModelIdxTreeGraphObjs()
 }
 
 /*==============================================================================
+public: // instance methods
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeGraphObjs::setGraphObjSortOrder(EGraphObjSortOrder i_sortOrder)
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = CEnumGraphObjSortOrder(i_sortOrder).toString();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "setSortOrder",
+        /* strAddInfo   */ strMthInArgs );
+    #endif
+
+    if (m_graphObjSortOrder != i_sortOrder) {
+        m_graphObjSortOrder = i_sortOrder;
+    }
+}
+
+//------------------------------------------------------------------------------
+EGraphObjSortOrder CModelIdxTreeGraphObjs::graphObjSortOrder() const
+//------------------------------------------------------------------------------
+{
+    return m_graphObjSortOrder;
+}
+
+/*==============================================================================
 public: // must overridables of base class QAbstractItemModel
 ==============================================================================*/
 

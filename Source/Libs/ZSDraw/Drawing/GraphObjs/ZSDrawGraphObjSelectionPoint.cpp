@@ -215,8 +215,8 @@ void CGraphObjSelectionPoint::setLinkedObjectSelectionPoint(const SGraphObjSelec
 
         m_selPt = i_selPt;
 
-        double fZValueParent = m_selPt.m_pGraphObj->getStackingOrderValue();
-        setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetSelectionPoints, ERowVersion::Original);
+        double fZValueParent = m_selPt.m_pGraphObj->getStackingOrderZValue();
+        setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetSelectionPoints, ERowVersion::Original);
 
         QObject::connect(
             m_selPt.m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
@@ -954,8 +954,8 @@ void CGraphObjSelectionPoint::onLinkedObjectZValueChanged(CGraphObj* i_pGraphObj
         /* strAddInfo   */ strMthInArgs );
 
     // The selection point should be drawn after the parent object is drawn.
-    double fZValueParent = m_selPt.m_pGraphObj->getStackingOrderValue();
-    setStackingOrderValue(fZValueParent + c_fStackingOrderOffsetSelectionPoints);
+    double fZValueParent = m_selPt.m_pGraphObj->getStackingOrderZValue();
+    setStackingOrderZValue(fZValueParent + c_fStackingOrderOffsetSelectionPoints);
 }
 
 /*==============================================================================

@@ -136,8 +136,8 @@ public: // ctors and dtor
     CTreeViewGraphObjs(CDrawingScene* i_pDrawingScene, QWidget* i_pWdgtParent = nullptr );
     virtual ~CTreeViewGraphObjs();
 public: // instance methods
-    void setSortOrder( ZS::System::GUI::EIdxTreeSortOrder i_sortOrder );
-    ZS::System::GUI::EIdxTreeSortOrder sortOrder() const;
+    void setSortOrder(EGraphObjSortOrder i_sortOrder);
+    EGraphObjSortOrder sortOrder() const;
 public: // instance methods
     void setSilentlyExecuteDeleteRequests( bool i_bExecuteSilently );
     bool silentlyExecuteDeleteRequests() const { return m_bSilentlyExecuteDeleteRequests; }

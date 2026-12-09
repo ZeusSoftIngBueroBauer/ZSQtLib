@@ -243,6 +243,7 @@
         </GeometryLabels>
     </GraphObj>
     <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect1">
+        <DrawSettings FillColor="#f187ff" FillStyle="Dense3Pattern"/>
         <Geometry Center="392.000, 128.000" Size="684.000, 164.000" Angle="0.0 °"/>
         <TextLabels/>
         <GeometryLabels>

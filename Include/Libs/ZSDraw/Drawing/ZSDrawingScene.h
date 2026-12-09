@@ -182,11 +182,11 @@ public: // instance methods
 public: // instance methods
     QCursor getProposedCursor(const QPointF& i_ptPos) const;
 public: // instance methods
-    double bringToFront( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos );
-    double sendToBack( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos );
+    double bringToFrontByIncreasingZValue( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos );
+    double sendToBackByDecreasingZValue( QGraphicsItem* i_pGraphicsItem, const QPointF& i_ptScenePos );
 public: // instance methods
-    double bringToFront( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems = QList<QGraphicsItem*>() );
-    double sendToBack( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems = QList<QGraphicsItem*>() );
+    double bringToFrontByIncreasingZValue( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems = QList<QGraphicsItem*>() );
+    double sendToBackByDecreasingZValue( QGraphicsItem* i_pGraphicsItem, const QList<QGraphicsItem*>& i_arpGraphicsItems = QList<QGraphicsItem*>() );
 public: // to be called by graphical objects
     //void onGraphObjAddingShapePointsStarted( CGraphObj* i_pGraphObj );
     //void onGraphObjAddingShapePointsFinished( CGraphObj* i_pGraphObj );
@@ -346,9 +346,6 @@ protected: // instance members
          modified by adding and removing objects and by editing their shapes. In view mode
          editing the drawing is rejecting. */
     ZS::System::CEnumMode m_mode = ZS::System::EMode::Undefined;
-    //CEnumEditTool m_editTool = EEditTool::None;
-    //CEnumEditMode m_editMode = EEditMode::None;
-    //CEnumEditResizeMode m_editResizeMode = EEditResizeMode::None;
     /*!< Corresponds to the selected drawing tool. */
     CObjFactory* m_pObjFactory = nullptr;
     /*!< Same object as GraphObjCreating (just a different name for the same thing to avoid unnecessary dynamic_casts). */

@@ -65,155 +65,6 @@ class CGraphObj;
 namespace ZS {
 namespace Draw {
 //==============================================================================
-/*! Normed paper sizes.
-*/
-enum class ENormedPaperSize {
-//==============================================================================
-    DinA0, /*!< 841 x 1189 mm. */
-    DinA1, /*!< 549 x 841 mm. */
-    DinA2, /*!< 420 x 594 mm. */
-    DinA3, /*!< 297 x 420 mm. */
-    DinA4, /*!< 210 x 297 mm. */
-    DinA5, /*!< 148 x 210 mm. */
-    DinA6, /*!< 105 x 148 mm. */
-    DinA7, /*!< 74 x 105 mm. */
-    DinA8, /*!< 52 x 74 mm. */
-    DinA9, /*!< 37 x 52 mm. */
-    DinA10 /*!< 26 x 37 mm. */
-};
-
-} }
-
-// template is out of namespace as gcc complains with error: "Explicit instantiation of 'CEnum" must occur at global scope."
-template class ZSDRAWDLL_API ::CEnum<ZS::Draw::ENormedPaperSize>;
-namespace ZS {
-namespace Draw {
-typedef ::CEnum<ENormedPaperSize> CEnumNormedPaperSize;
-} }
-
-namespace ZS {
-namespace Draw {
-
-const double c_fNormedPaperSizeWidthDinA0_mm  = 841.0;
-const double c_fNormedPaperSizeHeightDinA0_mm = 1189.0;
-
-const double c_fNormedPaperSizeWidthDinA1_mm  = 594;
-const double c_fNormedPaperSizeHeightDinA1_mm = c_fNormedPaperSizeWidthDinA0_mm;
-
-const double c_fNormedPaperSizeWidthDinA2_mm  = 420.0;
-const double c_fNormedPaperSizeHeightDinA2_mm = c_fNormedPaperSizeWidthDinA1_mm;
-
-const double c_fNormedPaperSizeWidthDinA3_mm  = 297.0;
-const double c_fNormedPaperSizeHeightDinA3_mm = c_fNormedPaperSizeWidthDinA2_mm;
-
-const double c_fNormedPaperSizeWidthDinA4_mm  = 210.0;
-const double c_fNormedPaperSizeHeightDinA4_mm = c_fNormedPaperSizeWidthDinA3_mm;
-
-const double c_fNormedPaperSizeWidthDinA5_mm  = 148.0;
-const double c_fNormedPaperSizeHeightDinA5_mm = c_fNormedPaperSizeWidthDinA4_mm;
-
-const double c_fNormedPaperSizeWidthDinA6_mm  = 105.0;
-const double c_fNormedPaperSizeHeightDinA6_mm = c_fNormedPaperSizeWidthDinA5_mm;
-
-const double c_fNormedPaperSizeWidthDinA7_mm  = 74.0;
-const double c_fNormedPaperSizeHeightDinA7_mm = c_fNormedPaperSizeWidthDinA6_mm;
-
-const double c_fNormedPaperSizeWidthDinA8_mm  = 52.0;
-const double c_fNormedPaperSizeHeightDinA8_mm = c_fNormedPaperSizeWidthDinA7_mm;
-
-const double c_fNormedPaperSizeWidthDinA9_mm  = 37.0;
-const double c_fNormedPaperSizeHeightDinA9_mm = c_fNormedPaperSizeWidthDinA8_mm;
-
-const double c_fNormedPaperSizeWidthDinA10_mm  = 26.0;
-const double c_fNormedPaperSizeHeightDinA10_mm = c_fNormedPaperSizeWidthDinA9_mm;
-
-//==============================================================================
-struct ZSDRAWDLL_API SAttribute
-//==============================================================================
-{
-public: // ctors
-    SAttribute() :
-        m_strName(),
-        m_val(),
-        m_bIsUsed(true)
-    {
-    }
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    SAttribute(const QString& i_strName, QVariant::Type i_type) :
-    #else
-    SAttribute(const QString& i_strName, QMetaType i_type) :
-    #endif
-        m_strName(i_strName),
-        m_val(i_type),
-        m_bIsUsed(true)
-    {
-    }
-    SAttribute( const QString& i_strName, const QVariant& i_val, bool i_bIsUsed ) :
-        m_strName(i_strName),
-        m_val(i_val),
-        m_bIsUsed(i_bIsUsed)
-    {
-    }
-public: // operators
-    SAttribute& operator = ( const QVariant& i_val )
-    {
-        m_val = i_val;
-        return *this;
-    }
-    bool operator == ( const SAttribute& i_attrOther ) const
-    {
-        bool bEqual = true;
-        if( m_strName != i_attrOther.m_strName || m_val != i_attrOther.m_val )
-        {
-            bEqual = false;
-        }
-        return bEqual;
-    }
-    bool operator != ( const SAttribute& i_attrOther ) const
-    {
-        return !(*this == i_attrOther);
-    }
-public: // struct members
-    QString  m_strName;
-    QVariant m_val;
-    bool     m_bIsUsed;
-
-}; // struct SAttribute
-
-/*==============================================================================
-Signatures for simulation event methods
-==============================================================================*/
-
-typedef void (*TFctMouseEvent)( void* i_pvThis, void* i_pvData, CGraphObj* i_pGraphObj, QGraphicsSceneMouseEvent* i_pEv );
-typedef void (*TFctKeyEvent)( void* i_pvThis, void* i_pvData, CGraphObj* i_pGraphObj, QKeyEvent* i_pEv );
-
-} } // ZS::Draw
-
-namespace ZS {
-namespace Draw {
-//==============================================================================
-/*! Paper source for the printer.
-*/
-enum class EPrinterPaperSource
-//==============================================================================
-{
-    AutoSelect = 0,
-    ManualFeed = 1,
-    Tray1      = 2,
-    Tray2      = 3
-};
-} }
-
-template class ZSDRAWDLL_API ::CEnum<ZS::Draw::EPrinterPaperSource>;
-namespace ZS {
-namespace Draw {
-typedef ::CEnum<EPrinterPaperSource> CEnumPrinterPaperSource;
-} }
-
-
-namespace ZS {
-namespace Draw {
-//==============================================================================
 /*! Dimension unit for scales.
 */
 enum class EScaleDimensionUnit {
@@ -230,6 +81,35 @@ namespace ZS {
 namespace Draw {
 typedef ::CEnum<EScaleDimensionUnit> CEnumScaleDimensionUnit;
 } }
+
+
+namespace ZS::Draw {
+//==============================================================================
+/*! Sort order for graphical objects.
+*/
+enum class EGraphObjSortOrder {
+//==============================================================================
+    /*! By the order in which the objects are drawn (default).
+        In ascending order objects drawn before others are listed first.
+        The object drawn at first is the first object listed.
+        For grouped objects the stacking order index (indexInParentBranch) starts again with 0. */
+    StackingOrderAscending,
+    /*! By the order in which the objects are drawn.
+        In descending order objects drawn after others are listed first.
+        The object drawn at last is the first object listed.
+        For grouped objects the stacking order index (indexInParentBranch) starts again with 0. */
+    StackingOrderDescending,
+    /*! In ascending alphabetical order by their names. */
+    NameAscending,
+    /*! In descending alphabetical order by their names. */
+    NameDescending
+};
+}
+template class ZSDRAWDLL_API ::CEnum<ZS::Draw::EGraphObjSortOrder>;
+namespace ZS::Draw {
+typedef ::CEnum<EGraphObjSortOrder> CEnumGraphObjSortOrder;
+}
+
 
 namespace ZS {
 namespace Draw {
@@ -276,51 +156,6 @@ ZSDRAWDLL_API EGraphObjType className2GraphObjType( const QString& i_str );
 } }
 
 
-//namespace ZS {
-//namespace Draw {
-////==============================================================================
-///*! Defines the current edit tool.
-//*/
-//enum class EEditTool
-////==============================================================================
-//{
-//    None          = 0, /*! Indicates that no edit tool is selected. */
-//    Select        = 1, /*! Objects may be selected. */
-//    CreateObjects = 2, /*! A valid object factory is selected and objects may be created. */
-//    Undefined     = 3  /*! May be passed to methods to indicate that the argument should be ignored. */
-//};
-//} }
-//
-//template class ZSDRAWDLL_API ::CEnum<ZS::Draw::EEditTool>;
-//namespace ZS {
-//namespace Draw {
-//typedef ::CEnum<EEditTool> CEnumEditTool;
-//} }
-
-
-namespace ZS {
-namespace Draw {
-//==============================================================================
-/*! When formating the shape of an object using transformatons like scaling or
-    or rotating the original coordinates need to be kept to avoid inaccuracies.
-    E.g. when rotating an object around its center by 360 degrees the objects
-    position and size should be the same as it would not have been rotated at all.
-*/
-enum class ECoordinatesVersion
-//==============================================================================
-{
-    Original    = 0,    /*!< The coordinate has been explicitly set. */
-    Transformed = 1     /*!< Current coordinates resulting when transforming the original coordinates. */
-};
-} }
-
-template class ZSDRAWDLL_API ::CEnum<ZS::Draw::ECoordinatesVersion>;
-namespace ZS {
-namespace Draw {
-typedef ::CEnum<ECoordinatesVersion> CEnumCoordinatesVersion;
-} }
-
-
 namespace ZS {
 namespace Draw {
 //==============================================================================
@@ -351,29 +186,6 @@ namespace ZS {
 namespace Draw {
 typedef ::CEnum<EEditMode> CEnumEditMode;
 } }
-
-//namespace ZS {
-//namespace Draw {
-////==============================================================================
-///*! When currently resizing an object (EditMode::Resize) the resize mode defines
-//    in which direction the object is being resized.
-//*/
-//enum class EEditResizeMode
-////==============================================================================
-//{
-//    None      = 0, /*!< No resize mode selected. */
-//    ResizeAll = 1, /*!< The selected object is resized horizontally and vertically. */
-//    ResizeHor = 2, /*!< The selected object is resized horizontally. */
-//    ResizeVer = 3, /*!< The selected object is resized vertically. */
-//    Undefined = 4, /*!< May be passed to methods to indicate that the argument should be ignored. */
-//};
-//} }
-//
-//template class ZSDRAWDLL_API ::CEnum<ZS::Draw::EEditResizeMode>;
-//namespace ZS {
-//namespace Draw {
-//typedef ::CEnum<EEditResizeMode> CEnumEditResizeMode;
-//} }
 
 
 namespace ZS {
@@ -516,6 +328,96 @@ template class ZSDRAWDLL_API ::CEnum<ZS::Draw::ELinePoint>;
 namespace ZS {
 namespace Draw {
 typedef ::CEnum<ELinePoint> CEnumLinePoint;
+} }
+
+
+namespace ZS {
+namespace Draw {
+//==============================================================================
+/*! Normed paper sizes.
+*/
+enum class ENormedPaperSize {
+//==============================================================================
+    DinA0, /*!< 841 x 1189 mm. */
+    DinA1, /*!< 549 x 841 mm. */
+    DinA2, /*!< 420 x 594 mm. */
+    DinA3, /*!< 297 x 420 mm. */
+    DinA4, /*!< 210 x 297 mm. */
+    DinA5, /*!< 148 x 210 mm. */
+    DinA6, /*!< 105 x 148 mm. */
+    DinA7, /*!< 74 x 105 mm. */
+    DinA8, /*!< 52 x 74 mm. */
+    DinA9, /*!< 37 x 52 mm. */
+    DinA10 /*!< 26 x 37 mm. */
+};
+
+} }
+
+// template is out of namespace as gcc complains with error: "Explicit instantiation of 'CEnum" must occur at global scope."
+template class ZSDRAWDLL_API ::CEnum<ZS::Draw::ENormedPaperSize>;
+namespace ZS {
+namespace Draw {
+typedef ::CEnum<ENormedPaperSize> CEnumNormedPaperSize;
+} }
+
+namespace ZS {
+namespace Draw {
+
+const double c_fNormedPaperSizeWidthDinA0_mm  = 841.0;
+const double c_fNormedPaperSizeHeightDinA0_mm = 1189.0;
+
+const double c_fNormedPaperSizeWidthDinA1_mm  = 594;
+const double c_fNormedPaperSizeHeightDinA1_mm = c_fNormedPaperSizeWidthDinA0_mm;
+
+const double c_fNormedPaperSizeWidthDinA2_mm  = 420.0;
+const double c_fNormedPaperSizeHeightDinA2_mm = c_fNormedPaperSizeWidthDinA1_mm;
+
+const double c_fNormedPaperSizeWidthDinA3_mm  = 297.0;
+const double c_fNormedPaperSizeHeightDinA3_mm = c_fNormedPaperSizeWidthDinA2_mm;
+
+const double c_fNormedPaperSizeWidthDinA4_mm  = 210.0;
+const double c_fNormedPaperSizeHeightDinA4_mm = c_fNormedPaperSizeWidthDinA3_mm;
+
+const double c_fNormedPaperSizeWidthDinA5_mm  = 148.0;
+const double c_fNormedPaperSizeHeightDinA5_mm = c_fNormedPaperSizeWidthDinA4_mm;
+
+const double c_fNormedPaperSizeWidthDinA6_mm  = 105.0;
+const double c_fNormedPaperSizeHeightDinA6_mm = c_fNormedPaperSizeWidthDinA5_mm;
+
+const double c_fNormedPaperSizeWidthDinA7_mm  = 74.0;
+const double c_fNormedPaperSizeHeightDinA7_mm = c_fNormedPaperSizeWidthDinA6_mm;
+
+const double c_fNormedPaperSizeWidthDinA8_mm  = 52.0;
+const double c_fNormedPaperSizeHeightDinA8_mm = c_fNormedPaperSizeWidthDinA7_mm;
+
+const double c_fNormedPaperSizeWidthDinA9_mm  = 37.0;
+const double c_fNormedPaperSizeHeightDinA9_mm = c_fNormedPaperSizeWidthDinA8_mm;
+
+const double c_fNormedPaperSizeWidthDinA10_mm  = 26.0;
+const double c_fNormedPaperSizeHeightDinA10_mm = c_fNormedPaperSizeWidthDinA9_mm;
+
+} } // ZS::Draw
+
+
+namespace ZS {
+namespace Draw {
+//==============================================================================
+/*! Paper source for the printer.
+*/
+enum class EPrinterPaperSource
+//==============================================================================
+{
+    AutoSelect = 0,
+    ManualFeed = 1,
+    Tray1      = 2,
+    Tray2      = 3
+};
+} }
+
+template class ZSDRAWDLL_API ::CEnum<ZS::Draw::EPrinterPaperSource>;
+namespace ZS {
+namespace Draw {
+typedef ::CEnum<EPrinterPaperSource> CEnumPrinterPaperSource;
 } }
 
 
@@ -882,38 +784,6 @@ typedef ::CEnum<EAlignmentRef> CEnumAlignmentRef;
 
 namespace ZS::Draw
 {
-////******************************************************************************
-//struct ZSDRAWDLL_API SGraphObjAlignment
-////******************************************************************************
-//{
-//public: // ctor
-//    SGraphObjAlignment() :
-//        m_alignmentRefChild(EAlignmentRef::None),
-//        m_alignmentRefParent(EAlignmentRef::None),
-//        m_bAlignAbsolute(true),
-//        m_fVal(0.0)
-//    {
-//    }
-//    SGraphObjAlignment(EAlignmentRef i_refChild, EAlignmentRef i_refParent, bool i_bAbsolute, double i_fVal = 0.0) :
-//        m_alignmentRefChild(i_refChild),
-//        m_alignmentRefParent(i_refParent),
-//        m_bAlignAbsolute(i_bAbsolute),
-//        m_fVal(i_fVal)
-//    {
-//    }
-//public: // struct methods
-//    QString toString() const;
-//public: // struct members
-//    CEnumAlignmentRef m_alignmentRefChild;
-//    CEnumAlignmentRef m_alignmentRefParent;
-//    bool m_bAlignAbsolute;
-//    /*!< If aligned absolute: value in pixels.
-//         If aligned relative: scale factor to width or height of parent (usually ranging from 0..1) */
-//    double m_fVal;
-//
-//}; // struct SGraphObjAlignment
-
-
 //******************************************************************************
 /*! @brief Defines a selection point.
 

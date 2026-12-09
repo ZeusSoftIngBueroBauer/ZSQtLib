@@ -142,6 +142,8 @@ protected slots: // overridables
     virtual void onGraphObjNameChanged(CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld);
     virtual void onGraphObjKeyInTreeChanged(CGraphObj* i_pGraphObj, const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
     virtual void onGraphObjIndexInParentBranchChanged(CGraphObj* i_pGraphObj, int i_idxNew, int i_idxOld);
+    virtual void onGraphObjStackingOrderZValueChanged(CGraphObj* i_pGraphObj, double i_fZValue);
+    virtual void onGraphObjStackingOrderChanged(CGraphObj* i_pGraphObj, CGraphObj* i_pGraphObjPredecessor, CGraphObj* i_pGraphObjSuccessor);
     virtual void onGraphObjTypeChanged(CGraphObj* i_pGraphObj, EGraphObjType i_graphObjType);
     virtual void onGraphObjSelectedChanged(CGraphObj* i_pGraphObj, bool i_bIsSelected);
     virtual void onGraphObjGeometryOnSceneChanged(CGraphObj* i_pGraphObj, bool i_bParentOfParentChanged = false);
