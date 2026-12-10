@@ -93,13 +93,11 @@ CWdgtGraphObjTextStyleProperties::CWdgtGraphObjTextStyleProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, i_strGraphObjType,
-        ClassName(), i_strObjName, i_pWdgtParent),
+        i_pDrawingScene, i_strNameSpace, i_strGraphObjType,
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
     m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
@@ -115,7 +113,7 @@ CWdgtGraphObjTextStyleProperties::CWdgtGraphObjTextStyleProperties(
         /* strAddInfo   */ strMthInArgs);
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnDrawSettingsChanged = true;
 
     // <Widget> Headline
@@ -360,12 +358,17 @@ bool CWdgtGraphObjTextStyleProperties::hasChanges() const
 
     bool bHasChanges = false;
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
     CDrawSettings drawSettings;
-    if (m_pGraphObj == nullptr) {
+    if (pGraphObj == nullptr) {
         drawSettings = m_pDrawingScene->drawSettings();
     }
     else {
-        drawSettings = m_pGraphObj->drawSettings();
+        drawSettings = pGraphObj->drawSettings();
     }
 
     if (m_textColor != drawSettings.textColor()) {
@@ -424,7 +427,11 @@ void CWdgtGraphObjTextStyleProperties::applySettings(bool i_bImmediatelyApplySet
     }
 
     if (!hasErrors() && hasChanges()) {
-        if (m_pGraphObj == nullptr) {
+        CGraphObj* pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+        }
+        if (pGraphObj == nullptr) {
             m_pDrawingScene->setTextColor(m_textColor, false);
             m_pDrawingScene->setTextFont(m_font, false);
             m_pDrawingScene->setTextSize(m_textSize, false);
@@ -435,13 +442,13 @@ void CWdgtGraphObjTextStyleProperties::applySettings(bool i_bImmediatelyApplySet
             }
         }
         else {
-            m_pGraphObj->setTextColor(m_textColor, false);
-            m_pGraphObj->setFont(m_font, false);
-            m_pGraphObj->setTextSize(m_textSize, false);
-            m_pGraphObj->setTextStyle(m_textStyle, false);
-            m_pGraphObj->setTextEffect(m_textEffect, false);
+            pGraphObj->setTextColor(m_textColor, false);
+            pGraphObj->setFont(m_font, false);
+            pGraphObj->setTextSize(m_textSize, false);
+            pGraphObj->setTextStyle(m_textStyle, false);
+            pGraphObj->setTextEffect(m_textEffect, false);
             if (i_bImmediatelyApplySettings) {
-                m_pGraphObj->updateDrawSettings();
+                pGraphObj->updateDrawSettings();
             }
         }
     }
@@ -465,12 +472,17 @@ void CWdgtGraphObjTextStyleProperties::fillEditControls()
         /* strMethod    */ "fillEditControls",
         /* strAddInfo   */ "" );
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
     CDrawSettings drawSettings;
-    if (m_pGraphObj == nullptr) {
+    if (pGraphObj == nullptr) {
         drawSettings = m_pDrawingScene->drawSettings();
     }
     else {
-        drawSettings = m_pGraphObj->drawSettings();
+        drawSettings = pGraphObj->drawSettings();
     }
 
     m_textColor = drawSettings.textColor();
@@ -518,7 +530,12 @@ void CWdgtGraphObjTextStyleProperties::onDrawingSceneDrawSettingsChanged(const C
         /* strMethod    */ "onDrawingSceneDrawSettingsChanged",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_pGraphObj == nullptr) {
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
+    if (pGraphObj == nullptr) {
         // When applying the changes from the edit controls by invoking "acceptChanges"
         // the ContentChangedSignalBlockedCounter is incremented to avoid that
         // "onDrawingSceneDrawSettingsChanged" overwrites settings in edit controls which

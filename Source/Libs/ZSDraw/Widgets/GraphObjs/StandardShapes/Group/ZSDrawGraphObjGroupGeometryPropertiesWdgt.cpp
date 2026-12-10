@@ -40,20 +40,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcServer.h"
 
 #include <QtGui/qevent.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qheaderview.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtableview.h>
-#else
 #include <QtWidgets/qheaderview.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtableview.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -77,37 +68,13 @@ public: // ctors and dtor
 CWdgtGraphObjGroupGeometryProperties::CWdgtGraphObjGroupGeometryProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, "StandardShapes::Group", ClassName(),
-        i_strObjName, i_pWdgtParent),
-    // Headline with collapse button.
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
+        i_pDrawingScene, i_strNameSpace, "StandardShapes::Group",
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
-    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    // Table View Widget
-    m_pWdgtGeometry(nullptr),
-    m_pLytWdgtGeometry(nullptr),
-    m_pLytLineTableViewButtons(nullptr),
-    m_pBtnResizeRowsAndColumnsToContents(nullptr),
-    m_pLblResizeGraphObjToContent(nullptr),
-    m_pBtnResizeGraphObjToContent(nullptr),
-    m_pLytGeometryTableView(nullptr),
-    m_pTableViewGeometry(nullptr),
-    m_pEdtPhysValDelegateXVal(nullptr),
-    m_pEdtPhysValDelegateYVal(nullptr),
-    m_pModelGeometry(nullptr)
-    // Edit dialog
-    //m_hshpRegisteredEditPropertyDialogs(),
-    //m_pDlgEditProperty(nullptr)
+    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -116,7 +83,7 @@ CWdgtGraphObjGroupGeometryProperties::CWdgtGraphObjGroupGeometryProperties(
         /* strAddInfo   */ "" );
 
     // We need to fill the edit controls if the graphical object emits the geometryOnSceneChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnGeometryChanged = true;
 
     // <Widget> Headline
@@ -257,8 +224,7 @@ CWdgtGraphObjGroupGeometryProperties::CWdgtGraphObjGroupGeometryProperties(
     if (!s_bWdgtGeometryVisible) {
         m_pWdgtGeometry->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtGraphObjGroupGeometryProperties::~CWdgtGraphObjGroupGeometryProperties()
@@ -269,40 +235,6 @@ CWdgtGraphObjGroupGeometryProperties::~CWdgtGraphObjGroupGeometryProperties()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
-    //if (m_pDlgEditProperty != nullptr) {
-    //    m_pDlgEditProperty->close();
-    //    try {
-    //        delete m_pDlgEditProperty;
-    //    }
-    //    catch (...) {
-    //    }
-    //}
-
-    // Headline with collapse button.
-    m_pWdgtHeadline = nullptr;
-    m_pLytWdgtHeadline = nullptr;
-    //m_pxmBtnDown;
-    //m_pxmBtnUp;
-    m_pBtnCollapse = nullptr;
-    m_pLblHeadlineIcon = nullptr;
-    m_pLblHeadline = nullptr;
-    m_pSepHeadline = nullptr;
-    // Table View Widget.
-    m_pWdgtGeometry = nullptr;
-    m_pLytWdgtGeometry = nullptr;
-    m_pLytLineTableViewButtons = nullptr;
-    m_pBtnResizeRowsAndColumnsToContents = nullptr;
-    m_pLblResizeGraphObjToContent = nullptr;
-    m_pBtnResizeGraphObjToContent = nullptr;
-    m_pLytGeometryTableView = nullptr;
-    m_pTableViewGeometry = nullptr;
-    m_pEdtPhysValDelegateXVal = nullptr;
-    m_pEdtPhysValDelegateYVal = nullptr;
-    m_pModelGeometry = nullptr;
-    // Edit dialog
-    //m_hshpRegisteredEditPropertyDialogs;
-    //m_pDlgEditProperty = nullptr;
 }
 
 /*==============================================================================
@@ -343,23 +275,27 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjGroupGeometryProperties::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtGraphObjGroupGeometryProperties::setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
-        CWdgtGraphObjPropertiesAbstract::setGraphObj(i_strKeyInTree);
+    if (m_pTreeEntry != i_pTreeEntry) {
+        CWdgtGraphObjPropertiesAbstract::setTreeEntry(i_pTreeEntry);
         if (m_pModelGeometry != nullptr) {
-            m_pModelGeometry->setGraphObj(i_strKeyInTree);
+            CGraphObj* pGraphObj = nullptr;
+            if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+                pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            }
+            m_pModelGeometry->setGraphObj(pGraphObj);
             m_pTableViewGeometry->resizeColumnsToContents();
             m_pTableViewGeometry->resizeRowsToContents();
         }
@@ -509,8 +445,12 @@ void CWdgtGraphObjGroupGeometryProperties::onBtnResizeGraphObjToContentClicked(b
         /* strMethod    */ "onBtnResizeGraphObjToContentClicked",
         /* strAddInfo   */ "" );
 
-    if (m_pGraphObj != nullptr && m_pGraphObj->type() == EGraphObjTypeGroup) {
-        CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(m_pGraphObj);
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+    if (pGraphObj != nullptr && pGraphObj->type() == EGraphObjTypeGroup) {
+        CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pGraphObj);
         pGraphObjGroup->resizeToContent();
     }
 }

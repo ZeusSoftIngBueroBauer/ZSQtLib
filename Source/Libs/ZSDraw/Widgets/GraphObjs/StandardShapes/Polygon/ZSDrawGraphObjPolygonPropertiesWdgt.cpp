@@ -113,12 +113,11 @@ public: // ctors and dtor
 CWdgtGraphObjPolygonProperties::CWdgtGraphObjPolygonProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strObjName,
-    bool i_bAddApplyResetButtons,
-    QWidget* i_pWdgtParent) :
+    bool i_bAddApplyResetButtons) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
         i_pDrawingScene, NameSpace() + "::Widgets::GraphObjs", "StandardShapes::Polygon",
-        ClassName(), i_strObjName, i_pWdgtParent)
+        ClassName(), i_strObjName)
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -279,33 +278,34 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
         Key in the tree view identifying the graphical object (or empty if
         no graphical object is to be edited).
 */
-void CWdgtGraphObjPolygonProperties::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtGraphObjPolygonProperties::setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (m_pTreeEntry != i_pTreeEntry) {
         // Fill the content of the edit controls.
         {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
 
-            CWdgtGraphObjPropertiesAbstract::setGraphObj(i_strKeyInTree);
-            m_pLblHeadLine->setText(m_pGraphObj == nullptr ? "---" : m_pGraphObj->path());
-            m_pWdgtStackingOrder->setGraphObj(i_strKeyInTree);
-            m_pWdgtLabels->setGraphObj(i_strKeyInTree);
-            m_pWdgtGeometry->setGraphObj(i_strKeyInTree);
-            m_pWdgtLineStyle->setGraphObj(i_strKeyInTree);
-            m_pWdgtFillStyle->setGraphObj(i_strKeyInTree);
+            CWdgtGraphObjPropertiesAbstract::setTreeEntry(i_pTreeEntry);
+            m_pLblHeadLine->setText(m_pTreeEntry == nullptr ? "---" : m_pTreeEntry->path());
+            m_pWdgtStackingOrder->setTreeEntry(m_pTreeEntry);
+            m_pWdgtLabels->setTreeEntry(m_pTreeEntry);
+            m_pWdgtGeometry->setTreeEntry(m_pTreeEntry);
+            m_pWdgtLineStyle->setTreeEntry(m_pTreeEntry);
+            m_pWdgtFillStyle->setTreeEntry(m_pTreeEntry);
             EGraphObjType graphObjType = EGraphObjTypeUndefined;
-            if (m_pGraphObj != nullptr) {
-                graphObjType = m_pGraphObj->type();
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            if (pGraphObj != nullptr) {
+                graphObjType = pGraphObj->type();
             }
             if (graphObjType == EGraphObjTypePolygon) {
                 m_pWdgtFillStyle->show();
@@ -381,24 +381,28 @@ bool CWdgtGraphObjPolygonProperties::hasChanges() const
     // here we are in the call stack of the "onGraphObjAboutToBeDestroyed" of this widget.
     // The child widgets slot may be called sometimes afterwards.
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
     bool bHasChanges = false;
-    if (m_pGraphObj != nullptr) {
-        bHasChanges = m_pCmbGraphObjType->currentText() != m_pGraphObj->typeAsString();
-        if (!bHasChanges) {
-            bHasChanges = m_pWdgtStackingOrder->hasChanges();
-        }
-        if (!bHasChanges) {
-            bHasChanges = m_pWdgtLabels->hasChanges();
-        }
-        if (!bHasChanges) {
-            bHasChanges = m_pWdgtGeometry->hasChanges();
-        }
-        if (!bHasChanges) {
-            bHasChanges = m_pWdgtLineStyle->hasChanges();
-        }
-        if (!bHasChanges) {
-            bHasChanges = m_pWdgtFillStyle->hasChanges();
-        }
+    if (pGraphObj != nullptr) {
+        bHasChanges = m_pCmbGraphObjType->currentText() != pGraphObj->typeAsString();
+    }
+    if (!bHasChanges) {
+        bHasChanges = m_pWdgtStackingOrder->hasChanges();
+    }
+    if (!bHasChanges) {
+        bHasChanges = m_pWdgtLabels->hasChanges();
+    }
+    if (!bHasChanges) {
+        bHasChanges = m_pWdgtGeometry->hasChanges();
+    }
+    if (!bHasChanges) {
+        bHasChanges = m_pWdgtLineStyle->hasChanges();
+    }
+    if (!bHasChanges) {
+        bHasChanges = m_pWdgtFillStyle->hasChanges();
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(bHasChanges);
@@ -424,48 +428,45 @@ void CWdgtGraphObjPolygonProperties::acceptChanges()
         /* strMethod    */ "acceptChanges",
         /* strAddInfo   */ "" );
 
-    if (m_pGraphObj != nullptr)
-    {
-        if (hasErrors()) {
-            // Not really necessary as the apply button should be disabled if an
-            // input control has an erronous value. But kept as an example how
-            // the user could be informed that he should correct the values.
-            QMessageBox::critical(
-                this, ZS::System::GUI::getMainWindowTitle() + ": Cannot save changes",
-                "Some input is erroneous. Please correct the relevant input first.");
+    if (hasErrors()) {
+        // Not really necessary as the apply button should be disabled if an
+        // input control has an erronous value. But kept as an example how
+        // the user could be informed that he should correct the values.
+        QMessageBox::critical(
+            this, ZS::System::GUI::getMainWindowTitle() + ": Cannot save changes",
+            "Some input is erroneous. Please correct the relevant input first.");
+    }
+    else if (hasChanges()) {
+        {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
+
+            // When applying changes, the slot onGraphObjChanged is called.
+            // If the ContentChangedSignalBlockedCounter would not be incremented
+            // the abstract base class would call fillEditControls of the base class.
+            // This is not a problem as the method does nothing. But the method is not
+            // expected to be called so we avoid it for the sake of clarification
+            // (and to have a clear method trace output where the unexpected call is not listed).
+
+            CGraphObjPolygon* pGraphObjPolygon = dynamic_cast<CGraphObjPolygon*>(m_pTreeEntry);
+            if (pGraphObjPolygon != nullptr) {
+                QString strGraphObjType = m_pCmbGraphObjType->currentText();
+                EGraphObjType graphObjType = str2GraphObjType(strGraphObjType);
+                pGraphObjPolygon->setType(graphObjType);
+            }
+
+            m_pWdgtStackingOrder->acceptChanges();
+            m_pWdgtLabels->acceptChanges();
+            m_pWdgtGeometry->acceptChanges();
+            m_pWdgtLineStyle->acceptChanges();
+            m_pWdgtFillStyle->acceptChanges();
         }
-        else if (hasChanges()) {
-            {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
 
-                // When applying changes, the slot onGraphObjChanged is called.
-                // If the ContentChangedSignalBlockedCounter would not be incremented
-                // the abstract base class would call fillEditControls of the base class.
-                // This is not a problem as the method does nothing. But the method is not
-                // expected to be called so we avoid it for the sake of clarification
-                // (and to have a clear method trace output where the unexpected call is not listed).
-
-                CGraphObjPolygon* pGraphObjPolygon = dynamic_cast<CGraphObjPolygon*>(m_pGraphObj);
-                if (pGraphObjPolygon != nullptr) {
-                    QString strGraphObjType = m_pCmbGraphObjType->currentText();
-                    EGraphObjType graphObjType = str2GraphObjType(strGraphObjType);
-                    pGraphObjPolygon->setType(graphObjType);
-                }
-
-                m_pWdgtStackingOrder->acceptChanges();
-                m_pWdgtLabels->acceptChanges();
-                m_pWdgtGeometry->acceptChanges();
-                m_pWdgtLineStyle->acceptChanges();
-                m_pWdgtFillStyle->acceptChanges();
-            }
-
-            // If the "contentChanged" signal is no longer blocked and the content of
-            // properties widget has been changed ...
-            if (m_iContentChangedSignalBlockedCounter == 0 && m_bContentChanged) {
-                // .. emit the contentChanged signal and update the enabled state
-                // of the Apply and Reset buttons.
-                updateButtonsEnabled();
-                emit_contentChanged();
-            }
+        // If the "contentChanged" signal is no longer blocked and the content of
+        // properties widget has been changed ...
+        if (m_iContentChangedSignalBlockedCounter == 0 && m_bContentChanged) {
+            // .. emit the contentChanged signal and update the enabled state
+            // of the Apply and Reset buttons.
+            updateButtonsEnabled();
+            emit_contentChanged();
         }
     }
 }
@@ -522,8 +523,12 @@ void CWdgtGraphObjPolygonProperties::fillEditControls()
         /* strMethod    */ "fillEditControls",
         /* strAddInfo   */ "" );
 
-    if (m_pGraphObj != nullptr) {
-        m_pCmbGraphObjType->setCurrentText(m_pGraphObj->typeAsString());
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+    if (pGraphObj != nullptr) {
+        m_pCmbGraphObjType->setCurrentText(pGraphObj->typeAsString());
     }
 }
 
@@ -546,7 +551,7 @@ protected: // overridables of base class CWdgtGraphObjPropertiesAbstract
 */
 void CWdgtGraphObjPolygonProperties::onGraphObjNameChanged(
     CGraphObj* i_pGraphObj, const QString& i_strNameNew, const QString& i_strNameOld)
-    //------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -559,8 +564,8 @@ void CWdgtGraphObjPolygonProperties::onGraphObjNameChanged(
         /* strMethod    */ "onGraphObjNameChanged",
         /* strAddInfo   */ strMthInArgs);
 
-    if (i_pGraphObj == m_pGraphObj) {
-        m_pLblHeadLine->setText(m_pGraphObj == nullptr ? "---" : m_pGraphObj->path());
+    if (i_pGraphObj == m_pTreeEntry) {
+        m_pLblHeadLine->setText(m_pTreeEntry == nullptr ? "---" : m_pTreeEntry->path());
     }
 }
 

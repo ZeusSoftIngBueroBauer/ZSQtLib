@@ -142,8 +142,10 @@ CDlgGraphObjConnectionPointProperties::CDlgGraphObjConnectionPointProperties(
     m_pScrollArea->setWidgetResizable(true);
     m_pLyt->addWidget(m_pScrollArea, 1);
 
-    m_pWdgtConnectionPointSettings = new CWdgtGraphObjConnectionPointProperties(pDrawingScene, "DlgGraphObjConnectionPointProperties", false);
-    m_pWdgtConnectionPointSettings->setGraphObj(m_pGraphObjConnectionPoint->keyInTree());
+    m_pWdgtConnectionPointSettings =
+        new CWdgtGraphObjConnectionPointProperties(
+            pDrawingScene, "DlgGraphObjConnectionPointProperties", false);
+    m_pWdgtConnectionPointSettings->setTreeEntry(m_pGraphObjConnectionPoint);
     m_pScrollArea->setWidget(m_pWdgtConnectionPointSettings);
     QObject::connect(
         m_pWdgtConnectionPointSettings, &CWdgtGraphObjConnectionPointProperties::contentChanged,

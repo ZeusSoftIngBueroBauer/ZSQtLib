@@ -34,14 +34,12 @@ may result in using the software modules.
 #include <QtCore/qabstractitemmodel.h>
 #include <QtGui/qfontmetrics.h>
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 
@@ -87,7 +85,7 @@ public: // instance methods
     void setFont(const QFont& i_font);
     QFont font() const;
 public: // instance methods
-    void setGraphObj(const QString& i_strKeyInTree);
+    void setGraphObj(CGraphObj* i_pGraphObj);
 public: // instance methods
     bool hasErrors() const;
     bool hasChanges() const;
@@ -130,14 +128,14 @@ protected: // type definitions and constants
              and not a X/Y value pairs. */
         QString m_strValueName;
         /*!< Index in the row of labels. */
-        int m_iRowIdx;
+        int m_iRowIdx = -1;
         /*!< True if the value should be shown. */
-        bool m_bVisible;
+        bool m_bVisible = false;
         /*!< True if a line should be drawn from the label showing the value to the
              corresponding shape point of the object.
              For Width and Height this means that a dimension line is drawn.
              For Angle this means that a circle segment is drawn. */
-        bool m_bLineVisible;
+        bool m_bLineVisible = false;
     };
 protected slots:
     void onDrawingSceneDrawingSizeChanged(const CDrawingSize& i_drawingSize);
@@ -162,7 +160,7 @@ protected: // instance methods (tracing emitting signals)
     void emit_dataChanged(const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles = QVector<int>());
 protected: // instance members
     /*!< Pointer to drawing scene. */
-    CDrawingScene* m_pDrawingScene;
+    CDrawingScene* m_pDrawingScene = nullptr;
     /*!< If m_eDimensionUnit is not set (invalid) the values are indicated
          in the current dimension unit of the drawing scene.
          If set to Metric the values are always shown in metrics unit. If the drawing
@@ -175,11 +173,8 @@ protected: // instance members
     QFont m_font;
     /*!< Font metrics used for the sizeHint role. */
     QFontMetrics m_fontMetrics;
-    /*!< Unique key of the graphical object to be edited. */
-    QString m_strKeyInTree;
-    /*!< If the unique key is set the drawing scene is queried to get the pointer to
-         the graphical object which should be edited. */
-    CGraphObjPolygon* m_pGraphObjPolygon;
+    /*! Graphical object to be edited. */
+    CGraphObjPolygon* m_pGraphObjPolygon = nullptr;
     /*!< Cached drawing size.
          If the scale dimension or the unit changes, all indicated geometry values need to be updated. */
     CDrawingSize m_drawingSize;
@@ -199,22 +194,20 @@ protected: // instance members
     QSize m_sizeXYValSizeHint;
     /*!< Flag to indicate that the content of a data row has been changed while the "contentChanged"
          signal was blocked by the "contentChanged" counter. */
-    bool m_bContentChanged;
+    bool m_bContentChanged = false;
     /*!< Counts how ofter the "contentChanged" signal has been blocked. A value greater than 0
          for the counter means that the signal "contentChanged" should not be emitted. Instead
          the flag m_bContentChanged should be set to true.
          If the counter is decremented and reaches 0 the flag "m_bContentChanged" is checked and
          the signal "contentChanged" is emitted if the flag is set. */
-    int m_iContentChangedSignalBlockedCounter;
+    int m_iContentChangedSignalBlockedCounter = 0;
     /*!< Trace admin object for method tracing. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
     /*!< Trace admin object to trace noisy methods (often called methods like "data", "columnCount", "RowCount"). */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
 
 }; // class CModelGraphObjPolygonGeometry
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjPolygonGeometryModel_h

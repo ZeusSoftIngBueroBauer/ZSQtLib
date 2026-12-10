@@ -89,10 +89,9 @@ CWdgtGraphObjPropertiesAbstract::CWdgtGraphObjPropertiesAbstract(
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
     const QString& i_strClassName,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent),
+    QWidget(),
     m_pDrawingScene(i_pDrawingScene)
 {
     setObjectName(i_strObjName);
@@ -218,58 +217,63 @@ public: // overridables
     of the graphical object.
 
     @param i_strKeyInTree [in]
-        Unique key of the graphical object. Stored and set as key string to also
-        support changing geometry of CDrawingView.
+        Pointer to the tree entry currently shown and edited.
+        This could either be the root entry in which case the drawing view
+        (drawing size) properties are edited or an entry for a graphical object.
 */
-void CWdgtGraphObjPropertiesAbstract::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtGraphObjPropertiesAbstract::setTreeEntry(CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::setGraphObj",
+        /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree)
-    {
-        if (m_pGraphObj != nullptr) {
+    if (m_pTreeEntry != i_pTreeEntry) {
+        CGraphObj* pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            if (pGraphObj == nullptr) {
+                throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
+            }
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::aboutToBeDestroyed,
+                pGraphObj, &CGraphObj::aboutToBeDestroyed,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjAboutToBeDestroyed);
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::nameChanged,
+                pGraphObj, &CGraphObj::nameChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjNameChanged);
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::keyInTreeChanged,
+                pGraphObj, &CGraphObj::keyInTreeChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjKeyInTreeChanged);
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::indexInParentBranchChanged,
+                pGraphObj, &CGraphObj::indexInParentBranchChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjIndexInParentBranchChanged);
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::zValueChanged,
+                pGraphObj, &CGraphObj::zValueChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderZValueChanged);
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::stackingOrderChanged,
+                pGraphObj, &CGraphObj::stackingOrderChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderChanged);
             QObject::disconnect(
-                m_pGraphObj, &CGraphObj::typeChanged,
+                pGraphObj, &CGraphObj::typeChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjTypeChanged);
         }
         if (m_bContentUpdateOnSelectedChanged) {
-            if (m_pGraphObj != nullptr) {
+            if (pGraphObj != nullptr) {
                 QObject::disconnect(
-                    m_pGraphObj, &CGraphObj::selectedChanged,
+                    pGraphObj, &CGraphObj::selectedChanged,
                     this, &CWdgtGraphObjPropertiesAbstract::onGraphObjSelectedChanged);
             }
         }
         if (m_bContentUpdateOnGeometryChanged) {
-            if (m_pGraphObj != nullptr) {
+            if (pGraphObj != nullptr) {
                 QObject::disconnect(
-                    m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
+                    pGraphObj, &CGraphObj::geometryOnSceneChanged,
                     this, &CWdgtGraphObjPropertiesAbstract::onGraphObjGeometryOnSceneChanged);
             }
             if (m_bDrawingSceneDrawingSizeChangedSignalConnected) {
@@ -280,9 +284,9 @@ void CWdgtGraphObjPropertiesAbstract::setGraphObj(const QString& i_strKeyInTree)
             }
         }
         if (m_bContentUpdateOnDrawSettingsChanged) {
-            if (m_pGraphObj != nullptr) {
+            if (pGraphObj != nullptr) {
                 QObject::disconnect(
-                    m_pGraphObj, &CGraphObj::drawSettingsChanged,
+                    pGraphObj, &CGraphObj::drawSettingsChanged,
                     this, &CWdgtGraphObjPropertiesAbstract::onGraphObjDrawSettingsChanged);
             }
             if (m_bDrawingSceneDrawSettingsChangedSignalConnected) {
@@ -293,55 +297,57 @@ void CWdgtGraphObjPropertiesAbstract::setGraphObj(const QString& i_strKeyInTree)
             }
         }
 
-        m_strKeyInTree = i_strKeyInTree;
+        pGraphObj = nullptr;
+        m_pTreeEntry = i_pTreeEntry;
 
-        if (m_strKeyInTree.isEmpty()) {
-            m_pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            if (pGraphObj == nullptr) {
+                throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
+            }
         }
-        else {
-            m_pGraphObj = m_pDrawingScene->getGraphObj(i_strKeyInTree);
-        }
-        if (m_pGraphObj == nullptr) {
+
+        if (pGraphObj == nullptr) {
             m_graphObjTypeCurr = EGraphObjTypeUndefined;
         }
         else {
-            m_graphObjTypeCurr = m_pGraphObj->type();
+            m_graphObjTypeCurr = pGraphObj->type();
         }
 
-        if (m_pGraphObj != nullptr) {
+        if (pGraphObj != nullptr) {
             QObject::connect(
-                m_pGraphObj, &CGraphObj::aboutToBeDestroyed,
+                pGraphObj, &CGraphObj::aboutToBeDestroyed,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjAboutToBeDestroyed);
             QObject::connect(
-                m_pGraphObj, &CGraphObj::nameChanged,
+                pGraphObj, &CGraphObj::nameChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjNameChanged);
             QObject::connect(
-                m_pGraphObj, &CGraphObj::keyInTreeChanged,
+                pGraphObj, &CGraphObj::keyInTreeChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjKeyInTreeChanged);
             QObject::connect(
-                m_pGraphObj, &CGraphObj::indexInParentBranchChanged,
+                pGraphObj, &CGraphObj::indexInParentBranchChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjIndexInParentBranchChanged);
             QObject::connect(
-                m_pGraphObj, &CGraphObj::zValueChanged,
+                pGraphObj, &CGraphObj::zValueChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderZValueChanged);
             QObject::connect(
-                m_pGraphObj, &CGraphObj::stackingOrderChanged,
+                pGraphObj, &CGraphObj::stackingOrderChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjStackingOrderChanged);
             QObject::connect(
-                m_pGraphObj, &CGraphObj::typeChanged,
+                pGraphObj, &CGraphObj::typeChanged,
                 this, &CWdgtGraphObjPropertiesAbstract::onGraphObjTypeChanged);
         }
         if (m_bContentUpdateOnSelectedChanged) {
-            if (m_pGraphObj != nullptr) {
+            if (pGraphObj != nullptr) {
                 QObject::connect(
-                    m_pGraphObj, &CGraphObj::selectedChanged,
+                    pGraphObj, &CGraphObj::selectedChanged,
                     this, &CWdgtGraphObjPropertiesAbstract::onGraphObjSelectedChanged);
             }
         }
         if (m_bContentUpdateOnGeometryChanged) {
-            if (m_pGraphObj != nullptr) {
+            if (pGraphObj != nullptr) {
                 QObject::connect(
-                    m_pGraphObj, &CGraphObj::geometryOnSceneChanged,
+                    pGraphObj, &CGraphObj::geometryOnSceneChanged,
                     this, &CWdgtGraphObjPropertiesAbstract::onGraphObjGeometryOnSceneChanged);
             }
             if (!m_bDrawingSceneDrawingSizeChangedSignalConnected) {
@@ -352,9 +358,9 @@ void CWdgtGraphObjPropertiesAbstract::setGraphObj(const QString& i_strKeyInTree)
             }
         }
         if (m_bContentUpdateOnDrawSettingsChanged) {
-            if (m_pGraphObj != nullptr) {
+            if (pGraphObj != nullptr) {
                 QObject::connect(
-                    m_pGraphObj, &CGraphObj::drawSettingsChanged,
+                    pGraphObj, &CGraphObj::drawSettingsChanged,
                     this, &CWdgtGraphObjPropertiesAbstract::onGraphObjDrawSettingsChanged);
             }
             if (!m_bDrawingSceneDrawSettingsChangedSignalConnected) {
@@ -837,8 +843,9 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjAboutToBeDestroyed(CGraphObj* i_
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjAboutToBeDestroyed",
         /* strAddInfo   */ strMthInArgs);
 
-    m_pGraphObj = nullptr;
-
+    if (m_pTreeEntry == i_pGraphObj) {
+        m_pTreeEntry = nullptr;
+    }
     fillEditControls();
 }
 
@@ -919,21 +926,13 @@ void CWdgtGraphObjPropertiesAbstract::onGraphObjKeyInTreeChanged(
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "GraphObj: " + QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path()) +
             ", KeyInTree {New: " + i_strKeyInTreeNew + ", Old: " + i_strKeyInTreeOld + "}" +
-            ", ItsMine: " + bool2Str(i_strKeyInTreeOld == m_strKeyInTree);
+            ", ItsMine: " + bool2Str(m_pTreeEntry == i_pGraphObj);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "CWdgtGraphObjPropertiesAbstract::onGraphObjKeyInTreeChanged",
         /* strAddInfo   */ strMthInArgs);
-
-    // If the signal is emitted for the connected graphical object,
-    // the old key must be the stored key.
-    if (m_strKeyInTree != i_strKeyInTreeOld) {
-        throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
-    }
-
-    m_strKeyInTree = i_strKeyInTreeNew;
 
     // When applying the changes from the edit controls by invoking "acceptChanges"
     // the ContentChangedSignalBlockedCounter is incremented to avoid that
@@ -1368,8 +1367,10 @@ void CWdgtGraphObjPropertiesAbstract::traceValues(
         if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
         else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
         else strRuntimeInfo = "   ";
-        strRuntimeInfo += "KeyInTree: " + m_strKeyInTree +
-            ", GraphObj: " + QString(m_pGraphObj == nullptr ? "null" : m_pGraphObj->path()) +
+        QString strKeyInTree(m_pTreeEntry == nullptr ? "" : m_pTreeEntry->keyInTree());
+        CGraphObj* pGraphObj(m_pTreeEntry->isRoot() ? nullptr : dynamic_cast<CGraphObj*>(m_pTreeEntry));
+        strRuntimeInfo += "KeyInTree: " + strKeyInTree +
+            ", GraphObj: " + QString(pGraphObj == nullptr ? "null" : pGraphObj->path()) +
             ", GraphObjType {Curr: " + graphObjType2Str(m_graphObjTypeCurr) +
                 ", Prev: " + graphObjType2Str(m_graphObjTypePrev) + "}" +
             ", ContentChanged {" + bool2Str(m_bContentChanged) +

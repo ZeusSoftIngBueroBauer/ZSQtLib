@@ -141,7 +141,7 @@ CDlgGraphObjPolygonProperties::CDlgGraphObjPolygonProperties(
     m_pLyt->addWidget(m_pScrollArea, 1);
 
     m_pWdgtPolygonSettings = new CWdgtGraphObjPolygonProperties(pDrawingScene, "DlgGraphObjPolygonProperties", false);
-    m_pWdgtPolygonSettings->setGraphObj(m_pGraphObjPolygon->keyInTree());
+    m_pWdgtPolygonSettings->setTreeEntry(m_pGraphObjPolygon);
     m_pScrollArea->setWidget(m_pWdgtPolygonSettings);
     QObject::connect(
         m_pWdgtPolygonSettings, &CWdgtGraphObjPolygonProperties::contentChanged,

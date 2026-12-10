@@ -143,7 +143,7 @@ CDlgGraphObjRectProperties::CDlgGraphObjRectProperties(
     m_pLyt->addWidget(m_pScrollArea, 1);
 
     m_pWdgtRectSettings = new CWdgtGraphObjRectProperties(pDrawingScene, "DlgGraphObjRectProperties", false);
-    m_pWdgtRectSettings->setGraphObj(m_pGraphObjRect->keyInTree());
+    m_pWdgtRectSettings->setTreeEntry(m_pGraphObjRect);
     m_pScrollArea->setWidget(m_pWdgtRectSettings);
     QObject::connect(
         m_pWdgtRectSettings, &CWdgtGraphObjRectProperties::contentChanged,

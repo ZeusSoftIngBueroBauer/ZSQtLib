@@ -64,8 +64,7 @@ public: // ctors and dtor
         CDrawingScene* i_pDrawingScene,
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjLineStyleProperties();
 public: // instance methods
     void expand(bool i_bExpand);

@@ -29,7 +29,6 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSSysGUI/ZSSysCheckBoxItemDelegate.h"
-//#include "ZSSysGUI/ZSSysComboBoxItemDelegate.h"
 #include "ZSSysGUI/ZSSysSepLine.h"
 #include "ZSSysGUI/ZSSysTableView.h"
 #include "ZSSys/ZSSysAux.h"
@@ -40,23 +39,10 @@ may result in using the software modules.
 
 #include <QtGui/qstandarditemmodel.h>
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qcheckbox.h>
-//#include <QtGui/qcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-//#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-//#include <QtGui/qtableview.h>
-#else
 #include <QtWidgets/qcheckbox.h>
-//#include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
-//#include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
-//#include <QtWidgets/qtableview.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -79,13 +65,11 @@ CWdgtGraphObjPaintOptionsProperties::CWdgtGraphObjPaintOptionsProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, i_strGraphObjType,
-        ClassName(), i_strObjName, i_pWdgtParent),
+        i_pDrawingScene, i_strNameSpace, i_strGraphObjType,
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
     m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
@@ -194,8 +178,7 @@ CWdgtGraphObjPaintOptionsProperties::CWdgtGraphObjPaintOptionsProperties(
     if (!s_bWdgtLabelsVisible) {
         m_pWdgtPaintOptions->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtGraphObjPaintOptionsProperties::~CWdgtGraphObjPaintOptionsProperties()
@@ -206,22 +189,6 @@ CWdgtGraphObjPaintOptionsProperties::~CWdgtGraphObjPaintOptionsProperties()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
-    m_pWdgtHeadline = nullptr;
-    m_pLytWdgtHeadline = nullptr;
-    //m_pxmBtnDown;
-    //m_pxmBtnUp;
-    m_pBtnCollapse = nullptr;
-    m_pLblHeadlineIcon = nullptr;
-    m_pLblHeadline = nullptr;
-    m_pSepHeadline = nullptr;
-    m_pWdgtPaintOptions = nullptr;
-    m_pLytWdgtPaintOptions = nullptr;
-    m_pLytLineEditButtons = nullptr;
-    m_pBtnResizeRowsAndColumnsToContents = nullptr;
-    m_pLytListView = nullptr;
-    m_pTableView = nullptr;
-    m_pModel = nullptr;
 }
 
 /*==============================================================================
@@ -262,25 +229,29 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjPaintOptionsProperties::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtGraphObjPaintOptionsProperties::setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (m_pTreeEntry != i_pTreeEntry) {
         // Fill the content of the edit controls.
         {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
 
-            CWdgtGraphObjPropertiesAbstract::setGraphObj(i_strKeyInTree);
-            m_pModel->setGraphObj(i_strKeyInTree);
+            CWdgtGraphObjPropertiesAbstract::setTreeEntry(i_pTreeEntry);
+            CGraphObj* pGraphObj = nullptr;
+            if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+                pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            }
+            m_pModel->setGraphObj(pGraphObj);
             m_pTableView->resizeColumnsToContents();
             m_pTableView->resizeRowsToContents();
         }

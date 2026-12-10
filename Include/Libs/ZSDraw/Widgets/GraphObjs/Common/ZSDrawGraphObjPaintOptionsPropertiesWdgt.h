@@ -29,16 +29,12 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace System
-{
-namespace GUI
+namespace ZS::System::GUI
 {
 class CTableView;
 }
-}
-namespace Draw
+
+namespace ZS::Draw
 {
 class CModelGraphObjPaintOptions;
 
@@ -57,13 +53,12 @@ public: // ctors and dtor
         CDrawingScene* i_pDrawingScene,
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjPaintOptionsProperties();
 public: // instance methods
     void expand(bool i_bExpand);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
-    void setGraphObj(const QString& i_strKeyInTree) override;
+    void setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry) override;
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     bool hasErrors() const override;
     bool hasChanges() const override;
@@ -94,8 +89,6 @@ private: // instance members
 
 }; // class CWdgtGraphObjPaintOptionsProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjPaintOptionsPropertiesWdgt_h

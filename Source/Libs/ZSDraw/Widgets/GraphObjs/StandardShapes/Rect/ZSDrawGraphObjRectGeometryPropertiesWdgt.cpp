@@ -40,20 +40,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcServer.h"
 
 #include <QtGui/qevent.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qheaderview.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtableview.h>
-#else
 #include <QtWidgets/qheaderview.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtableview.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -77,32 +68,13 @@ public: // ctors and dtor
 CWdgtGraphObjRectGeometryProperties::CWdgtGraphObjRectGeometryProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, "StandardShapes::Rect", ClassName(),
-        i_strObjName, i_pWdgtParent),
-    // Headline with collapse button.
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
+        i_pDrawingScene, i_strNameSpace, "StandardShapes::Rect",
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
-    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    // Table View Widget
-    m_pWdgtGeometry(nullptr),
-    m_pLytWdgtGeometry(nullptr),
-    m_pLytLineTableViewButtons(nullptr),
-    m_pBtnResizeRowsAndColumnsToContents(nullptr),
-    m_pLytGeometryTableView(nullptr),
-    m_pTableViewGeometry(nullptr),
-    m_pEdtPhysValDelegateXVal(nullptr),
-    m_pEdtPhysValDelegateYVal(nullptr),
-    m_pModelGeometry(nullptr)
+    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -111,7 +83,7 @@ CWdgtGraphObjRectGeometryProperties::CWdgtGraphObjRectGeometryProperties(
         /* strAddInfo   */ "" );
 
     // We need to fill the edit controls if the graphical object emits the geometryOnSceneChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnGeometryChanged = true;
 
     // <Widget> Headline
@@ -238,8 +210,7 @@ CWdgtGraphObjRectGeometryProperties::CWdgtGraphObjRectGeometryProperties(
     if (!s_bWdgtGeometryVisible) {
         m_pWdgtGeometry->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtGraphObjRectGeometryProperties::~CWdgtGraphObjRectGeometryProperties()
@@ -250,26 +221,6 @@ CWdgtGraphObjRectGeometryProperties::~CWdgtGraphObjRectGeometryProperties()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
-    // Headline with collapse button.
-    m_pWdgtHeadline = nullptr;
-    m_pLytWdgtHeadline = nullptr;
-    //m_pxmBtnDown;
-    //m_pxmBtnUp;
-    m_pBtnCollapse = nullptr;
-    m_pLblHeadlineIcon = nullptr;
-    m_pLblHeadline = nullptr;
-    m_pSepHeadline = nullptr;
-    // Table View Widget.
-    m_pWdgtGeometry = nullptr;
-    m_pLytWdgtGeometry = nullptr;
-    m_pLytLineTableViewButtons = nullptr;
-    m_pBtnResizeRowsAndColumnsToContents = nullptr;
-    m_pLytGeometryTableView = nullptr;
-    m_pTableViewGeometry = nullptr;
-    m_pEdtPhysValDelegateXVal = nullptr;
-    m_pEdtPhysValDelegateYVal = nullptr;
-    m_pModelGeometry = nullptr;
 }
 
 /*==============================================================================
@@ -310,23 +261,27 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjRectGeometryProperties::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtGraphObjRectGeometryProperties::setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
-        CWdgtGraphObjPropertiesAbstract::setGraphObj(i_strKeyInTree);
+    if (m_pTreeEntry != i_pTreeEntry) {
+        CWdgtGraphObjPropertiesAbstract::setTreeEntry(i_pTreeEntry);
         if (m_pModelGeometry != nullptr) {
-            m_pModelGeometry->setGraphObj(i_strKeyInTree);
+            CGraphObj* pGraphObj = nullptr;
+            if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+                pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            }
+            m_pModelGeometry->setGraphObj(pGraphObj);
             m_pTableViewGeometry->resizeColumnsToContents();
             m_pTableViewGeometry->resizeRowsToContents();
         }

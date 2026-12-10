@@ -16,14 +16,11 @@ Content: This file is part of the ZSQtLib.
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPaintOptionsModel.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
-//#include "ZSSysGUI/ZSSysComboBoxItemDelegate.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysRefCountGuard.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
-
-//#include <QtCore/qset.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -185,12 +182,12 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModelGraphObjPaintOptions::setGraphObj(const QString& i_strKeyInTree)
+void CModelGraphObjPaintOptions::setGraphObj(CGraphObj* i_pGraphObj)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -198,7 +195,7 @@ void CModelGraphObjPaintOptions::setGraphObj(const QString& i_strKeyInTree)
         /* strMethod          */ "setGraphObj",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (m_pGraphObj != i_pGraphObj) {
         if (m_pGraphObj != nullptr) {
             QObject::disconnect(
                 m_pGraphObj, &CGraphObj::optionPaintBoundingRectChanged,
@@ -211,14 +208,7 @@ void CModelGraphObjPaintOptions::setGraphObj(const QString& i_strKeyInTree)
                 this, &CModelGraphObjPaintOptions::onGraphObjAboutToBeDestroyed);
         }
 
-        m_strKeyInTree = i_strKeyInTree;
-
-        if (m_strKeyInTree.isEmpty()) {
-            m_pGraphObj = nullptr;
-        }
-        else {
-            m_pGraphObj = m_pDrawingScene->getGraphObj(i_strKeyInTree);
-        }
+        m_pGraphObj = i_pGraphObj;
 
         if (m_pGraphObj != nullptr) {
             QObject::connect(

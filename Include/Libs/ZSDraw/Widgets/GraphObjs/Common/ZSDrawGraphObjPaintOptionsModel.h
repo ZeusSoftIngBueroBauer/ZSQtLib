@@ -27,19 +27,16 @@ may result in using the software modules.
 #ifndef ZSDraw_GraphObjPaintOptionsModel_h
 #define ZSDraw_GraphObjPaintOptionsModel_h
 
-#include <QtCore/qabstractitemmodel.h>
-
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSSys/ZSSysErrResult.h"
+#include <QtCore/qabstractitemmodel.h>
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObj;
@@ -74,13 +71,13 @@ public: // ctors and dtor
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
         const QString& i_strObjName,
-        QObject* i_pObjParent = nullptr);
+        QObject*       i_pObjParent = nullptr);
     virtual ~CModelGraphObjPaintOptions();
 signals:
     /*! This signal is emitted if the indicated content has been changed. */
     void contentChanged();
 public: // instance methods
-    void setGraphObj(const QString& i_strKeyInTree);
+    void setGraphObj(CGraphObj* i_pGraphObj);
 public: // instance methods
     bool hasErrors() const;
     bool hasChanges() const;
@@ -134,8 +131,7 @@ protected: // instance members
     CDrawingScene* m_pDrawingScene = nullptr;
     /*!< Unique key of the graphical object to be edited. */
     QString m_strKeyInTree;
-    /*!< If the unique key is set the drawing scene is queried to get the pointer to
-         the graphical object which should be edited. */
+    /*!< Graphical object to be edited. */
     CGraphObj* m_pGraphObj = nullptr;
     /*!< Cached draw settings of the labels of the graphical object.
          The labels are sorted. First the predefined labels are inserted.
@@ -158,8 +154,6 @@ protected: // instance members
 
 }; // class CModelGraphObjPaintOptions
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjPaintOptionsModel_h

@@ -95,7 +95,7 @@ CWdgtDrawingViewProperties::CWdgtDrawingViewProperties(
     CWdgtGraphObjPropertiesAbstract(
         i_pDrawingView->drawingScene(),
         NameSpace() + "::Widgets", "Drawing",
-        ClassName(), i_strObjName, i_pWdgtParent),
+        ClassName(), i_strObjName),
     m_pDrawingView(i_pDrawingView),
     // Caching values
     m_drawingSize(),
@@ -192,7 +192,7 @@ CWdgtDrawingViewProperties::CWdgtDrawingViewProperties(
         /* strAddInfo   */ strMthInArgs );
 
     // We need to fill the edit controls if the graphical object emits the geometryOnSceneChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnGeometryChanged = true;
 
     QObject::connect(

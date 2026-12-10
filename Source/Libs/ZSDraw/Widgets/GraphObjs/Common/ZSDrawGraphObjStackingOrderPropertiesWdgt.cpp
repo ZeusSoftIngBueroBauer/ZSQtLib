@@ -89,13 +89,11 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, i_strGraphObjType,
-        ClassName(), i_strObjName, i_pWdgtParent),
+        i_pDrawingScene, i_strNameSpace, i_strGraphObjType,
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
     m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
@@ -111,7 +109,7 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
         /* strAddInfo   */ strMthInArgs);
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnDrawSettingsChanged = true;
 
     // <Widget> Headline
@@ -374,33 +372,38 @@ bool CWdgtGraphObjStackingOrderProperties::hasChanges() const
 
     bool bHasChanges = false;
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
     double iIndexInParentBranch = m_idxInParentBranch;
-    if (m_pGraphObj != nullptr) {
-        iIndexInParentBranch = m_pGraphObj->indexInParentBranch();
+    if (pGraphObj != nullptr) {
+        iIndexInParentBranch = pGraphObj->indexInParentBranch();
     }
     if (m_idxInParentBranch != iIndexInParentBranch) {
         bHasChanges = true;
     }
 
     double fStackingOrderZValue = m_fStackingOrderZValue;
-    if (m_pGraphObj != nullptr) {
-        fStackingOrderZValue = m_pGraphObj->getStackingOrderZValue();
+    if (pGraphObj != nullptr) {
+        fStackingOrderZValue = pGraphObj->getStackingOrderZValue();
     }
     if (m_fStackingOrderZValue != fStackingOrderZValue) {
         bHasChanges = true;
     }
 
     QString strPredecessor = m_strGraphObjPredecessor;
-    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderPredecessor() != nullptr)) {
-        strPredecessor = m_pGraphObj->getStackingOrderPredecessor()->path();
+    if ((pGraphObj != nullptr) && (pGraphObj->getStackingOrderPredecessor() != nullptr)) {
+        strPredecessor = pGraphObj->getStackingOrderPredecessor()->path();
     }
     if (m_strGraphObjPredecessor != strPredecessor) {
         bHasChanges = true;
     }
 
     QString strSuccessor = m_strGraphObjSuccessor;
-    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderSuccessor() != nullptr)) {
-        strSuccessor = m_pGraphObj->getStackingOrderSuccessor()->path();
+    if ((pGraphObj != nullptr) && (pGraphObj->getStackingOrderSuccessor() != nullptr)) {
+        strSuccessor = pGraphObj->getStackingOrderSuccessor()->path();
     }
     if (m_strGraphObjSuccessor != strSuccessor) {
         bHasChanges = true;
@@ -444,8 +447,12 @@ void CWdgtGraphObjStackingOrderProperties::applySettings(bool i_bImmediatelyAppl
     }
 
     if (!hasErrors() && hasChanges()) {
-        if (m_pGraphObj != nullptr) {
-            //m_pGraphObj->setStackingOrderZValue(m_fStackingOrderZValue);
+        CGraphObj* pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+        }
+        if (pGraphObj != nullptr) {
+            //pGraphObj->setStackingOrderZValue(m_fStackingOrderZValue);
         }
     }
 
@@ -471,27 +478,32 @@ void CWdgtGraphObjStackingOrderProperties::fillEditControls()
         traceValues(mthTracer, EMethodDir::Enter);
     }
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
     m_idxInParentBranch = -1;
-    if (m_pGraphObj != nullptr) {
-        m_idxInParentBranch = m_pGraphObj->indexInParentBranch();
+    if (pGraphObj != nullptr) {
+        m_idxInParentBranch = pGraphObj->indexInParentBranch();
     }
     updateEditIndexInParentBranch(m_idxInParentBranch);
 
     m_fStackingOrderZValue = 0.0;
-    if (m_pGraphObj != nullptr) {
-        m_fStackingOrderZValue = m_pGraphObj->getStackingOrderZValue();
+    if (pGraphObj != nullptr) {
+        m_fStackingOrderZValue = pGraphObj->getStackingOrderZValue();
     }
     updateEditStackingOrderZValue(m_fStackingOrderZValue);
 
     m_strGraphObjPredecessor = "";
-    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderPredecessor() != nullptr)) {
-        m_strGraphObjPredecessor = m_pGraphObj->getStackingOrderPredecessor()->path();
+    if ((pGraphObj != nullptr) && (pGraphObj->getStackingOrderPredecessor() != nullptr)) {
+        m_strGraphObjPredecessor = pGraphObj->getStackingOrderPredecessor()->path();
     }
     updateEditStackingOrderPredecessor(m_strGraphObjPredecessor);
 
     m_strGraphObjSuccessor = "";
-    if ((m_pGraphObj != nullptr) && (m_pGraphObj->getStackingOrderSuccessor() != nullptr)) {
-        m_strGraphObjSuccessor = m_pGraphObj->getStackingOrderSuccessor()->path();
+    if ((pGraphObj != nullptr) && (pGraphObj->getStackingOrderSuccessor() != nullptr)) {
+        m_strGraphObjSuccessor = pGraphObj->getStackingOrderSuccessor()->path();
     }
     updateEditStackingOrderSuccessor(m_strGraphObjSuccessor);
 
@@ -577,11 +589,16 @@ void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivate
     bool bMoveOneStepUp = (i_idx == 0);
     m_pCmbStackingOrderMoveToFront->setCurrentIndex(0);
 
-    if ((m_pGraphObj != nullptr) && (m_pGraphObj->parentBranch() != nullptr)) {
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
+    if ((pGraphObj != nullptr) && (pGraphObj->parentBranch() != nullptr)) {
         if (bMoveOneStepUp && (m_idxInParentBranch > 0)) {
             int idxPredecessor = m_idxInParentBranch - 1;
             m_pDrawingScene->getGraphObjsIdxTree()->move(
-                m_pGraphObj, m_pGraphObj->parentBranch(), idxPredecessor);
+                pGraphObj, pGraphObj->parentBranch(), idxPredecessor);
         }
     }
 }
@@ -608,11 +625,17 @@ void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToBackActivated
     bool bMoveOneStepDown = (i_idx == 0);
     m_pCmbStackingOrderMoveToBack->setCurrentIndex(0);
 
-    if ((m_pGraphObj != nullptr) && (m_pGraphObj->parentBranch() != nullptr)) {
-        if (bMoveOneStepDown && (m_idxInParentBranch < (m_pGraphObj->parentBranch()->count() - 1))) {
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
+    if ((pGraphObj != nullptr) && (pGraphObj->parentBranch() != nullptr)) {
+        if (bMoveOneStepDown && (m_idxInParentBranch < (pGraphObj->parentBranch()->count() - 1))) {
             int idxSuccessor = m_idxInParentBranch + 1;
             m_pDrawingScene->getGraphObjsIdxTree()->move(
-                m_pGraphObj, m_pGraphObj->parentBranch(), idxSuccessor);
+                pGraphObj, pGraphObj->parentBranch(), idxSuccessor);
+            //QTimer::singleShot(0, this, SLOT(selectModelIndex(m_modelIdx)));
         }
     }
 }
@@ -712,16 +735,20 @@ void CWdgtGraphObjStackingOrderProperties::traceValues(
         if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
         else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
         else strRuntimeInfo = "   ";
-        if (m_pGraphObj == nullptr) {
+        CGraphObj* pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+        }
+        if (pGraphObj == nullptr) {
             strRuntimeInfo += "GraphObj {null}";
         }
         else {
-            QString strPredecessor = m_pGraphObj->getStackingOrderPredecessor() == nullptr ?
-                "null" : m_pGraphObj->getStackingOrderPredecessor()->path();
-            QString strSucccessor = m_pGraphObj->getStackingOrderSuccessor() == nullptr ?
-                "null" : m_pGraphObj->getStackingOrderSuccessor()->path();
-            strRuntimeInfo += "GraphObj {IndexInParentBranch: " + QString::number(m_pGraphObj->indexInParentBranch()) + 
-                ", ZValue: " + QString::number(m_pGraphObj->getStackingOrderZValue()) +
+            QString strPredecessor = pGraphObj->getStackingOrderPredecessor() == nullptr ?
+                "null" : pGraphObj->getStackingOrderPredecessor()->path();
+            QString strSucccessor = pGraphObj->getStackingOrderSuccessor() == nullptr ?
+                "null" : pGraphObj->getStackingOrderSuccessor()->path();
+            strRuntimeInfo += "GraphObj {IndexInParentBranch: " + QString::number(pGraphObj->indexInParentBranch()) + 
+                ", ZValue: " + QString::number(pGraphObj->getStackingOrderZValue()) +
                 ", Predecessor: " + strPredecessor +
                 ", Sucessor: " + strSucccessor + "}";
         }

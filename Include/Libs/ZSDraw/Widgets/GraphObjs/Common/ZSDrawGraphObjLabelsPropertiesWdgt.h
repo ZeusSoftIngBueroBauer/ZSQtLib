@@ -29,16 +29,12 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace System
-{
-namespace GUI
+namespace ZS::System::GUI
 {
 class CTableView;
 }
-}
-namespace Draw
+
+namespace ZS::Draw
 {
 class CModelGraphObjLabels;
 
@@ -57,13 +53,12 @@ public: // ctors and dtor
         CDrawingScene* i_pDrawingScene,
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjLabelsProperties();
 public: // instance methods
     void expand(bool i_bExpand);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
-    void setGraphObj(const QString& i_strKeyInTree) override;
+    void setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry) override;
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     bool hasErrors() const override;
     bool hasChanges() const override;
@@ -78,28 +73,26 @@ protected slots:
     void onModelLabelsContentChanged();
 private: // instance members
     /*!< Edit controls. */
-    QWidget* m_pWdgtHeadline;
-    QHBoxLayout* m_pLytWdgtHeadline;
+    QWidget* m_pWdgtHeadline = nullptr;
+    QHBoxLayout* m_pLytWdgtHeadline = nullptr;
     QPixmap m_pxmBtnDown;
     QPixmap m_pxmBtnUp;
-    QPushButton* m_pBtnCollapse;
-    QLabel* m_pLblHeadlineIcon;
-    QLabel* m_pLblHeadline;
-    ZS::System::GUI::CSepLine* m_pSepHeadline;
-    QWidget* m_pWdgtLabels;
-    QVBoxLayout* m_pLytWdgtLabels;
-    QHBoxLayout* m_pLytLineEditButtons;
-    QPushButton* m_pBtnResizeRowsAndColumnsToContents;
-    QPushButton* m_pBtnAddLabel;
-    QPushButton* m_pBtnRemoveLabels;
-    QVBoxLayout* m_pLytListView;
-    ZS::System::GUI::CTableView* m_pTableView;
-    CModelGraphObjLabels* m_pModel;
+    QPushButton* m_pBtnCollapse = nullptr;
+    QLabel* m_pLblHeadlineIcon = nullptr;
+    QLabel* m_pLblHeadline = nullptr;
+    ZS::System::GUI::CSepLine* m_pSepHeadline = nullptr;
+    QWidget* m_pWdgtLabels = nullptr;
+    QVBoxLayout* m_pLytWdgtLabels = nullptr;
+    QHBoxLayout* m_pLytLineEditButtons = nullptr;
+    QPushButton* m_pBtnResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnAddLabel = nullptr;
+    QPushButton* m_pBtnRemoveLabels = nullptr;
+    QVBoxLayout* m_pLytListView = nullptr;
+    ZS::System::GUI::CTableView* m_pTableView = nullptr;
+    CModelGraphObjLabels* m_pModel = nullptr;
 
 }; // class CWdgtGraphObjLabelsProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjLabelsPropertiesWdgt_h

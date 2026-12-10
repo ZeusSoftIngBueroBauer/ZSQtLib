@@ -91,13 +91,8 @@ CModelGraphObjLabels::SLabelSettings CModelGraphObjLabels::SLabelSettings::fromG
 }
 
 //------------------------------------------------------------------------------
-CModelGraphObjLabels::SLabelSettings::SLabelSettings() :
+CModelGraphObjLabels::SLabelSettings::SLabelSettings() = default;
 //------------------------------------------------------------------------------
-    m_strNameOrig(), m_strNameCurr(), m_iRowIdx(-1), m_bIsPredefinedLabelName(false),
-    m_strText(), m_selPt(), m_bVisible(false), m_bAnchorLineVisible(false),
-    m_bSelected(false), m_errResultInfo()
-{
-}
 
 //------------------------------------------------------------------------------
 CModelGraphObjLabels::SLabelSettings::SLabelSettings(
@@ -105,9 +100,16 @@ CModelGraphObjLabels::SLabelSettings::SLabelSettings(
     const QString& i_strText, const SGraphObjSelectionPoint& i_selPt,
     bool i_bVisible, bool i_bAnchorLineVisible) :
 //------------------------------------------------------------------------------
-    m_strNameOrig(), m_strNameCurr(i_strName), m_iRowIdx(i_iRowIdx), m_bIsPredefinedLabelName(i_bIsPredefinedLabelName),
-    m_strText(i_strText), m_selPt(i_selPt), m_bVisible(i_bVisible), m_bAnchorLineVisible(i_bAnchorLineVisible),
-    m_bSelected(false), m_errResultInfo()
+    m_strNameOrig(),
+    m_strNameCurr(i_strName),
+    m_iRowIdx(i_iRowIdx),
+    m_bIsPredefinedLabelName(i_bIsPredefinedLabelName),
+    m_strText(i_strText),
+    m_selPt(i_selPt),
+    m_bVisible(i_bVisible),
+    m_bAnchorLineVisible(i_bAnchorLineVisible),
+    m_bSelected(false),
+    m_errResultInfo()
 {
 }
 
@@ -166,17 +168,10 @@ CModelGraphObjLabels::CModelGraphObjLabels(
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
     const QString& i_strObjName,
-    QObject*       i_pObjParent ) :
+    QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
     QAbstractTableModel(i_pObjParent),
-    m_pDrawingScene(i_pDrawingScene),
-    m_strKeyInTree(),
-    m_pGraphObj(nullptr),
-    m_arLabelSettings(),
-    m_bContentChanged(false),
-    m_iContentChangedSignalBlockedCounter(0),
-    m_pTrcAdminObj(nullptr),
-    m_pTrcAdminObjNoisyMethods(nullptr)
+    m_pDrawingScene(i_pDrawingScene)
 {
     setObjectName(i_strObjName);
 
@@ -193,8 +188,7 @@ CModelGraphObjLabels::CModelGraphObjLabels(
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CModelGraphObjLabels::~CModelGraphObjLabels()
@@ -213,29 +207,19 @@ CModelGraphObjLabels::~CModelGraphObjLabels()
     if( m_pTrcAdminObjNoisyMethods != nullptr ) {
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObjNoisyMethods);
     }
-
-    m_pDrawingScene = nullptr;
-    //m_strKeyInTree;
-    m_pGraphObj = nullptr;
-    //m_arLabelSettings;
-    m_bContentChanged = false;
-    m_iContentChangedSignalBlockedCounter = 0;
-    m_pTrcAdminObj = nullptr;
-    m_pTrcAdminObjNoisyMethods = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModelGraphObjLabels::setGraphObj(const QString& i_strKeyInTree)
+void CModelGraphObjLabels::setGraphObj(CGraphObj* i_pGraphObj)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -243,7 +227,7 @@ void CModelGraphObjLabels::setGraphObj(const QString& i_strKeyInTree)
         /* strMethod          */ "setGraphObj",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (m_pGraphObj != i_pGraphObj) {
         if (m_pGraphObj != nullptr) {
             QObject::disconnect(
                 m_pGraphObj, &CGraphObj::textLabelAdded,
@@ -262,14 +246,7 @@ void CModelGraphObjLabels::setGraphObj(const QString& i_strKeyInTree)
                 this, &CModelGraphObjLabels::onGraphObjAboutToBeDestroyed);
         }
 
-        m_strKeyInTree = i_strKeyInTree;
-
-        if (m_strKeyInTree.isEmpty()) {
-            m_pGraphObj = nullptr;
-        }
-        else {
-            m_pGraphObj = m_pDrawingScene->getGraphObj(i_strKeyInTree);
-        }
+        m_pGraphObj = i_pGraphObj;
 
         if (m_pGraphObj != nullptr) {
             QObject::connect(

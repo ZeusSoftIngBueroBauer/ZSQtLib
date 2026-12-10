@@ -115,12 +115,8 @@ CModelGraphObjTextGeometry::SLabelSettings CModelGraphObjTextGeometry::SLabelSet
 }
 
 //------------------------------------------------------------------------------
-CModelGraphObjTextGeometry::SLabelSettings::SLabelSettings() :
+CModelGraphObjTextGeometry::SLabelSettings::SLabelSettings() = default;
 //------------------------------------------------------------------------------
-    m_strValueName(), m_iRowIdx(-1),
-    m_bVisible(false), m_bLineVisible(false)
-{
-}
 
 //------------------------------------------------------------------------------
 CModelGraphObjTextGeometry::SLabelSettings::SLabelSettings(
@@ -199,19 +195,11 @@ CModelGraphObjTextGeometry::CModelGraphObjTextGeometry(
     QAbstractTableModel(i_pObjParent),
     m_pDrawingScene(i_pDrawingScene),
     m_eDimensionUnit(i_eDimensionUnit),
-    m_font(),
     m_fontMetrics(m_font),
-    m_strKeyInTree(),
     m_pGraphObjText(nullptr),
     m_drawingSize(i_pDrawingScene->drawingSize()),
     m_physValRect(*i_pDrawingScene),
-    m_arLabelSettings(),
-    m_strXYValSizeHint("1024 px +-"),
-    m_sizeXYValSizeHint(),
-    m_bContentChanged(false),
-    m_iContentChangedSignalBlockedCounter(0),
-    m_pTrcAdminObj(nullptr),
-    m_pTrcAdminObjNoisyMethods(nullptr)
+    m_strXYValSizeHint("1024 px +-")
 {
     setObjectName(i_strObjName + QString(m_eDimensionUnit.isValid() ? m_eDimensionUnit.toString() : ""));
 
@@ -232,8 +220,7 @@ CModelGraphObjTextGeometry::CModelGraphObjTextGeometry(
     QObject::connect(
         m_pDrawingScene, &CDrawingScene::drawingSizeChanged,
         this, &CModelGraphObjTextGeometry::onDrawingSceneDrawingSizeChanged);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CModelGraphObjTextGeometry::~CModelGraphObjTextGeometry()
@@ -252,24 +239,7 @@ CModelGraphObjTextGeometry::~CModelGraphObjTextGeometry()
     if( m_pTrcAdminObjNoisyMethods != nullptr ) {
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObjNoisyMethods);
     }
-
-    m_pDrawingScene = nullptr;
-    m_eDimensionUnit = static_cast<EScaleDimensionUnit>(0);
-    //m_font;
-    //m_fontMetrics;
-    //m_strKeyInTree;
-    m_pGraphObjText = nullptr;
-    //m_drawingSize;
-    //m_physValRect;
-    //m_arLabelSettings;
-    //m_strXYValSizeHint;
-    //m_sizeXYValSizeHint;
-    m_bContentChanged = false;
-    m_iContentChangedSignalBlockedCounter = 0;
-    m_pTrcAdminObj = nullptr;
-    m_pTrcAdminObjNoisyMethods = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -318,12 +288,12 @@ public: // instance methods
     @param i_strKeyInTree [in]
         Unique key of the graphical object.
 */
-void CModelGraphObjTextGeometry::setGraphObj(const QString& i_strKeyInTree)
+void CModelGraphObjTextGeometry::setGraphObj(CGraphObj* i_pGraphObj)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -331,7 +301,7 @@ void CModelGraphObjTextGeometry::setGraphObj(const QString& i_strKeyInTree)
         /* strMethod          */ "setGraphObj",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (m_pGraphObjText != i_pGraphObj) {
         if (m_pGraphObjText != nullptr) {
             QObject::disconnect(
                 m_pGraphObjText, &CGraphObj::geometryOnSceneChanged,
@@ -347,14 +317,7 @@ void CModelGraphObjTextGeometry::setGraphObj(const QString& i_strKeyInTree)
                 this, &CModelGraphObjTextGeometry::onGraphObjAboutToBeDestroyed);
         }
 
-        m_strKeyInTree = i_strKeyInTree;
-
-        if (m_strKeyInTree.isEmpty()) {
-            m_pGraphObjText = nullptr;
-        }
-        else {
-            m_pGraphObjText = dynamic_cast<CGraphObjText*>(m_pDrawingScene->getGraphObj(i_strKeyInTree));
-        }
+        m_pGraphObjText = dynamic_cast<CGraphObjText*>(i_pGraphObj);
 
         if (m_pGraphObjText != nullptr) {
             QObject::connect(

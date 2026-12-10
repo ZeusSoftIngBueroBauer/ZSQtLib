@@ -908,13 +908,17 @@ void CGraphObj::setIndexInParentBranch(int i_idx)
                 pGraphObjSuccessor =
                     dynamic_cast<CGraphObj*>(parentBranch()->at(idxSuccessor));
             }
-            setStackingOrderPredecessor(pGraphObjPredecessor);
-            setStackingOrderSuccessor(pGraphObjSuccessor);
-            if (pGraphObjPredecessor != nullptr) {
-                pGraphObjPredecessor->setStackingOrderSuccessor(this);
+            if (m_pGraphObjStackingOrderPredecessor != pGraphObjPredecessor) {
+                setStackingOrderPredecessor(pGraphObjPredecessor);
+                if (pGraphObjPredecessor != nullptr) {
+                    pGraphObjPredecessor->setStackingOrderSuccessor(this);
+                }
             }
-            if (pGraphObjSuccessor != nullptr) {
-                pGraphObjSuccessor->setStackingOrderPredecessor(this);
+            if (m_pGraphObjStackingOrderSuccessor != pGraphObjSuccessor) {
+                setStackingOrderSuccessor(pGraphObjSuccessor);
+                if (pGraphObjSuccessor != nullptr) {
+                    pGraphObjSuccessor->setStackingOrderPredecessor(this);
+                }
             }
         }
     }
@@ -938,16 +942,15 @@ void CGraphObj::setStackingOrderPredecessor(CGraphObj* i_pGraphObj)
         traceStackingOrder(mthTracer, EMethodDir::Enter);
     }
 
-    QGraphicsItem* pGraphicsItemPredecessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
-    QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
-    if (pGraphicsItemThis == nullptr) {
-        throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
-    }
-    if (pGraphicsItemPredecessor != nullptr) {
-        pGraphicsItemPredecessor->stackBefore(pGraphicsItemThis);
-    }
-
     if (m_pGraphObjStackingOrderPredecessor != i_pGraphObj) {
+        QGraphicsItem* pGraphicsItemPredecessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
+        QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
+        if (pGraphicsItemThis == nullptr) {
+            throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
+        }
+        if (pGraphicsItemPredecessor != nullptr) {
+            pGraphicsItemPredecessor->stackBefore(pGraphicsItemThis);
+        }
         m_pGraphObjStackingOrderPredecessor = i_pGraphObj;
         emit_stackingOrderChanged(m_pGraphObjStackingOrderPredecessor, m_pGraphObjStackingOrderSuccessor);
     }
@@ -974,16 +977,15 @@ void CGraphObj::setStackingOrderSuccessor(CGraphObj* i_pGraphObj)
         traceStackingOrder(mthTracer, EMethodDir::Enter);
     }
 
-    QGraphicsItem* pGraphicsItemSuccessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
-    QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
-    if (pGraphicsItemThis == nullptr) {
-        throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
-    }
-    if (pGraphicsItemSuccessor != nullptr) {
-        pGraphicsItemThis->stackBefore(pGraphicsItemSuccessor);
-    }
-
     if (m_pGraphObjStackingOrderSuccessor != i_pGraphObj) {
+        QGraphicsItem* pGraphicsItemSuccessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
+        QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
+        if (pGraphicsItemThis == nullptr) {
+            throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
+        }
+        if (pGraphicsItemSuccessor != nullptr) {
+            pGraphicsItemThis->stackBefore(pGraphicsItemSuccessor);
+        }
         m_pGraphObjStackingOrderSuccessor = i_pGraphObj;
         emit_stackingOrderChanged(m_pGraphObjStackingOrderPredecessor, m_pGraphObjStackingOrderSuccessor);
     }

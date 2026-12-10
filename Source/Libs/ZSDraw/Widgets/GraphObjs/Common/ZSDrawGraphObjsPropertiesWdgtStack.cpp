@@ -74,11 +74,9 @@ public: // ctors and dtor
         Window flags passed to the base class QWidget.
 */
 CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
-    CDrawingView* i_pDrawingView,
-    QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    CDrawingView* i_pDrawingView) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
+    QWidget(),
     m_pDrawingView(i_pDrawingView),
     m_pIdxTree(i_pDrawingView->drawingScene()->getGraphObjsIdxTree())
 {
@@ -148,7 +146,7 @@ public: // instance methods
             editing the previous object's unsaved changes (in which case the
             key remains unchanged).
 */
-bool CWdgtStackGraphObjsProperties::setGraphObj(const QString& i_strKeyInTree)
+bool CWdgtStackGraphObjsProperties::setTreeEntry(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -158,30 +156,29 @@ bool CWdgtStackGraphObjsProperties::setGraphObj(const QString& i_strKeyInTree)
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    bool bObjectChanged = true;
+    bool bTreeEntrySwitched = true;
+    ZS::System::CIdxTreeEntry* pTreeEntryPrev = m_pTreeEntry;
+    ZS::System::CIdxTreeEntry* pTreeEntryNew = m_pIdxTree->findEntry(i_strKeyInTree);
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (pTreeEntryPrev != pTreeEntryNew) {
         QString strGraphObjTypePrev; // as string to also support "DrawingView" which isn't a GraphObjType
         CWdgtGraphObjPropertiesAbstract* pWdgtPropertiesPrev =
             dynamic_cast<CWdgtGraphObjPropertiesAbstract*>(m_pScrollArea->widget());
         if (pWdgtPropertiesPrev != nullptr) {
-            CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
-            if (pTreeEntry != nullptr && !pTreeEntry->isAboutToBeDestroyed()) {
+            if (pTreeEntryPrev != nullptr && !pTreeEntryPrev->isAboutToBeDestroyed()) {
                 if (pWdgtPropertiesPrev->hasChanges()) {
                     QString strGraphObjName;
-                    if (pTreeEntry != nullptr) {
-                        if (pTreeEntry->isRoot()) {
-                            strGraphObjTypePrev = "DrawingView";
-                        }
-                        else {
-                            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
-                            if (pGraphObj != nullptr) {
-                                strGraphObjTypePrev = pGraphObj->typeAsString();
-                                strGraphObjName = pGraphObj->name();
-                            }
+                    if (pTreeEntryPrev->isRoot()) {
+                        strGraphObjTypePrev = "DrawingView";
+                    }
+                    else {
+                        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntryPrev);
+                        if (pGraphObj != nullptr) {
+                            strGraphObjTypePrev = pGraphObj->typeAsString();
+                            strGraphObjName = pGraphObj->name();
                         }
                     }
                     int iRes = QMessageBox::Apply;
@@ -206,45 +203,51 @@ bool CWdgtStackGraphObjsProperties::setGraphObj(const QString& i_strKeyInTree)
                         pWdgtPropertiesPrev->rejectChanges();
                     }
                     else if (iRes == QMessageBox::Retry) {
-                        bObjectChanged = false;
+                        bTreeEntrySwitched = false;
                     }
                 }
             }
         }
-        if (bObjectChanged) {
+        if (bTreeEntrySwitched) {
             QString strGraphObjTypeCurr;
             m_strKeyInTree = i_strKeyInTree;
+            m_pTreeEntry = pTreeEntryNew;
             if (m_pIdxTree != nullptr) {
                 QString strEntryPath;
-                CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(i_strKeyInTree);
-                if (pTreeEntry != nullptr) {
-                    strEntryPath = pTreeEntry->path();
-                    if (pTreeEntry->isRoot()) {
+                if (m_pTreeEntry != nullptr) {
+                    strEntryPath = m_pTreeEntry->path();
+                    if (m_pTreeEntry->isRoot()) {
                         strGraphObjTypeCurr = "DrawingView";
                     }
                     else {
-                        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
+                        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
                         if (pGraphObj != nullptr) {
                             strGraphObjTypeCurr = pGraphObj->typeAsString();
                         }
                     }
                 }
                 if (strGraphObjTypeCurr != strGraphObjTypePrev) {
-                    delete m_pScrollArea->takeWidget();
+                    // As changing the selected object may has been triggered by the currently
+                    // visible properties widget itself (e.g. on moving the graphical object
+                    // in the tree to change the stacking order) the current widget is deleted
+                    // later so that the objects (e.g. the combo box to trigger the change
+                    // of the stacking order) is not accessed after they have been deleted.
+                    QWidget* pWdgtProperties = m_pScrollArea->takeWidget();
+                    pWdgtProperties->deleteLater();
                     m_pScrollArea->setWidget(createGraphObjPropertiesWidget(strGraphObjTypeCurr));
                 }
                 CWdgtGraphObjPropertiesAbstract* pWdgtPropertiesCurr =
                     dynamic_cast<CWdgtGraphObjPropertiesAbstract*>(m_pScrollArea->widget());
                 if (pWdgtPropertiesCurr != nullptr) {
-                    pWdgtPropertiesCurr->setGraphObj(m_strKeyInTree);
+                    pWdgtPropertiesCurr->setTreeEntry(m_pTreeEntry);
                 }
             }
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bObjectChanged);
+        mthTracer.setMethodReturn(bTreeEntrySwitched);
     }
-    return bObjectChanged;
+    return bTreeEntrySwitched;
 }
 
 /*==============================================================================

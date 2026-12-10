@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 //******************************************************************************
 /*! @brief Widget used to view and modify the fill style draw settings (fill
@@ -56,8 +54,7 @@ public: // ctors and dtor
         CDrawingScene* i_pDrawingScene,
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjFillStyleProperties();
 public: // instance methods
     void expand(bool i_bExpand);
@@ -119,8 +116,6 @@ private: // instance members
 
 }; // class CWdgtGraphObjFillStyleProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjFillStylePropertiesWdgt_h

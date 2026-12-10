@@ -3182,8 +3182,8 @@ void CIdxTree::move(
     }
     QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
     emit_treeEntryAboutToBeMoved(strKeyInTreePrev, pTargetBranch->keyInTree());
-    CIdxTreeEntry* pParentBranch = i_pTreeEntry->parentBranch();
-    pParentBranch->removeChild(i_pTreeEntry);
+    CIdxTreeEntry* pSourceBranch = i_pTreeEntry->parentBranch();
+    pSourceBranch->removeChild(i_pTreeEntry);
     int idxInParentBranch = -1;
     if (i_idxInTargetBranch >= 0) {
         idxInParentBranch = pTargetBranch->insertChild(i_idxInTargetBranch, i_pTreeEntry);
@@ -4324,7 +4324,8 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-/*! Auxiliary method to update the key of the given tree entry in tree's the map of entries.
+/*! Auxiliary method to update the key of the given tree entry in the tree's
+    map of entries.
 
     If the given entry is a branch the keys of all childs will also be updated.
 
@@ -4348,60 +4349,44 @@ void CIdxTree::updateKeyInTree( CIdxTreeEntry* i_pTreeEntry )
         /* strMethod          */ "updateKeyInTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
     QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
-
-    m_mappTreeEntries.remove(strKeyInTreePrev);
-
     QString strEntryType = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
     QString strParentPath;
-
-    QString strKeyInTree = strEntryType + ":";
-
+    QString strKeyInTreeNew = strEntryType + ":";
     CIdxTreeEntry* pParentBranch = i_pTreeEntry->parentBranch();
-
-    if( pParentBranch != m_pRoot )
-    {
+    if (pParentBranch != m_pRoot) {
         strParentPath = pParentBranch->path();
     }
-    if( !strParentPath.isEmpty() )
-    {
-        strKeyInTree += strParentPath;
-
-        if( !strKeyInTree.endsWith(m_strNodeSeparator) )
-        {
-            strKeyInTree += m_strNodeSeparator;
+    if (!strParentPath.isEmpty()) {
+        strKeyInTreeNew += strParentPath;
+        if (!strKeyInTreeNew.endsWith(m_strNodeSeparator)) {
+            strKeyInTreeNew += m_strNodeSeparator;
         }
     }
-    strKeyInTree += i_pTreeEntry->name();
+    strKeyInTreeNew += i_pTreeEntry->name();
 
-    if( m_mappTreeEntries.contains(strKeyInTree) )
-    {
-        throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTree);
+    if (strKeyInTreeNew != strKeyInTreePrev) {
+        m_mappTreeEntries.remove(strKeyInTreePrev);
+        if (m_mappTreeEntries.contains(strKeyInTreeNew)) {
+            throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTreeNew);
+        }
+        m_mappTreeEntries.insert(strKeyInTreeNew, i_pTreeEntry);
+        i_pTreeEntry->setKeyInTree(strKeyInTreeNew);
+        emit_treeEntryKeyInTreeChanged(strKeyInTreeNew, strKeyInTreePrev);
     }
 
-    m_mappTreeEntries.insert(strKeyInTree, i_pTreeEntry);
-
-    i_pTreeEntry->setKeyInTree(strKeyInTree);
-
-    emit_treeEntryKeyInTreeChanged(strKeyInTree, strKeyInTreePrev);
-
-    if( i_pTreeEntry->isBranch() )
-    {
+    if (i_pTreeEntry->isBranch()) {
         CIdxTreeEntry* pBranch = i_pTreeEntry;
-
-        for( int idxEntry = 0; idxEntry < pBranch->count(); ++idxEntry )
-        {
+        for (int idxEntry = 0; idxEntry < pBranch->count(); ++idxEntry) {
             CIdxTreeEntry* pTreeEntry = pBranch->at(idxEntry);
-
             updateKeyInTree(pTreeEntry);
         }
     }
-} // updateKeyInTree
+}
 
 /*==============================================================================
 protected: // instance methods

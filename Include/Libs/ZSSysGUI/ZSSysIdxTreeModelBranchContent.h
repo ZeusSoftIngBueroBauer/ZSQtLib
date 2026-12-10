@@ -156,9 +156,9 @@ protected: // instance members
          Please note that entries may be added from within different thread contexts
          to the index tree. If so before accessing the entries the index tree
          instance the index tree instance must be locked - and unlocked afterwards. */
-    CIdxTree* m_pIdxTree;
+    CIdxTree* m_pIdxTree = nullptr;
     /*!< Current sort order of the entries. */
-    EIdxTreeSortOrder m_sortOrder;
+    EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::Config;
     /*!< Need a copy of the index tree entries as entries may be added, changed
          or removed from different threads. When removing an entry the signal
          entryRemoved is emitted and may be queued. The model cannot access the
@@ -178,7 +178,7 @@ protected: // instance members
          about the removed entry. */
     QString m_strKeyInTreeOfRootEntry;
     /*!< The model entry of the branch whose childs should be exposed by the model to views. */
-    CModelIdxTreeEntry* m_pModelRootEntry;
+    CModelIdxTreeEntry* m_pModelRootEntry = nullptr;
     /*!< The QMLs table view don't take the header labels into account when resizing the
          columns to fit their contents. The model provides methods to calculate the maximum
          width of a column depending on the used font. To speed up the calculation the
@@ -189,11 +189,11 @@ protected: // instance members
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.
          The object will not be created if the index tree's belongs to the trace server. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
     /*!< Trace admin object to control trace outputs of the class.
          This trace admin object is used by very often called methods like "data".
          The object will not be created if the index tree's belongs to the trace server. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
 
 }; // class CModelIdxTreeBranchContent

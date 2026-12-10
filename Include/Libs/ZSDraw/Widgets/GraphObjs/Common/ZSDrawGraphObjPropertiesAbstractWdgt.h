@@ -112,8 +112,7 @@ public: // ctors and dtor
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
         const QString& i_strClassName,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjPropertiesAbstract();
 protected: // ctor auxiliary methods
     QWidget* createButtonsLineWidget();
@@ -121,7 +120,7 @@ signals:
     /*! This signal is emitted if the indicated content has been changed. */
     void contentChanged();
 public: // overridables
-    virtual void setGraphObj(const QString& i_strKeyInTree);
+    virtual void setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     virtual bool hasErrors() const;
     virtual bool hasChanges() const;
@@ -152,33 +151,31 @@ protected: // instance methods (method tracing)
     void emit_contentChanged();
     virtual void traceValues(ZS::System::CMethodTracer& i_mthTracer, ZS::System::EMethodDir i_mthDir, const QString& i_strFilter = "Common") const;
 protected: // class members
-    /*!< Class variable to store the current state of the stacking order widget.
-         Used to restore the widget state after changing node types. */
+    /*! Class variable to store the current state of the stacking order widget.
+        Used to restore the widget state after changing node types. */
     static bool s_bWdgtStackingOrderVisible;
-    /*!< Class variable to store the current state of the labels widget.
-         Used to restore the widget state after changing node types. */
+    /*! Class variable to store the current state of the labels widget.
+        Used to restore the widget state after changing node types. */
     static bool s_bWdgtLabelsVisible;
-    /*!< Class variable to store the current state of the geometry widget.
-         Used to restore the widget state after changing node types. */
+    /*! Class variable to store the current state of the geometry widget.
+        Used to restore the widget state after changing node types. */
     static bool s_bWdgtGeometryVisible;
-    /*!< Class variable to store the current state of the line style widget.
-         Used to restore the widget state after changing node types. */
+    /*! Class variable to store the current state of the line style widget.
+        Used to restore the widget state after changing node types. */
     static bool s_bWdgtLineStyleVisible;
-    /*!< Class variable to store the current state of the fill style widget.
-         Used to restore the widget state after changing node types. */
+    /*! Class variable to store the current state of the fill style widget.
+        Used to restore the widget state after changing node types. */
     static bool s_bWdgtFillStyleVisible;
-    /*!< Class variable to store the current state of the text style widget.
-         Used to restore the widget state after changing node types. */
+    /*! Class variable to store the current state of the text style widget.
+        Used to restore the widget state after changing node types. */
     static bool s_bWdgtTextStyleVisible;
 protected: // instance members
-    /*!< Pointer to drawing scene. */
+    /*! Pointer to drawing scene. */
     CDrawingScene* m_pDrawingScene = nullptr;
-    /*!< Unique key of the graphical to be edited. Stored and set as key string to also
-         support changing geometry of CDrawingView. */
-    QString m_strKeyInTree;
-    /*!< If the unique key is set the drawing scene is queried to get the pointer to
-         graphical object which should be edited. */
-    CGraphObj* m_pGraphObj = nullptr;
+    /*! Pointer to the tree entry currently shown and edited.
+        This could either be the root entry in which case the drawing view (drawing size) properties
+        are edited or an entry for a graphical object. */
+    ZS::System::CIdxTreeEntry* m_pTreeEntry = nullptr;
     /*!< Current graphical object type of the edited object. This member together with
          m_graphObjTypePrev may be used by derived classed to decide whether the current
          object type has also been changed when the object to be edited is changed.

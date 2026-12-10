@@ -40,15 +40,6 @@ may result in using the software modules.
 
 #include <QtGui/qstandarditemmodel.h>
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtableview.h>
-#else
 #include <QtWidgets/qcheckbox.h>
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qlabel.h>
@@ -56,7 +47,6 @@ may result in using the software modules.
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtableview.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -79,30 +69,13 @@ CWdgtGraphObjLabelsProperties::CWdgtGraphObjLabelsProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, i_strGraphObjType,
-        ClassName(), i_strObjName, i_pWdgtParent),
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
+        i_pDrawingScene, i_strNameSpace, i_strGraphObjType,
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
-    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    m_pWdgtLabels(nullptr),
-    m_pLytWdgtLabels(nullptr),
-    m_pLytLineEditButtons(nullptr),
-    m_pBtnResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnAddLabel(nullptr),
-    m_pBtnRemoveLabels(nullptr),
-    m_pLytListView(nullptr),
-    m_pTableView(nullptr),
-    m_pModel(nullptr)
+    m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -320,25 +293,29 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtGraphObjLabelsProperties::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtGraphObjLabelsProperties::setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
+    if (m_pTreeEntry != i_pTreeEntry) {
         // Fill the content of the edit controls.
         {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
 
-            CWdgtGraphObjPropertiesAbstract::setGraphObj(i_strKeyInTree);
-            m_pModel->setGraphObj(i_strKeyInTree);
+            CWdgtGraphObjPropertiesAbstract::setTreeEntry(m_pTreeEntry);
+            CGraphObj* pGraphObj = nullptr;
+            if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+                pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+            }
+            m_pModel->setGraphObj(pGraphObj);
             m_pTableView->resizeColumnsToContents();
             m_pTableView->resizeRowsToContents();
         }

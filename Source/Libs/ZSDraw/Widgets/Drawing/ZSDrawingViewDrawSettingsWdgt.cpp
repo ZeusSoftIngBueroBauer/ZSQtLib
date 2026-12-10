@@ -89,12 +89,8 @@ CWdgtDrawingViewDrawSettings::CWdgtDrawingViewDrawSettings(
     CDrawingScene* i_pDrawingScene, const QString& i_strObjName, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        NameSpace() + "::Widgets", "Drawing",
-        ClassName(), i_strObjName, i_pWdgtParent),
-    m_pWdgtLineStyle(nullptr),
-    m_pWdgtFillStyle(nullptr),
-    m_pWdgtTextStyle(nullptr)
+        i_pDrawingScene, NameSpace() + "::Widgets", "Drawing",
+        ClassName(), i_strObjName)
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -124,8 +120,7 @@ CWdgtDrawingViewDrawSettings::CWdgtDrawingViewDrawSettings(
         this, &CWdgtDrawingViewDrawSettings::onWdgtTextStyleContentChanged);
 
     m_pLyt->addStretch();
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtDrawingViewDrawSettings::~CWdgtDrawingViewDrawSettings()
@@ -136,10 +131,6 @@ CWdgtDrawingViewDrawSettings::~CWdgtDrawingViewDrawSettings()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
-    m_pWdgtLineStyle = nullptr;
-    m_pWdgtFillStyle = nullptr;
-    m_pWdgtTextStyle = nullptr;
 }
 
 /*==============================================================================
@@ -176,23 +167,24 @@ public: // overridables of base class CWdgtGraphObjPropertiesAbstract
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtDrawingViewDrawSettings::setGraphObj(const QString& i_strKeyInTree)
+void CWdgtDrawingViewDrawSettings::setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strKeyInTree;
+        strMthInArgs = QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setGraphObj",
+        /* strMethod    */ "setTreeEntry",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_strKeyInTree != i_strKeyInTree) {
-        m_pWdgtLineStyle->setGraphObj(i_strKeyInTree);
-        m_pWdgtFillStyle->setGraphObj(i_strKeyInTree);
-        m_pWdgtTextStyle->setGraphObj(i_strKeyInTree);
+    if (m_pTreeEntry != i_pTreeEntry) {
+        m_pTreeEntry = i_pTreeEntry;
+        m_pWdgtLineStyle->setTreeEntry(m_pTreeEntry);
+        m_pWdgtFillStyle->setTreeEntry(m_pTreeEntry);
+        m_pWdgtTextStyle->setTreeEntry(m_pTreeEntry);
     }
 }
 

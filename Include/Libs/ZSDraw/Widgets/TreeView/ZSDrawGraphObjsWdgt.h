@@ -72,10 +72,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtGraphObjs"; }
 public: // ctors and dtor
-    CWdgtGraphObjs(
-        CDrawingView* i_pDrawingView,
-        QWidget* i_pWdgtParent = nullptr,
-        Qt::WindowFlags i_wflags = Qt::WindowFlags() );
+    CWdgtGraphObjs(CDrawingView* i_pDrawingView);
     virtual ~CWdgtGraphObjs();
 public: // instance methods
     void saveState(QSettings& i_settings) const;
@@ -83,7 +80,7 @@ public: // instance methods
 protected slots:
     void onWdgtTreeViewModeChanged(const QString& i_strViewMode);
     void onWdgtTreeViewCurrentRowChanged(const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev);
-    void selectModelIdxPrev();
+    void selectModelIndex(const QModelIndex& i_modelIdx);
 protected: // instance members
     /*! Drawing view whose graphical objects are shown in the tree view and
         whose properties are shown in the stacked properties widget. */
@@ -96,10 +93,6 @@ protected: // instance members
     /*! Tree view widget showing the hierarchy of graphical objects of the
         drawing scene belonging to the drawing view. */
     CWdgtGraphObjsTree* m_pWdgtTreeView = nullptr;
-    /*! Model index selected before the current selection change in the tree
-        view. Used to restore the previous selection if the stacked properties
-        widget rejects switching to the newly selected graphical object. */
-    QModelIndex m_modelIdxPrev;
     /*! Stacked widget showing the properties page matching the type of the
         currently selected graphical object. */
     CWdgtStackGraphObjsProperties* m_pWdgtStackGraphObjsProperties = nullptr;

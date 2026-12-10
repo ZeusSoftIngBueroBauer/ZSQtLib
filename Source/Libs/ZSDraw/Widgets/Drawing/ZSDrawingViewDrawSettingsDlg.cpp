@@ -146,7 +146,7 @@ CDlgDrawingViewDrawSettings::CDlgDrawingViewDrawSettings(
     m_pLyt->addWidget(m_pScrollArea, 1);
 
     m_pWdgtDrawSettings = new CWdgtDrawingViewDrawSettings(pDrawingScene, objectName());
-    m_pWdgtDrawSettings->setGraphObj(pDrawingScene->getGraphObjsIdxTree()->root()->keyInTree());
+    m_pWdgtDrawSettings->setTreeEntry(pDrawingScene->getGraphObjsIdxTree()->root());
     m_pScrollArea->setWidget(m_pWdgtDrawSettings);
     QObject::connect(
         m_pWdgtDrawSettings, &CWdgtDrawingViewDrawSettings::contentChanged,

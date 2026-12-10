@@ -40,12 +40,14 @@ class QVBoxLayout;
 namespace ZS::System
 {
 class CIdxTree;
+class CIdxTreeEntry;
 class CTrcAdminObj;
 }
 
 namespace ZS::Draw
 {
 class CDrawingView;
+class CTreeViewGraphObjs;
 class CWdgtGraphObjPropertiesAbstract;
 
 //******************************************************************************
@@ -54,7 +56,7 @@ class CWdgtGraphObjPropertiesAbstract;
            nothing is selected).
 
     Depending on the key of the tree entry (graphical object) passed to
-    `setGraphObj`, the corresponding properties widget (e.g. for lines,
+    `setTreeEntry`, the corresponding properties widget (e.g. for lines,
     rectangles, ellipses, text, groups, connection points or connection lines)
     is created and shown within a scroll area. If the previously shown
     properties widget contains unsaved changes, the user is asked whether to
@@ -69,29 +71,32 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CWdgtStackGraphObjsProperties"; }
 public: // ctors and dtor
-    CWdgtStackGraphObjsProperties(
-        CDrawingView* i_pDrawingView,
-        QWidget* i_pWdgtParent = nullptr,
-        Qt::WindowFlags i_wflags = Qt::WindowFlags());
+    CWdgtStackGraphObjsProperties(CDrawingView* i_pDrawingView);
     virtual ~CWdgtStackGraphObjsProperties();
 public: // instance methods
-    bool setGraphObj(const QString& i_strKeyInTree);
+    bool setTreeEntry(const QString& i_strKeyInTree);
 protected: // instance methods
     CWdgtGraphObjPropertiesAbstract* createGraphObjPropertiesWidget(const QString& i_strGraphObjType) const;
 protected slots: // overridables
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    /*!< Drawing view whose graphical objects' properties are shown by this widget stack. */
+    /*! Drawing view whose graphical objects' properties are shown by this widget stack. */
     CDrawingView* m_pDrawingView = nullptr;
-    /*!< Index tree containing the graphical objects of the drawing scene. Set to nullptr once the index tree is about to be destroyed. */
+    /*! Index tree containing the graphical objects of the drawing scene.
+        Set to nullptr once the index tree is about to be destroyed. */
     ZS::System::CIdxTree* m_pIdxTree = nullptr;
-    /*!< Key of the tree entry (graphical object or drawing view) whose properties are currently shown. */
+    /*! Key of the tree entry (graphical object or drawing view) whose properties should be shown.
+        If the properties of the drawing view have to be changed, the key of the root entry has to be provided. */
     QString m_strKeyInTree;
-    /*!< Vertical layout of this widget containing the scroll area with the properties widget. */
+    /*! Pointer to the tree entry currently shown and edited.
+        This could either be the root entry in which case the drawing view (drawing size) properties
+        are edited or an entry for a graphical object. */
+    ZS::System::CIdxTreeEntry* m_pTreeEntry = nullptr;
+    /*! Vertical layout of this widget containing the scroll area with the properties widget. */
     QVBoxLayout* m_pLyt = nullptr;
-    /*!< Scroll area containing the properties widget matching the currently selected graphical object's type. */
+    /*! Scroll area containing the properties widget matching the currently selected graphical object's type. */
     QScrollArea* m_pScrollArea = nullptr;
-    /*!< Trace admin object for method tracing. */
+    /*! Trace admin object for method tracing. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtStackGraphObjsProperties

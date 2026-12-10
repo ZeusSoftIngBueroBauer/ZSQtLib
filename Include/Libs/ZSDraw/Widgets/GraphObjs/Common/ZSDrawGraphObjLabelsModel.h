@@ -27,19 +27,17 @@ may result in using the software modules.
 #ifndef ZSDraw_GraphObjLabelsModel_h
 #define ZSDraw_GraphObjLabelsModel_h
 
-#include <QtCore/qabstractitemmodel.h>
-
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSSys/ZSSysErrResult.h"
 
-namespace ZS
-{
-namespace System
+#include <QtCore/qabstractitemmodel.h>
+
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CGraphObj;
@@ -78,7 +76,7 @@ signals:
     /*! This signal is emitted if the indicated content has been changed. */
     void contentChanged();
 public: // instance methods
-    void setGraphObj(const QString& i_strKeyInTree);
+    void setGraphObj(CGraphObj* i_pGraphObj);
 public: // instance methods
     bool hasErrors() const;
     bool hasChanges() const;
@@ -121,19 +119,19 @@ protected: // type definitions and constants
              equals to the original name. */
         QString m_strNameCurr;
         /*!< Index in the row of labels. */
-        int m_iRowIdx;
+        int m_iRowIdx = -1;
         /*!< True if the label belongs to the predefined labels of the graphical object. */
-        bool m_bIsPredefinedLabelName;
+        bool m_bIsPredefinedLabelName = false;
         /*!< Text to be indicated by the label. */
         QString m_strText;
         /*!< Selection point the label should be anchored to. */
         SGraphObjSelectionPoint m_selPt;
         /*!< True if the label should be visible and added to the graphics scene. */
-        bool m_bVisible;
+        bool m_bVisible = false;
         /*!< True if the anchor line from the label to the selection point sould be drawn. */
-        bool m_bAnchorLineVisible;
+        bool m_bAnchorLineVisible = false;
         /*!< True if the label is selected within the model (e.g. for deletion). */
-        bool m_bSelected;
+        bool m_bSelected = false;
         /*!< Stores error info if the labels are wrongly configured by the user
              (e.g. ambiguous or reserved names are used). */
         ZS::System::SErrResultInfo m_errResultInfo;
@@ -159,11 +157,8 @@ protected: // instance methods (tracing emitting signals)
 protected: // instance members
     /*!< Pointer to drawing scene. */
     CDrawingScene* m_pDrawingScene;
-    /*!< Unique key of the graphical object to be edited. */
-    QString m_strKeyInTree;
-    /*!< If the unique key is set the drawing scene is queried to get the pointer to
-         the graphical object which should be edited. */
-    CGraphObj* m_pGraphObj;
+    /*!< Graphical object to be edited. */
+    CGraphObj* m_pGraphObj = nullptr;
     /*!< Cached draw settings of the labels of the graphical object.
          The labels are sorted. First the predefined labels are inserted.
          The order is arbitrary. The relation between the row index and the
@@ -171,22 +166,20 @@ protected: // instance members
     QList<SLabelSettings> m_arLabelSettings;
     /*!< Flag to indicate that the content of a data row has been changed while the "contentChanged"
          signal was blocked by the "contentChanged" counter. */
-    bool m_bContentChanged;
+    bool m_bContentChanged = false;
     /*!< Counts how ofter the "contentChanged" signal has been blocked. A value greater than 0
          for the counter means that the signal "contentChanged" should not be emitted. Instead
          the flag m_bContentChanged should be set to true.
          If the counter is decremented and reaches 0 the flag "m_bContentChanged" is checked and
          the signal "contentChanged" is emitted if the flag is set. */
-    int m_iContentChangedSignalBlockedCounter;
+    int m_iContentChangedSignalBlockedCounter = 0;
     /*!< Trace admin object for method tracing. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
     /*!< Trace admin object to trace noisy methods (often called methods like "data", "columnCount", "RowCount"). */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
 
 }; // class CModelGraphObjLabels
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjLabelsModel_h

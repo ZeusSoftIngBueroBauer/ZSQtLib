@@ -143,7 +143,7 @@ CDlgGraphObjEllipseProperties::CDlgGraphObjEllipseProperties(
     m_pLyt->addWidget(m_pScrollArea, 1);
 
     m_pWdgtEllipseSettings = new CWdgtGraphObjEllipseProperties(pDrawingScene, "DlgGraphObjEllipseProperties", false);
-    m_pWdgtEllipseSettings->setGraphObj(m_pGraphObjEllipse->keyInTree());
+    m_pWdgtEllipseSettings->setTreeEntry(m_pGraphObjEllipse);
     m_pScrollArea->setWidget(m_pWdgtEllipseSettings);
     QObject::connect(
         m_pWdgtEllipseSettings, &CWdgtGraphObjEllipseProperties::contentChanged,

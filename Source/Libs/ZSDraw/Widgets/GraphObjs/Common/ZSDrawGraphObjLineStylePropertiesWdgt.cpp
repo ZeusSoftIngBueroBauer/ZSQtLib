@@ -41,16 +41,6 @@ may result in using the software modules.
 #include <QtGui/qevent.h>
 #include <QtGui/qpainter.h>
 #include <QtGui/qstandarditemmodel.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qcolordialog.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qspinbox.h>
-#else
 #include <QtWidgets/qcolordialog.h>
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qlabel.h>
@@ -58,7 +48,6 @@ may result in using the software modules.
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qspinbox.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -99,13 +88,11 @@ CWdgtGraphObjLineStyleProperties::CWdgtGraphObjLineStyleProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, i_strGraphObjType,
-        ClassName(), i_strObjName, i_pWdgtParent),
+        i_pDrawingScene, i_strNameSpace, i_strGraphObjType,
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
     m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png")
 {
@@ -121,7 +108,7 @@ CWdgtGraphObjLineStyleProperties::CWdgtGraphObjLineStyleProperties(
         /* strAddInfo   */ strMthInArgs);
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnDrawSettingsChanged = true;
 
     // <Widget> Headline
@@ -458,12 +445,17 @@ bool CWdgtGraphObjLineStyleProperties::hasChanges() const
 
     bool bHasChanges = false;
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
     CDrawSettings drawSettings;
-    if (m_pGraphObj == nullptr) {
+    if (pGraphObj == nullptr) {
         drawSettings = m_pDrawingScene->drawSettings();
     }
     else {
-        drawSettings = m_pGraphObj->drawSettings();
+        drawSettings = pGraphObj->drawSettings();
     }
 
     if (drawSettings.isAttributeUsed(EDrawAttributePenColor) && m_penColor != drawSettings.penColor()) {
@@ -551,8 +543,12 @@ void CWdgtGraphObjLineStyleProperties::applySettings(bool i_bImmediatelyApplySet
     }
 
     if (!hasErrors() && hasChanges()) {
+        CGraphObj* pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+        }
         CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
-        if (m_pGraphObj == nullptr) {
+        if (pGraphObj == nullptr) {
             m_pDrawingScene->setPenColor(m_penColor, false);
             m_pDrawingScene->setPenWidth(m_iPenWidth, false);
             m_pDrawingScene->setLineStyle(m_lineStyle, false);
@@ -573,54 +569,54 @@ void CWdgtGraphObjLineStyleProperties::applySettings(bool i_bImmediatelyApplySet
             }
         }
         else {
-            CDrawSettings drawSettings = m_pGraphObj->drawSettings();
+            CDrawSettings drawSettings = pGraphObj->drawSettings();
             if (drawSettings.isAttributeUsed(EDrawAttributePenColor)) {
-                m_pGraphObj->setPenColor(m_penColor, false);
+                pGraphObj->setPenColor(m_penColor, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributePenWidth)) {
-                m_pGraphObj->setPenWidth(m_iPenWidth, false);
+                pGraphObj->setPenWidth(m_iPenWidth, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineStyle)) {
-                m_pGraphObj->setLineStyle(m_lineStyle, false);
+                pGraphObj->setLineStyle(m_lineStyle, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineRecordType)) {
-                m_pGraphObj->setLineRecordType(m_lineRecordType, false);
+                pGraphObj->setLineRecordType(m_lineRecordType, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineExtent)) {
-                m_pGraphObj->setLineExtent(m_iLineExtent, false);
+                pGraphObj->setLineExtent(m_iLineExtent, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP1EndStyle)) {
-                m_pGraphObj->setLineEndStyle(ELinePoint::Start, m_lineEndStyleP1, false);
+                pGraphObj->setLineEndStyle(ELinePoint::Start, m_lineEndStyleP1, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP1ArrowHeadBaseLineType)) {
-                m_pGraphObj->setArrowHeadBaseLineType(ELinePoint::Start, m_arrowHeadBaseLineTypeP1, false);
+                pGraphObj->setArrowHeadBaseLineType(ELinePoint::Start, m_arrowHeadBaseLineTypeP1, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP1ArrowHeadFillStyle)) {
-                m_pGraphObj->setArrowHeadFillStyle(ELinePoint::Start, m_arrowHeadFillStyleP1, false);
+                pGraphObj->setArrowHeadFillStyle(ELinePoint::Start, m_arrowHeadFillStyleP1, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP1ArrowHeadWidth)) {
-                m_pGraphObj->setArrowHeadWidth(ELinePoint::Start, m_arrowHeadWidthP1, false);
+                pGraphObj->setArrowHeadWidth(ELinePoint::Start, m_arrowHeadWidthP1, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP1ArrowHeadLength)) {
-                m_pGraphObj->setArrowHeadLength(ELinePoint::Start, m_arrowHeadLengthP1, false);
+                pGraphObj->setArrowHeadLength(ELinePoint::Start, m_arrowHeadLengthP1, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP2EndStyle)) {
-                m_pGraphObj->setLineEndStyle(ELinePoint::End, m_lineEndStyleP2, false);
+                pGraphObj->setLineEndStyle(ELinePoint::End, m_lineEndStyleP2, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP2ArrowHeadBaseLineType)) {
-                m_pGraphObj->setArrowHeadBaseLineType(ELinePoint::End, m_arrowHeadBaseLineTypeP2, false);
+                pGraphObj->setArrowHeadBaseLineType(ELinePoint::End, m_arrowHeadBaseLineTypeP2, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP2ArrowHeadFillStyle)) {
-                m_pGraphObj->setArrowHeadFillStyle(ELinePoint::End, m_arrowHeadFillStyleP2, false);
+                pGraphObj->setArrowHeadFillStyle(ELinePoint::End, m_arrowHeadFillStyleP2, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP2ArrowHeadWidth)) {
-                m_pGraphObj->setArrowHeadWidth(ELinePoint::End, m_arrowHeadWidthP2, false);
+                pGraphObj->setArrowHeadWidth(ELinePoint::End, m_arrowHeadWidthP2, false);
             }
             if (drawSettings.isAttributeUsed(EDrawAttributeLineP2ArrowHeadLength)) {
-                m_pGraphObj->setArrowHeadLength(ELinePoint::End, m_arrowHeadLengthP2, false);
+                pGraphObj->setArrowHeadLength(ELinePoint::End, m_arrowHeadLengthP2, false);
             }
             if (i_bImmediatelyApplySettings) {
-                m_pGraphObj->updateDrawSettings();
+                pGraphObj->updateDrawSettings();
             }
         }
     }
@@ -652,12 +648,17 @@ void CWdgtGraphObjLineStyleProperties::fillEditControls()
         traceValues(mthTracer, EMethodDir::Enter);
     }
 
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+
     CDrawSettings drawSettings;
-    if (m_pGraphObj == nullptr) {
+    if (pGraphObj == nullptr) {
         drawSettings = m_pDrawingScene->drawSettings();
     }
     else {
-        drawSettings = m_pGraphObj->drawSettings();
+        drawSettings = pGraphObj->drawSettings();
     }
 
     m_penColor = drawSettings.penColor();
@@ -848,28 +849,26 @@ void CWdgtGraphObjLineStyleProperties::onDrawingSceneDrawSettingsChanged(const C
         /* strMethod    */ "onDrawingSceneDrawSettingsChanged",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_pGraphObj == nullptr) {
-        // When applying the changes from the edit controls by invoking "acceptChanges"
-        // the ContentChangedSignalBlockedCounter is incremented to avoid that
-        // "onDrawingSceneDrawSettingsChanged" overwrites settings in edit controls which
-        // haven't been applied yet.
-        if (m_iContentChangedSignalBlockedCounter == 0)
-        {
-            {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
+    // When applying the changes from the edit controls by invoking "acceptChanges"
+    // the ContentChangedSignalBlockedCounter is incremented to avoid that
+    // "onDrawingSceneDrawSettingsChanged" overwrites settings in edit controls which
+    // haven't been applied yet.
+    if (m_iContentChangedSignalBlockedCounter == 0)
+    {
+        {   CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
 
-                // Here the derived class should apply the properties from the graphical
-                // object to the edit controls.
-                fillEditControls();
-            }
+            // Here the derived class should apply the properties from the graphical
+            // object to the edit controls.
+            fillEditControls();
+        }
 
-            // If the "contentChanged" signal is no longer blocked and the content of
-            // properties widget has been changed ...
-            if (m_iContentChangedSignalBlockedCounter == 0 && m_bContentChanged) {
-                // .. emit the contentChanged signal and update the enabled state
-                // of the Apply and Reset buttons.
-                emit_contentChanged();
-                m_bContentChanged = false;
-            }
+        // If the "contentChanged" signal is no longer blocked and the content of
+        // properties widget has been changed ...
+        if (m_iContentChangedSignalBlockedCounter == 0 && m_bContentChanged) {
+            // .. emit the contentChanged signal and update the enabled state
+            // of the Apply and Reset buttons.
+            emit_contentChanged();
+            m_bContentChanged = false;
         }
     }
 }

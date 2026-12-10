@@ -30,9 +30,7 @@ may result in using the software modules.
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 #include "ZSDraw/Common/ZSDrawGridSettings.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 //******************************************************************************
 class ZSDRAWDLL_API CWdgtGraphObjGridStyleProperties : public CWdgtGraphObjPropertiesAbstract
@@ -49,8 +47,7 @@ public: // ctors and dtor
         CDrawingScene* i_pDrawingScene,
         const QString& i_strNameSpace,
         const QString& i_strGraphObjType,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjGridStyleProperties();
 public: // instance methods
     void expand(bool i_bExpand);
@@ -102,45 +99,43 @@ private: // instance members
     /*!< Cached grid settings of the graphical object. */
     CDrawGridSettings m_gridSettings;
     /*!< Edit controls. */
-    QWidget* m_pWdgtHeadline;
-    QHBoxLayout* m_pLytWdgtHeadline;
+    QWidget* m_pWdgtHeadline = nullptr;
+    QHBoxLayout* m_pLytWdgtHeadline = nullptr;
     QPixmap m_pxmBtnDown;
     QPixmap m_pxmBtnUp;
-    QPushButton* m_pBtnCollapse;
-    QLabel* m_pLblHeadlineIcon;
-    QLabel* m_pLblHeadline;
-    ZS::System::GUI::CSepLine* m_pSepHeadline;
-    QWidget* m_pWdgtGridStyleSettings;
-    QGridLayout* m_pLytWdgtGridStyleSettings;
+    QPushButton* m_pBtnCollapse = nullptr;
+    QLabel* m_pLblHeadlineIcon = nullptr;
+    QLabel* m_pLblHeadline = nullptr;
+    ZS::System::GUI::CSepLine* m_pSepHeadline = nullptr;
+    QWidget* m_pWdgtGridStyleSettings = nullptr;
+    QGridLayout* m_pLytWdgtGridStyleSettings = nullptr;
     // Grid Lines
-    QLabel* m_pLblGridLines;
-    QCheckBox* m_pChkGridLinesVisible;
-    QLabel* m_pLblGridLinesDistMin;
-    QSpinBox* m_pEdtGridLinesDistMin;
-    QLabel* m_pLblGridLinesStyle;
-    QComboBox* m_pCmbGridLinesStyle;
-    QStandardItemModel* m_pModelGridLinesStyles;
-    QSpinBox* m_pEdtGridLinesWidth;
-    QPixmap* m_pPxmBtnGridLinesColor;
-    QPushButton* m_pBtnGridLinesColor;
+    QLabel* m_pLblGridLines = nullptr;
+    QCheckBox* m_pChkGridLinesVisible = nullptr;
+    QLabel* m_pLblGridLinesDistMin = nullptr;
+    QSpinBox* m_pEdtGridLinesDistMin = nullptr;
+    QLabel* m_pLblGridLinesStyle = nullptr;
+    QComboBox* m_pCmbGridLinesStyle = nullptr;
+    QStandardItemModel* m_pModelGridLinesStyles = nullptr;
+    QSpinBox* m_pEdtGridLinesWidth = nullptr;
+    QPixmap* m_pPxmBtnGridLinesColor = nullptr;
+    QPushButton* m_pBtnGridLinesColor = nullptr;
     // Grid Scale Labels
-    QLabel* m_pLblGridScaleLabels;
-    QCheckBox* m_pChkGridScaleLabelsVisible;
-    QFontComboBox* m_pCmbGridScaleLabelsFont;
-    QComboBox* m_pCmbGridScaleLabelsFontSize;
-    QPixmap* m_pPxmBtnGridScaleLabelsTextColor;
+    QLabel* m_pLblGridScaleLabels = nullptr;
+    QCheckBox* m_pChkGridScaleLabelsVisible = nullptr;
+    QFontComboBox* m_pCmbGridScaleLabelsFont = nullptr;
+    QComboBox* m_pCmbGridScaleLabelsFontSize = nullptr;
+    QPixmap* m_pPxmBtnGridScaleLabelsTextColor = nullptr;
     QRect m_rctBtnGridScaleLabelsTextColor;
-    QPushButton* m_pBtnGridScaleLabelsTextColor;
-    QLabel* m_pLblGridScaleLabelsTextStyle;
-    QPushButton* m_pBtnGridScaleLabelsFontStyleBold;
-    QPushButton* m_pBtnGridScaleLabelsFontStyleItalic;
-    QPushButton* m_pBtnGridScaleLabelsTextEffectUnderline;
-    QPushButton* m_pBtnGridScaleLabelsTextEffectStrikeout;
+    QPushButton* m_pBtnGridScaleLabelsTextColor = nullptr;
+    QLabel* m_pLblGridScaleLabelsTextStyle = nullptr;
+    QPushButton* m_pBtnGridScaleLabelsFontStyleBold = nullptr;
+    QPushButton* m_pBtnGridScaleLabelsFontStyleItalic = nullptr;
+    QPushButton* m_pBtnGridScaleLabelsTextEffectUnderline = nullptr;
+    QPushButton* m_pBtnGridScaleLabelsTextEffectStrikeout = nullptr;
 
 }; // class ZSDraw_DrawGraphObjGridStylePropertiesWdgt_h
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjFillStylePropertiesWdgt_h

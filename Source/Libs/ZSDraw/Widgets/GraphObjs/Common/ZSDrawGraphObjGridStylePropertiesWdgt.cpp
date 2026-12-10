@@ -41,18 +41,6 @@ may result in using the software modules.
 #include <QtGui/qevent.h>
 #include <QtGui/qpainter.h>
 #include <QtGui/qstandarditemmodel.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcolordialog.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qfontcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qspinbox.h>
-#else
 #include <QtWidgets/qcheckbox.h>
 #include <QtWidgets/qcolordialog.h>
 #include <QtWidgets/qcombobox.h>
@@ -62,7 +50,6 @@ may result in using the software modules.
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qspinbox.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -85,50 +72,14 @@ CWdgtGraphObjGridStyleProperties::CWdgtGraphObjGridStyleProperties(
     CDrawingScene* i_pDrawingScene,
     const QString& i_strNameSpace,
     const QString& i_strGraphObjType,
-    const QString& i_strObjName,
-    QWidget* i_pWdgtParent) :
+    const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     CWdgtGraphObjPropertiesAbstract(
-        i_pDrawingScene,
-        i_strNameSpace, i_strGraphObjType,
-        ClassName(), i_strObjName, i_pWdgtParent),
-    // Caching values
-    m_gridSettings(),
-    // Edit Controls
-    m_pWdgtHeadline(nullptr),
-    m_pLytWdgtHeadline(nullptr),
+        i_pDrawingScene, i_strNameSpace, i_strGraphObjType,
+        ClassName(), i_strObjName),
     m_pxmBtnDown(":/ZS/Button/ButtonArrowDown.png"),
     m_pxmBtnUp(":/ZS/Button/ButtonArrowUp.png"),
-    m_pBtnCollapse(nullptr),
-    m_pLblHeadlineIcon(nullptr),
-    m_pLblHeadline(nullptr),
-    m_pSepHeadline(nullptr),
-    m_pWdgtGridStyleSettings(nullptr),
-    m_pLytWdgtGridStyleSettings(nullptr),
-    // Grid Lines
-    m_pLblGridLines(nullptr),
-    m_pChkGridLinesVisible(nullptr),
-    m_pLblGridLinesDistMin(nullptr),
-    m_pEdtGridLinesDistMin(nullptr),
-    m_pLblGridLinesStyle(nullptr),
-    m_pCmbGridLinesStyle(nullptr),
-    m_pModelGridLinesStyles(nullptr),
-    m_pEdtGridLinesWidth(nullptr),
-    m_pPxmBtnGridLinesColor(nullptr),
-    m_pBtnGridLinesColor(nullptr),
-    // Grid Labels
-    m_pLblGridScaleLabels(nullptr),
-    m_pChkGridScaleLabelsVisible(nullptr),
-    m_pCmbGridScaleLabelsFont(nullptr),
-    m_pCmbGridScaleLabelsFontSize(nullptr),
-    m_pPxmBtnGridScaleLabelsTextColor(nullptr),
-    m_rctBtnGridScaleLabelsTextColor(0, 11, 16, 5),
-    m_pBtnGridScaleLabelsTextColor(nullptr),
-    m_pLblGridScaleLabelsTextStyle(nullptr),
-    m_pBtnGridScaleLabelsFontStyleBold(nullptr),
-    m_pBtnGridScaleLabelsFontStyleItalic(nullptr),
-    m_pBtnGridScaleLabelsTextEffectUnderline(nullptr),
-    m_pBtnGridScaleLabelsTextEffectStrikeout(nullptr)
+    m_rctBtnGridScaleLabelsTextColor(0, 11, 16, 5)
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -137,7 +88,7 @@ CWdgtGraphObjGridStyleProperties::CWdgtGraphObjGridStyleProperties(
         /* strAddInfo   */ "" );
 
     // We need to fill the edit controls if the graphical object emits the drawSettingsChanged signal.
-    // The flag is checked if "setGraphObj" is called.
+    // The flag is checked if "setTreeEntry" is called.
     m_bContentUpdateOnDrawSettingsChanged = true;
 
     // <Widget> Headline
@@ -515,11 +466,15 @@ bool CWdgtGraphObjGridStyleProperties::hasChanges() const
 
     bool bHasChanges = false;
 
-    if (m_pGraphObj == nullptr) {
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+    if (pGraphObj == nullptr) {
         bHasChanges = (m_gridSettings != m_pDrawingScene->gridSettings());
     }
-    else if (m_pGraphObj->type() == EGraphObjTypeGroup) {
-        const CGraphObjGroup* pGraphObjGroup = dynamic_cast<const CGraphObjGroup*>(m_pGraphObj);
+    else if (pGraphObj->type() == EGraphObjTypeGroup) {
+        const CGraphObjGroup* pGraphObjGroup = dynamic_cast<const CGraphObjGroup*>(pGraphObj);
         bHasChanges = (m_gridSettings != pGraphObjGroup->gridSettings());
     }
 
@@ -563,11 +518,15 @@ void CWdgtGraphObjGridStyleProperties::applySettings(bool i_bImmediatelyApplySet
     }
 
     if (!hasErrors() && hasChanges()) {
-        if (m_pGraphObj == nullptr) {
+        CGraphObj* pGraphObj = nullptr;
+        if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+            pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+        }
+        if (pGraphObj == nullptr) {
             m_pDrawingScene->setGridSettings(m_gridSettings);
         }
-        else if (m_pGraphObj->type() == EGraphObjTypeGroup) {
-            CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(m_pGraphObj);
+        else if (pGraphObj->type() == EGraphObjTypeGroup) {
+            CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pGraphObj);
             pGraphObjGroup->setGridSettings(m_gridSettings);
         }
     }
@@ -594,11 +553,15 @@ void CWdgtGraphObjGridStyleProperties::fillEditControls()
         traceValues(mthTracer, EMethodDir::Enter);
     }
 
-    if (m_pGraphObj == nullptr) {
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+    if (pGraphObj == nullptr) {
         m_gridSettings = m_pDrawingScene->gridSettings();
     }
-    else if (m_pGraphObj->type() == EGraphObjTypeGroup) {
-        CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(m_pGraphObj);
+    else if (pGraphObj->type() == EGraphObjTypeGroup) {
+        CGraphObjGroup* pGraphObjGroup = dynamic_cast<CGraphObjGroup*>(pGraphObj);
         m_gridSettings = pGraphObjGroup->gridSettings();
     }
 

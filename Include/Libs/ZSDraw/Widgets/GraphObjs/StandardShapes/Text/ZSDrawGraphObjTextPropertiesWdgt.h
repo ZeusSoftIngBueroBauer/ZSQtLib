@@ -83,13 +83,12 @@ public: // ctors and dtor
     CWdgtGraphObjTextProperties(
         CDrawingScene* i_pDrawingScene,
         const QString& i_strObjName,
-        bool i_bAddApplyResetButtons,
-        QWidget* i_pWdgtParent = nullptr);
+        bool i_bAddApplyResetButtons);
     virtual ~CWdgtGraphObjTextProperties();
 public: // instance methods
     void expand(EWidget i_widget, bool i_bExpand);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
-    void setGraphObj(const QString& i_strKeyInTree) override;
+    void setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry) override;
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     bool hasErrors() const override;
     bool hasChanges() const override;

@@ -38,18 +38,10 @@ may result in using the software modules.
 
 #include <QtCore/qsettings.h>
 #include <QtCore/qtimer.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qsplitter.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -73,17 +65,10 @@ public: // ctors and dtor
 
     @param i_pDrawingView [in]
         Drawing view whose graphical objects are shown in the tree view.
-    @param i_pWdgtParent [in]
-        Parent widget (may be nullptr).
-    @param i_wflags [in]
-        Window flags passed on to the base class QWidget.
 */
-CWdgtGraphObjs::CWdgtGraphObjs(
-    CDrawingView* i_pDrawingView,
-    QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+CWdgtGraphObjs::CWdgtGraphObjs(CDrawingView* i_pDrawingView) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
+    QWidget(),
     m_pDrawingView(i_pDrawingView)
 {
     setObjectName(i_pDrawingView->objectName());
@@ -119,7 +104,8 @@ CWdgtGraphObjs::CWdgtGraphObjs(
         m_pWdgtTreeView, &CWdgtGraphObjsTree::currentRowChanged,
         this, &CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged );
 
-    m_pWdgtStackGraphObjsProperties = new CWdgtStackGraphObjsProperties(m_pDrawingView);
+    m_pWdgtStackGraphObjsProperties =
+        new CWdgtStackGraphObjsProperties(m_pDrawingView);
     m_pWdgtStackGraphObjsProperties->setMinimumWidth(180);
     m_pSplitter->addWidget(m_pWdgtStackGraphObjsProperties);
 
@@ -276,18 +262,17 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
         CModelIdxTreeEntry* pModelTreeEntryPrev = static_cast<CModelIdxTreeEntry*>(i_modelIdxPrev.internalPointer());
         bool bObjectChanged = false;
         if (pModelTreeEntryCurr != nullptr) {
-            bObjectChanged = m_pWdgtStackGraphObjsProperties->setGraphObj(pModelTreeEntryCurr->keyInTree());
+            bObjectChanged = m_pWdgtStackGraphObjsProperties->setTreeEntry(pModelTreeEntryCurr->keyInTree());
         }
         else {
-            bObjectChanged = m_pWdgtStackGraphObjsProperties->setGraphObj("");
+            bObjectChanged = m_pWdgtStackGraphObjsProperties->setTreeEntry("");
         }
         if (!bObjectChanged) {
             // Bug in Qt or just impossible to change the current index recursively while
             // processing the signal here. Resetting the model index to the previously
             // selected index works using a queued event with a single shot timer.
             //m_pWdgtTreeView->treeView()->setCurrentIndex(i_modelIdxPrev);
-            m_modelIdxPrev = i_modelIdxPrev;
-            QTimer::singleShot(0, this, SLOT(selectModelIdxPrev()));
+            QTimer::singleShot(0, this, SLOT(selectModelIndex(i_modelIdxPrev)));
         }
     }
 }
@@ -297,17 +282,20 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
            selected row in the tree view after the stacked properties widget
            rejected switching to the newly selected graphical object.
 */
-void CWdgtGraphObjs::selectModelIdxPrev()
+void CWdgtGraphObjs::selectModelIndex(const QModelIndex& i_modelIdx)
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "{" + qModelIndex2Str(i_modelIdx) + "}";
+    }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "selectModelIdxPrev",
-        /* strMthInArgs */ "" );
+        /* strMethod    */ "selectModelIndex",
+        /* strMthInArgs */ strMthInArgs );
 
-    if (m_modelIdxPrev.isValid()) {
-        m_pWdgtTreeView->treeView()->setCurrentIndex(m_modelIdxPrev);
+    if (i_modelIdx.isValid()) {
+        m_pWdgtTreeView->treeView()->setCurrentIndex(i_modelIdx);
     }
-    m_modelIdxPrev = QModelIndex();
 }

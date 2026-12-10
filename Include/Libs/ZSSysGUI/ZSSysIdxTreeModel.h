@@ -32,15 +32,14 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysIdxTree.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 #ifdef ZS_TRACE_GUI_MODELS
 class CTrcAdminObj;
 #endif
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CModelIdxTreeEntry;
 
@@ -263,17 +262,17 @@ protected: // to trace emitting signals for debugging purposes
 protected: // reimplemented to trace emitting signals for debugging purposes
     inline QModelIndex _createIndex( int i_iRow, int i_iCol, void* i_pvData = Q_NULLPTR ) const;
     inline QModelIndex _createIndex( int i_iRow, int i_iCol, quintptr i_uId ) const;
-    void _beginInsertRows( const QModelIndex& i_modelIdxParent, int i_iFirstRow, int i_iLastRow );
+    void _beginInsertRows(const QModelIndex& i_modelIdxParent, int i_iFirstRow, int i_iLastRow);
     void _endInsertRows();
-    void _beginRemoveRows( const QModelIndex &i_modelIdxParent, int i_iFirstRow, int i_iLastRow );
+    void _beginRemoveRows(const QModelIndex &i_modelIdxParent, int i_iFirstRow, int i_iLastRow);
     void _endRemoveRows();
-    bool _beginMoveRows( const QModelIndex& i_modelIdxSourceParent, int i_iRowSourceStart, int i_iRowSourceEnd, const QModelIndex& i_modelIdxDestParent, int i_iRowDest );
+    bool _beginMoveRows(const QModelIndex& i_modelIdxSourceParent, int i_iRowSourceFirst, int i_iRowSourceLast, const QModelIndex& i_modelIdxDestParent, int i_iRowDest);
     void _endMoveRows();
-    void _beginInsertColumns( const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol );
+    void _beginInsertColumns(const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol);
     void _endInsertColumns();
-    void _beginRemoveColumns( const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol );
+    void _beginRemoveColumns(const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol);
     void _endRemoveColumns();
-    bool _beginMoveColumns( const QModelIndex& i_modelIdxSourceParent, int i_iColSourceStart, int i_iColSourceEnd, const QModelIndex& i_modelIdxDestParent, int i_iColDest );
+    bool _beginMoveColumns(const QModelIndex& i_modelIdxSourceParent, int i_iColSourceStart, int i_iColSourceEnd, const QModelIndex& i_modelIdxDestParent, int i_iColDest);
     void _endMoveColumns();
     void _beginResetModel();
     void _endResetModel();
@@ -335,10 +334,6 @@ protected: // instance members
 
 }; // class CModelIdxTree
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeModel_h

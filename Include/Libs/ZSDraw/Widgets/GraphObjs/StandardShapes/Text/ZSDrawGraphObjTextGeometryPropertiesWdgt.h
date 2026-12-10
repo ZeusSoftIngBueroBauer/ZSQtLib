@@ -29,23 +29,17 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace System
-{
-namespace GUI
+namespace ZS::System::GUI
 {
 class CTableView;
 }
-}
-namespace PhysVal
-{
-namespace GUI
+
+namespace ZS::PhysVal::GUI
 {
 class CEditPhysValtemDelegate;
 }
-}
-namespace Draw
+
+namespace ZS::Draw
 {
 class CModelGraphObjTextGeometry;
 
@@ -63,13 +57,12 @@ public: // ctors and dtor
     CWdgtGraphObjTextGeometryProperties(
         CDrawingScene* i_pDrawingScene,
         const QString& i_strNameSpace,
-        const QString& i_strObjName,
-        QWidget* i_pWdgtParent = nullptr);
+        const QString& i_strObjName);
     virtual ~CWdgtGraphObjTextGeometryProperties();
 public: // instance methods
     void expand(bool i_bExpand);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
-    void setGraphObj(const QString& i_strKeyInTree) override;
+    void setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry) override;
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     bool hasErrors() const override;
     bool hasChanges() const override;
@@ -83,31 +76,29 @@ protected slots:
     void onModelGeometryContentChanged();
 private: // instance members
     /*!< Headline with collapse button. */
-    QWidget* m_pWdgtHeadline;
-    QHBoxLayout* m_pLytWdgtHeadline;
+    QWidget* m_pWdgtHeadline = nullptr;
+    QHBoxLayout* m_pLytWdgtHeadline = nullptr;
     QPixmap m_pxmBtnDown;
     QPixmap m_pxmBtnUp;
-    QPushButton* m_pBtnCollapse;
-    QLabel* m_pLblHeadlineIcon;
-    QLabel* m_pLblHeadline;
-    ZS::System::GUI::CSepLine* m_pSepHeadline;
+    QPushButton* m_pBtnCollapse = nullptr;
+    QLabel* m_pLblHeadlineIcon = nullptr;
+    QLabel* m_pLblHeadline = nullptr;
+    ZS::System::GUI::CSepLine* m_pSepHeadline = nullptr;
     /*!< Table View Widget. */
-    QWidget* m_pWdgtGeometry;
-    QVBoxLayout* m_pLytWdgtGeometry;
-    QHBoxLayout* m_pLytLineTableViewButtons;
-    QPushButton* m_pBtnResizeRowsAndColumnsToContents;
-    QLabel* m_pLblResizeGraphObjToContent;
-    QPushButton* m_pBtnResizeGraphObjToContent;
-    QVBoxLayout* m_pLytGeometryTableView;
-    ZS::System::GUI::CTableView* m_pTableViewGeometry;
-    ZS::PhysVal::GUI::CEditPhysValtemDelegate* m_pEdtPhysValDelegateXVal;
-    ZS::PhysVal::GUI::CEditPhysValtemDelegate* m_pEdtPhysValDelegateYVal;
-    CModelGraphObjTextGeometry* m_pModelGeometry;
+    QWidget* m_pWdgtGeometry = nullptr;
+    QVBoxLayout* m_pLytWdgtGeometry = nullptr;
+    QHBoxLayout* m_pLytLineTableViewButtons = nullptr;
+    QPushButton* m_pBtnResizeRowsAndColumnsToContents = nullptr;
+    QLabel* m_pLblResizeGraphObjToContent = nullptr;
+    QPushButton* m_pBtnResizeGraphObjToContent = nullptr;
+    QVBoxLayout* m_pLytGeometryTableView = nullptr;
+    ZS::System::GUI::CTableView* m_pTableViewGeometry = nullptr;
+    ZS::PhysVal::GUI::CEditPhysValtemDelegate* m_pEdtPhysValDelegateXVal = nullptr;
+    ZS::PhysVal::GUI::CEditPhysValtemDelegate* m_pEdtPhysValDelegateYVal = nullptr;
+    CModelGraphObjTextGeometry* m_pModelGeometry = nullptr;
 
 }; // class CWdgtGraphObjTextGeometryProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawGraphObjTextGeometryPropertiesWdgt_h

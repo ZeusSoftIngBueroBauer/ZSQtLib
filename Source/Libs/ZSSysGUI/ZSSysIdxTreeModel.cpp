@@ -444,10 +444,6 @@ CModelIdxTree::CModelIdxTree(
     m_bNamesAreEditable(i_bNamesAreEditable),
     m_supportedDropActions(i_supportedDropActions),
     m_ariClmWidths(QVector<int>(EColumnCount))
-    #ifdef ZS_TRACE_GUI_MODELS
-    ,m_pTrcAdminObj(nullptr),
-    m_pTrcAdminObjNoisyMethods(nullptr)
-    #endif
 {
     fillRoleNames();
 
@@ -553,15 +549,6 @@ CModelIdxTree::~CModelIdxTree()
     m_pTrcAdminObj = nullptr;
     m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
-
-    m_pIdxTree = nullptr;
-    m_bNamesAreEditable = false;
-    m_supportedDropActions = static_cast<Qt::DropAction>(0);
-    m_bExcludeLeaves = false;
-    m_sortOrder = static_cast<EIdxTreeSortOrder>(0);
-    m_mappModelTreeEntries.clear();
-    m_pModelRootEntry = nullptr;
-    m_ariClmWidths.clear();
 }
 
 /*==============================================================================
@@ -580,12 +567,9 @@ void CModelIdxTree::setIdxTree( QObject* i_pIdxTree )
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        if( m_pIdxTree == nullptr ) {
-            strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
-        }
-        else {
-            strMthInArgs  = "IdxTreeOrig: " + QString(m_pIdxTree == nullptr ? "nullptr" : m_pIdxTree->objectName());
-            strMthInArgs += ", IdxTreeNew: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        strMthInArgs = QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        if (m_pIdxTree == nullptr) {
+            strMthInArgs += ", Orig: " + QString(m_pIdxTree == nullptr ? "nullptr" : m_pIdxTree->objectName());
         }
     }
     CMethodTracer mthTracer(
@@ -1111,10 +1095,6 @@ void CModelIdxTree::setSortOrder(
     }
     else
     {
-        //CModelIdxTreeEntry* pModelTreeEntry;
-        //int                 idxModelTreeEntry;
-        //CModelIdxTreeEntry* pModelBranch;
-
         if( i_bRecursive )
         {
             for( int idxTreeEntryChild = i_pModelBranch->count()-1; idxTreeEntryChild >= 0; --idxTreeEntryChild )
@@ -1757,11 +1737,10 @@ void CModelIdxTree::onIdxTreeEntryMoved(
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = ", NewKey: " + i_strNewKeyInTree;
-        strMthInArgs += ", OrigKey: " + i_strOrigKeyInTree;
-        strMthInArgs += ", TargetBranch: " + i_strKeyInTreeOfTargetBranch;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = ", NewKey: " + i_strNewKeyInTree +
+            ", OrigKey: " + i_strOrigKeyInTree +
+            ", TargetBranch: " + i_strKeyInTreeOfTargetBranch;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -1786,29 +1765,25 @@ void CModelIdxTree::onIdxTreeEntryMoved(
 
     // Please note that the model may not contain each index tree entry as a filter
     // may have been applied.
-    if( pModelTreeEntry != nullptr && pModelTargetBranch != nullptr )
-    {
+    if (pModelTreeEntry != nullptr && pModelTargetBranch != nullptr) {
         CModelIdxTreeEntry* pModelParentBranchPrev = pModelTreeEntry->parentBranch();
-
         QModelIndex modelIdxParentPrev = _createIndex(pModelParentBranchPrev->indexInParentBranch(), 0, pModelParentBranchPrev);
         int idxInParentBranchPrev = pModelTreeEntry->indexInParentBranch();
         _beginRemoveRows(modelIdxParentPrev, idxInParentBranchPrev, idxInParentBranchPrev);
         pModelParentBranchPrev->remove(pModelTreeEntry);
         _endRemoveRows();
-
         int idxInParentBranch = pModelTargetBranch->add(pModelTreeEntry);
         QModelIndex modelIdxTargetBranch = _createIndex(idxInParentBranch, 0, pModelTargetBranch);
         _beginInsertRows(modelIdxTargetBranch, idxInParentBranch, idxInParentBranch);
         _endInsertRows();
     }
-} // onIdxTreeEntryMoved
+}
 
 //------------------------------------------------------------------------------
 /*! 
 */
 void CModelIdxTree::onIdxTreeEntryKeyInTreeChanged(
-    const QString& i_strNewKeyInTree,
-    const QString& i_strOrigKeyInTree )
+    const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS

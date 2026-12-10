@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/GraphObjs/Common/ZSDrawGraphObjPropertiesAbstractWdgt.h"
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CWdgtGraphObjFillStyleProperties;
@@ -62,7 +60,7 @@ public: // ctors and dtor
 public: // instance methods
     void expand(EWidget i_widget, bool i_bExpand);
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
-    void setGraphObj(const QString& i_strKeyInTree) override;
+    void setTreeEntry(ZS::System::CIdxTreeEntry* i_pTreeEntry) override;
 public: // overridables of base class CWdgtGraphObjPropertiesAbstract
     bool hasErrors() const override;
     bool hasChanges() const override;
@@ -73,14 +71,12 @@ protected slots:
     void onWdgtFillStyleContentChanged();
     void onWdgtTextStyleContentChanged();
 protected: // instance members
-    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle;
-    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle;
-    CWdgtGraphObjTextStyleProperties* m_pWdgtTextStyle;
+    CWdgtGraphObjLineStyleProperties* m_pWdgtLineStyle = nullptr;
+    CWdgtGraphObjFillStyleProperties* m_pWdgtFillStyle = nullptr;
+    CWdgtGraphObjTextStyleProperties* m_pWdgtTextStyle = nullptr;
 
 }; // class CWdgtDrawingViewProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawingViewDrawSettingsWdgt_h
