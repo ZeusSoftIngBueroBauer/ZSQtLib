@@ -242,16 +242,6 @@
             <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
         </GeometryLabels>
     </GraphObj>
-    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect1">
-        <DrawSettings FillColor="#f187ff" FillStyle="Dense3Pattern"/>
-        <Geometry Center="392.000, 128.000" Size="684.000, 164.000" Angle="0.0 °"/>
-        <TextLabels/>
-        <GeometryLabels>
-            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
-            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
-            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
-        </GeometryLabels>
-    </GraphObj>
     <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect2">
         <Geometry Center="317.000, 373.500" Size="534.000, 299.000" Angle="0.0 °"/>
         <TextLabels/>
@@ -263,6 +253,16 @@
     </GraphObj>
     <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect3">
         <Geometry Center="660.500, 372.500" Size="143.000, 297.000" Angle="0.0 °"/>
+        <TextLabels/>
+        <GeometryLabels>
+            <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Height" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>
+            <Label Key="Width" Text="" SelPt="BoundingRect.BottomCenter" Distance="0 px, 0 °" Visible="false"/>
+        </GeometryLabels>
+    </GraphObj>
+    <GraphObj FactoryGroupName="Standard Shapes" ObjectType="Rect" ObjectName="Rect1">
+        <DrawSettings FillColor="#fff187ff" FillStyle="SolidPattern"/>
+        <Geometry Center="392.000, 128.000" Size="684.000, 164.000" Angle="0.0 °"/>
         <TextLabels/>
         <GeometryLabels>
             <Label Key="Angle" Text="" SelPt="BoundingRect.RightCenter" Distance="0 px, 0 °" Visible="false"/>

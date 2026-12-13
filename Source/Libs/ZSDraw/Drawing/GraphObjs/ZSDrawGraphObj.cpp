@@ -865,15 +865,17 @@ void CGraphObj::setKeyInTree( const QString& i_strKey )
 }
 
 //------------------------------------------------------------------------------
-/*! Sets the key of the entry in the index tree.
+/*! Overwrites the method of the base class.
 
-This method is for internal use only and is implicitely called by the
-index tree if the name or the parent of an entry is changed.
+    A graphical object may be moved within a parent to modify the stacking order.
+    On moving the object, the entries index in the parent's list is changed.
+    If the object is moved the desired stacking order need to be forwarded to
+    the graphics scene by applying "stackBefore" to the graphics item correspondingly.
 
-If the name or the parent of the object is changed the name and path indicated
-in visible labels must be updated.
-
-@param i_strKey [in] New key of the tree entry.
+    @param i_idx [in]
+        New index of the entry in the vector of its parent branch.
+        -1 indicates that the entry is no longer part (or is about to be removed)
+        from its current parent.
 */
 void CGraphObj::setIndexInParentBranch(int i_idx)
 //------------------------------------------------------------------------------
@@ -889,22 +891,20 @@ void CGraphObj::setIndexInParentBranch(int i_idx)
         /* strMethod    */ "CGraphObj::setIndexInParentBranch",
         /* strAddInfo   */ strMthInArgs);
 
-    if (m_idxInParentBranch != i_idx)
-    {
+    if ((i_idx >= 0) && (m_idxInParentBranch != i_idx)) {
         int idxOld = m_idxInParentBranch;
         CIdxTreeEntry::setIndexInParentBranch(i_idx);
         emit_indexInParentBranchChanged(m_idxInParentBranch, idxOld);
-
         if (parentBranch() != nullptr) {
             int idxPredecessor = m_idxInParentBranch - 1;
             int idxSuccessor = m_idxInParentBranch + 1;
             CGraphObj* pGraphObjPredecessor = nullptr;
             CGraphObj* pGraphObjSuccessor = nullptr;
-            if (idxPredecessor >= 0)  {
+            if (idxPredecessor >= 0) {
                 pGraphObjPredecessor =
                     dynamic_cast<CGraphObj*>(parentBranch()->at(idxPredecessor));
             }
-            if (idxSuccessor < (parentBranch()->count())) {
+            if ((idxSuccessor > 0) && (idxSuccessor < (parentBranch()->count()))) {
                 pGraphObjSuccessor =
                     dynamic_cast<CGraphObj*>(parentBranch()->at(idxSuccessor));
             }
@@ -925,12 +925,12 @@ void CGraphObj::setIndexInParentBranch(int i_idx)
 }
 
 //------------------------------------------------------------------------------
-void CGraphObj::setStackingOrderPredecessor(CGraphObj* i_pGraphObj)
+void CGraphObj::setStackingOrderPredecessor(CGraphObj* i_pGraphObjPredecessor)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
+        strMthInArgs = QString(i_pGraphObjPredecessor == nullptr ? "null" : i_pGraphObjPredecessor->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
@@ -942,16 +942,22 @@ void CGraphObj::setStackingOrderPredecessor(CGraphObj* i_pGraphObj)
         traceStackingOrder(mthTracer, EMethodDir::Enter);
     }
 
-    if (m_pGraphObjStackingOrderPredecessor != i_pGraphObj) {
-        QGraphicsItem* pGraphicsItemPredecessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
+    if (m_pGraphObjStackingOrderPredecessor != i_pGraphObjPredecessor) {
+        QGraphicsItem* pGraphicsItemPredecessor = dynamic_cast<QGraphicsItem*>(i_pGraphObjPredecessor);
         QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
         if (pGraphicsItemThis == nullptr) {
             throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
         }
         if (pGraphicsItemPredecessor != nullptr) {
+            // Stack the predecessor before this in order to draw the predecessor behind this item.
+            // In other words, this item will visually appear on top of the predecessor.
+            // As only items with the same Z value are moved (and which need moving), the Z value
+            // of the siblings are temporarily set to the same value.
+            double fZValuePrev = i_pGraphObjPredecessor->setStackingOrderZValue(pGraphicsItemThis->zValue());
             pGraphicsItemPredecessor->stackBefore(pGraphicsItemThis);
+            i_pGraphObjPredecessor->setStackingOrderZValue(fZValuePrev);
         }
-        m_pGraphObjStackingOrderPredecessor = i_pGraphObj;
+        m_pGraphObjStackingOrderPredecessor = i_pGraphObjPredecessor;
         emit_stackingOrderChanged(m_pGraphObjStackingOrderPredecessor, m_pGraphObjStackingOrderSuccessor);
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
@@ -960,12 +966,12 @@ void CGraphObj::setStackingOrderPredecessor(CGraphObj* i_pGraphObj)
 }
 
 //------------------------------------------------------------------------------
-void CGraphObj::setStackingOrderSuccessor(CGraphObj* i_pGraphObj)
+void CGraphObj::setStackingOrderSuccessor(CGraphObj* i_pGraphObjSuccessor)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjItemChange, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = QString(i_pGraphObj == nullptr ? "null" : i_pGraphObj->path());
+        strMthInArgs = QString(i_pGraphObjSuccessor == nullptr ? "null" : i_pGraphObjSuccessor->path());
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjItemChange,
@@ -977,16 +983,22 @@ void CGraphObj::setStackingOrderSuccessor(CGraphObj* i_pGraphObj)
         traceStackingOrder(mthTracer, EMethodDir::Enter);
     }
 
-    if (m_pGraphObjStackingOrderSuccessor != i_pGraphObj) {
-        QGraphicsItem* pGraphicsItemSuccessor = dynamic_cast<QGraphicsItem*>(i_pGraphObj);
+    if (m_pGraphObjStackingOrderSuccessor != i_pGraphObjSuccessor) {
+        QGraphicsItem* pGraphicsItemSuccessor = dynamic_cast<QGraphicsItem*>(i_pGraphObjSuccessor);
         QGraphicsItem* pGraphicsItemThis = dynamic_cast<QGraphicsItem*>(this);
         if (pGraphicsItemThis == nullptr) {
             throw CException(__FILE__, __LINE__, EResultInvalidDynamicTypeCast);
         }
         if (pGraphicsItemSuccessor != nullptr) {
+            // Stack this item before the successor in order to draw this item behind the successor.
+            // In other words, this item will visually appear behind the successor.
+            // As only items with the same Z value are moved (and which need moving), the Z value
+            // of the siblings are temporarily set to the same value.
+            double fZValuePrev = setStackingOrderZValue(pGraphicsItemSuccessor->zValue());
             pGraphicsItemThis->stackBefore(pGraphicsItemSuccessor);
+            setStackingOrderZValue(fZValuePrev);
         }
-        m_pGraphObjStackingOrderSuccessor = i_pGraphObj;
+        m_pGraphObjStackingOrderSuccessor = i_pGraphObjSuccessor;
         emit_stackingOrderChanged(m_pGraphObjStackingOrderPredecessor, m_pGraphObjStackingOrderSuccessor);
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
@@ -4340,14 +4352,27 @@ double CGraphObj::bringToFrontByIncreasingZValue()
 
     You must call this method instead of setZValue of QGraphicsItem.
 
+    Two values are stored. The original version is the ZValue which will be
+    initially used and if "resetStackingOrderZValueToOriginalValue" is called.
+    The current version is the ZValue which is currently set at the graphics item
+    and is considered to be the effective value (as getStackingOrderZValue returns
+    as default the current version).
+
+    The current and original versions are mainly used to temporarily modify the
+    ZValue to bring the object in front and back again.
+
+    In addition, when changing the ZValue, the method returns the previous ZValue
+    value used by the graphics item. This way it is possible to temporarily change
+    change the zValue if needed as follows:
+
+        double fZValuePrev = setStackingOrderZValue(zValueNew);
+        .... do something
+        setStackingOrderZValue(fZValuePrev); // restore zValue
+
     @param [in] i_fZValue
+        ZValue to be set.
     @param [in] i_version
-         Two values are stored. The original version is the ZValue which
-         will be initially used and if resetStackingOrderZValueToOriginalValue
-         is called. The current version is the ZValue which is currently set
-         at the graphics item. The current and original versions are mainly
-         used to temporarily modify the ZValue to bring the object in front
-         and back again.
+        Range [Original, Current], default: Current
 
     @return zValue which was set before at the graphics item
 */

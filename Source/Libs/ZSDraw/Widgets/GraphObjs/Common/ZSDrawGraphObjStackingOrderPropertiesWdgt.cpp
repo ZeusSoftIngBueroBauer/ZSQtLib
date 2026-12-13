@@ -163,10 +163,10 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
 
           |     0    |1| 2 |3|  4  |5| 6   |7| 8    | 
         --+----------+-+---+-+-----+-+-----+-+------+----
-        0 |          | |   | |     | |     | |      |<-->
-        1 |          | |   | |     | |     | |      |<-->
-        2 |          | |   | |     | |     | |      |<-->
-        3 |IndexInPar| |   | |     | |     | |      |<-->
+        0 |Lbl       | |Edt| |     | |     | |      |<-->
+        1 |Lbl       | |Cmb| |     | |     | |      |<-->
+        2 |Lbl       | |Cmb| |     | |     | |      |<-->
+        3 |Lbl       | |Edt| |     | |     | |      |<-->
     */
 
     int iClmCount = 9;
@@ -177,18 +177,18 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
 
     // Row 0:
     const int iClmLblStackingOrderZValue = 0;
-    const int iClmEdtStackingOrderZValue = 3;
+    const int iClmEdtStackingOrderZValue = 2;
     // Row 1:
     const int iClmLblStackingOrderPredecessor = 0;
-    const int iClmCmbStackingOrderMoveToFront = 3;
+    const int iClmCmbStackingOrderMoveToFront = 2;
     const int iClmEdtStackingOrderPredecessor = 4;
     // Row 2:
     const int iClmLblStackingOrderSuccessor = 0;
-    const int iClmCmbStackingOrderMoveToBack = 3;
+    const int iClmCmbStackingOrderMoveToBack = 2;
     const int iClmEdtStackingOrderSuccessor = 4;
     // Row 3:
     const int iClmLblIndexInParentBranch = 0;
-    const int iClmEdtIndexInParentBranch = 3;
+    const int iClmEdtIndexInParentBranch = 2;
 
     // <Row 0> ZValue
     //----------------------------
@@ -204,6 +204,7 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
     m_pEdtStackingOrderZValue->setRange(0.0, 1000.0);
     m_pEdtStackingOrderZValue->setSingleStep(0.1);
     m_pEdtStackingOrderZValue->setValue(0.0);
+    m_pEdtStackingOrderZValue->setEnabled(false);
     m_pLytWdgtStackingOrderSettings->addWidget(m_pEdtStackingOrderZValue, iRow, iClm);
     QObject::connect(
         m_pEdtStackingOrderZValue, static_cast<void (QDoubleSpinBox::*)(double)>(&QDoubleSpinBox::valueChanged),
@@ -218,26 +219,26 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
     m_pLblStackingOrderPredecessor = new QLabel("Predecessor:");
     m_pLytWdgtStackingOrderSettings->addWidget(m_pLblStackingOrderPredecessor, iRow, iClm);
 
-    QIcon iconEditMoveToFront;
-    QPixmap pxmEditMoveToFront(":/ZS/Draw/EditMoveToFront16x16.png");
-    iconEditMoveToFront.addPixmap(pxmEditMoveToFront);
+    QIcon iconEditMoveToBack;
+    QPixmap pxmEditMoveToBack(":/ZS/Draw/EditMoveToBack16x16.png");
+    iconEditMoveToBack.addPixmap(pxmEditMoveToBack);
 
-    QIcon iconEditMoveToTop;
-    QPixmap pxmEditMoveToTop(":/ZS/Draw/EditMoveToTop16x16.png");
-    iconEditMoveToTop.addPixmap(pxmEditMoveToTop);
+    QIcon iconEditMoveToBottom;
+    QPixmap pxmEditMoveToBottom(":/ZS/Draw/EditMoveToBottom16x16.png");
+    iconEditMoveToBottom.addPixmap(pxmEditMoveToBottom);
 
-    iClm = iClmCmbStackingOrderMoveToFront;
-    m_pCmbStackingOrderMoveToFront = new ZS::System::GUI::CComboBoxIconOnly();
-    m_pCmbStackingOrderMoveToFront->addItem(iconEditMoveToFront, "Move one level up");
-    m_pCmbStackingOrderMoveToFront->addItem(iconEditMoveToTop, "Move to top");
-    m_pCmbStackingOrderMoveToFront->setStatusTip(tr("Move the selected item(s) to front"));
-    m_pCmbStackingOrderMoveToFront->setEnabled(true);
-    m_pCmbStackingOrderMoveToFront->setMaximumWidth(64);
-    m_pLytWdgtStackingOrderSettings->addWidget(m_pCmbStackingOrderMoveToFront, iRow, iClm);
+    iClm = iClmCmbStackingOrderMoveToBack;
+    m_pCmbStackingOrderMoveToBack = new ZS::System::GUI::CComboBoxIconOnly();
+    m_pCmbStackingOrderMoveToBack->addItem(iconEditMoveToBack, "Move one level back");
+    m_pCmbStackingOrderMoveToBack->addItem(iconEditMoveToBottom, "Move to background");
+    m_pCmbStackingOrderMoveToBack->setStatusTip(tr("Move the selected item(s) to back"));
+    m_pCmbStackingOrderMoveToBack->setEnabled(true);
+    m_pCmbStackingOrderMoveToBack->setMaximumWidth(64);
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pCmbStackingOrderMoveToBack, iRow, iClm);
 
     QObject::connect(
-        m_pCmbStackingOrderMoveToFront, &QComboBox::activated,
-        this, &CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivated);
+        m_pCmbStackingOrderMoveToBack, &QComboBox::activated,
+        this, &CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToBackActivated);
 
     iClm = iClmEdtStackingOrderPredecessor;
     m_pEdtStackingOrderPredecessor = new QLabel();
@@ -252,26 +253,26 @@ CWdgtGraphObjStackingOrderProperties::CWdgtGraphObjStackingOrderProperties(
     m_pLblStackingOrderSuccessor = new QLabel("Successor:");
     m_pLytWdgtStackingOrderSettings->addWidget(m_pLblStackingOrderSuccessor, iRow, iClm);
 
-    QIcon iconEditMoveToBack;
-    QPixmap pxmEditMoveToBack(":/ZS/Draw/EditMoveToBack16x16.png");
-    iconEditMoveToBack.addPixmap(pxmEditMoveToBack);
+    QIcon iconEditMoveToFront;
+    QPixmap pxmEditMoveToFront(":/ZS/Draw/EditMoveToFront16x16.png");
+    iconEditMoveToFront.addPixmap(pxmEditMoveToFront);
 
-    QIcon iconEditMoveToBottom;
-    QPixmap pxmEditMoveToBottom(":/ZS/Draw/EditMoveToBottom16x16.png");
-    iconEditMoveToBottom.addPixmap(pxmEditMoveToBottom);
+    QIcon iconEditMoveToTop;
+    QPixmap pxmEditMoveToTop(":/ZS/Draw/EditMoveToTop16x16.png");
+    iconEditMoveToTop.addPixmap(pxmEditMoveToTop);
 
-    iClm = iClmCmbStackingOrderMoveToBack;
-    m_pCmbStackingOrderMoveToBack = new ZS::System::GUI::CComboBoxIconOnly();
-    m_pCmbStackingOrderMoveToBack->addItem(iconEditMoveToBack, "Move one level down");
-    m_pCmbStackingOrderMoveToBack->addItem(iconEditMoveToBottom, "Move to bottom");
-    m_pCmbStackingOrderMoveToBack->setStatusTip(tr("Move the selected item(s) to back"));
-    m_pCmbStackingOrderMoveToBack->setEnabled(true);
-    m_pCmbStackingOrderMoveToBack->setMaximumWidth(64);
-    m_pLytWdgtStackingOrderSettings->addWidget(m_pCmbStackingOrderMoveToBack, iRow, iClm);
+    iClm = iClmCmbStackingOrderMoveToFront;
+    m_pCmbStackingOrderMoveToFront = new ZS::System::GUI::CComboBoxIconOnly();
+    m_pCmbStackingOrderMoveToFront->addItem(iconEditMoveToFront, "Move one level forward");
+    m_pCmbStackingOrderMoveToFront->addItem(iconEditMoveToTop, "Move to forefront");
+    m_pCmbStackingOrderMoveToFront->setStatusTip(tr("Move the selected item(s) to front"));
+    m_pCmbStackingOrderMoveToFront->setEnabled(true);
+    m_pCmbStackingOrderMoveToFront->setMaximumWidth(64);
+    m_pLytWdgtStackingOrderSettings->addWidget(m_pCmbStackingOrderMoveToFront, iRow, iClm);
 
     QObject::connect(
-        m_pCmbStackingOrderMoveToBack, &QComboBox::activated,
-        this, &CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToBackActivated);
+        m_pCmbStackingOrderMoveToFront, &QComboBox::activated,
+        this, &CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivated);
 
     iClm = iClmEdtStackingOrderSuccessor;
     m_pEdtStackingOrderSuccessor = new QLabel();
@@ -483,29 +484,54 @@ void CWdgtGraphObjStackingOrderProperties::fillEditControls()
         pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
     }
 
-    m_idxInParentBranch = -1;
+    int idxInParentBranch = m_idxInParentBranch;
     if (pGraphObj != nullptr) {
-        m_idxInParentBranch = pGraphObj->indexInParentBranch();
+        idxInParentBranch = pGraphObj->indexInParentBranch();
     }
-    updateEditIndexInParentBranch(m_idxInParentBranch);
+    if (idxInParentBranch != m_idxInParentBranch) {
+        m_idxInParentBranch = idxInParentBranch;
+        updateEditIndexInParentBranch(m_idxInParentBranch);
+        if (m_idxInParentBranch > 0) {
+            m_pCmbStackingOrderMoveToBack->setEnabled(true);
+        }
+        else {
+            m_pCmbStackingOrderMoveToBack->setEnabled(false);
+        }
+        bool bEdtEnabled = false;
+        if (pGraphObj->parentBranch() != nullptr) {
+            if (m_idxInParentBranch < (pGraphObj->parentBranch()->count() - 1)) {
+                bEdtEnabled = true;
+            }
+        }
+        m_pCmbStackingOrderMoveToFront->setEnabled(bEdtEnabled);
+    }
 
-    m_fStackingOrderZValue = 0.0;
+    double fStackingOrderZValue = m_fStackingOrderZValue;
     if (pGraphObj != nullptr) {
-        m_fStackingOrderZValue = pGraphObj->getStackingOrderZValue();
+        fStackingOrderZValue = pGraphObj->getStackingOrderZValue();
     }
-    updateEditStackingOrderZValue(m_fStackingOrderZValue);
+    if (fStackingOrderZValue != m_fStackingOrderZValue) {
+        m_fStackingOrderZValue = fStackingOrderZValue;
+        updateEditStackingOrderZValue(m_fStackingOrderZValue);
+    }
 
-    m_strGraphObjPredecessor = "";
+    QString strGraphObjPredecessor = m_strGraphObjPredecessor;
     if ((pGraphObj != nullptr) && (pGraphObj->getStackingOrderPredecessor() != nullptr)) {
-        m_strGraphObjPredecessor = pGraphObj->getStackingOrderPredecessor()->path();
+        strGraphObjPredecessor = pGraphObj->getStackingOrderPredecessor()->path();
     }
-    updateEditStackingOrderPredecessor(m_strGraphObjPredecessor);
+    if (strGraphObjPredecessor != m_strGraphObjPredecessor) {
+        m_strGraphObjPredecessor = strGraphObjPredecessor;
+        updateEditStackingOrderPredecessor(m_strGraphObjPredecessor);
+    }
 
-    m_strGraphObjSuccessor = "";
+    QString strGraphObjSuccessor = m_strGraphObjSuccessor;
     if ((pGraphObj != nullptr) && (pGraphObj->getStackingOrderSuccessor() != nullptr)) {
-        m_strGraphObjSuccessor = pGraphObj->getStackingOrderSuccessor()->path();
+        strGraphObjSuccessor = pGraphObj->getStackingOrderSuccessor()->path();
     }
-    updateEditStackingOrderSuccessor(m_strGraphObjSuccessor);
+    if (strGraphObjSuccessor != m_strGraphObjSuccessor) {
+        m_strGraphObjSuccessor = strGraphObjSuccessor;
+        updateEditStackingOrderSuccessor(m_strGraphObjSuccessor);
+    }
 
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
         traceValues(mthTracer, EMethodDir::Leave);
@@ -568,42 +594,6 @@ void CWdgtGraphObjStackingOrderProperties::onEdtStackingOrderZValueChanged(doubl
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Slot called if an item of the combo box "Edit - Move - ToFront" has been selected.
-
-    @param [in] i_idx
-        Index of the selected item.
-*/
-void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivated(int i_idx)
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Idx: " + QString::number(i_idx);
-    }
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObj,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "onCmbStackingOrderMoveToFrontActivated",
-        /* strAddInfo   */ strMthInArgs);
-
-    bool bMoveOneStepUp = (i_idx == 0);
-    m_pCmbStackingOrderMoveToFront->setCurrentIndex(0);
-
-    CGraphObj* pGraphObj = nullptr;
-    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
-        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
-    }
-
-    if ((pGraphObj != nullptr) && (pGraphObj->parentBranch() != nullptr)) {
-        if (bMoveOneStepUp && (m_idxInParentBranch > 0)) {
-            int idxPredecessor = m_idxInParentBranch - 1;
-            m_pDrawingScene->getGraphObjsIdxTree()->move(
-                pGraphObj, pGraphObj->parentBranch(), idxPredecessor);
-        }
-    }
-}
-
-//------------------------------------------------------------------------------
 /*! @brief Slot called if an item of the combo box "Edit - Move - ToBack" has been selected.
 
     @param [in] i_idx
@@ -629,13 +619,76 @@ void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToBackActivated
     if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
         pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
     }
-
     if ((pGraphObj != nullptr) && (pGraphObj->parentBranch() != nullptr)) {
-        if (bMoveOneStepDown && (m_idxInParentBranch < (pGraphObj->parentBranch()->count() - 1))) {
-            int idxSuccessor = m_idxInParentBranch + 1;
-            m_pDrawingScene->getGraphObjsIdxTree()->move(
-                pGraphObj, pGraphObj->parentBranch(), idxSuccessor);
-            //QTimer::singleShot(0, this, SLOT(selectModelIndex(m_modelIdx)));
+        if (m_idxInParentBranch > 0) {
+            if (bMoveOneStepDown) {
+                int idxPredecessor = m_idxInParentBranch - 1;
+                m_pDrawingScene->getGraphObjsIdxTree()->move(
+                    pGraphObj, pGraphObj->parentBranch(), idxPredecessor);
+                // The selected node is changed. But we want to keep editing the node
+                // for which we changed the stacking order. Otherwise changes to draw
+                // settings or the geometry would get lost or force the user to accept
+                // changing the selected node.
+                // This should be fixed by keeping the selected node in the index tree.
+                // Currently, on moving nodes, the tree entries are first removed and
+                // afterwards inserted at the new position
+                // "begin/end removeRows" and "begin/end insertRows" should be changed to "begin/end moveRows".
+                //QTimer::singleShot(0, this, SLOT(selectModelIndex(m_modelIdx)));
+            }
+            else {
+                m_pDrawingScene->getGraphObjsIdxTree()->move(
+                    pGraphObj, pGraphObj->parentBranch(), 0);
+            }
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Slot called if an item of the combo box "Edit - Move - ToFront" has been selected.
+
+    @param [in] i_idx
+        Index of the selected item.
+*/
+void CWdgtGraphObjStackingOrderProperties::onCmbStackingOrderMoveToFrontActivated(int i_idx)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx: " + QString::number(i_idx);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "onCmbStackingOrderMoveToFrontActivated",
+        /* strAddInfo   */ strMthInArgs);
+
+    bool bMoveOneStepUp = (i_idx == 0);
+    m_pCmbStackingOrderMoveToFront->setCurrentIndex(0);
+
+    CGraphObj* pGraphObj = nullptr;
+    if ((m_pTreeEntry != nullptr) && !m_pTreeEntry->isRoot()) {
+        pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
+    }
+    if ((pGraphObj != nullptr) && (pGraphObj->parentBranch() != nullptr)) {
+        if (m_idxInParentBranch < (pGraphObj->parentBranch()->count() - 1)) {
+            if (bMoveOneStepUp) {
+                int idxSuccessor = m_idxInParentBranch + 1;
+                m_pDrawingScene->getGraphObjsIdxTree()->move(
+                    pGraphObj, pGraphObj->parentBranch(), idxSuccessor);
+                // The selected node is changed. But we want to keep editing the node
+                // for which we changed the stacking order. Otherwise changes to draw
+                // settings or the geometry would get lost or force the user to accept
+                // changing the selected node.
+                // This should be fixed by keeping the selected node in the index tree.
+                // Currently, on moving nodes, the tree entries are first removed and
+                // afterwards inserted at the new position
+                // "begin/end removeRows" and "begin/end insertRows" should be changed to "begin/end moveRows".
+                //QTimer::singleShot(0, this, SLOT(selectModelIndex(m_modelIdx)));
+            }
+            else {
+                m_pDrawingScene->getGraphObjsIdxTree()->move(
+                    pGraphObj, pGraphObj->parentBranch(), pGraphObj->parentBranch()->count() - 1);
+            }
         }
     }
 }

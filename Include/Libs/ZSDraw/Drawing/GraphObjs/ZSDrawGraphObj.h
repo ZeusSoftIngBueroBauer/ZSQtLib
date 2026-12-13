@@ -604,8 +604,8 @@ public: // overridables of base class CIdxTreeEntry
     void setName(const QString& i_strName) override;
     void setKeyInTree(const QString& i_strKey) override;
     void setIndexInParentBranch(int i_idx) override;
-    void setStackingOrderPredecessor(CGraphObj* i_pGraphObj);
-    void setStackingOrderSuccessor(CGraphObj* i_pGraphObj);
+    void setStackingOrderPredecessor(CGraphObj* i_pGraphObjPredecessor);
+    void setStackingOrderSuccessor(CGraphObj* i_pGraphObjSuccessor);
     CGraphObj* getStackingOrderPredecessor();
     CGraphObj* getStackingOrderSuccessor();
 public: // instance methods

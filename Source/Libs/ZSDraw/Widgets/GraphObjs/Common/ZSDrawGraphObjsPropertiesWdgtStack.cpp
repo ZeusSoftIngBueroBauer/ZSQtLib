@@ -169,18 +169,18 @@ bool CWdgtStackGraphObjsProperties::setTreeEntry(const QString& i_strKeyInTree)
             dynamic_cast<CWdgtGraphObjPropertiesAbstract*>(m_pScrollArea->widget());
         if (pWdgtPropertiesPrev != nullptr) {
             if (pTreeEntryPrev != nullptr && !pTreeEntryPrev->isAboutToBeDestroyed()) {
+                QString strGraphObjName;
+                if (pTreeEntryPrev->isRoot()) {
+                    strGraphObjTypePrev = "DrawingView";
+                }
+                else {
+                    CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntryPrev);
+                    if (pGraphObj != nullptr) {
+                        strGraphObjTypePrev = pGraphObj->typeAsString();
+                        strGraphObjName = pGraphObj->name();
+                    }
+                }
                 if (pWdgtPropertiesPrev->hasChanges()) {
-                    QString strGraphObjName;
-                    if (pTreeEntryPrev->isRoot()) {
-                        strGraphObjTypePrev = "DrawingView";
-                    }
-                    else {
-                        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntryPrev);
-                        if (pGraphObj != nullptr) {
-                            strGraphObjTypePrev = pGraphObj->typeAsString();
-                            strGraphObjName = pGraphObj->name();
-                        }
-                    }
                     int iRes = QMessageBox::Apply;
                     if (pWdgtPropertiesPrev->hasErrors()) {
                         iRes = QMessageBox::question(

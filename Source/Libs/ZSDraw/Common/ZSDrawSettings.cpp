@@ -49,30 +49,30 @@ using namespace ZS::Draw;
 enum EDrawAttribute
 *******************************************************************************/
 
-const SEnumEntry s_arEnumStrDrawAttributes[] =
+const SEnumEntry s_arEnumDrawAttributes2Str[] =
 {
-    /*  0 */ SEnumEntry( EDrawAttributePenColor,                     XmlStreamParser::c_strXmlElemNamePenColor                     ),
-    /*  1 */ SEnumEntry( EDrawAttributePenWidth,                     XmlStreamParser::c_strXmlElemNamePenWidth                     ),
-    /*  2 */ SEnumEntry( EDrawAttributeFillColor,                    XmlStreamParser::c_strXmlElemNameFillColor                    ),
-    /*  3 */ SEnumEntry( EDrawAttributeFillStyle,                    XmlStreamParser::c_strXmlElemNameFillStyle                    ),
-    /*  4 */ SEnumEntry( EDrawAttributeLineStyle,                    XmlStreamParser::c_strXmlElemNameLineStyle                    ),
-    /*  5 */ SEnumEntry( EDrawAttributeLineRecordType,               XmlStreamParser::c_strXmlElemNameLineRecordType               ),
-    /*  6 */ SEnumEntry( EDrawAttributeLineExtent,                   XmlStreamParser::c_strXmlElemNameLineExtent                   ),
-    /*  7 */ SEnumEntry( EDrawAttributeLineP1EndStyle,               XmlStreamParser::c_strXmlElemNameLineP1EndStyle               ),
-    /* 13 */ SEnumEntry( EDrawAttributeLineP1ArrowHeadBaseLineType,  XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadBaseLineType  ),
-    /* 14 */ SEnumEntry( EDrawAttributeLineP1ArrowHeadFillStyle,     XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadFillStyle     ),
-    /* 15 */ SEnumEntry( EDrawAttributeLineP1ArrowHeadWidth,         XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadWidth         ),
-    /* 16 */ SEnumEntry( EDrawAttributeLineP1ArrowHeadLength,        XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadLength        ),
-    /* 12 */ SEnumEntry( EDrawAttributeLineP2EndStyle,               XmlStreamParser::c_strXmlElemNameLineP2EndStyle               ),
-    /* 13 */ SEnumEntry( EDrawAttributeLineP2ArrowHeadBaseLineType,  XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadBaseLineType  ),
-    /* 14 */ SEnumEntry( EDrawAttributeLineP2ArrowHeadFillStyle,     XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadFillStyle     ),
-    /* 15 */ SEnumEntry( EDrawAttributeLineP2ArrowHeadWidth,         XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadWidth         ),
-    /* 16 */ SEnumEntry( EDrawAttributeLineP2ArrowHeadLength,        XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadLength        ),
-    /* 17 */ SEnumEntry( EDrawAttributeTextColor,                    XmlStreamParser::c_strXmlElemNameTextColor                    ),
-    /* 18 */ SEnumEntry( EDrawAttributeTextFont,                     XmlStreamParser::c_strXmlElemNameFont                         ),
-    /* 19 */ SEnumEntry( EDrawAttributeTextStyle,                    XmlStreamParser::c_strXmlElemNameTextStyle                    ),
-    /* 20 */ SEnumEntry( EDrawAttributeTextSize,                     XmlStreamParser::c_strXmlElemNameTextSize                     ),
-    /* 21 */ SEnumEntry( EDrawAttributeTextEffect,                   XmlStreamParser::c_strXmlElemNameTextEffect                   )
+    /*  0 */ SEnumEntry(EDrawAttributePenColor, XmlStreamParser::c_strXmlElemNamePenColor),
+    /*  1 */ SEnumEntry(EDrawAttributePenWidth, XmlStreamParser::c_strXmlElemNamePenWidth),
+    /*  2 */ SEnumEntry(EDrawAttributeFillColor, XmlStreamParser::c_strXmlElemNameFillColor),
+    /*  3 */ SEnumEntry(EDrawAttributeFillStyle, XmlStreamParser::c_strXmlElemNameFillStyle),
+    /*  4 */ SEnumEntry(EDrawAttributeLineStyle, XmlStreamParser::c_strXmlElemNameLineStyle),
+    /*  5 */ SEnumEntry(EDrawAttributeLineRecordType, XmlStreamParser::c_strXmlElemNameLineRecordType),
+    /*  6 */ SEnumEntry(EDrawAttributeLineExtent, XmlStreamParser::c_strXmlElemNameLineExtent),
+    /*  7 */ SEnumEntry(EDrawAttributeLineP1EndStyle, XmlStreamParser::c_strXmlElemNameLineP1EndStyle),
+    /* 13 */ SEnumEntry(EDrawAttributeLineP1ArrowHeadBaseLineType, XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadBaseLineType),
+    /* 14 */ SEnumEntry(EDrawAttributeLineP1ArrowHeadFillStyle, XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadFillStyle),
+    /* 15 */ SEnumEntry(EDrawAttributeLineP1ArrowHeadWidth, XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadWidth),
+    /* 16 */ SEnumEntry(EDrawAttributeLineP1ArrowHeadLength, XmlStreamParser::c_strXmlElemNameLineP1ArrowHeadLength),
+    /* 12 */ SEnumEntry(EDrawAttributeLineP2EndStyle, XmlStreamParser::c_strXmlElemNameLineP2EndStyle),
+    /* 13 */ SEnumEntry(EDrawAttributeLineP2ArrowHeadBaseLineType, XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadBaseLineType),
+    /* 14 */ SEnumEntry(EDrawAttributeLineP2ArrowHeadFillStyle, XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadFillStyle),
+    /* 15 */ SEnumEntry(EDrawAttributeLineP2ArrowHeadWidth, XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadWidth),
+    /* 16 */ SEnumEntry(EDrawAttributeLineP2ArrowHeadLength, XmlStreamParser::c_strXmlElemNameLineP2ArrowHeadLength),
+    /* 17 */ SEnumEntry(EDrawAttributeTextColor, XmlStreamParser::c_strXmlElemNameTextColor),
+    /* 18 */ SEnumEntry(EDrawAttributeTextFont, XmlStreamParser::c_strXmlElemNameFont),
+    /* 19 */ SEnumEntry(EDrawAttributeTextStyle, XmlStreamParser::c_strXmlElemNameTextStyle),
+    /* 20 */ SEnumEntry(EDrawAttributeTextSize, XmlStreamParser::c_strXmlElemNameTextSize),
+    /* 21 */ SEnumEntry(EDrawAttributeTextEffect, XmlStreamParser::c_strXmlElemNameTextEffect)
 };
 
 //------------------------------------------------------------------------------
@@ -80,7 +80,7 @@ QString ZS::Draw::drawAttribute2Str( int i_iAttribute )
 //------------------------------------------------------------------------------
 {
     return SEnumEntry::enumerator2Str(
-        s_arEnumStrDrawAttributes, _ZSArrLen(s_arEnumStrDrawAttributes), i_iAttribute);
+        s_arEnumDrawAttributes2Str, _ZSArrLen(s_arEnumDrawAttributes2Str), i_iAttribute);
 }
 
 //------------------------------------------------------------------------------
@@ -89,14 +89,14 @@ EDrawAttribute ZS::Draw::str2DrawAttribute( const QString& i_str )
 {
     EDrawAttribute drawAttribute = EDrawAttributeUndefined;
     int iDrawAttribute = SEnumEntry::str2Enumerator(
-        s_arEnumStrDrawAttributes, _ZSArrLen(s_arEnumStrDrawAttributes), i_str);
-    if (iDrawAttribute >= 0 && iDrawAttribute < _ZSArrLen(s_arEnumStrDrawAttributes)) {
+        s_arEnumDrawAttributes2Str, _ZSArrLen(s_arEnumDrawAttributes2Str), i_str);
+    if (iDrawAttribute >= 0 && iDrawAttribute < _ZSArrLen(s_arEnumDrawAttributes2Str)) {
         drawAttribute = static_cast<EDrawAttribute>(iDrawAttribute);
     }
     else {
         bool bConverted;
         iDrawAttribute = i_str.toInt(&bConverted);
-        if (bConverted && iDrawAttribute >= 0 && iDrawAttribute < _ZSArrLen(s_arEnumStrDrawAttributes)) {
+        if (bConverted && iDrawAttribute >= 0 && iDrawAttribute < _ZSArrLen(s_arEnumDrawAttributes2Str)) {
             drawAttribute = static_cast<EDrawAttribute>(iDrawAttribute);
         }
     }
@@ -291,8 +291,8 @@ static const SDrawAttribute s_ararDrawAttributesDefaultVals[EGraphObjTypeCount][
     /*  6 EGraphObjTypeText            */ {
         /*  0 PenColor                     */ SDrawAttribute(XmlStreamParser::c_strXmlElemNamePenColor, QColor(Qt::black), true),
         /*  1 PenWidth                     */ SDrawAttribute(XmlStreamParser::c_strXmlElemNamePenWidth, 1, true),
-        /*  2 FillColor                    */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameFillColor, QColor(Qt::white), false),
-        /*  3 FillStyle                    */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameFillStyle, static_cast<int>(EFillStyle::NoFill), false),
+        /*  2 FillColor                    */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameFillColor, QColor(Qt::white), true),
+        /*  3 FillStyle                    */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameFillStyle, static_cast<int>(EFillStyle::NoFill), true),
         /*  4 LineStyle                    */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameLineStyle, static_cast<int>(ELineStyle::SolidLine), true),
         /*  5 LineRecordType               */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameLineRecordType, static_cast<int>(ELineRecordType::Normal), false),
         /*  6 LineExtent                   */ SDrawAttribute(XmlStreamParser::c_strXmlElemNameLineExtent, 1, false),
@@ -439,7 +439,7 @@ bool CDrawSettings::IsAttributeUsed( EGraphObjType i_graphObjType, const QString
 //------------------------------------------------------------------------------
 {
     int iAttribute = str2DrawAttribute(i_strName);
-    return IsAttributeUsed(i_graphObjType,iAttribute);
+    return IsAttributeUsed(i_graphObjType, iAttribute);
 }
 
 /*==============================================================================
@@ -466,10 +466,8 @@ CDrawSettings::CDrawSettings( EGraphObjType i_graphObjType ) :
     // The ctor of the inherited CGraphObj class needs to set all unused
     // attributes to false after the base class has been created.
     // The drawing class uses all attributes.
-
     set2Default();
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CDrawSettings::~CDrawSettings()
@@ -851,9 +849,8 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QVariant& i_val )
 void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
 //------------------------------------------------------------------------------
 {
-    if (i_iAttribute >= 0 && i_iAttribute < EDrawAttributeCount)
-    {
-        switch( i_iAttribute )
+    if (i_iAttribute >= 0 && i_iAttribute < EDrawAttributeCount) {
+        switch (i_iAttribute)
         {
             case EDrawAttributePenColor:
             {
@@ -869,8 +866,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumLineStyle lineStyle = CEnumLineStyle::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(lineStyle.enumerator());
                 }
                 break;
@@ -884,8 +880,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumFillStyle fillStyle = CEnumFillStyle::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(fillStyle.enumerator());
                 }
                 break;
@@ -894,8 +889,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumLineRecordType lineRecordType = CEnumLineRecordType::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(lineRecordType.enumerator());
                 }
                 break;
@@ -910,8 +904,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumLineEndStyle lineEndStyle = CEnumLineEndStyle::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(lineEndStyle.enumerator());
                 }
                 break;
@@ -921,8 +914,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumArrowHeadBaseLineType lineEndBaseLineType = CEnumArrowHeadBaseLineType::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(lineEndBaseLineType.enumerator());
                 }
                 break;
@@ -932,8 +924,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumArrowHeadFillStyle lineEndFillStyle = CEnumArrowHeadFillStyle::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(lineEndFillStyle.enumerator());
                 }
                 break;
@@ -943,8 +934,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumArrowHeadWidth lineEndWidth = CEnumArrowHeadWidth::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(lineEndWidth.enumerator());
                 }
                 break;
@@ -976,8 +966,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumTextStyle textStyle = CEnumTextStyle::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(textStyle.enumerator());
                 }
                 break;
@@ -985,8 +974,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             case EDrawAttributeTextSize:
             {
                 ETextSize textSize = str2TextSize(i_strVal);
-                if( textSize >= 0 && textSize < ETextSizeCount )
-                {
+                if (textSize >= 0 && textSize < ETextSizeCount) {
                     m_arAttributes[i_iAttribute].m_val = textSize;
                 }
                 break;
@@ -995,8 +983,7 @@ void CDrawSettings::setAttribute( int i_iAttribute, const QString& i_strVal )
             {
                 bool bConverted = false;
                 CEnumTextEffect textEffect = CEnumTextEffect::fromString(i_strVal, &bConverted);
-                if( bConverted )
-                {
+                if (bConverted) {
                     m_arAttributes[i_iAttribute].m_val = static_cast<int>(textEffect.enumerator());
                 }
                 break;
@@ -1068,13 +1055,12 @@ QString CDrawSettings::attributeValue2Str( int i_iAttribute ) const
 {
     QString strVal;
 
-    if( i_iAttribute >= 0 && i_iAttribute < EDrawAttributeCount )
-    {
-        switch( i_iAttribute )
+    if (i_iAttribute >= 0 && i_iAttribute < EDrawAttributeCount) {
+        switch (i_iAttribute)
         {
             case EDrawAttributePenColor:
             {
-                strVal = m_arAttributes[i_iAttribute].m_val.value<QColor>().name();
+                strVal = m_arAttributes[i_iAttribute].m_val.value<QColor>().name(QColor::HexArgb);
                 break;
             }
             case EDrawAttributePenWidth:
@@ -1089,7 +1075,7 @@ QString CDrawSettings::attributeValue2Str( int i_iAttribute ) const
             }
             case EDrawAttributeFillColor:
             {
-                strVal = m_arAttributes[i_iAttribute].m_val.value<QColor>().name();
+                strVal = m_arAttributes[i_iAttribute].m_val.value<QColor>().name(QColor::HexArgb);
                 break;
             }
             case EDrawAttributeFillStyle:
@@ -1159,7 +1145,7 @@ QString CDrawSettings::attributeValue2Str( int i_iAttribute ) const
             }
             case EDrawAttributeTextColor:
             {
-                strVal = m_arAttributes[i_iAttribute].m_val.value<QColor>().name();
+                strVal = m_arAttributes[i_iAttribute].m_val.value<QColor>().name(QColor::HexArgb);
                 break;
             }
             case EDrawAttributeTextFont:
@@ -1190,8 +1176,7 @@ QString CDrawSettings::attributeValue2Str( int i_iAttribute ) const
         }
     }
     return strVal;
-
-} // attributeValue2Str
+}
 
 //------------------------------------------------------------------------------
 QString CDrawSettings::attributeValue2Str( const QString& i_strName ) const

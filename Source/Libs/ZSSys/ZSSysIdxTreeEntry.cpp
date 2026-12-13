@@ -621,7 +621,8 @@ int CIdxTreeEntry::indexOf( const CIdxTreeEntry* i_pChildTreeEntry ) const
     QMutexLocker mtxLocker(m_pMtx);
     int idxInParentBranch = i_pChildTreeEntry->indexInParentBranch();
     if (idxInParentBranch < 0 || idxInParentBranch >= m_arpTreeEntries.size()) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            ".indexInParentBranch: " + QString::number(idxInParentBranch);
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "indexOf",
             EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -629,7 +630,8 @@ int CIdxTreeEntry::indexOf( const CIdxTreeEntry* i_pChildTreeEntry ) const
     }
     CIdxTreeEntry* pTreeEntry = const_cast<CIdxTreeEntry*>(i_pChildTreeEntry);
     if (idxInParentBranch != m_arpTreeEntries.indexOf(pTreeEntry)) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            ".indexInParentBranch: " + QString::number(idxInParentBranch);
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "indexOf",
             EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -665,14 +667,16 @@ int CIdxTreeEntry::indexOf( const QString& i_strKeyInParentBranch ) const
     if (pTreeEntry != nullptr) {
         idxInParentBranch = pTreeEntry->indexInParentBranch();
         if (idxInParentBranch < 0 || idxInParentBranch >= m_arpTreeEntries.size()) {
-            QString strAddErrInfo = pTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+            QString strAddErrInfo = pTreeEntry->keyInTree() +
+                ".indexInParentBranch: " + QString::number(idxInParentBranch);
             SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
                 NameSpace(), ClassName(), keyInTree(), "indexOf",
                 EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
             throw CException(__FILE__, __LINE__, errResultInfo);
         }
         if (idxInParentBranch != m_arpTreeEntries.indexOf(pTreeEntry)) {
-            QString strAddErrInfo = pTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+            QString strAddErrInfo = pTreeEntry->keyInTree() +
+                ".indexInParentBranch: " + QString::number(idxInParentBranch);
             SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
                 NameSpace(), ClassName(), keyInTree(), "indexOf",
                 EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -711,14 +715,16 @@ int CIdxTreeEntry::indexOf( const QString& i_strEntryTypeSymbol, const QString& 
     if (pTreeEntry != nullptr) {
         idxInParentBranch = pTreeEntry->indexInParentBranch();
         if (idxInParentBranch < 0 || idxInParentBranch >= m_arpTreeEntries.size()) {
-            QString strAddErrInfo = pTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+            QString strAddErrInfo = pTreeEntry->keyInTree() +
+                ".indexInParentBranch: " + QString::number(idxInParentBranch);
             SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
                 NameSpace(), ClassName(), keyInTree(), "indexOf",
                 EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
             throw CException(__FILE__, __LINE__, errResultInfo);
         }
         if (idxInParentBranch != m_arpTreeEntries.indexOf(pTreeEntry)) {
-            QString strAddErrInfo = pTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+            QString strAddErrInfo = pTreeEntry->keyInTree() +
+                ".indexInParentBranch: " + QString::number(idxInParentBranch);
             SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
                 NameSpace(), ClassName(), keyInTree(), "indexOf",
                 EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -825,7 +831,8 @@ int CIdxTreeEntry::addChild( CIdxTreeEntry* i_pChildTreeEntry )
     QString strEntryType = i_pChildTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
     QString strKeyInParentBranch = strEntryType + ":" + i_pChildTreeEntry->name();
     if (i_pChildTreeEntry->parentBranch() != nullptr) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + " already belongs to " + i_pChildTreeEntry->parentBranch()->keyInTree();
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            " already belongs to " + i_pChildTreeEntry->parentBranch()->keyInTree();
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "addChild",
             EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -884,7 +891,8 @@ int CIdxTreeEntry::insertChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
     QString strEntryType = i_pChildTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
     QString strKeyInParentBranch = strEntryType + ":" + i_pChildTreeEntry->name();
     if (i_pChildTreeEntry->parentBranch() != nullptr) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + " already belongs to " + i_pChildTreeEntry->parentBranch()->keyInTree();
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + " already belongs to "
+            + i_pChildTreeEntry->parentBranch()->keyInTree();
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "insertChild",
             EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -913,6 +921,52 @@ int CIdxTreeEntry::insertChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
     i_pChildTreeEntry->setKeyInParentBranch(strKeyInParentBranch);
     i_pChildTreeEntry->setIndexInParentBranch(idxInParentBranch);
     return idxInParentBranch;
+}
+
+//-----------------------------------------------------------------------------
+/*! Moves the given tree entry to the new given index.
+
+    This method is for internal use only and is called by the index tree.
+
+    If the given index is lower than 0 or greater than the number of entries and
+    therefore out of range,an exception will be thrown.
+
+    - The new given index of the child entry in the branch will be set at the child entry.
+    - Depending on the index from which the child is removed and to which the child is
+      moved to, the index of other child entries is updated.
+
+    @param i_iIdx [in] Index in the list of child entries where the child should be moved to.
+    @param i_pChildTreeEntry [in] Pointer to tree entry to be moved.
+
+    @note The index of all following child entries will be corrected.
+*/
+int CIdxTreeEntry::moveChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
+//-----------------------------------------------------------------------------
+{
+    QMutexLocker mtxLocker(m_pMtx);
+    if (i_pChildTreeEntry->parentBranch() == nullptr) {
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + " does not belong to any parent";
+        SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+            NameSpace(), ClassName(), keyInTree(), "moveChild",
+            EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
+        throw CException(__FILE__, __LINE__, errResultInfo);
+    }
+    if (i_iIdx < 0 || i_iIdx > m_arpTreeEntries.size()) {
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            " index " + QString::number(i_iIdx) + " is out of range";
+        SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+            NameSpace(), ClassName(), keyInTree(), "moveChild",
+            EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
+        throw CException(__FILE__, __LINE__, errResultInfo);
+    }
+    int iIdxPrev = i_pChildTreeEntry->indexInParentBranch();
+    int iFirstIdxToBeCorrected = i_iIdx < iIdxPrev ? i_iIdx : iIdxPrev;
+    m_arpTreeEntries.remove(iIdxPrev);
+    m_arpTreeEntries.insert(i_iIdx, i_pChildTreeEntry);
+    for (int idxEntry = iFirstIdxToBeCorrected; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
+        CIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
+        pTreeEntry->setIndexInParentBranch(idxEntry);
+    }
 }
 
 //-----------------------------------------------------------------------------
@@ -946,14 +1000,16 @@ void CIdxTreeEntry::removeChild( CIdxTreeEntry* i_pChildTreeEntry )
     QMutexLocker mtxLocker(m_pMtx);
     int idxInParentBranch = i_pChildTreeEntry->indexInParentBranch();
     if (idxInParentBranch < 0 || idxInParentBranch >= m_arpTreeEntries.size()) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            ".indexInParentBranch: " + QString::number(idxInParentBranch);
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "removeChild",
             EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
         throw CException(__FILE__, __LINE__, errResultInfo);
     }
     if (idxInParentBranch != m_arpTreeEntries.indexOf(i_pChildTreeEntry)) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            ".indexInParentBranch: " + QString::number(idxInParentBranch);
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "removeChild",
             EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -969,9 +1025,12 @@ void CIdxTreeEntry::removeChild( CIdxTreeEntry* i_pChildTreeEntry )
     }
     m_arpTreeEntries.remove(idxInParentBranch);
     m_mappTreeEntries.remove(strKeyInParentBranch);
-    i_pChildTreeEntry->setParentBranch(nullptr);
     i_pChildTreeEntry->setKeyInParentBranch("");
     i_pChildTreeEntry->setIndexInParentBranch(-1);
+    // Call setParentBranch after setKeyInParentBranch and setIndexInParentBranch.
+    // Classes reimplementing those methods may need to access the parent branch e.g. to
+    // access (and maybe update) other entries when it comes to updating chained lists or so.
+    i_pChildTreeEntry->setParentBranch(nullptr);
     for (int idxEntry = idxInParentBranch; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
         CIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
         pTreeEntry->setIndexInParentBranch(idxEntry);
@@ -1002,14 +1061,16 @@ void CIdxTreeEntry::renameChild( CIdxTreeEntry* i_pChildTreeEntry, const QString
     QMutexLocker mtxLocker(m_pMtx);
     int idxInParentBranch = i_pChildTreeEntry->indexInParentBranch();
     if (idxInParentBranch < 0 || idxInParentBranch >= m_arpTreeEntries.size()) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            ".indexInParentBranch: " + QString::number(idxInParentBranch);
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "renameChild",
             EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
         throw CException(__FILE__, __LINE__, errResultInfo);
     }
     if (idxInParentBranch != m_arpTreeEntries.indexOf(i_pChildTreeEntry)) {
-        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + ".indexInParentBranch: " + QString::number(idxInParentBranch);
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            ".indexInParentBranch: " + QString::number(idxInParentBranch);
         SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
             NameSpace(), ClassName(), keyInTree(), "renameChild",
             EResultIdxOutOfRange, ZS::System::EResultSeverityCritical, strAddErrInfo);
@@ -1107,13 +1168,16 @@ void CIdxTreeEntry::setParentBranch( CIdxTreeEntry* i_pParent )
 //-----------------------------------------------------------------------------
 /*! Sets the unique key of the entry within it's parent branch.
 
-    This method is for internal use only and is called by the index tree on
-    moving tree entries from one branch to another or on adding new entries.
+    This method is for internal use only and is called by the index tree on moving
+    tree entries from one branch to another, removing entries or adding new entries.
 
-    @param i_strKey [in] New key in parent branch.
+    @param i_strKey [in]
+        New key in parent branch.
+        An empty string indicates that the entry is no longer part
+        (or is about to be removed) from its current parent.
 
 */
-void CIdxTreeEntry::setKeyInParentBranch( const QString& i_strKey )
+void CIdxTreeEntry::setKeyInParentBranch(const QString& i_strKey)
 //-----------------------------------------------------------------------------
 {
     m_strKeyInParentBranch = i_strKey;
@@ -1122,10 +1186,13 @@ void CIdxTreeEntry::setKeyInParentBranch( const QString& i_strKey )
 //-----------------------------------------------------------------------------
 /*! Sets the index of the entry within it's parent branches vector of entries.
 
-    This method is for internal use only and is called by the index tree on
-    moving tree entries from one branch to another or on adding new entries.
+    This method is for internal use only and is called by the index tree on moving
+    tree entries from one branch to another, removing entries or adding new entries.
 
-    @param i_idx [in] New index of the entry in the vector of its parent branch.
+    @param i_idx [in]
+        New index of the entry in the vector of its parent branch.
+        -1 indicates that the entry is no longer part (or is about to be removed)
+        from its current parent.
 */
 void CIdxTreeEntry::setIndexInParentBranch( int i_idx )
 //-----------------------------------------------------------------------------

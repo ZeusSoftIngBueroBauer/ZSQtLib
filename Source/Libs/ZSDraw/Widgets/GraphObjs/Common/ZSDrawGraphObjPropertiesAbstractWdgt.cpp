@@ -1368,7 +1368,7 @@ void CWdgtGraphObjPropertiesAbstract::traceValues(
         else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
         else strRuntimeInfo = "   ";
         QString strKeyInTree(m_pTreeEntry == nullptr ? "" : m_pTreeEntry->keyInTree());
-        CGraphObj* pGraphObj(m_pTreeEntry->isRoot() ? nullptr : dynamic_cast<CGraphObj*>(m_pTreeEntry));
+        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(m_pTreeEntry);
         strRuntimeInfo += "KeyInTree: " + strKeyInTree +
             ", GraphObj: " + QString(pGraphObj == nullptr ? "null" : pGraphObj->path()) +
             ", GraphObjType {Curr: " + graphObjType2Str(m_graphObjTypeCurr) +

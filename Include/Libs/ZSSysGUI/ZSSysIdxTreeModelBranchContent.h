@@ -121,11 +121,11 @@ public: // instance methods
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected slots:
-    void onIdxTreeEntryAdded( const QString& i_strKeyInTree );
-    void onIdxTreeEntryChanged( const QString& i_strKeyInTree );
-    void onIdxTreeEntryAboutToBeRemoved( const QString& i_strKeyInTree, int i_idxInTree );
-    void onIdxTreeEntryMoved( const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree, const QString& i_strKeyInTreeOfTargetBranch );
-    void onIdxTreeEntryKeyInTreeChanged( const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree );
+    virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
+    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld, const QString& i_strTargetBranchKeyInTree);
+    virtual void onIdxTreeEntryKeyInTreeChanged(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
 protected: // instance methods
     void clear();
     void remove( CModelIdxTreeEntry* i_pModelTreeEntry );

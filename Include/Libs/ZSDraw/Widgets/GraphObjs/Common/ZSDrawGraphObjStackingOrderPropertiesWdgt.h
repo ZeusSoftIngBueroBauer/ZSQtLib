@@ -117,18 +117,18 @@ private: // instance members
     QLabel* m_pLblStackingOrderZValue = nullptr;
     /*! Field to indicate and edit the ZValue. */
     QDoubleSpinBox* m_pEdtStackingOrderZValue = nullptr;
-    /*! Actions combined in a combobox to move the selected item one item to front or on top of all items. */
-    ZS::System::GUI::CComboBoxIconOnly* m_pCmbStackingOrderMoveToFront = nullptr;
     /*! Label for predecessor in stacking order of the items */
     QLabel* m_pLblStackingOrderPredecessor = nullptr;
     /*! Field to indicate the predecessor in stacking order of the item. */
     QLabel* m_pEdtStackingOrderPredecessor = nullptr;
+    /*! Actions combined in a combobox to move the selected item one item to back or behind all items. */
+    ZS::System::GUI::CComboBoxIconOnly* m_pCmbStackingOrderMoveToBack = nullptr;
     /*! Label for successor in stacking order of the items */
     QLabel* m_pLblStackingOrderSuccessor = nullptr;
     /*! Field to indicate the successor in stacking order of the item. */
     QLabel* m_pEdtStackingOrderSuccessor = nullptr;
-    /*! Actions combined in a combobox to move the selected item one item to back or behind all items. */
-    ZS::System::GUI::CComboBoxIconOnly* m_pCmbStackingOrderMoveToBack = nullptr;
+    /*! Actions combined in a combobox to move the selected item one item to front or on top of all items. */
+    ZS::System::GUI::CComboBoxIconOnly* m_pCmbStackingOrderMoveToFront = nullptr;
     /*! Label for IndexInParentBranch. */
     QLabel* m_pLblIndexInParentBranch = nullptr;
     /*! Field to indicate the index of the item in its parent branch. */

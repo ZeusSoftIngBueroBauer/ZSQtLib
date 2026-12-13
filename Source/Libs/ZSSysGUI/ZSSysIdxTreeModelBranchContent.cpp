@@ -682,17 +682,17 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryAboutToBeRemoved(
 
 //------------------------------------------------------------------------------
 void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
-    const QString& i_strNewKeyInTree,
-    const QString& i_strOrigKeyInTree,
-    const QString& i_strKeyInTreeOfTargetBranch )
+    const QString& i_strKeyInTreeNew,
+    const QString& i_strKeyInTreeOld,
+    const QString& i_strTargetBranchKeyInTree )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "NewKey: " + i_strNewKeyInTree +
-            ", OrigKey: " + i_strOrigKeyInTree +
-            ", TargetBranch: " + i_strKeyInTreeOfTargetBranch;
+        strMthInArgs = "New: " + i_strKeyInTreeNew +
+            ", Old: " + i_strKeyInTreeOld +
+            ", TargetBranch: " + i_strTargetBranchKeyInTree;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -703,15 +703,15 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
 
     if (m_pModelRootEntry != nullptr) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strOrigKeyInTree);
+        CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
         // If the entry belonged to the branch but has been moved to another branch ..
-        if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strKeyInTreeOfTargetBranch) != 0) {
+        if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) != 0) {
         }
         // If the entry did not belong to the branch but has been moved to this branch ..
-        else if (pModelTreeEntry == nullptr && m_strKeyInTreeOfRootEntry.compare(i_strKeyInTreeOfTargetBranch) == 0) {
+        else if (pModelTreeEntry == nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) == 0) {
         }
         // If the entry belonged to the branch and has been moved within this branch ..
-        else if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strKeyInTreeOfTargetBranch) == 0) {
+        else if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) == 0) {
         }
 
         #if 0
@@ -759,13 +759,13 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
 
 //------------------------------------------------------------------------------
 void CModelIdxTreeBranchContent::onIdxTreeEntryKeyInTreeChanged(
-    const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree )
+    const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "NewKey: " + i_strNewKeyInTree + ", OrigKey: " + i_strOrigKeyInTree;
+        strMthInArgs = "New: " + i_strKeyInTreeNew + ", Old: " + i_strKeyInTreeOld;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,

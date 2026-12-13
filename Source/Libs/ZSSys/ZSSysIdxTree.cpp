@@ -3183,16 +3183,21 @@ void CIdxTree::move(
     QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
     emit_treeEntryAboutToBeMoved(strKeyInTreePrev, pTargetBranch->keyInTree());
     CIdxTreeEntry* pSourceBranch = i_pTreeEntry->parentBranch();
-    pSourceBranch->removeChild(i_pTreeEntry);
-    int idxInParentBranch = -1;
-    if (i_idxInTargetBranch >= 0) {
-        idxInParentBranch = pTargetBranch->insertChild(i_idxInTargetBranch, i_pTreeEntry);
+    if (pSourceBranch ==  pTargetBranch) {
+        pSourceBranch->moveChild(i_idxInTargetBranch, i_pTreeEntry);
     }
     else {
-        idxInParentBranch = pTargetBranch->addChild(i_pTreeEntry);
-    }
-    if (idxInParentBranch >= 0) {
-        updateKeyInTree(i_pTreeEntry);
+        int idxInParentBranch = -1;
+        pSourceBranch->removeChild(i_pTreeEntry);
+        if (i_idxInTargetBranch >= 0) {
+            idxInParentBranch = pTargetBranch->insertChild(i_idxInTargetBranch, i_pTreeEntry);
+        }
+        else {
+            idxInParentBranch = pTargetBranch->addChild(i_pTreeEntry);
+        }
+        if (idxInParentBranch >= 0) {
+            updateKeyInTree(i_pTreeEntry);
+        }
     }
     emit_treeEntryMoved(i_pTreeEntry->keyInTree(), strKeyInTreePrev, pTargetBranch->keyInTree());
 }
