@@ -24,20 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qlineedit.h>
-#include <QtWidgets/qpushbutton.h>
-#include <QtWidgets/qsplitter.h>
-#endif
-
 #include "ZSSysGUI/ZSSysIdxTreeViewWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeView.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
@@ -47,6 +33,12 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtWidgets/qcombobox.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qlineedit.h>
+#include <QtWidgets/qpushbutton.h>
+#include <QtWidgets/qsplitter.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -70,28 +62,15 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
-    m_pIdxTree(nullptr),
-    m_szBtns(24, 24),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pBtnSortOrder(nullptr),
-    m_pTreeView(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_szBtns(24, 24)
 {
     setObjectName( i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName() );
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
-
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -161,18 +140,15 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
     // <Button> Sort Order
     //----------------------
 
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(EIdxTreeSortOrder::Config, m_szBtns);
-
-    m_pBtnSortOrder = new QPushButton();
-    m_pBtnSortOrder->setFixedSize(m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
-    m_pBtnSortOrder->setProperty("SortOrderCurr", QVariant(static_cast<int>(EIdxTreeSortOrder::Config)));
-    m_pBtnSortOrder->setToolTip("Press to toggle the sort order between \"As Configured\" and \"Alphabetically Sorted\"");
-    m_pLytHeadLine->addWidget(m_pBtnSortOrder);
-
+    m_pCmbSortOrder = new QComboBox();
+    for (int sortOrder = 0; sortOrder < static_cast<int>(EIdxTreeSortOrder::Count); ++sortOrder) {
+        m_pCmbSortOrder->addItem(idxTreeSortOrder2Str(sortOrder));
+    }
+    m_pLytHeadLine->addWidget(m_pCmbSortOrder);
+    m_pCmbSortOrder->setCurrentIndex(0);
     QObject::connect(
-        m_pBtnSortOrder, &QPushButton::clicked,
-        this, &CWdgtIdxTreeView::onBtnSortOrderClicked );
+        m_pCmbSortOrder, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+        this, &CWdgtIdxTreeView::onCmbSortOrderCurrentIndexChanged );
 
     m_pLytHeadLine->addStretch();
 
@@ -190,13 +166,12 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtIdxTreeView::onTreeViewCurrentRowChanged );
 
-    m_pTreeView->resizeColumnToContents(CModelIdxTree::EColumnTreeEntryName);
+    m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
 
-    if( i_pIdxTree != nullptr )
-    {
+    if (i_pIdxTree != nullptr) {
         setIdxTree(i_pIdxTree);
     }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeView::~CWdgtIdxTreeView()
@@ -223,24 +198,11 @@ CWdgtIdxTreeView::~CWdgtIdxTreeView()
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtIdxTreeView::onTreeViewCurrentRowChanged );
 
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pIdxTree = nullptr;
-    m_szBtns = QSize(0, 0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pBtnSortOrder = nullptr;
-    m_pTreeView = nullptr;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -251,36 +213,27 @@ void CWdgtIdxTreeView::setIdxTree( CIdxTree* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString(i_pIdxTree == nullptr ? "null" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pIdxTree != i_pIdxTree )
-    {
-        if( m_pIdxTree != nullptr )
-        {
+    if (m_pIdxTree != i_pIdxTree) {
+        if (m_pIdxTree != nullptr) {
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CWdgtIdxTreeView::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pIdxTree = i_pIdxTree;
-
-        if( m_pIdxTree != nullptr )
-        {
+        if (m_pIdxTree != nullptr) {
             QObject::connect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CWdgtIdxTreeView::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pTreeView->setIdxTree(i_pIdxTree);
     }
 }
@@ -294,12 +247,9 @@ void CWdgtIdxTreeView::setExcludeLeaves( bool i_bExcludeLeaves )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = bool2Str(i_bExcludeLeaves);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -325,22 +275,17 @@ void CWdgtIdxTreeView::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool 
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onBtnTreeViewResizeRowsAndColumnsToContentsClicked",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pTreeView != nullptr )
-    {
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
-        {
+    if (m_pTreeView != nullptr) {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }
@@ -351,24 +296,18 @@ void CWdgtIdxTreeView::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onBtnTreeViewExpandAllClicked",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         m_pTreeView->expandAll();
-
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
-        {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }
@@ -379,61 +318,38 @@ void CWdgtIdxTreeView::onBtnTreeViewCollapseAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onBtnTreeViewCollapseAllClicked",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         m_pTreeView->collapseAll();
     }
 }
 
 //------------------------------------------------------------------------------
-void CWdgtIdxTreeView::onBtnSortOrderClicked( bool i_bChecked )
+void CWdgtIdxTreeView::onCmbSortOrderCurrentIndexChanged( int i_idx )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Idx: " + idxTreeSortOrder2Str(i_idx);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onBtnSortOrderClicked",
+        /* strMethod          */ "onCmbSortOrderCurrentIndexChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
-    EIdxTreeSortOrder sortOrderCurr = static_cast<EIdxTreeSortOrder>(m_pBtnSortOrder->property("SortOrderCurr").toInt());
-    EIdxTreeSortOrder sortOrderNew;
-
-    if( sortOrderCurr == EIdxTreeSortOrder::Config ) {
-        sortOrderNew = EIdxTreeSortOrder::Ascending;
-    } else if (sortOrderCurr == EIdxTreeSortOrder::Ascending ) {
-        sortOrderNew = EIdxTreeSortOrder::Descending;
-    } else {
-        sortOrderNew = EIdxTreeSortOrder::Config;
+    EIdxTreeSortOrder sortOrder = static_cast<EIdxTreeSortOrder>(i_idx);
+    if (m_pTreeView != nullptr) {
+        m_pTreeView->setSortOrder(sortOrder);
     }
-
-    if( m_pTreeView != nullptr )
-    {
-        m_pTreeView->setSortOrder(sortOrderNew);
-    }
-
-    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(sortOrderNew));
-
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(sortOrderNew, m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
 }
 
 /*==============================================================================
@@ -445,38 +361,36 @@ void CWdgtIdxTreeView::onTreeViewSortOrderChanged( EIdxTreeSortOrder i_sortOrder
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onTableViewSortOrderChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(i_sortOrder));
+    QObject::disconnect(
+        m_pCmbSortOrder, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+        this, &CWdgtIdxTreeView::onCmbSortOrderCurrentIndexChanged );
 
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(i_sortOrder, m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
+    m_pCmbSortOrder->setCurrentIndex(static_cast<int>(i_sortOrder));
+
+    QObject::connect(
+        m_pCmbSortOrder, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+        this, &CWdgtIdxTreeView::onCmbSortOrderCurrentIndexChanged );
 }
 
 //------------------------------------------------------------------------------
 void CWdgtIdxTreeView::onTreeViewCurrentRowChanged(
-    const QModelIndex& i_modelIdxCurr,
-    const QModelIndex& i_modelIdxPrev )
+    const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Curr {" + CIdxTreeModel::modelIdx2Str(i_modelIdxCurr) + "}" +
+            ", Prev {" + CIdxTreeModel::modelIdx2Str(i_modelIdxPrev) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -511,18 +425,15 @@ private: // auxiliary methods (tracing)
 
 //------------------------------------------------------------------------------
 void CWdgtIdxTreeView::emit_currentRowChanged(
-    const QModelIndex& i_modelIdxCurr,
-    const QModelIndex& i_modelIdxPrev )
+    const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
     {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+        strMthInArgs = "Curr {" + CIdxTreeModel::modelIdx2Str(i_modelIdxCurr) + "}" +
+            ", Prev {" + CIdxTreeModel::modelIdx2Str(i_modelIdxPrev) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,

@@ -24,15 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-#include <QtGui/qevent.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmenu.h>
-#else
-#include <QtWidgets/qmenu.h>
-#endif
-
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
@@ -42,6 +33,8 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtWidgets/qmenu.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -60,42 +53,17 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
-    CIdxTree* i_pIdxTree,
-    QWidget* i_pWdgtParent ) :
+    CIdxTree* i_pIdxTree, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
-    QTableView(i_pWdgtParent),
-    m_pIdxTree(nullptr),
-    m_pModel(nullptr),
-    //m_strKeyInTreeOfRootEntry(),
-    m_pMenuBranchContext(nullptr),
-    m_pActionBranchTitle(nullptr),
-    m_pActionBranchCreateNewBranch(nullptr),
-    m_pActionBranchCreateNewLeave(nullptr),
-    m_pActionBranchDelete(nullptr),
-    m_pActionBranchCut(nullptr),
-    m_pActionBranchCopy(nullptr),
-    m_pActionBranchPaste(nullptr),
-    m_pMenuLeaveContext(nullptr),
-    m_pActionLeaveTitle(nullptr),
-    m_pActionLeaveDelete(nullptr),
-    m_pActionLeaveCut(nullptr),
-    m_pActionLeaveCopy(nullptr),
-    m_pActionLeavePaste(nullptr),
-    m_modelIdxSelectedOnMousePressEvent(),
-    m_modelIdxSelectedOnMouseReleaseEvent(),
-    m_pTrcAdminObj(nullptr)
+    QTableView(i_pWdgtParent)
 {
     setObjectName( QString(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName()) );
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
-
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "ModelIdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -242,29 +210,7 @@ CTableViewIdxTreeBranchContent::~CTableViewIdxTreeBranchContent()
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pIdxTree = nullptr;
-    m_pModel = nullptr;
-    //m_strKeyInTreeOfRootEntry;
-    m_pMenuBranchContext = nullptr;
-    m_pActionBranchTitle = nullptr;
-    m_pActionBranchCreateNewBranch = nullptr;
-    m_pActionBranchCreateNewLeave = nullptr;
-    m_pActionBranchDelete = nullptr;
-    m_pActionBranchCut = nullptr;
-    m_pActionBranchCopy = nullptr;
-    m_pActionBranchPaste = nullptr;
-    m_pMenuLeaveContext = nullptr;
-    m_pActionLeaveTitle = nullptr;
-    m_pActionLeaveDelete = nullptr;
-    m_pActionLeaveCut = nullptr;
-    m_pActionLeaveCopy = nullptr;
-    m_pActionLeavePaste = nullptr;
-    //m_modelIdxSelectedOnMousePressEvent;
-    //m_modelIdxSelectedOnMouseReleaseEvent;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -275,36 +221,27 @@ void CTableViewIdxTreeBranchContent::setIdxTree( CIdxTree* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString(i_pIdxTree == nullptr ? "null" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pIdxTree != i_pIdxTree )
-    {
-        if( m_pIdxTree != nullptr )
-        {
+    if (m_pIdxTree != i_pIdxTree) {
+        if (m_pIdxTree != nullptr) {
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CTableViewIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pIdxTree = i_pIdxTree;
-
-        if( m_pIdxTree != nullptr )
-        {
+        if (m_pIdxTree != nullptr) {
             QObject::connect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CTableViewIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pModel->setIdxTree(i_pIdxTree);
     }
 }
@@ -318,12 +255,9 @@ void CTableViewIdxTreeBranchContent::setKeyInTreeOfRootEntry( const QString& i_s
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_strKeyInTree;
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -349,12 +283,9 @@ void CTableViewIdxTreeBranchContent::setSortOrder( EIdxTreeSortOrder i_sortOrder
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -380,12 +311,9 @@ void CTableViewIdxTreeBranchContent::onModelSortOrderChanged(EIdxTreeSortOrder i
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -405,12 +333,9 @@ void CTableViewIdxTreeBranchContent::keyPressEvent( QKeyEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "{" + qKeyEvent2Str(i_pEv) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -418,25 +343,19 @@ void CTableViewIdxTreeBranchContent::keyPressEvent( QKeyEvent* i_pEv )
         /* strMethodInArgs    */ strMthInArgs );
 
     bool bEventHandled = false;
-
-    if( !bEventHandled )
-    {
+    if (!bEventHandled) {
         QTableView::keyPressEvent(i_pEv);
     }
-
-} // keyPressEvent
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::mousePressEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "{" + qMouseEvent2Str(i_pEv) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -444,63 +363,45 @@ void CTableViewIdxTreeBranchContent::mousePressEvent( QMouseEvent* i_pEv )
         /* strMethodInArgs    */ strMthInArgs );
 
     bool bEventHandled = false;
-
     m_modelIdxSelectedOnMousePressEvent = indexAt(i_pEv->pos());
-
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-
-        if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug) )
-        {
-            strMthInArgs = "ModelIdxPressed {" + CModelIdxTree::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
+        if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            strMthInArgs = "ModelIdxPressed {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
             mthTracer.trace(strMthInArgs, ELogDetailLevel::Debug);
         }
-
-        if( pModelTreeEntry != nullptr )
-        {
-            if( i_pEv->buttons() & Qt::RightButton )
-            {
-                if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-                {
-                    if( m_pMenuBranchContext != nullptr )
-                    {
+        if (pModelTreeEntry != nullptr) {
+            if (i_pEv->buttons() & Qt::RightButton) {
+                if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+                    if (m_pMenuBranchContext != nullptr) {
                         m_pActionBranchTitle->setText( "Branch: " + pModelTreeEntry->name() );
                         m_pMenuBranchContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                     }
                     bEventHandled = true;
                 }
-                else if( pModelTreeEntry->isLeave() )
-                {
-                    if( m_pMenuLeaveContext != nullptr )
-                    {
+                else if (pModelTreeEntry->isLeave()) {
+                    if (m_pMenuLeaveContext != nullptr) {
                         m_pActionLeaveTitle->setText( "Leave: " + pModelTreeEntry->name() );
                         m_pMenuLeaveContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                     }
                     bEventHandled = true;
                 }
             }
-        } // if( pModelTreeEntry != nullptr )
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-    if( !bEventHandled )
-    {
+        }
+    }
+    if (!bEventHandled) {
         QTableView::mousePressEvent(i_pEv);
     }
-
-} // mousePressEvent
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::mouseReleaseEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "{" + qMouseEvent2Str(i_pEv) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -508,33 +409,22 @@ void CTableViewIdxTreeBranchContent::mouseReleaseEvent( QMouseEvent* i_pEv )
         /* strMethodInArgs    */ strMthInArgs );
 
     bool bEventHandled = false;
-
     m_modelIdxSelectedOnMouseReleaseEvent = indexAt(i_pEv->pos());
-
-    if( m_modelIdxSelectedOnMouseReleaseEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMouseReleaseEvent.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-
-        if( mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug) )
-        {
-            strMthInArgs = "ModelIdxReleased {" + CModelIdxTree::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
+        if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+            strMthInArgs = "ModelIdxReleased {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
             mthTracer.trace(strMthInArgs);
         }
-
-        if( pModelTreeEntry != nullptr )
-        {
-            if( i_pEv->buttons() & Qt::LeftButton )
-            {
-            } // if( i_pEv->buttons() & Qt::LeftButton )
-        } // if( pModelTreeEntry != nullptr )
-    } // if( m_modelIdxSelectedOnMouseReleaseEvent.isValid() )
-
-    if( !bEventHandled )
-    {
+        if (pModelTreeEntry != nullptr) {
+            if (i_pEv->buttons() & Qt::LeftButton) {
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTableView::mouseReleaseEvent(i_pEv);
     }
-
-} // mouseReleaseEvent
+}
 
 /*==============================================================================
 protected slots:
@@ -545,46 +435,36 @@ void CTableViewIdxTreeBranchContent::onActionBranchCreateNewBranchTriggered( boo
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionBranchCreateNewBranchTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionBranchCreateNewBranchTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionBranchCreateNewLeaveTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionBranchCreateNewLeaveTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionBranchCreateNewLeaveTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionBranchDeleteTriggered( bool i_bChecked )
@@ -603,80 +483,63 @@ void CTableViewIdxTreeBranchContent::onActionBranchDeleteTriggered( bool i_bChec
         /* strMethod          */ "onActionBranchDeleteTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionBranchDeleteTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionBranchCutTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionBranchCutTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionBranchCutTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionBranchCopyTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionBranchCopyTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionBranchCopyTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionBranchPasteTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionBranchPasteTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionBranchPasteTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 /*==============================================================================
 protected slots:
@@ -687,92 +550,73 @@ void CTableViewIdxTreeBranchContent::onActionLeaveDeleteTriggered( bool i_bCheck
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
     {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionLeaveDeleteTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionLeaveDeleteTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionLeaveCutTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionLeaveCutTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionLeaveCutTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionLeaveCopyTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionLeaveCopyTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionLeaveCopyTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTableViewIdxTreeBranchContent::onActionLeavePasteTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onActionLeavePasteTriggered",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-} // onActionLeavePasteTriggered
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+    }
+}
 
 /*==============================================================================
 protected slots:

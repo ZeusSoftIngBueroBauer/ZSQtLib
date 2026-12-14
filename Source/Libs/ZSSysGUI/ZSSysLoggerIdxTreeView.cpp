@@ -618,13 +618,13 @@ CTreeViewIdxTreeLoggers::CTreeViewIdxTreeLoggers(
     setAllColumnsShowFocus(true);
     setEditTriggers(QAbstractItemView::AllEditTriggers);
 
-    //hideColumn(CModelIdxTree::EColumnTreeEntryName);
-    hideColumn(CModelIdxTree::EColumnInternalId);
-    hideColumn(CModelIdxTree::EColumnTreeEntryType);
-    //hideColumn(CModelIdxTree::EColumnIdxInTree);
-    hideColumn(CModelIdxTree::EColumnIdxInParentBranch);
-    hideColumn(CModelIdxTree::EColumnKeyInTree);
-    hideColumn(CModelIdxTree::EColumnKeyInParentBranch);
+    //hideColumn(CIdxTreeModel::EColumnTreeEntryName);
+    hideColumn(CIdxTreeModel::EColumnInternalId);
+    hideColumn(CIdxTreeModel::EColumnTreeEntryType);
+    //hideColumn(CIdxTreeModel::EColumnIdxInTree);
+    hideColumn(CIdxTreeModel::EColumnIdxInParentBranch);
+    hideColumn(CIdxTreeModel::EColumnKeyInTree);
+    hideColumn(CIdxTreeModel::EColumnKeyInParentBranch);
     //hideColumn(CModelIdxTreeLoggers::EColumnEnabled);
     //hideColumn(CModelIdxTreeLoggers::EColumnDetailLevel);
     //hideColumn(CModelIdxTreeLoggers::EColumnDataFilter);
@@ -844,7 +844,7 @@ void CTreeViewIdxTreeLoggers::onCollapsed( const QModelIndex& i_modelIdx )
 {
     if( i_modelIdx.isValid() )
     {
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
 
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
 
@@ -868,7 +868,7 @@ void CTreeViewIdxTreeLoggers::onExpanded( const QModelIndex& i_modelIdx )
         // Cannot invoke resizeColumnToContents as this leads to an exception.
         #endif
 
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
 
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
 
@@ -1097,7 +1097,7 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceExpandTriggered( bool i_bChecked 
     if( m_modelIdxSelectedOnMousePressEvent.isValid() )
     {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
+        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
         {
             resizeColumnToContents(idxClm);
         }

@@ -373,7 +373,7 @@ CTrcAdminObj::CTrcAdminObj() :
         leave is different and corresponds to the last section within the
         concatenated names.
         E.g. NameSpace = "ZS::System"
-             ClassName = "CModelIdxTree"
+             ClassName = "CIdxTreeModel"
              ObjName = "ZS::IpcTrace-TestSteps"
              -> TreeEntryName = IpcTrace-TestSteps
         The caller must take this into account.

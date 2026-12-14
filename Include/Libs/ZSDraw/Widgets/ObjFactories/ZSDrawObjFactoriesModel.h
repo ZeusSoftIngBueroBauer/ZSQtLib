@@ -35,7 +35,7 @@ namespace ZS::Draw
 class CObjFactory;
 
 //******************************************************************************
-class ZSDRAWDLL_API CObjFactoriesModel : public ZS::System::GUI::CModelIdxTree
+class ZSDRAWDLL_API CObjFactoriesModel : public ZS::System::GUI::CIdxTreeModel
 //******************************************************************************
 {
 public: // class methods
@@ -54,7 +54,7 @@ public: // type definitions and constants
 public: // ctors and dtor
     CObjFactoriesModel( ZS::System::CIdxTree* i_pIdxTree, QObject* i_pObjParent = nullptr );
     virtual ~CObjFactoriesModel();
-public: // overridables of base class QAbstractItemModel, overriding implementation in class CModelIdxTree
+public: // overridables of base class QAbstractItemModel, overriding implementation in class CIdxTreeModel
     virtual int columnCount( const QModelIndex& i_modelIdxParent = QModelIndex() ) const;
     virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const;
     virtual Qt::ItemFlags flags( const QModelIndex& i_modelIdx ) const;

@@ -169,8 +169,7 @@ QWidget* CDelegateDiagramObjsTreeView::createEditor(
                 this, &CDelegateDiagramObjsTreeView::onEdtNameDestroyed );
             pVThis->m_bEdtNameDestroyedSignalConnected = true;
         }
-    } // if( i_modelIdx.column() == CModelIdxTree::EColumnTreeEntryName )
-
+    }
     else
     {
         pWdgtEditor = QStyledItemDelegate::createEditor(i_pWdgtParent, i_option, i_modelIdx);
@@ -253,9 +252,8 @@ void CDelegateDiagramObjsTreeView::setModelData(
             //{
             //    pModel->setData(i_modelIdx, strName, Qt::EditRole);
             //}
-        } // if( pVThis->m_pEdtName != nullptr )
-    } // if( i_modelIdx.column() == CModelIdxTree::EColumnTreeEntryName )
-
+        }
+    }
 } // setModelData
 
 //------------------------------------------------------------------------------

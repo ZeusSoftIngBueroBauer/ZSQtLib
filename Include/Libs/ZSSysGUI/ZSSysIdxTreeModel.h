@@ -27,90 +27,31 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeModel_h
 #define ZSSysGUI_IdxTreeModel_h
 
-#include <QtCore/qabstractitemmodel.h>
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysIdxTree.h"
+#include <QtCore/qabstractitemmodel.h>
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 #ifdef ZS_TRACE_GUI_MODELS
 class CTrcAdminObj;
 #endif
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
-class CModelIdxTreeEntry;
-
 /*******************************************************************************
 Type definitions and constants
 *******************************************************************************/
 
-//------------------------------------------------------------------------------
-enum class EIdxTreeSortOrder
-//------------------------------------------------------------------------------
-{
-    Config     = 0,    // As provided (configured) by the referenced index tree branches.
-    Ascending  = 1,    // Childs alphabetically sorted in ascending order.
-    Descending = 2,    // Childs alphabetically sorted in descending order.
-    Count,
-    Undefined
-};
-
-ZSSYSGUIDLL_API QString idxTreeSortOrder2Str( EIdxTreeSortOrder i_eVal, int i_alias = ZS::System::EEnumEntryAliasStrName );
-ZSSYSGUIDLL_API QString idxTreeSortOrder2Str( int i_iVal, int i_alias = ZS::System::EEnumEntryAliasStrName );
-ZSSYSGUIDLL_API QPixmap idxTreeSortOrder2Pixmap( EIdxTreeSortOrder i_eVal, const QSize& i_sz = QSize(24,24));
-ZSSYSGUIDLL_API QPixmap idxTreeSortOrder2Pixmap( int i_iVal, const QSize& i_sz = QSize(24,24));
-ZSSYSGUIDLL_API EIdxTreeSortOrder str2IdxTreeSortOrder( const QString& i_strVal, int i_alias = ZS::System::EEnumEntryAliasStrName );
-
-
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTree : public QAbstractItemModel
+class ZSSYSGUIDLL_API CIdxTreeModel : public QAbstractItemModel
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CModelIdxTree"; }
-public: // type definitions and constants
-    /*! @brief Iterator for iterating through the tree entries.
-        The iterator may be used either to iterate through the trees vector of entries by index or
-        through the tree in preorder.
-        @note If the index tree is modified by different threads you need to lock the
-              index tree when iterating through the entries. */
-    class ZSSYSGUIDLL_API iterator
-    {
-    friend class CModelIdxTree;
-    public:
-        enum ETraversalOrder {
-            Index,      // iterate throug the vector (index based)
-            PreOrder,   // traverse through the tree in preorder (top to bottom, first to last child index of branches)
-            Count,
-            Undefined
-        };
-    public:
-        iterator() {}
-    protected:
-        iterator( CModelIdxTree* i_pModel, CModelIdxTree::iterator::ETraversalOrder i_traversalOrder ) :
-            m_pModel(i_pModel),
-            m_pModelTreeEntryCurr(nullptr),
-            m_traversalOrder(i_traversalOrder)
-        {
-        }
-    public:
-        CModelIdxTreeEntry* operator * () const;
-        bool operator == ( const iterator& i_other ) const;
-        bool operator == ( iterator& i_other ) const;
-        bool operator != ( const iterator& i_other ) const;
-        bool operator != ( iterator& i_other ) const;
-        iterator& operator ++ ();
-    private:
-        CModelIdxTree*      m_pModel = nullptr;
-        CModelIdxTreeEntry* m_pModelTreeEntryCurr = nullptr;
-        ETraversalOrder     m_traversalOrder = ETraversalOrder::Index;
-    };
+    static QString ClassName() { return "CIdxTreeModel"; }
 public: // type definitions and constants
     enum EColumn {
         EColumnTreeEntryName          = 0,
@@ -127,6 +68,7 @@ public: // type definitions and constants
         EColumnUndefined
     };
     static QString column2Str(EColumn i_clm);
+    static QByteArray column2Name(EColumn i_clm);
 public: // type definitions and constants
     enum class ERole {
         Sort = Qt::UserRole,
@@ -140,154 +82,115 @@ public: // class methods
     static QString role2Str(int i_iRole);
     static int byteArr2Role(const QByteArray& i_byteArrRole);
     static int column2Role(EColumn i_clm);
-    Q_INVOKABLE static QString modelIdx2Str( const QModelIndex& i_modelIdx, int i_iRole = -1, bool i_bIncludeId = false );
+    Q_INVOKABLE static QString modelIdx2Str(const QModelIndex& i_modelIdx, int i_iRole = -1, bool i_bIncludeId = false);
 public: // class methods
-    static QString getImageUrl( const QString& i_strEntryType );
-    static QIcon getIcon( const QString& i_strEntryType );
+    static QString getImageUrl(const QString& i_strEntryType);
+    static QIcon getIcon(const QString& i_strEntryType);
 protected: // class methods
     static bool areIconsCreated();
 public: // ctors and dtor
-    CModelIdxTree(
+    CIdxTreeModel(
         QObject* i_pObjParent = nullptr,
         const QString& i_strNameSpaceOfDerivedClass = "",
         const QString& i_strNameOfDerivedClass = "");
-    CModelIdxTree(
+    CIdxTreeModel(
         CIdxTree* i_pIdxTree,
         bool i_bNamesAreEditable = true,
         Qt::DropActions i_supportedDropActions = (Qt::CopyAction | Qt::MoveAction),
         QObject* i_pObjParent = nullptr,
         const QString& i_strNameSpaceOfDerivedClass = "",
         const QString& i_strNameOfDerivedClass = "");
-    virtual ~CModelIdxTree();
+    virtual ~CIdxTreeModel();
 signals:
-    void idxTreeChanged( QObject* i_pIdxTree );
-    void sortOrderChanged(const QString& i_strSortOrder);
-    void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
-    void excludeLeavesChanged(bool i_bExcludeLeaves);
+    void idxTreeChanged(QObject* i_pIdxTree);
 public: // instance methods
     Q_PROPERTY(QObject* idxTree READ idxTree WRITE setIdxTree NOTIFY idxTreeChanged)
-    void setIdxTree( QObject* i_pIdxTree );
+    void setIdxTree(QObject* i_pIdxTree);
     QObject* idxTree();
 public: // instance methods
     Q_PROPERTY(QString nodeSeparator READ nodeSeparator CONSTANT)
     QString nodeSeparator() const;
-    CModelIdxTreeEntry* modelRootEntry() const { return m_pModelRootEntry; }
-    QMap<QString, CModelIdxTreeEntry*> treeEntriesMap() const { return m_mappModelTreeEntries; }
 public: // instance methods
-    Q_PROPERTY(bool excludeLeaves READ areLeavesExcluded WRITE setExcludeLeaves NOTIFY excludeLeavesChanged)
-    void setExcludeLeaves(bool i_bExcludeLeaves);
-    bool areLeavesExcluded() const;
-protected: // instance methods
-    void setExcludeLeaves( CModelIdxTreeEntry* i_pModelBranch, bool i_bExcludeLeaves, bool i_bRecursive );
+    Q_INVOKABLE QString getTreeEntryTypeAsString(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE QString getTreeEntryName(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE QString getTreeEntryPath(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE QString getTreeEntryAbsoluteNodePath(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE QString getTreeEntryKeyInTree(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE int getTreeEntryIndexInTree(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE QString getTreeEntryKeyInParentPath(const QModelIndex& i_modelIdx) const;
+    Q_INVOKABLE int getTreeEntryKeyIndexInParentPath(const QModelIndex& i_modelIdx) const;
 public: // instance methods
-    Q_PROPERTY(QString sortOrder READ sortOrderAsString WRITE setSortOrder NOTIFY sortOrderChanged)
-    void setSortOrder( EIdxTreeSortOrder i_sortOrder );
-    void setSortOrder( const QString& i_strSortOrder );
-    EIdxTreeSortOrder sortOrder() const;
-    QString sortOrderAsString() const;
-protected: // instance methods
-    void setSortOrder( CModelIdxTreeEntry* i_pModelBranch, EIdxTreeSortOrder i_sortOrder, bool i_bRecursive );
-public: // instance methods
-    Q_INVOKABLE QString getTreeEntryTypeAsString( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE QString getTreeEntryName( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE QString getTreeEntryPath( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE QString getTreeEntryAbsoluteNodePath( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE QString getTreeEntryKeyInTree( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE int getTreeEntryIndexInTree( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE QString getTreeEntryKeyInParentPath( const QModelIndex& i_modelIdx ) const;
-    Q_INVOKABLE int getTreeEntryKeyIndexInParentPath( const QModelIndex& i_modelIdx ) const;
-public: // instance methods
-    void setIsExpanded( CModelIdxTreeEntry* i_pModelBranch, bool i_bIsExpanded );
-    bool areAllParentBranchesExpanded( CModelIdxTreeEntry* i_pModelBranch ) const;
-public: // instance methods
-    void setIsSelected( CModelIdxTreeEntry* i_pModelTreeEntry, bool i_bIsSelected, bool i_bRecursive = false );
-public: // instance methods
-    CModelIdxTreeEntry* findEntry( const QString& i_strKeyInTree ) const;
+    CIdxTreeEntry* findBranch(const QString& i_strPath) const;
+    CIdxTreeEntry* findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const;
+    CIdxTreeEntry* findLeave(const QString& i_strPath) const;
+    CIdxTreeEntry* findLeave(const QString& i_strParentPath, const QString& i_strLeaveName) const;
+    CIdxTreeEntry* findEntry( const QString& i_strKeyInTree ) const;
 public: // instance methods
     QModelIndex index( const QString& i_strKeyInTree, int i_iClm ) const;
-public: // iterator methods
-    iterator begin( iterator::ETraversalOrder i_traversalOrder = iterator::ETraversalOrder::Index );
-    iterator end();
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected slots: // overridables
-    virtual void onIdxTreeEntryAdded( const QString& i_strKeyInTree );
-    virtual void onIdxTreeEntryChanged( const QString& i_strKeyInTree );
-    virtual void onIdxTreeEntryAboutToBeRemoved( const QString& i_strKeyInTree, int i_idxInTree );
-    virtual void onIdxTreeEntryMoved( const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree, const QString& i_strKeyInTreeOfTargetBranch );
-    virtual void onIdxTreeEntryKeyInTreeChanged( const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree );
-protected: // instance methods
-    void clear( CModelIdxTreeEntry* i_pModelBranch, bool i_bDestroyTreeEntries = true );
-    void collectEntriesRecursive(CModelIdxTreeEntry* i_pModelBranch, QVector<CModelIdxTreeEntry*>& io_arEntries);
-    void remove( CModelIdxTreeEntry* i_pModelTreeEntry );
-    //void updateKeyInTree( CModelIdxTreeEntry* i_pModelTreeEntry );
+    virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
+    virtual void onIdxTreeEntryRemoved();
+    virtual void onIdxTreeEntryAboutToBeMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryMoved();
+    virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
+    virtual void onIdxTreeEntryRenamed();
 public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
 public: // overridables of base class QAbstractItemModel
     virtual QHash<int, QByteArray> roleNames() const override;
-    virtual int rowCount( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-    virtual int columnCount( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-    virtual QModelIndex index( int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-    virtual QModelIndex parent( const QModelIndex& i_modelIdx ) const override;
+    virtual int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    virtual QModelIndex index(int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    virtual QModelIndex parent(const QModelIndex& i_modelIdx) const override;
 public: // overridables of base class QAbstractItemModel
-    virtual QVariant headerData( int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
-    virtual Qt::ItemFlags flags( const QModelIndex& i_modelIdx ) const override;
+    virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
+    virtual Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
     virtual Qt::DropActions supportedDropActions() const override;
-    virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const override;
+    virtual QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
     virtual bool setData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) override;
 public: // overridables of base class QAbstractItemModel
     virtual QStringList mimeTypes() const override;
-    virtual QMimeData* mimeData( const QModelIndexList& i_arModelIdxs ) const override;
-    virtual bool canDropMimeData( const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent ) const; // override; virtual method of base class since Qt version ?
-    virtual bool dropMimeData( const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent ) override;
+    virtual QMimeData* mimeData(const QModelIndexList& i_arModelIdxs) const override;
+    virtual bool canDropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) const; // override; virtual method of base class since Qt version ?
+    virtual bool dropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) override;
 public: // instance methods for editing data
     SErrResultInfo canSetData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) const;
-//public: // overridables of base class QAbstractItemModel (just overwritten to trace the method calls for debugging purposes)
-//    virtual QModelIndex sibling( int i_iRow, int i_iCol, const QModelIndex& i_modelIdx ) const override;
-//    virtual bool hasChildren( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-//    virtual bool insertRows( int i_iRow, int i_iRowCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool insertColumns( int i_iCol, int i_iColCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool removeRows( int i_iRow, int i_iRowCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool removeColumns( int i_iCol, int i_iColCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool moveRows( const QModelIndex& i_modelIdxSourceParent, int i_iRowSource, int i_iRowCount, const QModelIndex& i_modelIdxDestParent, int i_iRowDestChild ) override;
-//    virtual bool moveColumns( const QModelIndex& i_modelIdxSourceParent, int i_iColSource, int i_iColCount, const QModelIndex& i_modelIdxDestParent, int i_iColDestChild ) override;
 protected: // to trace emitting signals for debugging purposes
-    void emit_dataChanged( const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles = QVector<int>() );
-    void emit_headerDataChanged( Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection );
-    void emit_layoutChanged( const QList<QPersistentModelIndex>& i_arModelIdxsParents = QList<QPersistentModelIndex>(), QAbstractItemModel::LayoutChangeHint i_hint = QAbstractItemModel::NoLayoutChangeHint );
-    void emit_layoutAboutToBeChanged( const QList<QPersistentModelIndex>& i_arModelIdxsParents = QList<QPersistentModelIndex>(), QAbstractItemModel::LayoutChangeHint i_hint = QAbstractItemModel::NoLayoutChangeHint );
-    void emit_sortOrderChanged(const QString& i_strSortOrder);
-    void emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
-    void emit_excludeLeavesChanged(bool i_bExcludeLeaves);
+    void emit_dataChanged(const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles = QVector<int>());
+    void emit_headerDataChanged(Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection);
 protected: // reimplemented to trace emitting signals for debugging purposes
-    inline QModelIndex _createIndex( int i_iRow, int i_iCol, void* i_pvData = Q_NULLPTR ) const;
-    inline QModelIndex _createIndex( int i_iRow, int i_iCol, quintptr i_uId ) const;
-    void _beginInsertRows( const QModelIndex& i_modelIdxParent, int i_iFirstRow, int i_iLastRow );
+    inline QModelIndex _createIndex(int i_iRow, int i_iCol, void* i_pvData = Q_NULLPTR) const;
+    inline QModelIndex _createIndex(int i_iRow, int i_iCol, quintptr i_uId ) const;
+    void _beginInsertRows(const QModelIndex& i_modelIdxParent, int i_iFirstRow, int i_iLastRow);
     void _endInsertRows();
-    void _beginRemoveRows( const QModelIndex &i_modelIdxParent, int i_iFirstRow, int i_iLastRow );
+    void _beginRemoveRows(const QModelIndex &i_modelIdxParent, int i_iFirstRow, int i_iLastRow);
     void _endRemoveRows();
-    bool _beginMoveRows( const QModelIndex& i_modelIdxSourceParent, int i_iRowSourceStart, int i_iRowSourceEnd, const QModelIndex& i_modelIdxDestParent, int i_iRowDest );
+    bool _beginMoveRows(const QModelIndex& i_modelIdxSourceParent, int i_iRowSourceFirst, int i_iRowSourceLast, const QModelIndex& i_modelIdxDestParent, int i_iRowDest);
     void _endMoveRows();
-    void _beginInsertColumns( const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol );
+    void _beginInsertColumns(const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol);
     void _endInsertColumns();
-    void _beginRemoveColumns( const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol );
+    void _beginRemoveColumns(const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol);
     void _endRemoveColumns();
-    bool _beginMoveColumns( const QModelIndex& i_modelIdxSourceParent, int i_iColSourceStart, int i_iColSourceEnd, const QModelIndex& i_modelIdxDestParent, int i_iColDest );
+    bool _beginMoveColumns(const QModelIndex& i_modelIdxSourceParent, int i_iColSourceStart, int i_iColSourceEnd, const QModelIndex& i_modelIdxDestParent, int i_iColDest);
     void _endMoveColumns();
     void _beginResetModel();
     void _endResetModel();
 protected: // auxiliary instance methods
     void fillRoleNames();
 protected: // class members
-    static int      s_iInstCount;
-    static bool     s_bIconsCreated;
+    static int s_iInstCount;
+    static bool s_bIconsCreated;
     static QPixmap* s_pPxmRoot;
     static QPixmap* s_pPxmBranch;
     static QPixmap* s_pPxmLeave;
-    static QIcon*   s_pIconRoot;
-    static QIcon*   s_pIconBranch;
-    static QIcon*   s_pIconLeave;
+    static QIcon* s_pIconRoot;
+    static QIcon* s_pIconBranch;
+    static QIcon* s_pIconLeave;
 protected: // class members
     static QHash<int, QByteArray> s_roleNames;
     static QHash<QByteArray, int> s_roleValues;
@@ -303,26 +206,21 @@ protected: // instance members
     /*!< Drop actions the model supports.
          Defaults is (Qt::CopyAction | Qt::MoveAction) */
     Qt::DropActions m_supportedDropActions;
-    /*!< true if leaves should not be indicated.
-         false otherwise. */
-    bool m_bExcludeLeaves = false;
-    /*!< Sort order in which the entries should be indicated by the tree view. */
-    EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::Config;
-    /*!< Need a copy of the index tree entries as entries may be added, changed
-         or removed from different threads. When removing an entry the signal
-         entryRemoved is emitted and may be queued. The model cannot access the
-         removed entry as it is already deleted. But the model is able to find the
-         entry in the internal list and can inform the views about the removed entry.
-         @Note Key is: <EntryTypeSymbol>:<ParentPath>/<Name>
-               (e.g. "L:ZS::Data::CDataTable::FDAC::RF1In") */
-    QMap<QString, CModelIdxTreeEntry*> m_mappModelTreeEntries;
-    /*!< The root model entry. */
-    CModelIdxTreeEntry* m_pModelRootEntry = nullptr;
     /*!< Most recently calculated column widths. */
     QVector<int> m_ariClmWidths;
     /*!< Flag to indicate that the model is being destroyed to optimize (speed up)
          clearing the tree by suppressing emitting signals (begin/endRemoveRows). */
     bool m_bIsAboutToBeDestroyed = false;
+    /*!< Flag indicating that the signal rowAboutToBeRemoved has been called whereupon
+         the signal rowRemoved is expected and the method endRemoveRows must be called. */
+    bool m_bEndRemoveRowsPending = false;
+    /*!< Flag indicating that the signal rowAboutToBeMoved has been called whereupon
+         the signal rowMoved is expected and the method endMoveRows must be called. */
+    bool m_bEndMoveRowsPending = false;
+    /*!< Flag indicating that the signal rowAboutToBeRenamed has been called whereupon
+         the signal rowRenamed is expected. As there is not endRenameRows call but only
+         the dataChanged signal is emitted, this flag is just reset if rowRenamed is called. */
+    bool m_bEndRenameRowsPending = false;
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.
          The object will not be created if the index tree's belongs to the trace server. */
@@ -333,12 +231,8 @@ protected: // instance members
     ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
 
-}; // class CModelIdxTree
+}; // class CIdxTreeModel
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeModel_h

@@ -24,29 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-#include <QtGui/qevent.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qdockwidget.h>
-#include <QtGui/qfiledialog.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qmenubar.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qstatusbar.h>
-#include <QtGui/qtoolbar.h>
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qdockwidget.h>
-#include <QtWidgets/qfiledialog.h>
-#include <QtWidgets/qlabel.h>
-#include <QtWidgets/qmenubar.h>
-#include <QtWidgets/qmessagebox.h>
-#include <QtWidgets/qstatusbar.h>
-#include <QtWidgets/qtoolbar.h>
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "MainWindow.h"
 #include "App.h"
 #include "WidgetCentral.h"
@@ -67,6 +44,18 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysVersion.h"
+
+#include <QtCore/qsettings.h>
+#include <QtGui/qevent.h>
+
+#include <QtWidgets/qdockwidget.h>
+#include <QtWidgets/qfiledialog.h>
+#include <QtWidgets/qlabel.h>
+#include <QtWidgets/qmenubar.h>
+#include <QtWidgets/qmessagebox.h>
+#include <QtWidgets/qstatusbar.h>
+#include <QtWidgets/qtoolbar.h>
+#include <QtWidgets/qtreeview.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -95,34 +84,13 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CMainWindow::CMainWindow(
-    const QString&  i_strWindowTitle,
-    QWidget*        i_pWdgtParent,
+    const QString& i_strWindowTitle,
+    QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
-    QMainWindow(i_pWdgtParent,i_wflags),
-    m_pSettingsFile(nullptr),
-    m_pMnuFile(nullptr),
-    m_pToolBarFile(nullptr),
-    m_pActFileOpen(nullptr),
-    m_pActFileSave(nullptr),
-    m_pActFileQuit(nullptr),
-    m_pMnuView(nullptr),
-    m_pActViewDockWdgtTrcAdmObjTree(nullptr),
-    m_pMnuDebug(nullptr),
-    m_pActDebugErrLog(nullptr),
-    m_pActDebugTrcServer(nullptr),
-    m_pActDebugTrcAdminObjIdxTree(nullptr),
-    m_pMnuInfo(nullptr),
-    m_pActInfoVersion(nullptr),
-    m_pStatusBar(nullptr),
-    m_pLblErrors(nullptr),
-    m_pWdgtCentral(nullptr),
-    m_pDockWdgtIdxTree(nullptr),
-    m_pWdgtIdxTree(nullptr),
-    m_pDlgFile(nullptr)
+    QMainWindow(i_pWdgtParent, i_wflags)
 {
-    if( s_pThis != nullptr )
-    {
+    if (s_pThis != nullptr) {
         throw CException(__FILE__,__LINE__,EResultSingletonClassAlreadyInstantiated);
     }
     s_pThis = this;
@@ -213,16 +181,15 @@ CMainWindow::CMainWindow(
 
     // The index tree will be assigned to the model during runtime.
     m_pWdgtIdxTree = new CWdgtIdxTree(nullptr);
-    m_pWdgtIdxTree->treeView()->hideColumn(CModelIdxTree::EColumnTreeEntryNameDecorated);
-    m_pWdgtIdxTree->treeView()->hideColumn(CModelIdxTree::EColumnTreeEntryTypeImageUrl);
-    m_pWdgtIdxTree->treeView()->hideColumn(CModelIdxTree::EColumnTreeEntryTypeIcon);
-    m_pWdgtIdxTree->treeView()->hideColumn(CModelIdxTree::EColumnTreeEntryType);
+    m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryNameDecorated);
+    m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryTypeImageUrl);
+    m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryTypeIcon);
+    m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryType);
     m_pDockWdgtIdxTree->setWidget(m_pWdgtIdxTree);
 
     addDockWidget(Qt::RightDockWidgetArea, m_pDockWdgtIdxTree);
 
-    if( m_pMnuView != nullptr )
-    {
+    if (m_pMnuView != nullptr) {
         m_pMnuView->addAction(m_pDockWdgtIdxTree->toggleViewAction());
     }
 
@@ -308,14 +275,11 @@ CMainWindow::CMainWindow(
     // <Label> Errors
     //---------------
 
-    if( CErrLog::GetInstance() != nullptr )
-    {
+    if (CErrLog::GetInstance() != nullptr) {
         m_pLblErrors = new QLabel("Errors");
         m_pLblErrors->installEventFilter(this);
         m_pStatusBar->addPermanentWidget(m_pLblErrors);
-
         updateErrorsStatus();
-
         QObject::connect(
             CErrLog::GetInstance(), &CErrLog::entryAdded,
             this, &CMainWindow::onErrLogEntryAdded);
@@ -337,54 +301,27 @@ CMainWindow::CMainWindow(
     //======================
 
     QSettings settings;
-
-    restoreGeometry( settings.value("MainWindow/Geometry").toByteArray() );
-
-} // ctor
+    restoreGeometry(settings.value("MainWindow/Geometry").toByteArray());
+    restoreState(settings.value("MainWindow/WindowState").toByteArray());
+}
 
 //------------------------------------------------------------------------------
 CMainWindow::~CMainWindow()
 //------------------------------------------------------------------------------
 {
     QSettings settings;
+    settings.setValue("MainWindow/Geometry", saveGeometry());
+    settings.setValue("MainWindow/WindowState", saveState());
 
-    settings.setValue( "MainWindow/Geometry", saveGeometry() );
-    settings.setValue( "MainWindow/WindowState", saveState() );
-
-    try
-    {
+    try {
         delete m_pDlgFile;
     }
-    catch(...)
-    {
+    catch (...) {
     }
 
     CDialog::DestroyAllInstances();
-
-    m_pSettingsFile = nullptr;
-    m_pMnuFile = nullptr;
-    m_pToolBarFile = nullptr;
-    m_pActFileOpen = nullptr;
-    m_pActFileSave = nullptr;
-    m_pActFileQuit = nullptr;
-    m_pMnuView = nullptr;
-    m_pActViewDockWdgtTrcAdmObjTree = nullptr;
-    m_pMnuDebug = nullptr;
-    m_pActDebugErrLog = nullptr;
-    m_pActDebugTrcServer = nullptr;
-    m_pActDebugTrcAdminObjIdxTree = nullptr;
-    m_pMnuInfo = nullptr;
-    m_pActInfoVersion = nullptr;
-    m_pStatusBar = nullptr;
-    m_pLblErrors = nullptr;
-    m_pWdgtCentral = nullptr;
-    m_pDockWdgtIdxTree = nullptr;
-    m_pWdgtIdxTree = nullptr;
-    m_pDlgFile = nullptr;
-
     s_pThis = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected: // overridables of base class QWidget

@@ -27,27 +27,18 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeView_h
 #define ZSSysGUI_IdxTreeView_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#include <QtGui/qtreeview.h>
-#else
+#include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
 #include <QtWidgets/qstyleditemdelegate.h>
 #include <QtWidgets/qtreeview.h>
-#endif
-
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
 class QLineEdit;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
 class ZSSYSGUIDLL_API CDelegateIdxTree : public QStyledItemDelegate
@@ -64,20 +55,20 @@ public: // instance methods
     QLineEdit* nameColumnEditor();
 public: // overridables of base class QStyledItemDelegate
     QWidget* createEditor(
-        QWidget*                    i_pWdgtParent,
+        QWidget* i_pWdgtParent,
         const QStyleOptionViewItem& i_option,
-        const QModelIndex&          i_modelIdx ) const override;
+        const QModelIndex& i_modelIdx ) const override;
     void setEditorData(
-        QWidget*           i_pWdgtEditor,
+        QWidget* i_pWdgtEditor,
         const QModelIndex& i_modelIdx ) const override;
     void setModelData(
-        QWidget*            i_pWdgtEditor,
+        QWidget* i_pWdgtEditor,
         QAbstractItemModel* i_pModel,
-        const QModelIndex&  i_modelIdx ) const override;
+        const QModelIndex& i_modelIdx ) const override;
     void updateEditorGeometry(
-        QWidget*                    i_pWdgtEditor,
+        QWidget* i_pWdgtEditor,
         const QStyleOptionViewItem& i_option,
-        const QModelIndex&          i_modelIdx ) const override;
+        const QModelIndex& i_modelIdx ) const override;
 protected slots:
     void onEdtNameDestroyed( QObject* i_pWdgtEditor );
 private: // copy ctor not implemented
@@ -86,11 +77,11 @@ private: // assignment operator not implemented
     CDelegateIdxTree& operator = ( const CDelegateIdxTree& );
 private: // instance members
     /*!< Line edit to edit the name of the tree entry. */
-    QLineEdit* m_pEdtName;
+    QLineEdit* m_pEdtName = nullptr;
     /*!< true if the destroyed signal of the line editor is connected to the onEdtNameDestroyed slot. */
-    bool m_bEdtNameDestroyedSignalConnected;
+    bool m_bEdtNameDestroyedSignalConnected = false;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CDelegateIdxTree
 
@@ -180,40 +171,36 @@ protected slots:
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree;
-    CDelegateIdxTree* m_pDelegate;
-    CModelIdxTree*m_pModel;
-    QMenu* m_pMenuBranchContext;
-    QAction* m_pActionBranchTitle;
-    QAction* m_pActionBranchExpand;
-    QAction* m_pActionBranchCollapse;
-    QAction* m_pActionBranchCreateNewBranch;
-    QAction* m_pActionBranchCreateNewLeave;
-    QAction* m_pActionBranchDelete;
-    QAction* m_pActionBranchCut;
-    QAction* m_pActionBranchCopy;
-    QAction* m_pActionBranchPaste;
-    QMenu* m_pMenuLeaveContext;
-    QAction* m_pActionLeaveTitle;
-    QAction* m_pActionLeaveDelete;
-    QAction* m_pActionLeaveCut;
-    QAction* m_pActionLeaveCopy;
-    QAction* m_pActionLeavePaste;
+    CIdxTree* m_pIdxTree = nullptr;
+    CDelegateIdxTree* m_pDelegate = nullptr;
+    CIdxTreeModel* m_pModel = nullptr;
+    QMenu* m_pMenuBranchContext = nullptr;
+    QAction* m_pActionBranchTitle = nullptr;
+    QAction* m_pActionBranchExpand = nullptr;
+    QAction* m_pActionBranchCollapse = nullptr;
+    QAction* m_pActionBranchCreateNewBranch = nullptr;
+    QAction* m_pActionBranchCreateNewLeave = nullptr;
+    QAction* m_pActionBranchDelete = nullptr;
+    QAction* m_pActionBranchCut = nullptr;
+    QAction* m_pActionBranchCopy = nullptr;
+    QAction* m_pActionBranchPaste = nullptr;
+    QMenu* m_pMenuLeaveContext = nullptr;
+    QAction* m_pActionLeaveTitle = nullptr;
+    QAction* m_pActionLeaveDelete = nullptr;
+    QAction* m_pActionLeaveCut = nullptr;
+    QAction* m_pActionLeaveCopy = nullptr;
+    QAction* m_pActionLeavePaste = nullptr;
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
     QModelIndex m_modelIdxSelectedForPaste;
-    EPasteMode  m_pasteMode;
-    bool m_bSilentlyExecuteDeleteRequests;
-    bool m_bSilentlyIgnoreInvalidCopyRequests;
+    EPasteMode  m_pasteMode = EPasteMode::Undefined;
+    bool m_bSilentlyExecuteDeleteRequests = false;
+    bool m_bSilentlyIgnoreInvalidCopyRequests = false;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CTreeViewIdxTree
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeView_h

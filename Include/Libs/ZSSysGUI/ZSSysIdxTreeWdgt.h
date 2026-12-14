@@ -98,18 +98,18 @@ protected slots:
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree;
+    CIdxTree* m_pIdxTree = nullptr;
     QSize m_szBtns;
-    EViewMode m_viewMode;
-    QVBoxLayout* m_pLytMain;
-    QHBoxLayout* m_pLytHeadLine;
-    QPushButton* m_pBtnViewMode;
-    QLineEdit* m_pEdtBranch;
-    QSplitter* m_pSplitter;
-    CWdgtIdxTreeView* m_pWdgtTreeView;
-    CWdgtIdxTreeTableViewBranchContent* m_pWdgtTableViewBranchContent;
+    EViewMode m_viewMode = EViewMode::NavPanelOnly;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnViewMode = nullptr;
+    QLineEdit* m_pEdtBranch = nullptr;
+    QSplitter* m_pSplitter = nullptr;
+    CWdgtIdxTreeView* m_pWdgtTreeView = nullptr;
+    CWdgtIdxTreeTableViewBranchContent* m_pWdgtTableViewBranchContent = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtIdxTree
 

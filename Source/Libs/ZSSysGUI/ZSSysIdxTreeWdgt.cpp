@@ -24,20 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qlineedit.h>
-#include <QtWidgets/qpushbutton.h>
-#include <QtWidgets/qsplitter.h>
-#endif
-
 #include "ZSSysGUI/ZSSysIdxTreeWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeViewWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContentWdgt.h"
@@ -50,6 +36,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qlineedit.h>
+#include <QtWidgets/qpushbutton.h>
+#include <QtWidgets/qsplitter.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -69,9 +60,9 @@ public: // type definitions and constants
 /* enum class EViewMode
 ==============================================================================*/
 
-static const SEnumEntry s_arEnumStrWdgtIdxTreeViewModes[] = {                              // IdxName,                     Symbol
-    /*  0 */ SEnumEntry( static_cast<int>(CWdgtIdxTree::EViewMode::NavPanelOnly),             "NavPanelOnly",              "NP"   ),
-    /*  1 */ SEnumEntry( static_cast<int>(CWdgtIdxTree::EViewMode::NavPanelAndBranchContent), "NavPanelAndBranchContent",  "NPBC" )
+static const SEnumEntry s_arEnumStrWdgtIdxTreeViewModes[] = {
+    SEnumEntry(static_cast<int>(CWdgtIdxTree::EViewMode::NavPanelOnly), "NavPanelOnly", "NP"),
+    SEnumEntry(static_cast<int>(CWdgtIdxTree::EViewMode::NavPanelAndBranchContent), "NavPanelAndBranchContent", "NPBC")
 };
 
 //------------------------------------------------------------------------------
@@ -86,7 +77,7 @@ QPixmap CWdgtIdxTree::viewMode2Pixmap( EViewMode i_eVal, const QSize& i_sz )
 //------------------------------------------------------------------------------
 {
     QString str = viewMode2Str(i_eVal);
-    QPixmap pxm = QPixmap( ":/ZS/TreeView/TreeViewViewMode" + str + ".png" );
+    QPixmap pxm = QPixmap(":/ZS/TreeView/TreeViewViewMode" + str + ".png");
     pxm = pxm.scaled(i_sz);
     return pxm;
 }
@@ -102,29 +93,15 @@ CWdgtIdxTree::CWdgtIdxTree(
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
-    m_pIdxTree(nullptr),
-    m_szBtns(24, 24),
-    m_viewMode(EViewMode::NavPanelOnly),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnViewMode(nullptr),
-    m_pEdtBranch(nullptr),
-    m_pSplitter(nullptr),
-    m_pWdgtTreeView(nullptr),
-    m_pWdgtTableViewBranchContent(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_szBtns(24, 24)
 {
-    setObjectName( i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName() );
+    setObjectName(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName());
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
-
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -183,17 +160,14 @@ CWdgtIdxTree::CWdgtIdxTree(
     // <TableView>
     //------------
 
-    if( m_viewMode == EViewMode::NavPanelAndBranchContent )
-    {
+    if (m_viewMode == EViewMode::NavPanelAndBranchContent) {
         m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(nullptr, nullptr);
         m_pSplitter->addWidget(m_pWdgtTableViewBranchContent);
     }
-
-    if( i_pIdxTree != nullptr )
-    {
+    if (i_pIdxTree != nullptr) {
         setIdxTree(i_pIdxTree);
     }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtIdxTree::~CWdgtIdxTree()
@@ -205,25 +179,11 @@ CWdgtIdxTree::~CWdgtIdxTree()
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
 
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pIdxTree = nullptr;
-    m_viewMode = static_cast<EViewMode>(0);
-    m_szBtns = QSize(0, 0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnViewMode = nullptr;
-    m_pEdtBranch = nullptr;
-    m_pSplitter = nullptr;
-    m_pWdgtTreeView = nullptr;
-    m_pWdgtTableViewBranchContent = nullptr;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -241,9 +201,7 @@ CTableViewIdxTreeBranchContent* CWdgtIdxTree::tableView()
 //------------------------------------------------------------------------------
 {
     CTableViewIdxTreeBranchContent* pTableView = nullptr;
-
-    if( m_pWdgtTableViewBranchContent != nullptr )
-    {
+    if (m_pWdgtTableViewBranchContent != nullptr) {
         pTableView = m_pWdgtTableViewBranchContent->tableView();
     }
     return pTableView;
@@ -258,40 +216,29 @@ void CWdgtIdxTree::setIdxTree( CIdxTree* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString(i_pIdxTree == nullptr ? "null" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pIdxTree != i_pIdxTree )
-    {
-        if( m_pIdxTree != nullptr )
-        {
+    if (m_pIdxTree != i_pIdxTree) {
+        if (m_pIdxTree != nullptr) {
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CWdgtIdxTree::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pIdxTree = i_pIdxTree;
-
-        if( m_pIdxTree != nullptr )
-        {
+        if (m_pIdxTree != nullptr) {
             QObject::connect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CWdgtIdxTree::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pWdgtTreeView->setIdxTree(i_pIdxTree);
-
-        if( m_pWdgtTableViewBranchContent != nullptr )
-        {
+        if (m_pWdgtTableViewBranchContent != nullptr) {
             m_pWdgtTableViewBranchContent->setIdxTree(i_pIdxTree);
         }
     }
@@ -306,39 +253,30 @@ void CWdgtIdxTree::setViewMode( EViewMode i_viewMode )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = viewMode2Str(i_viewMode);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "setViewMode",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( i_viewMode != m_viewMode )
-    {
+    if (i_viewMode != m_viewMode) {
         m_viewMode = i_viewMode;
-
         m_pWdgtTreeView->setExcludeLeaves(m_viewMode != EViewMode::NavPanelOnly);
-
-        if( m_viewMode == EViewMode::NavPanelAndBranchContent )
-        {
+        if (m_viewMode == EViewMode::NavPanelAndBranchContent) {
             m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(m_pIdxTree);
             m_pSplitter->addWidget(m_pWdgtTableViewBranchContent);
         }
-        else
-        {
+        else {
             delete m_pWdgtTableViewBranchContent;
             m_pWdgtTableViewBranchContent = nullptr;
         }
-
         QPixmap pxmViewMode = viewMode2Pixmap(m_viewMode, m_szBtns);
         m_pBtnViewMode->setIcon(pxmViewMode);
     }
-} // setViewMode
+}
 
 /*==============================================================================
 protected slots:
@@ -349,21 +287,17 @@ void CWdgtIdxTree::onBtnViewModeClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onBtnViewModeClicked",
         /* strMethodInArgs    */ strMthInArgs );
 
-    EViewMode viewModeNew =
-        m_viewMode == EViewMode::NavPanelOnly ?
-            EViewMode::NavPanelAndBranchContent : EViewMode::NavPanelOnly;
+    EViewMode viewModeNew = m_viewMode == EViewMode::NavPanelOnly ?
+        EViewMode::NavPanelAndBranchContent : EViewMode::NavPanelOnly;
     setViewMode(viewModeNew);
 }
 
@@ -373,60 +307,46 @@ protected slots:
 
 //------------------------------------------------------------------------------
 void CWdgtIdxTree::onTreeViewCurrentRowChanged(
-    const QModelIndex& i_modelIdxCurr,
-    const QModelIndex& i_modelIdxPrev )
+    const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs  = "Curr {" + CIdxTreeModel::modelIdx2Str(i_modelIdxCurr) + "}" +
+            ", Prev {" + CIdxTreeModel::modelIdx2Str(i_modelIdxPrev) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onTreeViewCurrentRowChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( i_modelIdxCurr.isValid() )
-    {
+    if (i_modelIdxCurr.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
         CModelIdxTreeEntry* pModelTreeEntryBranch = nullptr;
-
-        if( pModelTreeEntry != nullptr )
-        {
-            if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-            {
+        if (pModelTreeEntry != nullptr) {
+            if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
                 pModelTreeEntryBranch = pModelTreeEntry;
             }
         }
-        if( pModelTreeEntryBranch != nullptr )
-        {
-            if( m_pEdtBranch != nullptr )
-            {
+        if (pModelTreeEntryBranch != nullptr) {
+            if (m_pEdtBranch != nullptr) {
                 m_pEdtBranch->setText(pModelTreeEntryBranch->keyInTree());
             }
-            if( m_pWdgtTableViewBranchContent != nullptr )
-            {
+            if (m_pWdgtTableViewBranchContent != nullptr) {
                 m_pWdgtTableViewBranchContent->setKeyInTreeOfRootEntry(pModelTreeEntryBranch->keyInTree());
             }
         }
-        else
-        {
-            if( m_pEdtBranch != nullptr )
-            {
+        else {
+            if (m_pEdtBranch != nullptr) {
                 m_pEdtBranch->setText("");
             }
-            if( m_pWdgtTableViewBranchContent != nullptr )
-            {
+            if (m_pWdgtTableViewBranchContent != nullptr) {
                 m_pWdgtTableViewBranchContent->setKeyInTreeOfRootEntry("");
             }
         }
     }
-} // onTreeViewCurrentRowChanged
+}
 
 /*==============================================================================
 protected slots:

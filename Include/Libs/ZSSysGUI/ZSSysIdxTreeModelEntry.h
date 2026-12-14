@@ -30,13 +30,12 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeEntry;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
 class ZSSYSGUIDLL_API CModelIdxTreeEntry
@@ -44,7 +43,7 @@ class ZSSYSGUIDLL_API CModelIdxTreeEntry
  * operator [], ..) depend on the selected sort order.
 *******************************************************************************/
 {
-    friend class CModelIdxTree;
+    friend class CThreadSafeIdxTreeModel;
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CModelIdxTreeEntry"; }
@@ -77,12 +76,6 @@ public: // instance methods
 public: // instance methods
     void setParentBranch( CModelIdxTreeEntry* i_pParent ) { m_pParentBranch = i_pParent; }
     void setIndexInParentBranch( int i_idx ) { m_idxInParentBranch = i_idx; }
-public: // instance methods
-    void setExcludeLeaves( bool i_bExcludeLeaves );
-    bool areLeavesExluded() const { return m_bExcludeLeaves; }
-public: // instance methods
-    void setSortOrder( EIdxTreeSortOrder i_sortOrder );
-    EIdxTreeSortOrder sortOrder() const { return m_sortOrder; }
 public: // operators
     CModelIdxTreeEntry* operator [] ( int i_idx ) { return m_arpTreeEntries[i_idx]; }
     const CModelIdxTreeEntry* operator [] ( int i_idx ) const { return m_arpTreeEntries[i_idx]; }
@@ -99,47 +92,42 @@ public: // instance methods
 public: // instance methods (applying filter)
     int indexOfChildInListWithSameEntryTypes( const CModelIdxTreeEntry* i_pModelTreeEntry ) const;
 public: // instance methods
-    CModelIdxTreeEntry* findBranch( const QString& i_strName ) const;
-    CModelIdxTreeEntry* findLeave( const QString& i_strName ) const;
-    CModelIdxTreeEntry* findEntry( const QString& i_strKeyInParentBranch ) const;
-    CModelIdxTreeEntry* findEntry( const QString& i_strEntryTypeSymbol, const QString& i_strName ) const;
+    CModelIdxTreeEntry* findBranch(const QString& i_strName) const;
+    CModelIdxTreeEntry* findLeave(const QString& i_strName) const;
+    CModelIdxTreeEntry* findEntry(const QString& i_strKeyInParentBranch) const;
+    CModelIdxTreeEntry* findEntry(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
 public: // instance methods
-    int add( CModelIdxTreeEntry* i_pModelTreeEntry );
-    void remove( CModelIdxTreeEntry* i_pModelTreeEntry );
-    void remove( const QString& i_strKeyInParentBranch );
+    int add(CModelIdxTreeEntry* i_pModelTreeEntry);
+    int insert(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
+    void move(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
+    void remove(CModelIdxTreeEntry* i_pModelTreeEntry);
+    void remove(const QString& i_strKeyInParentBranch);
     void clearWithoutDelete();
 protected: // instance methods
-    void onChildRenamed( CModelIdxTreeEntry* i_pModelTreeEntry, const QString& i_strNamePrev );
+    void onChildRenamed(CModelIdxTreeEntry* i_pModelTreeEntry, const QString& i_strNamePrev);
 public: // instance methods
     void setIsExpanded( bool i_bIsExpanded );
     bool isExpanded() const { return m_bIsExpanded; }
 protected: // instance methods (index tree entry properties)
-    CIdxTree* m_pIdxTree;
-    CIdxTreeEntry::EEntryType m_entryType;
+    CIdxTree* m_pIdxTree = nullptr;
+    CIdxTreeEntry::EEntryType m_entryType = CIdxTreeEntry::EEntryType::Undefined;
     QString m_strKeyInTree;
-    int m_idxInTree;
+    int m_idxInTree = -1;
 protected: // instance methods (model entry properties)
-    CModelIdxTreeEntry* m_pParentBranch;
+    CModelIdxTreeEntry* m_pParentBranch = nullptr;
     /*!< Index of this entry in this parent branch's vector
          of child entries ("local branch index"). */
-    int m_idxInParentBranch;
-    bool m_bIsSelected;
+    int m_idxInParentBranch = -1;
+    bool m_bIsSelected = false;
 protected: // instance members
-    bool m_bExcludeLeaves;
-    EIdxTreeSortOrder m_sortOrder;
     /*!< Key is KeyInParentBranch: <EntryTypeSymbol>:<Name>
          (e.g. "B:A0::B2::C3", "L:A0::B2::o1") */
     QMap<QString, CModelIdxTreeEntry*> m_mappModelTreeEntries;
     QVector<CModelIdxTreeEntry*> m_arpTreeEntries;
-    bool m_bIsExpanded;
+    bool m_bIsExpanded = false;
 
 }; // class CModelIdxTreeEntry
 
-
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeModel_h

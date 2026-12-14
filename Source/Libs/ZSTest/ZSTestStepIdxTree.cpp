@@ -151,7 +151,7 @@ CTestStep* CTestStepIdxTree::findTestStep(
 }
 
 /*==============================================================================
-public: // overridables of base class CModelIdxTree
+public: // overridables of base class CIdxTreeModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------

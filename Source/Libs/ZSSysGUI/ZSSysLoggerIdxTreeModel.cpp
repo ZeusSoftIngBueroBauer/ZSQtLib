@@ -47,11 +47,11 @@ using namespace ZS::System::GUI;
 
 
 /*******************************************************************************
-class CModelIdxTreeLoggers : public CModelIdxTree
+class CModelIdxTreeLoggers : public CThreadSafeIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
-protected: // class members (hiding class members of base class CModelIdxTree)
+protected: // class members (hiding class members of base class CThreadSafeIdxTreeModel)
 ==============================================================================*/
 
 bool CModelIdxTreeLoggers::s_bIconsCreated = false;
@@ -140,10 +140,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CModelIdxTreeLoggers::CModelIdxTreeLoggers(
-    CIdxTreeLoggers* i_pLoggerIdxTree,
-    QObject*         i_pObjParent ) :
+    CIdxTreeLoggers* i_pLoggerIdxTree, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CModelIdxTree(i_pLoggerIdxTree, i_pObjParent)
+    CThreadSafeIdxTreeModel(i_pLoggerIdxTree, i_pObjParent)
 {
 }
 
@@ -151,7 +150,7 @@ CModelIdxTreeLoggers::CModelIdxTreeLoggers(
 CModelIdxTreeLoggers::~CModelIdxTreeLoggers()
 //------------------------------------------------------------------------------
 {
-    // Please note that instance counter will be decremented by the base class CModelIdxTree.
+    // Please note that instance counter will be decremented by the base class CThreadSafeIdxTreeModel.
     // If the instance counter is 1 it will be decremented to 0.
     if( s_iInstCount == 1 )
     {
@@ -201,20 +200,18 @@ public: // overridables of base class QAbstractItemModel
 
 //------------------------------------------------------------------------------
 QVariant CModelIdxTreeLoggers::headerData(
-    int             i_iSection,
-    Qt::Orientation i_orientation,
-    int             i_iRole ) const
+    int i_iSection, Qt::Orientation i_orientation, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     QVariant varData;
 
     if( i_orientation == Qt::Horizontal )
     {
-        if( i_iSection >= 0 && i_iSection < CModelIdxTree::EColumnCount )
+        if( i_iSection >= 0 && i_iSection < CIdxTreeModel::EColumnCount )
         {
-            varData = CModelIdxTree::headerData(i_iSection, i_orientation, i_iRole);
+            varData = CIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
         }
-        else if( i_iSection >= CModelIdxTree::EColumnCount )
+        else if( i_iSection >= CIdxTreeModel::EColumnCount )
         {
             switch( i_iSection )
             {
@@ -311,7 +308,7 @@ QVariant CModelIdxTreeLoggers::headerData(
                     break;
                 }
             } // switch( i_iSection )
-        } // if( i_iSection >= CModelIdxTree::EColumnCount )
+        } // if( i_iSection >= CIdxTreeModel::EColumnCount )
     } // if( i_orientation == Qt::Horizontal )
 
     else // if( i_orientation == Qt::Vertical )

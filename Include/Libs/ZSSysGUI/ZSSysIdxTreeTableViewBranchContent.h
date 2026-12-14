@@ -27,23 +27,15 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeTableViewBranchContent_h
 #define ZSSysGUI_IdxTreeTableViewBranchContent_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtableview.h>
-#else
+#include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
 #include <QtWidgets/qtableview.h>
-#endif
 
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
-
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CModelIdxTreeBranchContent;
 
@@ -91,34 +83,29 @@ protected slots:
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree;
-    CModelIdxTreeBranchContent* m_pModel;
-    //QString m_strKeyInTreeOfRootEntry;
-    QMenu*   m_pMenuBranchContext;
-    QAction* m_pActionBranchTitle;
-    QAction* m_pActionBranchCreateNewBranch;
-    QAction* m_pActionBranchCreateNewLeave;
-    QAction* m_pActionBranchDelete;
-    QAction* m_pActionBranchCut;
-    QAction* m_pActionBranchCopy;
-    QAction* m_pActionBranchPaste;
-    QMenu*   m_pMenuLeaveContext;
-    QAction* m_pActionLeaveTitle;
-    QAction* m_pActionLeaveDelete;
-    QAction* m_pActionLeaveCut;
-    QAction* m_pActionLeaveCopy;
-    QAction* m_pActionLeavePaste;
+    CIdxTree* m_pIdxTree = nullptr;
+    CModelIdxTreeBranchContent* m_pModel = nullptr;
+    QMenu* m_pMenuBranchContext = nullptr;
+    QAction* m_pActionBranchTitle = nullptr;
+    QAction* m_pActionBranchCreateNewBranch = nullptr;
+    QAction* m_pActionBranchCreateNewLeave = nullptr;
+    QAction* m_pActionBranchDelete = nullptr;
+    QAction* m_pActionBranchCut = nullptr;
+    QAction* m_pActionBranchCopy = nullptr;
+    QAction* m_pActionBranchPaste = nullptr;
+    QMenu* m_pMenuLeaveContext = nullptr;
+    QAction* m_pActionLeaveTitle = nullptr;
+    QAction* m_pActionLeaveDelete = nullptr;
+    QAction* m_pActionLeaveCut = nullptr;
+    QAction* m_pActionLeaveCopy = nullptr;
+    QAction* m_pActionLeavePaste = nullptr;
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CTableViewIdxTreeBranchContent
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeTableViewBranchContent_h

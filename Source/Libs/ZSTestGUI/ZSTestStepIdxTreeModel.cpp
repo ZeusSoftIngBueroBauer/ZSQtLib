@@ -68,7 +68,7 @@ using namespace ZS::Test::GUI;
 
 
 /*******************************************************************************
-class CModeldxTreeTestSteps : public CModelIdxTree
+class CModeldxTreeTestSteps : public CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
@@ -101,10 +101,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CModeldxTreeTestSteps::CModeldxTreeTestSteps(
-    CTestStepIdxTree* i_pTestStepIdxTree,
-    QObject*          i_pObjParent ) :
+    CTestStepIdxTree* i_pTestStepIdxTree, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CModelIdxTree(i_pTestStepIdxTree, i_pObjParent),
+    CIdxTreeModel(i_pTestStepIdxTree, i_pObjParent),
     m_pTest(i_pTestStepIdxTree->getTest()),
     m_pTestStepCurr(nullptr),
     m_bShowExpectedAndResultValuesOnlyIfTestStepFailed(true)

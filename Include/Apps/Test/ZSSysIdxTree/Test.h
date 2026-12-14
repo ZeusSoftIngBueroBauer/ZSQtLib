@@ -43,7 +43,7 @@ class CIdxTreeEntry;
 
 namespace GUI
 {
-class CModelIdxTree;
+class CIdxTreeModel;
 }
 }
 namespace Apps
@@ -179,7 +179,7 @@ public: // auxiliary methods
         QStringList&          io_strlstDesiredValues,           // Compare results will be added
         QStringList&          io_strlstActualValues ) const;    // Compare results will be added
 public: // auxiliary methods
-    QString checkPreOrderIterators(ZS::System::CIdxTree* i_pIdxTree, ZS::System::GUI::CModelIdxTree* i_pModelIdxTree) const;
+    QString checkPreOrderIterators(ZS::System::CIdxTree* i_pIdxTree, ZS::System::GUI::CIdxTreeModel* i_pModelIdxTree) const;
 protected: // instance members
     ZS::System::CIdxTree* m_pIdxTree;
 

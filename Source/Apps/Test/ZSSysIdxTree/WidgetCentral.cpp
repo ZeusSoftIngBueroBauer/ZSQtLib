@@ -24,14 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#else
-#include <QtWidgets/qlayout.h>
-#endif
-
 #include "WidgetCentral.h"
 #include "App.h"
 #include "Test.h"
@@ -39,6 +31,9 @@ may result in using the software modules.
 #include "ZSTestGUI/ZSTestStepIdxTreeWdgt.h"
 #include "ZSSys/ZSSysErrCode.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qlayout.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -66,12 +61,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWidgetCentral::CWidgetCentral(
-    QWidget*        i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
-    m_pLyt(nullptr),
-    m_pWdgtTest(nullptr)
+    QWidget(i_pWdgtParent, i_wflags)
 {
     if( s_pThis != nullptr )
     {
@@ -99,9 +91,4 @@ CWidgetCentral::CWidgetCentral(
 CWidgetCentral::~CWidgetCentral()
 //------------------------------------------------------------------------------
 {
-    m_pLyt = nullptr;
-    m_pWdgtTest = nullptr;
-
-    s_pThis = nullptr;
-
-} // dtor
+}

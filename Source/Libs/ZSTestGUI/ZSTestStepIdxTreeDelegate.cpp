@@ -204,11 +204,11 @@ void CDelegateIdxTreeTestSteps::paint(
 
                 //if( pModelTreeEntry->isSelected() )
                 //{
-                //    pxm = CModelIdxTree::GetIcon(pIdxTreeEntry->entryType()).pixmap(rctDecoration.size());
+                //    pxm = CIdxTreeModel::GetIcon(pIdxTreeEntry->entryType()).pixmap(rctDecoration.size());
                 //}
                 //else
                 //{
-                //    pxm = CModelIdxTree::GetIcon(pIdxTreeEntry->entryType()).pixmap(rctDecoration.size());
+                //    pxm = CIdxTreeModel::GetIcon(pIdxTreeEntry->entryType()).pixmap(rctDecoration.size());
                 //}
                 //strNodeName = pIdxTreeEntry->name();
 

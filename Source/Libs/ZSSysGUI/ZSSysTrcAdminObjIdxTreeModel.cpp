@@ -24,13 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qmutex.h>
-#include <QtCore/qfile.h>
-#include <QtCore/qthread.h>
-#include <QtCore/qtextstream.h>
-#include <QtGui/qbitmap.h>
-#include <QtGui/qicon.h>
-
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysComboBoxItemDelegate.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
@@ -43,6 +36,13 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
+#include <QtCore/qmutex.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qtextstream.h>
+#include <QtGui/qbitmap.h>
+#include <QtGui/qicon.h>
+
 #include "ZSSys/ZSSysMemLeakDump.h"
 
 using namespace ZS::System;
@@ -50,11 +50,11 @@ using namespace ZS::System::GUI;
 
 
 /*******************************************************************************
-class CModelIdxTreeTrcAdminObjs : public ZS::System::GUI::CModelIdxTree
+class CModelIdxTreeTrcAdminObjs : public ZS::System::GUI::CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
-protected: // class members (hiding class members of base class CModelIdxTree)
+protected: // class members (hiding class members of base class CIdxTreeModel)
 ==============================================================================*/
 
 bool CModelIdxTreeTrcAdminObjs::s_bIconsCreated = false;
@@ -141,15 +141,13 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CModelIdxTreeTrcAdminObjs::CModelIdxTreeTrcAdminObjs(
-    CIdxTreeTrcAdminObjs* i_pTrcAdminObjIdxTree,
-    QObject* i_pObjParent ) :
+    CIdxTreeTrcAdminObjs* i_pTrcAdminObjIdxTree, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CModelIdxTree(i_pTrcAdminObjIdxTree, i_pObjParent)
+    CIdxTreeModel(i_pTrcAdminObjIdxTree, i_pObjParent)
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pTrcAdminObjIdxTree == nullptr ? "nullptr" : i_pTrcAdminObjIdxTree->objectName());
     }
     CMethodTracer mthTracer(
@@ -158,8 +156,7 @@ CModelIdxTreeTrcAdminObjs::CModelIdxTreeTrcAdminObjs(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
     #endif
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
@@ -173,7 +170,7 @@ CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
         /* strMethodInArgs    */ "" );
     #endif
 
-    // Please note that instance counter will be decremented by the base class CModelIdxTree.
+    // Please note that instance counter will be decremented by the base class CIdxTreeModel.
     // If the instance counter is 1 it will be decremented to 0.
     if (s_iInstCount == 1) {
         delete s_pIconBranch;
@@ -192,7 +189,7 @@ CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
 
         s_bIconsCreated = false;
     }
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -262,10 +259,10 @@ QVariant CModelIdxTreeTrcAdminObjs::headerData(
     QVariant varData;
 
     if (i_orientation == Qt::Horizontal) {
-        if (i_iSection >= 0 && i_iSection < CModelIdxTree::EColumnCount) {
-            varData = CModelIdxTree::headerData(i_iSection, i_orientation, i_iRole);
+        if (i_iSection >= 0 && i_iSection < CIdxTreeModel::EColumnCount) {
+            varData = CIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
         }
-        else if (i_iSection >= CModelIdxTree::EColumnCount) {
+        else if (i_iSection >= CIdxTreeModel::EColumnCount) {
             switch (i_iSection) {
                 case EColumnRefCount: {
                     if( i_iRole == Qt::DisplayRole ) {

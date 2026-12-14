@@ -222,19 +222,19 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
     // <Button> Sort Order
     //----------------------
 
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(EIdxTreeSortOrder::Config, m_szBtns);
+    //QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(EIdxTreeSortOrder::Config, m_szBtns);
 
-    m_pBtnSortOrder = new QPushButton();
-    m_pBtnSortOrder->setFixedSize(m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
-    m_pBtnSortOrder->setProperty("SortOrderCurr", QVariant(static_cast<int>(EIdxTreeSortOrder::Config)));
-    m_pBtnSortOrder->setToolTip("Press to toggle the sort order between \"As Configured\" and \"Alphabetically Sorted\"");
-    m_pLytHeadLine->addWidget(m_pBtnSortOrder);
-    m_pLytHeadLine->addStretch();
+    //m_pBtnSortOrder = new QPushButton();
+    //m_pBtnSortOrder->setFixedSize(m_szBtns);
+    //m_pBtnSortOrder->setIcon(pxmSortOrder);
+    //m_pBtnSortOrder->setProperty("SortOrderCurr", QVariant(static_cast<int>(EIdxTreeSortOrder::Config)));
+    //m_pBtnSortOrder->setToolTip("Press to toggle the sort order between \"As Configured\" and \"Alphabetically Sorted\"");
+    //m_pLytHeadLine->addWidget(m_pBtnSortOrder);
+    //m_pLytHeadLine->addStretch();
 
-    QObject::connect(
-        m_pBtnSortOrder, &QPushButton::clicked,
-        this, &CWdgtGraphObjsTree::onBtnSortOrderClicked );
+    //QObject::connect(
+    //    m_pBtnSortOrder, &QPushButton::clicked,
+    //    this, &CWdgtGraphObjsTree::onBtnSortOrderClicked );
 
     // <TreeView>
     //===========
@@ -250,7 +250,7 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtGraphObjsTree::onTreeViewCurrentRowChanged );
 
-    m_pTreeView->resizeColumnToContents(CModelIdxTree::EColumnTreeEntryName);
+    m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
 
 } // ctor
 
@@ -403,7 +403,7 @@ void CWdgtGraphObjsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( boo
         /* strMethodInArgs    */ strMthInArgs );
 
     if( m_pTreeView != nullptr ) {
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ ) {
+        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ ) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }
@@ -426,7 +426,7 @@ void CWdgtGraphObjsTree::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 
     if( m_pTreeView != nullptr ) {
         m_pTreeView->expandAll();
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ ) {
+        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ ) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }
@@ -452,66 +452,66 @@ void CWdgtGraphObjsTree::onBtnTreeViewCollapseAllClicked( bool i_bChecked )
     }
 }
 
-//------------------------------------------------------------------------------
-void CWdgtGraphObjsTree::onBtnSortOrderClicked( bool i_bChecked )
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
-    }
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onBtnSortOrderClicked",
-        /* strMethodInArgs    */ strMthInArgs );
-
-    EIdxTreeSortOrder sortOrderCurr = static_cast<EIdxTreeSortOrder>(m_pBtnSortOrder->property("SortOrderCurr").toInt());
-    EIdxTreeSortOrder sortOrderNew;
-
-    if( sortOrderCurr == EIdxTreeSortOrder::Config ) {
-        sortOrderNew = EIdxTreeSortOrder::Ascending;
-    } else if (sortOrderCurr == EIdxTreeSortOrder::Ascending ) {
-        sortOrderNew = EIdxTreeSortOrder::Descending;
-    } else {
-        sortOrderNew = EIdxTreeSortOrder::Config;
-    }
-
-    if( m_pTreeView != nullptr ) {
-        m_pTreeView->setSortOrder(sortOrderNew);
-    }
-
-    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(sortOrderNew));
-
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(sortOrderNew, m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
-}
+////------------------------------------------------------------------------------
+//void CWdgtGraphObjsTree::onBtnSortOrderClicked( bool i_bChecked )
+////------------------------------------------------------------------------------
+//{
+//    QString strMthInArgs;
+//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
+//    {
+//        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
+//    }
+//    CMethodTracer mthTracer(
+//        /* pTrcAdminObj       */ m_pTrcAdminObj,
+//        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+//        /* strMethod          */ "onBtnSortOrderClicked",
+//        /* strMethodInArgs    */ strMthInArgs );
+//
+//    EIdxTreeSortOrder sortOrderCurr = static_cast<EIdxTreeSortOrder>(m_pBtnSortOrder->property("SortOrderCurr").toInt());
+//    EIdxTreeSortOrder sortOrderNew;
+//
+//    if( sortOrderCurr == EIdxTreeSortOrder::Config ) {
+//        sortOrderNew = EIdxTreeSortOrder::Ascending;
+//    } else if (sortOrderCurr == EIdxTreeSortOrder::Ascending ) {
+//        sortOrderNew = EIdxTreeSortOrder::Descending;
+//    } else {
+//        sortOrderNew = EIdxTreeSortOrder::Config;
+//    }
+//
+//    if( m_pTreeView != nullptr ) {
+//        m_pTreeView->setSortOrder(sortOrderNew);
+//    }
+//
+//    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(sortOrderNew));
+//
+//    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(sortOrderNew, m_szBtns);
+//    m_pBtnSortOrder->setIcon(pxmSortOrder);
+//}
 
 /*==============================================================================
 protected slots:
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-void CWdgtGraphObjsTree::onTreeViewSortOrderChanged( EIdxTreeSortOrder i_sortOrder )
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
-    }
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onTableViewSortOrderChanged",
-        /* strMethodInArgs    */ strMthInArgs );
-
-    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(i_sortOrder));
-
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(i_sortOrder, m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
-}
+////------------------------------------------------------------------------------
+//void CWdgtGraphObjsTree::onTreeViewSortOrderChanged( EIdxTreeSortOrder i_sortOrder )
+////------------------------------------------------------------------------------
+//{
+//    QString strMthInArgs;
+//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
+//    {
+//        strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
+//    }
+//    CMethodTracer mthTracer(
+//        /* pTrcAdminObj       */ m_pTrcAdminObj,
+//        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+//        /* strMethod          */ "onTableViewSortOrderChanged",
+//        /* strMethodInArgs    */ strMthInArgs );
+//
+//    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(i_sortOrder));
+//
+//    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(i_sortOrder, m_szBtns);
+//    m_pBtnSortOrder->setIcon(pxmSortOrder);
+//}
 
 //------------------------------------------------------------------------------
 void CWdgtGraphObjsTree::onTreeViewCurrentRowChanged(
@@ -522,8 +522,8 @@ void CWdgtGraphObjsTree::onTreeViewCurrentRowChanged(
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
     {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+        strMthInArgs  = "Curr {" + CIdxTreeModel::modelIdx2Str(i_modelIdxCurr) + "}";
+        strMthInArgs += ", Prev {" + CIdxTreeModel::modelIdx2Str(i_modelIdxPrev) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -547,8 +547,8 @@ void CWdgtGraphObjsTree::emit_currentRowChanged(
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
     {
-        strMthInArgs  = "Curr {" + CModelIdxTree::modelIdx2Str(i_modelIdxCurr) + "}";
-        strMthInArgs += ", Prev {" + CModelIdxTree::modelIdx2Str(i_modelIdxPrev) + "}";
+        strMthInArgs  = "Curr {" + CIdxTreeModel::modelIdx2Str(i_modelIdxCurr) + "}";
+        strMthInArgs += ", Prev {" + CIdxTreeModel::modelIdx2Str(i_modelIdxPrev) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,

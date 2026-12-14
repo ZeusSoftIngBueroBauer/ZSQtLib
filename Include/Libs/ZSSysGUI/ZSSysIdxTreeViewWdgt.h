@@ -27,30 +27,24 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeViewWdgt_h
 #define ZSSysGUI_IdxTreeViewWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
+#include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
 #include "ZSSys/ZSSysCommon.h"
 
+#include <QtWidgets/qwidget.h>
+
+class QComboBox;
 class QModelIndex;
 class QPushButton;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CTreeViewIdxTree;
 
@@ -82,7 +76,7 @@ protected slots:
     void onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_bChecked );
     void onBtnTreeViewExpandAllClicked( bool i_bChecked );
     void onBtnTreeViewCollapseAllClicked( bool i_bChecked );
-    void onBtnSortOrderClicked( bool i_bChecked );
+    void onCmbSortOrderCurrentIndexChanged( int i_idx );
 protected slots:
     void onTreeViewSortOrderChanged(EIdxTreeSortOrder i_sortOrder);
     void onTreeViewCurrentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
@@ -91,24 +85,20 @@ protected slots:
 private: // auxiliary methods (tracing)
     void emit_currentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
 protected: // instance members
-    CIdxTree* m_pIdxTree;
+    CIdxTree* m_pIdxTree = nullptr;
     QSize m_szBtns;
-    QVBoxLayout* m_pLytMain;
-    QHBoxLayout* m_pLytHeadLine;
-    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents;
-    QPushButton* m_pBtnTreeViewExpandAll;
-    QPushButton* m_pBtnTreeViewCollapseAll;
-    QPushButton* m_pBtnSortOrder;
-    CTreeViewIdxTree* m_pTreeView;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnTreeViewExpandAll = nullptr;
+    QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
+    QComboBox* m_pCmbSortOrder = nullptr;
+    CTreeViewIdxTree* m_pTreeView = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtIdxTreeView
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeViewWdgt_h

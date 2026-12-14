@@ -30,14 +30,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysDllMain.h"
 
 #include <QtCore/qhash.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmainwindow.h>
-#else
 #include <QtWidgets/qmainwindow.h>
-#endif
-
-#include "ZSSys/ZSSysDllMain.h"
 
 class QAction;
 class QDockWidget;
@@ -48,24 +41,18 @@ class QSettings;
 class QStatusBar;
 class QToolBar;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 struct SErrResultInfo;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CWdgtIdxTree;
 }
-}
 
-namespace Apps
-{
-namespace Test
-{
-namespace IdxTree
+namespace ZS::Apps::Test::IdxTree
 {
 class CWidgetCentral;
 
@@ -78,8 +65,8 @@ public: // class methods
     static CMainWindow* GetInstance() { return s_pThis; } // singleton class
 public: // ctors and dtor
     CMainWindow(
-        const QString&  i_strWindowTitle,
-        QWidget*        i_pWdgtParent = nullptr,
+        const QString& i_strWindowTitle,
+        QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags());
     ~CMainWindow();
 public: // instance methods
@@ -107,35 +94,29 @@ protected: // instance methods
 protected: // class members
     static CMainWindow* s_pThis; // singleton class
 protected: // instance members
-    QSettings* m_pSettingsFile;
-    QMenu* m_pMnuFile;
-    QToolBar* m_pToolBarFile;
-    QAction* m_pActFileOpen;
-    QAction* m_pActFileSave;
-    QAction* m_pActFileQuit;
-    QMenu* m_pMnuView;
-    QAction* m_pActViewDockWdgtTrcAdmObjTree;
-    QMenu* m_pMnuDebug;
-    QAction* m_pActDebugErrLog;
-    QAction* m_pActDebugTrcServer;
-    QAction* m_pActDebugTrcAdminObjIdxTree;
-    QMenu* m_pMnuInfo;
-    QAction* m_pActInfoVersion;
-    QStatusBar* m_pStatusBar;
-    QLabel*  m_pLblErrors;
-    CWidgetCentral* m_pWdgtCentral;
-    QDockWidget*  m_pDockWdgtIdxTree;
-    ZS::System::GUI::CWdgtIdxTree* m_pWdgtIdxTree;
-    QFileDialog* m_pDlgFile;
+    QSettings* m_pSettingsFile = nullptr;
+    QMenu* m_pMnuFile = nullptr;
+    QToolBar* m_pToolBarFile = nullptr;
+    QAction* m_pActFileOpen = nullptr;
+    QAction* m_pActFileSave = nullptr;
+    QAction* m_pActFileQuit = nullptr;
+    QMenu* m_pMnuView = nullptr;
+    QAction* m_pActViewDockWdgtTrcAdmObjTree = nullptr;
+    QMenu* m_pMnuDebug = nullptr;
+    QAction* m_pActDebugErrLog = nullptr;
+    QAction* m_pActDebugTrcServer = nullptr;
+    QAction* m_pActDebugTrcAdminObjIdxTree = nullptr;
+    QMenu* m_pMnuInfo = nullptr;
+    QAction* m_pActInfoVersion = nullptr;
+    QStatusBar* m_pStatusBar = nullptr;
+    QLabel* m_pLblErrors = nullptr;
+    CWidgetCentral* m_pWdgtCentral = nullptr;
+    QDockWidget* m_pDockWdgtIdxTree = nullptr;
+    ZS::System::GUI::CWdgtIdxTree* m_pWdgtIdxTree = nullptr;
+    QFileDialog* m_pDlgFile = nullptr;
 
 }; // class CMainWindow
 
-} // namespace IdxTree
-
-} // namespace Test
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Test::IdxTree
 
 #endif // #ifndef ZSApps_TestIdxTree_MainWindow_h

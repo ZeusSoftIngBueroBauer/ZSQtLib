@@ -27,20 +27,19 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeModelBranchContent_h
 #define ZSSysGUI_IdxTreeModelBranchContent_h
 
+#if 0
+
+#include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
 #include <QtCore/qabstractitemmodel.h>
 
-#include "ZSSysGUI/ZSSysGUIDllMain.h"
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
-
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 #ifdef ZS_TRACE_GUI_MODELS
 class CTrcAdminObj;
 #endif
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
 class ZSSYSGUIDLL_API CModelIdxTreeBranchContent : public QAbstractTableModel
@@ -121,11 +120,11 @@ public: // instance methods
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected slots:
-    void onIdxTreeEntryAdded( const QString& i_strKeyInTree );
-    void onIdxTreeEntryChanged( const QString& i_strKeyInTree );
-    void onIdxTreeEntryAboutToBeRemoved( const QString& i_strKeyInTree, int i_idxInTree );
-    void onIdxTreeEntryMoved( const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree, const QString& i_strKeyInTreeOfTargetBranch );
-    void onIdxTreeEntryKeyInTreeChanged( const QString& i_strNewKeyInTree, const QString& i_strOrigKeyInTree );
+    virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
+    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
 protected: // instance methods
     void clear();
     void remove( CModelIdxTreeEntry* i_pModelTreeEntry );
@@ -156,9 +155,9 @@ protected: // instance members
          Please note that entries may be added from within different thread contexts
          to the index tree. If so before accessing the entries the index tree
          instance the index tree instance must be locked - and unlocked afterwards. */
-    CIdxTree* m_pIdxTree;
+    CIdxTree* m_pIdxTree = nullptr;
     /*!< Current sort order of the entries. */
-    EIdxTreeSortOrder m_sortOrder;
+    EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::ConfigAscending;
     /*!< Need a copy of the index tree entries as entries may be added, changed
          or removed from different threads. When removing an entry the signal
          entryRemoved is emitted and may be queued. The model cannot access the
@@ -178,7 +177,7 @@ protected: // instance members
          about the removed entry. */
     QString m_strKeyInTreeOfRootEntry;
     /*!< The model entry of the branch whose childs should be exposed by the model to views. */
-    CModelIdxTreeEntry* m_pModelRootEntry;
+    CModelIdxTreeEntry* m_pModelRootEntry = nullptr;
     /*!< The QMLs table view don't take the header labels into account when resizing the
          columns to fit their contents. The model provides methods to calculate the maximum
          width of a column depending on the used font. To speed up the calculation the
@@ -189,19 +188,17 @@ protected: // instance members
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.
          The object will not be created if the index tree's belongs to the trace server. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
     /*!< Trace admin object to control trace outputs of the class.
          This trace admin object is used by very often called methods like "data".
          The object will not be created if the index tree's belongs to the trace server. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
 
 }; // class CModelIdxTreeBranchContent
 
-} // namespace GUI
+} // namespace ZS::System::GUI
 
-} // namespace System
-
-} // namespace ZS
+#endif // #if 0
 
 #endif // #ifndef ZSSysGUI_IdxTreeModelBranchContent_h

@@ -157,7 +157,7 @@ CWdgtIdxTreeLoggers::CWdgtIdxTreeLoggers(
 
     if( m_pTreeView != nullptr )
     {
-        m_pTreeView->resizeColumnToContents(CModelIdxTree::EColumnTreeEntryName);
+        m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
     }
 
 } // ctor

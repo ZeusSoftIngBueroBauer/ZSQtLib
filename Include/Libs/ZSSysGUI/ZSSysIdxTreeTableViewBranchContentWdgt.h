@@ -27,30 +27,22 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeTableViewBranchContentWdgt_h
 #define ZSSysGUI_IdxTreeTableViewBranchContentWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
+#include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
 #include "ZSSys/ZSSysCommon.h"
+#include <QtWidgets/qwidget.h>
 
 class QModelIndex;
 class QPushButton;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CTableViewIdxTreeBranchContent;
 
@@ -84,22 +76,18 @@ protected slots:
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree;
+    CIdxTree* m_pIdxTree = nullptr;
     QSize m_szBtns;
-    QVBoxLayout* m_pLytMain;
-    QHBoxLayout* m_pLytHeadLine;
-    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents;
-    QPushButton* m_pBtnSortOrder;
-    CTableViewIdxTreeBranchContent* m_pTableViewBranchContent;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnSortOrder = nullptr;
+    CTableViewIdxTreeBranchContent* m_pTableViewBranchContent = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtIdxTreeTableViewBranchContent
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeTableViewBranchContentWdgt_h

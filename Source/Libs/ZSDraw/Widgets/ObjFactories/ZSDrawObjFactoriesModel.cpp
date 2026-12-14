@@ -47,7 +47,7 @@ using namespace ZS::Draw;
 
 
 /*******************************************************************************
-class CObjFactoriesModel : ZS::System::GUI::CModelIdxTree
+class CObjFactoriesModel : ZS::System::GUI::CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
@@ -59,7 +59,7 @@ CObjFactoriesModel::CObjFactoriesModel(
     CIdxTree* i_pIdxTree,
     QObject*  i_pObjParent ) :
 //------------------------------------------------------------------------------
-    ZS::System::GUI::CModelIdxTree(i_pIdxTree, i_pObjParent)
+    ZS::System::GUI::CIdxTreeModel(i_pIdxTree, i_pObjParent)
 {
 }
 
@@ -70,7 +70,7 @@ CObjFactoriesModel::~CObjFactoriesModel()
 }
 
 /*==============================================================================
-public: // overridables of base class QAbstractItemModel, overriding implementation in class CModelIdxTree
+public: // overridables of base class QAbstractItemModel, overriding implementation in class CIdxTreeModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ QVariant CObjFactoriesModel::data( const QModelIndex& i_modelIdx, int i_iRole ) 
                     }
                     else if (i_iRole == Qt::DecorationRole) {
                         if (pObjFactory == nullptr) {
-                            varData = ZS::System::GUI::CModelIdxTree::getIcon(
+                            varData = ZS::System::GUI::CIdxTreeModel::getIcon(
                                 pModelTreeEntry->entryTypeSymbol());
                         }
                         else {

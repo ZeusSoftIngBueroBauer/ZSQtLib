@@ -43,15 +43,9 @@ may result in using the software modules.
 #include <QtGui/qevent.h>
 #include <QtGui/qdrag.h>
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlineedit.h>
-#include <QtGui/qmenu.h>
-#include <QtGui/qmessagebox.h>
-#else
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qmenu.h>
 #include <QtWidgets/qmessagebox.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -72,52 +66,36 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CDelegateGraphObjsTreeView::CDelegateGraphObjsTreeView( QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    QStyledItemDelegate(i_pObjParent),
-    m_pEdtName(nullptr),
-    m_bEdtNameDestroyedSignalConnected(false),
-    m_pTrcAdminObj(nullptr)
+    QStyledItemDelegate(i_pObjParent)
 {
     setObjectName( QString(i_pObjParent == nullptr ? "Drawing" : i_pObjParent->objectName()) );
 
     QString strMthInArgs;
-
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(
         NameSpace() + "::Widgets::TreeView", ClassName(), objectName());
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Parent: " + QString(i_pObjParent == nullptr ? "nullptr" : i_pObjParent->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
         /* strMthInArgs */ strMthInArgs );
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CDelegateGraphObjsTreeView::~CDelegateGraphObjsTreeView()
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "ctor",
-        /* strMthInArgs */ strMthInArgs );
+        /* strMethod    */ "dtor",
+        /* strMthInArgs */ "" );
 
     mthTracer.onAdminObjAboutToBeReleased();
-
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
-
-    m_pEdtName = nullptr;
-    m_bEdtNameDestroyedSignalConnected = false;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -136,18 +114,15 @@ public: // overridables of base class QStyledItemDelegate
 
 //------------------------------------------------------------------------------
 QWidget* CDelegateGraphObjsTreeView::createEditor(
-    QWidget*                    i_pWdgtParent,
+    QWidget* i_pWdgtParent,
     const QStyleOptionViewItem& i_option,
-    const QModelIndex&          i_modelIdx ) const
+    const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -158,7 +133,7 @@ QWidget* CDelegateGraphObjsTreeView::createEditor(
 
     CDelegateGraphObjsTreeView* pVThis = const_cast<CDelegateGraphObjsTreeView*>(this);
 
-    if( i_modelIdx.column() == CModelIdxTree::EColumnTreeEntryName )
+    if( i_modelIdx.column() == CIdxTreeModel::EColumnTreeEntryName )
     {
         pWdgtEditor = QStyledItemDelegate::createEditor(i_pWdgtParent, i_option, i_modelIdx);
         //pWdgtEditor = new CLineEditIdxTreeClmName(m_pTrcMthFile, m_mthTrcDetailLevel, i_pWdgtParent);
@@ -174,30 +149,23 @@ QWidget* CDelegateGraphObjsTreeView::createEditor(
                 this, &CDelegateGraphObjsTreeView::onEdtNameDestroyed );
             pVThis->m_bEdtNameDestroyedSignalConnected = true;
         }
-    } // if( i_modelIdx.column() == CModelIdxTree::EColumnTreeEntryName )
-
+    }
     else
     {
         pWdgtEditor = QStyledItemDelegate::createEditor(i_pWdgtParent, i_option, i_modelIdx);
     }
-
     return pWdgtEditor;
-
-} // createEditor
+}
 
 //------------------------------------------------------------------------------
 void CDelegateGraphObjsTreeView::setEditorData(
-    QWidget*            i_pWdgtEditor,
-    const QModelIndex&  i_modelIdx ) const
+    QWidget* i_pWdgtEditor, const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -205,24 +173,20 @@ void CDelegateGraphObjsTreeView::setEditorData(
         /* strMthInArgs */ strMthInArgs );
 
     return QStyledItemDelegate::setEditorData(i_pWdgtEditor, i_modelIdx);
-
-} // setEditorData
+}
 
 //------------------------------------------------------------------------------
 void CDelegateGraphObjsTreeView::setModelData(
-    QWidget*            i_pWdgtEditor,
+    QWidget* i_pWdgtEditor,
     QAbstractItemModel* i_pModel,
-    const QModelIndex&  i_modelIdx ) const
+    const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs  = "Model: " + QString(i_pModel == nullptr ? "nullptr" : i_pModel->objectName());
-        strMthInArgs += ", ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Model: " + QString(i_pModel == nullptr ? "nullptr" : i_pModel->objectName()) +
+            ", ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -234,7 +198,7 @@ void CDelegateGraphObjsTreeView::setModelData(
         throw CException(__FILE__, __LINE__, EResultArgOutOfRange, "i_pModel == nullptr");
     }
 
-    if( i_modelIdx.column() == CModelIdxTree::EColumnTreeEntryName )
+    if( i_modelIdx.column() == CIdxTreeModel::EColumnTreeEntryName )
     {
         CDelegateGraphObjsTreeView* pVThis = const_cast<CDelegateGraphObjsTreeView*>(this);
 
@@ -244,7 +208,7 @@ void CDelegateGraphObjsTreeView::setModelData(
         {
             QString strName = pVThis->m_pEdtName->text();
 
-            CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(i_pModel);
+            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(i_pModel);
 
             SErrResultInfo errResultInfo = pModelIdxTree->canSetData(i_modelIdx, strName, Qt::EditRole);
 
@@ -259,24 +223,21 @@ void CDelegateGraphObjsTreeView::setModelData(
                 pModelIdxTree->setData(i_modelIdx, strName, Qt::EditRole);
             }
         } // if( pVThis->m_pEdtName != nullptr )
-    } // if( i_modelIdx.column() == CModelIdxTree::EColumnTreeEntryName )
+    } // if( i_modelIdx.column() == CIdxTreeModel::EColumnTreeEntryName )
 
 } // setModelData
 
 //------------------------------------------------------------------------------
 void CDelegateGraphObjsTreeView::updateEditorGeometry(
-    QWidget*                    i_pWdgtEditor,
+    QWidget* i_pWdgtEditor,
     const QStyleOptionViewItem& i_option,
-    const QModelIndex&          i_modelIdx ) const
+    const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -284,8 +245,7 @@ void CDelegateGraphObjsTreeView::updateEditorGeometry(
         /* strMthInArgs */ strMthInArgs );
 
     return QStyledItemDelegate::updateEditorGeometry(i_pWdgtEditor, i_option, i_modelIdx);
-
-} // updateEditorGeometry
+}
 
 /*==============================================================================
 protected: // slots
@@ -295,18 +255,12 @@ protected: // slots
 void CDelegateGraphObjsTreeView::onEdtNameDestroyed( QObject* /*i_pWdgtEditor*/ )
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "onEdtNameDestroyed",
-        /* strMthInArgs */ strMthInArgs );
-
-    m_bEdtNameDestroyedSignalConnected = false;
-    m_pEdtName = nullptr;
-
-} // onEdtNameDestroyed
+        /* strMthInArgs */ "" );
+}
 
 
 /*******************************************************************************
@@ -323,20 +277,7 @@ CTreeViewGraphObjs::CTreeViewGraphObjs(
     QWidget*       i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent),
-    m_pDelegate(nullptr),
-    m_pDrawingScene(i_pDrawingScene),
-    m_pModelIdxTreeGraphObjs(nullptr),
-    m_pMenuGraphObjContext(nullptr),
-    m_pActionGraphObjTitle(nullptr),
-    m_pActionGraphObjExpand(nullptr),
-    m_pActionGraphObjCollapse(nullptr),
-    m_pActionGraphObjDelete(nullptr),
-    m_modelIdxSelectedOnMousePressEvent(),
-    m_modelIdxSelectedOnMouseReleaseEvent(),
-    m_bSilentlyExecuteDeleteRequests(false),
-    m_iSelectionChangedBlockedCounter(0),
-    m_pTrcAdminObj(nullptr),
-    m_pTrcAdminObjEvent(nullptr)
+    m_pDrawingScene(i_pDrawingScene)
 {
     setObjectName( QString(i_pDrawingScene == nullptr ? "Drawing" : i_pDrawingScene->objectName()) );
 
@@ -464,84 +405,69 @@ CTreeViewGraphObjs::~CTreeViewGraphObjs()
 
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObjEvent);
-
-    m_pDrawingScene = nullptr;
-    m_pDelegate = nullptr;
-    m_pMenuGraphObjContext = nullptr;
-    m_pActionGraphObjTitle = nullptr;
-    m_pActionGraphObjExpand = nullptr;
-    m_pActionGraphObjCollapse = nullptr;
-    m_pActionGraphObjDelete = nullptr;
-    //m_modelIdxSelectedOnMousePressEvent;
-    //m_modelIdxSelectedOnMouseReleaseEvent;
-    m_bSilentlyExecuteDeleteRequests = false;
-    m_iSelectionChangedBlockedCounter = 0;
-    m_pTrcAdminObj = nullptr;
-    m_pTrcAdminObjEvent = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
-//------------------------------------------------------------------------------
-void CTreeViewGraphObjs::setSortOrder( EIdxTreeSortOrder i_sortOrder )
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "SortOrder: " + idxTreeSortOrder2Str(i_sortOrder);
-    }
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObj,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod    */ "setSortOrder",
-        /* strMthInArgs */ strMthInArgs );
-
-    if (static_cast<int>(i_sortOrder) < 0 || i_sortOrder >= EIdxTreeSortOrder::Count) {
-        QString strAddErrInfo = "SortOrder: " + idxTreeSortOrder2Str(i_sortOrder);
-        throw CException(__FILE__, __LINE__, EResultArgOutOfRange, strAddErrInfo);
-    }
-
-    CModelIdxTreeGraphObjs* pModel = dynamic_cast<CModelIdxTreeGraphObjs*>(model());
-
-    // On changing the sort order the model will be changed.
-    // The childs of the branches will be removed and inserted again
-    // wherupon the tree view nodes will be collapsed.
-    // After sorting the model formerly expanded tree nodes may be collapsed.
-    // This is not what I want. To restore the tree view concerning the
-    // expanded states of the nodes the exanded state of the model nodes
-    // is saved. After the model has been sorted the expanded states are recalled.
-
-    QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = pModel->treeEntriesMap();
-    QStringList strlstKeysOfExpandedModelEntries;
-    CModelIdxTreeEntry* pModelBranch;
-
-    for (auto pModelTreeEntry : mappTreeEntries) {
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            pModelBranch = pModelTreeEntry;
-            if (pModelBranch->isExpanded() && pModel->areAllParentBranchesExpanded(pModelBranch)) {
-                strlstKeysOfExpandedModelEntries << pModelTreeEntry->keyInTree();
-            }
-        }
-    }
-    pModel->setSortOrder(i_sortOrder);
-
-    QModelIndex modelIdx;
-    for (auto strKey : strlstKeysOfExpandedModelEntries) {
-        modelIdx = pModel->index(strKey, 0);
-        expand(modelIdx);
-    }
-}
-
-//------------------------------------------------------------------------------
-EIdxTreeSortOrder CTreeViewGraphObjs::sortOrder() const
-//------------------------------------------------------------------------------
-{
-    CModelIdxTree* pModel = dynamic_cast<CModelIdxTree*>(model());
-    return pModel->sortOrder();
-}
+////------------------------------------------------------------------------------
+//void CTreeViewGraphObjs::setSortOrder( EIdxTreeSortOrder i_sortOrder )
+////------------------------------------------------------------------------------
+//{
+//    QString strMthInArgs;
+//    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+//        strMthInArgs = "SortOrder: " + idxTreeSortOrder2Str(i_sortOrder);
+//    }
+//    CMethodTracer mthTracer(
+//        /* pAdminObj    */ m_pTrcAdminObj,
+//        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+//        /* strMethod    */ "setSortOrder",
+//        /* strMthInArgs */ strMthInArgs );
+//
+//    if (static_cast<int>(i_sortOrder) < 0 || i_sortOrder >= EIdxTreeSortOrder::Count) {
+//        QString strAddErrInfo = "SortOrder: " + idxTreeSortOrder2Str(i_sortOrder);
+//        throw CException(__FILE__, __LINE__, EResultArgOutOfRange, strAddErrInfo);
+//    }
+//
+//    CModelIdxTreeGraphObjs* pModel = dynamic_cast<CModelIdxTreeGraphObjs*>(model());
+//
+//    // On changing the sort order the model will be changed.
+//    // The childs of the branches will be removed and inserted again
+//    // wherupon the tree view nodes will be collapsed.
+//    // After sorting the model formerly expanded tree nodes may be collapsed.
+//    // This is not what I want. To restore the tree view concerning the
+//    // expanded states of the nodes the exanded state of the model nodes
+//    // is saved. After the model has been sorted the expanded states are recalled.
+//
+//    QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = pModel->treeEntriesMap();
+//    QStringList strlstKeysOfExpandedModelEntries;
+//    CModelIdxTreeEntry* pModelBranch;
+//
+//    for (auto pModelTreeEntry : mappTreeEntries) {
+//        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+//            pModelBranch = pModelTreeEntry;
+//            if (pModelBranch->isExpanded() && pModel->areAllParentBranchesExpanded(pModelBranch)) {
+//                strlstKeysOfExpandedModelEntries << pModelTreeEntry->keyInTree();
+//            }
+//        }
+//    }
+//    pModel->setSortOrder(i_sortOrder);
+//
+//    QModelIndex modelIdx;
+//    for (auto strKey : strlstKeysOfExpandedModelEntries) {
+//        modelIdx = pModel->index(strKey, 0);
+//        expand(modelIdx);
+//    }
+//}
+//
+////------------------------------------------------------------------------------
+//EIdxTreeSortOrder CTreeViewGraphObjs::sortOrder() const
+////------------------------------------------------------------------------------
+//{
+//    CIdxTreeModel* pModel = dynamic_cast<CIdxTreeModel*>(model());
+//    return pModel->sortOrder();
+//}
 
 /*==============================================================================
 public: // instance methods
@@ -606,7 +532,7 @@ void CTreeViewGraphObjs::expandRecursive( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -638,7 +564,7 @@ void CTreeViewGraphObjs::collapseRecursive( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -673,7 +599,7 @@ void CTreeViewGraphObjs::expand( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -698,7 +624,7 @@ void CTreeViewGraphObjs::collapse( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -727,7 +653,7 @@ void CTreeViewGraphObjs::onCollapsed( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -736,7 +662,7 @@ void CTreeViewGraphObjs::onCollapsed( const QModelIndex& i_modelIdx )
         /* strMthInArgs */ strMthInArgs );
 
     if (i_modelIdx.isValid()) {
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
@@ -751,7 +677,7 @@ void CTreeViewGraphObjs::onExpanded( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -766,7 +692,7 @@ void CTreeViewGraphObjs::onExpanded( const QModelIndex& i_modelIdx )
         // Cannot invoke resizeColumnToContents as this leads to an exception.
         #endif
 
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
@@ -825,7 +751,7 @@ void CTreeViewGraphObjs::onDrawingSceneSelectionChanged()
     if (modelIdxSelected.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            strMthInArgs = "ModelIdxSelected {" + CModelIdxTree::modelIdx2Str(modelIdxSelected) + "}";
+            strMthInArgs = "ModelIdxSelected {" + CIdxTreeModel::modelIdx2Str(modelIdxSelected) + "}";
             mthTracer.trace(strMthInArgs);
         }
         if (pModelTreeEntry != nullptr) {
@@ -907,7 +833,7 @@ void CTreeViewGraphObjs::keyPressEvent( QKeyEvent* i_pEv )
     if (modelIdxSelected.isValid()) {
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            strMthInArgs = "ModelIdxSelected {" + CModelIdxTree::modelIdx2Str(modelIdxSelected) + "}";
+            strMthInArgs = "ModelIdxSelected {" + CIdxTreeModel::modelIdx2Str(modelIdxSelected) + "}";
             mthTracer.trace(strMthInArgs);
         }
 
@@ -987,7 +913,7 @@ void CTreeViewGraphObjs::mousePressEvent( QMouseEvent* i_pEv )
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            QString strMthInArgs = "ModelIdxPressed {" + CModelIdxTree::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
+            QString strMthInArgs = "ModelIdxPressed {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
             mthTracer.trace(strMthInArgs);
         }
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
@@ -1044,7 +970,7 @@ void CTreeViewGraphObjs::mouseReleaseEvent( QMouseEvent* i_pEv )
 
     if (m_modelIdxSelectedOnMouseReleaseEvent.isValid()) {
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            QString strMthInArgs = "ModelIdxReleased {" + CModelIdxTree::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
+            QString strMthInArgs = "ModelIdxReleased {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
             mthTracer.trace(strMthInArgs);
         }
     }
@@ -1073,7 +999,7 @@ void CTreeViewGraphObjs::mouseDoubleClickEvent( QMouseEvent* i_pEv )
 
     if (modelIdx.isValid()) {
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            QString strMthInArgs = "ModelIdxClicked {" + CModelIdxTree::modelIdx2Str(modelIdx) + "}";
+            QString strMthInArgs = "ModelIdxClicked {" + CIdxTreeModel::modelIdx2Str(modelIdx) + "}";
             mthTracer.trace(strMthInArgs);
         }
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
@@ -1256,7 +1182,7 @@ void CTreeViewGraphObjs::onActionGraphObjExpandTriggered( bool i_bChecked )
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for (int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++) {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             resizeColumnToContents(idxClm);
         }
     }
@@ -1297,7 +1223,7 @@ void CTreeViewGraphObjs::onActionGraphObjDeleteTriggered( bool i_bChecked )
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            strMthInArgs = "ModelIdxSelected {" + CModelIdxTree::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
+            strMthInArgs = "ModelIdxSelected {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
             mthTracer.trace(strMthInArgs);
         }
 

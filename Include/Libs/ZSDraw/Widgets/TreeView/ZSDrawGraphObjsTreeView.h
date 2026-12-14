@@ -76,7 +76,7 @@ public: // overridables of base class QStyledItemDelegate
     void setModelData(
         QWidget* i_pWdgtEditor,
         QAbstractItemModel* i_pModel,
-        const QModelIndex&  i_modelIdx ) const override;
+        const QModelIndex& i_modelIdx ) const override;
     void updateEditorGeometry(
         QWidget* i_pWdgtEditor,
         const QStyleOptionViewItem& i_option,
@@ -88,9 +88,9 @@ private: // copy ctor not implemented
 private: // assignment operator not implemented
     CDelegateGraphObjsTreeView& operator = ( const CDelegateGraphObjsTreeView& );
 private: // instance members
-    QLineEdit* m_pEdtName;
-    bool m_bEdtNameDestroyedSignalConnected;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    QLineEdit* m_pEdtName = nullptr;
+    bool m_bEdtNameDestroyedSignalConnected = false;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CDelegateGraphObjsTreeView
 
@@ -106,8 +106,8 @@ public: // ctors and dtor
     CTreeViewGraphObjs(CDrawingScene* i_pDrawingScene, QWidget* i_pWdgtParent = nullptr );
     virtual ~CTreeViewGraphObjs();
 public: // instance methods
-    void setSortOrder( ZS::System::GUI::EIdxTreeSortOrder i_sortOrder );
-    ZS::System::GUI::EIdxTreeSortOrder sortOrder() const;
+    //void setSortOrder( ZS::System::GUI::EIdxTreeSortOrder i_sortOrder );
+    //ZS::System::GUI::EIdxTreeSortOrder sortOrder() const;
 public: // instance methods
     void setSilentlyExecuteDeleteRequests( bool i_bExecuteSilently );
     bool silentlyExecuteDeleteRequests() const { return m_bSilentlyExecuteDeleteRequests; }
@@ -143,25 +143,25 @@ protected slots:
     void onActionGraphObjCollapseTriggered( bool i_bChecked );
     void onActionGraphObjDeleteTriggered( bool i_bChecked );
 protected: // instance members
-    CDrawingScene* m_pDrawingScene;
-    CDelegateGraphObjsTreeView* m_pDelegate;
-    ZS::Draw::CModelIdxTreeGraphObjs* m_pModelIdxTreeGraphObjs;
-    QMenu* m_pMenuGraphObjContext;
-    QAction* m_pActionGraphObjTitle;
-    QAction* m_pActionGraphObjExpand;
-    QAction* m_pActionGraphObjCollapse;
-    QAction* m_pActionGraphObjDelete;
+    CDrawingScene* m_pDrawingScene = nullptr;
+    CDelegateGraphObjsTreeView* m_pDelegate = nullptr;
+    ZS::Draw::CModelIdxTreeGraphObjs* m_pModelIdxTreeGraphObjs = nullptr;
+    QMenu* m_pMenuGraphObjContext = nullptr;
+    QAction* m_pActionGraphObjTitle = nullptr;
+    QAction* m_pActionGraphObjExpand = nullptr;
+    QAction* m_pActionGraphObjCollapse = nullptr;
+    QAction* m_pActionGraphObjDelete = nullptr;
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
-    bool m_bSilentlyExecuteDeleteRequests;
+    bool m_bSilentlyExecuteDeleteRequests = false;
     /*!< Reference counter to avoid recursive calls of "onDrawingSceneSelectionChanged" and "selectionChanged".
          "selectionChanged" is called if the selection state of items on the drawing scene are changed and also,
          if the user clicked on an item in the tree view whereupon the selection state of the graphics item
          may be changed and "onDrawingSceneSelectionChanged" is called and .... This recursion will be
          interrupted by the reference counter using CRefCountGuard. */
-    int m_iSelectionChangedBlockedCounter;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObjEvent;
+    int m_iSelectionChangedBlockedCounter = 0;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObjEvent = nullptr;
 
 }; // class CTreeViewGraphObjs
 

@@ -30,17 +30,16 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 class CIdxTreeTrcAdminObjs;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeTrcAdminObjs : public ZS::System::GUI::CModelIdxTree
+class ZSSYSGUIDLL_API CModelIdxTreeTrcAdminObjs : public ZS::System::GUI::CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
@@ -49,18 +48,18 @@ public: // class methods
     static QString ClassName() { return "CModelIdxTreeTrcAdminObjs"; }
 public: // type definitions and constants
     enum EColumn {
-        EColumnRefCount               = CModelIdxTree::EColumnCount +  0,
-        EColumnEnabled                = CModelIdxTree::EColumnCount +  1,
-        EColumnMethodCallsDetailLevel = CModelIdxTree::EColumnCount +  2,
-        EColumnRuntimeInfoDetailLevel = CModelIdxTree::EColumnCount +  3,
-        EColumnObjNameFilter          = CModelIdxTree::EColumnCount +  4,
-        EColumnMethodNameFilter       = CModelIdxTree::EColumnCount +  5,
-        EColumnDataFilter             = CModelIdxTree::EColumnCount +  6,
-        EColumnNameSpace              = CModelIdxTree::EColumnCount +  7,
-        EColumnClassName              = CModelIdxTree::EColumnCount +  8,
-        EColumnObjName                = CModelIdxTree::EColumnCount +  9,
-        EColumnObjThreadName          = CModelIdxTree::EColumnCount + 10,
-        EColumnObjAddress             = CModelIdxTree::EColumnCount + 11,
+        EColumnRefCount               = CIdxTreeModel::EColumnCount +  0,
+        EColumnEnabled                = CIdxTreeModel::EColumnCount +  1,
+        EColumnMethodCallsDetailLevel = CIdxTreeModel::EColumnCount +  2,
+        EColumnRuntimeInfoDetailLevel = CIdxTreeModel::EColumnCount +  3,
+        EColumnObjNameFilter          = CIdxTreeModel::EColumnCount +  4,
+        EColumnMethodNameFilter       = CIdxTreeModel::EColumnCount +  5,
+        EColumnDataFilter             = CIdxTreeModel::EColumnCount +  6,
+        EColumnNameSpace              = CIdxTreeModel::EColumnCount +  7,
+        EColumnClassName              = CIdxTreeModel::EColumnCount +  8,
+        EColumnObjName                = CIdxTreeModel::EColumnCount +  9,
+        EColumnObjThreadName          = CIdxTreeModel::EColumnCount + 10,
+        EColumnObjAddress             = CIdxTreeModel::EColumnCount + 11,
         EColumnCount
     };
 public: // class methods
@@ -80,7 +79,7 @@ public: // overridables of base class QAbstractItemModel
     virtual Qt::ItemFlags flags( const QModelIndex& i_modelIdx ) const override;
     virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const override;
     virtual bool setData( const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole ) override;
-protected: // class members (hiding class members of base class CModelIdxTree)
+protected: // class members (hiding class members of base class CIdxTreeModel)
     static bool     s_bIconsCreated;
     static QPixmap* s_pPxmBranchEntryNormalOff;
     static QPixmap* s_pPxmBranchEntrySelectedOff;
@@ -91,10 +90,6 @@ protected: // class members (hiding class members of base class CModelIdxTree)
 
 }; // class CModelIdxTreeTrcAdminObjs
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_TrcAdminObjIdxTreeModel_h

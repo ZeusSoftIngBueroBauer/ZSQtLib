@@ -44,7 +44,7 @@ namespace System
 {
 namespace GUI
 {
-class CModelIdxTree;
+class CIdxTreeModel;
 }
 }
 namespace PhysVal
@@ -85,7 +85,7 @@ protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
     CIdxTreeUnits* m_pIdxTree;
-    ZS::System::GUI::CModelIdxTree* m_pModel;
+    ZS::System::GUI::CIdxTreeModel* m_pModel;
     QMenu* m_pMenuNameSpaceContext;
     QAction* m_pActionNameSpaceTitle;
     QAction* m_pActionNameSpaceExpand;

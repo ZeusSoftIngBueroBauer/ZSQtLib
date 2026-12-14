@@ -43,7 +43,7 @@ class CTestStepIdxTree;
 namespace GUI
 {
 //******************************************************************************
-class ZSTESTGUIDLL_API CModeldxTreeTestSteps : public ZS::System::GUI::CModelIdxTree
+class ZSTESTGUIDLL_API CModeldxTreeTestSteps : public ZS::System::GUI::CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT

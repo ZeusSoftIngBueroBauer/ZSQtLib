@@ -30,6 +30,8 @@ may result in using the software modules.
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
+#if 0
+
 using namespace ZS::System;
 using namespace ZS::System::GUI;
 
@@ -46,29 +48,19 @@ public: // ctors and dtor
 CModelIdxTreeEntry::CModelIdxTreeEntry( CIdxTreeEntry* i_pTreeEntry ) :
 //-----------------------------------------------------------------------------
     m_pIdxTree(i_pTreeEntry->tree()),
-    m_entryType(CIdxTreeEntry::EEntryType::Undefined),
     m_strKeyInTree(i_pTreeEntry->keyInTree()),
-    m_idxInTree(i_pTreeEntry->indexInTree()),
-    m_pParentBranch(nullptr),
-    m_idxInParentBranch(-1),
-    m_bIsSelected(false),
-    m_bExcludeLeaves(false),
-    m_sortOrder(EIdxTreeSortOrder::Config),
-    m_mappModelTreeEntries(),
-    m_arpTreeEntries(),
-    m_bIsExpanded(false)
+    m_idxInTree(i_pTreeEntry->indexInTree())
 {
-    if( i_pTreeEntry->isRoot() ) {
+    if (i_pTreeEntry->isRoot()) {
         m_entryType = CIdxTreeEntry::EEntryType::Root;
     }
-    else if( i_pTreeEntry->isBranch() ) {
+    else if (i_pTreeEntry->isBranch()) {
         m_entryType = CIdxTreeEntry::EEntryType::Branch;
     }
-    else if( i_pTreeEntry->isLeave() ) {
+    else if (i_pTreeEntry->isLeave()) {
         m_entryType = CIdxTreeEntry::EEntryType::Leave;
     }
-
-} // ctor
+}
 
 //-----------------------------------------------------------------------------
 CModelIdxTreeEntry::~CModelIdxTreeEntry()
@@ -88,8 +80,7 @@ CModelIdxTreeEntry::~CModelIdxTreeEntry()
 
     // As "remove" has been called as reentry for the deleted children
     // the map and vector must already be empty.
-    if (!m_mappModelTreeEntries.empty() || !m_arpTreeEntries.empty())
-    {
+    if (!m_mappModelTreeEntries.empty() || !m_arpTreeEntries.empty()) {
         if (CErrLog::GetInstance() != nullptr) {
             SErrResultInfo errResultInfo(
                 /* errSource */ NameSpace(), ClassName(), keyInTree(), "dtor",
@@ -102,18 +93,6 @@ CModelIdxTreeEntry::~CModelIdxTreeEntry()
     if (m_pParentBranch != nullptr) {
         m_pParentBranch->remove(this);
     }
-
-    m_entryType = static_cast<CIdxTreeEntry::EEntryType>(0);
-    //m_strKeyInTree;
-    m_idxInTree = 0;
-    m_pParentBranch = nullptr;
-    m_idxInParentBranch = 0;
-    m_bIsSelected = false;
-    m_bExcludeLeaves = false;
-    m_sortOrder = static_cast<EIdxTreeSortOrder>(0);
-    m_mappModelTreeEntries.clear();
-    m_arpTreeEntries.clear();
-    m_bIsExpanded = false;
 }
 
 /*=============================================================================
@@ -345,28 +324,6 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::setExcludeLeaves( bool i_bExcludeLeaves )
-//-----------------------------------------------------------------------------
-{
-    m_bExcludeLeaves = i_bExcludeLeaves;
-}
-
-/*=============================================================================
-public: // instance methods
-=============================================================================*/
-
-//-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::setSortOrder( EIdxTreeSortOrder i_sortOrder )
-//-----------------------------------------------------------------------------
-{
-    m_sortOrder = i_sortOrder;
-}
-
-/*=============================================================================
-public: // instance methods
-=============================================================================*/
-
-//-----------------------------------------------------------------------------
 int CModelIdxTreeEntry::indexOf( CModelIdxTreeEntry* i_pModelTreeEntry ) const
 //-----------------------------------------------------------------------------
 {
@@ -479,108 +436,44 @@ public: // instance methods
 int CModelIdxTreeEntry::add( CModelIdxTreeEntry* i_pModelTreeEntry )
 //-----------------------------------------------------------------------------
 {
-    int idxInParentBranch = -1;
     QString strKeyInParentBranch = i_pModelTreeEntry->keyInParentBranch();
     if (m_mappModelTreeEntries.contains(strKeyInParentBranch)) {
         throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInParentBranch);
     }
 
-    if (m_sortOrder == EIdxTreeSortOrder::Ascending) {
-        QMap<QString, CModelIdxTreeEntry*>::iterator itModelEntry =
-            m_mappModelTreeEntries.insert(strKeyInParentBranch, i_pModelTreeEntry);
-
-        // Inserted before this entry (or appended at the end).
-        ++itModelEntry;
-
-        // If appended at the end ..
-        if (itModelEntry == m_mappModelTreeEntries.end()) {
-            idxInParentBranch = m_arpTreeEntries.size();
-            m_arpTreeEntries.append(i_pModelTreeEntry);
-        }
-        // If inserted before an existing entry ..
-        else {
-            idxInParentBranch = itModelEntry.value()->indexInParentBranch();
-            m_arpTreeEntries.append(nullptr);
-
-            // Move all following entries one index backwards.
-            for (int idxEntry = m_arpTreeEntries.size()-2; idxEntry >= idxInParentBranch; --idxEntry) {
-                CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
-                m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
-                pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
-            }
-            m_arpTreeEntries[idxInParentBranch] = i_pModelTreeEntry;
-        }
+    CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+    CIdxTreeEntry* pTreeEntry = i_pModelTreeEntry->getIdxTreeEntry();
+    int idxInParentBranch = pTreeEntry->indexInParentBranch();
+    if (idxInParentBranch < 0 || idxInParentBranch > m_arpTreeEntries.size()) {
+        QString strAddErrInfo;
+        strAddErrInfo  = "IdxInParentBranch (=" + QString::number(idxInParentBranch) + ") is out of range";
+        strAddErrInfo += " [0 .. " + QString::number(m_arpTreeEntries.size()) + "]";
+        SErrResultInfo errResultInfo(
+            /* errSource  */ NameSpace(), ClassName(), keyInTree(), "add(" + i_pModelTreeEntry->keyInTree() + ")",
+            /* result     */ EResultInternalProgramError,
+            /* severity   */ EResultSeverityCritical,
+            /* strAddInfo */ strAddErrInfo );
+        throw CException(__FILE__, __LINE__, errResultInfo);
     }
-    else if (m_sortOrder == EIdxTreeSortOrder::Descending) {
-        m_mappModelTreeEntries.insert(strKeyInParentBranch, i_pModelTreeEntry);
+    m_mappModelTreeEntries.insert(strKeyInParentBranch, i_pModelTreeEntry);
 
-        QMapIterator<QString, CModelIdxTreeEntry*> itModelEntry(m_mappModelTreeEntries);
-        itModelEntry.toBack();
-        while (itModelEntry.hasPrevious()) {
-            itModelEntry.previous();
-            ++idxInParentBranch;
-            if (m_mappModelTreeEntries.value(itModelEntry.key()) == i_pModelTreeEntry) {
-                break;
-            }
-        }
-
-        // If appended at the end ..
-        if (idxInParentBranch == m_arpTreeEntries.size()) {
-            m_arpTreeEntries.append(i_pModelTreeEntry);
-        }
-        // If inserted before an existing entry ..
-        else {
-            m_arpTreeEntries.append(nullptr);
-
-            // Move all following entries one index backwards.
-            for (int idxEntry = m_arpTreeEntries.size()-2; idxEntry >= idxInParentBranch; --idxEntry) {
-                CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
-                m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
-                pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
-            }
-            m_arpTreeEntries[idxInParentBranch] = i_pModelTreeEntry;
-        }
+    // If appended at the end ..
+    if (idxInParentBranch == m_arpTreeEntries.size()) {
+        m_arpTreeEntries.append(i_pModelTreeEntry);
     }
-    else
-    {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        CIdxTreeEntry* pTreeEntry = i_pModelTreeEntry->getIdxTreeEntry();
-        if (!(m_bExcludeLeaves && i_pModelTreeEntry->isLeave()))
-        {
-            idxInParentBranch = pTreeEntry->indexInParentBranch();
-            if (idxInParentBranch < 0 || idxInParentBranch > m_arpTreeEntries.size()) {
-                QString strAddErrInfo;
-                strAddErrInfo  = "IdxInParentBranch (=" + QString::number(idxInParentBranch) + ") is out of range";
-                strAddErrInfo += " [0 .. " + QString::number(m_arpTreeEntries.size()) + "]";
-                SErrResultInfo errResultInfo(
-                    /* errSource  */ NameSpace(), ClassName(), keyInTree(), "add(" + i_pModelTreeEntry->keyInTree() + ")",
-                    /* result     */ EResultInternalProgramError,
-                    /* severity   */ EResultSeverityCritical,
-                    /* strAddInfo */ strAddErrInfo );
-                throw CException(__FILE__, __LINE__, errResultInfo);
-            }
-            m_mappModelTreeEntries.insert(strKeyInParentBranch, i_pModelTreeEntry);
-
-            // If appended at the end ..
-            if (idxInParentBranch == m_arpTreeEntries.size()) {
-                m_arpTreeEntries.append(i_pModelTreeEntry);
-            }
-            // If inserted before an existing entry ..
-            else {
-                m_arpTreeEntries.append(nullptr);
-                // Move all following entries one index backwards.
-                for (int idxEntry = m_arpTreeEntries.size()-2; idxEntry >= idxInParentBranch; --idxEntry) {
-                    CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
-                    m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
-                    pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
-                }
-                m_arpTreeEntries[idxInParentBranch] = i_pModelTreeEntry;
-            }
+    // If inserted before an existing entry ..
+    else {
+        m_arpTreeEntries.append(nullptr);
+        // Move all following entries one index backwards.
+        for (int idxEntry = m_arpTreeEntries.size()-2; idxEntry >= idxInParentBranch; --idxEntry) {
+            CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
+            m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
+            pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
         }
+        m_arpTreeEntries[idxInParentBranch] = i_pModelTreeEntry;
     }
     i_pModelTreeEntry->setParentBranch(this);
     i_pModelTreeEntry->setIndexInParentBranch(idxInParentBranch);
-
     return idxInParentBranch;
 }
 
@@ -676,72 +569,7 @@ void CModelIdxTreeEntry::onChildRenamed(
             throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInParentBranchNew);
         }
         m_mappModelTreeEntries.remove(strKeyInParentBranchPrev);
-        if (m_sortOrder == EIdxTreeSortOrder::Ascending) {
-            m_arpTreeEntries.removeOne(i_pModelTreeEntry);
-            QMap<QString, CModelIdxTreeEntry*>::iterator itModelEntry =
-                m_mappModelTreeEntries.insert(strKeyInParentBranchNew, i_pModelTreeEntry);
-
-            // Inserted before this entry (or appended at the end).
-            ++itModelEntry;
-            int idxInParentBranch = -1;
-
-            // If appended at the end ..
-            if (itModelEntry == m_mappModelTreeEntries.end()) {
-                idxInParentBranch = m_arpTreeEntries.size();
-                m_arpTreeEntries.append(i_pModelTreeEntry);
-            }
-            // If inserted before an existing entry ..
-            else {
-                idxInParentBranch = itModelEntry.value()->indexInParentBranch();
-                m_arpTreeEntries.append(nullptr);
-
-                // Move all following entries one index backwards.
-                for (int idxEntry = m_arpTreeEntries.size()-2; idxEntry >= idxInParentBranch; --idxEntry) {
-                    CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
-                    m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
-                    pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
-                }
-                m_arpTreeEntries[idxInParentBranch] = i_pModelTreeEntry;
-            }
-            i_pModelTreeEntry->setIndexInParentBranch(idxInParentBranch);
-        }
-        else if (m_sortOrder == EIdxTreeSortOrder::Descending) {
-            m_arpTreeEntries.removeOne(i_pModelTreeEntry);
-            m_mappModelTreeEntries.insert(strKeyInParentBranchNew, i_pModelTreeEntry);
-
-            int idxInParentBranch = -1;
-            QMapIterator<QString, CModelIdxTreeEntry*> itModelEntry(m_mappModelTreeEntries);
-            itModelEntry.toBack();
-            while (itModelEntry.hasPrevious()) {
-                itModelEntry.previous();
-                ++idxInParentBranch;
-                if (m_mappModelTreeEntries.value(itModelEntry.key()) == i_pModelTreeEntry) {
-                    break;
-                }
-            }
-
-            // If appended at the end ..
-            if (idxInParentBranch == m_arpTreeEntries.size()) {
-                m_arpTreeEntries.append(i_pModelTreeEntry);
-            }
-            // If inserted before an existing entry ..
-            else {
-                m_arpTreeEntries.append(nullptr);
-
-                // Move all following entries one index backwards.
-                for (int idxEntry = idxInParentBranch; idxEntry < m_arpTreeEntries.size()-1; ++idxEntry) {
-                    CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
-                    m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
-                    pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
-                }
-                m_arpTreeEntries[idxInParentBranch] = i_pModelTreeEntry;
-            }
-            i_pModelTreeEntry->setIndexInParentBranch(idxInParentBranch);
-        }
-        else // if( m_sortOrder == EIdxTreeSortOrder::Config )
-        {
-            m_mappModelTreeEntries.insert(strKeyInParentBranchNew, i_pModelTreeEntry);
-        }
+        m_mappModelTreeEntries.insert(strKeyInParentBranchNew, i_pModelTreeEntry);
     }
 }
 
@@ -755,3 +583,5 @@ void CModelIdxTreeEntry::setIsExpanded( bool i_bIsExpanded )
 {
     m_bIsExpanded = i_bIsExpanded;
 }
+
+#endif // #if 0

@@ -336,7 +336,7 @@ void CModelPhysUnitsGrp::setKeyInTreeOfRootEntry( const QString& i_strKeyInTree 
                 if( m_pUnitsGrp != nullptr )
                 {
                     m_pModelRootEntry = new CModelIdxTreeEntry(m_pUnitsGrp);
-                    m_pModelRootEntry->setSortOrder(m_sortOrder);
+                    //m_pModelRootEntry->setSortOrder(m_sortOrder);
 
                     for( int idxEntry = 0; idxEntry < m_pUnitsGrp->count(); ++idxEntry )
                     {

@@ -40,7 +40,7 @@ class CIdxTreeLoggers;
 namespace GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public ZS::System::GUI::CModelIdxTree
+class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public ZS::System::GUI::CThreadSafeIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
@@ -49,16 +49,16 @@ public: // class methods
     static QString ClassName() { return "CModelIdxTreeLoggers"; }
 public: // type definitions and constants
     enum EColumn {
-        EColumnEnabled       = CModelIdxTree::EColumnCount + 0,
-        EColumnLogLevel      = CModelIdxTree::EColumnCount + 1,
-        EColumnDataFilter    = CModelIdxTree::EColumnCount + 2,
-        EColumnAddThreadName = CModelIdxTree::EColumnCount + 3,
-        EColumnAddDateTime   = CModelIdxTree::EColumnCount + 4,
-        EColumnAddSystemTime = CModelIdxTree::EColumnCount + 5,
-        EColumnNameSpace     = CModelIdxTree::EColumnCount + 6,
-        EColumnClassName     = CModelIdxTree::EColumnCount + 7,
-        EColumnObjName       = CModelIdxTree::EColumnCount + 8,
-        EColumnObjAddress    = CModelIdxTree::EColumnCount + 9,
+        EColumnEnabled       = CIdxTreeModel::EColumnCount + 0,
+        EColumnLogLevel      = CIdxTreeModel::EColumnCount + 1,
+        EColumnDataFilter    = CIdxTreeModel::EColumnCount + 2,
+        EColumnAddThreadName = CIdxTreeModel::EColumnCount + 3,
+        EColumnAddDateTime   = CIdxTreeModel::EColumnCount + 4,
+        EColumnAddSystemTime = CIdxTreeModel::EColumnCount + 5,
+        EColumnNameSpace     = CIdxTreeModel::EColumnCount + 6,
+        EColumnClassName     = CIdxTreeModel::EColumnCount + 7,
+        EColumnObjName       = CIdxTreeModel::EColumnCount + 8,
+        EColumnObjAddress    = CIdxTreeModel::EColumnCount + 9,
         EColumnCount
     };
 public: // class methods
@@ -76,7 +76,7 @@ public: // overridables of base class QAbstractItemModel
     virtual Qt::ItemFlags flags( const QModelIndex& i_modelIdx ) const override;
     virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const override;
     virtual bool setData( const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole ) override;
-protected: // class members (hiding class members of base class CModelIdxTree)
+protected: // class members (hiding class members of base class CIdxTreeModel)
     static bool     s_bIconsCreated;
     static QPixmap* s_pPxmBranchEntryNormalOff;
     static QPixmap* s_pPxmBranchEntrySelectedOff;

@@ -28,31 +28,17 @@ may result in using the software modules.
 #define ZSApps_TestIdxTree_WidgetCentral_h
 
 #include "ZSSys/ZSSysDllMain.h"
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
 #include <QtWidgets/qwidget.h>
-#endif
 
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace Test
-{
-namespace GUI
+namespace ZS::Test::GUI
 {
 class CWdgtIdxTreeTestSteps;
 }
-}
 
-namespace Apps
-{
-namespace Test
-{
-namespace IdxTree
+namespace ZS::Apps::Test::IdxTree
 {
 //******************************************************************************
 class CWidgetCentral : public QWidget
@@ -62,23 +48,17 @@ public: // class methods
     static CWidgetCentral* GetInstance() { return s_pThis; } // singleton class
 public: // ctors and dtor
     CWidgetCentral(
-        QWidget*        i_pWdgtParent = nullptr,
+        QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags());
     ~CWidgetCentral();
 protected: // class members
     static CWidgetCentral* s_pThis; // singleton class
 protected: // instance members
-    QVBoxLayout*                          m_pLyt;
-    ZS::Test::GUI::CWdgtIdxTreeTestSteps* m_pWdgtTest;
+    QVBoxLayout* m_pLyt = nullptr;
+    ZS::Test::GUI::CWdgtIdxTreeTestSteps* m_pWdgtTest = nullptr;
 
 }; // class CWidgetCentral
 
-} // namespace IdxTree
-
-} // namespace Test
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Test::IdxTree
 
 #endif // #ifndef ZSApps_TestIdxTree_WidgetCentral_h

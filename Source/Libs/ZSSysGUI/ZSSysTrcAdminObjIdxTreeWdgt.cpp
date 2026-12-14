@@ -24,16 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qpushbutton.h>
-#endif
-
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeWdgt.h"
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeView.h"
@@ -41,6 +31,9 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qpushbutton.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -58,31 +51,20 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTrcAdminObjs::CWdgtIdxTreeTrcAdminObjs(
-    CIdxTreeTrcAdminObjs* i_pIdxTree,
-    QWidget* i_pWdgtParent ) :
+    CIdxTreeTrcAdminObjs* i_pIdxTree, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
     m_pIdxTree(i_pIdxTree),
-    m_szBtns(24, 24),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pTreeView(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_szBtns(24, 24)
 {
     setObjectName( i_pIdxTree == nullptr ? "IdxTreeTrcAdminObjs" : i_pIdxTree->objectName() );
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
 
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -161,9 +143,8 @@ CWdgtIdxTreeTrcAdminObjs::CWdgtIdxTreeTrcAdminObjs(
         m_pTreeView, &CTreeViewIdxTreeTrcAdminObjs::expanded,
         this, &CWdgtIdxTreeTrcAdminObjs::onTreeViewExpanded );
 
-    m_pTreeView->resizeColumnToContents(CModelIdxTree::EColumnTreeEntryName);
-
-} // ctor
+    m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
+}
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTrcAdminObjs::~CWdgtIdxTreeTrcAdminObjs()
@@ -175,23 +156,11 @@ CWdgtIdxTreeTrcAdminObjs::~CWdgtIdxTreeTrcAdminObjs()
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
 
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pIdxTree = nullptr;
-    m_szBtns = QSize(0, 0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pTreeView = nullptr;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected slots:
@@ -202,12 +171,9 @@ void CWdgtIdxTreeTrcAdminObjs::onTreeViewExpanded( const QModelIndex& i_modelIdx
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "ModelIdx {" + CModelIdxTree::modelIdx2Str(i_modelIdx) + "}";
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,

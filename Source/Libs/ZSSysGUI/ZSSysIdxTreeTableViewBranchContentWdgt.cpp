@@ -24,20 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qlineedit.h>
-#include <QtWidgets/qpushbutton.h>
-#include <QtWidgets/qsplitter.h>
-#endif
-
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContentWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
 #include "ZSSys/ZSSysAux.h"
@@ -47,6 +33,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qlineedit.h>
+#include <QtWidgets/qpushbutton.h>
+#include <QtWidgets/qsplitter.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -69,27 +60,16 @@ CWdgtIdxTreeTableViewBranchContent::CWdgtIdxTreeTableViewBranchContent(
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
-    m_pIdxTree(nullptr),
-    m_szBtns(24, 24),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnSortOrder(nullptr),
-    m_pTableViewBranchContent(nullptr),
-    m_pTrcAdminObj(nullptr)
+    QWidget(i_pWdgtParent, i_wflags),
+    m_szBtns(24, 24)
 {
     setObjectName( i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName() );
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
-
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -125,12 +105,12 @@ CWdgtIdxTreeTableViewBranchContent::CWdgtIdxTreeTableViewBranchContent(
     // <Button> Sort Order
     //----------------------
 
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(EIdxTreeSortOrder::Config, m_szBtns);
+    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(EIdxTreeSortOrder::ConfigAscending, m_szBtns);
 
     m_pBtnSortOrder = new QPushButton();
     m_pBtnSortOrder->setFixedSize(m_szBtns);
     m_pBtnSortOrder->setIcon(pxmSortOrder);
-    m_pBtnSortOrder->setProperty("SortOrderCurr", QVariant(static_cast<int>(EIdxTreeSortOrder::Config)));
+    m_pBtnSortOrder->setProperty("SortOrderCurr", QVariant(static_cast<int>(EIdxTreeSortOrder::ConfigAscending)));
     m_pBtnSortOrder->setToolTip("Press to toggle the sort order between \"As Configured\" and \"Alphabetically Sorted\"");
     m_pLytHeadLine->addWidget(m_pBtnSortOrder);
 
@@ -150,11 +130,10 @@ CWdgtIdxTreeTableViewBranchContent::CWdgtIdxTreeTableViewBranchContent(
         m_pTableViewBranchContent, static_cast<void (CTableViewIdxTreeBranchContent::*)(EIdxTreeSortOrder)>(&CTableViewIdxTreeBranchContent::sortOrderChanged),
         this, &CWdgtIdxTreeTableViewBranchContent::onTableViewSortOrderChanged );
 
-    if( i_pIdxTree != nullptr )
-    {
+    if (i_pIdxTree != nullptr) {
         setIdxTree(i_pIdxTree);
     }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTableViewBranchContent::~CWdgtIdxTreeTableViewBranchContent()
@@ -166,22 +145,11 @@ CWdgtIdxTreeTableViewBranchContent::~CWdgtIdxTreeTableViewBranchContent()
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
 
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pIdxTree = nullptr;
-    m_szBtns = QSize(0, 0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnSortOrder = nullptr;
-    m_pTableViewBranchContent = nullptr;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -192,36 +160,27 @@ void CWdgtIdxTreeTableViewBranchContent::setIdxTree( CIdxTree* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString(i_pIdxTree == nullptr ? "null" : i_pIdxTree->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pIdxTree != i_pIdxTree )
-    {
-        if( m_pIdxTree != nullptr )
-        {
+    if (m_pIdxTree != i_pIdxTree) {
+        if (m_pIdxTree != nullptr) {
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CWdgtIdxTreeTableViewBranchContent::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pIdxTree = i_pIdxTree;
-
-        if( m_pIdxTree != nullptr )
-        {
+        if (m_pIdxTree != nullptr) {
             QObject::connect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CWdgtIdxTreeTableViewBranchContent::onIdxTreeAboutToBeDestroyed);
         }
-
         m_pTableViewBranchContent->setIdxTree(i_pIdxTree);
     }
 }
@@ -235,12 +194,9 @@ void CWdgtIdxTreeTableViewBranchContent::setKeyInTreeOfRootEntry( const QString&
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_strKeyInTree;
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -266,22 +222,17 @@ void CWdgtIdxTreeTableViewBranchContent::onBtnTreeViewResizeRowsAndColumnsToCont
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onBtnTreeViewResizeRowsAndColumnsToContentsClicked",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( m_pTableViewBranchContent != nullptr )
-    {
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
-        {
+    if (m_pTableViewBranchContent != nullptr) {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             m_pTableViewBranchContent->resizeColumnToContents(idxClm);
         }
     }
@@ -292,12 +243,9 @@ void CWdgtIdxTreeTableViewBranchContent::onBtnSortOrderClicked( bool i_bChecked 
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -305,23 +253,16 @@ void CWdgtIdxTreeTableViewBranchContent::onBtnSortOrderClicked( bool i_bChecked 
         /* strMethodInArgs    */ strMthInArgs );
 
     EIdxTreeSortOrder sortOrderCurr = static_cast<EIdxTreeSortOrder>(m_pBtnSortOrder->property("SortOrderCurr").toInt());
-    EIdxTreeSortOrder sortOrderNew;
-
-    if( sortOrderCurr == EIdxTreeSortOrder::Config ) {
-        sortOrderNew = EIdxTreeSortOrder::Ascending;
-    } else if (sortOrderCurr == EIdxTreeSortOrder::Ascending ) {
-        sortOrderNew = EIdxTreeSortOrder::Descending;
-    } else {
-        sortOrderNew = EIdxTreeSortOrder::Config;
+    EIdxTreeSortOrder sortOrderNew = EIdxTreeSortOrder::ConfigAscending;
+    if (sortOrderCurr == EIdxTreeSortOrder::ConfigAscending) {
+        sortOrderNew = EIdxTreeSortOrder::NameAscending;
+    } else if (sortOrderCurr == EIdxTreeSortOrder::NameAscending ) {
+        sortOrderNew = EIdxTreeSortOrder::NameDescending;
     }
-
-    if( m_pTableViewBranchContent != nullptr )
-    {
+    if (m_pTableViewBranchContent != nullptr) {
         m_pTableViewBranchContent->setSortOrder(sortOrderNew);
     }
-
     m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(sortOrderNew));
-
     QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(sortOrderNew, m_szBtns);
     m_pBtnSortOrder->setIcon(pxmSortOrder);
 }
@@ -335,12 +276,9 @@ void CWdgtIdxTreeTableViewBranchContent::onTableViewSortOrderChanged( EIdxTreeSo
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -348,7 +286,6 @@ void CWdgtIdxTreeTableViewBranchContent::onTableViewSortOrderChanged( EIdxTreeSo
         /* strMethodInArgs    */ strMthInArgs );
 
     m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(i_sortOrder));
-
     QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(i_sortOrder, m_szBtns);
     m_pBtnSortOrder->setIcon(pxmSortOrder);
 }

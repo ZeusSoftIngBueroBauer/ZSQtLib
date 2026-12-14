@@ -145,7 +145,7 @@ CWdgtUnitsTree::CWdgtUnitsTree(QWidget* i_pWdgtParent) :
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtUnitsTree::onTreeViewCurrentRowChanged );
 
-    m_pTreeView->resizeColumnToContents(CModelIdxTree::EColumnTreeEntryName);
+    m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
 
 } // ctor
 
@@ -203,7 +203,7 @@ void CWdgtUnitsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_
 {
     if( m_pTreeView != nullptr )
     {
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
+        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
         {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
@@ -222,7 +222,7 @@ void CWdgtUnitsTree::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 
         m_pTreeView->expandAll();
 
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
+        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
         {
             m_pTreeView->resizeColumnToContents(idxClm);
         }

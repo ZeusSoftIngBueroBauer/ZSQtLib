@@ -35,7 +35,7 @@ using namespace ZS::Draw;
 
 
 /*******************************************************************************
-class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CModelIdxTree
+class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
@@ -44,10 +44,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
-    CDrawingScene* i_pDrawingScene,
-    QObject* i_pObjParent ) :
+    CDrawingScene* i_pDrawingScene, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CModelIdxTree(
+    CIdxTreeModel(
         i_pDrawingScene->getGraphObjsIdxTree(),
         true, (Qt::CopyAction | Qt::MoveAction),
         i_pObjParent, NameSpace() + "::Widgets::TreeView", ClassName()),
@@ -225,7 +224,7 @@ QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRol
         } // if( i_modelIdx.column() == EColumnTreeEntryName )
 
         else {
-            varData = CModelIdxTree::data(i_modelIdx, i_iRole);
+            varData = CIdxTreeModel::data(i_modelIdx, i_iRole);
         }
     } // if( pIdxTreeEntry != nullptr )
 

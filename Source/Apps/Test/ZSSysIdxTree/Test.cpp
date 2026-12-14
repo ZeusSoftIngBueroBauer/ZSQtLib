@@ -711,22 +711,29 @@ CTest::CTest() :
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder Ascending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(Ascending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigDescending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigDescending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder Descending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(Descending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameAscending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder Config",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(Config)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameDescending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameDescending)",
+        /* pTSGrpParent    */ pGrpChangeViews,
+        /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
+
+    new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigAscending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
@@ -746,22 +753,29 @@ CTest::CTest() :
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder Ascending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(Ascending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigDescending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigDescending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder Descending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(Descending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameAscending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder Config",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(Config)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameDescending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameDescending)",
+        /* pTSGrpParent    */ pGrpChangeViews,
+        /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
+
+    new ZS::Test::CTestStep(
+        /* pTest           */ this,
+        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigAscending",
+        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
@@ -2366,7 +2380,7 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
         QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
 
@@ -2472,7 +2486,7 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
         QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
 
@@ -2582,7 +2596,7 @@ void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
 
@@ -2702,7 +2716,7 @@ void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
 
@@ -2811,7 +2825,7 @@ void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
 
@@ -2874,48 +2888,41 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     // - "WidgetIdxTree.setViewMode(NavPanelOnly)"
 
     CWdgtIdxTree::EViewMode viewMode  = CWdgtIdxTree::EViewMode::Undefined;
-    EIdxTreeSortOrder       sortOrder = EIdxTreeSortOrder::Undefined;
-    CModelIdxTreeEntry*     pModelTreeEntrySelected = nullptr;
-    QString                 strKeyInTreeToBeSelected;
+    EIdxTreeSortOrder sortOrder = EIdxTreeSortOrder::Undefined;
+    CModelIdxTreeEntry* pModelTreeEntrySelected = nullptr;
+    QString strKeyInTreeToBeSelected;
 
-    if( strOperation.contains("WidgetIdxTree.setSortOrder") )
-    {
-        if( strOperation.contains("Config",Qt::CaseInsensitive) )
-        {
-            sortOrder = EIdxTreeSortOrder::Config;
+    if (strOperation.contains("WidgetIdxTree.setSortOrder")) {
+        if (strOperation.contains("ConfigAscending",Qt::CaseInsensitive)) {
+            sortOrder = EIdxTreeSortOrder::ConfigAscending;
         }
-        else if( strOperation.contains("Ascending",Qt::CaseInsensitive) )
-        {
-            sortOrder = EIdxTreeSortOrder::Ascending;
+        else if (strOperation.contains("ConfigDescending",Qt::CaseInsensitive)) {
+            sortOrder = EIdxTreeSortOrder::ConfigDescending;
         }
-        else if( strOperation.contains("Descending",Qt::CaseInsensitive) )
-        {
-            sortOrder = EIdxTreeSortOrder::Descending;
+        else if (strOperation.contains("NameAscending",Qt::CaseInsensitive)) {
+            sortOrder = EIdxTreeSortOrder::NameAscending;
+        }
+        else if (strOperation.contains("NameDescending",Qt::CaseInsensitive)) {
+            sortOrder = EIdxTreeSortOrder::NameDescending;
         }
         strOperation = "WidgetIdxTree.setSortOrder";
     }
-    else if( strOperation.contains("WidgetIdxTree.setViewMode") )
-    {
-        if( strOperation.contains("NavPanelOnly",Qt::CaseInsensitive) )
-        {
+    else if (strOperation.contains("WidgetIdxTree.setViewMode")) {
+        if (strOperation.contains("NavPanelOnly",Qt::CaseInsensitive)) {
             viewMode = CWdgtIdxTree::EViewMode::NavPanelOnly;
         }
-        else if( strOperation.contains("NavPanelAndBranchContent",Qt::CaseInsensitive) )
-        {
+        else if (strOperation.contains("NavPanelAndBranchContent",Qt::CaseInsensitive)) {
             viewMode = CWdgtIdxTree::EViewMode::NavPanelAndBranchContent;
         }
         strOperation = "WidgetIdxTree.setViewMode";
     }
-    else if( strOperation.contains("TreeViewIdxTree.select") )
-    {
+    else if (strOperation.contains("TreeViewIdxTree.select")) {
         strKeyInTreeToBeSelected = strOperation;
         strKeyInTreeToBeSelected.remove("TreeViewIdxTree.select");
         strKeyInTreeToBeSelected.remove("(");
         strKeyInTreeToBeSelected.remove(")");
-
         strOperation = "TreeViewIdxTree.select";
-
-    } // if( strOperation.contains("TreeViewIdxTree.select") )
+    }
 
     strlstExpectedValues << strExpectedValue;
 
@@ -2925,40 +2932,31 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow* pMainWindow = CMainWindow::GetInstance();
     CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+    CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
     CTableViewIdxTreeBranchContent* pTableViewIdxTreeBranchContent = pWdgtIdxTree->tableView();
     CModelIdxTreeBranchContent* pModelIdxTreeBranchContent = nullptr;
 
-    if( strOperation == "WidgetIdxTree.expandAll" )
-    {
+    if (strOperation == "WidgetIdxTree.expandAll") {
         pTreeViewIdxTree->expandAll();
     }
-    else if( strOperation == "WidgetIdxTree.collapseAll" )
-    {
+    else if (strOperation == "WidgetIdxTree.collapseAll") {
         pTreeViewIdxTree->collapseAll();
     }
-    else if( strOperation == "WidgetIdxTree.resizeColumnsToContents" )
-    {
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
-        {
+    else if (strOperation == "WidgetIdxTree.resizeColumnsToContents") {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             pTreeViewIdxTree->resizeColumnToContents(idxClm);
         }
     }
-    else if( strOperation == "WidgetIdxTree.setSortOrder" )
-    {
+    else if (strOperation == "WidgetIdxTree.setSortOrder") {
         pTreeViewIdxTree->setSortOrder(sortOrder);
-
-        if( pTableViewIdxTreeBranchContent != nullptr )
-        {
+        if (pTableViewIdxTreeBranchContent != nullptr) {
             pTableViewIdxTreeBranchContent->setSortOrder(sortOrder);
         }
     }
-    else if( strOperation == "WidgetIdxTree.setViewMode" )
-    {
+    else if (strOperation == "WidgetIdxTree.setViewMode") {
         pWdgtIdxTree->setViewMode(viewMode);
     }
-    else if( strOperation == "TreeViewIdxTree.select" )
-    {
+    else if (strOperation == "TreeViewIdxTree.select") {
         QModelIndex modelIdx = pModelIdxTree->index(strKeyInTreeToBeSelected, 0);
         pTreeViewIdxTree->setCurrentIndex(modelIdx);
         pModelTreeEntrySelected = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
@@ -2968,22 +2966,19 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     //---------------
 
     // If the view mode don't has to be changed by this test step ..
-    if( viewMode == CWdgtIdxTree::EViewMode::Undefined )
-    {
+    if (viewMode == CWdgtIdxTree::EViewMode::Undefined) {
         // .. take the current setting.
         viewMode = pWdgtIdxTree->viewMode();
     }
 
     // If the sort order don't has to be changed by this test step ..
-    if( sortOrder == EIdxTreeSortOrder::Undefined )
-    {
+    if (sortOrder == EIdxTreeSortOrder::Undefined) {
         // .. take the current setting.
         sortOrder = pTreeViewIdxTree->sortOrder();
     }
 
     // If the selected node don't has to be changed by this test step ..
-    if( strKeyInTreeToBeSelected.isEmpty() )
-    {
+    if (strKeyInTreeToBeSelected.isEmpty()) {
         // .. take the current setting.
         QModelIndex modelIdx = pTreeViewIdxTree->currentIndex();
         pModelTreeEntrySelected = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
@@ -2993,33 +2988,30 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     // If a node is not at the expected position the iteration will be
     // stopped and the path of the node is added to the actual values whereupon
     // actual and desired values are not the same and the test step failed.
-    CIdxTree::iterator       itIdxTree;
-    CModelIdxTree::iterator  itModelIdxTree;
-    CIdxTreeEntry*           pTreeEntry;
-    CModelIdxTreeEntry*      pModelTreeEntry;
-    CModelIdxTreeEntry*      pModelBranchParent;
-    CModelIdxTreeEntry*      pModelTreeEntryPrev;
-    CModelIdxTreeEntry*      pModelTreeEntryNext;
-    int                      idxInParentBranch;
-    int                      idxItStep;
+    CIdxTree::iterator itIdxTree;
+    CIdxTreeModel::iterator itModelIdxTree;
+    CIdxTreeEntry* pTreeEntry;
+    CModelIdxTreeEntry* pModelTreeEntry;
+    CModelIdxTreeEntry* pModelBranchParent;
+    CModelIdxTreeEntry* pModelTreeEntryPrev;
+    CModelIdxTreeEntry* pModelTreeEntryNext;
+    int idxInParentBranch;
+    int idxItStep;
 
-    if( viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly )
-    {
+    if (viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly) {
         // Check content of tree view
         //---------------------------
 
         // The tree view must contain each entry of the index tree.
         itIdxTree = m_pIdxTree->begin();
-        while( itIdxTree != m_pIdxTree->end() )
-        {
+        while (itIdxTree != m_pIdxTree->end()) {
             pTreeEntry = *itIdxTree;
             pModelTreeEntry = pModelIdxTree->findEntry(pTreeEntry->keyInTree());
-            if( pModelTreeEntry == nullptr )
-            {
-                strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
-                strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
-                strResultValue += ", Iterator.TraversalOrder: Index";
-                strResultValue += "  pModelIdxTree->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
+            if (pModelTreeEntry == nullptr) {
+                strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
+                    ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
+                    ", Iterator.TraversalOrder: Index" +
+                    "  pModelIdxTree->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
                 strlstResultValues << strResultValue;
                 break;
             }
@@ -3032,20 +3024,18 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         // When iterating through the tree model using the Index Iterator
         // the index tree iterator and the model tree iterator must point to the
         // same index tree entry. No matter which sort order is used.
-        itIdxTree      = m_pIdxTree->begin();
+        itIdxTree = m_pIdxTree->begin();
         itModelIdxTree = pModelIdxTree->begin();
-        idxItStep      = 0;
-        while( itIdxTree != m_pIdxTree->end() && itModelIdxTree != pModelIdxTree->end() )
-        {
+        idxItStep = 0;
+        while (itIdxTree != m_pIdxTree->end() && itModelIdxTree != pModelIdxTree->end()) {
             pTreeEntry = *itIdxTree;
             pModelTreeEntry = *itModelIdxTree;
-            if( pTreeEntry->keyInTree() != pModelTreeEntry->keyInTree() )
-            {
-                strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
-                strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
-                strResultValue += ", Iterator.TraversalOrder: Index";
-                strResultValue += ", IteratorStep: " + QString::number(idxItStep) + ":\n";
-                strResultValue += "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != ItModelIdxTree (" + pModelTreeEntry->keyInTree() + ")";
+            if (pTreeEntry->keyInTree() != pModelTreeEntry->keyInTree()) {
+                strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
+                    ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
+                    ", Iterator.TraversalOrder: Index" +
+                    ", IteratorStep: " + QString::number(idxItStep) + ":\n" +
+                    "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != ItModelIdxTree (" + pModelTreeEntry->keyInTree() + ")";
                 strlstResultValues << strResultValue;
                 break;
             }
@@ -3057,22 +3047,18 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         // Check PreOrder iterator
         //------------------------
 
-        if( sortOrder == EIdxTreeSortOrder::Config )
-        {
+        if (sortOrder == EIdxTreeSortOrder::ConfigAscending) {
             strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
-            if ( !strResultValue.isEmpty() )
-            {
+            if (!strResultValue.isEmpty()) {
                 strResultValue.insert(0, ", SortOrder: " + idxTreeSortOrder2Str(sortOrder));
                 strResultValue.insert(0, "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode));
                 strlstResultValues << strResultValue;
             }
-        } // if( sortOrder == EIdxTreeSortOrder::Config )
-    } // if( viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly )
-
-    else if( viewMode == CWdgtIdxTree::EViewMode::NavPanelAndBranchContent )
-    {
+        }
+    }
+    else if (viewMode == CWdgtIdxTree::EViewMode::NavPanelAndBranchContent) {
         pTableViewIdxTreeBranchContent = pWdgtIdxTree->tableView();
-        pModelIdxTreeBranchContent     = dynamic_cast<CModelIdxTreeBranchContent*>(pTableViewIdxTreeBranchContent->model());
+        pModelIdxTreeBranchContent = dynamic_cast<CModelIdxTreeBranchContent*>(pTableViewIdxTreeBranchContent->model());
 
         // Check content of views
         //-----------------------
@@ -3191,16 +3177,14 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     // Sort order Ascending
     //---------------------
 
-    if( sortOrder == EIdxTreeSortOrder::Ascending )
-    {
+    if (sortOrder == EIdxTreeSortOrder::NameAscending) {
         // If sort order is Ascending the entries in the index tree model must be in aplphabetical order.
-        itModelIdxTree = pModelIdxTree->begin(CModelIdxTree::iterator::ETraversalOrder::PreOrder);
-        idxItStep      = 0;
-        while( itModelIdxTree != pModelIdxTree->end() )
-        {
-            pModelTreeEntry     = *itModelIdxTree;
-            idxInParentBranch   = pModelTreeEntry->indexInParentBranch();
-            pModelBranchParent  = pModelTreeEntry->parentBranch();
+        itModelIdxTree = pModelIdxTree->begin(CIdxTreeModel::iterator::ETraversalOrder::PreOrder);
+        idxItStep = 0;
+        while (itModelIdxTree != pModelIdxTree->end()) {
+            pModelTreeEntry = *itModelIdxTree;
+            idxInParentBranch = pModelTreeEntry->indexInParentBranch();
+            pModelBranchParent = pModelTreeEntry->parentBranch();
             pModelTreeEntryPrev = nullptr;
             pModelTreeEntryNext = nullptr;
             if( pModelBranchParent != nullptr )
@@ -3389,7 +3373,7 @@ void CTest::doTestStepKeyboardInputs( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow*      pMainWindow      = CMainWindow::GetInstance();
     CWdgtIdxTree*     pWdgtIdxTree     = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CModelIdxTree*    pModelIdxTree    = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+    CIdxTreeModel*    pModelIdxTree    = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
     if( strOperation == "TreeViewIdxTree.select" )
     {
@@ -3640,7 +3624,7 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow* pMainWindow = CMainWindow::GetInstance();
     CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+    CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
     CModelIdxTreeEntry* pModelTreeEntry  = nullptr;
     CIdxTreeEntry* pBranch = nullptr;
@@ -3710,7 +3694,7 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
 
     else if( strOperation == "WidgetIdxTree.resizeColumnsToContents" )
     {
-        for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
+        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
         {
             pTreeViewIdxTree->resizeColumnToContents(idxClm);
         }
@@ -3898,7 +3882,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(pTreeViewIdxTree->model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
         if( strStepOperation.startsWith("WidgetIdxTree.expandAll") )
         {
@@ -3914,7 +3898,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
         }
         else if( strStepOperation.startsWith("WidgetIdxTree.resizeColumnsToContents") )
         {
-            for( int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++ )
+            for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
             {
                 pTreeViewIdxTree->resizeColumnToContents(idxClm);
             }
@@ -5092,7 +5076,7 @@ public: // auxiliary methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QString CTest::checkPreOrderIterators(CIdxTree* i_pIdxTree, CModelIdxTree* i_pModelIdxTree) const
+QString CTest::checkPreOrderIterators(CIdxTree* i_pIdxTree, CIdxTreeModel* i_pModelIdxTree) const
 //------------------------------------------------------------------------------
 {
     QString strResultValue;
@@ -5100,7 +5084,7 @@ QString CTest::checkPreOrderIterators(CIdxTree* i_pIdxTree, CModelIdxTree* i_pMo
     // If sort order is Config the model iterator and the index tree iterator must point
     // to the same index tree entry.
     CIdxTree::iterator itIdxTree = i_pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
-    CModelIdxTree::iterator itModelIdxTree = i_pModelIdxTree->begin(CModelIdxTree::iterator::ETraversalOrder::PreOrder);
+    CIdxTreeModel::iterator itModelIdxTree = i_pModelIdxTree->begin(CIdxTreeModel::iterator::ETraversalOrder::PreOrder);
     int idxItStep = 0;
     while( itIdxTree != i_pIdxTree->end() && itModelIdxTree != i_pModelIdxTree->end() )
     {

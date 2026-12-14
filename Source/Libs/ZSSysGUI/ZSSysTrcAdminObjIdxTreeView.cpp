@@ -128,16 +128,16 @@ CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
         QAbstractItemView::CurrentChanged|QAbstractItemView::DoubleClicked|QAbstractItemView::SelectedClicked|
         QAbstractItemView::EditKeyPressed|QAbstractItemView::AnyKeyPressed);
 
-    //hideColumn(CModelIdxTree::EColumnTreeEntryName);
-    hideColumn(CModelIdxTree::EColumnTreeEntryNameDecorated);
-    hideColumn(CModelIdxTree::EColumnTreeEntryTypeImageUrl);
-    hideColumn(CModelIdxTree::EColumnTreeEntryTypeIcon);
-    hideColumn(CModelIdxTree::EColumnTreeEntryType);
-    hideColumn(CModelIdxTree::EColumnInternalId);
-    hideColumn(CModelIdxTree::EColumnIdxInTree);
-    hideColumn(CModelIdxTree::EColumnIdxInParentBranch);
-    hideColumn(CModelIdxTree::EColumnKeyInTree);
-    hideColumn(CModelIdxTree::EColumnKeyInParentBranch);
+    //hideColumn(CIdxTreeModel::EColumnTreeEntryName);
+    hideColumn(CIdxTreeModel::EColumnTreeEntryNameDecorated);
+    hideColumn(CIdxTreeModel::EColumnTreeEntryTypeImageUrl);
+    hideColumn(CIdxTreeModel::EColumnTreeEntryTypeIcon);
+    hideColumn(CIdxTreeModel::EColumnTreeEntryType);
+    hideColumn(CIdxTreeModel::EColumnInternalId);
+    hideColumn(CIdxTreeModel::EColumnIdxInTree);
+    hideColumn(CIdxTreeModel::EColumnIdxInParentBranch);
+    hideColumn(CIdxTreeModel::EColumnKeyInTree);
+    hideColumn(CIdxTreeModel::EColumnKeyInParentBranch);
     //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnRefCount);
     //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnEnabled);
     //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnMethodCallsDetailLevel);
@@ -434,7 +434,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onCollapsed( const QModelIndex& i_modelIdx )
         /* strMethodInArgs    */ strMthInArgs );
 
     if (i_modelIdx.isValid()) {
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
@@ -464,7 +464,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onExpanded( const QModelIndex& i_modelIdx )
         // Cannot invoke resizeColumnToContents as this leads to an exception.
         #endif
 
-        CModelIdxTree* pModelIdxTree = dynamic_cast<CModelIdxTree*>(model());
+        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
@@ -682,7 +682,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceExpandTriggered( bool i_bChe
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for (int idxClm = 0; idxClm < CModelIdxTree::EColumnCount; idxClm++) {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             resizeColumnToContents(idxClm);
         }
     }

@@ -42,7 +42,7 @@ namespace Draw
 class CDrawingScene;
 
 //******************************************************************************
-class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CModelIdxTree
+class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
