@@ -32,15 +32,14 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 #ifdef ZS_TRACE_GUI_MODELS
 class CTrcAdminObj;
 #endif
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
 class ZSSYSGUIDLL_API CModelIdxTreeBranchContent : public QAbstractTableModel
@@ -124,8 +123,8 @@ protected slots:
     virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
-    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld, const QString& i_strTargetBranchKeyInTree);
-    virtual void onIdxTreeEntryKeyInTreeChanged(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
+    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
 protected: // instance methods
     void clear();
     void remove( CModelIdxTreeEntry* i_pModelTreeEntry );
@@ -198,10 +197,6 @@ protected: // instance members
 
 }; // class CModelIdxTreeBranchContent
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeModelBranchContent_h

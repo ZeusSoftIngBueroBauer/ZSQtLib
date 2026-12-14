@@ -286,8 +286,8 @@ void CModelIdxTreeBranchContent::setIdxTree( QObject* i_pIdxTree )
                 m_pIdxTree, &CIdxTree::treeEntryMoved,
                 this, &CModelIdxTreeBranchContent::onIdxTreeEntryMoved);
             QObject::disconnect(
-                m_pIdxTree, &CIdxTree::treeEntryKeyInTreeChanged,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryKeyInTreeChanged);
+                m_pIdxTree, &CIdxTree::treeEntryRenamed,
+                this, &CModelIdxTreeBranchContent::onIdxTreeEntryRenamed);
         }
 
         m_pIdxTree = dynamic_cast<CIdxTree*>(i_pIdxTree);
@@ -314,8 +314,8 @@ void CModelIdxTreeBranchContent::setIdxTree( QObject* i_pIdxTree )
                 m_pIdxTree, &CIdxTree::treeEntryMoved,
                 this, &CModelIdxTreeBranchContent::onIdxTreeEntryMoved);
             QObject::connect(
-                m_pIdxTree, &CIdxTree::treeEntryKeyInTreeChanged,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryKeyInTreeChanged);
+                m_pIdxTree, &CIdxTree::treeEntryRenamed,
+                this, &CModelIdxTreeBranchContent::onIdxTreeEntryRenamed);
         }
         setKeyInTreeOfRootEntry("");
         emit idxTreeChanged(m_pIdxTree);
@@ -682,17 +682,17 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryAboutToBeRemoved(
 
 //------------------------------------------------------------------------------
 void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
-    const QString& i_strKeyInTreeNew,
-    const QString& i_strKeyInTreeOld,
-    const QString& i_strTargetBranchKeyInTree )
+    const QString& i_strKeyInTreeOld, int i_idxInSourceBranch,
+    const QString& i_strTargetBranchPath, int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "New: " + i_strKeyInTreeNew +
-            ", Old: " + i_strKeyInTreeOld +
-            ", TargetBranch: " + i_strTargetBranchKeyInTree;
+        strMthInArgs = "Source {Key: " + i_strKeyInTreeOld +
+                ", IdxInBranch: " + QString::number(i_idxInSourceBranch) + "}" +
+            ", Target {BranchPath: " + i_strTargetBranchPath +
+                ", IdxInBranch: " + QString::number(i_idxInTargetBranch) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -704,6 +704,7 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
     if (m_pModelRootEntry != nullptr) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
         CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
+        #if 0
         // If the entry belonged to the branch but has been moved to another branch ..
         if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) != 0) {
         }
@@ -714,7 +715,6 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
         else if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) == 0) {
         }
 
-        #if 0
         // Please note that before the index tree emits the "treeEntryMoved" signal
         // and this slot is executed the "treeEntryKeyInTreeChanged" signal has been
         // emitted and the slot "onIdxTreeEntryKeyInTreeChanged" was processed.
@@ -758,19 +758,20 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
 } // onIdxTreeEntryMoved
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeEntryKeyInTreeChanged(
-    const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld )
+void CModelIdxTreeBranchContent::onIdxTreeEntryRenamed(
+    const QString& i_strKeyInTreeOld, const QString& i_strNameOld, const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "New: " + i_strKeyInTreeNew + ", Old: " + i_strKeyInTreeOld;
+        strMthInArgs = "KeyOld: " + i_strKeyInTreeOld +
+            "Name {Old: " + i_strNameOld + ", New: " + i_strNameNew + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeEntryKeyInTreeChanged",
+        /* strMethod          */ "onIdxTreeEntryRenamed",
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 

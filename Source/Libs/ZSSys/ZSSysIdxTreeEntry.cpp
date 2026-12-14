@@ -940,7 +940,7 @@ int CIdxTreeEntry::insertChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
 
     @note The index of all following child entries will be corrected.
 */
-int CIdxTreeEntry::moveChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
+void CIdxTreeEntry::moveChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
 //-----------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(m_pMtx);

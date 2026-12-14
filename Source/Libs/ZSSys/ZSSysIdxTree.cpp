@@ -66,28 +66,23 @@ CIdxTreeEntry* CIdxTree::iterator::operator * () const
 
     @return true if this and other iteratore points to the same element - false otherwise.
 */
-bool CIdxTree::iterator::operator == ( const iterator& i_other ) const
+bool CIdxTree::iterator::operator ==  (const iterator& i_other) const
 //------------------------------------------------------------------------------
 {
     bool bEqual = true;
-
-    if( m_pIdxTree != i_other.m_pIdxTree )
-    {
+    if (m_pIdxTree != i_other.m_pIdxTree) {
         bEqual = false;
     }
-    else if( m_pTreeEntryCurr != i_other.m_pTreeEntryCurr )
-    {
+    else if (m_pTreeEntryCurr != i_other.m_pTreeEntryCurr) {
         bEqual = false;
     }
-    else if( m_traversalOrder != ETraversalOrder::Undefined
-         && i_other.m_traversalOrder != ETraversalOrder::Undefined
-         && m_traversalOrder != i_other.m_traversalOrder )
-    {
+    else if  (  (m_traversalOrder != ETraversalOrder::Undefined)
+            &&  (i_other.m_traversalOrder != ETraversalOrder::Undefined)
+            &&  (m_traversalOrder != i_other.m_traversalOrder)) {
         bEqual = false;
     }
     return bEqual;
-
-} // iterator::operator ==
+}
 
 //------------------------------------------------------------------------------
 /*! Compares this iterator with other for equality.
@@ -96,28 +91,23 @@ bool CIdxTree::iterator::operator == ( const iterator& i_other ) const
 
     @return true if this and other iteratore points to the same element - false otherwise.
 */
-bool CIdxTree::iterator::operator == ( iterator& i_other ) const
+bool CIdxTree::iterator::operator ==  (iterator& i_other) const
 //------------------------------------------------------------------------------
 {
     bool bEqual = true;
-
-    if( m_pIdxTree != i_other.m_pIdxTree )
-    {
+    if (m_pIdxTree != i_other.m_pIdxTree) {
         bEqual = false;
     }
-    else if( m_pTreeEntryCurr != i_other.m_pTreeEntryCurr )
-    {
+    else if (m_pTreeEntryCurr != i_other.m_pTreeEntryCurr) {
         bEqual = false;
     }
-    else if( m_traversalOrder != ETraversalOrder::Undefined
-         && i_other.m_traversalOrder != ETraversalOrder::Undefined
-         && m_traversalOrder != i_other.m_traversalOrder )
-    {
+    else if  (  (m_traversalOrder != ETraversalOrder::Undefined)
+            &&  (i_other.m_traversalOrder != ETraversalOrder::Undefined)
+            &&  (m_traversalOrder != i_other.m_traversalOrder)) {
         bEqual = false;
     }
     return bEqual;
-
-} // iterator::operator ==
+}
 
 //------------------------------------------------------------------------------
 /*! Compares this iterator with other for inequality.
@@ -126,7 +116,7 @@ bool CIdxTree::iterator::operator == ( iterator& i_other ) const
 
     @return true if this and other iteratore are pointing to different elements - false otherwise.
 */
-bool CIdxTree::iterator::operator != ( const iterator& i_other ) const
+bool CIdxTree::iterator::operator !=  (const iterator& i_other) const
 //------------------------------------------------------------------------------
 {
     return !(*this == i_other);
@@ -139,7 +129,7 @@ bool CIdxTree::iterator::operator != ( const iterator& i_other ) const
 
     @return true if this and other iteratore are pointing to different elements - false otherwise.
 */
-bool CIdxTree::iterator::operator != ( iterator& i_other ) const
+bool CIdxTree::iterator::operator !=  (iterator& i_other) const
 //------------------------------------------------------------------------------
 {
     return !(*this == i_other);
@@ -155,93 +145,66 @@ bool CIdxTree::iterator::operator != ( iterator& i_other ) const
 CIdxTree::iterator& CIdxTree::iterator::operator ++ ()
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeEntryCurr == nullptr )
-    {
+    if (m_pTreeEntryCurr == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError, "m_pTreeEntryCurr == nullptr");
     }
 
     CIdxTreeEntry* pTreeEntryNew = nullptr;
-
-    if( m_traversalOrder == ETraversalOrder::Index )
-    {
+    if (m_traversalOrder == ETraversalOrder::Index) {
         int idxInTree = m_pTreeEntryCurr->indexInTree();
-
-        for( ++idxInTree; idxInTree < m_pIdxTree->treeEntriesVec().size(); ++idxInTree )
-        {
+        for (++idxInTree; idxInTree < m_pIdxTree->treeEntriesVec().size(); ++idxInTree) {
             pTreeEntryNew = m_pIdxTree->treeEntriesVec()[idxInTree];
-            if( pTreeEntryNew != nullptr )
-            {
+            if (pTreeEntryNew != nullptr) {
                 break;
             }
         }
     }
-    else if( m_traversalOrder == ETraversalOrder::PreOrder )
-    {
-        if( m_pTreeEntryCurr == m_pIdxTree->root() )
-        {
+    else if (m_traversalOrder == ETraversalOrder::PreOrder) {
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
             CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
-
-            if( pBranchCurr->count() > 0 )
-            {
+            if (pBranchCurr->count() > 0) {
                 pTreeEntryNew = pBranchCurr->at(0);
             }
         }
-        else // if( m_pTreeEntryCurr != m_pIdxTree->root() )
-        {
-            if( m_pTreeEntryCurr->isLeave() )
-            {
+        else {
+            if (m_pTreeEntryCurr->isLeave()) {
                 int idxInParentBranch = m_pTreeEntryCurr->indexInParentBranch();
                 CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
-
-                if( idxInParentBranch >= (pBranchParent->count()-1) )
-                {
+                if (idxInParentBranch >= (pBranchParent->count()-1)) {
                     idxInParentBranch = pBranchParent->indexInParentBranch();
                     pBranchParent = pBranchParent->parentBranch();
-
-                    while( pBranchParent != nullptr && idxInParentBranch >= (pBranchParent->count()-1) )
-                    {
+                    while (pBranchParent != nullptr && idxInParentBranch >= (pBranchParent->count()-1)) {
                         idxInParentBranch = pBranchParent->indexInParentBranch();
                         pBranchParent = pBranchParent->parentBranch();
                     }
                 }
-                if( pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1) )
-                {
+                if (pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1)) {
                     pTreeEntryNew = pBranchParent->at(idxInParentBranch+1);
                 }
             }
-            else
-            {
+            else {
                 CIdxTreeEntry* pBranchCurr = m_pTreeEntryCurr;
-
-                if( pBranchCurr->count() > 0 )
-                {
+                if (pBranchCurr->count() > 0) {
                     pTreeEntryNew = pBranchCurr->at(0);
                 }
-                else
-                {
+                else {
                     int idxInParentBranch = pBranchCurr->indexInParentBranch();
                     CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
-
-                    while( pBranchParent != nullptr && idxInParentBranch >= (pBranchParent->count()-1) )
-                    {
+                    while (pBranchParent != nullptr && idxInParentBranch >= (pBranchParent->count()-1)) {
                         pBranchCurr = pBranchParent;
                         idxInParentBranch = pBranchCurr->indexInParentBranch();
                         pBranchParent = pBranchParent->parentBranch();
                     }
-                    if( pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1) )
-                    {
+                    if (pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1)) {
                         pTreeEntryNew = pBranchParent->at(idxInParentBranch+1);
                     }
                 }
             }
-        } // if( m_pTreeEntryCurr != m_pIdxTree->root() )
-    } // if( m_traversalOrder == ETraversalOrder::PreOrder )
-
+        }
+    }
     m_pTreeEntryCurr = pTreeEntryNew;
-
     return *this;
-
-} // operator ++
+}
 
 /*==============================================================================
 public: // ctors and dtor
@@ -283,21 +246,14 @@ CIdxTree::CIdxTree(
     const QString& i_strNameSpaceOfDerivedClass,
     const QString& i_strNameOfDerivedClass,
     EMethodTraceDetailLevel i_eTrcDetailLevel,
-    EMethodTraceDetailLevel i_eTrcDetailLevelMutex ) :
+    EMethodTraceDetailLevel i_eTrcDetailLevelMutex) :
 //------------------------------------------------------------------------------
     QObject(i_pObjParent),
     m_strNameSpaceOfDerivedClass(i_strNameSpaceOfDerivedClass),
     m_strNameOfDerivedClass(i_strNameOfDerivedClass),
     m_strNodeSeparator(i_strNodeSeparator),
-    m_pMtx(nullptr),
-    m_mappTreeEntries(),
-    m_arpTreeEntries(),
-    m_mapFreeIdxs(),
-    m_mappShortcutTreeEntries(),
     m_pRoot(i_pRootTreeEntry),
-    m_eTrcMthFileDetailLevel(i_eTrcDetailLevel),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_eTrcMthFileDetailLevel(i_eTrcDetailLevel)
 {
     setObjectName(i_strObjName);
 
@@ -311,7 +267,7 @@ CIdxTree::CIdxTree(
             QObject::connect(
                 m_pTrcAdminObj, &CTrcAdminObj::changed,
                 this, &CIdxTree::onTrcAdminObjChanged,
-                Qt::DirectConnection );
+                Qt::DirectConnection);
         }
     }
     else {
@@ -334,7 +290,7 @@ CIdxTree::CIdxTree(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "ctor",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     if (i_bCreateMutex) {
         #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
@@ -368,7 +324,7 @@ CIdxTree::~CIdxTree()
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "dtor",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     if (m_pMtx != nullptr) {
         m_pMtx->lock();
@@ -472,7 +428,7 @@ void CIdxTree::clear()
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "clear",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     clear(m_pRoot);
 }
@@ -502,7 +458,7 @@ void CIdxTree::lock()
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "lock",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     if (m_pMtx != nullptr) {
         m_pMtx->lock();
@@ -524,7 +480,7 @@ void CIdxTree::unlock()
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "unlock",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     if (m_pMtx != nullptr) {
         m_pMtx->unlock();
@@ -565,7 +521,7 @@ QString CIdxTree::buildPathStr(const QString& i_str1, const QString& i_str2) con
     @param i_str3 [in] String 3.
 */
 QString CIdxTree::buildPathStr(
-    const QString& i_str1, const QString& i_str2, const QString& i_str3 ) const
+    const QString& i_str1, const QString& i_str2, const QString& i_str3) const
 //------------------------------------------------------------------------------
 {
     return ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2, i_str3);
@@ -586,7 +542,7 @@ QString CIdxTree::buildPathStr(
 */
 QString CIdxTree::buildPathStr(
     const QString& i_str1, const QString& i_str2,
-    const QString& i_str3, const QString& i_str4 ) const
+    const QString& i_str3, const QString& i_str4) const
 //------------------------------------------------------------------------------
 {
     return ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2, i_str3, i_str4);
@@ -609,7 +565,7 @@ QString CIdxTree::buildPathStr(
 QString CIdxTree::buildPathStr(
     const QString& i_str1, const QString& i_str2,
     const QString& i_str3, const QString& i_str4,
-    const QString& i_str5 ) const
+    const QString& i_str5) const
 //------------------------------------------------------------------------------
 {
     return ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2, i_str3, i_str4, i_str5);
@@ -627,7 +583,7 @@ QString CIdxTree::buildPathStr(
     @param i_str1 [in] String 1.
 */
 QString CIdxTree::buildKeyInTreeStr(
-    const QString& i_strEntryTypeSymbol, const QString& i_str1 ) const
+    const QString& i_strEntryTypeSymbol, const QString& i_str1) const
 //------------------------------------------------------------------------------
 {
     return i_strEntryTypeSymbol + ":" + i_str1;
@@ -647,7 +603,7 @@ QString CIdxTree::buildKeyInTreeStr(
 */
 QString CIdxTree::buildKeyInTreeStr(
     const QString& i_strEntryTypeSymbol,
-    const QString& i_str1, const QString& i_str2 ) const
+    const QString& i_str1, const QString& i_str2) const
 //------------------------------------------------------------------------------
 {
     return i_strEntryTypeSymbol + ":" + ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2);
@@ -668,7 +624,7 @@ QString CIdxTree::buildKeyInTreeStr(
 */
 QString CIdxTree::buildKeyInTreeStr(
     const QString& i_strEntryTypeSymbol,
-    const QString& i_str1, const QString& i_str2, const QString& i_str3 ) const
+    const QString& i_str1, const QString& i_str2, const QString& i_str3) const
 //------------------------------------------------------------------------------
 {
     return i_strEntryTypeSymbol + ":" + ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2, i_str3);
@@ -691,7 +647,7 @@ QString CIdxTree::buildKeyInTreeStr(
 QString CIdxTree::buildKeyInTreeStr(
     const QString& i_strEntryTypeSymbol,
     const QString& i_str1, const QString& i_str2,
-    const QString& i_str3, const QString& i_str4 ) const
+    const QString& i_str3, const QString& i_str4) const
 //------------------------------------------------------------------------------
 {
     return i_strEntryTypeSymbol + ":" + ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2, i_str3, i_str4);
@@ -716,7 +672,7 @@ QString CIdxTree::buildKeyInTreeStr(
     const QString& i_strEntryTypeSymbol,
     const QString& i_str1, const QString& i_str2,
     const QString& i_str3, const QString& i_str4,
-    const QString& i_str5 ) const
+    const QString& i_str5) const
 //------------------------------------------------------------------------------
 {
     return i_strEntryTypeSymbol + ":" + ZS::System::buildPathStr(m_strNodeSeparator, i_str1, i_str2, i_str3, i_str4, i_str5);
@@ -743,7 +699,7 @@ QString CIdxTree::buildKeyInTreeStr(
     @return Empty string or valid node type if the path contained the node type.
 */
 QString CIdxTree::splitPathStr(
-    const QString& i_strPath, QString* o_pstrBranchPath, QString* o_pstrName ) const
+    const QString& i_strPath, QString* o_pstrBranchPath, QString* o_pstrName) const
 //------------------------------------------------------------------------------
 {
     QStringList strlst;
@@ -792,7 +748,7 @@ public: // overridables (createBranch and createLeave must be overridden to crea
 
     @return Newly created branch node.
 */
-CIdxTreeEntry* CIdxTree::createBranch( const QString& i_strName ) const
+CIdxTreeEntry* CIdxTree::createBranch (const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -808,7 +764,7 @@ CIdxTreeEntry* CIdxTree::createBranch( const QString& i_strName ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "createBranch",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pBranch = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Branch, i_strName);
@@ -828,7 +784,7 @@ CIdxTreeEntry* CIdxTree::createBranch( const QString& i_strName ) const
 
     @return Newly created leave node.
 */
-CIdxTreeEntry* CIdxTree::createLeave( const QString& i_strName ) const
+CIdxTreeEntry* CIdxTree::createLeave (const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -844,7 +800,7 @@ CIdxTreeEntry* CIdxTree::createLeave( const QString& i_strName ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "createLeave",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pLeave = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Leave, i_strName);
@@ -881,7 +837,7 @@ int CIdxTree::treeEntriesVectorSize() const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "treeEntriesVectorSize",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     CMutexLocker mtxLocker(m_pMtx);
     return m_arpTreeEntries.size();
@@ -898,7 +854,7 @@ int CIdxTree::treeEntriesVectorSize() const
 
     @return Pointer to node entry (may be nullptr).
 */
-CIdxTreeEntry* CIdxTree::getEntry( int i_idxObj ) const
+CIdxTreeEntry* CIdxTree::getEntry(int i_idxInTree) const
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -906,7 +862,7 @@ CIdxTreeEntry* CIdxTree::getEntry( int i_idxObj ) const
         m_pMtx == nullptr ? EMethodTraceDetailLevel::None : m_pMtx->getMethodTraceDetailLevel();
     QString strMthInArgs;
     if (eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strMthInArgs = "Idx: " + QString::number(i_idxObj);
+        strMthInArgs = "Idx: " + QString::number(i_idxInTree);
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -917,13 +873,13 @@ CIdxTreeEntry* CIdxTree::getEntry( int i_idxObj ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "getEntry",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CIdxTreeEntry* pTreeEntry = nullptr;
     CMutexLocker mtxLocker(m_pMtx);
-    if (i_idxObj >= 0 && i_idxObj < m_arpTreeEntries.size()) {
+    if (i_idxInTree >= 0 && i_idxInTree < m_arpTreeEntries.size()) {
         // The entry may be nullptr.
-        pTreeEntry = m_arpTreeEntries[i_idxObj];
+        pTreeEntry = m_arpTreeEntries[i_idxInTree];
     }
     return pTreeEntry;
 }
@@ -940,7 +896,7 @@ public: // instance methods
 
     @return Pointer to branch entry (nullptr if not found).
 */
-CIdxTreeEntry* CIdxTree::findBranch( const QString& i_strPath ) const
+CIdxTreeEntry* CIdxTree::findBranch(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -959,13 +915,12 @@ CIdxTreeEntry* CIdxTree::findBranch( const QString& i_strPath ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "findBranch",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    QString strEntryType =
-        CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    QString strEntryType = CIdxTreeEntry::entryType2Str(
+        CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strPath;
     QString strKeyInTree;
-
     if (i_strPath.startsWith(strEntryType + ":")) {
         strKeyInTree = i_strPath;
         strPath = strKeyInTree.mid(strEntryType.length() + 1);
@@ -1022,7 +977,7 @@ CIdxTreeEntry* CIdxTree::findBranch( const QString& i_strPath ) const
 
     @return Pointer to branch entry (nullptr if not found).
 */
-CIdxTreeEntry* CIdxTree::findBranch( const QString& i_strParentPath, const QString& i_strBranchName ) const
+CIdxTreeEntry* CIdxTree::findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -1041,76 +996,62 @@ CIdxTreeEntry* CIdxTree::findBranch( const QString& i_strParentPath, const QStri
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "findBranch",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    QString strEntryType =
-        CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    QString strEntryType = CIdxTreeEntry::entryType2Str(
+        CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strPath;
     QString strKeyInTree;
-
-    if( i_strParentPath.isEmpty() )
-    {
+    if (i_strParentPath.isEmpty()) {
         strPath = i_strBranchName;
         strKeyInTree = strEntryType + ":" + strPath;
     }
-    else if( i_strParentPath.startsWith(strEntryType + ":") )
-    {
+    else if (i_strParentPath.startsWith(strEntryType + ":")) {
         strKeyInTree = i_strParentPath + m_strNodeSeparator + i_strBranchName;
         strPath = strKeyInTree.mid(strEntryType.length() + 1);
     }
-    else
-    {
+    else {
         strPath = i_strParentPath + m_strNodeSeparator + i_strBranchName;
         strKeyInTree = strEntryType + ":" + strPath;
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = nullptr;
-
-    if( m_mappShortcutTreeEntries.contains(strPath) )
-    {
+    if (m_mappShortcutTreeEntries.contains(strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
     }
-    else
-    {
+    else {
         pTreeEntry = m_mappTreeEntries.value(strKeyInTree, nullptr);
     }
 
     // Still not found? Maybe shortcuts have been added to starting
     // sections of the given path.
-    if( pTreeEntry == nullptr && !m_mappShortcutTreeEntries.isEmpty() )
-    {
+    if (pTreeEntry == nullptr && !m_mappShortcutTreeEntries.isEmpty()) {
         QStringList strlstPathSections = strPath.split(m_strNodeSeparator);
         QString strPathTmp;
         QString strPathRemaining;
-        for( const QString& strSection : strlstPathSections )
-        {
-            if( strPathTmp.isEmpty() ) {
+        for (const QString& strSection : strlstPathSections) {
+            if (strPathTmp.isEmpty()) {
                 strPathTmp = strSection;
             } else {
                 strPathTmp += m_strNodeSeparator + strSection;
             }
-            if( pTreeEntry == nullptr ) {
+            if (pTreeEntry == nullptr) {
                 pTreeEntry = m_mappShortcutTreeEntries.value(strPathTmp, nullptr);
             } else {
                 strPathRemaining += m_strNodeSeparator + strSection;
             }
         }
-        if( pTreeEntry != nullptr )
-        {
+        if (pTreeEntry != nullptr) {
             strKeyInTree = strEntryType + ":" + pTreeEntry->path() + strPathRemaining;
             pTreeEntry = m_mappTreeEntries.value(strKeyInTree, nullptr);
         }
     }
-
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree());
     }
-
     return pTreeEntry;
-
-} // findBranch
+}
 
 //------------------------------------------------------------------------------
 /*! Returns the leave entry with the given path.
@@ -1120,7 +1061,7 @@ CIdxTreeEntry* CIdxTree::findBranch( const QString& i_strParentPath, const QStri
 
     @return Pointer to leave entry (nullptr if not found).
 */
-CIdxTreeEntry* CIdxTree::findLeave( const QString& i_strPath ) const
+CIdxTreeEntry* CIdxTree::findLeave(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -1139,71 +1080,59 @@ CIdxTreeEntry* CIdxTree::findLeave( const QString& i_strPath ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "findLeave",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    QString strEntryType =
-        CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
+    QString strEntryType = CIdxTreeEntry::entryType2Str(
+        CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
     QString strPath;
     QString strKeyInTree;
 
-    if( i_strPath.startsWith(strEntryType + ":") )
-    {
+    if (i_strPath.startsWith(strEntryType + ":")) {
         strKeyInTree = i_strPath;
         strPath = strKeyInTree.mid(strEntryType.length() + 1);
     }
-    else
-    {
+    else {
         strKeyInTree = strEntryType + ":" + i_strPath;
         strPath = i_strPath;
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = nullptr;
-
-    if( m_mappShortcutTreeEntries.contains(i_strPath) )
-    {
+    if (m_mappShortcutTreeEntries.contains(i_strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(i_strPath, nullptr);
     }
-    else
-    {
+    else {
         pTreeEntry = m_mappTreeEntries.value(strKeyInTree, nullptr);
     }
 
     // Still not found? Maybe shortcuts have been added to starting
     // sections of the given path.
-    if( pTreeEntry == nullptr && !m_mappShortcutTreeEntries.isEmpty() )
-    {
+    if (pTreeEntry == nullptr && !m_mappShortcutTreeEntries.isEmpty()) {
         QStringList strlstPathSections = strPath.split(m_strNodeSeparator);
         QString strPathTmp;
         QString strPathRemaining;
-        for( const QString& strSection : strlstPathSections )
-        {
-            if( strPathTmp.isEmpty() ) {
+        for (const QString& strSection : strlstPathSections) {
+            if (strPathTmp.isEmpty()) {
                 strPathTmp = strSection;
             } else {
                 strPathTmp += m_strNodeSeparator + strSection;
             }
-            if( pTreeEntry == nullptr ) {
+            if (pTreeEntry == nullptr) {
                 pTreeEntry = m_mappShortcutTreeEntries.value(strPathTmp, nullptr);
             } else {
                 strPathRemaining += m_strNodeSeparator + strSection;
             }
         }
-        if( pTreeEntry != nullptr )
-        {
+        if (pTreeEntry != nullptr) {
             strKeyInTree = strEntryType + ":" + pTreeEntry->path() + strPathRemaining;
             pTreeEntry = m_mappTreeEntries.value(strKeyInTree, nullptr);
         }
     }
-
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree());
     }
-
     return pTreeEntry;
-
-} // findLeave
+}
 
 //------------------------------------------------------------------------------
 /*! Returns the leave entry with the given path and name.
@@ -1214,7 +1143,7 @@ CIdxTreeEntry* CIdxTree::findLeave( const QString& i_strPath ) const
 
     @return Pointer to branch entry (nullptr if not found).
 */
-CIdxTreeEntry* CIdxTree::findLeave( const QString& i_strParentPath, const QString& i_strLeaveName ) const
+CIdxTreeEntry* CIdxTree::findLeave(const QString& i_strParentPath, const QString& i_strLeaveName) const
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -1233,76 +1162,63 @@ CIdxTreeEntry* CIdxTree::findLeave( const QString& i_strParentPath, const QStrin
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "findLeave",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    QString strEntryType =
-        CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
+    QString strEntryType = CIdxTreeEntry::entryType2Str(
+        CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
     QString strPath;
     QString strKeyInTree;
 
-    if( i_strParentPath.isEmpty() )
-    {
+    if (i_strParentPath.isEmpty()) {
         strPath = i_strLeaveName;
         strKeyInTree = strEntryType + ":" + strPath;
     }
-    else if( i_strParentPath.startsWith(strEntryType + ":") )
-    {
+    else if (i_strParentPath.startsWith(strEntryType + ":")) {
         strKeyInTree = i_strParentPath + m_strNodeSeparator + i_strLeaveName;
         strPath = strKeyInTree.mid(strEntryType.length() + 1);
     }
-    else
-    {
+    else {
         strPath = i_strParentPath + m_strNodeSeparator + i_strLeaveName;
         strKeyInTree = strEntryType + ":" + strPath;
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = nullptr;
-
-    if( m_mappShortcutTreeEntries.contains(strPath) )
-    {
+    if (m_mappShortcutTreeEntries.contains(strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
     }
-    else
-    {
+    else {
         pTreeEntry = m_mappTreeEntries.value(strKeyInTree, nullptr);
     }
 
     // Still not found? Maybe shortcuts have been added to starting
     // sections of the given path.
-    if( pTreeEntry == nullptr && !m_mappShortcutTreeEntries.isEmpty() )
-    {
+    if (pTreeEntry == nullptr && !m_mappShortcutTreeEntries.isEmpty()) {
         QStringList strlstPathSections = strPath.split(m_strNodeSeparator);
         QString strPathTmp;
         QString strPathRemaining;
-        for( const QString& strSection : strlstPathSections )
-        {
-            if( strPathTmp.isEmpty() ) {
+        for (const QString& strSection : strlstPathSections) {
+            if (strPathTmp.isEmpty()) {
                 strPathTmp = strSection;
             } else {
                 strPathTmp += m_strNodeSeparator + strSection;
             }
-            if( pTreeEntry == nullptr ) {
+            if (pTreeEntry == nullptr) {
                 pTreeEntry = m_mappShortcutTreeEntries.value(strPathTmp, nullptr);
             } else {
                 strPathRemaining += m_strNodeSeparator + strSection;
             }
         }
-        if( pTreeEntry != nullptr )
-        {
+        if (pTreeEntry != nullptr) {
             strKeyInTree = strEntryType + ":" + pTreeEntry->path() + strPathRemaining;
             pTreeEntry = m_mappTreeEntries.value(strKeyInTree, nullptr);
         }
     }
-
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree());
     }
-
     return pTreeEntry;
-
-} // findLeave
+}
 
 //------------------------------------------------------------------------------
 /*! Returns the entry with the given key.
@@ -1312,7 +1228,7 @@ CIdxTreeEntry* CIdxTree::findLeave( const QString& i_strParentPath, const QStrin
 
     @return Pointer to tree entry (nullptr if not found).
 */
-CIdxTreeEntry* CIdxTree::findEntry( const QString& i_strKeyInTree ) const
+CIdxTreeEntry* CIdxTree::findEntry(const QString& i_strKeyInTree) const
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -1333,39 +1249,29 @@ CIdxTreeEntry* CIdxTree::findEntry( const QString& i_strKeyInTree ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "findEntry",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = m_mappTreeEntries.value(i_strKeyInTree, nullptr);
-
-    if( pTreeEntry == nullptr )
-    {
-        if( m_pRoot != nullptr && m_pRoot->keyInTree() == i_strKeyInTree )
-        {
+    if (pTreeEntry == nullptr) {
+        if (m_pRoot != nullptr && m_pRoot->keyInTree() == i_strKeyInTree) {
             pTreeEntry = m_pRoot;
         }
     }
-    if( pTreeEntry == nullptr )
-    {
-        QString strEntryType =
-            CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
+    if (pTreeEntry == nullptr) {
+        QString strEntryType = CIdxTreeEntry::entryType2Str(
+            CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
         QString strPath = i_strKeyInTree;
-
-        if( i_strKeyInTree.startsWith(strEntryType + ":") )
-        {
+        if (i_strKeyInTree.startsWith(strEntryType + ":")) {
             strPath = i_strKeyInTree.mid(strEntryType.length() + 1);
         }
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
     }
-    if( pTreeEntry == nullptr )
-    {
-        QString strEntryType =
-            CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    if (pTreeEntry == nullptr) {
+        QString strEntryType = CIdxTreeEntry::entryType2Str(
+            CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
         QString strPath = i_strKeyInTree;
-
-        if( i_strKeyInTree.startsWith(strEntryType + ":") )
-        {
+        if (i_strKeyInTree.startsWith(strEntryType + ":")) {
             strPath = i_strKeyInTree.mid(strEntryType.length() + 1);
         }
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
@@ -1395,7 +1301,7 @@ public: // instance methods
 
     @see CIdxTreeEntry::add
 */
-SErrResultInfo CIdxTree::canAdd( CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath ) const
+SErrResultInfo CIdxTree::canAdd(CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1412,44 +1318,31 @@ SErrResultInfo CIdxTree::canAdd( CIdxTreeEntry* i_pTreeEntry, const QString& i_s
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canAdd",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "add";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTargetBranch = m_pRoot;
-
-    if( !i_strTargetPath.isEmpty() )
-    {
+    if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
-
-        if( pTargetBranch == nullptr )
-        {
+        if (pTargetBranch == nullptr) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjNotInList);
             errResultInfo.setAddErrInfoDscr(i_strTargetPath);
         }
-    } // if( !i_strTargetPath.isEmpty() )
-
-    if( !errResultInfo.isErrorResult() )
-    {
+    }
+    if (!errResultInfo.isErrorResult()) {
         errResultInfo = canAdd(i_pTreeEntry, pTargetBranch);
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canAdd
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given tree entry can be added as a child to the given target branch.
@@ -1469,7 +1362,7 @@ SErrResultInfo CIdxTree::canAdd( CIdxTreeEntry* i_pTreeEntry, const QString& i_s
 
     @see CIdxTreeEntry::add
 */
-SErrResultInfo CIdxTree::canAdd( CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch ) const
+SErrResultInfo CIdxTree::canAdd(CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1486,16 +1379,12 @@ SErrResultInfo CIdxTree::canAdd( CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_p
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canAdd",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "add";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CMutexLocker mtxLocker(m_pMtx);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -1503,62 +1392,44 @@ SErrResultInfo CIdxTree::canAdd( CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_p
     }
 
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
-
     int idxInTargetBranch = pTargetBranch->indexOf(i_pTreeEntry);
-
-    if( idxInTargetBranch >= 0 )
-    {
+    if (idxInTargetBranch >= 0) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjAlreadyInList);
         errResultInfo.setAddErrInfoDscr(i_pTreeEntry->keyInParentBranch());
     }
-    else // if( idxInTargetBranch < 0 )
-    {
+    else {
         QString strEntryType = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
+        QString strKeyInTree = strEntryType + ":";
         QString strTargetPath;
-        QString strKeyInTree;
 
-        strKeyInTree = strEntryType + ":";
-
-        if( pTargetBranch != m_pRoot )
-        {
+        if (pTargetBranch != m_pRoot) {
             strTargetPath = pTargetBranch->path();
         }
-        if( !strTargetPath.isEmpty() )
-        {
+        if (!strTargetPath.isEmpty()) {
             strKeyInTree += strTargetPath;
-
-            if( !strKeyInTree.endsWith(m_strNodeSeparator) )
-            {
+            if (!strKeyInTree.endsWith(m_strNodeSeparator)) {
                 strKeyInTree += m_strNodeSeparator;
             }
         }
         strKeyInTree += i_pTreeEntry->name();
-
-        if( m_mappTreeEntries.contains(strKeyInTree) )
-        {
+        if (m_mappTreeEntries.contains(strKeyInTree)) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(strKeyInTree);
         }
-    } // if( idxInTargetBranch < 0 )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canAdd
+}
 
 /*==============================================================================
 public: // instance methods
@@ -1588,7 +1459,7 @@ public: // instance methods
 
     @see CIdxTreeEntry::add
 */
-int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath )
+int CIdxTree::add(CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1605,18 +1476,13 @@ int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "add",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTargetBranch = m_pRoot;
-
-    if( !i_strTargetPath.isEmpty() )
-    {
+    if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
-
-        if( pTargetBranch == nullptr )
-        {
+        if (pTargetBranch == nullptr) {
             #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
             QStringList strlstBranches = i_strTargetPath.split(m_strNodeSeparator, Qt::SkipEmptyParts);
             #else
@@ -1625,34 +1491,24 @@ int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath )
 
             // Please note that the name of the root entry is not included in the TargetPath of the tree entries.
             CIdxTreeEntry* pTargetBranchPrev = m_pRoot;
-
             QString strTargetPathPrev;
-
-            for( QString strBranchName : strlstBranches )
-            {
+            for (QString strBranchName : strlstBranches) {
                 pTargetBranch = findBranch(strTargetPathPrev, strBranchName);
-
-                if( pTargetBranch == nullptr )
-                {
+                if (pTargetBranch == nullptr) {
                     pTargetBranch = createBranch(strBranchName);
                     add(pTargetBranch, pTargetBranchPrev);
                 }
                 pTargetBranchPrev = pTargetBranch;
                 strTargetPathPrev = pTargetBranchPrev == m_pRoot ? "" : pTargetBranchPrev->path();
             }
-        } // if( pTargetBranch == nullptr )
-    } // if( !i_strTargetPath.isEmpty() )
-
+        }
+    }
     int idxInTree = add(i_pTreeEntry, pTargetBranch);
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // add
+}
 
 //------------------------------------------------------------------------------
 /*! Adds the given tree entry as a child of the given target branch to the index tree.
@@ -1678,7 +1534,7 @@ int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath )
 
     @see CIdxTreeEntry::add
 */
-int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch )
+int CIdxTree::add(CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1695,58 +1551,37 @@ int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "add",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
-
     int idxInTree = -1;
-
     int idxInTargetBranch = pTargetBranch->addChild(i_pTreeEntry);
-
-    if( idxInTargetBranch >= 0 )
-    {
+    if (idxInTargetBranch >= 0) {
         QString strEntryType = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
+        QString strKeyInTree = strEntryType + ":";
         QString strTargetPath;
-        QString strKeyInTree;
-
-        strKeyInTree = strEntryType + ":";
-
-        if( pTargetBranch != m_pRoot )
-        {
+        if (pTargetBranch != m_pRoot) {
             strTargetPath = pTargetBranch->path();
         }
-        if( !strTargetPath.isEmpty() )
-        {
+        if (!strTargetPath.isEmpty()) {
             strKeyInTree += strTargetPath;
-
-            if( !strKeyInTree.endsWith(m_strNodeSeparator) )
-            {
+            if (!strKeyInTree.endsWith(m_strNodeSeparator)) {
                 strKeyInTree += m_strNodeSeparator;
             }
         }
         strKeyInTree += i_pTreeEntry->name();
-
-        if( m_mappTreeEntries.contains(strKeyInTree) )
-        {
+        if (m_mappTreeEntries.contains(strKeyInTree)) {
             throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTree);
         }
-
         m_mappTreeEntries.insert(strKeyInTree, i_pTreeEntry);
-
-        if( m_mapFreeIdxs.size() > 0 )
-        {
+        if (m_mapFreeIdxs.size() > 0) {
             #if QT_VERSION >= QT_VERSION_CHECK(5, 2, 0)
             idxInTree = m_mapFreeIdxs.firstKey();
             #else
@@ -1755,28 +1590,20 @@ int CIdxTree::add( CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch )
             m_mapFreeIdxs.remove(idxInTree);
             m_arpTreeEntries[idxInTree] = i_pTreeEntry;
         }
-        else
-        {
+        else {
             idxInTree = m_arpTreeEntries.size();
             m_arpTreeEntries.append(i_pTreeEntry);
         }
-
         i_pTreeEntry->setTree(this);
         i_pTreeEntry->setKeyInTree(strKeyInTree);
         i_pTreeEntry->setIndexInTree(idxInTree);
-
         emit_treeEntryAdded(strKeyInTree);
-
-    } // if( idxInTargetBranch >= 0 )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // add
+}
 
 /*==============================================================================
 public: // instance methods
@@ -1815,7 +1642,7 @@ SErrResultInfo CIdxTree::canInsert(
     CIdxTreeEntry* i_pTreeEntry,
     const QString& i_strTargetPath,
     int i_idxInTargetBranch,
-    int i_idxInTree ) const
+    int i_idxInTree) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1834,16 +1661,12 @@ SErrResultInfo CIdxTree::canInsert(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canInsert",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "insert";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CMutexLocker mtxLocker(m_pMtx);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -1851,35 +1674,25 @@ SErrResultInfo CIdxTree::canInsert(
     }
 
     CIdxTreeEntry* pTargetBranch = m_pRoot;
-
-    if( !i_strTargetPath.isEmpty() )
-    {
+    if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
-
-        if( pTargetBranch == nullptr )
-        {
+        if (pTargetBranch == nullptr) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjNotInList);
             errResultInfo.setAddErrInfoDscr(i_strTargetPath);
         }
-    } // if( !i_strTargetPath.isEmpty() )
-
-    if( !errResultInfo.isErrorResult() )
-    {
+    }
+    if (!errResultInfo.isErrorResult()) {
         errResultInfo = canInsert(i_pTreeEntry, pTargetBranch, i_idxInTargetBranch, i_idxInTree);
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canInsert
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given entry can be inserted as a child to the given
@@ -1914,7 +1727,7 @@ SErrResultInfo CIdxTree::canInsert(
     CIdxTreeEntry* i_pTreeEntry,
     CIdxTreeEntry* i_pTargetBranch,
     int i_idxInTargetBranch,
-    int i_idxInTree ) const
+    int i_idxInTree) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -1933,14 +1746,11 @@ SErrResultInfo CIdxTree::canInsert(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canInsert",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "insert";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -1948,88 +1758,64 @@ SErrResultInfo CIdxTree::canInsert(
     }
 
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
-    if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-    {
-        QString strAddErrInfo;
-        strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-        strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+    if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+        QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+            "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultIdxOutOfRange);
         errResultInfo.setAddErrInfoDscr(strAddErrInfo);
     }
-    else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-    {
+    else {
         int idxInTargetBranch = pTargetBranch->indexOf(i_pTreeEntry);
-
-        if( idxInTargetBranch >= 0 )
-        {
+        if (idxInTargetBranch >= 0) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(i_pTreeEntry->keyInParentBranch());
         }
-        else // if( idxInTargetBranch < 0 )
-        {
+        else {
             QString strEntryType = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
+            QString strKeyInTree = strEntryType + ":";
             QString strTargetPath;
-            QString strKeyInTree;
-
-            strKeyInTree = strEntryType + ":";
-
-            if( pTargetBranch != m_pRoot )
-            {
+            if (pTargetBranch != m_pRoot) {
                 strTargetPath = pTargetBranch->path();
             }
-            if( !strTargetPath.isEmpty() )
-            {
+            if (!strTargetPath.isEmpty()) {
                 strKeyInTree += strTargetPath;
-
-                if( !strKeyInTree.endsWith(m_strNodeSeparator) )
-                {
+                if (!strKeyInTree.endsWith(m_strNodeSeparator)) {
                     strKeyInTree += m_strNodeSeparator;
                 }
             }
             strKeyInTree += i_pTreeEntry->name();
 
-            if( m_mappTreeEntries.contains(strKeyInTree) )
+            if (m_mappTreeEntries.contains(strKeyInTree))
             {
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultObjAlreadyInList);
                 errResultInfo.setAddErrInfoDscr(strKeyInTree);
             }
-        } // if( idxInTargetBranch < 0 )
-    } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-
-    if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-    {
-        if( getEntry(i_idxInTree) != nullptr )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
+        }
+    }
+    if (!errResultInfo.isErrorResult() && i_idxInTree >= 0) {
+        if (getEntry(i_idxInTree) != nullptr) {
+            QString strAddErrInfo = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultIdxOutOfRange);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
-    } // if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canInsert
+}
 
 /*==============================================================================
 public: // instance methods
@@ -2070,7 +1856,7 @@ int CIdxTree::insert(
     CIdxTreeEntry* i_pTreeEntry,
     const QString& i_strTargetPath,
     int i_idxInTargetBranch,
-    int i_idxInTree )
+    int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2089,18 +1875,13 @@ int CIdxTree::insert(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "insert",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTargetBranch = m_pRoot;
-
-    if( !i_strTargetPath.isEmpty() )
-    {
+    if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
-
-        if( pTargetBranch == nullptr )
-        {
+        if (pTargetBranch == nullptr) {
             #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
             QStringList strlstBranches = i_strTargetPath.split(m_strNodeSeparator, Qt::SkipEmptyParts);
             #else
@@ -2109,33 +1890,24 @@ int CIdxTree::insert(
 
             // Please note that the name of the root entry is not included in the TargetPath of the tree entries.
             CIdxTreeEntry* pTargetBranchPrev = m_pRoot;
-            QString              strTargetPathPrev;
-
-            for( QString strBranchName : strlstBranches )
-            {
+            QString strTargetPathPrev;
+            for (QString strBranchName : strlstBranches) {
                 pTargetBranch = findBranch(strTargetPathPrev, strBranchName);
-
-                if( pTargetBranch == nullptr )
-                {
+                if (pTargetBranch == nullptr) {
                     pTargetBranch = createBranch(strBranchName);
                     add(pTargetBranch, pTargetBranchPrev);
                 }
                 pTargetBranchPrev = pTargetBranch;
                 strTargetPathPrev = pTargetBranchPrev == m_pRoot ? "" : pTargetBranchPrev->path();
             }
-        } // if( pTargetBranch == nullptr )
-    } // if( !i_strTargetPath.isEmpty() )
-
+        }
+    }
     int idxInTree = insert(i_pTreeEntry, pTargetBranch, i_idxInTargetBranch, i_idxInTree);
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // insert
+}
 
 //------------------------------------------------------------------------------
 /*! Inserts the given entry to the index tree by inserting the entry as a
@@ -2173,7 +1945,7 @@ int CIdxTree::insert(
     CIdxTreeEntry* i_pTreeEntry,
     CIdxTreeEntry* i_pTargetBranch,
     int i_idxInTargetBranch,
-    int i_idxInTree )
+    int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2192,105 +1964,71 @@ int CIdxTree::insert(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "insert",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
 
     int idxInTree = -1;
-
     int idxInTargetBranch = -1;
-
-    if( i_idxInTargetBranch >= 0 )
-    {
+    if (i_idxInTargetBranch >= 0) {
         idxInTargetBranch = pTargetBranch->insertChild(i_idxInTargetBranch, i_pTreeEntry);
     }
-    else
-    {
+    else {
         idxInTargetBranch = pTargetBranch->addChild(i_pTreeEntry);
     }
 
-    if( idxInTargetBranch >= 0 )
-    {
+    if (idxInTargetBranch >= 0) {
         QString strEntryType = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
+        QString strKeyInTree = strEntryType + ":";
         QString strTargetPath;
-        QString strKeyInTree;
 
-        strKeyInTree = strEntryType + ":";
-
-        if( pTargetBranch != m_pRoot )
-        {
+        if (pTargetBranch != m_pRoot) {
             strTargetPath = pTargetBranch->path();
         }
-        if( !strTargetPath.isEmpty() )
-        {
+        if (!strTargetPath.isEmpty()) {
             strKeyInTree += strTargetPath;
-
-            if( !strKeyInTree.endsWith(m_strNodeSeparator) )
-            {
+            if (!strKeyInTree.endsWith(m_strNodeSeparator)) {
                 strKeyInTree += m_strNodeSeparator;
             }
         }
         strKeyInTree += i_pTreeEntry->name();
-
-        if( m_mappTreeEntries.contains(strKeyInTree) )
-        {
+        if (m_mappTreeEntries.contains(strKeyInTree)) {
             throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTree);
         }
-
-        if( i_idxInTree >= 0 )
-        {
+        if (i_idxInTree >= 0) {
             idxInTree = i_idxInTree;
-
-            if( idxInTree < m_arpTreeEntries.size() )
-            {
-                if( m_arpTreeEntries[idxInTree] != nullptr )
-                {
+            if (idxInTree < m_arpTreeEntries.size()) {
+                if (m_arpTreeEntries[idxInTree] != nullptr) {
                     QString strAddErrInfo = "IdxInTree (=" + QString::number(idxInTree) + ") is already used";
                     SErrResultInfo errResultInfo = ErrResultInfoCritical("insert", EResultIdxOutOfRange, strAddErrInfo);
                     throw CException(__FILE__, __LINE__, errResultInfo);
                 }
-                if( m_mapFreeIdxs.contains(idxInTree) )
-                {
+                if (m_mapFreeIdxs.contains(idxInTree)) {
                     m_mapFreeIdxs.remove(idxInTree);
                 }
             }
-            else // if( i_idxInTree >= m_arpTreeEntries.size() )
-            {
+            else {
                 int iSizePrev = m_arpTreeEntries.size();
                 int iSizeNew  = i_idxInTree + 1;
-
                 m_arpTreeEntries.resize(iSizeNew);
                 memset(&m_arpTreeEntries.data()[iSizePrev], 0x00, (iSizeNew-iSizePrev) * sizeof(CIdxTreeEntry*));
-
-                for( int idxTmp = iSizePrev; idxTmp < idxInTree; ++idxTmp )
-                {
+                for (int idxTmp = iSizePrev; idxTmp < idxInTree; ++idxTmp) {
                     m_mapFreeIdxs.insert(idxTmp, idxTmp);
                 }
             }
-
             m_mappTreeEntries.insert(strKeyInTree, i_pTreeEntry);
             m_arpTreeEntries[idxInTree] = i_pTreeEntry;
-
-        } // if( i_idxInTree >= 0 )
-
-        else // if( i_idxInTree < 0 )
-        {
+        }
+        else {
             m_mappTreeEntries.insert(strKeyInTree, i_pTreeEntry);
-
-            if( m_mapFreeIdxs.size() > 0 )
-            {
+            if (m_mapFreeIdxs.size() > 0) {
                 #if QT_VERSION >= QT_VERSION_CHECK(5, 2, 0)
                 idxInTree = m_mapFreeIdxs.firstKey();
                 #else
@@ -2299,29 +2037,21 @@ int CIdxTree::insert(
                 m_mapFreeIdxs.remove(idxInTree);
                 m_arpTreeEntries[idxInTree] = i_pTreeEntry;
             }
-            else
-            {
+            else {
                 idxInTree = m_arpTreeEntries.size();
                 m_arpTreeEntries.append(i_pTreeEntry);
             }
         }
-
         i_pTreeEntry->setTree(this);
         i_pTreeEntry->setKeyInTree(strKeyInTree);
         i_pTreeEntry->setIndexInTree(idxInTree);
-
         emit_treeEntryAdded(strKeyInTree);
-
-    } // if( idxInTargetBranch >= 0 )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // insert
+}
 
 /*==============================================================================
 public: // instance methods
@@ -2340,7 +2070,7 @@ public: // instance methods
             - EResultInvalidMethodCall (Severity: Error) .. The root entry cannot be removed.
             - EResultObjNotInList (Severtiy: Error) .. The entry does not belong to the tree.
 */
-SErrResultInfo CIdxTree::canRemove( CIdxTreeEntry* i_pTreeEntry ) const
+SErrResultInfo CIdxTree::canRemove(CIdxTreeEntry* i_pTreeEntry) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2356,45 +2086,34 @@ SErrResultInfo CIdxTree::canRemove( CIdxTreeEntry* i_pTreeEntry ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canRemove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
     QString strMth = "remove";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strKeyInTree = i_pTreeEntry->keyInTree();
-
-    if( i_pTreeEntry == m_pRoot )
-    {
+    if (i_pTreeEntry == m_pRoot) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultInvalidMethodCall);
         errResultInfo.setAddErrInfoDscr("Root entry cannot be removed");
     }
-    else if( !m_mappTreeEntries.contains(strKeyInTree) )
-    {
+    else if (!m_mappTreeEntries.contains(strKeyInTree)) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(strKeyInTree);
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canRemove
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given entry can be removed from the tree.
@@ -2409,7 +2128,7 @@ SErrResultInfo CIdxTree::canRemove( CIdxTreeEntry* i_pTreeEntry ) const
             - EResultInvalidMethodCall (Severity: Error) .. The root entry cannot be removed.
             - EResultObjNotInList (Severtiy: Error) .. The entry does not belong to the tree.
 */
-SErrResultInfo CIdxTree::canRemove( const QString& i_strKeyInTree ) const
+SErrResultInfo CIdxTree::canRemove(const QString& i_strKeyInTree) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2425,39 +2144,28 @@ SErrResultInfo CIdxTree::canRemove( const QString& i_strKeyInTree ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canRemove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "remove";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(i_strKeyInTree);
     }
-
-    if( !errResultInfo.isErrorResult() )
-    {
+    if (!errResultInfo.isErrorResult()) {
         errResultInfo = canRemove(pTreeEntry);
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canRemove
+}
 
 /*==============================================================================
 public: // instance methods
@@ -2497,9 +2205,9 @@ public: // instance methods
           - EResultObjNotInList if the entry does not belong to the tree.
           - EResultInvalidMethodCall (Severity: Error) .. The root entry cannot be removed.
 
-    @see CIdxTreeEntry::remove( CIdxTreeEntry* i_pTreeEntry )
+    @see CIdxTreeEntry::remove (CIdxTreeEntry* i_pTreeEntry)
 */
-void CIdxTree::remove( CIdxTreeEntry* i_pTreeEntry )
+void CIdxTree::remove(CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2515,100 +2223,73 @@ void CIdxTree::remove( CIdxTreeEntry* i_pTreeEntry )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "remove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     emit_treeEntryAboutToBeRemoved(i_pTreeEntry->keyInTree(), i_pTreeEntry->indexInTree());
 
     QString strKeyInTree = i_pTreeEntry->keyInTree();
-    int     idxInTree    = i_pTreeEntry->indexInTree();
+    int idxInTree = i_pTreeEntry->indexInTree();
 
-    if( i_pTreeEntry->isRoot() || i_pTreeEntry->isBranch() )
-    {
+    if (i_pTreeEntry->isRoot() || i_pTreeEntry->isBranch()) {
         // dynamic_cast may not work if the remove method has been called by
         // the dtor of the branch entry. But if the dynamic_cast returns nullptr
         // we can be sure that all children of the branch have already been
         // destroyed and removed from the tree.
         CIdxTreeEntry* pBranch = i_pTreeEntry;
-
-        if( pBranch != nullptr && pBranch->count() > 0 )
-        {
-            for( int idxEntry = pBranch->count()-1; idxEntry >= 0; --idxEntry )
-            {
+        if (pBranch != nullptr && pBranch->count() > 0) {
+            for (int idxEntry = pBranch->count()-1; idxEntry >= 0; --idxEntry) {
                 CIdxTreeEntry* pTreeEntry = pBranch->at(idxEntry);
                 remove(pTreeEntry);
             }
         }
     }
-
-    if( i_pTreeEntry == m_pRoot )
-    {
+    if (i_pTreeEntry == m_pRoot) {
         m_pRoot = nullptr;
         i_pTreeEntry->setTree(nullptr);
     }
-    else
-    {
-        if( !m_mappTreeEntries.contains(strKeyInTree) )
-        {
+    else {
+        if (!m_mappTreeEntries.contains(strKeyInTree)) {
             throw CException(__FILE__, __LINE__, EResultObjNotInList, strKeyInTree);
         }
-
         m_mappTreeEntries.remove(strKeyInTree);
-
-        for( const QString& strShortcut : i_pTreeEntry->shortcuts() )
-        {
-            if( m_mappShortcutTreeEntries.contains(strShortcut) )
-            {
+        for (const QString& strShortcut : i_pTreeEntry->shortcuts()) {
+            if (m_mappShortcutTreeEntries.contains(strShortcut)) {
                 m_mappShortcutTreeEntries.remove(strShortcut);
             }
             i_pTreeEntry->removeShortcut(strShortcut);
         }
-
-        if( idxInTree < 0 || idxInTree >= m_arpTreeEntries.size() )
-        {
+        if (idxInTree < 0 || idxInTree >= m_arpTreeEntries.size()) {
             throw CException(__FILE__, __LINE__, EResultIdxOutOfRange, QString::number(idxInTree));
         }
-
         // Removed last element in vector ...
-        if( idxInTree == (m_arpTreeEntries.size()-1) )
-        {
+        if (idxInTree == (m_arpTreeEntries.size()-1)) {
             m_arpTreeEntries.remove(idxInTree);
-
             // Update map with free list indices if the next-to-last element became the last element.
-            while( m_mapFreeIdxs.contains(m_arpTreeEntries.size()-1) )
-            {
+            while (m_mapFreeIdxs.contains(m_arpTreeEntries.size()-1)) {
                 m_mapFreeIdxs.remove(m_arpTreeEntries.size()-1);
                 m_arpTreeEntries.remove(m_arpTreeEntries.size()-1);
             }
         }
         // Removed element somewhere before end of vector ...
-        else
-        {
+        else {
             // Don't resize the list. The enties must keep their Ids.
             // But update list with free indices.
             m_arpTreeEntries[idxInTree] = nullptr;
             m_mapFreeIdxs.insert(idxInTree, idxInTree);
         }
-
         i_pTreeEntry->setTree(nullptr);
         i_pTreeEntry->setKeyInTree("");
         i_pTreeEntry->setIndexInTree(-1);
-
         CIdxTreeEntry* pTargetBranch = i_pTreeEntry->parentBranch();
-
         pTargetBranch->removeChild(i_pTreeEntry);
-
-    } // if( i_pTreeEntry != m_pRoot )
-
+    }
     emit_treeEntryRemoved(i_pTreeEntry->keyInTree(), i_pTreeEntry->indexInTree());
-
-} // remove
+}
 
 //------------------------------------------------------------------------------
 /*! Removes the given entry from the tree.
@@ -2640,9 +2321,9 @@ void CIdxTree::remove( CIdxTreeEntry* i_pTreeEntry )
           - EResultObjNotInList if the entry does not belong to the tree.
           - EResultInvalidMethodCall (Severity: Error) .. The root entry cannot be removed.
 
-    @see CIdxTreeEntry::remove( CIdxTreeEntry* i_pTreeEntry )
+    @see CIdxTreeEntry::remove (CIdxTreeEntry* i_pTreeEntry)
 */
-void CIdxTree::remove( const QString& i_strKeyInTree )
+void CIdxTree::remove(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2658,20 +2339,15 @@ void CIdxTree::remove( const QString& i_strKeyInTree )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "remove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strKeyInTree);
     }
-
     return remove(pTreeEntry);
-
-} // remove
+}
 
 /*==============================================================================
 public: // instance methods
@@ -2704,7 +2380,7 @@ public: // instance methods
 SErrResultInfo CIdxTree::canMove(
     const QString& i_strSourcePath,
     const QString& i_strTargetPath,
-    int i_idxInTargetBranch ) const
+    int i_idxInTargetBranch) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2722,71 +2398,52 @@ SErrResultInfo CIdxTree::canMove(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canMove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "move";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(i_strSourcePath);
     }
-    else // if( pTreeEntry != nullptr )
-    {
+    else {
         CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-        if( pTargetBranch == nullptr )
-        {
+        if (pTargetBranch == nullptr) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjNotInList);
             errResultInfo.setAddErrInfoDscr(i_strTargetPath);
         }
-        else // if( pTargetBranch != nullptr )
-        {
-            if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-            {
-                QString strAddErrInfo;
-                strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-                strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+        else {
+            if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+                QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+                    "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultIdxOutOfRange);
                 errResultInfo.setAddErrInfoDscr(strAddErrInfo);
             }
-            else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-            {
+            else {
                 int idxInTargetBranch = pTargetBranch->indexOf(pTreeEntry->keyInParentBranch());
-
-                if( idxInTargetBranch >= 0 )
-                {
-                    QString strAddErrInfo;
-                    strAddErrInfo  = pTreeEntry->keyInParentBranch();
-                    strAddErrInfo += " already belongs to branch " + pTargetBranch->keyInTree();
+                if (idxInTargetBranch >= 0) {
+                    QString strAddErrInfo = pTreeEntry->keyInParentBranch() +
+                        " already belongs to branch " + pTargetBranch->keyInTree();
                     errResultInfo.setSeverity(EResultSeverityError);
                     errResultInfo.setResult(EResultObjAlreadyInList);
                     errResultInfo.setAddErrInfoDscr(strAddErrInfo);
                 }
-            } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-        } // if( pTargetBranch != nullptr )
-    } // if( pTreeEntry != nullptr )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+            }
+        }
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canMove
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given branch can be moved as a child to the given
@@ -2815,7 +2472,7 @@ SErrResultInfo CIdxTree::canMove(
 SErrResultInfo CIdxTree::canMove(
     CIdxTreeEntry* i_pTreeEntry,
     const QString& i_strTargetPath,
-    int i_idxInTargetBranch ) const
+    int i_idxInTargetBranch) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2833,16 +2490,12 @@ SErrResultInfo CIdxTree::canMove(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canMove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "move";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -2850,51 +2503,38 @@ SErrResultInfo CIdxTree::canMove(
     }
 
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(i_strTargetPath);
     }
-    else // if( pTargetBranch != nullptr )
-    {
-        if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-            strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+    else {
+        if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+            QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+                "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultIdxOutOfRange);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
-        else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-        {
+        else {
             int idxInTargetBranch = pTargetBranch->indexOf(i_pTreeEntry->keyInParentBranch());
-
-            if( idxInTargetBranch >= 0 )
-            {
-                QString strAddErrInfo;
-                strAddErrInfo  = i_pTreeEntry->keyInParentBranch();
-                strAddErrInfo += " already belongs to branch " + pTargetBranch->keyInTree();
+            if (idxInTargetBranch >= 0) {
+                QString strAddErrInfo = i_pTreeEntry->keyInParentBranch() +
+                    " already belongs to branch " + pTargetBranch->keyInTree();
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultObjAlreadyInList);
                 errResultInfo.setAddErrInfoDscr(strAddErrInfo);
             }
-        } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-    } // if( pTargetBranch != nullptr )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+        }
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canMove
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given entry can be moved as a child to the given
@@ -2922,7 +2562,7 @@ SErrResultInfo CIdxTree::canMove(
 SErrResultInfo CIdxTree::canMove(
     CIdxTreeEntry* i_pTreeEntry,
     CIdxTreeEntry* i_pTargetBranch,
-    int i_idxInTargetBranch ) const
+    int i_idxInTargetBranch) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -2940,14 +2580,11 @@ SErrResultInfo CIdxTree::canMove(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canMove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "move";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -2955,51 +2592,37 @@ SErrResultInfo CIdxTree::canMove(
     }
 
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = i_pTreeEntry;
-
-    if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-    {
-        QString strAddErrInfo;
-        strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-        strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+    if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+        QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+            "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultIdxOutOfRange);
         errResultInfo.setAddErrInfoDscr(strAddErrInfo);
     }
-    else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-    {
+    else {
         int idxInTargetBranch = pTargetBranch->indexOf(pTreeEntry->keyInParentBranch());
-
-        if( idxInTargetBranch >= 0 )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = pTreeEntry->keyInParentBranch();
-            strAddErrInfo += " already belongs to branch " + pTargetBranch->keyInTree();
+        if (idxInTargetBranch >= 0) {
+            QString strAddErrInfo = pTreeEntry->keyInParentBranch() +
+                " already belongs to branch " + pTargetBranch->keyInTree();
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
-    } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canMove
+}
 
 /*==============================================================================
 public: // instance methods
@@ -3009,17 +2632,22 @@ public: // instance methods
 /*! Moves the given source entry to the given target branch by inserting the entry as a
     child of the target branch at the given index.
 
-    If the entry is a branch with childs also a childs will be moved to the target branch.
+    If the entry is a branch with childs also all childs will be moved to the target branch.
 
     The following members of the given child entry will be modified:
 
     - The unique key of the entry and all its childs will be updated.
 
-    @param i_strSourcePath [in] Path of the tree entry to be moved.
-    @param i_strTargetPath [in] Path of the target branch the entry should be moved to.
-           The path may already start with the branch node type ("B:").
-    @param i_idxInTargetBranch [in] Index in the list of the target branch's
-           child entries where the child should be inserted.
+    @param i_strSourcePath [in]
+        Path of the tree entry to be moved.
+    @param i_strTargetPath [in]
+        Path of the target branch the entry should be moved to.
+        The path may already start with the branch node type ("B:").
+    @param i_idxInTargetBranch [in]
+        Index in the list of the target branch's child entries where the child should be inserted.
+        If -1 is passed, the tree entry will be appended at the end of the target branch.
+
+    @return Index of the entry in the new target branch.
 
     @note The index of the entry in the trees vector of entries will not be changed.
 
@@ -3031,10 +2659,10 @@ public: // instance methods
     @see CIdxTreeEntry::insert
     @see CIdxTreeEntry::add
 */
-void CIdxTree::move(
+int CIdxTree::move(
     const QString& i_strSourcePath,
     const QString& i_strTargetPath,
-    int i_idxInTargetBranch )
+    int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3052,7 +2680,7 @@ void CIdxTree::move(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "move",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
@@ -3076,11 +2704,16 @@ void CIdxTree::move(
 
     - The unique key of the entry and all its childs will be updated.
 
-    @param i_pTreeEntry [in] Pointer to tree entry to be moved.
-    @param i_strTargetPath [in] Path of the target branch the entry should be moved to.
-           The path may already start with the branch node type ("B:").
-    @param i_idxInTargetBranch [in] Index in the list of the target branch's
-           child entries where the child should be inserted.
+    @param i_pTreeEntry [in]
+        Pointer to tree entry to be moved.
+    @param i_strTargetPath [in]
+        Path of the target branch the entry should be moved to.
+        The path may already start with the branch node type ("B:").
+    @param i_idxInTargetBranch [in]
+        Index in the list of the target branch's child entries where the child should be inserted.
+        If -1 is passed, the tree entry will be appended at the end of the target branch.
+
+    @return Index of the entry in the new target branch.
 
     @note The index of the entry in the trees vector of entries will not be changed.
 
@@ -3092,10 +2725,10 @@ void CIdxTree::move(
     @see CIdxTreeEntry::insert
     @see CIdxTreeEntry::add
 */
-void CIdxTree::move(
+int CIdxTree::move(
     CIdxTreeEntry* i_pTreeEntry,
     const QString& i_strTargetPath,
-    int i_idxInTargetBranch )
+    int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3113,7 +2746,7 @@ void CIdxTree::move(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "move",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
@@ -3133,11 +2766,16 @@ void CIdxTree::move(
 
     - The unique key of the entry and all its childs will be updated.
 
-    @param i_pTreeEntry [in] Pointer to tree entry to be moved.
-    @param i_pTargetBranch [in] Pointer to target branch the entry should be moved to.
-                                If nullptr is passed the entry will be added to the root.
-    @param i_idxInTargetBranch [in] Index in the list of the target branch's
-           child entries where the child should be inserted.
+    @param i_pTreeEntry [in]
+        Pointer to tree entry to be moved.
+    @param i_pTargetBranch [in]
+        Pointer to target branch the entry should be moved to.
+        If nullptr is passed the entry will be added to the root.
+    @param i_idxInTargetBranch [in]
+        Index in the list of the target branch's child entries where the child should be inserted.
+        If -1 is passed, the tree entry will be appended at the end of the target branch.
+
+    @return Index of the entry in the new target branch.
 
     @note The index of the entry in the trees vector of entries will not be changed.
 
@@ -3149,10 +2787,10 @@ void CIdxTree::move(
     @see CIdxTreeEntry::insert
     @see CIdxTreeEntry::add
 */
-void CIdxTree::move(
+int CIdxTree::move(
     CIdxTreeEntry* i_pTreeEntry,
     CIdxTreeEntry* i_pTargetBranch,
-    int i_idxInTargetBranch )
+    int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3170,36 +2808,47 @@ void CIdxTree::move(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "move",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
     CMutexLocker mtxLocker(m_pMtx);
+    QString strKeyInTreeOld = i_pTreeEntry->keyInTree();
+    int idxInSourceBranch = i_pTreeEntry->indexInParentBranch();
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
     if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
-    QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
-    emit_treeEntryAboutToBeMoved(strKeyInTreePrev, pTargetBranch->keyInTree());
+    QString strKeyInTreeNew = buildKeyInTreeStr(
+        i_pTreeEntry->entryType2Str(), pTargetBranch->path(), i_pTreeEntry->name());
+    int idxInTargetBranch = pTargetBranch->size();
+    if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch < pTargetBranch->size()) {
+        idxInTargetBranch = i_idxInTargetBranch;
+    }
+    emit_treeEntryAboutToBeMoved(strKeyInTreeOld, idxInSourceBranch, pTargetBranch->path(), idxInTargetBranch);
     CIdxTreeEntry* pSourceBranch = i_pTreeEntry->parentBranch();
-    if (pSourceBranch ==  pTargetBranch) {
-        pSourceBranch->moveChild(i_idxInTargetBranch, i_pTreeEntry);
+    if (pSourceBranch == pTargetBranch) {
+        pSourceBranch->moveChild(idxInTargetBranch, i_pTreeEntry);
     }
     else {
-        int idxInParentBranch = -1;
         pSourceBranch->removeChild(i_pTreeEntry);
-        if (i_idxInTargetBranch >= 0) {
-            idxInParentBranch = pTargetBranch->insertChild(i_idxInTargetBranch, i_pTreeEntry);
+        if (idxInTargetBranch != pTargetBranch->insertChild(idxInTargetBranch, i_pTreeEntry)) {
+            QString strAddErrInfo = strKeyInTreeOld +
+                " not inserted at desired index " + QString::number(idxInTargetBranch) +
+                " in target branch " + i_pTargetBranch->path();
+            SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+                NameSpace(), ClassName(), objectName(), "move",
+                EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
+            throw CException(__FILE__, __LINE__, errResultInfo);
         }
-        else {
-            idxInParentBranch = pTargetBranch->addChild(i_pTreeEntry);
-        }
-        if (idxInParentBranch >= 0) {
-            updateKeyInTree(i_pTreeEntry);
-        }
+        updateKeyInTree(i_pTreeEntry);
     }
-    emit_treeEntryMoved(i_pTreeEntry->keyInTree(), strKeyInTreePrev, pTargetBranch->keyInTree());
+    emit_treeEntryMoved(strKeyInTreeOld, idxInSourceBranch, pTargetBranch->path(), idxInTargetBranch);
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        mthTracer.setMethodReturn(idxInTargetBranch);
+    }
+    return idxInTargetBranch;
 }
 
 /*==============================================================================
@@ -3240,7 +2889,7 @@ SErrResultInfo CIdxTree::canCopy(
     const QString& i_strSourcePath,
     const QString& i_strTargetPath,
     int i_idxInTargetBranch,
-    int i_idxInTree ) const
+    int i_idxInTree) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3259,83 +2908,60 @@ SErrResultInfo CIdxTree::canCopy(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canCopy",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "copy";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(i_strSourcePath);
     }
-    else // if( pTreeEntry != nullptr )
-    {
+    else {
         CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-        if( pTargetBranch == nullptr )
-        {
+        if (pTargetBranch == nullptr) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjNotInList);
             errResultInfo.setAddErrInfoDscr(i_strTargetPath);
         }
-        else // if( pTargetBranch != nullptr )
-        {
-            if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-            {
-                QString strAddErrInfo;
-                strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-                strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+        else {
+            if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+                QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+                    "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultIdxOutOfRange);
                 errResultInfo.setAddErrInfoDscr(strAddErrInfo);
             }
-            else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-            {
+            else {
                 int idxInTargetBranch = pTargetBranch->indexOf(pTreeEntry->keyInParentBranch());
-
-                if( idxInTargetBranch >= 0 )
-                {
-                    QString strAddErrInfo;
-                    strAddErrInfo  = pTreeEntry->keyInParentBranch();
-                    strAddErrInfo += " already belongs to branch " + pTargetBranch->keyInTree();
+                if (idxInTargetBranch >= 0) {
+                    QString strAddErrInfo = pTreeEntry->keyInParentBranch() +
+                        " already belongs to branch " + pTargetBranch->keyInTree();
                     errResultInfo.setSeverity(EResultSeverityError);
                     errResultInfo.setResult(EResultObjAlreadyInList);
                     errResultInfo.setAddErrInfoDscr(strAddErrInfo);
                 }
-            } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-
-            if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-            {
-                if( getEntry(i_idxInTree) != nullptr )
-                {
-                    QString strAddErrInfo;
-                    strAddErrInfo  = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
+            }
+            if (!errResultInfo.isErrorResult() && i_idxInTree >= 0) {
+                if (getEntry(i_idxInTree) != nullptr) {
+                    QString strAddErrInfo = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
                     errResultInfo.setSeverity(EResultSeverityError);
                     errResultInfo.setResult(EResultIdxOutOfRange);
                     errResultInfo.setAddErrInfoDscr(strAddErrInfo);
                 }
-            } // if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-        } // if( pTargetBranch != nullptr )
-    } // if( pTreeEntry != nullptr )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+            }
+        }
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canCopy
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given branch can be copied as a child to the given
@@ -3371,7 +2997,7 @@ SErrResultInfo CIdxTree::canCopy(
     CIdxTreeEntry* i_pTreeEntry,
     const QString& i_strTargetPath,
     int i_idxInTargetBranch,
-    int i_idxInTree ) const
+    int i_idxInTree) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3390,16 +3016,12 @@ SErrResultInfo CIdxTree::canCopy(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canCopy",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "copy";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -3407,63 +3029,47 @@ SErrResultInfo CIdxTree::canCopy(
     }
 
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(i_strTargetPath);
     }
-    else // if( pTargetBranch != nullptr )
-    {
-        if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-            strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+    else {
+        if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+            QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+                "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultIdxOutOfRange);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
-        else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-        {
+        else {
             int idxInTargetBranch = pTargetBranch->indexOf(i_pTreeEntry->keyInParentBranch());
-
-            if( idxInTargetBranch >= 0 )
-            {
-                QString strAddErrInfo;
-                strAddErrInfo  = i_pTreeEntry->keyInParentBranch();
-                strAddErrInfo += " already belongs to branch " + pTargetBranch->keyInTree();
+            if (idxInTargetBranch >= 0) {
+                QString strAddErrInfo = i_pTreeEntry->keyInParentBranch() +
+                    " already belongs to branch " + pTargetBranch->keyInTree();
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultObjAlreadyInList);
                 errResultInfo.setAddErrInfoDscr(strAddErrInfo);
             }
-        } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-
-        if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-        {
-            if( getEntry(i_idxInTree) != nullptr )
-            {
+        }
+        if (!errResultInfo.isErrorResult() && i_idxInTree >= 0) {
+            if (getEntry(i_idxInTree) != nullptr) {
                 QString strAddErrInfo;
                 strAddErrInfo  = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
                 errResultInfo.setSeverity(EResultSeverityError);
                 errResultInfo.setResult(EResultIdxOutOfRange);
                 errResultInfo.setAddErrInfoDscr(strAddErrInfo);
             }
-        } // if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-    } // if( pTargetBranch != nullptr )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+        }
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canCopy
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given source entry can be copied as a child to the given
@@ -3499,7 +3105,7 @@ SErrResultInfo CIdxTree::canCopy(
     CIdxTreeEntry* i_pTreeEntry,
     CIdxTreeEntry* i_pTargetBranch,
     int i_idxInTargetBranch,
-    int i_idxInTree ) const
+    int i_idxInTree) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3518,14 +3124,11 @@ SErrResultInfo CIdxTree::canCopy(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canCopy",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "copy";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_pTreeEntry == nullptr");
@@ -3533,63 +3136,45 @@ SErrResultInfo CIdxTree::canCopy(
     }
 
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = i_pTreeEntry;
-
-    if( i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count() )
-    {
-        QString strAddErrInfo;
-        strAddErrInfo  = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") ";
-        strAddErrInfo += "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
+    if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
+        QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
+            "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultIdxOutOfRange);
         errResultInfo.setAddErrInfoDscr(strAddErrInfo);
     }
-    else // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-    {
+    else {
         int idxInTargetBranch = pTargetBranch->indexOf(pTreeEntry->keyInParentBranch());
-
-        if( idxInTargetBranch >= 0 )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = pTreeEntry->keyInParentBranch();
-            strAddErrInfo += " already belongs to branch " + pTargetBranch->keyInTree();
+        if (idxInTargetBranch >= 0) {
+            QString strAddErrInfo = pTreeEntry->keyInParentBranch() +
+                " already belongs to branch " + pTargetBranch->keyInTree();
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
-    } // if( i_idxInTargetBranch < 0 || i_idxInTargetBranch <= pTargetBranch->count() )
-
-    if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-    {
-        if( getEntry(i_idxInTree) != nullptr )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
+    }
+    if (!errResultInfo.isErrorResult() && i_idxInTree >= 0) {
+        if (getEntry(i_idxInTree) != nullptr) {
+            QString strAddErrInfo = "IdxInTree (=" + QString::number(i_idxInTree) + ") is already used";
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultIdxOutOfRange);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
-    } // if( !errResultInfo.isErrorResult() && i_idxInTree >= 0 )
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    }
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canCopy
+}
 
 /*==============================================================================
 public: // instance methods
@@ -3623,7 +3208,7 @@ int CIdxTree::copy(
     const QString& i_strSourcePath,
     const QString& i_strTargetPath,
     int i_idxInTargetBranch,
-    int i_idxInTree )
+    int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3642,34 +3227,23 @@ int CIdxTree::copy(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "copy",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strSourcePath);
     }
-
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strTargetPath);
     }
-
     int idxInTree = copy(pTreeEntry, pTargetBranch, i_idxInTargetBranch, i_idxInTree);
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // copy
+}
 
 //------------------------------------------------------------------------------
 /*! Copies the given leave to the given target branch by inserting a copy
@@ -3697,7 +3271,7 @@ int CIdxTree::copy(
     CIdxTreeEntry* i_pTreeEntry,
     const QString& i_strTargetPath,
     int i_idxInTargetBranch,
-    int i_idxInTree )
+    int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3716,27 +3290,19 @@ int CIdxTree::copy(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "copy",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strTargetPath);
     }
-
     int idxInTree = copy(i_pTreeEntry, pTargetBranch, i_idxInTargetBranch, i_idxInTree);
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // copy
+}
 
 //------------------------------------------------------------------------------
 /*! Copies the given tree entry to the given target branch by inserting a copy
@@ -3770,7 +3336,7 @@ int CIdxTree::copy(
     CIdxTreeEntry* i_pTreeEntry,
     CIdxTreeEntry* i_pTargetBranch,
     int i_idxInTargetBranch,
-    int i_idxInTree )
+    int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3789,75 +3355,51 @@ int CIdxTree::copy(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "copy",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-
+    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
-
-    if( pTargetBranch == nullptr )
-    {
+    if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
-
-    CMutexLocker mtxLocker(m_pMtx);
-
     QString strName = i_pTreeEntry->name();
-
-    if( pTargetBranch->indexOf(i_pTreeEntry->entryTypeSymbol(), strName) >= 0 )
-    {
+    if (pTargetBranch->indexOf(i_pTreeEntry->entryTypeSymbol(), strName) >= 0) {
         QString strUniqueName = strName + " Copy";
-        int     iCopies = 1;
-
-        while( true )
-        {
-            if( pTargetBranch->indexOf(i_pTreeEntry->entryTypeSymbol(), strUniqueName) >= 0 )
-            {
+        int iCopies = 1;
+        while (true) {
+            if (pTargetBranch->indexOf(i_pTreeEntry->entryTypeSymbol(), strUniqueName) >= 0) {
                 strUniqueName = strName + " Copy " + QString::number(++iCopies);
             }
-            else
-            {
+            else {
                 break;
             }
         }
         strName = strUniqueName;
     }
-
     CIdxTreeEntry* pTreeEntryTrg = nullptr;
-
-    if( i_pTreeEntry->isBranch() ) {
+    if (i_pTreeEntry->isBranch()) {
         pTreeEntryTrg = createBranch(strName);
     }
-    else if( i_pTreeEntry->isLeave() ) {
+    else if (i_pTreeEntry->isLeave()) {
         pTreeEntryTrg = createLeave(strName);
     }
-
     int idxInTree = insert(pTreeEntryTrg, pTargetBranch, i_idxInTargetBranch, i_idxInTree);
-
-    if( i_pTreeEntry->isBranch() )
-    {
+    if (i_pTreeEntry->isBranch()) {
         CIdxTreeEntry* pBranch = i_pTreeEntry;
         CIdxTreeEntry* pTargetBranch = pTreeEntryTrg;
-
-        for( int idxEntry = 0; idxEntry < pBranch->count(); ++idxEntry )
-        {
+        for (int idxEntry = 0; idxEntry < pBranch->count(); ++idxEntry) {
             CIdxTreeEntry* pTreeEntry = pBranch->at(idxEntry);
-
             copy(pTreeEntry, pTargetBranch);
         }
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
-
     return idxInTree;
-
-} // copy
+}
 
 /*==============================================================================
 public: // instance methods
@@ -3882,7 +3424,7 @@ public: // instance methods
     @see CIdxTreeEntry::rename
     @see CIdxTreeEntry::rename
 */
-SErrResultInfo CIdxTree::canRename( const QString& i_strSourcePath, const QString& i_strNameNew ) const
+SErrResultInfo CIdxTree::canRename(const QString& i_strSourcePath, const QString& i_strNameNew) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3898,37 +3440,28 @@ SErrResultInfo CIdxTree::canRename( const QString& i_strSourcePath, const QStrin
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canRename",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "rename";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
-
-    if( pTreeEntry == nullptr )
-    {
+    if (pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultObjNotInList);
         errResultInfo.setAddErrInfoDscr(i_strSourcePath + " does not belong to the index tree.");
     }
-    else
-    {
+    else {
         errResultInfo = canRename(pTreeEntry, i_strNameNew);
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
     return errResultInfo;
-
-} // canRename
+}
 
 //------------------------------------------------------------------------------
 /*! Checks whether the given entry can be renamed to the given new name.
@@ -3947,7 +3480,7 @@ SErrResultInfo CIdxTree::canRename( const QString& i_strSourcePath, const QStrin
     @see CIdxTreeEntry::rename
     @see CIdxTreeEntry::rename
 */
-SErrResultInfo CIdxTree::canRename( CIdxTreeEntry* i_pTreeEntry, const QString& i_strNameNew ) const
+SErrResultInfo CIdxTree::canRename(CIdxTreeEntry* i_pTreeEntry, const QString& i_strNameNew) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3964,41 +3497,29 @@ SErrResultInfo CIdxTree::canRename( CIdxTreeEntry* i_pTreeEntry, const QString& 
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canRename",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    if( i_pTreeEntry == nullptr )
-    {
+    if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "rename";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CIdxTreeEntry* pParentBranch = i_pTreeEntry->parentBranch();
-
-    if( pParentBranch != nullptr )
-    {
+    if (pParentBranch != nullptr) {
         int idxInParentBranch =
             pParentBranch->indexOf(i_pTreeEntry->entryTypeSymbol(), i_strNameNew);
-
-        if( idxInParentBranch >= 0 )
-        {
-            QString strAddErrInfo;
-            strAddErrInfo  = "A " + i_pTreeEntry->entryType2Str();
-            strAddErrInfo += " named " + i_strNameNew;
-            strAddErrInfo += " already belongs to " + pParentBranch->keyInTree();
+        if (idxInParentBranch >= 0) {
+            QString strAddErrInfo = "A " + i_pTreeEntry->entryType2Str() +
+                " named " + i_strNameNew + " already belongs to " + pParentBranch->keyInTree();
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(strAddErrInfo);
         }
     }
-
     return errResultInfo;
-
-} // canRename
+}
 
 /*==============================================================================
 public: // instance methods
@@ -4026,7 +3547,7 @@ public: // instance methods
     @see CIdxTreeEntry::rename
     @see CIdxTreeEntry::rename
 */
-void CIdxTree::rename( const QString& i_strSourcePath, const QString& i_strNameNew )
+void CIdxTree::rename(const QString& i_strSourcePath, const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4043,7 +3564,7 @@ void CIdxTree::rename( const QString& i_strSourcePath, const QString& i_strNameN
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "rename",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
@@ -4075,7 +3596,7 @@ void CIdxTree::rename( const QString& i_strSourcePath, const QString& i_strNameN
     @see CIdxTreeEntry::rename
     @see CIdxTreeEntry::rename
 */
-void CIdxTree::rename( CIdxTreeEntry* i_pTreeEntry, const QString& i_strNameNew )
+void CIdxTree::rename(CIdxTreeEntry* i_pTreeEntry, const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4092,22 +3613,25 @@ void CIdxTree::rename( CIdxTreeEntry* i_pTreeEntry, const QString& i_strNameNew 
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "rename",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
     CMutexLocker mtxLocker(m_pMtx);
-    QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
+    QString strKeyInTreeOld = i_pTreeEntry->keyInTree();
     QString strNamePrev = i_pTreeEntry->name();
-
-    emit_treeEntryAboutToBeRenamed(strKeyInTreePrev, i_strNameNew);
-
+    QString strKeyInTreeNew = buildKeyInTreeStr(
+        i_pTreeEntry->entryType2Str(), i_pTreeEntry->parentBranchPath(), i_strNameNew);
+    emit_treeEntryAboutToBeRenamed(strKeyInTreeOld, strNamePrev, i_strNameNew);
     CIdxTreeEntry* pParentBranch = i_pTreeEntry->parentBranch();
     pParentBranch->renameChild(i_pTreeEntry, i_strNameNew);
+    if (i_pTreeEntry->keyInTree() != strKeyInTreeNew) {
+        throw CException(__FILE__, __LINE__, EResultInternalProgramError);
+    }
     updateKeyInTree(i_pTreeEntry);
-    emit_treeEntryRenamed(i_pTreeEntry->keyInTree(), strKeyInTreePrev, strNamePrev);
+    emit_treeEntryRenamed(strKeyInTreeOld, strNamePrev, i_strNameNew);
 }
 
 /*==============================================================================
@@ -4126,7 +3650,7 @@ public: // instance methods
         - EResultObjAlreadyInList (Severtiy: Error) .. There already exists
             an entry with the given shortcut.
 */
-SErrResultInfo CIdxTree::canAddShortcut( const QString& i_strUniqueName ) const
+SErrResultInfo CIdxTree::canAddShortcut(const QString& i_strUniqueName) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4142,42 +3666,32 @@ SErrResultInfo CIdxTree::canAddShortcut( const QString& i_strUniqueName ) const
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "canAddShortcut",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     QString strMth = "addShortcut";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
     CMutexLocker mtxLocker(m_pMtx);
-
-    if( i_strUniqueName.isEmpty() )
-    {
+    if (i_strUniqueName.isEmpty()) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_strUniqueName.isEmpty()");
     }
-    else
-    {
-        if( m_mappShortcutTreeEntries.contains(i_strUniqueName) )
-        {
+    else {
+        if (m_mappShortcutTreeEntries.contains(i_strUniqueName)) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(
                 "A shortcut with " + i_strUniqueName + " is already existing.");
         }
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // canAddShortcut
+}
 
 //------------------------------------------------------------------------------
 /*! Adds the given tree entry to the map with shortcuts.
@@ -4191,7 +3705,7 @@ SErrResultInfo CIdxTree::canAddShortcut( const QString& i_strUniqueName ) const
 
     @return throws an exception if the shortcuts unique name is already existing.
 */
-void CIdxTree::addShortcut( CIdxTreeEntry* i_pTreeEntry, const QString& i_strUniqueName )
+void CIdxTree::addShortcut(CIdxTreeEntry* i_pTreeEntry, const QString& i_strUniqueName)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4208,50 +3722,38 @@ void CIdxTree::addShortcut( CIdxTreeEntry* i_pTreeEntry, const QString& i_strUni
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "addShortcut",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "addShortcut";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_strUniqueName.isEmpty() )
-    {
+    if (i_strUniqueName.isEmpty()) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_strUniqueName.isEmpty()");
     }
-    else
-    {
-        if( m_mappShortcutTreeEntries.contains(i_strUniqueName) )
-        {
+    else {
+        if (m_mappShortcutTreeEntries.contains(i_strUniqueName)) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjAlreadyInList);
             errResultInfo.setAddErrInfoDscr(
                 "A shortcut with " + i_strUniqueName + " is already existing.");
         }
-        else
-        {
+        else {
             m_mappShortcutTreeEntries[i_strUniqueName] = i_pTreeEntry;
             i_pTreeEntry->addShortcut(i_strUniqueName);
         }
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
-    if( errResultInfo.isErrorResult() )
-    {
+    if (errResultInfo.isErrorResult()) {
         throw CException(__FILE__, __LINE__, errResultInfo);
     }
-
-} // addShortcut
+}
 
 //------------------------------------------------------------------------------
 /*! Adds the given tree entry to the map with shortcuts.
@@ -4265,7 +3767,7 @@ void CIdxTree::addShortcut( CIdxTreeEntry* i_pTreeEntry, const QString& i_strUni
 
     @return true, if the shortcut key was successfully added, false otherwise.
 */
-SErrResultInfo CIdxTree::removeShortcut( const QString& i_strUniqueName )
+SErrResultInfo CIdxTree::removeShortcut(const QString& i_strUniqueName)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4281,48 +3783,37 @@ SErrResultInfo CIdxTree::removeShortcut( const QString& i_strUniqueName )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "removeShortcut",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     CMutexLocker mtxLocker(m_pMtx);
-
     QString strMth = "removeShortcut";
-
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-
-    if( i_strUniqueName.isEmpty() )
-    {
+    if (i_strUniqueName.isEmpty()) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
         errResultInfo.setAddErrInfoDscr("i_strUniqueName.isEmpty()");
     }
-    else
-    {
-        if( !m_mappShortcutTreeEntries.contains(i_strUniqueName) )
-        {
+    else {
+        if (!m_mappShortcutTreeEntries.contains(i_strUniqueName)) {
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultObjNotInList);
             errResultInfo.setAddErrInfoDscr(
                 "A shortcut with " + i_strUniqueName + " is not existing.");
         }
-        else
-        {
+        else {
             CIdxTreeEntry* pTreeEntry = m_mappShortcutTreeEntries[i_strUniqueName];
             pTreeEntry->removeShortcut(i_strUniqueName);
             m_mappShortcutTreeEntries.remove(i_strUniqueName);
         }
     }
-
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal)
-    {
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         int iErrResultInfoDetailLevel = 0;
-        if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iErrResultInfoDetailLevel = 2;
-        else if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iErrResultInfoDetailLevel = 1;
+        if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iErrResultInfoDetailLevel = 2;
+        else if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iErrResultInfoDetailLevel = 1;
         mthTracer.setMethodReturn(errResultInfo.toString(iErrResultInfoDetailLevel));
     }
-
     return errResultInfo;
-
-} // removeShortcut
+}
 
 /*==============================================================================
 protected: // instance methods
@@ -4336,7 +3827,7 @@ protected: // instance methods
 
     @param i_pTreeEntry [in] Pointer to entry whose key has to be updated.
 */
-void CIdxTree::updateKeyInTree( CIdxTreeEntry* i_pTreeEntry )
+void CIdxTree::updateKeyInTree(CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4352,13 +3843,13 @@ void CIdxTree::updateKeyInTree( CIdxTreeEntry* i_pTreeEntry )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "updateKeyInTree",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
-    QString strKeyInTreePrev = i_pTreeEntry->keyInTree();
+    QString strKeyInTreeOld = i_pTreeEntry->keyInTree();
     QString strEntryType = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
     QString strParentPath;
     QString strKeyInTreeNew = strEntryType + ":";
@@ -4374,16 +3865,14 @@ void CIdxTree::updateKeyInTree( CIdxTreeEntry* i_pTreeEntry )
     }
     strKeyInTreeNew += i_pTreeEntry->name();
 
-    if (strKeyInTreeNew != strKeyInTreePrev) {
-        m_mappTreeEntries.remove(strKeyInTreePrev);
+    if (strKeyInTreeNew != strKeyInTreeOld) {
+        m_mappTreeEntries.remove(strKeyInTreeOld);
         if (m_mappTreeEntries.contains(strKeyInTreeNew)) {
             throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTreeNew);
         }
         m_mappTreeEntries.insert(strKeyInTreeNew, i_pTreeEntry);
         i_pTreeEntry->setKeyInTree(strKeyInTreeNew);
-        emit_treeEntryKeyInTreeChanged(strKeyInTreeNew, strKeyInTreePrev);
     }
-
     if (i_pTreeEntry->isBranch()) {
         CIdxTreeEntry* pBranch = i_pTreeEntry;
         for (int idxEntry = 0; idxEntry < pBranch->count(); ++idxEntry) {
@@ -4404,7 +3893,7 @@ protected: // instance methods
 
     @param i_pBranch [in] Pointer to branch to be removed and (optionally) deleted.
 */
-void CIdxTree::clear( CIdxTreeEntry* i_pBranch )
+void CIdxTree::clear(CIdxTreeEntry* i_pBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4420,7 +3909,7 @@ void CIdxTree::clear( CIdxTreeEntry* i_pBranch )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "clear",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     if (i_pBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
@@ -4451,7 +3940,7 @@ public: // iterator methods
 
     @return Iterator pointing to the first item in the tree.
 */
-CIdxTree::iterator CIdxTree::begin( iterator::ETraversalOrder i_traversalOrder )
+CIdxTree::iterator CIdxTree::begin(iterator::ETraversalOrder i_traversalOrder)
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -4466,7 +3955,7 @@ CIdxTree::iterator CIdxTree::begin( iterator::ETraversalOrder i_traversalOrder )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "begin",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTree::iterator itIdxTree(this, i_traversalOrder);
@@ -4504,7 +3993,7 @@ CIdxTree::iterator CIdxTree::end()
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "end",
-        /* strMethodInArgs    */ "" );
+        /* strMethodInArgs    */ "");
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTree::iterator itIdxTree(this, iterator::ETraversalOrder::Undefined);
@@ -4526,7 +4015,7 @@ public: // overridable instance methods (used by friend class CIdxTreeEntry and 
     tree entries reduces the number of signal/slot connections and avoids that
     the tree entry base class must be derived from QObject.
     */
-void CIdxTree::onTreeEntryChanged( CIdxTreeEntry* i_pTreeEntry )
+void CIdxTree::onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4542,7 +4031,7 @@ void CIdxTree::onTreeEntryChanged( CIdxTreeEntry* i_pTreeEntry )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "onTreeEntryChanged",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     if (i_pTreeEntry != nullptr) {
         if ((m_pRoot != i_pTreeEntry) && !m_mappTreeEntries.contains(i_pTreeEntry->keyInTree())) {
@@ -4563,7 +4052,7 @@ protected: // instance methods (tracing of signals)
 
     @param i_strKeyInTree [in] Key in index tree of tree entry which has been added.
 */
-void CIdxTree::emit_treeEntryAdded( const QString& i_strKeyInTree )
+void CIdxTree::emit_treeEntryAdded(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4579,7 +4068,7 @@ void CIdxTree::emit_treeEntryAdded( const QString& i_strKeyInTree )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryAdded",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     emit treeEntryAdded(i_strKeyInTree);
 }
@@ -4590,7 +4079,7 @@ void CIdxTree::emit_treeEntryAdded( const QString& i_strKeyInTree )
 
     @param i_strKeyInTree [in] Unique key of the entry which has been changed.
 */
-void CIdxTree::emit_treeEntryChanged( const QString& i_strKeyInTree )
+void CIdxTree::emit_treeEntryChanged(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4606,7 +4095,7 @@ void CIdxTree::emit_treeEntryChanged( const QString& i_strKeyInTree )
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryChanged",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     emit treeEntryChanged(i_strKeyInTree);
 }
@@ -4619,7 +4108,7 @@ void CIdxTree::emit_treeEntryChanged( const QString& i_strKeyInTree )
     @param i_idxInTree [in] Index of the entry which will be removed from the tree.
 */
 void CIdxTree::emit_treeEntryAboutToBeRemoved(
-    const QString& i_strKeyInTree, int i_idxInTree )
+    const QString& i_strKeyInTree, int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4635,7 +4124,7 @@ void CIdxTree::emit_treeEntryAboutToBeRemoved(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryAboutToBeRemoved",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     emit treeEntryAboutToBeRemoved(i_strKeyInTree, i_idxInTree);
 }
@@ -4647,7 +4136,7 @@ void CIdxTree::emit_treeEntryAboutToBeRemoved(
     @param i_strKeyInTree [in] Unique key of the entry valid before the entry was removed from the tree.
     @param i_idxInTree [in] Index of the entry valid before the entry was removed from the tree.
 */
-void CIdxTree::emit_treeEntryRemoved( const QString& i_strKeyInTree, int i_idxInTree )
+void CIdxTree::emit_treeEntryRemoved(const QString& i_strKeyInTree, int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -4663,7 +4152,7 @@ void CIdxTree::emit_treeEntryRemoved( const QString& i_strKeyInTree, int i_idxIn
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryRemoved",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
     emit treeEntryRemoved(i_strKeyInTree, i_idxInTree);
 }
@@ -4676,14 +4165,16 @@ void CIdxTree::emit_treeEntryRemoved( const QString& i_strKeyInTree, int i_idxIn
     @param i_strKeyInTreeOfTargetBranch [in] Unique Key of the target branch to which the entry will be moved.
 */
 void CIdxTree::emit_treeEntryAboutToBeMoved(
-    const QString& i_strOrigKeyInTree,
-    const QString& i_strKeyInTreeOfTargetBranch )
+    const QString& i_strKeyInTreeOld, int i_idxInSourceBranch,
+    const QString& i_strKeyInTreeNew, int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strMthInArgs = "OrigKey: " + i_strOrigKeyInTree +
-            ", TargetBranch: " + i_strKeyInTreeOfTargetBranch;
+        strMthInArgs = "Source {Key: " + i_strKeyInTreeOld +
+                ", IdxInBranch: " + QString::number(i_idxInSourceBranch) + "}" +
+            ", Target {Key: " + i_strKeyInTreeNew +
+                ", IdxInBranch: " + QString::number(i_idxInTargetBranch) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -4694,9 +4185,9 @@ void CIdxTree::emit_treeEntryAboutToBeMoved(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryAboutToBeMoved",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    emit treeEntryAboutToBeMoved(i_strOrigKeyInTree, i_strKeyInTreeOfTargetBranch);
+    emit treeEntryAboutToBeMoved(i_strKeyInTreeOld, i_idxInSourceBranch, i_strKeyInTreeNew, i_idxInTargetBranch);
 }
 
 //------------------------------------------------------------------------------
@@ -4709,16 +4200,16 @@ void CIdxTree::emit_treeEntryAboutToBeMoved(
     @note The index of the entry in the index tree remains the same.
 */
 void CIdxTree::emit_treeEntryMoved(
-    const QString& i_strNewKeyInTree,
-    const QString& i_strOrigKeyInTree,
-    const QString& i_strKeyInTreeOfTargetBranch )
+    const QString& i_strKeyInTreeOld, int i_idxInSourceBranch,
+    const QString& i_strKeyInTreeNew, int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strMthInArgs = "NewKey: " + i_strNewKeyInTree +
-            ", OrigKey: " + i_strOrigKeyInTree +
-            ", TargetBranch: " + i_strKeyInTreeOfTargetBranch;
+        strMthInArgs = "Source {Key: " + i_strKeyInTreeOld +
+                ", IdxInBranch: " + QString::number(i_idxInSourceBranch) + "}" +
+            ", Target {Key: " + i_strKeyInTreeNew +
+                ", IdxInBranch: " + QString::number(i_idxInTargetBranch) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -4729,9 +4220,9 @@ void CIdxTree::emit_treeEntryMoved(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryMoved",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    emit treeEntryMoved(i_strNewKeyInTree, i_strOrigKeyInTree, i_strKeyInTreeOfTargetBranch);
+    emit treeEntryMoved(i_strKeyInTreeOld, i_idxInSourceBranch, i_strKeyInTreeNew, i_idxInTargetBranch);
 }
 
 //------------------------------------------------------------------------------
@@ -4742,13 +4233,15 @@ void CIdxTree::emit_treeEntryMoved(
     @param i_strNewName [in] New name of the entry.
 */
 void CIdxTree::emit_treeEntryAboutToBeRenamed(
-    const QString& i_strOrigKeyInTree,
-    const QString& i_strNameNew )
+    const QString& i_strKeyInTreeOld,
+    const QString& i_strNameOld,
+    const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strMthInArgs = "OrigKey: " + i_strOrigKeyInTree + ", NameNew: " + i_strNameNew;
+        strMthInArgs = "KeyOld: " + i_strKeyInTreeOld +
+            "Name {Old: " + i_strNameOld + ", New: " + i_strNameNew + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -4759,9 +4252,9 @@ void CIdxTree::emit_treeEntryAboutToBeRenamed(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryAboutToBeRenamed",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    emit treeEntryAboutToBeRenamed(i_strOrigKeyInTree, i_strNameNew);
+    emit treeEntryAboutToBeRenamed(i_strKeyInTreeOld, i_strNameOld, i_strNameNew);
 }
 
 //------------------------------------------------------------------------------
@@ -4773,16 +4266,15 @@ void CIdxTree::emit_treeEntryAboutToBeRenamed(
     @param i_strOrigName [in] Old name of the tree entry.
 */
 void CIdxTree::emit_treeEntryRenamed(
-    const QString& i_strNewKeyInTree,
-    const QString& i_strOrigKeyInTree,
-    const QString& i_strOrigName )
+    const QString& i_strKeyInTreeOld,
+    const QString& i_strNameOld,
+    const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strMthInArgs = "NewKey: " + i_strNewKeyInTree +
-            ", OrigKeyInTree: " + i_strOrigKeyInTree +
-            ", OrigName: " + i_strOrigName;
+        strMthInArgs = "KeyOld: " + i_strKeyInTreeOld +
+            "Name {Old: " + i_strNameOld + ", New: " + i_strNameNew + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -4793,41 +4285,9 @@ void CIdxTree::emit_treeEntryRenamed(
         /* strClassName       */ className(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "emit_treeEntryRenamed",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ strMthInArgs);
 
-    emit treeEntryRenamed(i_strNewKeyInTree, i_strOrigKeyInTree, i_strOrigName);
-}
-
-//------------------------------------------------------------------------------
-/*! Auxiliary method which has been invented to create method trace outputs
-    whenever the index tree emits the "treeEntryKeyInTreeChanged" signal.
-
-    @param i_strNewKeyInTree [in] The new unique key of the entry.
-    @param i_strOrigKeyInTree [in] The original unique key of the entry valid before the entry was moved to the target branch.
-    @note The index of the entry in the index tree remains the same.
-*/
-void CIdxTree::emit_treeEntryKeyInTreeChanged(
-    const QString& i_strNewKeyInTree,
-    const QString& i_strOrigKeyInTree )
-//------------------------------------------------------------------------------
-{
-    QString strMthInArgs;
-    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strMthInArgs = "NewKey: " + i_strNewKeyInTree +
-            ", OrigKeyInTree: " + i_strOrigKeyInTree;
-    }
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* pTrcMthFile        */ m_pTrcMthFile,
-        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strNameSpace       */ nameSpace(),
-        /* strClassName       */ className(),
-        /* strObjName         */ objectName(),
-        /* strMethod          */ "emit_treeEntryKeyInTreeChanged",
-        /* strMethodInArgs    */ strMthInArgs );
-
-    emit treeEntryKeyInTreeChanged(i_strNewKeyInTree, i_strOrigKeyInTree);
+    emit treeEntryRenamed(i_strKeyInTreeOld, i_strNameOld, i_strNameNew);
 }
 
 /*==============================================================================
@@ -4848,7 +4308,7 @@ protected slots:
 
     @param i_pTrcAdminObj [in] Pointer to trace admin object.
 */
-void CIdxTree::onTrcAdminObjChanged( QObject* i_pTrcAdminObj )
+void CIdxTree::onTrcAdminObjChanged(QObject* i_pTrcAdminObj)
 //------------------------------------------------------------------------------
 {
     CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(i_pTrcAdminObj);

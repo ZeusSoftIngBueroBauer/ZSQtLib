@@ -201,6 +201,10 @@ public: // instance methods
 public: // instance methods
     void setIsSelected( CModelIdxTreeEntry* i_pModelTreeEntry, bool i_bIsSelected, bool i_bRecursive = false );
 public: // instance methods
+    CModelIdxTreeEntry* findBranch(const QString& i_strPath) const;
+    CModelIdxTreeEntry* findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const;
+    CModelIdxTreeEntry* findLeave(const QString& i_strPath) const;
+    CModelIdxTreeEntry* findLeave(const QString& i_strParentPath, const QString& i_strLeaveName) const;
     CModelIdxTreeEntry* findEntry( const QString& i_strKeyInTree ) const;
 public: // instance methods
     QModelIndex index( const QString& i_strKeyInTree, int i_iClm ) const;
@@ -213,8 +217,8 @@ protected slots: // overridables
     virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
-    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld, const QString& i_strTargetBranchKeyInTree);
-    virtual void onIdxTreeEntryKeyInTreeChanged(const QString& i_strKeyInTreeNew, const QString& i_strKeyInTreeOld);
+    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
 protected: // instance methods
     void clear( CModelIdxTreeEntry* i_pModelBranch, bool i_bDestroyTreeEntries = true );
     void collectEntriesRecursive(CModelIdxTreeEntry* i_pModelBranch, QVector<CModelIdxTreeEntry*>& io_arEntries);
@@ -242,15 +246,6 @@ public: // overridables of base class QAbstractItemModel
     virtual bool dropMimeData( const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent ) override;
 public: // instance methods for editing data
     SErrResultInfo canSetData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) const;
-//public: // overridables of base class QAbstractItemModel (just overwritten to trace the method calls for debugging purposes)
-//    virtual QModelIndex sibling( int i_iRow, int i_iCol, const QModelIndex& i_modelIdx ) const override;
-//    virtual bool hasChildren( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-//    virtual bool insertRows( int i_iRow, int i_iRowCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool insertColumns( int i_iCol, int i_iColCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool removeRows( int i_iRow, int i_iRowCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool removeColumns( int i_iCol, int i_iColCount, const QModelIndex& i_modelIdxParent = QModelIndex() ) override;
-//    virtual bool moveRows( const QModelIndex& i_modelIdxSourceParent, int i_iRowSource, int i_iRowCount, const QModelIndex& i_modelIdxDestParent, int i_iRowDestChild ) override;
-//    virtual bool moveColumns( const QModelIndex& i_modelIdxSourceParent, int i_iColSource, int i_iColCount, const QModelIndex& i_modelIdxDestParent, int i_iColDestChild ) override;
 protected: // to trace emitting signals for debugging purposes
     void emit_dataChanged( const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles = QVector<int>() );
     void emit_headerDataChanged( Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection );

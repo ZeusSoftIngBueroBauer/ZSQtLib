@@ -186,7 +186,7 @@ public: // instance methods  (for branch entries) (applying filter)
 protected: // overridables (for branch entries)
     virtual int addChild( CIdxTreeEntry* i_pChildTreeEntry );
     virtual int insertChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry );
-    virtual int moveChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry );
+    virtual void moveChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry );
     virtual void removeChild( CIdxTreeEntry* i_pChildTreeEntry );
     virtual void renameChild( CIdxTreeEntry* i_pChildTreeEntry, const QString& i_strNameNew );
 protected: // overridables
