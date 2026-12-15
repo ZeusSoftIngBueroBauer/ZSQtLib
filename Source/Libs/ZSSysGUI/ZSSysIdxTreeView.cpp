@@ -536,24 +536,22 @@ void CTreeViewIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
     // expanded states of the nodes the exanded state of the model nodes
     // is saved. After the model has been sorted the expanded states are recalled.
 
-    QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = m_pModel->treeEntriesMap();
-    QStringList strlstKeysOfExpandedModelEntries;
-    CModelIdxTreeEntry* pModelBranch;
-    for (auto pModelTreeEntry : mappTreeEntries) {
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            pModelBranch = pModelTreeEntry;
-            if (pModelBranch->isExpanded() && m_pModel->areAllParentBranchesExpanded(pModelBranch)) {
-                strlstKeysOfExpandedModelEntries << pModelTreeEntry->keyInTree();
-            }
-        }
-    }
-    //m_pModel->setSortOrder(i_sortOrder);
+    //QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = m_pModel->treeEntriesMap();
+    //QStringList strlstKeysOfExpandedModelEntries;
+    //for (auto pModelTreeEntry : mappTreeEntries) {
+    //    if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+    //        if (pModelTreeEntry->isExpanded() && m_pModel->areAllParentBranchesExpanded(pModelTreeEntry)) {
+    //            strlstKeysOfExpandedModelEntries << pModelTreeEntry->keyInTree();
+    //        }
+    //    }
+    //}
+    ////m_pModel->setSortOrder(i_sortOrder);
 
-    QModelIndex modelIdx;
-    for (auto strKey : strlstKeysOfExpandedModelEntries) {
-        modelIdx = m_pModel->index(strKey, 0);
-        expand(modelIdx);
-    }
+    //QModelIndex modelIdx;
+    //for (auto strKey : strlstKeysOfExpandedModelEntries) {
+    //    modelIdx = m_pModel->index(strKey, 0);
+    //    expand(modelIdx);
+    //}
 }
 
 //------------------------------------------------------------------------------
@@ -811,64 +809,52 @@ void CTreeViewIdxTree::onCollapsed( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onCollapsed",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( i_modelIdx.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            m_pModel->setIsExpanded(pModelBranch, false);
-        }
-    } // if( i_modelIdx.isValid() )
-} // onCollapsed
+    //if (i_modelIdx.isValid()) {
+    //    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    //    if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+    //        CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
+    //        m_pModel->setIsExpanded(pModelBranch, false);
+    //    }
+    //}
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTree::onExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "ModelIdx {" + CIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "onExpanded",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if( i_modelIdx.isValid() )
-    {
-        #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-        //resizeColumnToContents(i_modelIdx.column());
-        #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        // Cannot invoke resizeColumnToContents as this leads to an exception.
-        #endif
+    //if (i_modelIdx.isValid()) {
+    //    #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
+    //    //resizeColumnToContents(i_modelIdx.column());
+    //    #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+    //    // Cannot invoke resizeColumnToContents as this leads to an exception.
+    //    #endif
 
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            m_pModel->setIsExpanded(pModelBranch, true);
-        }
-    } // if( i_modelIdx.isValid() )
-} // onExpanded
+    //    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    //    if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+    //        CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
+    //        m_pModel->setIsExpanded(pModelBranch, true);
+    //    }
+    //}
+}
 
 /*==============================================================================
 protected: // overridables of base class QObject

@@ -24,13 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qmutex.h>
-#include <QtCore/qfile.h>
-#include <QtCore/qthread.h>
-#include <QtCore/qtextstream.h>
-#include <QtGui/qbitmap.h>
-#include <QtGui/qicon.h>
-
 #include "ZSSysGUI/ZSSysLoggerIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
@@ -39,6 +32,13 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysMutex.h"
+
+#include <QtCore/qmutex.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qtextstream.h>
+#include <QtGui/qbitmap.h>
+#include <QtGui/qicon.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -56,12 +56,12 @@ protected: // class members (hiding class members of base class CThreadSafeIdxTr
 
 bool CModelIdxTreeLoggers::s_bIconsCreated = false;
 
-QPixmap* CModelIdxTreeLoggers::s_pPxmBranchEntryNormalOff;
-QPixmap* CModelIdxTreeLoggers::s_pPxmBranchEntrySelectedOff;
-QPixmap* CModelIdxTreeLoggers::s_pPxmLeaveEntryNormalOff;
-QPixmap* CModelIdxTreeLoggers::s_pPxmLeaveEntrySelectedOff;
-QIcon*   CModelIdxTreeLoggers::s_pIconBranch;
-QIcon*   CModelIdxTreeLoggers::s_pIconLeave;
+QPixmap* CModelIdxTreeLoggers::s_pPxmBranchEntryNormalOff = nullptr;
+QPixmap* CModelIdxTreeLoggers::s_pPxmBranchEntrySelectedOff = nullptr;
+QPixmap* CModelIdxTreeLoggers::s_pPxmLeaveEntryNormalOff = nullptr;
+QPixmap* CModelIdxTreeLoggers::s_pPxmLeaveEntrySelectedOff = nullptr;
+QIcon* CModelIdxTreeLoggers::s_pIconBranch = nullptr;
+QIcon* CModelIdxTreeLoggers::s_pIconLeave = nullptr;
 
 /*==============================================================================
 public: // class methods
@@ -73,8 +73,7 @@ QIcon CModelIdxTreeLoggers::GetIcon( const QString& i_strEntryType )
 {
     QIcon icon;
 
-    if( !s_bIconsCreated )
-    {
+    if (!s_bIconsCreated) {
         #ifdef _WINDOWS
         #pragma push_macro("_ZSSYS_DBGNEW_CLIENT_BLOCK_SUBTYPE")
         #pragma warning( disable : 4005 )
@@ -108,31 +107,23 @@ QIcon CModelIdxTreeLoggers::GetIcon( const QString& i_strEntryType )
         s_bIconsCreated = true;
     }
 
-    if( i_strEntryType.startsWith("R") )
-    {
-        if( s_pIconRoot != nullptr )
-        {
+    if (i_strEntryType.startsWith("R")) {
+        if (s_pIconRoot != nullptr) {
             icon = *s_pIconBranch;
         }
     }
-    else if( i_strEntryType.startsWith("B") )
-    {
-        if( s_pIconBranch != nullptr )
-        {
+    else if (i_strEntryType.startsWith("B")) {
+        if (s_pIconBranch != nullptr) {
             icon = *s_pIconBranch;
         }
     }
-    else if( i_strEntryType.startsWith("L") )
-    {
-        if( s_pIconLeave != nullptr )
-        {
+    else if (i_strEntryType.startsWith("L")) {
+        if (s_pIconLeave != nullptr) {
             icon = *s_pIconLeave;
         }
     }
-
     return icon;
-
-} // GetIcon
+}
 
 /*==============================================================================
 public: // ctors and dtor
@@ -209,7 +200,7 @@ QVariant CModelIdxTreeLoggers::headerData(
     {
         if( i_iSection >= 0 && i_iSection < CIdxTreeModel::EColumnCount )
         {
-            varData = CIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
+            varData = CThreadSafeIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
         }
         else if( i_iSection >= CIdxTreeModel::EColumnCount )
         {
@@ -388,7 +379,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
 
         switch( i_modelIdx.column() )
         {
-            case EColumnTreeEntryName:
+            case CIdxTreeModel::EColumnTreeEntryName:
             {
                 if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole || i_iRole == Qt::ToolTipRole || i_iRole == Qt::ForegroundRole)
                 {
@@ -419,7 +410,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            case EColumnInternalId:
+            case CIdxTreeModel::EColumnInternalId:
             {
                 if( i_iRole == Qt::DisplayRole )
                 {
@@ -427,7 +418,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            case EColumnTreeEntryType:
+            case CIdxTreeModel::EColumnTreeEntryType:
             {
                 if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
                 {
@@ -435,7 +426,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            case EColumnIdxInTree:
+            case CIdxTreeModel::EColumnIdxInTree:
             {
                 if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
                 {
@@ -443,7 +434,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            case EColumnIdxInParentBranch:
+            case CIdxTreeModel::EColumnIdxInParentBranch:
             {
                 if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
                 {
@@ -451,7 +442,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            case EColumnKeyInTree:
+            case CIdxTreeModel::EColumnKeyInTree:
             {
                 if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
                 {
@@ -459,7 +450,7 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            case EColumnKeyInParentBranch:
+            case CIdxTreeModel::EColumnKeyInParentBranch:
             {
                 if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
                 {

@@ -28,19 +28,19 @@ may result in using the software modules.
 #define ZSSysGUI_LoggerIdxTreeModel_h
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include "ZSSysGUI/ZSSysIdxTreeThreadSafeModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CLogger;
 class CIdxTreeLoggers;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public ZS::System::GUI::CThreadSafeIdxTreeModel
+class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public CThreadSafeIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
@@ -87,10 +87,6 @@ protected: // class members (hiding class members of base class CIdxTreeModel)
 
 }; // class CModelIdxTreeLoggers
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_LoggerIdxTreeModel_h

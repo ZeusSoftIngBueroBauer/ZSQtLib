@@ -851,7 +851,7 @@ void CTreeViewIdxTreeLoggers::onCollapsed( const QModelIndex& i_modelIdx )
         if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
         {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, false);
+            //pModelIdxTree->setIsExpanded(pModelBranch, false);
         }
     }
 }
@@ -875,7 +875,7 @@ void CTreeViewIdxTreeLoggers::onExpanded( const QModelIndex& i_modelIdx )
         if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
         {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, true);
+            //pModelIdxTree->setIsExpanded(pModelBranch, true);
         }
     }
 }
@@ -958,7 +958,7 @@ void CTreeViewIdxTreeLoggers::mousePressEvent( QMouseEvent* i_pEv )
             {
                 if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
                 {
-                    if( m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeLoggers::EColumnTreeEntryName )
+                    if( m_modelIdxSelectedOnMousePressEvent.column() == CIdxTreeModel::EColumnTreeEntryName )
                     {
                         if( m_pMenuNameSpaceContext != nullptr )
                         {

@@ -59,11 +59,11 @@ Type definitions and constants
 ==============================================================================*/
 
 static const SEnumEntry s_arEnumStrIdxTreeEntryTypes[] = {
-    /*  0 */ SEnumEntry( static_cast<int>(CIdxTreeEntry::EEntryType::Root),      "Root",      "R" ),
-    /*  1 */ SEnumEntry( static_cast<int>(CIdxTreeEntry::EEntryType::Branch),    "Branch",    "B" ),
-    /*  2 */ SEnumEntry( static_cast<int>(CIdxTreeEntry::EEntryType::Leave),     "Leave",     "L" ),
-    /*  3 */ SEnumEntry( static_cast<int>(CIdxTreeEntry::EEntryType::Count),     "Count",     "*" ),
-    /*  4 */ SEnumEntry( static_cast<int>(CIdxTreeEntry::EEntryType::Undefined), "Undefined", "?" )
+    /*  0 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Root), "Root", "R"),
+    /*  1 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Branch), "Branch", "B"),
+    /*  2 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Leave), "Leave", "L"),
+    /*  3 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Count), "Count", "*"),
+    /*  4 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Undefined), "Undefined", "?")
 };
 
 
@@ -122,18 +122,7 @@ public: // ctors
 CIdxTreeEntry::CIdxTreeEntry( EEntryType i_entryType, const QString& i_strName ) :
 //-----------------------------------------------------------------------------
     m_entryType(i_entryType),
-    m_strName(i_strName),
-    m_pMtx(nullptr),
-    m_pTree(nullptr),
-    m_strKeyInTree(),
-    m_idxInTree(-1),
-    m_strlstShortcuts(),
-    m_pParentBranch(nullptr),
-    m_strKeyInParentBranch(),
-    m_idxInParentBranch(-1),
-    m_bIsAboutToBeDestroyed(false),
-    m_mappTreeEntries(),
-    m_arpTreeEntries()
+    m_strName(i_strName)
 {
 }
 
@@ -150,18 +139,7 @@ CIdxTreeEntry::CIdxTreeEntry( EEntryType i_entryType, const QString& i_strName )
 CIdxTreeEntry::CIdxTreeEntry( const CIdxTreeEntry& i_other ) :
 //-----------------------------------------------------------------------------
     m_entryType(i_other.m_entryType),
-    m_strName(i_other.m_strName),
-    m_pMtx(nullptr),
-    m_pTree(nullptr),
-    m_strKeyInTree(),
-    m_idxInTree(-1),
-    m_strlstShortcuts(),
-    m_pParentBranch(nullptr),
-    m_strKeyInParentBranch(),
-    m_idxInParentBranch(-1),
-    m_bIsAboutToBeDestroyed(false),
-    m_mappTreeEntries(),
-    m_arpTreeEntries()
+    m_strName(i_other.m_strName)
 {
 }
 
@@ -183,18 +161,6 @@ CIdxTreeEntry::~CIdxTreeEntry()
     m_bIsAboutToBeDestroyed = true;
 
     clear();
-
-    m_entryType = static_cast<EEntryType>(0);
-    //m_strName.clear();
-    m_pMtx = nullptr;
-    m_pTree = nullptr;
-    //m_strKeyInTree.clear();
-    m_idxInTree = 0;
-    m_strlstShortcuts.clear();
-    m_pParentBranch = nullptr;
-    //m_strKeyInParentBranch.clear();
-    m_idxInParentBranch = 0;
-    m_bIsAboutToBeDestroyed = false;
 }
 
 /*=============================================================================
@@ -734,6 +700,36 @@ int CIdxTreeEntry::indexOf( const QString& i_strEntryTypeSymbol, const QString& 
     return idxInParentBranch;
 }
 
+/*=============================================================================
+public: // instance methods
+=============================================================================*/
+
+//-----------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeEntry::findBranch(const QString& i_strName) const
+//-----------------------------------------------------------------------------
+{
+    QString strEntryType =
+        CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
+    QString strKeyInParentBranch = i_strName;
+    if (!strKeyInParentBranch.startsWith(strEntryType + ":")) {
+        strKeyInParentBranch.insert(0, strEntryType + ":");
+    }
+    return m_mappTreeEntries.value(strKeyInParentBranch, nullptr);
+}
+
+//-----------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeEntry::findLeave(const QString& i_strName) const
+//-----------------------------------------------------------------------------
+{
+    QString strEntryType =
+        CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
+    QString strKeyInParentBranch = i_strName;
+    if (!strKeyInParentBranch.startsWith(strEntryType + ":")) {
+        strKeyInParentBranch.insert(0, strEntryType + ":");
+    }
+    return m_mappTreeEntries.value(strKeyInParentBranch, nullptr);
+}
+
 //-----------------------------------------------------------------------------
 /*! Returns the tree entry for the given key in parent branch.
 
@@ -742,7 +738,7 @@ int CIdxTreeEntry::indexOf( const QString& i_strEntryTypeSymbol, const QString& 
     @return Pointer to child entry if an entry with the given key exists.
             nullptr otherwise.
 */
-CIdxTreeEntry* CIdxTreeEntry::find( const QString& i_strKeyInParentBranch ) const
+CIdxTreeEntry* CIdxTreeEntry::findEntry(const QString& i_strKeyInParentBranch) const
 //-----------------------------------------------------------------------------
 {
     return m_mappTreeEntries.value(i_strKeyInParentBranch, nullptr);
@@ -757,7 +753,7 @@ CIdxTreeEntry* CIdxTreeEntry::find( const QString& i_strKeyInParentBranch ) cons
     @return Pointer to child entry if an entry with the given type and name exists.
             nullptr otherwise.
 */
-CIdxTreeEntry* CIdxTreeEntry::find( const QString& i_strEntryTypeSymbol, const QString& i_strName ) const
+CIdxTreeEntry* CIdxTreeEntry::findEntry(const QString& i_strEntryTypeSymbol, const QString& i_strName) const
 //-----------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(m_pMtx);

@@ -27,12 +27,12 @@ may result in using the software modules.
 #ifndef ZSSys_IdxTreeEntry_h
 #define ZSSys_IdxTreeEntry_h
 
-#include <QtCore/qmap.h>
-#include <QtCore/qvector.h>
-
 #include "ZSSys/ZSSysDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
 #include "ZSSys/ZSSysErrResult.h"
+
+#include <QtCore/qmap.h>
+#include <QtCore/qvector.h>
 
 #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class QRecursiveMutex;
@@ -40,9 +40,7 @@ class QRecursiveMutex;
 class QMutex;
 #endif
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 
@@ -144,8 +142,8 @@ public: // instance methods
     /*! Returns the index of the entry within it's parent branches vector of child entries. */
     int indexInParentBranch() const { return m_idxInParentBranch; }
 public: // instance methods
-    bool isChildOf( const CIdxTreeEntry* i_pBranch, bool i_bOnlyDirectParent = false ) const;
-    bool isParentOf( const CIdxTreeEntry* i_pChildTreeEntry, bool i_bOnlyDirectChild = false ) const;
+    bool isChildOf(const CIdxTreeEntry* i_pBranch, bool i_bOnlyDirectParent = false) const;
+    bool isParentOf(const CIdxTreeEntry* i_pChildTreeEntry, bool i_bOnlyDirectChild = false) const;
 public: // instance methods (applying filter)
     int indexInParentBranchsChildListWithSameEntryTypes() const;
 public: // instance methods
@@ -156,11 +154,11 @@ public: // operators (for branch entries)
     /*! Returns the pointer to the child object at the given index.
         @param i_idx [in] Index of the child entry.
         @return Pointer to child entry. */
-    CIdxTreeEntry* operator [] ( int i_idx ) { return m_arpTreeEntries[i_idx]; }
+    CIdxTreeEntry* operator [] (int i_idx) { return m_arpTreeEntries[i_idx]; }
     /*! Returns the pointer to the child object at the given index.
         @param i_idx [in] Index of the child entry.
         @return Pointer to child entry. */
-    const CIdxTreeEntry* operator [] ( int i_idx ) const { return m_arpTreeEntries[i_idx]; }
+    const CIdxTreeEntry* operator [] (int i_idx) const { return m_arpTreeEntries[i_idx]; }
 public: // instance methods (for branch entries)
     /*! Returns true if the entry has no child entries. */
     bool empty() const { return (m_arpTreeEntries.size() == 0); }
@@ -176,37 +174,40 @@ public: // instance methods (for branch entries)
     CIdxTreeEntry* first() const;
     CIdxTreeEntry* last() const;
 public: // instance methods (for branch entries)
-    int indexOf( const CIdxTreeEntry* i_pChildTreeEntry ) const;
-    int indexOf( const QString& i_strKeyInParentBranch ) const;
-    int indexOf( const QString& i_strEntryTypeSymbol, const QString& i_strName ) const;
-    CIdxTreeEntry* find( const QString& i_strKeyInParentBranch ) const;
-    CIdxTreeEntry* find( const QString& i_strEntryTypeSymbol, const QString& i_strName ) const;
+    int indexOf(const CIdxTreeEntry* i_pChildTreeEntry) const;
+    int indexOf(const QString& i_strKeyInParentBranch) const;
+    int indexOf(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
 public: // instance methods  (for branch entries) (applying filter)
-    int indexOfChildInListWithSameEntryTypes( const CIdxTreeEntry* i_pChildTreeEntry ) const;
+    int indexOfChildInListWithSameEntryTypes(const CIdxTreeEntry* i_pChildTreeEntry) const;
+public: // instance methods
+    CIdxTreeEntry* findBranch(const QString& i_strName) const;
+    CIdxTreeEntry* findLeave(const QString& i_strName) const;
+    CIdxTreeEntry* findEntry(const QString& i_strKeyInParentBranch) const;
+    CIdxTreeEntry* findEntry(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
 protected: // overridables (for branch entries)
-    virtual int addChild( CIdxTreeEntry* i_pChildTreeEntry );
-    virtual int insertChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry );
-    virtual void moveChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry );
-    virtual void removeChild( CIdxTreeEntry* i_pChildTreeEntry );
-    virtual void renameChild( CIdxTreeEntry* i_pChildTreeEntry, const QString& i_strNameNew );
+    virtual int addChild(CIdxTreeEntry* i_pChildTreeEntry);
+    virtual int insertChild(int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry);
+    virtual void moveChild(int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry);
+    virtual void removeChild(CIdxTreeEntry* i_pChildTreeEntry);
+    virtual void renameChild(CIdxTreeEntry* i_pChildTreeEntry, const QString& i_strNameNew);
 protected: // overridables
-    virtual void setName( const QString& i_strName );
-    virtual void setKeyInTree( const QString& i_strKey );
-    virtual void setIndexInTree( int i_idx );
+    virtual void setName(const QString& i_strName);
+    virtual void setKeyInTree(const QString& i_strKey);
+    virtual void setIndexInTree(int i_idx);
 protected: // overridables
-    virtual void setParentBranch( CIdxTreeEntry* i_pParent );
-    virtual void setKeyInParentBranch( const QString& i_strKey );
-    virtual void setIndexInParentBranch( int i_idx );
+    virtual void setParentBranch(CIdxTreeEntry* i_pParent);
+    virtual void setKeyInParentBranch(const QString& i_strKey);
+    virtual void setIndexInParentBranch(int i_idx);
 protected: // instance methods
-    void addShortcut( const QString& i_strUniqueName );
-    void removeShortcut( const QString& i_strUniqueName );
+    void addShortcut(const QString& i_strUniqueName);
+    void removeShortcut(const QString& i_strUniqueName);
     QStringList shortcuts() const { return m_strlstShortcuts; }
     void setTree( CIdxTree* i_pTree );
 protected: // instance members
     /*!< The type may be either Root, Branch or Leave.
          Leave entries may not have children.
          A root entry may not have a parent. */
-    EEntryType m_entryType;
+    EEntryType m_entryType = EEntryType::Undefined;
     /*!< Name of node. */
     QString m_strName;
     /*!< Mutex to protect the instance if several threads may access it
@@ -214,19 +215,19 @@ protected: // instance members
          this mutex you must derive your own class for the tree entry and create the
          mutex in the constructor of the derived class. */
     #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    QRecursiveMutex* m_pMtx;
+    QRecursiveMutex* m_pMtx = nullptr;
     #else
-    QMutex* m_pMtx;
+    QMutex* m_pMtx = nullptr;
     #endif
     /*!< Reference to index tree. */
-    CIdxTree* m_pTree;
+    CIdxTree* m_pTree = nullptr;
     /*!< Unique key in the index tree:
          composed of "<EntryTypeSymbol>:<ParentPath>/<Name>"
          (e.g. "L:ZS::Data::CDataTable::Customers"). */
     QString m_strKeyInTree;
     /*!< Index of this entry in the tree's vector of entries
          ("global tree index or object Id"). */
-    int m_idxInTree;
+    int m_idxInTree = -1;
     /*!< For faster or easier access to the index tree entry
          unique names can be addes as shortcuts to the index tree.
          The shortcuts are stored in the tree entry so that they
@@ -234,15 +235,15 @@ protected: // instance members
          from the index tree together with the tree entry. */
     QStringList m_strlstShortcuts;
     /*!< Reference to the parent branch. */
-    CIdxTreeEntry* m_pParentBranch;
+    CIdxTreeEntry* m_pParentBranch = nullptr;
     /*!< Unique key of the entry in the parent branch composed of
          "<EntryTypeSymbol>:<Name>" (e.g. "L:Customers"). */
     QString m_strKeyInParentBranch;
     /*!< Index of this entry in this parent branch's vector
          of child entries ("local branch index"). */
-    int m_idxInParentBranch;
+    int m_idxInParentBranch = -1;
     /*!< True if the destructor is active. */
-    bool m_bIsAboutToBeDestroyed;
+    bool m_bIsAboutToBeDestroyed = false;
     /*!< Map with all child entries of the branch.
          Key is: "<EntryTypeSymbol>:<Name>" (e.g. "L:Customers") */
     QMap<QString, CIdxTreeEntry*> m_mappTreeEntries;
@@ -252,8 +253,6 @@ protected: // instance members
 }; // class CIdxTreeEntry
 
 
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_IdxTreeEntry_h

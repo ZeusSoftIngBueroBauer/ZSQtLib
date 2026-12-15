@@ -70,13 +70,13 @@ CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pModel = new CModelIdxTreeBranchContent(nullptr, nullptr);
+    //m_pModel = new CModelIdxTreeBranchContent(nullptr, nullptr);
 
-    setModel(m_pModel);
+    //setModel(m_pModel);
 
-    QObject::connect(
-        m_pModel, static_cast<void (CModelIdxTreeBranchContent::*)(EIdxTreeSortOrder)>(&CModelIdxTreeBranchContent::sortOrderChanged),
-        this, &CTableViewIdxTreeBranchContent::onModelSortOrderChanged );
+    //QObject::connect(
+    //    m_pModel, static_cast<void (CModelIdxTreeBranchContent::*)(EIdxTreeSortOrder)>(&CModelIdxTreeBranchContent::sortOrderChanged),
+    //    this, &CTableViewIdxTreeBranchContent::onModelSortOrderChanged );
 
     setSelectionBehavior(QAbstractItemView::SelectItems);
     setSelectionMode(QAbstractItemView::SingleSelection);
@@ -197,16 +197,13 @@ CTableViewIdxTreeBranchContent::~CTableViewIdxTreeBranchContent()
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
 
-    try
-    {
-        delete m_pModel;
-    }
-    catch(...)
-    {
-    }
+    //try {
+    //    delete m_pModel;
+    //}
+    //catch (...) {
+    //}
 
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
@@ -242,7 +239,7 @@ void CTableViewIdxTreeBranchContent::setIdxTree( CIdxTree* i_pIdxTree )
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
                 this, &CTableViewIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
         }
-        m_pModel->setIdxTree(i_pIdxTree);
+        //m_pModel->setIdxTree(i_pIdxTree);
     }
 }
 
@@ -264,14 +261,14 @@ void CTableViewIdxTreeBranchContent::setKeyInTreeOfRootEntry( const QString& i_s
         /* strMethod          */ "setKeyInTreeOfRootEntry",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pModel->setKeyInTreeOfRootEntry(i_strKeyInTree);
+    //m_pModel->setKeyInTreeOfRootEntry(i_strKeyInTree);
 }
 
 //------------------------------------------------------------------------------
 QString CTableViewIdxTreeBranchContent::getKeyInTreeOfRootEntry() const
 //------------------------------------------------------------------------------
 {
-    return m_pModel->getKeyInTreeOfRootEntry();
+    return ""; //m_pModel->getKeyInTreeOfRootEntry();
 }
 
 /*==============================================================================
@@ -292,14 +289,14 @@ void CTableViewIdxTreeBranchContent::setSortOrder( EIdxTreeSortOrder i_sortOrder
         /* strMethod          */ "setSortOrder",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pModel->setSortOrder(i_sortOrder);
+    //m_pModel->setSortOrder(i_sortOrder);
 }
 
 //------------------------------------------------------------------------------
 EIdxTreeSortOrder CTableViewIdxTreeBranchContent::sortOrder() const
 //------------------------------------------------------------------------------
 {
-    return m_pModel->sortOrder();
+    return EIdxTreeSortOrder::ConfigAscending; //m_pModel->sortOrder();
 }
 
 /*==============================================================================

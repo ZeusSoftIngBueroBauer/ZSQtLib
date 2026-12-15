@@ -212,8 +212,8 @@ QIcon* CThreadSafeIdxTreeModel::s_pIconRoot = nullptr;
 QIcon* CThreadSafeIdxTreeModel::s_pIconBranch = nullptr;
 QIcon* CThreadSafeIdxTreeModel::s_pIconLeave = nullptr;
 
-QHash<int, QByteArray> CIdxTreeModel::s_roleNames;
-QHash<QByteArray, int> CIdxTreeModel::s_roleValues;
+QHash<int, QByteArray> CThreadSafeIdxTreeModel::s_roleNames;
+QHash<QByteArray, int> CThreadSafeIdxTreeModel::s_roleValues;
 
 /*==============================================================================
 public: // class methods
@@ -1101,7 +1101,7 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAdded( const QString& i_strKeyInTree
             pModelTreeEntry = new CModelIdxTreeEntry(pTreeEntry);
         }
         if (pModelTreeEntry != nullptr) {
-            int idxInParentBranch = pModelParentBranch->add(pModelTreeEntry);
+            int idxInParentBranch = pModelParentBranch->addChild(pModelTreeEntry);
             m_mappModelTreeEntries.insert(i_strKeyInTree, pModelTreeEntry);
             QModelIndex modelIdxParent = _createIndex(pModelParentBranch->indexInParentBranch(), 0, pModelParentBranch);
             _beginInsertRows(modelIdxParent, idxInParentBranch, idxInParentBranch);
@@ -1213,8 +1213,8 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAboutToBeMoved(
             " to " + i_strTargetBranchPath + " with index " + QString::number(i_idxInTargetBranch);
         throw CException(__FILE__, __LINE__, EResultInvalidMethodCall, strAddErrInfo);
     }
-    pModelTreeEntrySourceParentBranch->remove(pModelTreeEntry);
-    int idxInParentBranch = pModelEntryTargetBranch->insert(i_idxInTargetBranch, pModelTreeEntry);
+    pModelTreeEntrySourceParentBranch->removeChild(pModelTreeEntry);
+    int idxInParentBranch = pModelEntryTargetBranch->insertChild(i_idxInTargetBranch, pModelTreeEntry);
     if (idxInParentBranch != i_idxInTargetBranch) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
@@ -1378,7 +1378,7 @@ void CThreadSafeIdxTreeModel::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
                 throw CException(__FILE__, __LINE__, EResultObjNotInList, strKeyInTree);
             }
             m_mappModelTreeEntries.remove(strKeyInTree);
-            pModelParentBranch->remove(i_pModelTreeEntry);
+            pModelParentBranch->removeChild(i_pModelTreeEntry);
             _endRemoveRows();
         }
     }

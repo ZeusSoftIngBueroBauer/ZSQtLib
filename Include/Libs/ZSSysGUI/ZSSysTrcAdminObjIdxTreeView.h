@@ -27,27 +27,19 @@ may result in using the software modules.
 #ifndef ZSSysGUI_TrcAdminObjIdxTreeView_h
 #define ZSSysGUI_TrcAdminObjIdxTreeView_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qstyleditemdelegate.h>
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
 
-namespace ZS
-{
-namespace System
+#include <QtWidgets/qstyleditemdelegate.h>
+#include <QtWidgets/qtreeview.h>
+
+namespace ZS::System
 {
 class CIdxTreeTrcAdminObjs;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CModelIdxTreeTrcAdminObjs;
 
@@ -92,30 +84,26 @@ protected slots:
     void onActionNameSpaceSetAdminObjsMethodNameFilterTriggered( bool i_bChecked );
     void onActionNameSpaceSetAdminObjsTraceDataFilterTriggered( bool i_bChecked );
 protected: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree;
-    CModelIdxTreeTrcAdminObjs* m_pModel;
-    QMenu* m_pMenuNameSpaceContext;
-    QAction* m_pActionNameSpaceTitle;
-    QAction* m_pActionNameSpaceExpand;
-    QAction* m_pActionNameSpaceCollapse;
-    QAction* m_pActionNameSpaceEnableAdminObjs;
-    QAction* m_pActionNameSpaceDisableAdminObjs;
-    QAction* m_pActionNameSpaceSetAdminObjsMethodCallsDetailLevel;
-    QAction* m_pActionNameSpaceSetAdminObjsRuntimeInfoDetailLevel;
-    QAction* m_pActionNameSpaceSetAdminObjsObjNameFilter;
-    QAction* m_pActionNameSpaceSetAdminObjsMethodNameFilter;
-    QAction* m_pActionNameSpaceSetAdminObjsTraceDataFilter;
+    CIdxTreeTrcAdminObjs* m_pIdxTree = nullptr;
+    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
+    QMenu* m_pMenuNameSpaceContext = nullptr;
+    QAction* m_pActionNameSpaceTitle = nullptr;
+    QAction* m_pActionNameSpaceExpand = nullptr;
+    QAction* m_pActionNameSpaceCollapse = nullptr;
+    QAction* m_pActionNameSpaceEnableAdminObjs = nullptr;
+    QAction* m_pActionNameSpaceDisableAdminObjs = nullptr;
+    QAction* m_pActionNameSpaceSetAdminObjsMethodCallsDetailLevel = nullptr;
+    QAction* m_pActionNameSpaceSetAdminObjsRuntimeInfoDetailLevel = nullptr;
+    QAction* m_pActionNameSpaceSetAdminObjsObjNameFilter = nullptr;
+    QAction* m_pActionNameSpaceSetAdminObjsMethodNameFilter = nullptr;
+    QAction* m_pActionNameSpaceSetAdminObjsTraceDataFilter = nullptr;
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CTreeViewIdxTreeTrcAdminObjs
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_TrcAdminObjIdxTreeView_h

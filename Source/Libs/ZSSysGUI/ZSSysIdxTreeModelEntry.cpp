@@ -30,8 +30,6 @@ may result in using the software modules.
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
-#if 0
-
 using namespace ZS::System;
 using namespace ZS::System::GUI;
 
@@ -91,7 +89,7 @@ CModelIdxTreeEntry::~CModelIdxTreeEntry()
     }
 
     if (m_pParentBranch != nullptr) {
-        m_pParentBranch->remove(this);
+        m_pParentBranch->removeChild(this);
     }
 }
 
@@ -374,10 +372,8 @@ int CModelIdxTreeEntry::indexOfChildInListWithSameEntryTypes(
             break;
         }
     }
-
     return idxInParentBranch;
-
-} // indexOfChildInListWithSameEntryTypes
+}
 
 /*=============================================================================
 public: // instance methods
@@ -390,7 +386,7 @@ CModelIdxTreeEntry* CModelIdxTreeEntry::findBranch( const QString& i_strName ) c
     QString strEntryType =
         CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strKeyInParentBranch = i_strName;
-    if( !strKeyInParentBranch.startsWith(strEntryType + ":") ) {
+    if (!strKeyInParentBranch.startsWith(strEntryType + ":")) {
         strKeyInParentBranch.insert(0, strEntryType + ":");
     }
     return m_mappModelTreeEntries.value(strKeyInParentBranch, nullptr);
@@ -403,7 +399,7 @@ CModelIdxTreeEntry* CModelIdxTreeEntry::findLeave( const QString& i_strName ) co
     QString strEntryType =
         CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
     QString strKeyInParentBranch = i_strName;
-    if( !strKeyInParentBranch.startsWith(strEntryType + ":") ) {
+    if (!strKeyInParentBranch.startsWith(strEntryType + ":")) {
         strKeyInParentBranch.insert(0, strEntryType + ":");
     }
     return m_mappModelTreeEntries.value(strKeyInParentBranch, nullptr);
@@ -433,7 +429,7 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::add( CModelIdxTreeEntry* i_pModelTreeEntry )
+int CModelIdxTreeEntry::addChild( CModelIdxTreeEntry* i_pModelTreeEntry )
 //-----------------------------------------------------------------------------
 {
     QString strKeyInParentBranch = i_pModelTreeEntry->keyInParentBranch();
@@ -478,7 +474,75 @@ int CModelIdxTreeEntry::add( CModelIdxTreeEntry* i_pModelTreeEntry )
 }
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
+int CModelIdxTreeEntry::insertChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTreeEntry )
+//-----------------------------------------------------------------------------
+{
+    int idxInParentBranch = -1;
+    QString strEntryType = i_pChildTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
+    QString strKeyInParentBranch = strEntryType + ":" + i_pChildTreeEntry->name();
+    if (i_pChildTreeEntry->parentBranch() != nullptr) {
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + " already belongs to "
+            + i_pChildTreeEntry->parentBranch()->keyInTree();
+        SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+            NameSpace(), ClassName(), keyInTree(), "insertChild",
+            EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
+        throw CException(__FILE__, __LINE__, errResultInfo);
+    }
+    if (m_mappModelTreeEntries.contains(strKeyInParentBranch)) {
+        SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+            NameSpace(), ClassName(), keyInTree(), "insertChild",
+            EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strKeyInParentBranch);
+        throw CException(__FILE__, __LINE__, errResultInfo);
+    }
+    if (i_iIdx >= 0 && i_iIdx < m_arpTreeEntries.size()) {
+        idxInParentBranch = i_iIdx;
+        m_arpTreeEntries.insert(idxInParentBranch, i_pChildTreeEntry);
+        for (int idxEntry = idxInParentBranch+1; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
+            CModelIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
+            pTreeEntry->setIndexInParentBranch(idxEntry);
+        }
+    }
+    else {
+        idxInParentBranch = m_arpTreeEntries.size();
+        m_arpTreeEntries.append(i_pChildTreeEntry);
+    }
+    m_mappModelTreeEntries.insert(strKeyInParentBranch, i_pChildTreeEntry);
+    i_pChildTreeEntry->setParentBranch(this);
+    i_pChildTreeEntry->setIndexInParentBranch(idxInParentBranch);
+    return idxInParentBranch;
+}
+
+//-----------------------------------------------------------------------------
+void CModelIdxTreeEntry::moveChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTreeEntry )
+//-----------------------------------------------------------------------------
+{
+    if (i_pChildTreeEntry->parentBranch() == nullptr) {
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() + " does not belong to any parent";
+        SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+            NameSpace(), ClassName(), keyInTree(), "moveChild",
+            EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
+        throw CException(__FILE__, __LINE__, errResultInfo);
+    }
+    if (i_iIdx < 0 || i_iIdx > m_arpTreeEntries.size()) {
+        QString strAddErrInfo = i_pChildTreeEntry->keyInTree() +
+            " index " + QString::number(i_iIdx) + " is out of range";
+        SErrResultInfo errResultInfo = ZS::System::SErrResultInfo(
+            NameSpace(), ClassName(), keyInTree(), "moveChild",
+            EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strAddErrInfo);
+        throw CException(__FILE__, __LINE__, errResultInfo);
+    }
+    int iIdxPrev = i_pChildTreeEntry->indexInParentBranch();
+    int iFirstIdxToBeCorrected = i_iIdx < iIdxPrev ? i_iIdx : iIdxPrev;
+    m_arpTreeEntries.remove(iIdxPrev);
+    m_arpTreeEntries.insert(i_iIdx, i_pChildTreeEntry);
+    for (int idxEntry = iFirstIdxToBeCorrected; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
+        CModelIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
+        pTreeEntry->setIndexInParentBranch(idxEntry);
+    }
+}
+
+//-----------------------------------------------------------------------------
+void CModelIdxTreeEntry::removeChild(CModelIdxTreeEntry* i_pModelTreeEntry)
 //-----------------------------------------------------------------------------
 {
     int idxInParentBranch = i_pModelTreeEntry->indexInParentBranch();
@@ -504,7 +568,7 @@ void CModelIdxTreeEntry::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
 }
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::remove( const QString& i_strKeyInParentBranch )
+void CModelIdxTreeEntry::removeChild(const QString& i_strKeyInParentBranch)
 //-----------------------------------------------------------------------------
 {
     CModelIdxTreeEntry* pModelTreeEntry = m_mappModelTreeEntries.value(i_strKeyInParentBranch, nullptr);
@@ -583,5 +647,3 @@ void CModelIdxTreeEntry::setIsExpanded( bool i_bIsExpanded )
 {
     m_bIsExpanded = i_bIsExpanded;
 }
-
-#endif // #if 0

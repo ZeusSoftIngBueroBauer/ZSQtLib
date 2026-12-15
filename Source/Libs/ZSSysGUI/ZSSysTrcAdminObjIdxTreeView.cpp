@@ -78,27 +78,11 @@ CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
     QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent),
-    m_pIdxTree(i_pIdxTree),
-    m_pModel(nullptr),
-    m_pMenuNameSpaceContext(nullptr),
-    m_pActionNameSpaceTitle(nullptr),
-    m_pActionNameSpaceExpand(nullptr),
-    m_pActionNameSpaceCollapse(nullptr),
-    m_pActionNameSpaceEnableAdminObjs(nullptr),
-    m_pActionNameSpaceDisableAdminObjs(nullptr),
-    m_pActionNameSpaceSetAdminObjsMethodCallsDetailLevel(nullptr),
-    m_pActionNameSpaceSetAdminObjsRuntimeInfoDetailLevel(nullptr),
-    m_pActionNameSpaceSetAdminObjsObjNameFilter(nullptr),
-    m_pActionNameSpaceSetAdminObjsMethodNameFilter(nullptr),
-    m_pActionNameSpaceSetAdminObjsTraceDataFilter(nullptr),
-    m_modelIdxSelectedOnMousePressEvent(),
-    m_modelIdxSelectedOnMouseReleaseEvent(),
-    m_pTrcAdminObj(nullptr)
+    m_pIdxTree(i_pIdxTree)
 {
     setObjectName( QString(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName()) );
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
-
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
@@ -222,8 +206,7 @@ CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
     QObject::connect(
         m_pActionNameSpaceSetAdminObjsTraceDataFilter, &QAction::triggered,
         this, &CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsTraceDataFilterTriggered);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeTrcAdminObjs::~CTreeViewIdxTreeTrcAdminObjs()
@@ -245,25 +228,7 @@ CTreeViewIdxTreeTrcAdminObjs::~CTreeViewIdxTreeTrcAdminObjs()
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pIdxTree = nullptr;
-    m_pModel = nullptr;
-    m_pMenuNameSpaceContext = nullptr;
-    m_pActionNameSpaceTitle = nullptr;
-    m_pActionNameSpaceExpand = nullptr;
-    m_pActionNameSpaceCollapse = nullptr;
-    m_pActionNameSpaceEnableAdminObjs = nullptr;
-    m_pActionNameSpaceDisableAdminObjs = nullptr;
-    m_pActionNameSpaceSetAdminObjsMethodCallsDetailLevel = nullptr;
-    m_pActionNameSpaceSetAdminObjsRuntimeInfoDetailLevel = nullptr;
-    m_pActionNameSpaceSetAdminObjsObjNameFilter = nullptr;
-    m_pActionNameSpaceSetAdminObjsMethodNameFilter = nullptr;
-    m_pActionNameSpaceSetAdminObjsTraceDataFilter = nullptr;
-    //m_modelIdxSelectedOnMousePressEvent;
-    //m_modelIdxSelectedOnMouseReleaseEvent;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // overridable slots of base class QTreeView
@@ -434,11 +399,11 @@ void CTreeViewIdxTreeTrcAdminObjs::onCollapsed( const QModelIndex& i_modelIdx )
         /* strMethodInArgs    */ strMthInArgs );
 
     if (i_modelIdx.isValid()) {
-        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
+        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, false);
+            //pModelIdxTree->setIsExpanded(pModelBranch, false);
         }
     }
 }
@@ -464,11 +429,11 @@ void CTreeViewIdxTreeTrcAdminObjs::onExpanded( const QModelIndex& i_modelIdx )
         // Cannot invoke resizeColumnToContents as this leads to an exception.
         #endif
 
-        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
+        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, true);
+            //pModelIdxTree->setIsExpanded(pModelBranch, true);
         }
     }
 }
@@ -560,7 +525,7 @@ void CTreeViewIdxTreeTrcAdminObjs::mousePressEvent( QMouseEvent* i_pEv )
         if (pModelTreeEntry != nullptr) {
             if (i_pEv->buttons() & Qt::RightButton) {
                 if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-                    if (m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnTreeEntryName) {
+                    if (m_modelIdxSelectedOnMousePressEvent.column() == CIdxTreeModel::EColumnTreeEntryName) {
                         if (m_pMenuNameSpaceContext != nullptr) {
                             m_pActionNameSpaceTitle->setText( "Name Space: " + pModelTreeEntry->name() );
                             m_pMenuNameSpaceContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
@@ -682,7 +647,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceExpandTriggered( bool i_bChe
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
+        for (int idxClm = 0; idxClm < CModelIdxTreeTrcAdminObjs::EColumnCount; idxClm++) {
             resizeColumnToContents(idxClm);
         }
     }

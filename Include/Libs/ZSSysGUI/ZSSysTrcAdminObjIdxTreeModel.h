@@ -28,6 +28,7 @@ may result in using the software modules.
 #define ZSSysGUI_TrcAdminObjIdxTreeModel_h
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include "ZSSysGUI/ZSSysIdxTreeThreadSafeModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
 namespace ZS::System
@@ -39,7 +40,7 @@ class CIdxTreeTrcAdminObjs;
 namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeTrcAdminObjs : public ZS::System::GUI::CIdxTreeModel
+class ZSSYSGUIDLL_API CModelIdxTreeTrcAdminObjs : public CThreadSafeIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT

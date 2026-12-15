@@ -48,7 +48,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CModelIdxTreeEntry"; }
 public: // ctors and dtor
-    CModelIdxTreeEntry( CIdxTreeEntry* i_pTreeEntry );
+    CModelIdxTreeEntry(CIdxTreeEntry* i_pTreeEntry);
     virtual ~CModelIdxTreeEntry();
 public: // instance methods
     CIdxTreeEntry* getIdxTreeEntry();
@@ -57,7 +57,7 @@ public: // instance methods
     bool isBranch() const;
     bool isLeave() const;
     QString entryTypeSymbol() const;
-    QString entryType2Str( int i_alias = ZS::System::EEnumEntryAliasStrName ) const;
+    QString entryType2Str(int i_alias = ZS::System::EEnumEntryAliasStrName) const;
 public: // instance methods
     void setKeyInTree( const QString& i_strNewKeyInTree );
     QString keyInTree() const;
@@ -71,14 +71,14 @@ public: // instance methods
 public: // instance methods (applying filter)
     int indexInParentBranchsChildListWithSameEntryTypes() const;
 public: // instance methods
-    void setIsSelected( bool i_bIsSelected );
+    void setIsSelected(bool i_bIsSelected);
     bool isSelected() const { return m_bIsSelected; }
 public: // instance methods
-    void setParentBranch( CModelIdxTreeEntry* i_pParent ) { m_pParentBranch = i_pParent; }
-    void setIndexInParentBranch( int i_idx ) { m_idxInParentBranch = i_idx; }
+    void setParentBranch(CModelIdxTreeEntry* i_pParent) { m_pParentBranch = i_pParent; }
+    void setIndexInParentBranch(int i_idx) { m_idxInParentBranch = i_idx; }
 public: // operators
-    CModelIdxTreeEntry* operator [] ( int i_idx ) { return m_arpTreeEntries[i_idx]; }
-    const CModelIdxTreeEntry* operator [] ( int i_idx ) const { return m_arpTreeEntries[i_idx]; }
+    CModelIdxTreeEntry* operator [] (int i_idx) { return m_arpTreeEntries[i_idx]; }
+    const CModelIdxTreeEntry* operator [] (int i_idx) const { return m_arpTreeEntries[i_idx]; }
 public: // instance methods
     bool empty() const { return m_arpTreeEntries.empty(); }
     int count() const { return m_arpTreeEntries.size(); }
@@ -86,27 +86,27 @@ public: // instance methods
     int size() const { return m_arpTreeEntries.size(); }
     CModelIdxTreeEntry* at( int i_idx ) const { return m_arpTreeEntries.at(i_idx); }
 public: // instance methods
-    int indexOf( CModelIdxTreeEntry* i_pModelTreeEntry ) const;
-    int indexOf( const QString& i_strKeyInParentBranch ) const;
-    int indexOf( const QString& i_strEntryType, const QString& i_strName ) const;
+    int indexOf(CModelIdxTreeEntry* i_pModelTreeEntry) const;
+    int indexOf(const QString& i_strKeyInParentBranch) const;
+    int indexOf(const QString& i_strEntryType, const QString& i_strName) const;
 public: // instance methods (applying filter)
-    int indexOfChildInListWithSameEntryTypes( const CModelIdxTreeEntry* i_pModelTreeEntry ) const;
+    int indexOfChildInListWithSameEntryTypes(const CModelIdxTreeEntry* i_pModelTreeEntry) const;
 public: // instance methods
     CModelIdxTreeEntry* findBranch(const QString& i_strName) const;
     CModelIdxTreeEntry* findLeave(const QString& i_strName) const;
     CModelIdxTreeEntry* findEntry(const QString& i_strKeyInParentBranch) const;
     CModelIdxTreeEntry* findEntry(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
 public: // instance methods
-    int add(CModelIdxTreeEntry* i_pModelTreeEntry);
-    int insert(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
-    void move(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
-    void remove(CModelIdxTreeEntry* i_pModelTreeEntry);
-    void remove(const QString& i_strKeyInParentBranch);
+    int addChild(CModelIdxTreeEntry* i_pModelTreeEntry);
+    int insertChild(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
+    void moveChild(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
+    void removeChild(CModelIdxTreeEntry* i_pModelTreeEntry);
+    void removeChild(const QString& i_strKeyInParentBranch);
     void clearWithoutDelete();
 protected: // instance methods
     void onChildRenamed(CModelIdxTreeEntry* i_pModelTreeEntry, const QString& i_strNamePrev);
 public: // instance methods
-    void setIsExpanded( bool i_bIsExpanded );
+    void setIsExpanded(bool i_bIsExpanded);
     bool isExpanded() const { return m_bIsExpanded; }
 protected: // instance methods (index tree entry properties)
     CIdxTree* m_pIdxTree = nullptr;
