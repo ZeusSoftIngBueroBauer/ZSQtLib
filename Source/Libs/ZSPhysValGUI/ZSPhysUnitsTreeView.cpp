@@ -29,7 +29,6 @@ may result in using the software modules.
 
 #include "ZSPhysValGUI/ZSPhysUnitsTreeView.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 
 #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 #include <QtGui/qmenu.h>
@@ -269,16 +268,12 @@ protected slots:
 void CTreeViewUnits::onCollapsed( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
+        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, false);
+            //pModelIdxTree->setIsExpanded(pModelBranch, false);
         }
     }
 }
@@ -287,22 +282,17 @@ void CTreeViewUnits::onCollapsed( const QModelIndex& i_modelIdx )
 void CTreeViewUnits::onExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
         //resizeColumnToContents(i_modelIdx.column());
         #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         // Cannot invoke resizeColumnToContents as this leads to an exception.
         #endif
-
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
+        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, true);
+            //pModelIdxTree->setIsExpanded(pModelBranch, true);
         }
     }
 }

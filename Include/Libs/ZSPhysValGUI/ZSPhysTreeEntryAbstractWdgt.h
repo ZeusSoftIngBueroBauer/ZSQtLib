@@ -27,23 +27,15 @@ may result in using the software modules.
 #ifndef ZSPhysValGUI_PhysTreeEntryAbstractWdgt_h
 #define ZSPhysValGUI_PhysTreeEntryAbstractWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSPhysValGUI/ZSPhysValGUIDllMain.h"
+#include <QtWidgets/qwidget.h>
 
-namespace ZS
-{
-namespace PhysVal
+namespace ZS::PhysVal
 {
 class CIdxTreeUnits;
+}
 
-namespace GUI
+namespace ZS::PhysVal::GUI
 {
 //******************************************************************************
 class ZSPHYSVALGUIDLL_API CWdgtAbstractTreeEntry : public QWidget
@@ -64,17 +56,13 @@ public: // overridables
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTreeUnits* m_pIdxTree;
+    CIdxTreeUnits* m_pIdxTree = nullptr;
     QString m_strKeyInTreeOfRootEntry;
-    int m_cxLblWidth;
-    int m_cxEdtWidth;
+    int m_cxLblWidth = 140;
+    int m_cxEdtWidth = 200;
 
 }; // class CWdgtAbstractTreeEntry
 
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::PhysVal::GUI
 
 #endif // #ifndef ZSPhysValGUI_PhysTreeEntryAbstractWdgt_h

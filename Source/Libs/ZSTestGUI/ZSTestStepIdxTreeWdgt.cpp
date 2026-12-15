@@ -28,7 +28,6 @@ may result in using the software modules.
 #include "ZSTestGUI/ZSTestStepIdxTreeModel.h"
 #include "ZSTestGUI/ZSTestStepIdxTreeView.h"
 #include "ZSTestGUI/ZSTestStepWdgt.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSTest/ZSTestStep.h"
 
 #include <QtCore/qsettings.h>

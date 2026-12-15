@@ -25,7 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSSysGUI/ZSSysIdxTreeThreadSafeModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
+#include "ZSSysGUI/ZSSysIdxTreeThreadSafeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #ifdef ZS_TRACE_GUI_MODELS
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -70,7 +70,7 @@ class CThreadSafeIdxTreeModel : public QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CThreadSafeIdxTreeModel::iterator::operator * () const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModel::iterator::operator * () const
 //------------------------------------------------------------------------------
 {
     return m_pModelTreeEntryCurr;
@@ -137,7 +137,7 @@ CThreadSafeIdxTreeModel::iterator& CThreadSafeIdxTreeModel::iterator::operator +
     if (m_pModelTreeEntryCurr == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError, "m_pModelTreeEntryCurr == nullptr");
     }
-    CModelIdxTreeEntry* pModelTreeEntryNew = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntryNew = nullptr;
     if (m_traversalOrder == ETraversalOrder::Index) {
         int idxInTree = m_pModelTreeEntryCurr->indexInTree();
         CIdxTree* pIdxTree = dynamic_cast<CIdxTree*>(m_pModel->idxTree());
@@ -151,7 +151,7 @@ CThreadSafeIdxTreeModel::iterator& CThreadSafeIdxTreeModel::iterator::operator +
     }
     else if (m_traversalOrder == ETraversalOrder::PreOrder) {
         if (m_pModelTreeEntryCurr == m_pModel->m_pModelRootEntry) {
-            CModelIdxTreeEntry* pModelBranchCurr = m_pModel->m_pModelRootEntry;
+            CThreadSafeIdxTreeModelEntry* pModelBranchCurr = m_pModel->m_pModelRootEntry;
             if (pModelBranchCurr->count() > 0) {
                 pModelTreeEntryNew = pModelBranchCurr->at(0);
             }
@@ -159,7 +159,7 @@ CThreadSafeIdxTreeModel::iterator& CThreadSafeIdxTreeModel::iterator::operator +
         else {
             if (m_pModelTreeEntryCurr->isLeave()) {
                 int idxInParentBranch = m_pModelTreeEntryCurr->indexInParentBranch();
-                CModelIdxTreeEntry* pModelBranchParent = m_pModelTreeEntryCurr->parentBranch();
+                CThreadSafeIdxTreeModelEntry* pModelBranchParent = m_pModelTreeEntryCurr->parentBranch();
                 if (idxInParentBranch >= (pModelBranchParent->count()-1)) {
                     idxInParentBranch = pModelBranchParent->indexInParentBranch();
                     pModelBranchParent = pModelBranchParent->parentBranch();
@@ -173,13 +173,13 @@ CThreadSafeIdxTreeModel::iterator& CThreadSafeIdxTreeModel::iterator::operator +
                 }
             }
             else {
-                CModelIdxTreeEntry* pModelBranchCurr = m_pModelTreeEntryCurr;
+                CThreadSafeIdxTreeModelEntry* pModelBranchCurr = m_pModelTreeEntryCurr;
                 if (pModelBranchCurr->count() > 0) {
                     pModelTreeEntryNew = pModelBranchCurr->at(0);
                 }
                 else {
                     int idxInParentBranch = pModelBranchCurr->indexInParentBranch();
-                    CModelIdxTreeEntry* pModelBranchParent = pModelBranchCurr->parentBranch();
+                    CThreadSafeIdxTreeModelEntry* pModelBranchParent = pModelBranchCurr->parentBranch();
                     while (pModelBranchParent != nullptr && idxInParentBranch >= (pModelBranchParent->count()-1)) {
                         pModelBranchCurr = pModelBranchParent;
                         idxInParentBranch = pModelBranchCurr->indexInParentBranch();
@@ -228,7 +228,7 @@ QString CThreadSafeIdxTreeModel::modelIdx2Str(
     if( !i_modelIdx.isValid() ) {
         str = "Invalid";
     } else {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        CThreadSafeIdxTreeModelEntry* pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
         str  = "Row: " + QString::number(i_modelIdx.row());
         if( i_iRole >= static_cast<int>(CIdxTreeModel::ERole::FirstDataColumnRole) ) {
             str += ", Clm: " + QString::number(i_modelIdx.column());
@@ -520,7 +520,7 @@ void CThreadSafeIdxTreeModel::setIdxTree( QObject* i_pIdxTree )
             setObjectName(m_pIdxTree->objectName());
             if (m_pIdxTree->root() != nullptr) {
                 _beginInsertRows(QModelIndex(), 0, 0);
-                m_pModelRootEntry = new CModelIdxTreeEntry(m_pIdxTree->root());
+                m_pModelRootEntry = new CThreadSafeIdxTreeModelEntry(m_pIdxTree->root());
                 // The root entry will neither be added to the list nor to the map of tree entries.
                 m_pModelRootEntry->setIndexInParentBranch(0);
                 _endInsertRows();
@@ -604,10 +604,10 @@ QString CThreadSafeIdxTreeModel::getTreeEntryTypeAsString( const QModelIndex& i_
 //------------------------------------------------------------------------------
 {
     QString strEntryType = "?";
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -621,10 +621,10 @@ QString CThreadSafeIdxTreeModel::getTreeEntryName( const QModelIndex& i_modelIdx
 //------------------------------------------------------------------------------
 {
     QString strEntryName;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -638,10 +638,10 @@ QString CThreadSafeIdxTreeModel::getTreeEntryPath( const QModelIndex& i_modelIdx
 //------------------------------------------------------------------------------
 {
     QString strEntryPath;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -655,10 +655,10 @@ QString CThreadSafeIdxTreeModel::getTreeEntryAbsoluteNodePath( const QModelIndex
 //------------------------------------------------------------------------------
 {
     QString strEntryPath;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -686,10 +686,10 @@ QString CThreadSafeIdxTreeModel::getTreeEntryKeyInTree( const QModelIndex& i_mod
 //------------------------------------------------------------------------------
 {
     QString strEntryKey;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -703,10 +703,10 @@ int CThreadSafeIdxTreeModel::getTreeEntryIndexInTree( const QModelIndex& i_model
 //------------------------------------------------------------------------------
 {
     int idx = -1;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -720,10 +720,10 @@ QString CThreadSafeIdxTreeModel::getTreeEntryKeyInParentPath( const QModelIndex&
 //------------------------------------------------------------------------------
 {
     QString strEntryKey;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -737,10 +737,10 @@ int CThreadSafeIdxTreeModel::getTreeEntryKeyIndexInParentPath( const QModelIndex
 //------------------------------------------------------------------------------
 {
     int idx = -1;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
     if( pModelTreeEntry != nullptr )
     {
@@ -754,7 +754,7 @@ public: // instance methods
 ==============================================================================*/
 
 ////------------------------------------------------------------------------------
-//void CThreadSafeIdxTreeModel::setIsExpanded( CModelIdxTreeEntry* i_pModelBranch, bool i_bIsExpanded )
+//void CThreadSafeIdxTreeModel::setIsExpanded( CThreadSafeIdxTreeModelEntry* i_pModelBranch, bool i_bIsExpanded )
 ////------------------------------------------------------------------------------
 //{
 //    #ifdef ZS_TRACE_GUI_MODELS
@@ -789,10 +789,10 @@ public: // instance methods
 //} // setIsExpanded
 //
 ////------------------------------------------------------------------------------
-//bool CThreadSafeIdxTreeModel::areAllParentBranchesExpanded( CModelIdxTreeEntry* i_pModelBranch ) const
+//bool CThreadSafeIdxTreeModel::areAllParentBranchesExpanded( CThreadSafeIdxTreeModelEntry* i_pModelBranch ) const
 ////------------------------------------------------------------------------------
 //{
-//    CModelIdxTreeEntry* pModelBranchParent = i_pModelBranch->parentBranch();
+//    CThreadSafeIdxTreeModelEntry* pModelBranchParent = i_pModelBranch->parentBranch();
 //
 //    bool bAre = pModelBranchParent == nullptr ? true : pModelBranchParent->isExpanded();
 //
@@ -812,7 +812,7 @@ public: // instance methods
 
 ////------------------------------------------------------------------------------
 //void CThreadSafeIdxTreeModel::setIsSelected(
-//    CModelIdxTreeEntry* i_pModelTreeEntry,
+//    CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry,
 //    bool                i_bIsSelected,
 //    bool                i_bRecursive )
 ////------------------------------------------------------------------------------
@@ -841,11 +841,11 @@ public: // instance methods
 //    {
 //        if( i_pModelTreeEntry->isRoot() || i_pModelTreeEntry->isBranch() )
 //        {
-//            CModelIdxTreeEntry* pModelBranch = i_pModelTreeEntry;
+//            CThreadSafeIdxTreeModelEntry* pModelBranch = i_pModelTreeEntry;
 //
 //            for( int idxModelTreeEntry = 0; idxModelTreeEntry < pModelBranch->count(); ++idxModelTreeEntry )
 //            {
-//                CModelIdxTreeEntry* pModelTreeEntry = pModelBranch->at(idxModelTreeEntry);
+//                CThreadSafeIdxTreeModelEntry* pModelTreeEntry = pModelBranch->at(idxModelTreeEntry);
 //                setIsSelected(pModelTreeEntry, i_bIsSelected, i_bRecursive);
 //            }
 //        }
@@ -868,7 +868,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findBranch(const QString& i_strPath) const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModel::findBranch(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
     QString strEntryType = CIdxTreeEntry::entryType2Str(
@@ -884,7 +884,7 @@ CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findBranch(const QString& i_strPath
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findBranch(
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModel::findBranch(
     const QString& i_strParentPath, const QString& i_strBranchName) const
 //------------------------------------------------------------------------------
 {
@@ -904,7 +904,7 @@ CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findBranch(
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findLeave(const QString& i_strPath) const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModel::findLeave(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
     QString strEntryType = CIdxTreeEntry::entryType2Str(
@@ -920,7 +920,7 @@ CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findLeave(const QString& i_strPath)
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findLeave(
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModel::findLeave(
     const QString& i_strParentPath, const QString& i_strLeaveName) const
 //------------------------------------------------------------------------------
 {
@@ -940,10 +940,10 @@ CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findLeave(
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CThreadSafeIdxTreeModel::findEntry(const QString& i_strKeyInTree) const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModel::findEntry(const QString& i_strKeyInTree) const
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
     if (m_pModelRootEntry != nullptr && m_pModelRootEntry->keyInTree().compare(i_strKeyInTree) == 0) {
         pModelTreeEntry = m_pModelRootEntry;
     }
@@ -973,7 +973,7 @@ QModelIndex CThreadSafeIdxTreeModel::index( const QString& i_strKeyInTree, int i
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
     int iRow = -1;
     int iClm = i_iClm >= 0 ? i_iClm : 0;
     if (pModelTreeEntry != nullptr) {
@@ -1080,10 +1080,10 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAdded( const QString& i_strKeyInTree
 
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
     CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(i_strKeyInTree);
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
     if (pTreeEntry != nullptr && pModelTreeEntry == nullptr) {
         CIdxTreeEntry* pParentBranch = pTreeEntry->parentBranch();
-        CModelIdxTreeEntry* pModelParentBranch = m_pModelRootEntry;
+        CThreadSafeIdxTreeModelEntry* pModelParentBranch = m_pModelRootEntry;
         if (pParentBranch != m_pIdxTree->root()) {
             pModelParentBranch = findEntry(pParentBranch->keyInTree());
             // Must not happen as on adding a node to the index tree all parent
@@ -1095,10 +1095,10 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAdded( const QString& i_strKeyInTree
             }
         }
         if (pTreeEntry->isBranch()) {
-            pModelTreeEntry = new CModelIdxTreeEntry(pTreeEntry);
+            pModelTreeEntry = new CThreadSafeIdxTreeModelEntry(pTreeEntry);
         }
         else if (pTreeEntry->isLeave()) {
-            pModelTreeEntry = new CModelIdxTreeEntry(pTreeEntry);
+            pModelTreeEntry = new CThreadSafeIdxTreeModelEntry(pTreeEntry);
         }
         if (pModelTreeEntry != nullptr) {
             int idxInParentBranch = pModelParentBranch->addChild(pModelTreeEntry);
@@ -1134,7 +1134,7 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryChanged( const QString& i_strKeyInTr
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
     if (pModelTreeEntry != nullptr) {
         QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
         QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
@@ -1159,7 +1159,7 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAboutToBeRemoved(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
 
     // Please note that the model may not contain each index tree entry as a filter
     // may have been applied.
@@ -1196,12 +1196,12 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAboutToBeMoved(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
     int idxInSourceParentBranch = pModelTreeEntry->indexInParentBranch();
-    CModelIdxTreeEntry* pModelTreeEntrySourceParentBranch = pModelTreeEntry->parentBranch();
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntrySourceParentBranch = pModelTreeEntry->parentBranch();
     QModelIndex modelIdxSourceParentBranch = index(pModelTreeEntrySourceParentBranch->keyInTree(), 0);
 
-    CModelIdxTreeEntry* pModelEntryTargetBranch = findBranch(i_strTargetBranchPath);
+    CThreadSafeIdxTreeModelEntry* pModelEntryTargetBranch = findBranch(i_strTargetBranchPath);
     QModelIndex modelIdxTargetParentBranch = index(pModelEntryTargetBranch->keyInTree(), 0);
 
     bool bRowsMoved = _beginMoveRows(
@@ -1242,7 +1242,7 @@ void CThreadSafeIdxTreeModel::onIdxTreeEntryAboutToBeRenamed(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
     if (pModelTreeEntry != nullptr) {
         QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
         QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
@@ -1255,7 +1255,7 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CThreadSafeIdxTreeModel::clear( CModelIdxTreeEntry* i_pModelBranch, bool i_bDestroyTreeEntries )
+void CThreadSafeIdxTreeModel::clear( CThreadSafeIdxTreeModelEntry* i_pModelBranch, bool i_bDestroyTreeEntries )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1279,19 +1279,19 @@ void CThreadSafeIdxTreeModel::clear( CModelIdxTreeEntry* i_pModelBranch, bool i_
     // or are also being destroyed.
     if (m_bIsAboutToBeDestroyed) {
         // RAPID destruction without model signals. Remove all entries from the map.
-        QVector<CModelIdxTreeEntry*> entriesToDelete;
+        QVector<CThreadSafeIdxTreeModelEntry*> entriesToDelete;
         entriesToDelete.reserve(m_mappModelTreeEntries.size());
 
         // Collect all entries recursively
         collectEntriesRecursive(i_pModelBranch, entriesToDelete);
 
         // Remove all keys from the map
-        for (CModelIdxTreeEntry* pEntry : entriesToDelete) {
+        for (CThreadSafeIdxTreeModelEntry* pEntry : entriesToDelete) {
             m_mappModelTreeEntries.remove(pEntry->keyInTree());
         }
 
         // Remove parent references (prevents remove() in destructor)
-        for (CModelIdxTreeEntry* pEntry : entriesToDelete) {
+        for (CThreadSafeIdxTreeModelEntry* pEntry : entriesToDelete) {
             pEntry->setParentBranch(nullptr);
         }
 
@@ -1300,7 +1300,7 @@ void CThreadSafeIdxTreeModel::clear( CModelIdxTreeEntry* i_pModelBranch, bool i_
 
         // Now delete all entries
         if (i_bDestroyTreeEntries) {
-            for (CModelIdxTreeEntry* pModelTreeEntry : entriesToDelete) {
+            for (CThreadSafeIdxTreeModelEntry* pModelTreeEntry : entriesToDelete) {
                 delete pModelTreeEntry;
                 pModelTreeEntry = nullptr;
             }
@@ -1309,7 +1309,7 @@ void CThreadSafeIdxTreeModel::clear( CModelIdxTreeEntry* i_pModelBranch, bool i_
     else if (!i_pModelBranch->empty()) {
         // Normal deletion: Send model signals
         for (int idxEntry = i_pModelBranch->count()-1; idxEntry >= 0; --idxEntry) {
-            CModelIdxTreeEntry* pModelTreeEntry = i_pModelBranch->at(idxEntry);
+            CThreadSafeIdxTreeModelEntry* pModelTreeEntry = i_pModelBranch->at(idxEntry);
             if (pModelTreeEntry->isBranch()) {
                 clear(pModelTreeEntry, i_bDestroyTreeEntries);
             }
@@ -1324,7 +1324,7 @@ void CThreadSafeIdxTreeModel::clear( CModelIdxTreeEntry* i_pModelBranch, bool i_
 
 //------------------------------------------------------------------------------
 void CThreadSafeIdxTreeModel::collectEntriesRecursive(
-    CModelIdxTreeEntry* i_pModelBranch, QVector<CModelIdxTreeEntry*>& io_arEntries)
+    CThreadSafeIdxTreeModelEntry* i_pModelBranch, QVector<CThreadSafeIdxTreeModelEntry*>& io_arEntries)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1339,7 +1339,7 @@ void CThreadSafeIdxTreeModel::collectEntriesRecursive(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
     for (int idxEntry = 0; idxEntry < i_pModelBranch->count(); ++idxEntry) {
-        CModelIdxTreeEntry* pEntry = i_pModelBranch->at(idxEntry);
+        CThreadSafeIdxTreeModelEntry* pEntry = i_pModelBranch->at(idxEntry);
         io_arEntries.append(pEntry);
         if (pEntry->isBranch()) {
             collectEntriesRecursive(pEntry, io_arEntries);
@@ -1348,7 +1348,7 @@ void CThreadSafeIdxTreeModel::collectEntriesRecursive(
 }
 
 //------------------------------------------------------------------------------
-void CThreadSafeIdxTreeModel::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
+void CThreadSafeIdxTreeModel::remove( CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1368,7 +1368,7 @@ void CThreadSafeIdxTreeModel::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
     }
 
     if (i_pModelTreeEntry != m_pModelRootEntry) {
-        CModelIdxTreeEntry* pModelParentBranch = i_pModelTreeEntry->parentBranch();
+        CThreadSafeIdxTreeModelEntry* pModelParentBranch = i_pModelTreeEntry->parentBranch();
         int idxInParentBranch = i_pModelTreeEntry->indexInParentBranch();
         if ( pModelParentBranch != nullptr && idxInParentBranch >= 0) {
             QModelIndex modelIdxParent = _createIndex(pModelParentBranch->indexInParentBranch(), 0, pModelParentBranch);
@@ -1557,10 +1557,10 @@ int CThreadSafeIdxTreeModel::rowCount( const QModelIndex& i_modelIdxParent ) con
             iRowCount = 1;
         }
         else {
-            CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+            CThreadSafeIdxTreeModelEntry* pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdxParent.internalPointer());
             if (pModelTreeEntry != nullptr) {
                 if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-                    CModelIdxTreeEntry* pModelParentBranch = pModelTreeEntry;
+                    CThreadSafeIdxTreeModelEntry* pModelParentBranch = pModelTreeEntry;
                     iRowCount = pModelParentBranch->size();
                 }
                 else {
@@ -1616,53 +1616,37 @@ QModelIndex CThreadSafeIdxTreeModel::index( int i_iRow, int i_iCol, const QModel
     #endif
 
     QModelIndex modelIdx;
-
-    if( hasIndex(i_iRow,i_iCol,i_modelIdxParent) )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-        if( !i_modelIdxParent.isValid() )
-        {
+    if (hasIndex(i_iRow,i_iCol,i_modelIdxParent)) {
+        CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
+        if (!i_modelIdxParent.isValid()) {
             pModelTreeEntry = m_pModelRootEntry;
         }
-        else
-        {
-            CModelIdxTreeEntry* pModelParentTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
-
-            if( pModelParentTreeEntry == nullptr )
-            {
+        else {
+            CThreadSafeIdxTreeModelEntry* pModelParentTreeEntry =
+                static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdxParent.internalPointer());
+            if (pModelParentTreeEntry == nullptr) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
-
-            if( !pModelParentTreeEntry->isRoot() && !pModelParentTreeEntry->isBranch() )
-            {
+            if (!pModelParentTreeEntry->isRoot() && !pModelParentTreeEntry->isBranch()) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
-
-            CModelIdxTreeEntry* pModelParentBranch = pModelParentTreeEntry;
-
-            if( i_iRow >= 0 && i_iRow < pModelParentBranch->size() )
-            {
+            CThreadSafeIdxTreeModelEntry* pModelParentBranch = pModelParentTreeEntry;
+            if (i_iRow >= 0 && i_iRow < pModelParentBranch->size()) {
                 pModelTreeEntry = pModelParentBranch->at(i_iRow);
             }
         }
-
-        if( pModelTreeEntry != nullptr )
-        {
+        if (pModelTreeEntry != nullptr) {
             modelIdx = _createIndex(i_iRow, i_iCol, pModelTreeEntry);
         }
-    } // if( hasIndex(i_iRow,i_iCol,i_modelIdxParent) )
-
+    }
     #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
     {
         mthTracer.setMethodReturn(modelIdx2Str(modelIdx));
     }
     #endif
-
     return modelIdx;
-
-} // index
+}
 
 //------------------------------------------------------------------------------
 QModelIndex CThreadSafeIdxTreeModel::parent( const QModelIndex& i_modelIdx ) const
@@ -1684,14 +1668,14 @@ QModelIndex CThreadSafeIdxTreeModel::parent( const QModelIndex& i_modelIdx ) con
 
     if( i_modelIdx.isValid() )
     {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        CThreadSafeIdxTreeModelEntry* pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
 
         if( pModelTreeEntry == nullptr )
         {
             throw CException(__FILE__, __LINE__, EResultInternalProgramError);
         }
 
-        CModelIdxTreeEntry* pModelParentBranch = pModelTreeEntry->parentBranch();
+        CThreadSafeIdxTreeModelEntry* pModelParentBranch = pModelTreeEntry->parentBranch();
 
         if( pModelParentBranch != nullptr )
         {
@@ -1901,11 +1885,11 @@ Qt::ItemFlags CThreadSafeIdxTreeModel::flags( const QModelIndex& i_modelIdx ) co
 
     Qt::ItemFlags uFlags = QAbstractItemModel::flags(i_modelIdx);
 
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
 
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
 
     if( pModelTreeEntry != nullptr )
@@ -2003,11 +1987,11 @@ QVariant CThreadSafeIdxTreeModel::data( const QModelIndex& i_modelIdx, int i_iRo
 
     QVariant varData;
 
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
 
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
 
     if( pModelTreeEntry != nullptr && s_rolesHandled.contains(iRole) )
@@ -2220,11 +2204,11 @@ bool CThreadSafeIdxTreeModel::setData(
 
     bool bOk = false;
 
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
 
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
 
     if( pModelTreeEntry != nullptr )
@@ -2353,13 +2337,13 @@ QMimeData* CThreadSafeIdxTreeModel::mimeData( const QModelIndexList& i_arModelId
     QByteArray  byteArr;
     QDataStream stream(&byteArr, QIODevice::WriteOnly);
 
-    const CModelIdxTreeEntry* pModelTreeEntry;
+    const CThreadSafeIdxTreeModelEntry* pModelTreeEntry;
 
     for( const QModelIndex& modelIdx : i_arModelIdxs )
     {
         if( modelIdx.isValid() )
         {
-            pModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(modelIdx.internalPointer());
+            pModelTreeEntry = static_cast<const CThreadSafeIdxTreeModelEntry*>(modelIdx.internalPointer());
             QString strItem = pModelTreeEntry->keyInTree();
             stream << strItem;
         }
@@ -2429,7 +2413,7 @@ bool CThreadSafeIdxTreeModel::canDropMimeData(
 
         CIdxTreeEntry* pBranchParent = nullptr;
 
-        CModelIdxTreeEntry* pModelBranchParent = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+        CThreadSafeIdxTreeModelEntry* pModelBranchParent = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdxParent.internalPointer());
 
         if( pModelBranchParent != nullptr )
         {
@@ -2547,11 +2531,11 @@ bool CThreadSafeIdxTreeModel::dropMimeData(
         // If row and column are greater than or equal zero, it means that the drop occurred
         // just before the specified row and column in the specified parent.
 
-        CModelIdxTreeEntry* pModelBranchParent = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+        CThreadSafeIdxTreeModelEntry* pModelBranchParent = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdxParent.internalPointer());
 
         CIdxTreeEntry* pBranchParent = pModelBranchParent->getIdxTreeEntry();
 
-        //CModelIdxTreeEntry* pModelTreeEntrySuccessor = nullptr;
+        //CThreadSafeIdxTreeModelEntry* pModelTreeEntrySuccessor = nullptr;
         //CIdxTreeEntry*      pTreeEntrySuccessor = nullptr;
 
         //if( pModelBranchParent != nullptr )
@@ -2636,11 +2620,11 @@ SErrResultInfo CThreadSafeIdxTreeModel::canSetData(
 
     SErrResultInfo errResultInfo = ErrResultInfoError(strMth, EResultInvalidMethodCall, "Value cannot be changed");
 
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = nullptr;
 
     if( i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CThreadSafeIdxTreeModelEntry*>(i_modelIdx.internalPointer());
     }
 
     if( pModelTreeEntry != nullptr )
@@ -2757,7 +2741,7 @@ inline QModelIndex CThreadSafeIdxTreeModel::_createIndex(
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Row: " + QString::number(i_iRow) + ", Clm: " + QString::number(i_iCol) +
-            ", Data: " + QString(i_pvData == nullptr ? "null" : static_cast<CModelIdxTreeEntry*>(i_pvData)->keyInTree());
+            ", Data: " + QString(i_pvData == nullptr ? "null" : static_cast<CThreadSafeIdxTreeModelEntry*>(i_pvData)->keyInTree());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObjNoisyMethods,

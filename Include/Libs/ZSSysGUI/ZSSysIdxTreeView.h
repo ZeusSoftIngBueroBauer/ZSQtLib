@@ -102,13 +102,13 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTreeViewIdxTree"; }
 public: // ctors and dtor
-    CTreeViewIdxTree( CIdxTree* i_pIdxTree, QWidget* i_pWdgtParent = nullptr );
+    CTreeViewIdxTree(CIdxTree* i_pIdxTree, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewIdxTree();
 signals:
     void sortOrderChanged(const QString& i_strSortOrder);
     void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 public: // instance methods
-    void setIdxTree(CIdxTree* i_pIdxTree);
+    //void setIdxTree(CIdxTree* i_pIdxTree);
     CIdxTree* idxTree() { return m_pIdxTree; }
 public: // instance methods
     void setExcludeLeaves(bool i_bExcludeLeaves);
@@ -126,8 +126,8 @@ public: // instance methods (hiding not overridable methods with same name in QT
     virtual void expandAll();
     virtual void collapseAll();
 public: // overridables
-    virtual void expandRecursive( const QModelIndex& i_modelIdx );      // to distinguish from QTreeView method "expand".
-    virtual void collapseRecursive( const QModelIndex& i_modelIdx );    // to distinguish from QTreeView method "collapse".
+    virtual void expandRecursive(const QModelIndex& i_modelIdx);
+    virtual void collapseRecursive(const QModelIndex& i_modelIdx);
 public: // slots (hiding not overridable slots with same name in QTreeView)
     virtual void expand( const QModelIndex& i_modelIdx );
     virtual void collapse( const QModelIndex& i_modelIdx );
@@ -170,10 +170,14 @@ protected slots:
     void onActionLeavePasteTriggered( bool i_bChecked );
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
+protected: // auxiliary instance methods (method tracing)
+    QString modelIndex2String(const QModelIndex& i_modelIdx) const;
 protected: // instance members
     CIdxTree* m_pIdxTree = nullptr;
     CDelegateIdxTree* m_pDelegate = nullptr;
-    CIdxTreeModel* m_pModel = nullptr;
+    bool m_bUseThreadSafeModel = false;
+    QAbstractItemModel* m_pModel = nullptr;
+    CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;
     QMenu* m_pMenuBranchContext = nullptr;
     QAction* m_pActionBranchTitle = nullptr;
     QAction* m_pActionBranchExpand = nullptr;

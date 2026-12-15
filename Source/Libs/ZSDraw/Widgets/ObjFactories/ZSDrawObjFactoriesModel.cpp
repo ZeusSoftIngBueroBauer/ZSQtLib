@@ -26,7 +26,6 @@ may result in using the software modules.
 
 #include "ZSDraw/Widgets/ObjFactories/ZSDrawObjFactoriesModel.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"

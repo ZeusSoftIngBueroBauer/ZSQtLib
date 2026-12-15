@@ -27,22 +27,21 @@ may result in using the software modules.
 #ifndef ZSPhysValGUI_PhysTreeEntryGrpPhysUnitsModel_h
 #define ZSPhysValGUI_PhysTreeEntryGrpPhysUnitsModel_h
 
-#include <QtCore/qabstractitemmodel.h>
-
 #include "ZSPhysValGUI/ZSPhysValGUIDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
+#include <QtCore/qabstractitemmodel.h>
 
-namespace ZS
-{
-namespace PhysVal
+
+namespace ZS::PhysVal
 {
 class CIdxTreeUnits;
 class CUnitsTreeEntryGrpPhysUnits;
+}
 
-namespace GUI
+namespace ZS::PhysVal::GUI
 {
 //******************************************************************************
-class ZSPHYSVALGUIDLL_API CModelPhysUnitsGrp : public ZS::System::GUI::CModelIdxTreeBranchContent
+class ZSPHYSVALGUIDLL_API CModelPhysUnitsGrp : public ZS::System::GUI::CIdxTreeBranchContentModel
 //******************************************************************************
 {
     Q_OBJECT
@@ -63,7 +62,7 @@ public: // type definitions and constants
     typedef enum
     {
         EColumnUndefined = -1,
-        EColumnSymbol = CModelIdxTreeBranchContent::EColumnCount,
+        EColumnSymbol = CIdxTreeBranchContentModel::EColumnCount,
         EColumnNextLower,
         EColumnNextHigher,
         EColumnFctConvertIntoSIUnit,
@@ -103,10 +102,6 @@ protected: // instance members
 
 }; // class CModelPhysUnitsGrp
 
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::PhysVal::GUI
 
 #endif // #ifndef ZSPhysValGUI_PhysTreeEntryGrpPhysUnitsModel_h

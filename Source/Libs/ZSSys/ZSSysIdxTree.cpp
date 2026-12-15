@@ -213,29 +213,36 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 /*! Constructs an index tree instance.
 
-    @param i_strObjName [in] Name of the index tree.
-    @param i_pRootTreeEntry [in] Reference to the root entry of the index tree.
-           Usually the tree creates the node itself. However, if the root node needs
-           properties that go beyond the default implementation, a user-defined node
-           can be created and passed here. The root node becomes the property of the
-           tree and is destroyed along with the tree.
-    @param i_strNodeSeparator [in] Delimiter (or string) used to separate the individual
-           nodes within the tree. Based on the file system, a slash ("/") is used as the default.
-           However, two consecutive colons ("::") are also useful. In C ++ those colons are
-           used for the namespaces and class names and thus also for the Trace Admin object tree.
-           If nodes are added to the tree, the separator must not appear in the name of the nodes.
-    @param i_bCreateMutex [in] If the tree can be changed at runtime of the application and
-           several threads access the tree at the same time, the methods of the index tree must
-           be protected by a mutex.
-    @param i_pObjParent [in] Parent object of the index tree. If a parent object is specified,
-           the index tree is destroyed along with its parent object.
-           The trace server passes itself as the parent object. If the parent object is the
-           trace server the index tree will not create a trace admin object to trace the method calls.
-    @param i_eTrcDetailLevel [in] If greater than 0 (EMethodTraceDetailLevel::None), method tracing for
-           the index tree is activated. As trace admin objects itself are leaves of an index tree
-           trace admin objects cannot be used for controlling the trace detail level of the index tree.
-    @param i_eTrcDetailLevelMutex [in] If greater than 0 (EMethodTraceDetailLevel::None), method tracing for
-           the mutex protecting the index tree is activated.
+    @param i_strObjName [in]
+        Name of the index tree.
+    @param i_pRootTreeEntry [in] (default: nullptr)
+        Reference to the root entry of the index tree.
+        Usually the tree creates the node itself. However, if the root node needs
+        properties that go beyond the default implementation, a user-defined node
+        can be created and passed here. The root node becomes the property of the
+        tree and is destroyed along with the tree.
+    @param i_strNodeSeparator [in] (default: "/")
+        Delimiter (or string) used to separate the individual
+        nodes within the tree. Based on the file system, a slash ("/") is used as the default.
+        However, two consecutive colons ("::") are also useful. In C ++ those colons are
+        used for the namespaces and class names and thus also for the Trace Admin object tree.
+        If nodes are added to the tree, the separator must not appear in the name of the nodes.
+    @param i_bCreateMutex [in] (default: false)
+        If the tree can be changed at runtime of the application and several threads access
+        the tree at the same time, the methods of the index tree must be protected by a mutex.
+        This flag can be queried during runtime by calling "isSetupForMultiThreadedAccess".
+    @param i_pObjParent [in]
+        Parent object of the index tree. If a parent object is specified, the index
+        tree is destroyed along with its parent object.
+        The trace server passes itself as the parent object. If the parent object is the trace
+        server the index tree will not create a trace admin object to trace the method calls.
+    @param i_eTrcDetailLevel [in]
+        If greater than 0 (EMethodTraceDetailLevel::None), method tracing for the index tree
+        is activated. As trace admin objects itself are leaves of an index tree trace admin
+        objects cannot be used for controlling the trace detail level of the index tree.
+    @param i_eTrcDetailLevelMutex [in]
+        If greater than 0 (EMethodTraceDetailLevel::None), method tracing for the mutex
+        protecting the index tree is activated.
 */
 CIdxTree::CIdxTree(
     const QString& i_strObjName,
@@ -436,6 +443,40 @@ void CIdxTree::clear()
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Returns true if the index tree is setup for multi thread access.
+
+    When creating the index tree instance the flag "CreateMutex" defines whether
+    access to the internal data of the index tree instance is protected by a mutex.
+    If a mutex is created, the index tree instance is setup for multi threaded
+    access. This is important as e.g. models and views in the GUI thread may not
+    directly access the index tree, its nodes and the properties of the nodes.
+
+    Models or views may only access the index tree instance if the index tree
+    lives also in the GUI thread and if the index tree cannot be changed by
+    other threads.
+
+    To decide whether a thread safe model must be used which creates a clone
+    of the index tree the thread of the index tree and this method has to be
+    called.
+
+    The thread safe model has to be used if one of the two conditions is met.
+
+    @example
+
+        if (pIdxTree->thread() != this->thread() || pIdxTree->isSetupForMultiThreadedAccess()) {
+            m_pModel = new CThreadSafeIdxTreeModel(pIdxTree);
+        }
+        else {
+            m_pModel = new CIdxTreeModel(pIdxTree);
+        }
+*/
+bool CIdxTree::isSetupForMultiThreadedAccess() const
+//------------------------------------------------------------------------------
+{
+    return (m_pMtx != nullptr);
+}
 
 //------------------------------------------------------------------------------
 /*! Locks the tree and protects the tree from access by other threads.

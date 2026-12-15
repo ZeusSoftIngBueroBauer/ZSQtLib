@@ -30,17 +30,6 @@ may result in using the software modules.
 #include "ZSPhysVal/ZSPhysTreeEntryGrpPhysUnits.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qheaderview.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#include <QtGui/qtableview.h>
-#else
 #include <QtWidgets/qcheckbox.h>
 #include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qheaderview.h>
@@ -50,7 +39,6 @@ may result in using the software modules.
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qsplitter.h>
 #include <QtWidgets/qtableview.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -73,38 +61,7 @@ public: // ctors and dtor
 CWdgtPhysUnitsGrp::CWdgtPhysUnitsGrp(QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     CWdgtAbstractTreeEntry(i_pWdgtParent),
-    m_szBtns(24, 24),
-    m_pLyt(nullptr),
-    // Content (configuration) of the physical unit:
-    m_pLytSIUnit(nullptr),
-    m_pLblSIUnit(nullptr),
-    m_pEdtSIUnit(nullptr),
-    m_pLytFormulaSymbol(nullptr),
-    m_pLblFormulaSymbol(nullptr),
-    m_pEdtFormulaSymbol(nullptr),
-    m_pLytIsPowerRelated(nullptr),
-    m_pLblIsPowerRelated(nullptr),
-    m_pChkIsPowerRelated(nullptr),
-    // Table views
-    m_pSplTableViews(nullptr),
-    // Table view with reference values
-    m_pWdgtTableViewRefVals(nullptr),
-    m_pLytTableViewRefVals(nullptr),
-    m_pLytHeadlineRefVals(nullptr),
-    m_pLblHeadlineRefVals(nullptr),
-    m_pBtnTableViewRefValsResizeToContents(nullptr),
-    m_pModelRefVals(nullptr),
-    m_pTableViewRefVals(nullptr),
-    // Table view with the units of the units group
-    m_pWdgtTableViewUnitsGrp(nullptr),
-    m_pLytTableViewUnitsGrp(nullptr),
-    m_pLytHeadlineUnitsGrp(nullptr),
-    m_pLblHeadlineUnitsGrp(nullptr),
-    m_pLblViewModeUnitsGrp(nullptr),
-    m_pCmbViewModeUnitsGrp(nullptr),
-    m_pBtnTableViewUnitsGrpResizeToContents(nullptr),
-    m_pModelUnitsGrp(nullptr),
-    m_pTableViewUnitsGrp(nullptr)
+    m_szBtns(24, 24)
 {
     m_pLyt = new QVBoxLayout;
     setLayout(m_pLyt);
@@ -292,7 +249,7 @@ CWdgtPhysUnitsGrp::CWdgtPhysUnitsGrp(QWidget* i_pWdgtParent) :
     m_pTableViewUnitsGrp->setSelectionBehavior(QAbstractItemView::SelectItems);
     m_pTableViewUnitsGrp->setSelectionMode(QAbstractItemView::SingleSelection);
     m_pTableViewUnitsGrp->verticalHeader()->hide();
-    for( int iClm = 1; iClm < CModelIdxTreeBranchContent::EColumnCount; ++iClm ) {
+    for( int iClm = 1; iClm < CIdxTreeBranchContentModel::EColumnCount; ++iClm ) {
         m_pTableViewUnitsGrp->hideColumn(iClm);
     }
     m_pTableViewUnitsGrp->setStyleSheet(R"(
@@ -493,7 +450,7 @@ void CWdgtPhysUnitsGrp::updateTableView()
     else
     {
         m_pTableViewUnitsGrp->verticalHeader()->hide();
-        for( int iClm = 1; iClm < CModelIdxTreeBranchContent::EColumnCount; ++iClm ) {
+        for( int iClm = 1; iClm < CIdxTreeBranchContentModel::EColumnCount; ++iClm ) {
             m_pTableViewUnitsGrp->hideColumn(iClm);
         }
     }

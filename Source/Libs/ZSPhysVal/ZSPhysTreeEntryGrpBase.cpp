@@ -222,7 +222,7 @@ CUnitsTreeEntryUnitBase* CUnitsTreeEntryGrpBase::findUnitByName( const QString& 
 {
     QString strEntryTypeSymbol =
         CIdxTreeEntry::entryType2Str(CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
-    return dynamic_cast<CUnitsTreeEntryUnitBase*>(find(strEntryTypeSymbol, i_strName));
+    return dynamic_cast<CUnitsTreeEntryUnitBase*>(findEntry(strEntryTypeSymbol, i_strName));
 }
 
 //------------------------------------------------------------------------------

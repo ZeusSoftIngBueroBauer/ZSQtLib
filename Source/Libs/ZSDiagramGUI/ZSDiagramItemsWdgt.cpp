@@ -29,7 +29,6 @@ may result in using the software modules.
 #include "ZSDiagramGUI/ZSDiagramItemsTreeWdgt.h"
 #include "ZSDiagramGUI/ZSDiagramItemsPropertiesWdgtStack.h"
 #include "ZSDiagram/ZSDiagramProcWdgt.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"

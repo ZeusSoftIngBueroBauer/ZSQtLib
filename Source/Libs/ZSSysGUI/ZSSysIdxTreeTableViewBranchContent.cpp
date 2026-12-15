@@ -26,7 +26,6 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
@@ -362,23 +361,23 @@ void CTableViewIdxTreeBranchContent::mousePressEvent( QMouseEvent* i_pEv )
     bool bEventHandled = false;
     m_modelIdxSelectedOnMousePressEvent = indexAt(i_pEv->pos());
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
             strMthInArgs = "ModelIdxPressed {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
             mthTracer.trace(strMthInArgs, ELogDetailLevel::Debug);
         }
-        if (pModelTreeEntry != nullptr) {
+        if (pTreeEntry != nullptr) {
             if (i_pEv->buttons() & Qt::RightButton) {
-                if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+                if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
                     if (m_pMenuBranchContext != nullptr) {
-                        m_pActionBranchTitle->setText( "Branch: " + pModelTreeEntry->name() );
+                        m_pActionBranchTitle->setText( "Branch: " + pTreeEntry->name() );
                         m_pMenuBranchContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                     }
                     bEventHandled = true;
                 }
-                else if (pModelTreeEntry->isLeave()) {
+                else if (pTreeEntry->isLeave()) {
                     if (m_pMenuLeaveContext != nullptr) {
-                        m_pActionLeaveTitle->setText( "Leave: " + pModelTreeEntry->name() );
+                        m_pActionLeaveTitle->setText( "Leave: " + pTreeEntry->name() );
                         m_pMenuLeaveContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                     }
                     bEventHandled = true;
@@ -408,12 +407,12 @@ void CTableViewIdxTreeBranchContent::mouseReleaseEvent( QMouseEvent* i_pEv )
     bool bEventHandled = false;
     m_modelIdxSelectedOnMouseReleaseEvent = indexAt(i_pEv->pos());
     if (m_modelIdxSelectedOnMouseReleaseEvent.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
             strMthInArgs = "ModelIdxReleased {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
             mthTracer.trace(strMthInArgs);
         }
-        if (pModelTreeEntry != nullptr) {
+        if (pTreeEntry != nullptr) {
             if (i_pEv->buttons() & Qt::LeftButton) {
             }
         }

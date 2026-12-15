@@ -24,8 +24,8 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#ifndef ZSSysGUI_IdxTreeModelEntry_h
-#define ZSSysGUI_IdxTreeModelEntry_h
+#ifndef ZSSysGUI_ThreadSafeIdxTreeModelEntry_h
+#define ZSSysGUI_ThreadSafeIdxTreeModelEntry_h
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
@@ -38,7 +38,7 @@ class CIdxTreeEntry;
 namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeEntry
+class ZSSYSGUIDLL_API CThreadSafeIdxTreeModelEntry : public CIdxTree
 /* The index of the child entries (returned by methods as "at", "indexOf"
  * operator [], ..) depend on the selected sort order.
 *******************************************************************************/
@@ -46,12 +46,16 @@ class ZSSYSGUIDLL_API CModelIdxTreeEntry
     friend class CThreadSafeIdxTreeModel;
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CModelIdxTreeEntry"; }
+    static QString ClassName() { return "CThreadSafeIdxTreeModelEntry"; }
 public: // ctors and dtor
-    CModelIdxTreeEntry(CIdxTreeEntry* i_pTreeEntry);
-    virtual ~CModelIdxTreeEntry();
+    CThreadSafeIdxTreeModelEntry(CIdxTreeEntry* i_pTreeEntry);
+    virtual ~CThreadSafeIdxTreeModelEntry();
 public: // instance methods
     CIdxTreeEntry* getIdxTreeEntry();
+public: // overridable instance methods
+    /*! Virtual method which must be reimplemented by derived classes to
+        create an instance of the derived class. */
+    virtual CIdxTreeEntry* clone() const override;
 public: // instance methods
     bool isRoot() const;
     bool isBranch() const;
@@ -65,7 +69,7 @@ public: // instance methods
     QString name() const;
     QString path() const;
 public: // instance methods
-    CModelIdxTreeEntry* parentBranch() const { return m_pParentBranch; }
+    CThreadSafeIdxTreeModelEntry* parentBranch() const { return m_pParentBranch; }
     QString keyInParentBranch() const;
     int indexInParentBranch() const { return m_idxInParentBranch; }
 public: // instance methods (applying filter)
@@ -74,37 +78,37 @@ public: // instance methods
     void setIsSelected(bool i_bIsSelected);
     bool isSelected() const { return m_bIsSelected; }
 public: // instance methods
-    void setParentBranch(CModelIdxTreeEntry* i_pParent) { m_pParentBranch = i_pParent; }
+    void setParentBranch(CThreadSafeIdxTreeModelEntry* i_pParent) { m_pParentBranch = i_pParent; }
     void setIndexInParentBranch(int i_idx) { m_idxInParentBranch = i_idx; }
 public: // operators
-    CModelIdxTreeEntry* operator [] (int i_idx) { return m_arpTreeEntries[i_idx]; }
-    const CModelIdxTreeEntry* operator [] (int i_idx) const { return m_arpTreeEntries[i_idx]; }
+    CThreadSafeIdxTreeModelEntry* operator [] (int i_idx) { return m_arpTreeEntries[i_idx]; }
+    const CThreadSafeIdxTreeModelEntry* operator [] (int i_idx) const { return m_arpTreeEntries[i_idx]; }
 public: // instance methods
     bool empty() const { return m_arpTreeEntries.empty(); }
     int count() const { return m_arpTreeEntries.size(); }
     int length() const { return m_arpTreeEntries.size(); }
     int size() const { return m_arpTreeEntries.size(); }
-    CModelIdxTreeEntry* at( int i_idx ) const { return m_arpTreeEntries.at(i_idx); }
+    CThreadSafeIdxTreeModelEntry* at( int i_idx ) const { return m_arpTreeEntries.at(i_idx); }
 public: // instance methods
-    int indexOf(CModelIdxTreeEntry* i_pModelTreeEntry) const;
+    int indexOf(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry) const;
     int indexOf(const QString& i_strKeyInParentBranch) const;
     int indexOf(const QString& i_strEntryType, const QString& i_strName) const;
 public: // instance methods (applying filter)
-    int indexOfChildInListWithSameEntryTypes(const CModelIdxTreeEntry* i_pModelTreeEntry) const;
+    int indexOfChildInListWithSameEntryTypes(const CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry) const;
 public: // instance methods
-    CModelIdxTreeEntry* findBranch(const QString& i_strName) const;
-    CModelIdxTreeEntry* findLeave(const QString& i_strName) const;
-    CModelIdxTreeEntry* findEntry(const QString& i_strKeyInParentBranch) const;
-    CModelIdxTreeEntry* findEntry(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
+    CThreadSafeIdxTreeModelEntry* findBranch(const QString& i_strName) const;
+    CThreadSafeIdxTreeModelEntry* findLeave(const QString& i_strName) const;
+    CThreadSafeIdxTreeModelEntry* findEntry(const QString& i_strKeyInParentBranch) const;
+    CThreadSafeIdxTreeModelEntry* findEntry(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
 public: // instance methods
-    int addChild(CModelIdxTreeEntry* i_pModelTreeEntry);
-    int insertChild(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
-    void moveChild(int i_iIdx, CModelIdxTreeEntry* i_pModelTreeEntry);
-    void removeChild(CModelIdxTreeEntry* i_pModelTreeEntry);
+    int addChild(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry);
+    int insertChild(int i_iIdx, CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry);
+    void moveChild(int i_iIdx, CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry);
+    void removeChild(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry);
     void removeChild(const QString& i_strKeyInParentBranch);
     void clearWithoutDelete();
 protected: // instance methods
-    void onChildRenamed(CModelIdxTreeEntry* i_pModelTreeEntry, const QString& i_strNamePrev);
+    void onChildRenamed(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry, const QString& i_strNamePrev);
 public: // instance methods
     void setIsExpanded(bool i_bIsExpanded);
     bool isExpanded() const { return m_bIsExpanded; }
@@ -114,7 +118,7 @@ protected: // instance methods (index tree entry properties)
     QString m_strKeyInTree;
     int m_idxInTree = -1;
 protected: // instance methods (model entry properties)
-    CModelIdxTreeEntry* m_pParentBranch = nullptr;
+    CThreadSafeIdxTreeModelEntry* m_pParentBranch = nullptr;
     /*!< Index of this entry in this parent branch's vector
          of child entries ("local branch index"). */
     int m_idxInParentBranch = -1;
@@ -122,12 +126,12 @@ protected: // instance methods (model entry properties)
 protected: // instance members
     /*!< Key is KeyInParentBranch: <EntryTypeSymbol>:<Name>
          (e.g. "B:A0::B2::C3", "L:A0::B2::o1") */
-    QMap<QString, CModelIdxTreeEntry*> m_mappModelTreeEntries;
-    QVector<CModelIdxTreeEntry*> m_arpTreeEntries;
+    QMap<QString, CThreadSafeIdxTreeModelEntry*> m_mappModelTreeEntries;
+    QVector<CThreadSafeIdxTreeModelEntry*> m_arpTreeEntries;
     bool m_bIsExpanded = false;
 
-}; // class CModelIdxTreeEntry
+}; // class CThreadSafeIdxTreeModelEntry
 
 } // namespace ZS::System::GUI
 
-#endif // #ifndef ZSSysGUI_IdxTreeModel_h
+#endif // #ifndef ZSSysGUI_ThreadSafeIdxTreeModelEntry_h

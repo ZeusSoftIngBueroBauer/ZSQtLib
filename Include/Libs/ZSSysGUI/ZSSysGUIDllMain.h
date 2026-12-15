@@ -29,12 +29,12 @@ may result in using the software modules.
 
 #include "ZSSys/ZSSysDllMain.h"
 
+#include "ZSSys/ZSSysEnumEntry.h"
+#include "ZSSys/ZSSysErrCode.h"
+
 #include <QtGui/qbitmap.h>
 #include <QtGui/qpixmap.h>
 #include <QtGui/qicon.h>
-
-#include "ZSSys/ZSSysEnumEntry.h"
-#include "ZSSys/ZSSysErrCode.h"
 
 class QMainWindow;
 

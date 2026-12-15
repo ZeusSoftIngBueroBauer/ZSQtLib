@@ -28,7 +28,6 @@ may result in using the software modules.
 #include "ZSPhysValGUI/ZSPhysUnitsTreeWdgt.h"
 #include "ZSPhysValGUI/ZSPhysTreeEntriesWdgt.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 
 #include <QtCore/qsettings.h>
 

@@ -27,7 +27,6 @@ may result in using the software modules.
 #include "ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeWdgt.h"
 #include "ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeView.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysEnumEntry.h"
 #include "ZSSys/ZSSysException.h"

@@ -86,7 +86,7 @@ public: // ctors and dtor
     CIdxTreeEntry( const CIdxTreeEntry& i_other );
     virtual ~CIdxTreeEntry();
 protected: // destructor
-    void clear();
+    void clear() ;
 public: // overridable instance methods
     /*! Virtual method which must be reimplemented by derived classes to
         create an instance of the derived class. */
@@ -204,36 +204,21 @@ protected: // instance methods
     QStringList shortcuts() const { return m_strlstShortcuts; }
     void setTree( CIdxTree* i_pTree );
 protected: // instance members
+    /*!< Reference to index tree. */
+    CIdxTree* m_pIdxTree = nullptr;
     /*!< The type may be either Root, Branch or Leave.
          Leave entries may not have children.
          A root entry may not have a parent. */
     EEntryType m_entryType = EEntryType::Undefined;
-    /*!< Name of node. */
-    QString m_strName;
-    /*!< Mutex to protect the instance if several threads may access it
-         (may be nullptr if not used). If you want to protect the index tree entry via
-         this mutex you must derive your own class for the tree entry and create the
-         mutex in the constructor of the derived class. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    QRecursiveMutex* m_pMtx = nullptr;
-    #else
-    QMutex* m_pMtx = nullptr;
-    #endif
-    /*!< Reference to index tree. */
-    CIdxTree* m_pTree = nullptr;
     /*!< Unique key in the index tree:
          composed of "<EntryTypeSymbol>:<ParentPath>/<Name>"
          (e.g. "L:ZS::Data::CDataTable::Customers"). */
     QString m_strKeyInTree;
+    /*!< Name of node. */
+    QString m_strName;
     /*!< Index of this entry in the tree's vector of entries
          ("global tree index or object Id"). */
     int m_idxInTree = -1;
-    /*!< For faster or easier access to the index tree entry
-         unique names can be addes as shortcuts to the index tree.
-         The shortcuts are stored in the tree entry so that they
-         can be fastly removed (without scanning the whole shortcut map)
-         from the index tree together with the tree entry. */
-    QStringList m_strlstShortcuts;
     /*!< Reference to the parent branch. */
     CIdxTreeEntry* m_pParentBranch = nullptr;
     /*!< Unique key of the entry in the parent branch composed of
@@ -249,9 +234,23 @@ protected: // instance members
     QMap<QString, CIdxTreeEntry*> m_mappTreeEntries;
     /*!< Vector with all child entries of the branch. */
     QVector<CIdxTreeEntry*> m_arpTreeEntries;
+    /*!< For faster or easier access to the index tree entry
+         unique names can be addes as shortcuts to the index tree.
+         The shortcuts are stored in the tree entry so that they
+         can be fastly removed (without scanning the whole shortcut map)
+         from the index tree together with the tree entry. */
+    QStringList m_strlstShortcuts;
+    /*!< Mutex to protect the instance if several threads may access it
+         (may be nullptr if not used). If you want to protect the index tree entry via
+         this mutex you must derive your own class for the tree entry and create the
+         mutex in the constructor of the derived class. */
+    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    QRecursiveMutex* m_pMtx = nullptr;
+    #else
+    QMutex* m_pMtx = nullptr;
+    #endif
 
 }; // class CIdxTreeEntry
-
 
 } // namespace ZS::System
 

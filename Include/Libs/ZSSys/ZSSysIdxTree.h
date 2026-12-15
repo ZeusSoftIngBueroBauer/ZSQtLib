@@ -82,7 +82,7 @@ class CTrcMthFile;
 
     If the tree is accessed from multiple threads and a thread requests that no other thread
     make changes to the tree during the access (e.g. when iterating through the tree), the
-    tree can be locked for this thread as long as necessary ( however only if the mutex was
+    tree can be locked for this thread as long as necessary (however only if the mutex was
     also created). Of course, it must then be ensured that the lock is then removed again.
 
     If the tree is accessed from multiple threads, but it is a tree that is only set up once
@@ -136,9 +136,12 @@ public: // type definitions and constants
         bool operator != ( iterator& i_other ) const;
         iterator& operator ++ ();
     private:
-        CIdxTree*       m_pIdxTree = nullptr;                        /*!< Pointer to the index tree. */
-        CIdxTreeEntry*  m_pTreeEntryCurr = nullptr;                  /*!< Current position in the index tree. */
-        ETraversalOrder m_traversalOrder = ETraversalOrder::Index;   /*!< Iteration method. */
+        /*!< Pointer to the index tree. */
+        CIdxTree* m_pIdxTree = nullptr;
+        /*!< Current position in the index tree. */
+        CIdxTreeEntry* m_pTreeEntryCurr = nullptr;
+        /*!< Iteration method. */
+        ETraversalOrder m_traversalOrder = ETraversalOrder::Index;
     };
 public: // ctors and dtor
     CIdxTree(
@@ -208,6 +211,7 @@ signals:
         @note The index of the entry in the index tree remains the same. */
     void treeEntryRenamed();
 public: // instance methods
+    bool isSetupForMultiThreadedAccess() const;
     /*! Returns a pointer to the mutex used to protect the index tree if access by different threads. */
     #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     CRecursiveMutex* mutex() { return m_pMtx; }

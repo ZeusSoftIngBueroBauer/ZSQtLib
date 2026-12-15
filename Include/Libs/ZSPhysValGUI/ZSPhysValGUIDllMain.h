@@ -49,16 +49,8 @@ may result in using the software modules.
     #define ZSPHYSVALGUIDLL_API __API_IMPORT
 #endif
 
-namespace ZS
+namespace ZS::PhysVal::GUI
 {
-namespace PhysVal
-{
-namespace GUI
-{
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+}
 
 #endif // #ifndef ZSPhysValGUI_DllMain_h

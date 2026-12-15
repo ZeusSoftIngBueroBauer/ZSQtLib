@@ -917,7 +917,7 @@ void CGraphObjGroup::resizeToContent()
 CGraphObj* CGraphObjGroup::getGraphObj( const QString& i_strObjName )
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CGraphObj*>(find(i_strObjName));
+    return dynamic_cast<CGraphObj*>(findEntry(i_strObjName));
 }
 
 //------------------------------------------------------------------------------

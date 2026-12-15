@@ -27,7 +27,8 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeSortFilterProxyModel_h
 #define ZSSysGUI_IdxTreeSortFilterProxyModel_h
 
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
+//#include "ZSSysGUI/ZSSysIdxTreeModel.h"
+#include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysIdxTree.h"
 #include <QtCore/qsortfilterproxymodel.h>
 
@@ -40,8 +41,6 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
-//class CModelIdxTreeEntry;
-
 /*******************************************************************************
 Type definitions and constants
 *******************************************************************************/
@@ -66,16 +65,16 @@ ZSSYSGUIDLL_API EIdxTreeSortOrder str2IdxTreeSortOrder(const QString& i_strVal, 
 
 
 //******************************************************************************
-class ZSSYSGUIDLL_API CSortFilterProxyModelIdxTree : public QSortFilterProxyModel
+class ZSSYSGUIDLL_API CSortFilterProxyIdxTreeModel : public QSortFilterProxyModel
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CSortFilterProxyModelIdxTree"; }
+    static QString ClassName() { return "CSortFilterProxyIdxTreeModel"; }
 public: // ctors and dtor
-    CSortFilterProxyModelIdxTree(CIdxTree* i_pIdxTree, QObject* i_pObjParent = nullptr);
-    virtual ~CSortFilterProxyModelIdxTree();
+    CSortFilterProxyIdxTreeModel(CIdxTree* i_pIdxTree, QObject* i_pObjParent = nullptr);
+    virtual ~CSortFilterProxyIdxTreeModel();
 #if 0
 signals:
     void idxTreeChanged(QObject* i_pIdxTree);
@@ -218,7 +217,7 @@ protected: // instance members
     ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
 
-}; // class CSortFilterProxyModelIdxTree
+}; // class CSortFilterProxyIdxTreeModel
 
 } // namespace ZS::System::GUI
 

@@ -29,7 +29,6 @@ may result in using the software modules.
 
 #include "ZSTestGUI/ZSTestStepIdxTreeDelegate.h"
 #include "ZSTestGUI/ZSTestStepIdxTreeModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSTest/ZSTestStep.h"
 #include "ZSTest/ZSTestStepGroup.h"
 

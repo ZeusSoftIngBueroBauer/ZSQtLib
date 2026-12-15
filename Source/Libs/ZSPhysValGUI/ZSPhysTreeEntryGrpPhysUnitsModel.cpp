@@ -28,7 +28,6 @@ may result in using the software modules.
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
 #include "ZSPhysVal/ZSPhysTreeEntryGrpPhysUnits.h"
 #include "ZSPhysVal/ZSPhysTreeEntryPhysUnit.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #ifdef ZS_TRACE_GUI_MODELS
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -124,8 +123,8 @@ QString CModelPhysUnitsGrp::column2Str(EColumn i_clm)
 //------------------------------------------------------------------------------
 {
     QString str;
-    if( i_clm < static_cast<EColumn>(CModelIdxTreeBranchContent::EColumnCount) ) {
-        str = CModelIdxTreeBranchContent::column2Str(static_cast<CModelIdxTreeBranchContent::EColumn>(i_clm));
+    if( i_clm < static_cast<EColumn>(CIdxTreeBranchContentModel::EColumnCount) ) {
+        str = CIdxTreeBranchContentModel::column2Str(static_cast<CIdxTreeBranchContentModel::EColumn>(i_clm));
     }
     else {
         str = s_clm2Name.value(i_clm, "? (" + QByteArray::number(i_clm) + ")");
@@ -205,7 +204,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CModelPhysUnitsGrp::CModelPhysUnitsGrp(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CModelIdxTreeBranchContent(CIdxTreeUnits::GetInstance(), i_pObjParent),
+    CIdxTreeBranchContentModel(CIdxTreeUnits::GetInstance(), i_pObjParent),
     m_viewMode(EViewModeNormal),
     m_pUnitsGrp(nullptr)
 {
@@ -278,7 +277,7 @@ CModelPhysUnitsGrp::EViewMode CModelPhysUnitsGrp::getViewMode() const
 }
 
 /*==============================================================================
-public: // overridables of base class CModelIdxTreeBranchContent
+public: // overridables of base class CIdxTreeBranchContentModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
@@ -298,23 +297,14 @@ void CModelPhysUnitsGrp::setKeyInTreeOfRootEntry( const QString& i_strKeyInTree 
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    if( m_strKeyInTreeOfRootEntry.compare(i_strKeyInTree) != 0 )
-    {
-        if( m_pModelRootEntry != nullptr )
-        {
+    if (i_strKeyInTree != m_strKeyInTreeOfRootEntry) {
+        if (m_pRootEntry != nullptr) {
             int iRowCountPrev = rowCount();
-
-            if( iRowCountPrev > 0 )
-            {
+            if (iRowCountPrev > 0) {
                 beginRemoveRows(QModelIndex(), 0, iRowCountPrev-1);
             }
-
-            clear();
-            delete m_pModelRootEntry;
-            m_pModelRootEntry = nullptr;
-
-            if( iRowCountPrev > 0 )
-            {
+            m_pRootEntry = nullptr;
+            if (iRowCountPrev > 0) {
                 endRemoveRows();
             }
         }
@@ -323,39 +313,29 @@ void CModelPhysUnitsGrp::setKeyInTreeOfRootEntry( const QString& i_strKeyInTree 
         // from the index tree to the model as only those entries will be added
         // whose parent node have this key.
         m_strKeyInTreeOfRootEntry = i_strKeyInTree;
+        m_pRootEntry = nullptr;
         m_pUnitsGrp = nullptr;
 
-        if( m_pIdxTree != nullptr )
-        {
-            CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTreeOfRootEntry);
-
-            if( pTreeEntry != nullptr && (pTreeEntry->isRoot() || pTreeEntry->isBranch()) )
-            {
-                m_pUnitsGrp = dynamic_cast<CUnitsTreeEntryGrpPhysUnits*>(pTreeEntry);
-
-                if( m_pUnitsGrp != nullptr )
-                {
-                    m_pModelRootEntry = new CModelIdxTreeEntry(m_pUnitsGrp);
+        if (m_pIdxTree != nullptr) {
+            m_pRootEntry = m_pIdxTree->findEntry(m_strKeyInTreeOfRootEntry);
+            if ((m_pRootEntry != nullptr) && (m_pRootEntry->isRoot() || m_pRootEntry->isBranch())) {
+                m_pUnitsGrp = dynamic_cast<CUnitsTreeEntryGrpPhysUnits*>(m_pRootEntry);
+                if (m_pUnitsGrp != nullptr) {
                     //m_pModelRootEntry->setSortOrder(m_sortOrder);
-
-                    for( int idxEntry = 0; idxEntry < m_pUnitsGrp->count(); ++idxEntry )
-                    {
+                    for (int idxEntry = 0; idxEntry < m_pUnitsGrp->count(); ++idxEntry) {
                         CIdxTreeEntry* pTreeEntryChild = m_pUnitsGrp->at(idxEntry);
                         onIdxTreeEntryAdded(pTreeEntryChild->keyInTree());
                     }
                 }
             }
         }
-
         emit keyInTreeOfRootEntryChanged(m_strKeyInTreeOfRootEntry);
-
-        if( m_viewMode == EViewModeContingencyTable )
-        {
+        if (m_viewMode == EViewModeContingencyTable) {
             beginResetModel();
             endResetModel();
         }
-    } // if( m_strKeyInTreeOfRootEntry.compare(i_strKeyInTree) != 0 )
-} // setKeyInTreeOfRootEntry
+    }
+}
 
 /*==============================================================================
 public: // overridables of base class QAbstractItemModel
@@ -444,9 +424,9 @@ QVariant CModelPhysUnitsGrp::headerData(
 
     if( m_viewMode == EViewModeNormal )
     {
-        if( i_iSection < CModelIdxTreeBranchContent::EColumnCount )
+        if( i_iSection < CIdxTreeBranchContentModel::EColumnCount )
         {
-            varData = CModelIdxTreeBranchContent::headerData(i_iSection, i_orientation, i_iRole);
+            varData = CIdxTreeBranchContentModel::headerData(i_iSection, i_orientation, i_iRole);
         }
         else if( i_iSection == EColumnSymbol )
         {
@@ -572,16 +552,16 @@ QVariant CModelPhysUnitsGrp::data( const QModelIndex& i_modelIdx, int i_iRole ) 
 
         if( m_viewMode == EViewModeNormal )
         {
-            if( clm == static_cast<EColumn>(CModelIdxTreeBranchContent::EColumnTreeEntryName) )
+            if( clm == static_cast<EColumn>(CIdxTreeBranchContentModel::EColumnTreeEntryName) )
             {
                 if( iRole == Qt::DisplayRole || iRole == Qt::EditRole )
                 {
                     varData = pUnit->name();
                 }
             }
-            else if( clm < static_cast<EColumn>(CModelIdxTreeBranchContent::EColumnCount) )
+            else if( clm < static_cast<EColumn>(CIdxTreeBranchContentModel::EColumnCount) )
             {
-                varData = CModelIdxTreeBranchContent::data(i_modelIdx, i_iRole);
+                varData = CIdxTreeBranchContentModel::data(i_modelIdx, i_iRole);
             }
             else if( clm == EColumnSymbol )
             {
@@ -668,9 +648,9 @@ void CModelPhysUnitsGrp::fillRoleNames()
 {
     if( s_roleNames.isEmpty() )
     {
-        s_roleNames = CModelIdxTreeBranchContent::roleNames();
+        s_roleNames = CIdxTreeBranchContentModel::roleNames();
 
-        for( int clm = CModelIdxTreeBranchContent::EColumnCount; clm < EColumnCount; ++clm)
+        for( int clm = CIdxTreeBranchContentModel::EColumnCount; clm < EColumnCount; ++clm)
         {
             int role = column2Role(static_cast<EColumn>(clm));
             s_roleNames[role] = s_clm2Name[clm];

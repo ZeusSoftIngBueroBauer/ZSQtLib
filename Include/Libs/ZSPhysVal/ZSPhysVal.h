@@ -32,9 +32,7 @@ may result in using the software modules.
 #include "ZSPhysVal/ZSPhysValRes.h"
 #include "ZSSys/ZSSysCommon.h"
 
-namespace ZS
-{
-namespace PhysVal
+namespace ZS::PhysVal
 {
 class CPhysVal;
 
@@ -270,9 +268,7 @@ protected: // instance members
 
 }; // class CPhysVal
 
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::PhysVal
 
 Q_DECLARE_METATYPE(ZS::PhysVal::CPhysVal);
 

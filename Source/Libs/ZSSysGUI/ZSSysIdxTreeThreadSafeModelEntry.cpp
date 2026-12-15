@@ -24,7 +24,7 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
+#include "ZSSysGUI/ZSSysIdxTreeThreadSafeModelEntry.h"
 #include "ZSSys/ZSSysErrLog.h"
 #include "ZSSys/ZSSysException.h"
 
@@ -35,7 +35,7 @@ using namespace ZS::System::GUI;
 
 
 /******************************************************************************
-class CModelIdxTreeEntry
+class CThreadSafeIdxTreeModelEntry
 ******************************************************************************/
 
 /*=============================================================================
@@ -43,7 +43,7 @@ public: // ctors and dtor
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-CModelIdxTreeEntry::CModelIdxTreeEntry( CIdxTreeEntry* i_pTreeEntry ) :
+CThreadSafeIdxTreeModelEntry::CThreadSafeIdxTreeModelEntry( CIdxTreeEntry* i_pTreeEntry ) :
 //-----------------------------------------------------------------------------
     m_pIdxTree(i_pTreeEntry->tree()),
     m_strKeyInTree(i_pTreeEntry->keyInTree()),
@@ -61,12 +61,12 @@ CModelIdxTreeEntry::CModelIdxTreeEntry( CIdxTreeEntry* i_pTreeEntry ) :
 }
 
 //-----------------------------------------------------------------------------
-CModelIdxTreeEntry::~CModelIdxTreeEntry()
+CThreadSafeIdxTreeModelEntry::~CThreadSafeIdxTreeModelEntry()
 //-----------------------------------------------------------------------------
 {
     if (!m_arpTreeEntries.empty()) {
         for (int idxEntry = m_arpTreeEntries.size() - 1; idxEntry >= 0; --idxEntry) {
-            CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
+            CThreadSafeIdxTreeModelEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
             try {
                 delete pModelTreeEntry; // calls "remove" as reentry
             }
@@ -109,7 +109,7 @@ public: // instance methods
     @note Lock the tree as long as you access the index tree entry and don't
           access the tree entry after removing the lock.
 */
-CIdxTreeEntry* CModelIdxTreeEntry::getIdxTreeEntry()
+CIdxTreeEntry* CThreadSafeIdxTreeModelEntry::getIdxTreeEntry()
 //-----------------------------------------------------------------------------
 {
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
@@ -121,35 +121,35 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-bool CModelIdxTreeEntry::isRoot() const
+bool CThreadSafeIdxTreeModelEntry::isRoot() const
 //-----------------------------------------------------------------------------
 {
     return (m_entryType == CIdxTreeEntry::EEntryType::Root);
 }
 
 //-----------------------------------------------------------------------------
-bool CModelIdxTreeEntry::isBranch() const
+bool CThreadSafeIdxTreeModelEntry::isBranch() const
 //-----------------------------------------------------------------------------
 {
     return (m_entryType == CIdxTreeEntry::EEntryType::Branch);
 }
 
 //-----------------------------------------------------------------------------
-bool CModelIdxTreeEntry::isLeave() const
+bool CThreadSafeIdxTreeModelEntry::isLeave() const
 //-----------------------------------------------------------------------------
 {
     return (m_entryType == CIdxTreeEntry::EEntryType::Leave);
 }
 
 //-----------------------------------------------------------------------------
-QString CModelIdxTreeEntry::entryTypeSymbol() const
+QString CThreadSafeIdxTreeModelEntry::entryTypeSymbol() const
 //-----------------------------------------------------------------------------
 {
     return CIdxTreeEntry::entryType2Str(m_entryType, EEnumEntryAliasStrSymbol);
 }
 
 //-----------------------------------------------------------------------------
-QString CModelIdxTreeEntry::entryType2Str( int i_alias ) const
+QString CThreadSafeIdxTreeModelEntry::entryType2Str( int i_alias ) const
 //-----------------------------------------------------------------------------
 {
     return CIdxTreeEntry::entryType2Str(m_entryType, i_alias);
@@ -161,7 +161,7 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::setKeyInTree( const QString& i_strNewKeyInTree )
+void CThreadSafeIdxTreeModelEntry::setKeyInTree( const QString& i_strNewKeyInTree )
 //-----------------------------------------------------------------------------
 {
     QString strNamePrev = name();
@@ -170,21 +170,21 @@ void CModelIdxTreeEntry::setKeyInTree( const QString& i_strNewKeyInTree )
 }
 
 //-----------------------------------------------------------------------------
-QString CModelIdxTreeEntry::keyInTree() const
+QString CThreadSafeIdxTreeModelEntry::keyInTree() const
 //-----------------------------------------------------------------------------
 {
     return m_strKeyInTree;
 }
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::indexInTree() const
+int CThreadSafeIdxTreeModelEntry::indexInTree() const
 //-----------------------------------------------------------------------------
 {
     return m_idxInTree;
 }
 
 //-----------------------------------------------------------------------------
-QString CModelIdxTreeEntry::name() const
+QString CThreadSafeIdxTreeModelEntry::name() const
 //-----------------------------------------------------------------------------
 {
     QString strName;
@@ -193,7 +193,7 @@ QString CModelIdxTreeEntry::name() const
 }
 
 //-----------------------------------------------------------------------------
-QString CModelIdxTreeEntry::path() const
+QString CThreadSafeIdxTreeModelEntry::path() const
 //-----------------------------------------------------------------------------
 {
     QString strPath;
@@ -202,14 +202,14 @@ QString CModelIdxTreeEntry::path() const
 }
 
 //-----------------------------------------------------------------------------
-QString CModelIdxTreeEntry::keyInParentBranch() const
+QString CThreadSafeIdxTreeModelEntry::keyInParentBranch() const
 //-----------------------------------------------------------------------------
 {
     return entryType2Str(EEnumEntryAliasStrSymbol) + ":" + name();
 }
 
 ////-----------------------------------------------------------------------------
-//int CModelIdxTreeEntry::indexInParentBranch() const
+//int CThreadSafeIdxTreeModelEntry::indexInParentBranch() const
 ////-----------------------------------------------------------------------------
 //{
 //    CIdxTreeLocker idxTreeLocker(m_pIdxTree);
@@ -223,7 +223,7 @@ QString CModelIdxTreeEntry::keyInParentBranch() const
 //}
 
 ////-----------------------------------------------------------------------------
-//int CModelIdxTreeEntry::indexInParentBranchsChildListWithSameEntryTypes() const
+//int CThreadSafeIdxTreeModelEntry::indexInParentBranchsChildListWithSameEntryTypes() const
 ////-----------------------------------------------------------------------------
 //{
 //    CIdxTreeLocker idxTreeLocker(m_pIdxTree);
@@ -241,7 +241,7 @@ public: // instance methods (applying filter)
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::indexInParentBranchsChildListWithSameEntryTypes() const
+int CThreadSafeIdxTreeModelEntry::indexInParentBranchsChildListWithSameEntryTypes() const
 //-----------------------------------------------------------------------------
 {
     int idx = -1;
@@ -259,7 +259,7 @@ public: // instance methods
 =============================================================================*/
 
 ////-----------------------------------------------------------------------------
-//QString CModelIdxTreeEntry::getCalculatedKeyInModel() const
+//QString CThreadSafeIdxTreeModelEntry::getCalculatedKeyInModel() const
 ////-----------------------------------------------------------------------------
 //{
 //    CIdxTree* pIdxTree = m_pModel->idxTree();
@@ -269,9 +269,9 @@ public: // instance methods
 //    QString strKeyInModel    = strEntryType + ":";
 //    QString strParentPath;
 //
-//    CModelIdxTreeEntry* pParentBranch = modelParentBranch();
+//    CThreadSafeIdxTreeModelEntry* pParentBranch = modelParentBranch();
 //
-//    CModelIdxTreeEntry* pRoot = m_pModel != nullptr ? m_pModel->modelRoot() : nullptr;
+//    CThreadSafeIdxTreeModelEntry* pRoot = m_pModel != nullptr ? m_pModel->modelRoot() : nullptr;
 //
 //    if( pParentBranch != nullptr && pParentBranch != pRoot )
 //    {
@@ -294,7 +294,7 @@ public: // instance methods
 //} // getCalculatedKeyInModel
 
 ////-----------------------------------------------------------------------------
-//QString CModelIdxTreeEntry::getCalculatedKeyInTree() const
+//QString CThreadSafeIdxTreeModelEntry::getCalculatedKeyInTree() const
 ////-----------------------------------------------------------------------------
 //{
 //    QString strKeyInTree;
@@ -311,7 +311,7 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::setIsSelected( bool i_bIsSelected )
+void CThreadSafeIdxTreeModelEntry::setIsSelected( bool i_bIsSelected )
 //-----------------------------------------------------------------------------
 {
     m_bIsSelected = i_bIsSelected;
@@ -322,25 +322,25 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::indexOf( CModelIdxTreeEntry* i_pModelTreeEntry ) const
+int CThreadSafeIdxTreeModelEntry::indexOf( CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry ) const
 //-----------------------------------------------------------------------------
 {
     return m_arpTreeEntries.indexOf(i_pModelTreeEntry);
 }
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::indexOf( const QString& i_strKeyInParentBranch ) const
+int CThreadSafeIdxTreeModelEntry::indexOf( const QString& i_strKeyInParentBranch ) const
 //-----------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInParentBranch);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strKeyInParentBranch);
     return m_arpTreeEntries.indexOf(pModelTreeEntry);
 }
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::indexOf( const QString& i_strEntryTypeSymbol, const QString& i_strName ) const
+int CThreadSafeIdxTreeModelEntry::indexOf( const QString& i_strEntryTypeSymbol, const QString& i_strName ) const
 //-----------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strEntryTypeSymbol, i_strName);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = findEntry(i_strEntryTypeSymbol, i_strName);
     return m_arpTreeEntries.indexOf(pModelTreeEntry);
 }
 
@@ -349,15 +349,15 @@ public: // instance methods (applying filter)
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::indexOfChildInListWithSameEntryTypes(
-    const CModelIdxTreeEntry* i_pModelTreeEntry ) const
+int CThreadSafeIdxTreeModelEntry::indexOfChildInListWithSameEntryTypes(
+    const CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry ) const
 //-----------------------------------------------------------------------------
 {
     int idxInParentBranch = -1;
 
     QString strEntryTypeFilter = i_pModelTreeEntry->entryTypeSymbol();
 
-    CModelIdxTreeEntry* pModelTreeEntryTmp;
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntryTmp;
 
     for( int idxTmp = 0; idxTmp < m_arpTreeEntries.size(); ++idxTmp )
     {
@@ -380,7 +380,7 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-CModelIdxTreeEntry* CModelIdxTreeEntry::findBranch( const QString& i_strName ) const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModelEntry::findBranch( const QString& i_strName ) const
 //-----------------------------------------------------------------------------
 {
     QString strEntryType =
@@ -393,7 +393,7 @@ CModelIdxTreeEntry* CModelIdxTreeEntry::findBranch( const QString& i_strName ) c
 }
 
 //-----------------------------------------------------------------------------
-CModelIdxTreeEntry* CModelIdxTreeEntry::findLeave( const QString& i_strName ) const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModelEntry::findLeave( const QString& i_strName ) const
 //-----------------------------------------------------------------------------
 {
     QString strEntryType =
@@ -406,14 +406,14 @@ CModelIdxTreeEntry* CModelIdxTreeEntry::findLeave( const QString& i_strName ) co
 }
 
 //-----------------------------------------------------------------------------
-CModelIdxTreeEntry* CModelIdxTreeEntry::findEntry( const QString& i_strKeyInParentBranch ) const
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModelEntry::findEntry( const QString& i_strKeyInParentBranch ) const
 //-----------------------------------------------------------------------------
 {
     return m_mappModelTreeEntries.value(i_strKeyInParentBranch, nullptr);
 }
 
 //-----------------------------------------------------------------------------
-CModelIdxTreeEntry* CModelIdxTreeEntry::findEntry(
+CThreadSafeIdxTreeModelEntry* CThreadSafeIdxTreeModelEntry::findEntry(
     const QString& i_strEntryTypeSymbol, const QString& i_strName ) const
 //-----------------------------------------------------------------------------
 {
@@ -429,7 +429,7 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::addChild( CModelIdxTreeEntry* i_pModelTreeEntry )
+int CThreadSafeIdxTreeModelEntry::addChild( CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry )
 //-----------------------------------------------------------------------------
 {
     QString strKeyInParentBranch = i_pModelTreeEntry->keyInParentBranch();
@@ -462,7 +462,7 @@ int CModelIdxTreeEntry::addChild( CModelIdxTreeEntry* i_pModelTreeEntry )
         m_arpTreeEntries.append(nullptr);
         // Move all following entries one index backwards.
         for (int idxEntry = m_arpTreeEntries.size()-2; idxEntry >= idxInParentBranch; --idxEntry) {
-            CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
+            CThreadSafeIdxTreeModelEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
             m_arpTreeEntries[idxEntry+1] = pModelTreeEntry;
             pModelTreeEntry->setIndexInParentBranch(idxEntry+1);
         }
@@ -474,7 +474,7 @@ int CModelIdxTreeEntry::addChild( CModelIdxTreeEntry* i_pModelTreeEntry )
 }
 
 //-----------------------------------------------------------------------------
-int CModelIdxTreeEntry::insertChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTreeEntry )
+int CThreadSafeIdxTreeModelEntry::insertChild( int i_iIdx, CThreadSafeIdxTreeModelEntry* i_pChildTreeEntry )
 //-----------------------------------------------------------------------------
 {
     int idxInParentBranch = -1;
@@ -498,7 +498,7 @@ int CModelIdxTreeEntry::insertChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTre
         idxInParentBranch = i_iIdx;
         m_arpTreeEntries.insert(idxInParentBranch, i_pChildTreeEntry);
         for (int idxEntry = idxInParentBranch+1; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
-            CModelIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
+            CThreadSafeIdxTreeModelEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
             pTreeEntry->setIndexInParentBranch(idxEntry);
         }
     }
@@ -513,7 +513,7 @@ int CModelIdxTreeEntry::insertChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTre
 }
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::moveChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTreeEntry )
+void CThreadSafeIdxTreeModelEntry::moveChild( int i_iIdx, CThreadSafeIdxTreeModelEntry* i_pChildTreeEntry )
 //-----------------------------------------------------------------------------
 {
     if (i_pChildTreeEntry->parentBranch() == nullptr) {
@@ -536,13 +536,13 @@ void CModelIdxTreeEntry::moveChild( int i_iIdx, CModelIdxTreeEntry* i_pChildTree
     m_arpTreeEntries.remove(iIdxPrev);
     m_arpTreeEntries.insert(i_iIdx, i_pChildTreeEntry);
     for (int idxEntry = iFirstIdxToBeCorrected; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
-        CModelIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
+        CThreadSafeIdxTreeModelEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
         pTreeEntry->setIndexInParentBranch(idxEntry);
     }
 }
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::removeChild(CModelIdxTreeEntry* i_pModelTreeEntry)
+void CThreadSafeIdxTreeModelEntry::removeChild(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry)
 //-----------------------------------------------------------------------------
 {
     int idxInParentBranch = i_pModelTreeEntry->indexInParentBranch();
@@ -562,16 +562,16 @@ void CModelIdxTreeEntry::removeChild(CModelIdxTreeEntry* i_pModelTreeEntry)
     i_pModelTreeEntry->setIndexInParentBranch(-1);
 
     for (int idxEntry = idxInParentBranch; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
-        CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
+        CThreadSafeIdxTreeModelEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
         pModelTreeEntry->setIndexInParentBranch(idxEntry);
     }
 }
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::removeChild(const QString& i_strKeyInParentBranch)
+void CThreadSafeIdxTreeModelEntry::removeChild(const QString& i_strKeyInParentBranch)
 //-----------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = m_mappModelTreeEntries.value(i_strKeyInParentBranch, nullptr);
+    CThreadSafeIdxTreeModelEntry* pModelTreeEntry = m_mappModelTreeEntries.value(i_strKeyInParentBranch, nullptr);
     if (pModelTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strKeyInParentBranch);
     }
@@ -594,13 +594,13 @@ void CModelIdxTreeEntry::removeChild(const QString& i_strKeyInParentBranch)
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeEntry::clearWithoutDelete()
+void CThreadSafeIdxTreeModelEntry::clearWithoutDelete()
 //------------------------------------------------------------------------------
 {
     // Rapid clearing without destructor calls
     if (!m_arpTreeEntries.empty()) {
         for (int idxEntry = 0; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
-            CModelIdxTreeEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
+            CThreadSafeIdxTreeModelEntry* pModelTreeEntry = m_arpTreeEntries[idxEntry];
             pModelTreeEntry->clearWithoutDelete();
         }
     }
@@ -613,8 +613,8 @@ protected: // instance methods
 ==============================================================================*/
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::onChildRenamed(
-    CModelIdxTreeEntry* i_pModelTreeEntry, const QString& i_strNamePrev )
+void CThreadSafeIdxTreeModelEntry::onChildRenamed(
+    CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry, const QString& i_strNamePrev )
 //-----------------------------------------------------------------------------
 {
     int idxInParentBranchPrev = i_pModelTreeEntry->indexInParentBranch();
@@ -642,7 +642,7 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-void CModelIdxTreeEntry::setIsExpanded( bool i_bIsExpanded )
+void CThreadSafeIdxTreeModelEntry::setIsExpanded( bool i_bIsExpanded )
 //-----------------------------------------------------------------------------
 {
     m_bIsExpanded = i_bIsExpanded;

@@ -90,17 +90,18 @@ protected: // class methods
     static bool areIconsCreated();
 public: // ctors and dtor
     CIdxTreeModel(
-        QObject* i_pObjParent = nullptr,
-        const QString& i_strNameSpaceOfDerivedClass = "",
-        const QString& i_strNameOfDerivedClass = "");
-    CIdxTreeModel(
         CIdxTree* i_pIdxTree,
-        bool i_bNamesAreEditable = true,
+        bool i_bNamesAreEditable,
         Qt::DropActions i_supportedDropActions = (Qt::CopyAction | Qt::MoveAction),
         QObject* i_pObjParent = nullptr,
         const QString& i_strNameSpaceOfDerivedClass = "",
         const QString& i_strNameOfDerivedClass = "");
     virtual ~CIdxTreeModel();
+protected: // ctor
+    CIdxTreeModel(
+        QObject* i_pObjParent = nullptr,
+        const QString& i_strNameSpaceOfDerivedClass = "",
+        const QString& i_strNameOfDerivedClass = "");
 signals:
     void idxTreeChanged(QObject* i_pIdxTree);
 public: // instance methods

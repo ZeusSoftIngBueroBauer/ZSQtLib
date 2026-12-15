@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #ifdef ZS_TRACE_GUI_MODELS
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -55,7 +54,7 @@ class CInitModuleSysIdxTreeModel
 public: // ctor
     CInitModuleSysIdxTreeModel()
     {
-        qmlRegisterType<CSortFilterProxyModelIdxTree>("ZSSysGUI", 1, 0, "SortFilterProxyModelIdxTree");
+        qmlRegisterType<CSortFilterProxyIdxTreeModel>("ZSSysGUI", 1, 0, "SortFilterProxyModelIdxTree");
     }
 };
 
@@ -120,21 +119,21 @@ EIdxTreeSortOrder ZS::System::GUI::str2IdxTreeSortOrder(const QString& i_strVal,
 }
 
 /*******************************************************************************
-class CSortFilterProxyModelIdxTree : public QAbstractItemModel
+class CSortFilterProxyIdxTreeModel : public QAbstractItemModel
 *******************************************************************************/
 
 /*==============================================================================
 protected: // class members
 ==============================================================================*/
 
-int CSortFilterProxyModelIdxTree::s_iInstCount = 0;
+int CSortFilterProxyIdxTreeModel::s_iInstCount = 0;
 
 /*==============================================================================
 public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CSortFilterProxyModelIdxTree::CSortFilterProxyModelIdxTree(
+CSortFilterProxyIdxTreeModel::CSortFilterProxyIdxTreeModel(
     CIdxTree* i_pIdxTree, QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
     QSortFilterProxyModel(i_pObjParent)
@@ -167,7 +166,7 @@ CSortFilterProxyModelIdxTree::CSortFilterProxyModelIdxTree(
 }
 
 //------------------------------------------------------------------------------
-CSortFilterProxyModelIdxTree::~CSortFilterProxyModelIdxTree()
+CSortFilterProxyIdxTreeModel::~CSortFilterProxyIdxTreeModel()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -186,22 +185,22 @@ CSortFilterProxyModelIdxTree::~CSortFilterProxyModelIdxTree()
     if (m_pIdxTree != nullptr) {
         QObject::disconnect(
             m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-            this, &CSortFilterProxyModelIdxTree::onIdxTreeAboutToBeDestroyed);
+            this, &CSortFilterProxyIdxTreeModel::onIdxTreeAboutToBeDestroyed);
         QObject::disconnect(
             m_pIdxTree, &CIdxTree::treeEntryAdded,
-            this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded);
+            this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryAdded);
         QObject::disconnect(
             m_pIdxTree, &CIdxTree::treeEntryChanged,
-            this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryChanged);
+            this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryChanged);
         QObject::disconnect(
             m_pIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
-            this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryAboutToBeRemoved);
+            this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryAboutToBeRemoved);
         QObject::disconnect(
             m_pIdxTree, &CIdxTree::treeEntryMoved,
-            this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved);
+            this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryMoved);
         QObject::disconnect(
             m_pIdxTree, &CIdxTree::treeEntryRenamed,
-            this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryRenamed);
+            this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryRenamed);
     }
 #endif
     #ifdef ZS_TRACE_GUI_MODELS
@@ -228,7 +227,7 @@ public: // instance methods
         Pointer to index tree to be used by model.
         The argument is of type QObject so that it can also be invoked by QML.
 */
-void CSortFilterProxyModelIdxTree::setIdxTree( QObject* i_pIdxTree )
+void CSortFilterProxyIdxTreeModel::setIdxTree( QObject* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -253,22 +252,22 @@ void CSortFilterProxyModelIdxTree::setIdxTree( QObject* i_pIdxTree )
         if (m_pIdxTree != nullptr) {
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeAboutToBeDestroyed);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeAboutToBeDestroyed);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryAdded,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryAdded);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryChanged,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryChanged);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryChanged);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryAboutToBeRemoved);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryAboutToBeRemoved);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryMoved,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryMoved);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryRenamed,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryRenamed);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryRenamed);
 
             _beginRemoveRows(QModelIndex(), 0, 0);
             // The root entry will neither be added to the list nor to the map of tree entries.
@@ -296,7 +295,7 @@ void CSortFilterProxyModelIdxTree::setIdxTree( QObject* i_pIdxTree )
             setObjectName(m_pIdxTree->objectName());
             if (m_pIdxTree->root() != nullptr) {
                 _beginInsertRows(QModelIndex(), 0, 0);
-                m_pModelRootEntry = new CModelIdxTreeEntry(m_pIdxTree->root());
+                m_pModelRootEntry = new CIdxTreeEntry(m_pIdxTree->root());
                 // The root entry will neither be added to the list nor to the map of tree entries.
                 m_pModelRootEntry->setIndexInParentBranch(0);
                 _endInsertRows();
@@ -307,22 +306,22 @@ void CSortFilterProxyModelIdxTree::setIdxTree( QObject* i_pIdxTree )
             }
             QObject::connect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeAboutToBeDestroyed);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeAboutToBeDestroyed);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryAdded,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryAdded);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryChanged,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryChanged);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryChanged);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryAboutToBeRemoved);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryAboutToBeRemoved);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryMoved,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryMoved);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryRenamed,
-                this, &CSortFilterProxyModelIdxTree::onIdxTreeEntryRenamed);
+                this, &CSortFilterProxyIdxTreeModel::onIdxTreeEntryRenamed);
         }
         emit idxTreeChanged(m_pIdxTree);
     }
@@ -350,7 +349,7 @@ void CSortFilterProxyModelIdxTree::setIdxTree( QObject* i_pIdxTree )
     @note If you access the index tree and its entries and the index tree is
           modified by different threads you must lock and unlock the index tree.
 */
-QObject* CSortFilterProxyModelIdxTree::idxTree()
+QObject* CSortFilterProxyIdxTreeModel::idxTree()
 //------------------------------------------------------------------------------
 {
     return m_pIdxTree;
@@ -361,7 +360,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::nodeSeparator() const
+QString CSortFilterProxyIdxTreeModel::nodeSeparator() const
 //------------------------------------------------------------------------------
 {
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
@@ -374,7 +373,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setExcludeLeaves( bool i_bExcludeLeaves )
+void CSortFilterProxyIdxTreeModel::setExcludeLeaves( bool i_bExcludeLeaves )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -400,7 +399,7 @@ void CSortFilterProxyModelIdxTree::setExcludeLeaves( bool i_bExcludeLeaves )
 }
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::areLeavesExcluded() const
+bool CSortFilterProxyIdxTreeModel::areLeavesExcluded() const
 //------------------------------------------------------------------------------
 {
     return m_bExcludeLeaves;
@@ -411,7 +410,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
+void CSortFilterProxyIdxTreeModel::setSortOrder( EIdxTreeSortOrder i_sortOrder )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -438,7 +437,7 @@ void CSortFilterProxyModelIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setSortOrder( const QString& i_strSortOrder )
+void CSortFilterProxyIdxTreeModel::setSortOrder( const QString& i_strSortOrder )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -466,14 +465,14 @@ void CSortFilterProxyModelIdxTree::setSortOrder( const QString& i_strSortOrder )
 }
 
 //------------------------------------------------------------------------------
-EIdxTreeSortOrder CSortFilterProxyModelIdxTree::sortOrder() const
+EIdxTreeSortOrder CSortFilterProxyIdxTreeModel::sortOrder() const
 //------------------------------------------------------------------------------
 {
     return m_sortOrder;
 }
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::sortOrderAsString() const
+QString CSortFilterProxyIdxTreeModel::sortOrderAsString() const
 //------------------------------------------------------------------------------
 {
     return idxTreeSortOrder2Str(m_sortOrder);
@@ -484,8 +483,8 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setExcludeLeaves(
-    CModelIdxTreeEntry* i_pModelBranch, bool i_bExcludeLeaves, bool i_bRecursive)
+void CSortFilterProxyIdxTreeModel::setExcludeLeaves(
+    CIdxTreeEntry* i_pModelBranch, bool i_bExcludeLeaves, bool i_bRecursive)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -509,7 +508,7 @@ void CSortFilterProxyModelIdxTree::setExcludeLeaves(
 
     if (i_bRecursive && i_pModelBranch->count() > 0) {
         for (int idxTreeEntryChild = i_pModelBranch->count()-1; idxTreeEntryChild >= 0; --idxTreeEntryChild) {
-            CModelIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
+            CIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
             if (pModelTreeEntryChild->isBranch()) {
                 setExcludeLeaves(pModelTreeEntryChild, i_bExcludeLeaves, i_bRecursive);
             }
@@ -519,9 +518,9 @@ void CSortFilterProxyModelIdxTree::setExcludeLeaves(
     // Map containing current model entries of the model branch.
     //----------------------------------------------------------
 
-    QMap<QString, CModelIdxTreeEntry*> mappModelTreeEntriesCurr;
+    QMap<QString, CIdxTreeEntry*> mappModelTreeEntriesCurr;
     for (int idxTreeEntryChild = 0; idxTreeEntryChild < i_pModelBranch->count(); ++idxTreeEntryChild) {
-        CModelIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
+        CIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
         QString strKeyInParentBranch = pModelTreeEntryChild->keyInParentBranch();
         mappModelTreeEntriesCurr.insert(strKeyInParentBranch, pModelTreeEntryChild);
     }
@@ -553,7 +552,7 @@ void CSortFilterProxyModelIdxTree::setExcludeLeaves(
     QModelIndex modelIdxParent = _createIndex(i_pModelBranch->indexInParentBranch(), 0, i_pModelBranch);
     if (i_pModelBranch->count() > 0) {
         for (int idxTreeEntryChild = i_pModelBranch->count()-1; idxTreeEntryChild >= 0; --idxTreeEntryChild) {
-            CModelIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
+            CIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
             QString strKeyInParentBranch = pModelTreeEntryChild->keyInParentBranch();
             // If the tree entry does no longer belong to the model branch ..
             if (!mappTreeEntriesNew.contains(strKeyInParentBranch)) {
@@ -587,13 +586,13 @@ void CSortFilterProxyModelIdxTree::setExcludeLeaves(
 
         // If the tree entry does not yet belong to the model branch ..
         if (!mappModelTreeEntriesCurr.contains(strKeyInParentBranch)) {
-            CModelIdxTreeEntry* pModelTreeEntryChild = nullptr;
+            CIdxTreeEntry* pModelTreeEntryChild = nullptr;
 
             if (pTreeEntryChild->isBranch()) {
-                pModelTreeEntryChild = new CModelIdxTreeEntry(pTreeEntryChild);
+                pModelTreeEntryChild = new CIdxTreeEntry(pTreeEntryChild);
             }
             else if (pTreeEntryChild->isLeave()) {
-                pModelTreeEntryChild = new CModelIdxTreeEntry(pTreeEntryChild);
+                pModelTreeEntryChild = new CIdxTreeEntry(pTreeEntryChild);
             }
             if (pModelTreeEntryChild != nullptr) {
                 _beginInsertRows(modelIdxParent, idxTreeEntryChild, idxTreeEntryChild);
@@ -611,8 +610,8 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setSortOrder(
-    CModelIdxTreeEntry* i_pModelBranch,
+void CSortFilterProxyIdxTreeModel::setSortOrder(
+    CIdxTreeEntry* i_pModelBranch,
     EIdxTreeSortOrder i_sortOrder,
     bool i_bRecursive )
 //------------------------------------------------------------------------------
@@ -643,7 +642,7 @@ void CSortFilterProxyModelIdxTree::setSortOrder(
     {
         if (i_bRecursive) {
             for (int idxTreeEntryChild = i_pModelBranch->count()-1; idxTreeEntryChild >= 0; --idxTreeEntryChild) {
-                CModelIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
+                CIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxTreeEntryChild);
                 if (pModelTreeEntryChild->isBranch()) {
                     setSortOrder(pModelTreeEntryChild, i_sortOrder, i_bRecursive);
                 }
@@ -653,11 +652,11 @@ void CSortFilterProxyModelIdxTree::setSortOrder(
             i_pModelBranch->setSortOrder(i_sortOrder);
         }
         else {
-            QMap<QString, CModelIdxTreeEntry*> mappTreeEntries;
+            QMap<QString, CIdxTreeEntry*> mappTreeEntries;
             QModelIndex modelIdxParent = _createIndex(i_pModelBranch->indexInParentBranch(), 0, i_pModelBranch);
             _beginRemoveRows(modelIdxParent, 0, i_pModelBranch->count()-1);
             for (int idxEntryChild = i_pModelBranch->count()-1; idxEntryChild >= 0; --idxEntryChild) {
-                CModelIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxEntryChild);
+                CIdxTreeEntry* pModelTreeEntryChild = i_pModelBranch->at(idxEntryChild);
                 mappTreeEntries.insert(pModelTreeEntryChild->keyInParentBranch(), pModelTreeEntryChild);
                 i_pModelBranch->remove(pModelTreeEntryChild);
             }
@@ -667,16 +666,16 @@ void CSortFilterProxyModelIdxTree::setSortOrder(
             i_pModelBranch->setSortOrder(i_sortOrder);
             if (i_sortOrder == EIdxTreeSortOrder::NameAscending) {
                 for (auto strKeyInParentBranch : mappTreeEntries.keys()) {
-                    CModelIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(strKeyInParentBranch);
+                    CIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(strKeyInParentBranch);
                     i_pModelBranch->add(pModelTreeEntryChild);
                 }
             }
             else if (i_sortOrder == EIdxTreeSortOrder::NameDescending) {
-                QMapIterator<QString, CModelIdxTreeEntry*> it(mappTreeEntries);
+                QMapIterator<QString, CIdxTreeEntry*> it(mappTreeEntries);
                 it.toBack();
                 while (it.hasPrevious()) {
                     it.previous();
-                    CModelIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(it.key());
+                    CIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(it.key());
                     i_pModelBranch->add(pModelTreeEntryChild);
                 }
             }
@@ -685,7 +684,7 @@ void CSortFilterProxyModelIdxTree::setSortOrder(
                 for (int idxEntryChild = 0; idxEntryChild < pBranch->count(); ++idxEntryChild) {
                     CIdxTreeEntry* pTreeEntryChild = pBranch->at(idxEntryChild);
                     if (mappTreeEntries.contains(pTreeEntryChild->keyInParentBranch())) {
-                        CModelIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(pTreeEntryChild->keyInParentBranch());
+                        CIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(pTreeEntryChild->keyInParentBranch());
                         i_pModelBranch->add(pModelTreeEntryChild);
                     }
                 }
@@ -701,14 +700,14 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::getTreeEntryTypeAsString( const QModelIndex& i_modelIdx ) const
+QString CSortFilterProxyIdxTreeModel::getTreeEntryTypeAsString( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strEntryType = "?";
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -718,14 +717,14 @@ QString CSortFilterProxyModelIdxTree::getTreeEntryTypeAsString( const QModelInde
 }
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::getTreeEntryName( const QModelIndex& i_modelIdx ) const
+QString CSortFilterProxyIdxTreeModel::getTreeEntryName( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strEntryName;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -735,14 +734,14 @@ QString CSortFilterProxyModelIdxTree::getTreeEntryName( const QModelIndex& i_mod
 }
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::getTreeEntryPath( const QModelIndex& i_modelIdx ) const
+QString CSortFilterProxyIdxTreeModel::getTreeEntryPath( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strEntryPath;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -752,14 +751,14 @@ QString CSortFilterProxyModelIdxTree::getTreeEntryPath( const QModelIndex& i_mod
 }
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::getTreeEntryAbsoluteNodePath( const QModelIndex& i_modelIdx ) const
+QString CSortFilterProxyIdxTreeModel::getTreeEntryAbsoluteNodePath( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strEntryPath;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -783,14 +782,14 @@ QString CSortFilterProxyModelIdxTree::getTreeEntryAbsoluteNodePath( const QModel
 }
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::getTreeEntryKeyInTree( const QModelIndex& i_modelIdx ) const
+QString CSortFilterProxyIdxTreeModel::getTreeEntryKeyInTree( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strEntryKey;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -800,14 +799,14 @@ QString CSortFilterProxyModelIdxTree::getTreeEntryKeyInTree( const QModelIndex& 
 }
 
 //------------------------------------------------------------------------------
-int CSortFilterProxyModelIdxTree::getTreeEntryIndexInTree( const QModelIndex& i_modelIdx ) const
+int CSortFilterProxyIdxTreeModel::getTreeEntryIndexInTree( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     int idx = -1;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -817,14 +816,14 @@ int CSortFilterProxyModelIdxTree::getTreeEntryIndexInTree( const QModelIndex& i_
 }
 
 //------------------------------------------------------------------------------
-QString CSortFilterProxyModelIdxTree::getTreeEntryKeyInParentPath( const QModelIndex& i_modelIdx ) const
+QString CSortFilterProxyIdxTreeModel::getTreeEntryKeyInParentPath( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     QString strEntryKey;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -834,14 +833,14 @@ QString CSortFilterProxyModelIdxTree::getTreeEntryKeyInParentPath( const QModelI
 }
 
 //------------------------------------------------------------------------------
-int CSortFilterProxyModelIdxTree::getTreeEntryKeyIndexInParentPath( const QModelIndex& i_modelIdx ) const
+int CSortFilterProxyIdxTreeModel::getTreeEntryKeyIndexInParentPath( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     int idx = -1;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid() )
     {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr )
     {
@@ -855,7 +854,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setIsExpanded( CModelIdxTreeEntry* i_pModelBranch, bool i_bIsExpanded )
+void CSortFilterProxyIdxTreeModel::setIsExpanded( CIdxTreeEntry* i_pModelBranch, bool i_bIsExpanded )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -890,10 +889,10 @@ void CSortFilterProxyModelIdxTree::setIsExpanded( CModelIdxTreeEntry* i_pModelBr
 } // setIsExpanded
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::areAllParentBranchesExpanded( CModelIdxTreeEntry* i_pModelBranch ) const
+bool CSortFilterProxyIdxTreeModel::areAllParentBranchesExpanded( CIdxTreeEntry* i_pModelBranch ) const
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelBranchParent = i_pModelBranch->parentBranch();
+    CIdxTreeEntry* pModelBranchParent = i_pModelBranch->parentBranch();
 
     bool bAre = pModelBranchParent == nullptr ? true : pModelBranchParent->isExpanded();
 
@@ -912,8 +911,8 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::setIsSelected(
-    CModelIdxTreeEntry* i_pModelTreeEntry, bool i_bIsSelected, bool i_bRecursive )
+void CSortFilterProxyIdxTreeModel::setIsSelected(
+    CIdxTreeEntry* i_pModelTreeEntry, bool i_bIsSelected, bool i_bRecursive )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -939,11 +938,11 @@ void CSortFilterProxyModelIdxTree::setIsSelected(
     {
         if (i_pModelTreeEntry->isRoot() || i_pModelTreeEntry->isBranch() )
         {
-            CModelIdxTreeEntry* pModelBranch = i_pModelTreeEntry;
+            CIdxTreeEntry* pModelBranch = i_pModelTreeEntry;
 
             for( int idxModelTreeEntry = 0; idxModelTreeEntry < pModelBranch->count(); ++idxModelTreeEntry )
             {
-                CModelIdxTreeEntry* pModelTreeEntry = pModelBranch->at(idxModelTreeEntry);
+                CIdxTreeEntry* pModelTreeEntry = pModelBranch->at(idxModelTreeEntry);
                 setIsSelected(pModelTreeEntry, i_bIsSelected, i_bRecursive);
             }
         }
@@ -966,7 +965,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findBranch(const QString& i_strPath) const
+CIdxTreeEntry* CSortFilterProxyIdxTreeModel::findBranch(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
     QString strEntryType = CIdxTreeEntry::entryType2Str(
@@ -983,7 +982,7 @@ CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findBranch(const QString& i_st
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findBranch(
+CIdxTreeEntry* CSortFilterProxyIdxTreeModel::findBranch(
     const QString& i_strParentPath, const QString& i_strBranchName) const
 //------------------------------------------------------------------------------
 {
@@ -1003,7 +1002,7 @@ CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findBranch(
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findLeave(const QString& i_strPath) const
+CIdxTreeEntry* CSortFilterProxyIdxTreeModel::findLeave(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
     QString strEntryType = CIdxTreeEntry::entryType2Str(
@@ -1019,7 +1018,7 @@ CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findLeave(const QString& i_str
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findLeave(
+CIdxTreeEntry* CSortFilterProxyIdxTreeModel::findLeave(
     const QString& i_strParentPath, const QString& i_strLeaveName) const
 //------------------------------------------------------------------------------
 {
@@ -1039,10 +1038,10 @@ CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findLeave(
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CSortFilterProxyModelIdxTree::findEntry(const QString& i_strKeyInTree) const
+CIdxTreeEntry* CSortFilterProxyIdxTreeModel::findEntry(const QString& i_strKeyInTree) const
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (m_pModelRootEntry != nullptr && m_pModelRootEntry->keyInTree().compare(i_strKeyInTree) == 0 ) {
         pModelTreeEntry = m_pModelRootEntry;
     }
@@ -1057,7 +1056,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QModelIndex CSortFilterProxyModelIdxTree::index( const QString& i_strKeyInTree, int i_iClm ) const
+QModelIndex CSortFilterProxyIdxTreeModel::index( const QString& i_strKeyInTree, int i_iClm ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1072,7 +1071,7 @@ QModelIndex CSortFilterProxyModelIdxTree::index( const QString& i_strKeyInTree, 
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
     int iRow = -1;
     int iClm = i_iClm >= 0 ? i_iClm : 0;
     if (pModelTreeEntry != nullptr) {
@@ -1092,7 +1091,7 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::onIdxTreeAboutToBeDestroyed()
+void CSortFilterProxyIdxTreeModel::onIdxTreeAboutToBeDestroyed()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1128,7 +1127,7 @@ protected slots:
 //------------------------------------------------------------------------------
 /*! 
 */
-void CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded( const QString& i_strKeyInTree )
+void CSortFilterProxyIdxTreeModel::onIdxTreeEntryAdded( const QString& i_strKeyInTree )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1146,11 +1145,11 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded( const QString& i_strKeyI
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
 
     CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(i_strKeyInTree);
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
 
     if (pTreeEntry != nullptr && pModelTreeEntry == nullptr) {
         CIdxTreeEntry* pParentBranch = pTreeEntry->parentBranch();
-        CModelIdxTreeEntry* pModelParentBranch = m_pModelRootEntry;
+        CIdxTreeEntry* pModelParentBranch = m_pModelRootEntry;
         if (pParentBranch != m_pIdxTree->root()) {
             pModelParentBranch = findEntry(pParentBranch->keyInTree());
             // Must not happen as on adding a node to the index tree all parent
@@ -1162,12 +1161,12 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded( const QString& i_strKeyI
             }
         }
         if (pTreeEntry->isBranch()) {
-            pModelTreeEntry = new CModelIdxTreeEntry(pTreeEntry);
+            pModelTreeEntry = new CIdxTreeEntry(pTreeEntry);
             //pModelTreeEntry->setSortOrder(m_sortOrder);
             //pModelTreeEntry->setExcludeLeaves(m_bExcludeLeaves);
         }
         else if (pTreeEntry->isLeave() && !m_bExcludeLeaves) {
-            pModelTreeEntry = new CModelIdxTreeEntry(pTreeEntry);
+            pModelTreeEntry = new CIdxTreeEntry(pTreeEntry);
         }
         if (pModelTreeEntry != nullptr) {
             int idxInParentBranch = pModelParentBranch->add(pModelTreeEntry);
@@ -1188,7 +1187,7 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryAdded( const QString& i_strKeyI
 //------------------------------------------------------------------------------
 /*! 
 */
-void CSortFilterProxyModelIdxTree::onIdxTreeEntryChanged( const QString& i_strKeyInTree )
+void CSortFilterProxyIdxTreeModel::onIdxTreeEntryChanged( const QString& i_strKeyInTree )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1203,7 +1202,7 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryChanged( const QString& i_strKe
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
     if (pModelTreeEntry != nullptr) {
         QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
         QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
@@ -1212,7 +1211,7 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryChanged( const QString& i_strKe
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::onIdxTreeEntryAboutToBeRemoved(
+void CSortFilterProxyIdxTreeModel::onIdxTreeEntryAboutToBeRemoved(
     const QString& i_strKeyInTree, int i_idxInTree )
 //------------------------------------------------------------------------------
 {
@@ -1228,7 +1227,7 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryAboutToBeRemoved(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
 
     // Please note that the model may not contain each index tree entry as a filter
     // may have been applied.
@@ -1245,7 +1244,7 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryAboutToBeRemoved(
 //------------------------------------------------------------------------------
 /*! 
 */
-void CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved(
+void CSortFilterProxyIdxTreeModel::onIdxTreeEntryMoved(
     const QString& i_strKeyInTreeOld, int i_idxInSourceBranch,
     const QString& i_strTargetBranchPath, int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
@@ -1266,12 +1265,12 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved(
     #endif
 
     #ifndef NEW_CODE
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
-    CModelIdxTreeEntry* pModelTargetBranch = findBranch(i_strTargetBranchPath);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
+    CIdxTreeEntry* pModelTargetBranch = findBranch(i_strTargetBranchPath);
     // Please note that the model may not contain each index tree entry as a filter
     // may have been applied.
     if (pModelTreeEntry != nullptr && pModelTargetBranch != nullptr) {
-        CModelIdxTreeEntry* pModelParentBranchPrev = pModelTreeEntry->parentBranch();
+        CIdxTreeEntry* pModelParentBranchPrev = pModelTreeEntry->parentBranch();
         QModelIndex modelIdxParentPrev = _createIndex(pModelParentBranchPrev->indexInParentBranch(), 0, pModelParentBranchPrev);
         int idxInParentBranchPrev = pModelTreeEntry->indexInParentBranch();
         _beginRemoveRows(modelIdxParentPrev, idxInParentBranchPrev, idxInParentBranchPrev);
@@ -1283,12 +1282,12 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved(
         _endInsertRows();
     }
     #else
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
     int idxInSourceParentBranch = pModelTreeEntry->indexInParentBranch();
-    CModelIdxTreeEntry* pModelTreeEntrySourceParentBranch = pModelTreeEntry->parentBranch();
+    CIdxTreeEntry* pModelTreeEntrySourceParentBranch = pModelTreeEntry->parentBranch();
     QModelIndex modelIdxSourceParentBranch = index(i_strKeyInTreeOld, 0);
 
-    CModelIdxTreeEntry* pModelTreeEntryTargetParentBranch = findEntry(i_strTargetBranchKeyInTree);
+    CIdxTreeEntry* pModelTreeEntryTargetParentBranch = findEntry(i_strTargetBranchKeyInTree);
     QModelIndex modelIdxTargetParentBranch =
         _createIndex(pModelTreeEntryTargetParentBranch->indexInParentBranch(), 0, pModelTreeEntryTargetParentBranch);
 
@@ -1319,7 +1318,7 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryMoved(
 //------------------------------------------------------------------------------
 /*! 
 */
-void CSortFilterProxyModelIdxTree::onIdxTreeEntryRenamed(
+void CSortFilterProxyIdxTreeModel::onIdxTreeEntryRenamed(
     const QString& i_strKeyInTreeOld, const QString& i_strNameOld, const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
@@ -1336,12 +1335,12 @@ void CSortFilterProxyModelIdxTree::onIdxTreeEntryRenamed(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
+    CIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
 
     // Please note that the model may not contain each index tree entry as a filter
     // may have been applied.
     if (pModelTreeEntry != nullptr) {
-        CModelIdxTreeEntry* pModelParentBranch = pModelTreeEntry->parentBranch();
+        CIdxTreeEntry* pModelParentBranch = pModelTreeEntry->parentBranch();
         if (pModelParentBranch != nullptr) {
             if (m_mappModelTreeEntries.contains(i_strKeyInTreeOld)) {
                 throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, i_strKeyInTreeOld);
@@ -1391,7 +1390,7 @@ protected: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::clear( CModelIdxTreeEntry* i_pModelBranch, bool i_bDestroyTreeEntries )
+void CSortFilterProxyIdxTreeModel::clear( CIdxTreeEntry* i_pModelBranch, bool i_bDestroyTreeEntries )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1415,19 +1414,19 @@ void CSortFilterProxyModelIdxTree::clear( CModelIdxTreeEntry* i_pModelBranch, bo
     // or are also being destroyed.
     if (m_bIsAboutToBeDestroyed) {
         // RAPID destruction without model signals. Remove all entries from the map.
-        QVector<CModelIdxTreeEntry*> entriesToDelete;
+        QVector<CIdxTreeEntry*> entriesToDelete;
         entriesToDelete.reserve(m_mappModelTreeEntries.size());
 
         // Collect all entries recursively
         collectEntriesRecursive(i_pModelBranch, entriesToDelete);
 
         // Remove all keys from the map
-        for (CModelIdxTreeEntry* pEntry : entriesToDelete) {
+        for (CIdxTreeEntry* pEntry : entriesToDelete) {
             m_mappModelTreeEntries.remove(pEntry->keyInTree());
         }
 
         // Remove parent references (prevents remove() in destructor)
-        for (CModelIdxTreeEntry* pEntry : entriesToDelete) {
+        for (CIdxTreeEntry* pEntry : entriesToDelete) {
             pEntry->setParentBranch(nullptr);
         }
 
@@ -1436,7 +1435,7 @@ void CSortFilterProxyModelIdxTree::clear( CModelIdxTreeEntry* i_pModelBranch, bo
 
         // Now delete all entries
         if (i_bDestroyTreeEntries) {
-            for (CModelIdxTreeEntry* pModelTreeEntry : entriesToDelete) {
+            for (CIdxTreeEntry* pModelTreeEntry : entriesToDelete) {
                 delete pModelTreeEntry;
                 pModelTreeEntry = nullptr;
             }
@@ -1445,7 +1444,7 @@ void CSortFilterProxyModelIdxTree::clear( CModelIdxTreeEntry* i_pModelBranch, bo
     else if (!i_pModelBranch->empty()) {
         // Normal deletion: Send model signals
         for (int idxEntry = i_pModelBranch->count()-1; idxEntry >= 0; --idxEntry) {
-            CModelIdxTreeEntry* pModelTreeEntry = i_pModelBranch->at(idxEntry);
+            CIdxTreeEntry* pModelTreeEntry = i_pModelBranch->at(idxEntry);
             if (pModelTreeEntry->isBranch()) {
                 clear(pModelTreeEntry, i_bDestroyTreeEntries);
             }
@@ -1459,8 +1458,8 @@ void CSortFilterProxyModelIdxTree::clear( CModelIdxTreeEntry* i_pModelBranch, bo
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::collectEntriesRecursive(
-    CModelIdxTreeEntry* i_pModelBranch, QVector<CModelIdxTreeEntry*>& io_arEntries)
+void CSortFilterProxyIdxTreeModel::collectEntriesRecursive(
+    CIdxTreeEntry* i_pModelBranch, QVector<CIdxTreeEntry*>& io_arEntries)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1475,7 +1474,7 @@ void CSortFilterProxyModelIdxTree::collectEntriesRecursive(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
     for (int idxEntry = 0; idxEntry < i_pModelBranch->count(); ++idxEntry) {
-        CModelIdxTreeEntry* pEntry = i_pModelBranch->at(idxEntry);
+        CIdxTreeEntry* pEntry = i_pModelBranch->at(idxEntry);
         io_arEntries.append(pEntry);
         if (pEntry->isBranch()) {
             collectEntriesRecursive(pEntry, io_arEntries);
@@ -1484,7 +1483,7 @@ void CSortFilterProxyModelIdxTree::collectEntriesRecursive(
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
+void CSortFilterProxyIdxTreeModel::remove( CIdxTreeEntry* i_pModelTreeEntry )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1504,7 +1503,7 @@ void CSortFilterProxyModelIdxTree::remove( CModelIdxTreeEntry* i_pModelTreeEntry
     }
 
     if (i_pModelTreeEntry != m_pModelRootEntry) {
-        CModelIdxTreeEntry* pModelParentBranch = i_pModelTreeEntry->parentBranch();
+        CIdxTreeEntry* pModelParentBranch = i_pModelTreeEntry->parentBranch();
         int idxInParentBranch = i_pModelTreeEntry->indexInParentBranch();
         if ( pModelParentBranch != nullptr && idxInParentBranch >= 0) {
             QModelIndex modelIdxParent = _createIndex(pModelParentBranch->indexInParentBranch(), 0, pModelParentBranch);
@@ -1525,7 +1524,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CSortFilterProxyModelIdxTree::columnWidthByColumn(
+int CSortFilterProxyIdxTreeModel::columnWidthByColumn(
     int i_iClm, int i_iFontPixelSize, const QModelIndex& i_modelIdxParent)
 //------------------------------------------------------------------------------
 {
@@ -1643,7 +1642,7 @@ int CSortFilterProxyModelIdxTree::columnWidthByColumn(
 } // columnWidthByColumn
 
 //------------------------------------------------------------------------------
-int CSortFilterProxyModelIdxTree::columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize, const QModelIndex& i_modelIdxParent)
+int CSortFilterProxyIdxTreeModel::columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize, const QModelIndex& i_modelIdxParent)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1679,7 +1678,7 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CSortFilterProxyModelIdxTree::rowCount( const QModelIndex& i_modelIdxParent ) const
+int CSortFilterProxyIdxTreeModel::rowCount( const QModelIndex& i_modelIdxParent ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1697,10 +1696,10 @@ int CSortFilterProxyModelIdxTree::rowCount( const QModelIndex& i_modelIdxParent 
     int iRowCount = 1;
     if (m_pModelRootEntry != nullptr) {
         if (i_modelIdxParent.isValid()) {
-            CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+            CIdxTreeEntry* pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
             if (pModelTreeEntry != nullptr) {
                 if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-                    CModelIdxTreeEntry* pModelParentBranch = pModelTreeEntry;
+                    CIdxTreeEntry* pModelParentBranch = pModelTreeEntry;
                     iRowCount = pModelParentBranch->size();
                 }
                 else {
@@ -1718,7 +1717,7 @@ int CSortFilterProxyModelIdxTree::rowCount( const QModelIndex& i_modelIdxParent 
 }
 
 //------------------------------------------------------------------------------
-int CSortFilterProxyModelIdxTree::columnCount( const QModelIndex& i_modelIdxParent ) const
+int CSortFilterProxyIdxTreeModel::columnCount( const QModelIndex& i_modelIdxParent ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1739,7 +1738,7 @@ int CSortFilterProxyModelIdxTree::columnCount( const QModelIndex& i_modelIdxPare
 }
 
 //------------------------------------------------------------------------------
-QModelIndex CSortFilterProxyModelIdxTree::index(int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent) const
+QModelIndex CSortFilterProxyIdxTreeModel::index(int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1757,19 +1756,19 @@ QModelIndex CSortFilterProxyModelIdxTree::index(int i_iRow, int i_iCol, const QM
 
     QModelIndex modelIdx;
     if (hasIndex(i_iRow, i_iCol, i_modelIdxParent)) {
-        CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+        CIdxTreeEntry* pModelTreeEntry = nullptr;
         if (!i_modelIdxParent.isValid()) {
             pModelTreeEntry = m_pModelRootEntry;
         }
         else {
-            CModelIdxTreeEntry* pModelParentTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+            CIdxTreeEntry* pModelParentTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
             if (pModelParentTreeEntry == nullptr) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
             if (!pModelParentTreeEntry->isRoot() && !pModelParentTreeEntry->isBranch()) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
-            CModelIdxTreeEntry* pModelParentBranch = pModelParentTreeEntry;
+            CIdxTreeEntry* pModelParentBranch = pModelParentTreeEntry;
             if (i_iRow >= 0 && i_iRow < pModelParentBranch->size()) {
                 pModelTreeEntry = pModelParentBranch->at(i_iRow);
             }
@@ -1787,7 +1786,7 @@ QModelIndex CSortFilterProxyModelIdxTree::index(int i_iRow, int i_iCol, const QM
 }
 
 //------------------------------------------------------------------------------
-QModelIndex CSortFilterProxyModelIdxTree::parent( const QModelIndex& i_modelIdx ) const
+QModelIndex CSortFilterProxyIdxTreeModel::parent( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1804,11 +1803,11 @@ QModelIndex CSortFilterProxyModelIdxTree::parent( const QModelIndex& i_modelIdx 
 
     QModelIndex modelIdxParent;
     if (i_modelIdx.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        CIdxTreeEntry* pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry == nullptr) {
             throw CException(__FILE__, __LINE__, EResultInternalProgramError);
         }
-        CModelIdxTreeEntry* pModelParentBranch = pModelTreeEntry->parentBranch();
+        CIdxTreeEntry* pModelParentBranch = pModelTreeEntry->parentBranch();
         if (pModelParentBranch != nullptr) {
             modelIdxParent = _createIndex( pModelParentBranch->indexInParentBranch(), 0, pModelParentBranch);
         }
@@ -1826,7 +1825,7 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QVariant CSortFilterProxyModelIdxTree::headerData(
+QVariant CSortFilterProxyIdxTreeModel::headerData(
     int i_iSection, Qt::Orientation i_orientation, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
@@ -1966,7 +1965,7 @@ QVariant CSortFilterProxyModelIdxTree::headerData(
 }
 
 //------------------------------------------------------------------------------
-Qt::ItemFlags CSortFilterProxyModelIdxTree::flags( const QModelIndex& i_modelIdx ) const
+Qt::ItemFlags CSortFilterProxyIdxTreeModel::flags( const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1983,9 +1982,9 @@ Qt::ItemFlags CSortFilterProxyModelIdxTree::flags( const QModelIndex& i_modelIdx
 
     Qt::ItemFlags uFlags = QAbstractItemModel::flags(i_modelIdx);
 
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid()) {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr) {
         if (m_supportedDropActions & (Qt::CopyAction | Qt::MoveAction)) {
@@ -2017,7 +2016,7 @@ Qt::ItemFlags CSortFilterProxyModelIdxTree::flags( const QModelIndex& i_modelIdx
 }
 
 //------------------------------------------------------------------------------
-Qt::DropActions CSortFilterProxyModelIdxTree::supportedDropActions() const
+Qt::DropActions CSortFilterProxyIdxTreeModel::supportedDropActions() const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2034,7 +2033,7 @@ Qt::DropActions CSortFilterProxyModelIdxTree::supportedDropActions() const
 }
 
 //------------------------------------------------------------------------------
-QVariant CSortFilterProxyModelIdxTree::data( const QModelIndex& i_modelIdx, int i_iRole ) const
+QVariant CSortFilterProxyIdxTreeModel::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     CIdxTreeModel::EColumn clm = static_cast<CIdxTreeModel::EColumn>(i_modelIdx.column());
@@ -2067,9 +2066,9 @@ QVariant CSortFilterProxyModelIdxTree::data( const QModelIndex& i_modelIdx, int 
     };
 
     QVariant varData;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid()) {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
 
     if (pModelTreeEntry != nullptr && s_rolesHandled.contains(iRole)) {
@@ -2226,7 +2225,7 @@ QVariant CSortFilterProxyModelIdxTree::data( const QModelIndex& i_modelIdx, int 
 }
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::setData(
+bool CSortFilterProxyIdxTreeModel::setData(
     const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
 //------------------------------------------------------------------------------
 {
@@ -2255,9 +2254,9 @@ bool CSortFilterProxyModelIdxTree::setData(
 
     bool bOk = false;
 
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid()) {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr) {
         switch (clm)
@@ -2333,7 +2332,7 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QStringList CSortFilterProxyModelIdxTree::mimeTypes() const
+QStringList CSortFilterProxyIdxTreeModel::mimeTypes() const
 //------------------------------------------------------------------------------
 {
     QStringList strlstTypes;
@@ -2342,7 +2341,7 @@ QStringList CSortFilterProxyModelIdxTree::mimeTypes() const
 }
 
 //------------------------------------------------------------------------------
-QMimeData* CSortFilterProxyModelIdxTree::mimeData( const QModelIndexList& i_arModelIdxs ) const
+QMimeData* CSortFilterProxyIdxTreeModel::mimeData( const QModelIndexList& i_arModelIdxs ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2371,10 +2370,10 @@ QMimeData* CSortFilterProxyModelIdxTree::mimeData( const QModelIndexList& i_arMo
     QByteArray byteArr;
     QDataStream stream(&byteArr, QIODevice::WriteOnly);
 
-    const CModelIdxTreeEntry* pModelTreeEntry;
+    const CIdxTreeEntry* pModelTreeEntry;
     for (const QModelIndex& modelIdx : i_arModelIdxs) {
         if (modelIdx.isValid()) {
-            pModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(modelIdx.internalPointer());
+            pModelTreeEntry = static_cast<const CIdxTreeEntry*>(modelIdx.internalPointer());
             QString strItem = pModelTreeEntry->keyInTree();
             stream << strItem;
         }
@@ -2389,7 +2388,7 @@ QMimeData* CSortFilterProxyModelIdxTree::mimeData( const QModelIndexList& i_arMo
 }
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::canDropMimeData(
+bool CSortFilterProxyIdxTreeModel::canDropMimeData(
     const QMimeData* i_pMimeData,
     Qt::DropAction i_dropAction,
     int i_iRow,
@@ -2433,7 +2432,7 @@ bool CSortFilterProxyModelIdxTree::canDropMimeData(
         // If row and column are greater than or equal zero, it means that the drop occurred
         // just before the specified row and column in the specified parent.
         CIdxTreeEntry* pBranchParent = nullptr;
-        CModelIdxTreeEntry* pModelBranchParent = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+        CIdxTreeEntry* pModelBranchParent = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
         if (pModelBranchParent != nullptr) {
             pBranchParent = pModelBranchParent->getIdxTreeEntry();
         }
@@ -2480,7 +2479,7 @@ bool CSortFilterProxyModelIdxTree::canDropMimeData(
 }
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::dropMimeData(
+bool CSortFilterProxyIdxTreeModel::dropMimeData(
     const QMimeData* i_pMimeData,
     Qt::DropAction i_dropAction,
     int i_iRow,
@@ -2522,10 +2521,10 @@ bool CSortFilterProxyModelIdxTree::dropMimeData(
         // child items of parent.
         // If row and column are greater than or equal zero, it means that the drop occurred
         // just before the specified row and column in the specified parent.
-        CModelIdxTreeEntry* pModelBranchParent = static_cast<CModelIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+        CIdxTreeEntry* pModelBranchParent = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
         CIdxTreeEntry* pBranchParent = pModelBranchParent->getIdxTreeEntry();
 
-        //CModelIdxTreeEntry* pModelTreeEntrySuccessor = nullptr;
+        //CIdxTreeEntry* pModelTreeEntrySuccessor = nullptr;
         //CIdxTreeEntry* pTreeEntrySuccessor = nullptr;
         //if (pModelBranchParent != nullptr) {
         //    if (i_iRow >= 0 && i_iRow < pModelBranchParent->count()) {
@@ -2563,7 +2562,7 @@ public: // instance methods for editing data
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-SErrResultInfo CSortFilterProxyModelIdxTree::canSetData(
+SErrResultInfo CSortFilterProxyIdxTreeModel::canSetData(
     const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
@@ -2591,9 +2590,9 @@ SErrResultInfo CSortFilterProxyModelIdxTree::canSetData(
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
     QString strMth = "setData";
     SErrResultInfo errResultInfo = ErrResultInfoError(strMth, EResultInvalidMethodCall, "Value cannot be changed");
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pModelTreeEntry = nullptr;
     if (i_modelIdx.isValid()) {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pModelTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pModelTreeEntry != nullptr) {
         switch (clm)
@@ -2643,7 +2642,7 @@ protected: // to trace emitting signals for debugging purposes
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::emit_dataChanged( const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles )
+void CSortFilterProxyIdxTreeModel::emit_dataChanged( const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2664,7 +2663,7 @@ void CSortFilterProxyModelIdxTree::emit_dataChanged( const QModelIndex& i_modelI
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::emit_headerDataChanged( Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection )
+void CSortFilterProxyIdxTreeModel::emit_headerDataChanged( Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2686,7 +2685,7 @@ void CSortFilterProxyModelIdxTree::emit_headerDataChanged( Qt::Orientation i_ori
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::emit_sortOrderChanged(const QString& i_strSortOrder)
+void CSortFilterProxyIdxTreeModel::emit_sortOrderChanged(const QString& i_strSortOrder)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2705,7 +2704,7 @@ void CSortFilterProxyModelIdxTree::emit_sortOrderChanged(const QString& i_strSor
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder)
+void CSortFilterProxyIdxTreeModel::emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2724,7 +2723,7 @@ void CSortFilterProxyModelIdxTree::emit_sortOrderChanged(EIdxTreeSortOrder i_sor
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::emit_excludeLeavesChanged(bool i_bExcludeLeaves)
+void CSortFilterProxyIdxTreeModel::emit_excludeLeavesChanged(bool i_bExcludeLeaves)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2747,14 +2746,14 @@ protected: // reimplemented to trace emitting signals for debugging purposes
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-inline QModelIndex CSortFilterProxyModelIdxTree::_createIndex(int i_iRow, int i_iCol, void* i_pvData) const
+inline QModelIndex CSortFilterProxyIdxTreeModel::_createIndex(int i_iRow, int i_iCol, void* i_pvData) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Row: " + QString::number(i_iRow) + ", Clm: " + QString::number(i_iCol) +
-            ", Data: " + QString(i_pvData == nullptr ? "null" : static_cast<CModelIdxTreeEntry*>(i_pvData)->keyInTree());
+            ", Data: " + QString(i_pvData == nullptr ? "null" : static_cast<CIdxTreeEntry*>(i_pvData)->keyInTree());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObjNoisyMethods,
@@ -2773,7 +2772,7 @@ inline QModelIndex CSortFilterProxyModelIdxTree::_createIndex(int i_iRow, int i_
 }
 
 //------------------------------------------------------------------------------
-inline QModelIndex CSortFilterProxyModelIdxTree::_createIndex(int i_iRow, int i_iCol, quintptr i_uId) const
+inline QModelIndex CSortFilterProxyIdxTreeModel::_createIndex(int i_iRow, int i_iCol, quintptr i_uId) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2800,7 +2799,7 @@ inline QModelIndex CSortFilterProxyModelIdxTree::_createIndex(int i_iRow, int i_
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_beginInsertRows(const QModelIndex& i_modelIdxParent, int i_iFirstRow, int i_iLastRow)
+void CSortFilterProxyIdxTreeModel::_beginInsertRows(const QModelIndex& i_modelIdxParent, int i_iFirstRow, int i_iLastRow)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2821,7 +2820,7 @@ void CSortFilterProxyModelIdxTree::_beginInsertRows(const QModelIndex& i_modelId
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endInsertRows()
+void CSortFilterProxyIdxTreeModel::_endInsertRows()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2836,7 +2835,7 @@ void CSortFilterProxyModelIdxTree::_endInsertRows()
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_beginRemoveRows(const QModelIndex &i_modelIdxParent, int i_iFirstRow, int i_iLastRow)
+void CSortFilterProxyIdxTreeModel::_beginRemoveRows(const QModelIndex &i_modelIdxParent, int i_iFirstRow, int i_iLastRow)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2857,7 +2856,7 @@ void CSortFilterProxyModelIdxTree::_beginRemoveRows(const QModelIndex &i_modelId
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endRemoveRows()
+void CSortFilterProxyIdxTreeModel::_endRemoveRows()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2872,7 +2871,7 @@ void CSortFilterProxyModelIdxTree::_endRemoveRows()
 }
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::_beginMoveRows(
+bool CSortFilterProxyIdxTreeModel::_beginMoveRows(
     const QModelIndex& i_modelIdxSourceParent, int i_iRowSourceStart, int i_iRowSourceEnd,
     const QModelIndex& i_modelIdxDestParent, int i_iRowDest )
 //------------------------------------------------------------------------------
@@ -2905,7 +2904,7 @@ bool CSortFilterProxyModelIdxTree::_beginMoveRows(
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endMoveRows()
+void CSortFilterProxyIdxTreeModel::_endMoveRows()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2920,7 +2919,7 @@ void CSortFilterProxyModelIdxTree::_endMoveRows()
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_beginInsertColumns(
+void CSortFilterProxyIdxTreeModel::_beginInsertColumns(
     const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol )
 //------------------------------------------------------------------------------
 {
@@ -2942,7 +2941,7 @@ void CSortFilterProxyModelIdxTree::_beginInsertColumns(
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endInsertColumns()
+void CSortFilterProxyIdxTreeModel::_endInsertColumns()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2957,7 +2956,7 @@ void CSortFilterProxyModelIdxTree::_endInsertColumns()
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_beginRemoveColumns(
+void CSortFilterProxyIdxTreeModel::_beginRemoveColumns(
     const QModelIndex& i_modelIdxParent, int i_iFirstCol, int i_iLastCol )
 //------------------------------------------------------------------------------
 {
@@ -2979,7 +2978,7 @@ void CSortFilterProxyModelIdxTree::_beginRemoveColumns(
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endRemoveColumns()
+void CSortFilterProxyIdxTreeModel::_endRemoveColumns()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -2994,7 +2993,7 @@ void CSortFilterProxyModelIdxTree::_endRemoveColumns()
 }
 
 //------------------------------------------------------------------------------
-bool CSortFilterProxyModelIdxTree::_beginMoveColumns(
+bool CSortFilterProxyIdxTreeModel::_beginMoveColumns(
     const QModelIndex& i_modelIdxSourceParent, int i_iColSourceStart, int i_iColSourceEnd,
     const QModelIndex& i_modelIdxDestParent, int i_iColDest )
 //------------------------------------------------------------------------------
@@ -3027,7 +3026,7 @@ bool CSortFilterProxyModelIdxTree::_beginMoveColumns(
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endMoveColumns()
+void CSortFilterProxyIdxTreeModel::_endMoveColumns()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -3042,7 +3041,7 @@ void CSortFilterProxyModelIdxTree::_endMoveColumns()
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_beginResetModel()
+void CSortFilterProxyIdxTreeModel::_beginResetModel()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -3057,7 +3056,7 @@ void CSortFilterProxyModelIdxTree::_beginResetModel()
 }
 
 //------------------------------------------------------------------------------
-void CSortFilterProxyModelIdxTree::_endResetModel()
+void CSortFilterProxyIdxTreeModel::_endResetModel()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS

@@ -39,11 +39,7 @@ class QTableView;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace PhysVal
-{
-namespace GUI
+namespace ZS::PhysVal::GUI
 {
 class CModelPhysUnitsGrp;
 class CModelUnitFctConvertRefVals;
@@ -70,43 +66,39 @@ protected: // instance methods
     void updateTableView();
 protected: // instance members
     QSize m_szBtns;
-    QVBoxLayout* m_pLyt;
-    QHBoxLayout* m_pLytSIUnit;
-    QLabel* m_pLblSIUnit;
-    QLineEdit* m_pEdtSIUnit;
-    QHBoxLayout* m_pLytFormulaSymbol;
-    QLabel* m_pLblFormulaSymbol;
-    QLineEdit* m_pEdtFormulaSymbol;
-    QHBoxLayout* m_pLytIsPowerRelated;
-    QLabel* m_pLblIsPowerRelated;
-    QCheckBox* m_pChkIsPowerRelated;
+    QVBoxLayout* m_pLyt = nullptr;
+    QHBoxLayout* m_pLytSIUnit = nullptr;
+    QLabel* m_pLblSIUnit = nullptr;
+    QLineEdit* m_pEdtSIUnit = nullptr;
+    QHBoxLayout* m_pLytFormulaSymbol = nullptr;
+    QLabel* m_pLblFormulaSymbol = nullptr;
+    QLineEdit* m_pEdtFormulaSymbol = nullptr;
+    QHBoxLayout* m_pLytIsPowerRelated = nullptr;
+    QLabel* m_pLblIsPowerRelated = nullptr;
+    QCheckBox* m_pChkIsPowerRelated = nullptr;
     // Table views
-    QSplitter* m_pSplTableViews;
+    QSplitter* m_pSplTableViews = nullptr;
     // Table view with reference values
-    QWidget* m_pWdgtTableViewRefVals;
-    QVBoxLayout* m_pLytTableViewRefVals;
-    QHBoxLayout* m_pLytHeadlineRefVals;
-    QLabel* m_pLblHeadlineRefVals;
-    QPushButton* m_pBtnTableViewRefValsResizeToContents;
-    CModelUnitFctConvertRefVals* m_pModelRefVals;
-    QTableView* m_pTableViewRefVals;
+    QWidget* m_pWdgtTableViewRefVals = nullptr;
+    QVBoxLayout* m_pLytTableViewRefVals = nullptr;
+    QHBoxLayout* m_pLytHeadlineRefVals = nullptr;
+    QLabel* m_pLblHeadlineRefVals = nullptr;
+    QPushButton* m_pBtnTableViewRefValsResizeToContents = nullptr;
+    CModelUnitFctConvertRefVals* m_pModelRefVals = nullptr;
+    QTableView* m_pTableViewRefVals = nullptr;
     // Table view with the units of the units group
-    QWidget* m_pWdgtTableViewUnitsGrp;
-    QVBoxLayout* m_pLytTableViewUnitsGrp;
-    QHBoxLayout* m_pLytHeadlineUnitsGrp;
-    QLabel* m_pLblHeadlineUnitsGrp;
-    QLabel* m_pLblViewModeUnitsGrp;
-    QComboBox* m_pCmbViewModeUnitsGrp;
-    QPushButton* m_pBtnTableViewUnitsGrpResizeToContents;
-    CModelPhysUnitsGrp* m_pModelUnitsGrp;
-    QTableView* m_pTableViewUnitsGrp;
+    QWidget* m_pWdgtTableViewUnitsGrp = nullptr;
+    QVBoxLayout* m_pLytTableViewUnitsGrp = nullptr;
+    QHBoxLayout* m_pLytHeadlineUnitsGrp = nullptr;
+    QLabel* m_pLblHeadlineUnitsGrp = nullptr;
+    QLabel* m_pLblViewModeUnitsGrp = nullptr;
+    QComboBox* m_pCmbViewModeUnitsGrp = nullptr;
+    QPushButton* m_pBtnTableViewUnitsGrpResizeToContents = nullptr;
+    CModelPhysUnitsGrp* m_pModelUnitsGrp = nullptr;
+    QTableView* m_pTableViewUnitsGrp = nullptr;
 
 }; // class CWdgtPhysUnitsGrp
 
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSPhysValGUI_PhysTreeEntryGrpPhysUnitsWdgt_h

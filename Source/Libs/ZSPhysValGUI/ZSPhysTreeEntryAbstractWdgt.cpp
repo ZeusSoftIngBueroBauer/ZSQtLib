@@ -47,10 +47,7 @@ public: // ctors and dtor
 CWdgtAbstractTreeEntry::CWdgtAbstractTreeEntry(QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
-    m_pIdxTree(CIdxTreeUnits::GetInstance()),
-    m_strKeyInTreeOfRootEntry(),
-    m_cxLblWidth(140),
-    m_cxEdtWidth(200)
+    m_pIdxTree(CIdxTreeUnits::GetInstance())
 {
     setObjectName(m_pIdxTree->objectName());
 

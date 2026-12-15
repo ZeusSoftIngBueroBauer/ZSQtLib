@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysMutex.h"
@@ -41,7 +40,6 @@ may result in using the software modules.
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
-#if 0
 
 using namespace ZS::System;
 using namespace ZS::System::GUI;
@@ -58,7 +56,7 @@ class CInitModuleSysIdxTreeModelBranchContent
 public: // ctor
     CInitModuleSysIdxTreeModelBranchContent()
     {
-        qmlRegisterType<CModelIdxTreeBranchContent>("ZSSysGUI", 1, 0, "ModelIdxTreeBranchContent");
+        qmlRegisterType<CIdxTreeBranchContentModel>("ZSSysGUI", 1, 0, "ModelIdxTreeBranchContent");
     }
 };
 
@@ -66,28 +64,28 @@ static CInitModuleSysIdxTreeModelBranchContent s_initModule;
 
 
 /*******************************************************************************
-class CModelIdxTreeBranchContent : public QAbstractTableModel
+class CIdxTreeBranchContentModel : public QAbstractTableModel
 *******************************************************************************/
 
 /*==============================================================================
 public: // type definitions and constants
 ==============================================================================*/
 
-QHash<int, QByteArray> CModelIdxTreeBranchContent::s_roleNames;
-QHash<QByteArray, int> CModelIdxTreeBranchContent::s_roleValues;
+QHash<int, QByteArray> CIdxTreeBranchContentModel::s_roleNames;
+QHash<QByteArray, int> CIdxTreeBranchContentModel::s_roleValues;
 
-QHash<int, QByteArray> CModelIdxTreeBranchContent::s_clm2Name {
-    {CModelIdxTreeBranchContent::EColumnTreeEntryName, "TreeEntryName"},
-    {CModelIdxTreeBranchContent::EColumnTreeEntryType, "TreeEntryType"},
-    {CModelIdxTreeBranchContent::EColumnInternalId, "InternalId"},
-    {CModelIdxTreeBranchContent::EColumnIdxInTree, "IdxInTree"},
-    {CModelIdxTreeBranchContent::EColumnIdxInParentBranch, "IdxInParentBranch"},
-    {CModelIdxTreeBranchContent::EColumnKeyInTree, "KeyInTree"},
-    {CModelIdxTreeBranchContent::EColumnKeyInParentBranch, "KeyInParentBranch"}
+QHash<int, QByteArray> CIdxTreeBranchContentModel::s_clm2Name {
+    {CIdxTreeBranchContentModel::EColumnTreeEntryName, "TreeEntryName"},
+    {CIdxTreeBranchContentModel::EColumnTreeEntryType, "TreeEntryType"},
+    {CIdxTreeBranchContentModel::EColumnInternalId, "InternalId"},
+    {CIdxTreeBranchContentModel::EColumnIdxInTree, "IdxInTree"},
+    {CIdxTreeBranchContentModel::EColumnIdxInParentBranch, "IdxInParentBranch"},
+    {CIdxTreeBranchContentModel::EColumnKeyInTree, "KeyInTree"},
+    {CIdxTreeBranchContentModel::EColumnKeyInParentBranch, "KeyInParentBranch"}
 };
 
 //------------------------------------------------------------------------------
-QString CModelIdxTreeBranchContent::column2Str(EColumn i_clm)
+QString CIdxTreeBranchContentModel::column2Str(EColumn i_clm)
 //------------------------------------------------------------------------------
 {
     return s_clm2Name.value(i_clm, "? (" + QByteArray::number(i_clm) + ")");
@@ -98,7 +96,7 @@ public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeBranchContent::EColumn CModelIdxTreeBranchContent::role2Column(int i_iRole)
+CIdxTreeBranchContentModel::EColumn CIdxTreeBranchContentModel::role2Column(int i_iRole)
 //------------------------------------------------------------------------------
 {
     if (    (i_iRole >= static_cast<int>(ERole::FirstDataColumnRole))
@@ -110,28 +108,28 @@ CModelIdxTreeBranchContent::EColumn CModelIdxTreeBranchContent::role2Column(int 
 }
 
 //------------------------------------------------------------------------------
-QString CModelIdxTreeBranchContent::role2Str(int i_iRole)
+QString CIdxTreeBranchContentModel::role2Str(int i_iRole)
 //------------------------------------------------------------------------------
 {
     return s_roleNames.value(i_iRole, "? (" + QByteArray::number(i_iRole) + ")");
 }
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeBranchContent::byteArr2Role(const QByteArray& i_byteArrRole)
+int CIdxTreeBranchContentModel::byteArr2Role(const QByteArray& i_byteArrRole)
 //------------------------------------------------------------------------------
 {
     return s_roleValues.value(i_byteArrRole, Qt::DisplayRole);
 }
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeBranchContent::column2Role(EColumn i_clm)
+int CIdxTreeBranchContentModel::column2Role(EColumn i_clm)
 //------------------------------------------------------------------------------
 {
     return static_cast<int>(ERole::FirstDataColumnRole) + i_clm;
 }
 
 //------------------------------------------------------------------------------
-QString CModelIdxTreeBranchContent::modelIdx2Str(
+QString CIdxTreeBranchContentModel::modelIdx2Str(
     const QModelIndex& i_modelIdx, int i_iRole, bool i_bIncludeId )
 //------------------------------------------------------------------------------
 {
@@ -139,16 +137,16 @@ QString CModelIdxTreeBranchContent::modelIdx2Str(
     if (!i_modelIdx.isValid() ) {
         str = "Invalid";
     } else {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         str  = "Row: " + QString::number(i_modelIdx.row());
-        if (i_iRole >= static_cast<int>(CModelIdxTreeBranchContent::ERole::FirstDataColumnRole) ) {
+        if (i_iRole >= static_cast<int>(CIdxTreeBranchContentModel::ERole::FirstDataColumnRole) ) {
             str += ", Clm: " + QString::number(i_modelIdx.column());
         } else if ((i_modelIdx.column() >= 0) && (i_modelIdx.column() < EColumnCount)) {
             str += ", Clm: " + column2Str(static_cast<EColumn>(i_modelIdx.column()));
         } else {
             str += ", Clm: " + QString::number(i_modelIdx.column());
         }
-        str += ", Entry: " + QString(pModelTreeEntry == nullptr ? "nullptr" : pModelTreeEntry->keyInTree());
+        str += ", Entry: " + QString(pTreeEntry == nullptr ? "nullptr" : pTreeEntry->keyInTree());
         if (i_bIncludeId ) {
             str += ", Id: " + QString::number(i_modelIdx.internalId()) + " (" + pointer2Str(i_modelIdx.internalPointer()) + ")";
         }
@@ -161,14 +159,14 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeBranchContent::CModelIdxTreeBranchContent( QObject* i_pObjParent ) :
+CIdxTreeBranchContentModel::CIdxTreeBranchContentModel( QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CModelIdxTreeBranchContent(nullptr, i_pObjParent)
+    CIdxTreeBranchContentModel(nullptr, i_pObjParent)
 {
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeBranchContent::CModelIdxTreeBranchContent(
+CIdxTreeBranchContentModel::CIdxTreeBranchContentModel(
     CIdxTree* i_pIdxTree,
     QObject* i_pObjParent,
     EMethodTraceDetailLevel i_eTrcDetailLevel,
@@ -205,7 +203,7 @@ CModelIdxTreeBranchContent::CModelIdxTreeBranchContent(
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeBranchContent::~CModelIdxTreeBranchContent()
+CIdxTreeBranchContentModel::~CIdxTreeBranchContentModel()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -215,15 +213,6 @@ CModelIdxTreeBranchContent::~CModelIdxTreeBranchContent()
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
     #endif
-
-    if (m_pModelRootEntry != nullptr) {
-        clear();
-        try {
-            delete m_pModelRootEntry;
-        }
-        catch (...) {
-        }
-    }
 
     #ifdef ZS_TRACE_GUI_MODELS
     if (m_pTrcAdminObj != nullptr ) {
@@ -249,7 +238,7 @@ public: // instance methods
         Pointer to index tree to be used by model.
         The argument is of type QObject so that it can also be invoked by QML.
 */
-void CModelIdxTreeBranchContent::setIdxTree( QObject* i_pIdxTree )
+void CIdxTreeBranchContentModel::setIdxTree( QObject* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -274,22 +263,31 @@ void CModelIdxTreeBranchContent::setIdxTree( QObject* i_pIdxTree )
         if (m_pIdxTree != nullptr) {
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CModelIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
+                this, &CIdxTreeBranchContentModel::onIdxTreeAboutToBeDestroyed);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryAdded,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryAdded);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAdded);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryChanged,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryChanged);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryChanged);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryAboutToBeRemoved);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRemoved);
+            QObject::disconnect(
+                m_pIdxTree, &CIdxTree::treeEntryRemoved,
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryRemoved);
+            QObject::disconnect(
+                m_pIdxTree, &CIdxTree::treeEntryAboutToBeMoved,
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeMoved);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryMoved,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryMoved);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryMoved);
+            QObject::disconnect(
+                m_pIdxTree, &CIdxTree::treeEntryAboutToBeRenamed,
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRenamed);
             QObject::disconnect(
                 m_pIdxTree, &CIdxTree::treeEntryRenamed,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryRenamed);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryRenamed);
         }
 
         m_pIdxTree = dynamic_cast<CIdxTree*>(i_pIdxTree);
@@ -302,22 +300,31 @@ void CModelIdxTreeBranchContent::setIdxTree( QObject* i_pIdxTree )
 
             QObject::connect(
                 m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CModelIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
+                this, &CIdxTreeBranchContentModel::onIdxTreeAboutToBeDestroyed);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryAdded,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryAdded);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAdded);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryChanged,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryChanged);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryChanged);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryAboutToBeRemoved);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRemoved);
+            QObject::disconnect(
+                m_pIdxTree, &CIdxTree::treeEntryRemoved,
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryRemoved);
+            QObject::connect(
+                m_pIdxTree, &CIdxTree::treeEntryAboutToBeMoved,
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeMoved);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryMoved,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryMoved);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryMoved);
+            QObject::connect(
+                m_pIdxTree, &CIdxTree::treeEntryAboutToBeRenamed,
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRenamed);
             QObject::connect(
                 m_pIdxTree, &CIdxTree::treeEntryRenamed,
-                this, &CModelIdxTreeBranchContent::onIdxTreeEntryRenamed);
+                this, &CIdxTreeBranchContentModel::onIdxTreeEntryRenamed);
         }
         setKeyInTreeOfRootEntry("");
         emit idxTreeChanged(m_pIdxTree);
@@ -347,14 +354,14 @@ void CModelIdxTreeBranchContent::setIdxTree( QObject* i_pIdxTree )
     @note If you access the index tree and its entries and the index tree is
           modified by different threads you must lock and unlock the index tree.
 */
-QObject* CModelIdxTreeBranchContent::idxTree()
+QObject* CIdxTreeBranchContentModel::idxTree()
 //------------------------------------------------------------------------------
 {
     return m_pIdxTree;
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::setKeyInTreeOfRootEntry( const QString& i_strKeyInTree )
+void CIdxTreeBranchContentModel::setKeyInTreeOfRootEntry( const QString& i_strKeyInTree )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -369,15 +376,13 @@ void CModelIdxTreeBranchContent::setKeyInTreeOfRootEntry( const QString& i_strKe
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    if (m_strKeyInTreeOfRootEntry.compare(i_strKeyInTree) != 0) {
-        if (m_pModelRootEntry != nullptr) {
+    if (i_strKeyInTree != m_strKeyInTreeOfRootEntry) {
+        if (m_pRootEntry != nullptr) {
             int iRowCountPrev = rowCount();
             if (iRowCountPrev > 0) {
                 beginRemoveRows(QModelIndex(), 0, iRowCountPrev-1);
             }
-            clear();
-            delete m_pModelRootEntry;
-            m_pModelRootEntry = nullptr;
+            m_pRootEntry = nullptr;
             if (iRowCountPrev > 0) {
                 endRemoveRows();
             }
@@ -387,25 +392,13 @@ void CModelIdxTreeBranchContent::setKeyInTreeOfRootEntry( const QString& i_strKe
         // from the index tree to the model as only those entries will be added
         // whose parent node have this key.
         m_strKeyInTreeOfRootEntry = i_strKeyInTree;
-
-        if (m_pIdxTree != nullptr) {
-            CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-            CIdxTreeEntry* pTreeEntryBranch = m_pIdxTree->findEntry(i_strKeyInTree);
-            if ((pTreeEntryBranch != nullptr) && (pTreeEntryBranch->isRoot() || pTreeEntryBranch->isBranch())) {
-                m_pModelRootEntry = new CModelIdxTreeEntry(pTreeEntryBranch);
-                //m_pModelRootEntry->setSortOrder(m_sortOrder);
-                for (int idxEntry = 0; idxEntry < pTreeEntryBranch->count(); ++idxEntry) {
-                    CIdxTreeEntry* pTreeEntryChild = pTreeEntryBranch->at(idxEntry);
-                    onIdxTreeEntryAdded(pTreeEntryChild->keyInTree());
-                }
-            }
-        }
+        m_pRootEntry = m_pIdxTree->findEntry(m_strKeyInTreeOfRootEntry);
         emit keyInTreeOfRootEntryChanged(m_strKeyInTreeOfRootEntry);
     }
 }
 
 //------------------------------------------------------------------------------
-QString CModelIdxTreeBranchContent::getKeyInTreeOfRootEntry() const
+QString CIdxTreeBranchContentModel::getKeyInTreeOfRootEntry() const
 //------------------------------------------------------------------------------
 {
     return m_strKeyInTreeOfRootEntry;
@@ -415,104 +408,15 @@ QString CModelIdxTreeBranchContent::getKeyInTreeOfRootEntry() const
 public: // instance methods
 ==============================================================================*/
 
+/*==============================================================================
+public: // instance methods
+==============================================================================*/
+
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::setSortOrder( EIdxTreeSortOrder i_sortOrder )
+CIdxTreeEntry* CIdxTreeBranchContentModel::findEntry(const QString& i_strKeyInTree) const
 //------------------------------------------------------------------------------
 {
-    #ifdef ZS_TRACE_GUI_MODELS
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
-    }
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "setSortOrder",
-        /* strMethodInArgs    */ strMthInArgs );
-    #endif
-
-    if (m_sortOrder != i_sortOrder) {
-        m_sortOrder = i_sortOrder;
-        if ((m_pModelRootEntry != nullptr) && (m_pModelRootEntry->count() > 1)) {
-            QMap<QString, CModelIdxTreeEntry*> mappTreeEntries;
-            beginRemoveRows(QModelIndex(), 0, m_pModelRootEntry->count()-1);
-            for (int idxEntryChild = m_pModelRootEntry->count()-1; idxEntryChild >= 0; --idxEntryChild) {
-                CModelIdxTreeEntry* pModelTreeEntryChild = m_pModelRootEntry->at(idxEntryChild);
-                mappTreeEntries.insert(pModelTreeEntryChild->keyInParentBranch(), pModelTreeEntryChild);
-                m_pModelRootEntry->remove(pModelTreeEntryChild);
-            }
-            endRemoveRows();
-
-            beginInsertRows(QModelIndex(), 0, mappTreeEntries.size()-1);
-            //m_pModelRootEntry->setSortOrder(i_sortOrder);
-            if (i_sortOrder == EIdxTreeSortOrder::NameAscending) {
-                for (auto strKeyInParentBranch : mappTreeEntries.keys()) {
-                    CModelIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(strKeyInParentBranch);
-                    m_pModelRootEntry->add(pModelTreeEntryChild);
-                }
-            }
-            else if (i_sortOrder == EIdxTreeSortOrder::NameDescending) {
-                QMapIterator<QString, CModelIdxTreeEntry*> it(mappTreeEntries);
-                it.toBack();
-                while (it.hasPrevious())
-                {
-                    it.previous();
-                    CModelIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(it.key());
-                    m_pModelRootEntry->add(pModelTreeEntryChild);
-                }
-            }
-            else {
-                CIdxTreeEntry* pBranch = m_pModelRootEntry->getIdxTreeEntry();
-                for (int idxEntryChild = 0; idxEntryChild < pBranch->count(); ++idxEntryChild) {
-                    CIdxTreeEntry* pTreeEntryChild = pBranch->at(idxEntryChild);
-                    if (mappTreeEntries.contains(pTreeEntryChild->keyInParentBranch())) {
-                        CModelIdxTreeEntry* pModelTreeEntryChild = mappTreeEntries.value(pTreeEntryChild->keyInParentBranch());
-                        m_pModelRootEntry->add(pModelTreeEntryChild);
-                    }
-                }
-            }
-            endInsertRows();
-        }
-        m_sortOrder = i_sortOrder;
-        emit sortOrderChanged(m_sortOrder);
-        emit sortOrderChanged(idxTreeSortOrder2Str(m_sortOrder));
-    }
-}
-
-//------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::setSortOrder( const QString& i_strSortOrder )
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strSortOrder;
-    }
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "setSortOrder",
-        /* strMethodInArgs    */ strMthInArgs );
-    #endif
-
-    EIdxTreeSortOrder sortOrder = str2IdxTreeSortOrder(i_strSortOrder);
-    if (sortOrder != EIdxTreeSortOrder::Undefined && m_sortOrder != sortOrder) {
-        setSortOrder(sortOrder);
-    }
-}
-
-//------------------------------------------------------------------------------
-EIdxTreeSortOrder CModelIdxTreeBranchContent::sortOrder() const
-//------------------------------------------------------------------------------
-{
-    return m_sortOrder;
-}
-
-//------------------------------------------------------------------------------
-QString CModelIdxTreeBranchContent::sortOrderAsString() const
-//------------------------------------------------------------------------------
-{
-    return idxTreeSortOrder2Str(m_sortOrder);
+    return m_pIdxTree->findEntry(i_strKeyInTree);
 }
 
 /*==============================================================================
@@ -520,28 +424,16 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeEntry* CModelIdxTreeBranchContent::findEntry( const QString& i_strKeyInTree )
+QModelIndex CIdxTreeBranchContentModel::index(const QString& i_strKeyInTree, int i_iClm) const
 //------------------------------------------------------------------------------
 {
-    return m_mappModelTreeEntries.value(i_strKeyInTree, nullptr);
-}
-
-/*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-QModelIndex CModelIdxTreeBranchContent::index( const QString& i_strKeyInTree, int i_iClm ) const
-//------------------------------------------------------------------------------
-{
-    CModelIdxTreeEntry* pModelTreeEntry = m_mappModelTreeEntries.value(i_strKeyInTree, nullptr);
+    CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
     int iRow = -1;
     int iClm = i_iClm >= 0 ? i_iClm : 0;
-    if (pModelTreeEntry != nullptr) {
-        iRow = pModelTreeEntry->indexInParentBranch();
+    if (pTreeEntry != nullptr) {
+        iRow = pTreeEntry->indexInParentBranch();
     }
-    QModelIndex modelIdx = createIndex(iRow, iClm, pModelTreeEntry);
-    return modelIdx;
+    return createIndex(iRow, iClm, pTreeEntry);
 }
 
 /*==============================================================================
@@ -549,7 +441,7 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed()
+void CIdxTreeBranchContentModel::onIdxTreeAboutToBeDestroyed()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -561,27 +453,20 @@ void CModelIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed()
     #endif
 
     m_pIdxTree = nullptr;
-
-    clear();
-
-    delete m_pModelRootEntry;
-    m_pModelRootEntry = nullptr;
-
     #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
     reset();
     #else
     beginResetModel();
     endResetModel();
     #endif
-
-} // onIdxTreeAboutToBeDestroyed
+}
 
 /*==============================================================================
 protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeEntryAdded( const QString& i_strKeyInTree )
+void CIdxTreeBranchContentModel::onIdxTreeEntryAdded(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -596,25 +481,19 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryAdded( const QString& i_strKeyInT
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    if (m_pModelRootEntry != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(i_strKeyInTree);
-        CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
-        if (pTreeEntry != nullptr && pModelTreeEntry == nullptr) {
-            QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
-            if (m_strKeyInTreeOfRootEntry.compare(strKeyInTreeOfParentBranch) == 0) {
-                CModelIdxTreeEntry* pModelTreeEntry = new CModelIdxTreeEntry(pTreeEntry);
-                int idxInParentBranch = m_pModelRootEntry->add(pModelTreeEntry);
-                m_mappModelTreeEntries.insert(i_strKeyInTree, pModelTreeEntry);
-                beginInsertRows(QModelIndex(), idxInParentBranch, idxInParentBranch);
-                endInsertRows();
-            }
+    CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+    if (pTreeEntry != nullptr) {
+        QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
+        if (m_strKeyInTreeOfRootEntry == strKeyInTreeOfParentBranch) {
+            int idxInParentBranch = pTreeEntry->indexInParentBranch();
+            beginInsertRows(QModelIndex(), idxInParentBranch, idxInParentBranch);
+            endInsertRows();
         }
     }
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeEntryChanged( const QString& i_strKeyInTree )
+void CIdxTreeBranchContentModel::onIdxTreeEntryChanged(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -629,9 +508,10 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryChanged( const QString& i_strKeyI
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    if (m_pModelRootEntry != nullptr) {
-        CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
-        if (pModelTreeEntry != nullptr) {
+    CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+    if (pTreeEntry != nullptr) {
+        QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
+        if (m_strKeyInTreeOfRootEntry == strKeyInTreeOfParentBranch) {
             QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
             QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
             emit dataChanged(modelIdxTL, modelIdxBR);
@@ -640,8 +520,8 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryChanged( const QString& i_strKeyI
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeEntryAboutToBeRemoved(
-    const QString& i_strKeyInTree, int i_idxInTree )
+void CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRemoved(
+    const QString& i_strKeyInTree, int i_idxInTree)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -656,34 +536,44 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryAboutToBeRemoved(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    if (m_pModelRootEntry != nullptr) {
-        QString strBranchPath;
-        QString strName;
-        QString strEntryTypeSymbol =
-            m_pIdxTree->splitPathStr(i_strKeyInTree, &strBranchPath, &strName);
-        QString strKeyInBranch = strEntryTypeSymbol + ":" + strName;
-
-        // If the root entry is going to be destroyed ...
-        if (m_strKeyInTreeOfRootEntry.compare(strKeyInBranch) == 0) {
-            clear();
-
-            delete m_pModelRootEntry;
-            m_pModelRootEntry = nullptr;
-        }
-        // If it is not the root entry which is going to be destroyed ...
-        else {
-            CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTree);
-            if (pModelTreeEntry != nullptr) {
-                remove(pModelTreeEntry);
-                delete pModelTreeEntry;
-                pModelTreeEntry = nullptr;
+    // If the root entry is going to be destroyed ...
+    if (m_strKeyInTreeOfRootEntry == i_strKeyInTree) {
+        setKeyInTreeOfRootEntry("");
+    }
+    // If it is not the root entry which is going to be destroyed ...
+    else {
+        CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+        if (pTreeEntry != nullptr) {
+            QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
+            if (m_strKeyInTreeOfRootEntry == strKeyInTreeOfParentBranch) {
+                int idxInParentBranch = pTreeEntry->indexInParentBranch();
+                beginRemoveRows(QModelIndex(), idxInParentBranch, idxInParentBranch);
+                m_bEndRemoveRowsPending = true;
             }
         }
     }
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
+void CIdxTreeBranchContentModel::onIdxTreeEntryRemoved()
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "onIdxTreeEntryRemoved",
+        /* strMethodInArgs    */ "" );
+    #endif
+
+    if (m_bEndRemoveRowsPending) {
+        m_bEndRemoveRowsPending = false;
+        endRemoveRows();
+    }
+}
+
+//------------------------------------------------------------------------------
+void CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeMoved(
     const QString& i_strKeyInTreeOld, int i_idxInSourceBranch,
     const QString& i_strTargetBranchPath, int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
@@ -699,68 +589,51 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryMoved(
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeEntryMoved",
+        /* strMethod          */ "onIdxTreeEntryAboutToBeMoved",
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    if (m_pModelRootEntry != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        CModelIdxTreeEntry* pModelTreeEntry = findEntry(i_strKeyInTreeOld);
-        #if 0
-        // If the entry belonged to the branch but has been moved to another branch ..
-        if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) != 0) {
+    #pragma message(__TODO__"onIdxTreeEntryMoved need to be implemented")
+    CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTreeOld);
+    if (pTreeEntry != nullptr) {
+        QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
+        if (m_strKeyInTreeOfRootEntry == strKeyInTreeOfParentBranch) {
         }
-        // If the entry did not belong to the branch but has been moved to this branch ..
-        else if (pModelTreeEntry == nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) == 0) {
-        }
-        // If the entry belonged to the branch and has been moved within this branch ..
-        else if (pModelTreeEntry != nullptr && m_strKeyInTreeOfRootEntry.compare(i_strTargetBranchKeyInTree) == 0) {
-        }
+    }
 
-        // Please note that before the index tree emits the "treeEntryMoved" signal
-        // and this slot is executed the "treeEntryKeyInTreeChanged" signal has been
-        // emitted and the slot "onIdxTreeEntryKeyInTreeChanged" was processed.
-        // Which means that the "KeyInTreePrev" has already been updated and is no
-        // longer part of the models map. But the model node can be found using
-        // the new key in tree.
-        CModelIdxTreeEntry* pModelTreeEntry    = findEntry(i_pTreeEntry);
-        CModelIdxTreeEntry* pModelTargetBranch = findEntry(i_pTargetBranch);
-
-        if (pModelTreeEntry != nullptr && pModelTargetBranch != nullptr )
-        {
-            CModelIdxTreeEntry* pModelParentBranch = pModelTreeEntry->modelParentBranch();
-
-            pModelParentBranch->remove(pModelTreeEntry);
-
-            // I am surprised. It is not necessary to call beginRemoveRows and endRemoveRows.
-            // Calling beginInsertRows and endInsertRows is sufficient to update the tree view.
-            // On the contrary - if we would call beginRemoveRows and endRemoveRows the target
-            // tree branch would be collapsed - which is not nice.
-            // The model does not crash - neither with or without begin/endRemoveRows.
-
-            //CModelBranchTreeEntry* pModelGrandParentBranch = pModelParentBranch->modelParentBranch();
-
-            //int idxOfParentBranchInGrandParentBranch = pModelParentBranch->modelIndexInParentBranch();
-
-            //QModelIndex modelIdxGrandParent = createIndex(pModelParentBranch->modelIndexInParentBranch(), 0, pModelGrandParentBranch);
-
-            //beginRemoveRows(modelIdxGrandParent, idxOfParentBranchInGrandParentBranch, idxOfParentBranchInGrandParentBranch);
-            //endRemoveRows();
-
-            pModelTargetBranch->add(pModelTreeEntry);
-
-            QModelIndex modelIdxTargetBranch = createIndex(pModelTargetBranch->modelIndexInParentBranch(), 0, pModelTargetBranch);
-
-            beginInsertRows(modelIdxTargetBranch, pModelTreeEntry->modelIndexInParentBranch(), pModelTreeEntry->modelIndexInParentBranch());
-            endInsertRows();
-
-        } // if (pModelTreeEntry != nullptr && pModelTargetBranch != nullptr )
-        #endif
-    } // if (m_pModelRootEntry != nullptr )
-} // onIdxTreeEntryMoved
+    // If the entry belonged to the branch but has been moved to another branch ..
+    if (i_strTargetBranchPath != m_strKeyInTreeOfRootEntry) {
+    }
+    // If the entry did not belong to the branch but has been moved to this branch ..
+    else if (i_strTargetBranchPath == m_strKeyInTreeOfRootEntry) {
+    }
+    // If the entry belonged to the branch and has been moved within this branch ..
+    else if (i_strTargetBranchPath == m_strKeyInTreeOfRootEntry) {
+    }
+}
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::onIdxTreeEntryRenamed(
+/*! 
+*/
+void CIdxTreeBranchContentModel::onIdxTreeEntryMoved()
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "onIdxTreeEntryMoved",
+        /* strMethodInArgs    */ "" );
+    #endif
+
+    if (m_bEndMoveRowsPending) {
+        m_bEndMoveRowsPending = false;
+        endMoveRows();
+    }
+}
+
+//------------------------------------------------------------------------------
+void CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRenamed(
     const QString& i_strKeyInTreeOld, const QString& i_strNameOld, const QString& i_strNameNew)
 //------------------------------------------------------------------------------
 {
@@ -773,115 +646,29 @@ void CModelIdxTreeBranchContent::onIdxTreeEntryRenamed(
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeEntryRenamed",
+        /* strMethod          */ "onIdxTreeEntryAboutToBeRenamed",
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    #if 0
-    CModelIdxTreeEntry* pModelTreeEntry = m_mappModelTreeEntries.value(i_strKeyInTreePrev, nullptr);
-    CModelBranchTreeEntry*   pModelParentBranch = pModelTreeEntry->modelParentBranch();
-
-    if (pModelParentBranch != nullptr )
-    {
-        QString strBranchPath;
-        QString strNamePrev;
-
-        m_pIdxTree->splitPathStr(i_strKeyInTreePrev, &strBranchPath, &strNamePrev );
-        QString strKeyInBranchPrev = i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol) + ":" + strNamePrev;
-
-        QModelIndex modelIdxParent = createIndex(pModelParentBranch->modelIndexInParentBranch(), 0, pModelParentBranch);
-
-        int idxInParentBranch = pModelTreeEntry->modelIndexInParentBranch();
-
-        beginRemoveRows(modelIdxParent, idxInParentBranch, idxInParentBranch);
-
-        pModelParentBranch->remove(strKeyInBranchPrev);
-
-        m_mappModelTreeEntries.remove(i_strKeyInTreePrev);
-
-        QString strKeyInTree = i_pTreeEntry->keyInTree();
-
-        if (m_mappModelTreeEntries.contains(strKeyInTree) )
-        {
-            throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTree);
-        }
-
-        endRemoveRows();
-
-        idxInParentBranch = pModelParentBranch->add(pModelTreeEntry);
-
-        beginInsertRows(modelIdxParent, idxInParentBranch, idxInParentBranch);
-
-        m_mappModelTreeEntries.insert(strKeyInTree, pModelTreeEntry);
-
-        endInsertRows();
-
-        //QModelIndex modelIdxParent = createIndex(pModelParentBranch->modelIndexInParentBranch(), 0, pModelParentBranch);
-
-        //QModelIndex modelIdxTL = index(pModelTreeEntry->modelIndexInParentBranch(), 0, modelIdxParent);
-        //QModelIndex modelIdxBR = index(pModelTreeEntry->modelIndexInParentBranch(), columnCount()-1, modelIdxParent);
-
-        //emit dataChanged(modelIdxTL, modelIdxBR);
-
-    } // if (pModelParentBranch != nullptr )
-    #endif
-
-} // onIdxTreeEntryKeyInTreeChanged
-
-/*==============================================================================
-protected: // instance methods
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::clear()
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "clear",
-        /* strMethodInArgs    */ "" );
-    #endif
-
-    for (int idxEntry = m_pModelRootEntry->count()-1; idxEntry >= 0; --idxEntry) {
-        CModelIdxTreeEntry* pModelTreeEntry = m_pModelRootEntry->at(idxEntry);
-        remove(pModelTreeEntry);
-        delete pModelTreeEntry;
-        pModelTreeEntry = nullptr;
-    }
+    #pragma message(__TODO__"onIdxTreeEntryAboutToBeRenamed need to be implemented")
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::remove( CModelIdxTreeEntry* i_pModelTreeEntry )
+/*! 
+*/
+void CIdxTreeBranchContentModel::onIdxTreeEntryRenamed()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "TreeEntry: " + QString(i_pModelTreeEntry == nullptr ? "nullptr" : i_pModelTreeEntry->keyInTree());
-    }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "remove",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethod          */ "onIdxTreeEntryRenamed",
+        /* strMethodInArgs    */ "" );
     #endif
 
-    if (i_pModelTreeEntry == nullptr) {
-        throw CException(__FILE__, __LINE__, EResultArgOutOfRange, "i_pModelTreeEntry == nullptr");
-    }
-
-    int idxInParentBranch = i_pModelTreeEntry->indexInParentBranch();
-    if (m_pModelRootEntry != nullptr && idxInParentBranch >= 0) {
-        beginRemoveRows(QModelIndex(), idxInParentBranch, idxInParentBranch);
-        QString strKeyInTree = i_pModelTreeEntry->keyInTree();
-        if (!m_mappModelTreeEntries.contains(strKeyInTree)) {
-            throw CException(__FILE__, __LINE__, EResultObjNotInList, strKeyInTree);
-        }
-        m_mappModelTreeEntries.remove(strKeyInTree);
-        m_pModelRootEntry->remove(i_pModelTreeEntry);
-        endRemoveRows();
+    if (m_bEndRenameRowsPending) {
+        m_bEndRenameRowsPending = false;
     }
 }
 
@@ -890,7 +677,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeBranchContent::columnWidthByColumn(int i_iClm, int i_iFontPixelSize)
+int CIdxTreeBranchContentModel::columnWidthByColumn(int i_iClm, int i_iFontPixelSize)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -976,7 +763,7 @@ int CModelIdxTreeBranchContent::columnWidthByColumn(int i_iClm, int i_iFontPixel
 }
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeBranchContent::columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize)
+int CIdxTreeBranchContentModel::columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1011,14 +798,14 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QHash<int, QByteArray> CModelIdxTreeBranchContent::roleNames() const
+QHash<int, QByteArray> CIdxTreeBranchContentModel::roleNames() const
 //------------------------------------------------------------------------------
 {
     return s_roleNames;
 }
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeBranchContent::rowCount( const QModelIndex& i_modelIdxParent ) const
+int CIdxTreeBranchContentModel::rowCount(const QModelIndex& i_modelIdxParent) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1034,8 +821,9 @@ int CModelIdxTreeBranchContent::rowCount( const QModelIndex& i_modelIdxParent ) 
     #endif
 
     int iRowCount = 0;
-    if (m_pModelRootEntry != nullptr) {
-        iRowCount = m_pModelRootEntry->count();
+    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findBranch(m_strKeyInTreeOfRootEntry);
+    if (pTreeEntry != nullptr) {
+        iRowCount = pTreeEntry->count();
     }
     #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -1046,7 +834,7 @@ int CModelIdxTreeBranchContent::rowCount( const QModelIndex& i_modelIdxParent ) 
 }
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeBranchContent::columnCount( const QModelIndex& i_modelIdxParent ) const
+int CIdxTreeBranchContentModel::columnCount(const QModelIndex& i_modelIdxParent) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1059,9 +847,6 @@ int CModelIdxTreeBranchContent::columnCount( const QModelIndex& i_modelIdxParent
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "columnCount",
         /* strMethodInArgs    */ strMthInArgs );
-    #endif
-
-    #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(QString::number(EColumnCount));
     }
@@ -1070,7 +855,8 @@ int CModelIdxTreeBranchContent::columnCount( const QModelIndex& i_modelIdxParent
 }
 
 //------------------------------------------------------------------------------
-QModelIndex CModelIdxTreeBranchContent::index( int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent ) const
+QModelIndex CIdxTreeBranchContentModel::index(
+    int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1100,7 +886,7 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeBranchContent::headerData(
+QVariant CIdxTreeBranchContentModel::headerData(
     int i_iSection, Qt::Orientation i_orientation, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
@@ -1211,7 +997,7 @@ QVariant CModelIdxTreeBranchContent::headerData(
 }
 
 //------------------------------------------------------------------------------
-Qt::ItemFlags CModelIdxTreeBranchContent::flags( const QModelIndex& i_modelIdx ) const
+Qt::ItemFlags CIdxTreeBranchContentModel::flags(const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1227,31 +1013,27 @@ Qt::ItemFlags CModelIdxTreeBranchContent::flags( const QModelIndex& i_modelIdx )
     #endif
 
     Qt::ItemFlags uFlags = QAbstractItemModel::flags(i_modelIdx);
-
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-    if (i_modelIdx.isValid() && m_pModelRootEntry != nullptr) {
-        if (i_modelIdx.row() >= 0 && i_modelIdx.row() < m_pModelRootEntry->count()) {
-            pModelTreeEntry = m_pModelRootEntry->at(i_modelIdx.row());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid() && (m_pRootEntry != nullptr)) {
+        if (i_modelIdx.row() >= 0 && i_modelIdx.row() < m_pRootEntry->count()) {
+            pTreeEntry = m_pRootEntry->at(i_modelIdx.row());
         }
     }
-
-    if (pModelTreeEntry != nullptr) {
-        if (pModelTreeEntry->isRoot()) {
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot()) {
             uFlags = uFlags | Qt::ItemIsDropEnabled;
         }
-        else if (pModelTreeEntry->isBranch()) {
+        else if (pTreeEntry->isBranch()) {
             uFlags = uFlags | Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled;
         }
-        else if (pModelTreeEntry->isLeave()) {
+        else if (pTreeEntry->isLeave()) {
             uFlags = uFlags | Qt::ItemIsDragEnabled;
         }
-
         switch (i_modelIdx.column())
         {
             case EColumnTreeEntryName:
             {
-                if (pModelTreeEntry != m_pModelRootEntry) {
+                if (pTreeEntry != m_pRootEntry) {
                     uFlags = uFlags | Qt::ItemIsEditable;
                 }
                 uFlags = uFlags | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable;
@@ -1298,7 +1080,7 @@ Qt::ItemFlags CModelIdxTreeBranchContent::flags( const QModelIndex& i_modelIdx )
 }
 
 //------------------------------------------------------------------------------
-Qt::DropActions CModelIdxTreeBranchContent::supportedDropActions() const
+Qt::DropActions CIdxTreeBranchContentModel::supportedDropActions() const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1321,7 +1103,7 @@ Qt::DropActions CModelIdxTreeBranchContent::supportedDropActions() const
 }
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_iRole ) const
+QVariant CIdxTreeBranchContentModel::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     EColumn clm = static_cast<EColumn>(i_modelIdx.column());
@@ -1355,15 +1137,13 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
     };
 
     QVariant varData;
-
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-    if (i_modelIdx.isValid() && m_pModelRootEntry != nullptr) {
-        if (i_modelIdx.row() >= 0 && i_modelIdx.row() < m_pModelRootEntry->count()) {
-            pModelTreeEntry = m_pModelRootEntry->at(i_modelIdx.row());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid() && (m_pRootEntry != nullptr)) {
+        if ((i_modelIdx.row() >= 0) && (i_modelIdx.row() < m_pRootEntry->count())) {
+            pTreeEntry = m_pRootEntry->at(i_modelIdx.row());
         }
     }
-
-    if (pModelTreeEntry != nullptr && s_rolesHandled.contains(iRole)) {
+    if (pTreeEntry != nullptr && s_rolesHandled.contains(iRole)) {
         switch (clm)
         {
             case EColumnTreeEntryName:
@@ -1372,28 +1152,24 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
                     varData = QLatin1String("string");
                 }
                 else if (iRole == Qt::DisplayRole || iRole == Qt::EditRole || iRole == Qt::ToolTipRole || iRole == Qt::ForegroundRole) {
-                    QString strKeyInTree = pModelTreeEntry->keyInTree();
+                    QString strKeyInTree = pTreeEntry->keyInTree();
                     if (iRole == Qt::DisplayRole || iRole == Qt::EditRole) {
-                        varData = pModelTreeEntry->name();
+                        varData = pTreeEntry->name();
                     }
                     else if (iRole == Qt::ToolTipRole) {
                         QString strData;
                         strData  = "KeyInTree: " + strKeyInTree +
-                             "\nKeyInParentBranch: " + pModelTreeEntry->keyInParentBranch() +
-                             "\nIdxInTree: " + QString::number(pModelTreeEntry->indexInTree()) +
-                             "\nIdxInParentBranch: " + QString::number(pModelTreeEntry->indexInParentBranch()) +
-                             "\nSelected: " + bool2Str(pModelTreeEntry->isSelected()) ;
-                        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-                            strData += "\nExpanded: " + bool2Str(pModelTreeEntry->isExpanded());
-                        }
+                             "\nKeyInParentBranch: " + pTreeEntry->keyInParentBranch() +
+                             "\nIdxInTree: " + QString::number(pTreeEntry->indexInTree()) +
+                             "\nIdxInParentBranch: " + QString::number(pTreeEntry->indexInParentBranch());
                         varData = strData;
                     }
                 }
                 else if (iRole == Qt::DecorationRole) {
-                    varData = CIdxTreeModel::getIcon(pModelTreeEntry->entryTypeSymbol());
+                    varData = CIdxTreeModel::getIcon(pTreeEntry->entryTypeSymbol());
                 }
                 else if (iRole == Qt::CheckStateRole) {
-                    bool bIsSelected = pModelTreeEntry->isSelected();
+                    bool bIsSelected = false; //pTreeEntry->isSelected();
                     Qt::CheckState checkState = bIsSelected ? Qt::Checked : Qt::Unchecked;
                     varData = checkState;
                 }
@@ -1405,7 +1181,7 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
                     varData = QLatin1String("string");
                 }
                 else if (iRole == Qt::DisplayRole || iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->entryType2Str();
+                    varData = pTreeEntry->entryType2Str();
                 }
                 break;
             }
@@ -1425,7 +1201,7 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
                     varData = QLatin1String("int");
                 }
                 else if (iRole == Qt::DisplayRole || iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->indexInTree();
+                    varData = pTreeEntry->indexInTree();
                 }
                 break;
             }
@@ -1435,7 +1211,7 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
                     varData = QLatin1String("int");
                 }
                 else if (iRole == Qt::DisplayRole || iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->indexInParentBranch();
+                    varData = pTreeEntry->indexInParentBranch();
                 }
                 break;
             }
@@ -1445,7 +1221,7 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
                     varData = QLatin1String("string");
                 }
                 else if (iRole == Qt::DisplayRole || iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->keyInTree();
+                    varData = pTreeEntry->keyInTree();
                 }
                 break;
             }
@@ -1455,7 +1231,7 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
                     varData = QLatin1String("string");
                 }
                 else if (iRole == Qt::DisplayRole || iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->keyInParentBranch();
+                    varData = pTreeEntry->keyInParentBranch();
                 }
                 break;
             }
@@ -1463,8 +1239,8 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
             {
                 break;
             }
-        } // switch( clm )
-    } // if (pModelTreeEntry != nullptr && s_rolesHandled.contains(iRole) )
+        }
+    }
 
     #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -1476,7 +1252,7 @@ QVariant CModelIdxTreeBranchContent::data( const QModelIndex& i_modelIdx, int i_
 }
 
 //------------------------------------------------------------------------------
-bool CModelIdxTreeBranchContent::setData(
+bool CIdxTreeBranchContentModel::setData(
     const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
 //------------------------------------------------------------------------------
 {
@@ -1502,28 +1278,25 @@ bool CModelIdxTreeBranchContent::setData(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
     bool bOk = false;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-    if (i_modelIdx.isValid() && m_pModelRootEntry != nullptr) {
-        if (i_modelIdx.row() >= 0 && i_modelIdx.row() < m_pModelRootEntry->count()) {
-            pModelTreeEntry = m_pModelRootEntry->at(i_modelIdx.row());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid() && (m_pRootEntry != nullptr)) {
+        if ((i_modelIdx.row()) >= 0 && (i_modelIdx.row() < m_pRootEntry->count())) {
+            pTreeEntry = m_pRootEntry->at(i_modelIdx.row());
         }
     }
-
-    if (pModelTreeEntry != nullptr) {
+    if (pTreeEntry != nullptr) {
         switch (clm)
         {
             case EColumnTreeEntryName:
             {
                 if (iRole == Qt::EditRole) {
-                    QString strKeyInTree = pModelTreeEntry->keyInTree();
+                    QString strKeyInTree = pTreeEntry->keyInTree();
                     QString strNameNew = i_varData.toString();
 
                     // "canSetData" should have been called before to verify the the
                     // name can be changed.
-                    if (pModelTreeEntry->name().compare(strNameNew, Qt::CaseInsensitive) != 0) {
+                    if (pTreeEntry->name().compare(strNameNew, Qt::CaseInsensitive) != 0) {
                         try {
                             m_pIdxTree->rename(strKeyInTree, strNameNew);
                             bOk = true;
@@ -1603,10 +1376,10 @@ public: // instance methods for editing data
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-SErrResultInfo CModelIdxTreeBranchContent::canSetData(
+SErrResultInfo CIdxTreeBranchContentModel::canSetData(
     const QModelIndex& i_modelIdx,
-    const QVariant&    i_varData,
-    int                i_iRole ) const
+    const QVariant& i_varData,
+    int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     EColumn clm = static_cast<EColumn>(i_modelIdx.column());
@@ -1630,26 +1403,24 @@ SErrResultInfo CModelIdxTreeBranchContent::canSetData(
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
     QString strMth = "setData";
     SErrResultInfo errResultInfo = ErrResultInfoError(strMth, EResultInvalidMethodCall, "Value cannot be changed");
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-    if (i_modelIdx.isValid() && m_pModelRootEntry != nullptr) {
-        if (i_modelIdx.row() >= 0 && i_modelIdx.row() < m_pModelRootEntry->count()) {
-            pModelTreeEntry = m_pModelRootEntry->at(i_modelIdx.row());
+
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid() && (m_pRootEntry != nullptr)) {
+        if ((i_modelIdx.row()) >= 0 && (i_modelIdx.row() < m_pRootEntry->count())) {
+            pTreeEntry = m_pRootEntry->at(i_modelIdx.row());
         }
     }
-
-    if (pModelTreeEntry != nullptr) {
+    if (pTreeEntry != nullptr) {
         switch (clm)
         {
             case EColumnTreeEntryName:
             {
                 if (iRole == Qt::EditRole) {
-                    QString strKeyInTree = pModelTreeEntry->keyInTree();
+                    QString strKeyInTree = pTreeEntry->keyInTree();
                     QString strNameNew = i_varData.toString();
-                    if (pModelTreeEntry->name().compare(strNameNew, Qt::CaseInsensitive) == 0) {
+                    if (pTreeEntry->name().compare(strNameNew, Qt::CaseInsensitive) == 0) {
                         // No problem to set data if name has not been changed.
                         errResultInfo = ErrResultSuccess;
                     }
@@ -1704,7 +1475,7 @@ protected: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeBranchContent::fillRoleNames()
+void CIdxTreeBranchContentModel::fillRoleNames()
 //------------------------------------------------------------------------------
 {
     if (s_roleNames.isEmpty()) {
@@ -1722,5 +1493,3 @@ void CModelIdxTreeBranchContent::fillRoleNames()
         }
     }
 }
-
-#endif // #if 0

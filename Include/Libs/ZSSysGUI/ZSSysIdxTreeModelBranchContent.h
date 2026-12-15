@@ -27,9 +27,8 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeModelBranchContent_h
 #define ZSSysGUI_IdxTreeModelBranchContent_h
 
-#if 0
-
 #include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
+#include "ZSSys/ZSSysIdxTree.h"
 #include <QtCore/qabstractitemmodel.h>
 
 namespace ZS::System
@@ -42,13 +41,13 @@ class CTrcAdminObj;
 namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeBranchContent : public QAbstractTableModel
+class ZSSYSGUIDLL_API CIdxTreeBranchContentModel : public QAbstractTableModel
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CModelIdxTreeBranchContent"; }
+    static QString ClassName() { return "CIdxTreeBranchContentModel"; }
 public: // type definitions and constants
     enum EColumn {
         EColumnUndefined         = -1,
@@ -77,13 +76,13 @@ public: // class methods
     static int column2Role(EColumn i_clm);
     Q_INVOKABLE static QString modelIdx2Str( const QModelIndex& i_modelIdx, int i_iRole = -1, bool i_bIncludeId = false );
 public: // ctors and dtor
-    CModelIdxTreeBranchContent( QObject* i_pObjParent = nullptr );
-    CModelIdxTreeBranchContent(
+    CIdxTreeBranchContentModel( QObject* i_pObjParent = nullptr );
+    CIdxTreeBranchContentModel(
         CIdxTree* i_pIdxTree,
         QObject*  i_pObjParent = nullptr,
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelNoisyMethods = EMethodTraceDetailLevel::None );
-    virtual ~CModelIdxTreeBranchContent();
+    virtual ~CIdxTreeBranchContentModel();
 signals:
     /*! Signal which will be emitted if the index tree instance has been changed.
         @param i_pIdxTree Newly referenced index tree. */
@@ -104,43 +103,36 @@ public: // instance methods
     QObject* idxTree();
 public: // instance methods
     Q_PROPERTY(QString keyInTreeOfRootEntry READ getKeyInTreeOfRootEntry WRITE setKeyInTreeOfRootEntry NOTIFY keyInTreeOfRootEntryChanged)
-    virtual void setKeyInTreeOfRootEntry( const QString& i_strKeyInTree );
+    virtual void setKeyInTreeOfRootEntry(const QString& i_strKeyInTree);
     QString getKeyInTreeOfRootEntry() const;
-    CModelIdxTreeEntry* modelRootEntry() const { return m_pModelRootEntry; }
 public: // instance methods
-    Q_PROPERTY(QString sortOrder READ sortOrderAsString WRITE setSortOrder NOTIFY sortOrderChanged)
-    virtual void setSortOrder( EIdxTreeSortOrder i_sortOrder );
-    virtual void setSortOrder( const QString& i_strSortOrder );
-    EIdxTreeSortOrder sortOrder() const;
-    QString sortOrderAsString() const;
+    CIdxTreeEntry* findEntry(const QString& i_strKeyInTree) const;
 public: // instance methods
-    CModelIdxTreeEntry* findEntry( const QString& i_strKeyInTree );
-public: // instance methods
-    QModelIndex index( const QString& i_strKeyInTree, int i_iClm ) const;
+    QModelIndex index(const QString& i_strKeyInTree, int i_iClm) const;
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected slots:
     virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
-    virtual void onIdxTreeEntryMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
-    virtual void onIdxTreeEntryRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
-protected: // instance methods
-    void clear();
-    void remove( CModelIdxTreeEntry* i_pModelTreeEntry );
+    virtual void onIdxTreeEntryRemoved();
+    virtual void onIdxTreeEntryAboutToBeMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryMoved();
+    virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
+    virtual void onIdxTreeEntryRenamed();
 public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0);
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0);
 public: // overridables of base class QAbstractItemModel
     virtual QHash<int, QByteArray> roleNames() const override;
-    virtual int rowCount( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-    virtual int columnCount( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-    virtual QModelIndex index( int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
+    virtual int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    virtual QModelIndex index(int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
 public: // overridables of base class QAbstractItemModel
-    virtual QVariant headerData( int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
-    virtual Qt::ItemFlags flags( const QModelIndex& i_modelIdx ) const override;
+    virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
+    virtual Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
     virtual Qt::DropActions supportedDropActions() const override;
-    virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const override;
+    virtual QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
     virtual bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) override;
 public: // instance methods for editing data
     SErrResultInfo canSetData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole) const;
@@ -156,16 +148,6 @@ protected: // instance members
          to the index tree. If so before accessing the entries the index tree
          instance the index tree instance must be locked - and unlocked afterwards. */
     CIdxTree* m_pIdxTree = nullptr;
-    /*!< Current sort order of the entries. */
-    EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::ConfigAscending;
-    /*!< Need a copy of the index tree entries as entries may be added, changed
-         or removed from different threads. When removing an entry the signal
-         entryRemoved is emitted and may be queued. The model cannot access the
-         removed entry as it is already deleted. But the model is able to find the
-         entry in the internal list and can inform the views about the removed entry.
-         @Note Key is: <EntryTypeSymbol>:<ParentPath>/<Name>
-               (e.g. "L:ZS::Data::CDataTable::FDAC::RF1In") */
-    QMap<QString, CModelIdxTreeEntry*> m_mappModelTreeEntries;
     /*!< Model tree entry of the branch to be indicated by the table view.
          In contrast to the branch model entries of the index tree model the branch entries
          of this root entry may not contain further childs.
@@ -176,8 +158,8 @@ protected: // instance members
          But the model is able to find the entry in the internal list and can inform the views
          about the removed entry. */
     QString m_strKeyInTreeOfRootEntry;
-    /*!< The model entry of the branch whose childs should be exposed by the model to views. */
-    CModelIdxTreeEntry* m_pModelRootEntry = nullptr;
+    /*!< The entry of the branch whose childs should be exposed by the model to views. */
+    CIdxTreeEntry* m_pRootEntry = nullptr;
     /*!< The QMLs table view don't take the header labels into account when resizing the
          columns to fit their contents. The model provides methods to calculate the maximum
          width of a column depending on the used font. To speed up the calculation the
@@ -185,6 +167,16 @@ protected: // instance members
          entry is added/removed/modified the widths need to be recalculated.
          2022-12-23: TODO: The optimization is not yet implemented. */
     QVector<int> m_ariClmWidths;
+    /*!< Flag indicating that the signal rowAboutToBeRemoved has been called whereupon
+         the signal rowRemoved is expected and the method endRemoveRows must be called. */
+    bool m_bEndRemoveRowsPending = false;
+    /*!< Flag indicating that the signal rowAboutToBeMoved has been called whereupon
+         the signal rowMoved is expected and the method endMoveRows must be called. */
+    bool m_bEndMoveRowsPending = false;
+    /*!< Flag indicating that the signal rowAboutToBeRenamed has been called whereupon
+         the signal rowRenamed is expected. As there is not endRenameRows call but only
+         the dataChanged signal is emitted, this flag is just reset if rowRenamed is called. */
+    bool m_bEndRenameRowsPending = false;
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.
          The object will not be created if the index tree's belongs to the trace server. */
@@ -195,10 +187,8 @@ protected: // instance members
     ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
 
-}; // class CModelIdxTreeBranchContent
+}; // class CIdxTreeBranchContentModel
 
 } // namespace ZS::System::GUI
-
-#endif // #if 0
 
 #endif // #ifndef ZSSysGUI_IdxTreeModelBranchContent_h

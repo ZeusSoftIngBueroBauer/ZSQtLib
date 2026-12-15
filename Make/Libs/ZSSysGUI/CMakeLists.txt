@@ -51,11 +51,12 @@ list(APPEND _Headers
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysGUIMathScaleDivLinesMetrics.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeModel.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeModelBranchContent.h
-    ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeModelEntry.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeSortFilterProxyModel.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContent.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContentWdgt.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeThreadSafeModel.h
+    ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeThreadSafeModelEntry.h
+    ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeThreadSafeModelBranchContent.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeView.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeViewWdgt.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeWdgt.h
@@ -104,11 +105,12 @@ list(APPEND _Sources
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysGUIMathScaleDivLinesMetrics.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeModel.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeModelBranchContent.cpp
-    ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeModelEntry.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeSortFilterProxyModel.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContent.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContentWdgt.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeThreadSafeModel.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeThreadSafeModelEntry.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeThreadSafeModelBranchContent.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeView.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeViewWdgt.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeWdgt.cpp

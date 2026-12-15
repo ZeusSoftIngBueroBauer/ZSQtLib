@@ -40,7 +40,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeEntry;
+class CThreadSafeIdxTreeModelEntry;
 
 //******************************************************************************
 class ZSSYSGUIDLL_API CThreadSafeIdxTreeModel : public QAbstractItemModel
@@ -76,7 +76,7 @@ public: // type definitions and constants
         {
         }
     public:
-        CModelIdxTreeEntry* operator * () const;
+        CThreadSafeIdxTreeModelEntry* operator * () const;
         bool operator == ( const iterator& i_other ) const;
         bool operator == ( iterator& i_other ) const;
         bool operator != ( const iterator& i_other ) const;
@@ -84,7 +84,7 @@ public: // type definitions and constants
         iterator& operator ++ ();
     private:
         CThreadSafeIdxTreeModel* m_pModel = nullptr;
-        CModelIdxTreeEntry* m_pModelTreeEntryCurr = nullptr;
+        CThreadSafeIdxTreeModelEntry* m_pModelTreeEntryCurr = nullptr;
         ETraversalOrder m_traversalOrder = ETraversalOrder::Index;
     };
 public: // class methods
@@ -116,8 +116,8 @@ public: // instance methods
 public: // instance methods
     Q_PROPERTY(QString nodeSeparator READ nodeSeparator CONSTANT)
     QString nodeSeparator() const;
-    CModelIdxTreeEntry* modelRootEntry() const { return m_pModelRootEntry; }
-    QMap<QString, CModelIdxTreeEntry*> treeEntriesMap() const { return m_mappModelTreeEntries; }
+    CThreadSafeIdxTreeModelEntry* modelRootEntry() const { return m_pModelRootEntry; }
+    QMap<QString, CThreadSafeIdxTreeModelEntry*> treeEntriesMap() const { return m_mappModelTreeEntries; }
 public: // instance methods
     Q_INVOKABLE QString getTreeEntryTypeAsString(const QModelIndex& i_modelIdx) const;
     Q_INVOKABLE QString getTreeEntryName(const QModelIndex& i_modelIdx) const;
@@ -128,16 +128,16 @@ public: // instance methods
     Q_INVOKABLE QString getTreeEntryKeyInParentPath(const QModelIndex& i_modelIdx) const;
     Q_INVOKABLE int getTreeEntryKeyIndexInParentPath(const QModelIndex& i_modelIdx) const;
 //public: // instance methods
-//    void setIsExpanded(CModelIdxTreeEntry* i_pModelBranch, bool i_bIsExpanded);
-//    bool areAllParentBranchesExpanded(CModelIdxTreeEntry* i_pModelBranch) const;
+//    void setIsExpanded(CThreadSafeIdxTreeModelEntry* i_pModelBranch, bool i_bIsExpanded);
+//    bool areAllParentBranchesExpanded(CThreadSafeIdxTreeModelEntry* i_pModelBranch) const;
 //public: // instance methods
-//    void setIsSelected(CModelIdxTreeEntry* i_pModelTreeEntry, bool i_bIsSelected, bool i_bRecursive = false);
+//    void setIsSelected(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry, bool i_bIsSelected, bool i_bRecursive = false);
 public: // instance methods
-    CModelIdxTreeEntry* findBranch(const QString& i_strPath) const;
-    CModelIdxTreeEntry* findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const;
-    CModelIdxTreeEntry* findLeave(const QString& i_strPath) const;
-    CModelIdxTreeEntry* findLeave(const QString& i_strParentPath, const QString& i_strLeaveName) const;
-    CModelIdxTreeEntry* findEntry(const QString& i_strKeyInTree) const;
+    CThreadSafeIdxTreeModelEntry* findBranch(const QString& i_strPath) const;
+    CThreadSafeIdxTreeModelEntry* findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const;
+    CThreadSafeIdxTreeModelEntry* findLeave(const QString& i_strPath) const;
+    CThreadSafeIdxTreeModelEntry* findLeave(const QString& i_strParentPath, const QString& i_strLeaveName) const;
+    CThreadSafeIdxTreeModelEntry* findEntry(const QString& i_strKeyInTree) const;
 public: // instance methods
     QModelIndex index(const QString& i_strKeyInTree, int i_iClm) const;
 public: // iterator methods
@@ -152,10 +152,10 @@ protected slots: // overridables
     virtual void onIdxTreeEntryAboutToBeMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
     virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
 protected: // instance methods
-    void clear(CModelIdxTreeEntry* i_pModelBranch, bool i_bDestroyTreeEntries = true);
-    void collectEntriesRecursive(CModelIdxTreeEntry* i_pModelBranch, QVector<CModelIdxTreeEntry*>& io_arEntries);
-    void remove(CModelIdxTreeEntry* i_pModelTreeEntry);
-    //void updateKeyInTree(CModelIdxTreeEntry* i_pModelTreeEntry);
+    void clear(CThreadSafeIdxTreeModelEntry* i_pModelBranch, bool i_bDestroyTreeEntries = true);
+    void collectEntriesRecursive(CThreadSafeIdxTreeModelEntry* i_pModelBranch, QVector<CThreadSafeIdxTreeModelEntry*>& io_arEntries);
+    void remove(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry);
+    //void updateKeyInTree(CThreadSafeIdxTreeModelEntry* i_pModelTreeEntry);
 public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
@@ -230,9 +230,9 @@ protected: // instance members
          entry in the internal list and can inform the views about the removed entry.
          @Note Key is: <EntryTypeSymbol>:<ParentPath>/<Name>
                (e.g. "L:ZS::Data::CDataTable::FDAC::RF1In") */
-    QMap<QString, CModelIdxTreeEntry*> m_mappModelTreeEntries;
+    QMap<QString, CThreadSafeIdxTreeModelEntry*> m_mappModelTreeEntries;
     /*!< The root model entry. */
-    CModelIdxTreeEntry* m_pModelRootEntry = nullptr;
+    CThreadSafeIdxTreeModelEntry* m_pModelRootEntry = nullptr;
     /*!< Most recently calculated column widths. */
     QVector<int> m_ariClmWidths;
     /*!< Flag to indicate that the model is being destroyed to optimize (speed up)

@@ -31,7 +31,6 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
 #include "ZSSysGUI/ZSSysErrDlg.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysRefCountGuard.h"
@@ -666,7 +665,7 @@ void CTreeViewGraphObjs::onCollapsed( const QModelIndex& i_modelIdx )
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, false);
+            //pModelIdxTree->setIsExpanded(pModelBranch, false);
         }
     }
 }
@@ -696,7 +695,7 @@ void CTreeViewGraphObjs::onExpanded( const QModelIndex& i_modelIdx )
         CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
             CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            pModelIdxTree->setIsExpanded(pModelBranch, true);
+            //pModelIdxTree->setIsExpanded(pModelBranch, true);
         }
     }
 }

@@ -34,9 +34,7 @@ may result in using the software modules.
 #include "ZSPhysVal/ZSPhysValDllMain.h"
 #include "ZSSys/ZSSysIdxTree.h"
 
-namespace ZS
-{
-namespace PhysVal
+namespace ZS::PhysVal
 {
 class CUnitsTreeEntryGrpScienceField;
 class CUnitsTreeEntryGrpBase;
@@ -82,12 +80,10 @@ protected: // class members
     static CIdxTreeUnits* s_pTheInst;
 protected: // instance members
     /*!< Reference counter for createInstance and releaseInstance. */
-    int m_iRefCount;
+    int m_iRefCount = 0;
 
 }; // class CIdxTreeUnits
 
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSPhysVal_UnitsIdxTree_h

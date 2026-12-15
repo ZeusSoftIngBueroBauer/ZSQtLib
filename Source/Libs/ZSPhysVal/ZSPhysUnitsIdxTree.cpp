@@ -183,8 +183,7 @@ CIdxTreeUnits::CIdxTreeUnits( CIdxTreeEntry* i_pRootTreeEntry ) :
         /* bCreateMutex     */ false,
         /* pObjParent       */ nullptr,
         /* strNameSpace     */ NameSpace(),
-        /* strClassName     */ ClassName()),
-    m_iRefCount(0)
+        /* strClassName     */ ClassName())
 {
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,

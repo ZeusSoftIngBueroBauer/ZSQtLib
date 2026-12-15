@@ -24,23 +24,7 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qmutex.h>
-#include <QtCore/qfile.h>
-#include <QtCore/qsettings.h>
-#include <QtCore/qtextstream.h>
-#include <QtXml/qdom.h>
-#include <QtGui/qicon.h>
-#include <QtGui/qpainter.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyle.h>
-#else
-#include <QtWidgets/qstyle.h>
-#endif
-
 #include "ZSTestGUI/ZSTestStepIdxTreeModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSTest/ZSTestStepIdxTree.h"
 #include "ZSTest/ZSTest.h"
 #include "ZSTest/ZSTestStep.h"
@@ -57,6 +41,16 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 #endif
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qsettings.h>
+#include <QtCore/qtextstream.h>
+#include <QtXml/qdom.h>
+#include <QtGui/qicon.h>
+#include <QtGui/qpainter.h>
+#include <QtWidgets/qstyle.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

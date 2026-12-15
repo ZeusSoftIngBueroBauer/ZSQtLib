@@ -35,14 +35,9 @@ may result in using the software modules.
 
 #include <QtGui/qevent.h>
 #include <QtGui/qvalidator.h>
-#if QT_VERSION < 0x050000
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qapplication.h>
-#endif
 
 #include <float.h>
 
