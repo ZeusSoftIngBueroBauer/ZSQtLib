@@ -293,7 +293,7 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
     if (i_modelIdx.isValid()) {
         pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
-    if (pTreeEntry != nullptr) {
+    if (pTreeEntry != nullptr && !pTreeEntry->isRoot()) {
         CAbstractTestStepIdxTreeEntry* pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
         CTestStepGroup* pTestStepGroup = nullptr;
         CTestStep* pTestStep = nullptr;

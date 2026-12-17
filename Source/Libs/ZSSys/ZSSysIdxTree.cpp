@@ -421,15 +421,13 @@ public: // instance methods
 CIdxTree* CIdxTree::clone() const
 //------------------------------------------------------------------------------
 {
-    CIdxTreeEntry* pRootEntry = new CIdxTreeEntry(*m_pRoot);
+    CIdxTreeEntry* pRootEntry = m_pRoot->clone();
     CIdxTree* pIdxTree = new CIdxTree(objectName() + "-Clone", pRootEntry);
-
     for (CIdxTreeEntry* pTreeEntry : m_pRoot->childs()) {
         pIdxTree->copy(pTreeEntry, pRootEntry);
     }
     return pIdxTree;
 }
-
 
 //------------------------------------------------------------------------------
 /*! Clears the tree by deleting and removing all entries but keeping only the

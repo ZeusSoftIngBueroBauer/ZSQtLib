@@ -256,7 +256,7 @@ void CIdxTreeEntry::clear()
     try {
         delete m_pMtx;
     }
-    catch(...) {
+    catch (...) {
     }
     m_pMtx = nullptr;
 }
@@ -268,14 +268,19 @@ public: // overridables of base class CIdxTreeEntry
 //-----------------------------------------------------------------------------
 /*! Creates a clone of the entry.
 
-    @note Cloning a branch does not copy the childs of the branch
-          but creates an empty branch.
+    The clone just takes the entry type and the name of the original tree entry.
+
+    The clone is neither added to the index tree nor to the parent branch of
+    the original tree entry.
+
+    Cloning a branch does also not copy the childs of the branch but creates
+    an empty branch.
 */
 CIdxTreeEntry* CIdxTreeEntry::clone() const
 //-----------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(m_pMtx);
-    return new CIdxTreeEntry(*this);
+    return new CIdxTreeEntry(m_entryType, m_strName);
 }
 
 /*=============================================================================
@@ -375,7 +380,15 @@ QString CIdxTreeEntry::path() const
 {
     QMutexLocker mtxLocker(m_pMtx);
     QString strPath;
-    m_pIdxTree->splitPathStr(m_strKeyInTree, &strPath, nullptr);
+    if (m_pIdxTree != nullptr) {
+        CIdxTreeEntry* pParentBranch = m_pParentBranch;
+        QString strNodeSeparator = m_pIdxTree->nodeSeparator();
+        while (pParentBranch != nullptr && pParentBranch != m_pIdxTree->root()) {
+            strPath.insert(0, pParentBranch->name() + strNodeSeparator);
+            pParentBranch = pParentBranch->parentBranch();
+        }
+    }
+    strPath += m_strName;
     return strPath;
 }
 

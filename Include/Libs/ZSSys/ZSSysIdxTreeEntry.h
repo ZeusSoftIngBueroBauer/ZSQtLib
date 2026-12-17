@@ -64,6 +64,7 @@ class CIdxTree;
 class ZSSYSDLL_API CIdxTreeEntry
 //******************************************************************************
 {
+friend class CIdxTree;
 public: // class methods
     /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::System"; }
@@ -84,7 +85,7 @@ public: // ctors and dtor
     CIdxTreeEntry(EEntryType i_entryType, const QString& i_strName);
     CIdxTreeEntry(const CIdxTreeEntry& i_other);
     virtual ~CIdxTreeEntry();
-public: // instance methods (for ctors and dtor)
+protected: // instance methods (for ctors and dtor)
     void setTree(CIdxTree* i_pIdxTree);
     void clearWithoutDelete();
 protected: // instance methods (for dtor)
@@ -151,7 +152,7 @@ public: // overridables (for branch entries)
     virtual void moveChild(int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry);
     virtual void removeChild(CIdxTreeEntry* i_pChildTreeEntry);
     virtual void renameChild(CIdxTreeEntry* i_pChildTreeEntry, const QString& i_strNameNew);
-public: // overridables
+protected: // overridables (access only by CIdxTree)
     virtual void setName(const QString& i_strName);
     virtual void setKeyInTree(const QString& i_strKey);
     virtual void setIndexInTree(int i_idx);

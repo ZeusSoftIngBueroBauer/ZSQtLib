@@ -881,11 +881,19 @@ void CIdxTreeModel::onIdxTreeEntryAdded(const QString& i_strKeyInTree)
         pTreeEntry = m_pIdxTreeOrig->findEntry(i_strKeyInTree);
     }
     if (pTreeEntry != nullptr) {
-        CIdxTreeEntry* pParentBranch = pTreeEntry->parentBranch();
-        QModelIndex modelIdxParent = _createIndex(pParentBranch->indexInParentBranch(), 0, pParentBranch);
-        _beginInsertRows(modelIdxParent, pTreeEntry->indexInParentBranch(), pTreeEntry->indexInParentBranch());
-        _endInsertRows();
-        if (pTreeEntry->isBranch()) {
+        if (pTreeEntry->isRoot()) {
+            _beginInsertRows(QModelIndex(), 0, 0);
+            _endInsertRows();
+        }
+        else {
+            CIdxTreeEntry* pParentBranch = pTreeEntry->parentBranch();
+            if (pParentBranch != nullptr) {
+                QModelIndex modelIdxParent = _createIndex(pParentBranch->indexInParentBranch(), 0, pParentBranch);
+                _beginInsertRows(modelIdxParent, pTreeEntry->indexInParentBranch(), pTreeEntry->indexInParentBranch());
+                _endInsertRows();
+            }
+        }
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
             for (int idxEntry = 0; idxEntry < pTreeEntry->size(); ++idxEntry) {
                 CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
                 onIdxTreeEntryAdded(pTreeEntryChild->keyInTree());
