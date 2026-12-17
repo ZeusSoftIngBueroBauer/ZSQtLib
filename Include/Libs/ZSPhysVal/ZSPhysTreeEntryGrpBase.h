@@ -61,7 +61,7 @@ public: // instance methods
     EUnitClassType classType() const { return m_classType; }
     QString classType2Str() const;
 public: // overridables of base class CIdxTreeEntry
-    virtual int addChild( CIdxTreeEntry* i_pChildTreeEntry ) override;
+    int addChild( CIdxTreeEntry* i_pChildTreeEntry ) override;
 public: // instance methods
     virtual CUnitsTreeEntryUnitBase* findUnit( const QString& i_strSymbolOrName ) const;
     virtual CUnitsTreeEntryUnitBase* findUnitByName( const QString& i_strName ) const;

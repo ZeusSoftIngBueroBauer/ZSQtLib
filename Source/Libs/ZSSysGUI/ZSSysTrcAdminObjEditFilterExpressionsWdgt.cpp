@@ -26,6 +26,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysTrcAdminObjEditFilterExpressionsWdgt.h"
 #include "ZSSysGUI/ZSSysTrcAdminObjEditFilterExpressionsModel.h"
+#include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysCheckBoxItemDelegate.h"
 #include "ZSSysGUI/ZSSysComboBoxItemDelegate.h"
 #include "ZSSysGUI/ZSSysSepLine.h"
@@ -34,15 +35,9 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -61,26 +56,10 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtTrcAdminObjEditFilterExpressions::CWdgtTrcAdminObjEditFilterExpressions(
-    CIdxTreeTrcAdminObjs* i_pIdxTree, QWidget* i_pWdgtParent) :
+    CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
-    m_pIdxTree(i_pIdxTree),
-    m_strKeyInTree(),
-    m_eFilter(EMethodTraceFilterProperty::Undefined),
-    m_pLyt(nullptr),
-    m_pLytLineTrcAdminObjPath(nullptr),
-    m_pLblTrcAdminObjPath(nullptr),
-    m_pSepLineTrcAdminObjPath(nullptr),
-    m_pWdgtFilterExpressions(nullptr),
-    m_pLytWdgtFilterExpressions(nullptr),
-    m_pLytLineEditButtons(nullptr),
-    m_pBtnResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnAddLabel(nullptr),
-    m_pBtnRemoveLabels(nullptr),
-    m_pLblFilterProperty(nullptr),
-    m_pLytTableView(nullptr),
-    m_pTableView(nullptr),
-    m_pModel(nullptr)
+    m_pModel(i_pModel)
 {
     m_pLyt = new QVBoxLayout();
     setLayout(m_pLyt);
@@ -161,20 +140,20 @@ CWdgtTrcAdminObjEditFilterExpressions::CWdgtTrcAdminObjEditFilterExpressions(
     m_pLytTableView = new QVBoxLayout();
     m_pLytWdgtFilterExpressions->addLayout(m_pLytTableView, 1);
 
-    m_pModel = new CModelTrcAdminObjEditFilterExpressions(m_pIdxTree, this);
+    m_pModelEditFilter = new CModelTrcAdminObjEditFilterExpressions(m_pModel, this);
     m_pTableView = new CTableView("TrcAdminObjEditFilterExpression");
-    m_pTableView->setModel(m_pModel);
+    m_pTableView->setModel(m_pModelEditFilter);
 
     m_pTableView->setItemDelegateForColumn(
         CModelTrcAdminObjEditFilterExpressions::EColumnSelected,
-        new CCheckBoxItemDelegate(m_pModel, m_pTableView));
+        new CCheckBoxItemDelegate(m_pModelEditFilter, m_pTableView));
     m_pTableView->addKeyAsEditTriggerForColumn(
         CModelTrcAdminObjEditFilterExpressions::EColumnSelected,
         CTableView::SEditTriggerKey(Qt::Key_Return));
 
     m_pTableView->setItemDelegateForColumn(
         CModelTrcAdminObjEditFilterExpressions::EColumnFilterExpressionType,
-        new CComboBoxItemDelegate(m_pModel, m_pTableView));
+        new CComboBoxItemDelegate(m_pModelEditFilter, m_pTableView));
     m_pTableView->addKeyAsEditTriggerForColumn(
         CModelTrcAdminObjEditFilterExpressions::EColumnFilterExpressionType,
         CTableView::SEditTriggerKey(Qt::Key_Return));
@@ -187,32 +166,14 @@ CWdgtTrcAdminObjEditFilterExpressions::CWdgtTrcAdminObjEditFilterExpressions(
     m_pLytTableView->addWidget(m_pTableView);
 
     QObject::connect(
-        m_pModel, &CModelTrcAdminObjEditFilterExpressions::contentChanged,
+        m_pModelEditFilter, &CModelTrcAdminObjEditFilterExpressions::contentChanged,
         this, &CWdgtTrcAdminObjEditFilterExpressions::onModelEditFilterExpressionsContentChanged);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtTrcAdminObjEditFilterExpressions::~CWdgtTrcAdminObjEditFilterExpressions()
 //------------------------------------------------------------------------------
 {
-    m_pIdxTree = nullptr;
-    //m_strKeyInTree;
-    m_eFilter = static_cast<EMethodTraceFilterProperty>(0);
-    m_pLyt = nullptr;
-    m_pLytLineTrcAdminObjPath = nullptr;
-    m_pLblTrcAdminObjPath = nullptr;
-    m_pSepLineTrcAdminObjPath = nullptr;
-    m_pWdgtFilterExpressions = nullptr;
-    m_pLytWdgtFilterExpressions = nullptr;
-    m_pLytLineEditButtons = nullptr;
-    m_pBtnResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnAddLabel = nullptr;
-    m_pBtnRemoveLabels = nullptr;
-    m_pLblFilterProperty = nullptr;
-    m_pLytTableView = nullptr;
-    m_pTableView = nullptr;
-    m_pModel = nullptr;
 }
 
 /*==============================================================================
@@ -228,7 +189,7 @@ void CWdgtTrcAdminObjEditFilterExpressions::setKeyEntryToEdit(
         m_strKeyInTree = i_strKeyInTree;
         m_eFilter = i_filter;
         setHeadlineText();
-        m_pModel->setKeyEntryToEdit(i_strKeyInTree, i_filter);
+        m_pModelEditFilter->setKeyEntryToEdit(i_strKeyInTree, i_filter);
         m_pTableView->resizeColumnsToContents();
         m_pTableView->resizeRowsToContents();
     }
@@ -242,28 +203,28 @@ public: // instance methods
 bool CWdgtTrcAdminObjEditFilterExpressions::hasErrors() const
 //------------------------------------------------------------------------------
 {
-    return m_pModel->hasErrors();
+    return m_pModelEditFilter->hasErrors();
 }
 
 //------------------------------------------------------------------------------
 bool CWdgtTrcAdminObjEditFilterExpressions::hasChanges() const
 //------------------------------------------------------------------------------
 {
-    return m_pModel->hasChanges();
+    return m_pModelEditFilter->hasChanges();
 }
 
 //------------------------------------------------------------------------------
 void CWdgtTrcAdminObjEditFilterExpressions::acceptChanges()
 //------------------------------------------------------------------------------
 {
-    m_pModel->acceptChanges();
+    m_pModelEditFilter->acceptChanges();
 }
 
 //------------------------------------------------------------------------------
 void CWdgtTrcAdminObjEditFilterExpressions::rejectChanges()
 //------------------------------------------------------------------------------
 {
-    m_pModel->rejectChanges();
+    m_pModelEditFilter->rejectChanges();
 }
 
 /*==============================================================================
@@ -282,14 +243,14 @@ void CWdgtTrcAdminObjEditFilterExpressions::onBtnResizeRowsAndColumnsToContentsC
 void CWdgtTrcAdminObjEditFilterExpressions::onBtnAddFilterExpressionClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
-    m_pModel->addFilterExpression();
+    m_pModelEditFilter->addFilterExpression();
 }
 
 //------------------------------------------------------------------------------
 void CWdgtTrcAdminObjEditFilterExpressions::onBtnRemoveFilterExpressionClicked(bool /*i_bChecked*/)
 //------------------------------------------------------------------------------
 {
-    m_pModel->removeSelectedRows();
+    m_pModelEditFilter->removeSelectedRows();
 }
 
 /*==============================================================================
@@ -300,7 +261,7 @@ protected slots:
 void CWdgtTrcAdminObjEditFilterExpressions::onModelEditFilterExpressionsContentChanged()
 //------------------------------------------------------------------------------
 {
-    if (m_pModel->selectedRows().size() > 0) {
+    if (m_pModelEditFilter->selectedRows().size() > 0) {
         m_pBtnRemoveLabels->setEnabled(true);
     }
     else {
@@ -317,7 +278,7 @@ protected slots:
 void CWdgtTrcAdminObjEditFilterExpressions::setHeadlineText()
 //------------------------------------------------------------------------------
 {
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+    CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
     if (pTreeEntry == nullptr) {
         m_pLblTrcAdminObjPath->setText("Entry Path");
     }

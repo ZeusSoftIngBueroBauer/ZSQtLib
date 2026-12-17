@@ -37,18 +37,10 @@ may result in using the software modules.
 
 #include <QtCore/qsettings.h>
 #include <QtCore/qtimer.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qsplitter.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -68,31 +60,19 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtGraphObjs::CWdgtGraphObjs(
-    CDrawingView* i_pDrawingView,
-    QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    CDrawingView* i_pDrawingView, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
-    m_pDrawingView(i_pDrawingView),
-    m_pLytMain(nullptr),
-    m_pSplitter(nullptr),
-    m_pWdgtTreeView(nullptr),
-    m_modelIdxPrev(),
-    m_pWdgtStackGraphObjsProperties(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_pDrawingView(i_pDrawingView)
 {
     setObjectName(i_pDrawingView->objectName());
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(
         NameSpace() + "::Widgets::TreeView", ClassName(), objectName());
-
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs =  QString(i_pDrawingView->objectName());
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -132,37 +112,23 @@ CWdgtGraphObjs::CWdgtGraphObjs(
 
     CWdgtGraphObjsTree::EViewMode viewMode = m_pWdgtTreeView->viewMode();
 
-    if( viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelOnly ) {
+    if (viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelOnly) {
         m_pWdgtStackGraphObjsProperties->hide();
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtGraphObjs::~CWdgtGraphObjs()
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
     mthTracer.onAdminObjAboutToBeReleased();
-
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
-
-    m_pDrawingView = nullptr;
-    m_pLytMain = nullptr;
-    m_pSplitter = nullptr;
-    m_pWdgtTreeView = nullptr;
-    //m_modelIdxPrev;
-    m_pWdgtStackGraphObjsProperties = nullptr;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -172,14 +138,13 @@ public: // instance methods
 void CWdgtGraphObjs::saveState(QSettings& i_settings) const
 //------------------------------------------------------------------------------
 {
-    if( m_pSplitter != nullptr ) {
+    if (m_pSplitter != nullptr) {
         QList<int> listSizes = m_pSplitter->sizes();
-        for( int idx = 0; idx < listSizes.count(); idx++ ) {
+        for (int idx = 0; idx < listSizes.count(); idx++) {
             i_settings.setValue(
                 ClassName() + "/" + objectName() + "/SplitterHeight" + QString::number(idx), listSizes[idx]);
         }
     }
-
     m_pWdgtTreeView->saveState(i_settings);
 }
 
@@ -188,10 +153,9 @@ void CWdgtGraphObjs::restoreState(const QSettings& i_settings)
 //------------------------------------------------------------------------------
 {
     m_pWdgtTreeView->restoreState(i_settings);
-
-    if( m_pSplitter != nullptr ) {
+    if (m_pSplitter != nullptr) {
         QList<int> listSizes = m_pSplitter->sizes();
-        for( int idx = 0; idx < listSizes.count(); idx++ ) {
+        for (int idx = 0; idx < listSizes.count(); idx++) {
             listSizes[idx] = i_settings.value(
                 ClassName() + "/" + objectName() + "/SplitterHeight" + QString::number(idx), 50).toInt();
         }
@@ -208,12 +172,9 @@ void CWdgtGraphObjs::onWdgtTreeViewModeChanged( const QString& i_strViewMode )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_strViewMode;
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -222,8 +183,7 @@ void CWdgtGraphObjs::onWdgtTreeViewModeChanged( const QString& i_strViewMode )
 
     CWdgtGraphObjsTree::EViewMode viewMode =
         CWdgtGraphObjsTree::str2ViewMode(i_strViewMode);
-
-    if( viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelAndNodeContent ) {
+    if (viewMode == CWdgtGraphObjsTree::EViewMode::NavPanelAndNodeContent) {
         m_pWdgtTreeView->setMinimumWidth(180);
         m_pWdgtStackGraphObjsProperties->show();
     }
@@ -235,14 +195,13 @@ void CWdgtGraphObjs::onWdgtTreeViewModeChanged( const QString& i_strViewMode )
 
 //------------------------------------------------------------------------------
 void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
-    const QModelIndex& i_modelIdxCurr,
-    const QModelIndex& i_modelIdxPrev )
+    const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Curr {" + CModelIdxTreeGraphObjs::modelIdx2Str(i_modelIdxCurr) + "}" +
-                       ", Prev {" + CModelIdxTreeGraphObjs::modelIdx2Str(i_modelIdxPrev) + "}";
+            ", Prev {" + CModelIdxTreeGraphObjs::modelIdx2Str(i_modelIdxPrev) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -250,13 +209,12 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
         /* strMethod    */ "onWdgtTreeViewCurrentRowChanged",
         /* strMthInArgs */ strMthInArgs );
 
-    if( i_modelIdxCurr.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntryCurr = static_cast<CModelIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
-        CModelIdxTreeEntry* pModelTreeEntryPrev = static_cast<CModelIdxTreeEntry*>(i_modelIdxPrev.internalPointer());
+    if (i_modelIdxCurr.isValid()) {
+        CIdxTreeEntry* pTreeEntryCurr = static_cast<CIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
+        CIdxTreeEntry* pTreeEntryPrev = static_cast<CIdxTreeEntry*>(i_modelIdxPrev.internalPointer());
         bool bObjectChanged = false;
-        if( pModelTreeEntryCurr != nullptr ) {
-            bObjectChanged = m_pWdgtStackGraphObjsProperties->setKeyInTree(pModelTreeEntryCurr->keyInTree());
+        if( pTreeEntryCurr != nullptr ) {
+            bObjectChanged = m_pWdgtStackGraphObjsProperties->setKeyInTree(pTreeEntryCurr->keyInTree());
         }
         else {
             bObjectChanged = m_pWdgtStackGraphObjsProperties->setKeyInTree("");
@@ -281,8 +239,8 @@ void CWdgtGraphObjs::selectModelIdxPrev()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "selectModelIdxPrev",
         /* strMthInArgs */ "" );
-    if (m_modelIdxPrev.isValid())
-    {
+
+    if (m_modelIdxPrev.isValid()) {
         m_pWdgtTreeView->treeView()->setCurrentIndex(m_modelIdxPrev);
     }
     m_modelIdxPrev = QModelIndex();

@@ -67,16 +67,13 @@ CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
 //------------------------------------------------------------------------------
     QObject(),
     CIdxTreeEntry(i_entryType, i_strName),
-    m_pTest(i_pTest),
-    m_enabled(EEnabled::Yes),
-    m_strToolTip(),
-    m_testResult(ETestResult::Undefined)
+    m_pTest(i_pTest)
 {
-    m_pTree = i_pTest->getTestStepIdxTree();
+    m_pIdxTree = i_pTest->getTestStepIdxTree();
 
     // The root entry will neither be added to the list nor to the map of tree entries.
     if (m_entryType != CIdxTreeEntry::EEntryType::Root) {
-        m_pTree->add(this, i_pTSGrpParent);
+        m_pIdxTree->add(this, i_pTSGrpParent);
     }
 }
 
@@ -86,7 +83,7 @@ CAbstractTestStepIdxTreeEntry::~CAbstractTestStepIdxTreeEntry()
 {
     // The root entry will neither be added to the list nor to the map of tree entries.
     if (m_entryType != CIdxTreeEntry::EEntryType::Root) {
-        m_pTree->remove(this);
+        m_pIdxTree->remove(this);
     }
 }
 
@@ -238,7 +235,7 @@ void CAbstractTestStepIdxTreeEntry::emit_changed()
 //------------------------------------------------------------------------------
 {
     emit changed(this);
-    if (m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 }

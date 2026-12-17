@@ -32,16 +32,9 @@ may result in using the software modules.
 
 #include <QtCore/qglobal.h>
 #include <QtGui/qevent.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qactiongroup.h>
-#include <QtGui/qheaderview.h>
-#include <QtGui/qmenu.h>
-#else
 #include <QtWidgets/qactiongroup.h>
 #include <QtWidgets/qheaderview.h>
 #include <QtWidgets/qmenu.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -62,8 +55,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
-    CModeldxTreeTestSteps* i_pModel,
-    QWidget*               i_pWdgtParent ) :
+    CModeldxTreeTestSteps* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent),
     m_pDelegate(nullptr),
@@ -73,6 +65,8 @@ CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
     m_pActionDisableTestGroups(nullptr),
     m_pTreeEntryGroupContextAction(nullptr)
 {
+    setObjectName("TestSteps");
+
     setModel(i_pModel);
 
     m_pDelegate = new CDelegateIdxTreeTestSteps(this);
@@ -121,13 +115,11 @@ CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
     QHeaderView* pHdrView = header();
 
     #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    if( !pHdrView->isClickable() )
-    {
+    if (!pHdrView->isClickable()) {
         pHdrView->setClickable(true);
     }
     #else
-    if( !pHdrView->sectionsClickable() )
-    {
+    if (!pHdrView->sectionsClickable()) {
         pHdrView->setSectionsClickable(true);
     }
     #endif
@@ -135,38 +127,27 @@ CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
     pHdrView->setContextMenuPolicy(Qt::CustomContextMenu);
 
     #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    if( pHdrView->isClickable() )
+    if (pHdrView->isClickable())
     #else
-    if( pHdrView->sectionsClickable() )
+    if (pHdrView->sectionsClickable())
     #endif
     {
         QObject::connect(
             header(), &QHeaderView::customContextMenuRequested,
             this, &CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested);
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeTestSteps::~CTreeViewIdxTreeTestSteps()
 //------------------------------------------------------------------------------
 {
-    try
-    {
+    try {
         delete m_pDelegate;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    m_pDelegate = nullptr;
-    m_pMenuGroupContext = nullptr;
-    m_pActionTitle = nullptr;
-    m_pActionEnableTestGroups = nullptr;
-    m_pActionDisableTestGroups = nullptr;
-    m_pTreeEntryGroupContextAction = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected: // overridables of base class QTreeView
@@ -178,69 +159,40 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
 {
     bool bEventHandled = false;
 
-    if( i_pEv->key() == Qt::Key_F5 )
-    {
+    if (i_pEv->key() == Qt::Key_F5) {
         QAbstractItemModel* pModelAbstract = const_cast<QAbstractItemModel*>(model());
-
-        if( pModelAbstract != nullptr )
-        {
+        if (pModelAbstract != nullptr) {
             CModeldxTreeTestSteps* pModel = dynamic_cast<CModeldxTreeTestSteps*>(pModelAbstract);
-
-            if( pModel != nullptr )
-            {
+            if (pModel != nullptr) {
                 //pModel->reset();
             }
         }
     }
-    else if( i_pEv->key() == Qt::Key_Return || i_pEv->key() == Qt::Key_Enter || i_pEv->key() == Qt::Key_Space )
-    {
+    else if (i_pEv->key() == Qt::Key_Return || i_pEv->key() == Qt::Key_Enter || i_pEv->key() == Qt::Key_Space) {
         QModelIndex modelIdxSelected = selectionModel()->currentIndex();
-
-        CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-        if( modelIdxSelected.isValid() )
-        {
-            pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
+        CIdxTreeEntry* pTreeEntry = nullptr;
+        if (modelIdxSelected.isValid()) {
+            pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdxSelected.internalPointer());
         }
-
-        CIdxTreeEntry* pIdxTreeEntry = nullptr;
-
-        if( pModelTreeEntry != nullptr )
-        {
-            pIdxTreeEntry = dynamic_cast<CIdxTreeEntry*>(pModelTreeEntry->getIdxTreeEntry());
-        }
-
-        if( pIdxTreeEntry != nullptr )
-        {
+        if (pTreeEntry != nullptr) {
             CAbstractTestStepIdxTreeEntry* pTestStepEntry = nullptr;
-            CTestStep*                     pTestStep = nullptr;
-
-            if( !pIdxTreeEntry->isRoot() )
-            {
-                pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
-
-                if( pTestStepEntry->isLeave() )
-                {
+            CTestStep* pTestStep = nullptr;
+            if (!pTreeEntry->isRoot()) {
+                pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+                if (pTestStepEntry->isLeave()) {
                     pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
                 }
             }
-
-            switch( modelIdxSelected.column() )
-            {
-                case CModeldxTreeTestSteps::EColumnName:
-                {
+            switch (modelIdxSelected.column()) {
+                case CModeldxTreeTestSteps::EColumnName: {
                     break;
                 }
-                case CModeldxTreeTestSteps::EColumnBreakpoint:
-                {
-                    if( pTestStep != nullptr )
-                    {
-                        if( pTestStep->isBreakpointSet() )
-                        {
+                case CModeldxTreeTestSteps::EColumnBreakpoint: {
+                    if (pTestStep != nullptr) {
+                        if (pTestStep->isBreakpointSet()) {
                             pTestStep->removeBreakpoint();
                         }
-                        else
-                        {
+                        else {
                             pTestStep->setBreakpoint();
                         }
                         //pTestStep->update();
@@ -250,12 +202,10 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
                 }
                 case CModeldxTreeTestSteps::EColumnEnabled:
                 {
-                    if( pTestStepEntry->getEnabled() == EEnabled::Yes )
-                    {
+                    if (pTestStepEntry->getEnabled() == EEnabled::Yes) {
                         pTestStepEntry->setEnabled(EEnabled::No);
                     }
-                    else
-                    {
+                    else {
                         pTestStepEntry->setEnabled(EEnabled::Yes);
                     }
                     //pTestStepIdxTreeEntry->update();
@@ -268,68 +218,41 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
                 case CModeldxTreeTestSteps::EColumnDescription:
                 case CModeldxTreeTestSteps::EColumnExpectedValues:
                 case CModeldxTreeTestSteps::EColumnResultValues:
-                default:
-                {
+                default: {
                     break;
                 }
-            } // switch( modelIdxSelected.column() )
-        } // if( pIdxTreeEntry != nullptr )
-    } // if( i_pEv->key() == Qt::Key_Return || i_pEv->key() == Qt::Key_Enter || i_pEv->key() == Qt::Key_Space )
-
-    if( !bEventHandled )
-    {
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::keyPressEvent(i_pEv);
     }
-
-} // keyPressEvent
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTreeTestSteps::mousePressEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
-    if( i_pEv->buttons() & Qt::RightButton )
-    {
+    if (i_pEv->buttons() & Qt::RightButton) {
         QModelIndex modelIdxSelected = indexAt(i_pEv->pos());
-
-        CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-        if( modelIdxSelected.isValid() )
-        {
-            pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
+        CIdxTreeEntry* pTreeEntry = nullptr;
+        if (modelIdxSelected.isValid()) {
+            pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdxSelected.internalPointer());
         }
-
-        CIdxTreeEntry* pIdxTreeEntry = nullptr;
-
-        if( pModelTreeEntry != nullptr )
-        {
-            pIdxTreeEntry = dynamic_cast<CIdxTreeEntry*>(pModelTreeEntry->getIdxTreeEntry());
-        }
-
-        if( pIdxTreeEntry != nullptr )
-        {
+        if (pTreeEntry != nullptr) {
             CAbstractTestStepIdxTreeEntry* pTestStepEntry = nullptr;
-            CTestStepGroup*                pTestStepGroup = nullptr;
-
-            if( !pIdxTreeEntry->isRoot() )
-            {
-                pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
-
-                if( pTestStepEntry->isGroup() )
-                {
+            CTestStepGroup* pTestStepGroup = nullptr;
+            if (!pTreeEntry->isRoot()) {
+                pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+                if (pTestStepEntry->isGroup()) {
                     pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTestStepEntry);
                 }
             }
-
-            if( pTestStepGroup != nullptr )
-            {
-                switch( modelIdxSelected.column() )
-                {
-                    case CModeldxTreeTestSteps::EColumnName:
-                    {
-                        if( m_pMenuGroupContext != nullptr )
-                        {
+            if (pTestStepGroup != nullptr) {
+                switch (modelIdxSelected.column()) {
+                    case CModeldxTreeTestSteps::EColumnName: {
+                        if (m_pMenuGroupContext != nullptr) {
                             m_pActionTitle->setText( "Name Space: " + pTestStepGroup->name() );
                             m_pTreeEntryGroupContextAction = pTestStepGroup;
                             m_pMenuGroupContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
@@ -345,88 +268,56 @@ void CTreeViewIdxTreeTestSteps::mousePressEvent( QMouseEvent* i_pEv )
                     case CModeldxTreeTestSteps::EColumnDescription:
                     case CModeldxTreeTestSteps::EColumnExpectedValues:
                     case CModeldxTreeTestSteps::EColumnResultValues:
-                    default:
-                    {
+                    default: {
                         break;
                     }
-                } // switch( modelIdxSelected.column() )
-            } // if( pTestStepGroup != nullptr )
-        } // if( pIdxTreeEntry != nullptr )
-    } // if( i_pEv->buttons() & Qt::RightButton )
-
-    if( !bEventHandled )
-    {
+                }
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::mousePressEvent(i_pEv);
     }
-
-} // mousePressEvent
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTreeTestSteps::mouseReleaseEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
     QModelIndex modelIdxSelected = indexAt(i_pEv->pos());
-
     CDelegateIdxTreeTestSteps* pDelegate = dynamic_cast<CDelegateIdxTreeTestSteps*>(itemDelegate());
-
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-    if( modelIdxSelected.isValid() )
-    {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (modelIdxSelected.isValid()) {
+        pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdxSelected.internalPointer());
     }
-
-    CIdxTreeEntry* pIdxTreeEntry = nullptr;
-
-    if( pModelTreeEntry != nullptr )
-    {
-        pIdxTreeEntry = dynamic_cast<CIdxTreeEntry*>(pModelTreeEntry->getIdxTreeEntry());
-    }
-
-    if( pIdxTreeEntry != nullptr )
-    {
+    if (pTreeEntry != nullptr) {
         CAbstractTestStepIdxTreeEntry* pTestStepEntry = nullptr;
-        CTestStep*                     pTestStep = nullptr;
-
-        if( !pIdxTreeEntry->isRoot() )
-        {
-            pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
-
-            if( pTestStepEntry->isLeave() )
-            {
+        CTestStep* pTestStep = nullptr;
+        if (!pTreeEntry->isRoot()) {
+            pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+            if (pTestStepEntry->isLeave()) {
                 pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
             }
         }
-
-        switch( modelIdxSelected.column() )
-        {
-            case CModeldxTreeTestSteps::EColumnName:
-            {
+        switch (modelIdxSelected.column()) {
+            case CModeldxTreeTestSteps::EColumnName: {
                 //if( pTestStepIdxTreeEntry->isSelected() )
                 //{
                 //    pTestStepIdxTreeEntry->resetStyleStateFlag(QStyle::State_Selected);
                 //}
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnBreakpoint:
-            {
+            case CModeldxTreeTestSteps::EColumnBreakpoint: {
                 QRect rectVisual = visualRect(modelIdxSelected);
-
-                if( pDelegate != nullptr && pDelegate->isCheckBoxBreakpointHit(rectVisual,i_pEv->pos(),modelIdxSelected) )
-                {
-                    if( pTestStep != nullptr )
-                    {
-                        if( pTestStep->isBreakpointSet() )
-                        {
+                if (pDelegate != nullptr && pDelegate->isCheckBoxBreakpointHit(rectVisual,i_pEv->pos(),modelIdxSelected)) {
+                    if (pTestStep != nullptr) {
+                        if (pTestStep->isBreakpointSet()) {
                             pTestStep->removeBreakpoint();
                         }
-                        else
-                        {
+                        else {
                             pTestStep->setBreakpoint();
                         }
-                        //pTestStepIdxTreeEntry->update();
                     }
                     bEventHandled = true;
                 }
@@ -435,15 +326,11 @@ void CTreeViewIdxTreeTestSteps::mouseReleaseEvent( QMouseEvent* i_pEv )
             case CModeldxTreeTestSteps::EColumnEnabled:
             {
                 QRect rectVisual = visualRect(modelIdxSelected);
-
-                if( pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),modelIdxSelected) )
-                {
-                    if( pTestStepEntry->getEnabled() == EEnabled::Yes )
-                    {
+                if (pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),modelIdxSelected)) {
+                    if (pTestStepEntry->getEnabled() == EEnabled::Yes) {
                         pTestStepEntry->setEnabled(EEnabled::No);
                     }
-                    else
-                    {
+                    else {
                         pTestStepEntry->setEnabled(EEnabled::Yes);
                     }
                     //pTestStepIdxTreeEntry->update();
@@ -457,19 +344,15 @@ void CTreeViewIdxTreeTestSteps::mouseReleaseEvent( QMouseEvent* i_pEv )
             case CModeldxTreeTestSteps::EColumnResultValues:
             case CModeldxTreeTestSteps::EColumnDuration:
             case CModeldxTreeTestSteps::EColumnResult:
-            default:
-            {
+            default: {
                 break;
             }
-        } // switch( modelIdxSelected.column() )
-    } // if( pIdxTreeEntry != nullptr )
-
-    if( !bEventHandled )
-    {
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::mouseReleaseEvent(i_pEv);
     }
-
-} // mouseReleaseEvent
+}
 
 /*==============================================================================
 protected slots:
@@ -483,17 +366,13 @@ void CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested( const QPoint
 
     CModeldxTreeTestSteps* pModelIdxTree = dynamic_cast<CModeldxTreeTestSteps*>(model());
 
-    QMenu*   pMenuHeaderView = new QMenu("", this);
+    QMenu* pMenuHeaderView = new QMenu("", this);
     QAction* pAction;
-    QString  strClmName;
-    bool     bClmVisible;
-    int      idxClm;
+    QString strClmName;
 
-    for( idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++ )
-    {
-        bClmVisible = !isColumnHidden(idxClm);
-
-        if( idxClm != CModeldxTreeTestSteps::EColumnName )
+    for (int idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++) {
+        bool bClmVisible = !isColumnHidden(idxClm);
+        if (idxClm != CModeldxTreeTestSteps::EColumnName)
         {
             strClmName = CModeldxTreeTestSteps::column2Str(idxClm);
             pAction = new QAction(strClmName, this);
@@ -502,8 +381,7 @@ void CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested( const QPoint
             pAction->setData(idxClm);
             pMenuHeaderView->addAction(pAction);
         }
-    } // for( idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++ )
-
+    }
     if( !isColumnHidden(CModeldxTreeTestSteps::EColumnExpectedValues)
      || !isColumnHidden(CModeldxTreeTestSteps::EColumnResultValues) )
     {
@@ -523,37 +401,29 @@ void CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested( const QPoint
         pMenuHeaderView->addAction(pActionOnlyErrors);
         pActGrpShowValueClms->addAction(pActionOnlyErrors);
 
-        if( pModelIdxTree->isSetShowExpectedAndResultValuesOnlyIfTestStepFailed() )
-        {
+        if (pModelIdxTree->isSetShowExpectedAndResultValuesOnlyIfTestStepFailed()) {
             pActionOnlyErrors->setChecked(true);
         }
-        else
-        {
+        else {
             pActionShowAlways->setChecked(true);
         }
     }
 
     QAction* pActSelected = pMenuHeaderView->exec(ptGlobal);
-
-    if( pActSelected != nullptr )
+    if (pActSelected != nullptr)
     {
-        idxClm = pActSelected->data().toInt();
-
-        if( idxClm >= 0 && idxClm < CModeldxTreeTestSteps::EColumnCount )
-        {
+        int idxClm = pActSelected->data().toInt();
+        if (idxClm >= 0 && idxClm < CModeldxTreeTestSteps::EColumnCount) {
             setColumnHidden(idxClm, !pActSelected->isChecked());
         }
-        else if( idxClm == -1 )
-        {
+        else if (idxClm == -1) {
             pModelIdxTree->setShowExpectedAndResultValuesOnlyIfTestStepFailed(false);
         }
-        else if( idxClm == -2 )
-        {
+        else if (idxClm == -2) {
             pModelIdxTree->setShowExpectedAndResultValuesOnlyIfTestStepFailed(true);
         }
     }
-
-} // onHeaderCustomContextMenuRequested
+}
 
 /*==============================================================================
 protected slots:
@@ -564,27 +434,21 @@ void CTreeViewIdxTreeTestSteps::onActionEnableTestGroupsTriggered( bool /*i_bChe
 //------------------------------------------------------------------------------
 {
     CModeldxTreeTestSteps* pModelIdxTree = dynamic_cast<CModeldxTreeTestSteps*>(model());
-
-    if( m_pTreeEntryGroupContextAction != nullptr && pModelIdxTree != nullptr )
-    {
+    if (m_pTreeEntryGroupContextAction != nullptr && pModelIdxTree != nullptr) {
         //m_pTestStepsModel->updateGroup(
         //    /* pTreeEntry */ m_pTreeEntryGroupContextAction,
         //    /* enabled    */ EEnabled::Yes );
     }
-
-} // onActionEnableTestGroupsTriggered
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTreeTestSteps::onActionDisableTestGroupsTriggered( bool /*i_bChecked*/ )
 //------------------------------------------------------------------------------
 {
     CModeldxTreeTestSteps* pModelIdxTree = dynamic_cast<CModeldxTreeTestSteps*>(model());
-
-    if( m_pTreeEntryGroupContextAction != nullptr && pModelIdxTree != nullptr )
-    {
+    if (m_pTreeEntryGroupContextAction != nullptr && pModelIdxTree != nullptr) {
         //m_pTestStepsModel->updateGroup(
         //    /* pTreeEntry */ m_pTreeEntryGroupContextAction,
         //    /* enabled    */ EEnabled::No );
     }
-
-} // onActionDisableTestGroupsTriggered
+}

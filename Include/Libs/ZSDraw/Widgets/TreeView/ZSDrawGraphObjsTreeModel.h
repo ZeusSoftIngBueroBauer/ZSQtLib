@@ -30,14 +30,12 @@ may result in using the software modules.
 #include "ZSDraw/Common/ZSDrawDllMain.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 
@@ -59,7 +57,7 @@ public:
 public: // overridables of base class QAbstractItemModel
     virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const;
 protected: // instance members
-    CDrawingScene* m_pDrawingScene;
+    CDrawingScene* m_pDrawingScene = nullptr;
     QIcon m_iconRootEntry;
     QIcon m_iconSelectionPointEntry;
     QIcon m_iconLabelEntry;
@@ -68,8 +66,6 @@ protected: // instance members
 
 }; // class CModelIdxTreeGraphObjs
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjsTreeModel_h

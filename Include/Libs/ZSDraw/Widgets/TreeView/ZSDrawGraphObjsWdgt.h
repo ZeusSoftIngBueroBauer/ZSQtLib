@@ -27,16 +27,10 @@ may result in using the software modules.
 #ifndef ZDraw_GraphObjsWdgt_h
 #define ZDraw_GraphObjsWdgt_h
 
-#include <QtCore/qabstractitemmodel.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSDraw/Common/ZSDrawDllMain.h"
 #include "ZSSys/ZSSysEnumEntry.h"
+#include <QtCore/qabstractitemmodel.h>
+#include <QtWidgets/qwidget.h>
 
 class QPushButton;
 class QSettings;
@@ -44,13 +38,12 @@ class QSplitter;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
-namespace Draw
+
+namespace ZS::Draw
 {
 class CDrawingView;
 class CWdgtGraphObjsTree;
@@ -78,19 +71,17 @@ protected slots:
     void onWdgtTreeViewCurrentRowChanged(const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev);
     void selectModelIdxPrev();
 protected: // instance members
-    CDrawingView* m_pDrawingView;
-    QVBoxLayout* m_pLytMain;
-    QSplitter* m_pSplitter;
-    CWdgtGraphObjsTree* m_pWdgtTreeView;
+    CDrawingView* m_pDrawingView = nullptr;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QSplitter* m_pSplitter = nullptr;
+    CWdgtGraphObjsTree* m_pWdgtTreeView = nullptr;
     QModelIndex m_modelIdxPrev;
-    CWdgtStackGraphObjsProperties* m_pWdgtStackGraphObjsProperties;
+    CWdgtStackGraphObjsProperties* m_pWdgtStackGraphObjsProperties = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtGraphObjs
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZDraw_GraphObjsWdgt_h

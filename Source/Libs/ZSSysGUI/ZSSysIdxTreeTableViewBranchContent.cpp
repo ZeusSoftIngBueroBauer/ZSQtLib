@@ -52,16 +52,16 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
-    CIdxTree* i_pIdxTree, QWidget* i_pWdgtParent ) :
+    const QString& i_strName, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTableView(i_pWdgtParent)
 {
-    setObjectName( QString(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName()) );
+    setObjectName(i_strName);
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        strMthInArgs = "Name: " + i_strName;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -179,12 +179,7 @@ CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
     QObject::connect(
         m_pActionLeavePaste, &QAction::triggered,
         this, &CTableViewIdxTreeBranchContent::onActionLeavePasteTriggered );
-
-    if( i_pIdxTree != nullptr )
-    {
-        setIdxTree(i_pIdxTree);
-    }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CTableViewIdxTreeBranchContent::~CTableViewIdxTreeBranchContent()
@@ -362,28 +357,28 @@ void CTableViewIdxTreeBranchContent::mousePressEvent( QMouseEvent* i_pEv )
     m_modelIdxSelectedOnMousePressEvent = indexAt(i_pEv->pos());
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-        if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            strMthInArgs = "ModelIdxPressed {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
-            mthTracer.trace(strMthInArgs, ELogDetailLevel::Debug);
-        }
-        if (pTreeEntry != nullptr) {
-            if (i_pEv->buttons() & Qt::RightButton) {
-                if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
-                    if (m_pMenuBranchContext != nullptr) {
-                        m_pActionBranchTitle->setText( "Branch: " + pTreeEntry->name() );
-                        m_pMenuBranchContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
-                    }
-                    bEventHandled = true;
-                }
-                else if (pTreeEntry->isLeave()) {
-                    if (m_pMenuLeaveContext != nullptr) {
-                        m_pActionLeaveTitle->setText( "Leave: " + pTreeEntry->name() );
-                        m_pMenuLeaveContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
-                    }
-                    bEventHandled = true;
-                }
-            }
-        }
+        //if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        //    strMthInArgs = "ModelIdxPressed {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
+        //    mthTracer.trace(strMthInArgs, ELogDetailLevel::Debug);
+        //}
+        //if (pTreeEntry != nullptr) {
+        //    if (i_pEv->buttons() & Qt::RightButton) {
+        //        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+        //            if (m_pMenuBranchContext != nullptr) {
+        //                m_pActionBranchTitle->setText( "Branch: " + pTreeEntry->name() );
+        //                m_pMenuBranchContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
+        //            }
+        //            bEventHandled = true;
+        //        }
+        //        else if (pTreeEntry->isLeave()) {
+        //            if (m_pMenuLeaveContext != nullptr) {
+        //                m_pActionLeaveTitle->setText( "Leave: " + pTreeEntry->name() );
+        //                m_pMenuLeaveContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
+        //            }
+        //            bEventHandled = true;
+        //        }
+        //    }
+        //}
     }
     if (!bEventHandled) {
         QTableView::mousePressEvent(i_pEv);
@@ -407,15 +402,15 @@ void CTableViewIdxTreeBranchContent::mouseReleaseEvent( QMouseEvent* i_pEv )
     bool bEventHandled = false;
     m_modelIdxSelectedOnMouseReleaseEvent = indexAt(i_pEv->pos());
     if (m_modelIdxSelectedOnMouseReleaseEvent.isValid()) {
-        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-        if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
-            strMthInArgs = "ModelIdxReleased {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
-            mthTracer.trace(strMthInArgs);
-        }
-        if (pTreeEntry != nullptr) {
-            if (i_pEv->buttons() & Qt::LeftButton) {
-            }
-        }
+        //CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        //if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
+        //    strMthInArgs = "ModelIdxReleased {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMouseReleaseEvent) + "}";
+        //    mthTracer.trace(strMthInArgs);
+        //}
+        //if (pTreeEntry != nullptr) {
+        //    if (i_pEv->buttons() & Qt::LeftButton) {
+        //    }
+        //}
     }
     if (!bEventHandled) {
         QTableView::mouseReleaseEvent(i_pEv);

@@ -65,15 +65,14 @@ CPhysSizeGraphDevice::CPhysSizeGraphDevice( CUnitsTreeEntryGrpScienceField* i_pP
     // Just one unit and therefore nothing to chain.
 
     // To allow "short" unit strings like "GraphDevice.px" we add a shortcut to this physical size.
-    m_pTree->addShortcut(this, "GraphDevice");
+    m_pIdxTree->addShortcut(this, "GraphDevice");
 
     // To allow "short" unit strings like "px" we add shortcuts to each unit.
-    m_pTree->addShortcut(&m_treeEntryPixel, "px");
-
-} // ctor
+    m_pIdxTree->addShortcut(&m_treeEntryPixel, "px");
+}
 
 //------------------------------------------------------------------------------
 CPhysSizeGraphDevice::~CPhysSizeGraphDevice()
 //------------------------------------------------------------------------------
 {
-} // dtor
+}

@@ -902,8 +902,8 @@ QVariant CGraphObjSelectionPoint::itemChange( GraphicsItemChange i_change, const
         emit_geometryOnSceneChanged();
     }
     if (bTreeEntryChanged) {
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 

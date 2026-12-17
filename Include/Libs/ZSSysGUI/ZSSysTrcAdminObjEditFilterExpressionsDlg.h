@@ -30,23 +30,13 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysDialog.h"
 #include "ZSSys/ZSSysCommon.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#else
-#endif
-
 class QHBoxLayout;
 class QVBoxLayout;
 class QPushButton;
 
-namespace ZS
+namespace ZS::System::GUI
 {
-namespace System
-{
-class CIdxTreeTrcAdminObjs;
-class CTrcAdminObj;
-
-namespace GUI
-{
+class CModelIdxTreeTrcAdminObjs;
 class CWdgtTrcAdminObjEditFilterExpressions;
 
 //******************************************************************************
@@ -61,7 +51,7 @@ public: // class methods
     static CDlgTrcAdminObjEditFilterExpressions* CreateInstance(
         const QString& i_strDlgTitle,
         const QString& i_strObjName,
-        CIdxTreeTrcAdminObjs* i_pIdxTree,
+        CModelIdxTreeTrcAdminObjs* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags() );
     static CDlgTrcAdminObjEditFilterExpressions* GetInstance( const QString& i_strObjName );
@@ -69,13 +59,9 @@ protected: // ctor
     CDlgTrcAdminObjEditFilterExpressions(
         const QString& i_strDlgTitle,
         const QString& i_strObjName,
-        CIdxTreeTrcAdminObjs* i_pIdxTree,
+        CModelIdxTreeTrcAdminObjs* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags());
-signals:
-    //void applied();
-    //void accepted(); inherited from QDialog
-    //void rejected(); inherited from QDialog
 public: // dtor
     virtual ~CDlgTrcAdminObjEditFilterExpressions();
 public: // instance methods
@@ -88,23 +74,19 @@ protected slots:
 protected slots:
     void onWdgtEditFilterExpressionsContentChanged();
 protected: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree;
+    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
     QString m_strKeyInTree;
-    CEnumMethodTraceFilterProperty m_eFilter;
-    QVBoxLayout* m_pLyt;
-    CWdgtTrcAdminObjEditFilterExpressions* m_pWdgtEditFilterExpressions;
-    QHBoxLayout* m_pLytLineBtns;
-    QPushButton* m_pBtnOk;
-    QPushButton* m_pBtnApply;
-    QPushButton* m_pBtnReset;
-    QPushButton* m_pBtnCancel;
+    CEnumMethodTraceFilterProperty m_eFilter = EMethodTraceFilterProperty::Undefined;
+    QVBoxLayout* m_pLyt = nullptr;
+    CWdgtTrcAdminObjEditFilterExpressions* m_pWdgtEditFilterExpressions = nullptr;
+    QHBoxLayout* m_pLytLineBtns = nullptr;
+    QPushButton* m_pBtnOk = nullptr;
+    QPushButton* m_pBtnApply = nullptr;
+    QPushButton* m_pBtnReset = nullptr;
+    QPushButton* m_pBtnCancel = nullptr;
 
 }; // class CDlgTrcAdminObjEditFilterExpressions
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_TrcAdminObjEditFilterExpressionsDlg_h

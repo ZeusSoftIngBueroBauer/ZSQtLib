@@ -41,16 +41,16 @@ class QPushButton;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeTrcAdminObjs;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CModelTrcAdminObjEditFilterExpressions;
+class CModelIdxTreeTrcAdminObjs;
 class CSepLine;
 class CTableView;
 
@@ -65,7 +65,7 @@ public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CWdgtTrcAdminObjEditFilterExpressions"; }
 public: // ctors and dtor
-    CWdgtTrcAdminObjEditFilterExpressions(CIdxTreeTrcAdminObjs* i_pIdxTree, QWidget* i_pWdgtParent = nullptr);
+    CWdgtTrcAdminObjEditFilterExpressions(CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CWdgtTrcAdminObjEditFilterExpressions();
 signals:
     /*! This signal is emitted if the indicated content has been changed. */
@@ -86,30 +86,26 @@ protected slots:
 private: // auxiliary instance methods
     void setHeadlineText();
 private: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree;
+    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
     QString m_strKeyInTree;
-    CEnumMethodTraceFilterProperty m_eFilter;
-    QVBoxLayout* m_pLyt;
-    QHBoxLayout* m_pLytLineTrcAdminObjPath;
-    QLabel* m_pLblTrcAdminObjPath;
-    ZS::System::GUI::CSepLine* m_pSepLineTrcAdminObjPath;
-    QWidget* m_pWdgtFilterExpressions;
-    QVBoxLayout* m_pLytWdgtFilterExpressions;
-    QHBoxLayout* m_pLytLineEditButtons;
-    QPushButton* m_pBtnResizeRowsAndColumnsToContents;
-    QPushButton* m_pBtnAddLabel;
-    QPushButton* m_pBtnRemoveLabels;
-    QLabel* m_pLblFilterProperty;
-    QVBoxLayout* m_pLytTableView;
-    CTableView* m_pTableView;
-    CModelTrcAdminObjEditFilterExpressions* m_pModel;
+    CEnumMethodTraceFilterProperty m_eFilter = EMethodTraceFilterProperty::Undefined;
+    QVBoxLayout* m_pLyt = nullptr;
+    QHBoxLayout* m_pLytLineTrcAdminObjPath = nullptr;
+    QLabel* m_pLblTrcAdminObjPath = nullptr;
+    ZS::System::GUI::CSepLine* m_pSepLineTrcAdminObjPath = nullptr;
+    QWidget* m_pWdgtFilterExpressions = nullptr;
+    QVBoxLayout* m_pLytWdgtFilterExpressions = nullptr;
+    QHBoxLayout* m_pLytLineEditButtons = nullptr;
+    QPushButton* m_pBtnResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnAddLabel = nullptr;
+    QPushButton* m_pBtnRemoveLabels = nullptr;
+    QLabel* m_pLblFilterProperty = nullptr;
+    QVBoxLayout* m_pLytTableView = nullptr;
+    CTableView* m_pTableView = nullptr;
+    CModelTrcAdminObjEditFilterExpressions* m_pModelEditFilter = nullptr;
 
 }; // class CWdgtTrcAdminObjEditFilterExpressions
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_TrcAdminObjEditFilterExpressionsWdgt_h

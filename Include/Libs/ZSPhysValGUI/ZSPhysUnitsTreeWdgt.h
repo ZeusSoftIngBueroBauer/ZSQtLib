@@ -27,29 +27,21 @@ may result in using the software modules.
 #ifndef ZSPhysValGUI_PhysUnitsTreeWdgt_h
 #define ZSPhysValGUI_PhysUnitsTreeWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSPhysValGUI/ZSPhysValGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
+#include <QtWidgets/qwidget.h>
 
 class QModelIndex;
 class QPushButton;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace PhysVal
+namespace ZS::PhysVal
 {
 class CIdxTreeUnits;
+}
 
-namespace GUI
+namespace ZS::PhysVal::GUI
 {
 class CTreeViewUnits;
 
@@ -77,19 +69,15 @@ protected slots:
     void onBtnTreeViewCollapseAllClicked( bool i_bChecked );
 protected: // instance members
     QSize m_szBtns;
-    QVBoxLayout* m_pLytMain;
-    QHBoxLayout* m_pLytHeadLine;
-    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents;
-    QPushButton* m_pBtnTreeViewExpandAll;
-    QPushButton* m_pBtnTreeViewCollapseAll;
-    CTreeViewUnits* m_pTreeView;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnTreeViewExpandAll = nullptr;
+    QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
+    CTreeViewUnits* m_pTreeView = nullptr;
 
 }; // class CWdgtUnitsTree
 
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::PhysVal::GUI
 
 #endif // #ifndef ZSPhysValGUI_PhysUnitsTreeWdgt_h

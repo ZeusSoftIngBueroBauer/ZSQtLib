@@ -34,9 +34,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysIdxTreeEntry.h"
 #include "ZSTest/ZSTestDllMain.h"
 
-namespace ZS
-{
-namespace Test
+namespace ZS::Test
 {
 class CTest;
 class CTestStepGroup;
@@ -90,16 +88,14 @@ private: // default ctor not allowed
 private: // copy ctor not allowed
     CAbstractTestStepIdxTreeEntry( const CAbstractTestStepIdxTreeEntry& );
 protected: // instance members
-    CTest* m_pTest;
-    ZS::System::EEnabled m_enabled;
+    CTest* m_pTest = nullptr;
+    ZS::System::EEnabled m_enabled = ZS::System::EEnabled::Yes;
     QString m_strToolTip;
-    CEnumTestResult m_testResult;
+    CEnumTestResult m_testResult = ETestResult::Undefined;
     QList<QHash<QString, QVariant>> m_arDataRows;
 
 }; // class CAbstractTestStepIdxTreeEntry
 
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test
 
 #endif // #ifndef ZSTest_TestStepIdxTreeEntry_h

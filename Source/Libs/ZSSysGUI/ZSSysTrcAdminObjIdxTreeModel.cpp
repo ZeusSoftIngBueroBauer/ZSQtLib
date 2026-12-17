@@ -26,7 +26,6 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysComboBoxItemDelegate.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
@@ -71,11 +70,10 @@ public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QIcon CModelIdxTreeTrcAdminObjs::GetIcon( const QString& i_strEntryType )
+QIcon CModelIdxTreeTrcAdminObjs::GetIcon(const QString& i_strEntryType)
 //------------------------------------------------------------------------------
 {
     QIcon icon;
-
     if (!s_bIconsCreated) {
         #ifdef _WINDOWS
         #pragma push_macro("_ZSSYS_DBGNEW_CLIENT_BLOCK_SUBTYPE")
@@ -140,21 +138,16 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeTrcAdminObjs::CModelIdxTreeTrcAdminObjs(
-    CIdxTreeTrcAdminObjs* i_pTrcAdminObjIdxTree, QObject* i_pObjParent ) :
+CModelIdxTreeTrcAdminObjs::CModelIdxTreeTrcAdminObjs(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CThreadSafeIdxTreeModel(i_pTrcAdminObjIdxTree, i_pObjParent)
+    CIdxTreeModel("TrcAdminObjs", i_pObjParent)
 {
     #ifdef ZS_TRACE_GUI_MODELS
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IdxTree: " + QString(i_pTrcAdminObjIdxTree == nullptr ? "nullptr" : i_pTrcAdminObjIdxTree->objectName());
-    }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "ctor",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ "" );
     #endif
 }
 
@@ -195,11 +188,101 @@ CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
 public: // instance methods
 ==============================================================================*/
 
+////------------------------------------------------------------------------------
+//CIdxTreeTrcAdminObjs* CModelIdxTreeTrcAdminObjs::idxTree()
+////------------------------------------------------------------------------------
+//{
+//    return dynamic_cast<CIdxTreeTrcAdminObjs*>(m_pIdxTree);
+//}
+
 //------------------------------------------------------------------------------
-CIdxTreeTrcAdminObjs* CModelIdxTreeTrcAdminObjs::idxTree()
+void CModelIdxTreeTrcAdminObjs::setEnabled(
+    CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled)
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CIdxTreeTrcAdminObjs*>(m_pIdxTree);
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+        if (pTrcAdminObj != nullptr) {
+            pTrcAdminObj->setEnabled(i_enabled);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
+    CIdxTreeEntry* i_pTreeEntry, EMethodTraceDetailLevel i_detailLevel)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+        if (pTrcAdminObj != nullptr) {
+            pTrcAdminObj->setMethodCallsTraceDetailLevel(i_detailLevel);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
+    CIdxTreeEntry* i_pTreeEntry, ELogDetailLevel i_detailLevel)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+        if (pTrcAdminObj != nullptr) {
+            pTrcAdminObj->setRuntimeInfoTraceDetailLevel(i_detailLevel);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeTrcAdminObjs::setObjectNameFilter(
+    CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+        if (pTrcAdminObj != nullptr) {
+            pTrcAdminObj->setObjectNameFilter(i_strFilter);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeTrcAdminObjs::setMethodNameFilter(
+    CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+        if (pTrcAdminObj != nullptr) {
+            pTrcAdminObj->setMethodNameFilter(i_strFilter);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeTrcAdminObjs::setTraceDataFilter(
+    CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+        if (pTrcAdminObj != nullptr) {
+            pTrcAdminObj->setTraceDataFilter(i_strFilter);
+        }
+    }
 }
 
 /*==============================================================================
@@ -258,88 +341,87 @@ QVariant CModelIdxTreeTrcAdminObjs::headerData(
 
     if (i_orientation == Qt::Horizontal) {
         if (i_iSection >= 0 && i_iSection < CIdxTreeModel::EColumnCount) {
-            varData = CThreadSafeIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
+            varData = CIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
         }
         else if (i_iSection >= CIdxTreeModel::EColumnCount) {
             switch (i_iSection) {
                 case EColumnRefCount: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "RefCount";
                     }
                     break;
                 }
                 case EColumnEnabled: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "Enabled";
                     }
                     break;
                 }
                 case EColumnMethodCallsDetailLevel: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "MethodCallsLevel";
                     }
                     break;
                 }
                 case EColumnRuntimeInfoDetailLevel: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "RuntimeInfoLevel";
                     }
                     break;
                 }
                 case EColumnObjNameFilter: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "Filter\nObject Names";
                     }
                     break;
                 }
                 case EColumnMethodNameFilter: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "Filter\nMethods";
                     }
                     break;
                 }
                 case EColumnDataFilter: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "Filter\nData";
                     }
                     break;
                 }
                 case EColumnNameSpace: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "NameSpace";
                     }
                     break;
                 }
                 case EColumnClassName: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "ClassName";
                     }
                     break;
                 }
                 case EColumnObjName: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "ObjName";
                     }
                     break;
                 }
                 case EColumnObjThreadName: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "Thread";
                     }
                     break;
                 }
                 case EColumnObjAddress: {
-                    if( i_iRole == Qt::DisplayRole ) {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "ObjAddress";
                     }
                     break;
                 }
-                default:
-                {
-                    if( i_iRole == Qt::DisplayRole ) {
+                default: {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "?";
                     }
-                    else if( i_iRole == Qt::SizeHintRole ) {
+                    else if (i_iRole == Qt::SizeHintRole) {
                         //varData = QSize(10,16);
                     }
                     break;
@@ -347,18 +429,16 @@ QVariant CModelIdxTreeTrcAdminObjs::headerData(
             }
         }
     }
-
     #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(varData.toString());
     }
     #endif
-
     return varData;
 }
 
 //------------------------------------------------------------------------------
-Qt::ItemFlags CModelIdxTreeTrcAdminObjs::flags( const QModelIndex& i_modelIdx ) const
+Qt::ItemFlags CModelIdxTreeTrcAdminObjs::flags(const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -374,13 +454,11 @@ Qt::ItemFlags CModelIdxTreeTrcAdminObjs::flags( const QModelIndex& i_modelIdx ) 
     #endif
 
     Qt::ItemFlags uFlags = QAbstractItemModel::flags(i_modelIdx);
-
     if (i_modelIdx.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         CTrcAdminObj* pTrcAdminObj = nullptr;
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        if (pModelTreeEntry != nullptr && pModelTreeEntry->isLeave()) {
-            pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pModelTreeEntry->getIdxTreeEntry());
+        if (pTreeEntry != nullptr && pTreeEntry->isLeave()) {
+            pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         }
         if (pTrcAdminObj != nullptr) {
             if (i_modelIdx.column() == EColumnEnabled) {
@@ -393,12 +471,10 @@ Qt::ItemFlags CModelIdxTreeTrcAdminObjs::flags( const QModelIndex& i_modelIdx ) 
         }
     }
     #ifdef ZS_TRACE_GUI_MODELS
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(qItemFlags2Str(uFlags));
     }
     #endif
-
     return uFlags;
 }
 
@@ -420,38 +496,33 @@ QVariant CModelIdxTreeTrcAdminObjs::data( const QModelIndex& i_modelIdx, int i_i
     #endif
 
     QVariant varData;
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+    CIdxTreeEntry* pTreeEntry = nullptr;
     if (i_modelIdx.isValid()) {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
-    if (pModelTreeEntry != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+    if (pTreeEntry != nullptr) {
         CTrcAdminObj* pTrcAdminObj = nullptr;
-        if (pModelTreeEntry->isLeave()) {
-            pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pModelTreeEntry->getIdxTreeEntry());
+        if (pTreeEntry->isLeave()) {
+            pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         }
         switch (i_modelIdx.column()) {
             case CIdxTreeModel::EColumnTreeEntryName: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole || i_iRole == Qt::ToolTipRole || i_iRole == Qt::ForegroundRole) {
-                    QString strKeyInTree = pModelTreeEntry->keyInTree();
+                    QString strKeyInTree = pTreeEntry->keyInTree();
                     if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
-                        varData = pModelTreeEntry->name();
+                        varData = pTreeEntry->name();
                     }
                     else if (i_iRole == Qt::ToolTipRole) {
                         QString strData;
                         strData  = "KeyInTree: " + strKeyInTree +
-                            "\nKeyInParentBranch: " + pModelTreeEntry->keyInParentBranch() +
-                            "\nIdxInTree: " + QString::number(pModelTreeEntry->indexInTree()) +
-                            "\nIdxInParentBranch: " + QString::number(pModelTreeEntry->indexInParentBranch()) +
-                            "\nSelected: " + bool2Str(pModelTreeEntry->isSelected()) ;
-                        if (pModelTreeEntry->isLeave()) {
-                            strData += "\nExpanded: " + bool2Str(pModelTreeEntry->isExpanded());
-                        }
+                            "\nKeyInParentBranch: " + pTreeEntry->keyInParentBranch() +
+                            "\nIdxInTree: " + QString::number(pTreeEntry->indexInTree()) +
+                            "\nIdxInParentBranch: " + QString::number(pTreeEntry->indexInParentBranch());
                         varData = strData;
                     }
                 }
                 else if (i_iRole == Qt::DecorationRole) {
-                    varData = GetIcon(pModelTreeEntry->entryTypeSymbol());
+                    varData = GetIcon(pTreeEntry->entryTypeSymbol());
                 }
                 break;
             }
@@ -463,31 +534,31 @@ QVariant CModelIdxTreeTrcAdminObjs::data( const QModelIndex& i_modelIdx, int i_i
             }
             case CIdxTreeModel::EColumnTreeEntryType: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->entryType2Str();
+                    varData = pTreeEntry->entryType2Str();
                 }
                 break;
             }
             case CIdxTreeModel::EColumnIdxInTree: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->indexInTree();
+                    varData = pTreeEntry->indexInTree();
                 }
                 break;
             }
             case CIdxTreeModel::EColumnIdxInParentBranch: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->indexInParentBranch();
+                    varData = pTreeEntry->indexInParentBranch();
                 }
                 break;
             }
             case CIdxTreeModel::EColumnKeyInTree: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->keyInTree();
+                    varData = pTreeEntry->keyInTree();
                 }
                 break;
             }
             case CIdxTreeModel::EColumnKeyInParentBranch: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
-                    varData = pModelTreeEntry->keyInParentBranch();
+                    varData = pTreeEntry->keyInParentBranch();
                 }
                 break;
             }
@@ -656,15 +727,19 @@ bool CModelIdxTreeTrcAdminObjs::setData( const QModelIndex& i_modelIdx, const QV
     bool bOk = false;
 
     if (i_iRole == Qt::EditRole && i_varData.isValid() && i_modelIdx.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = nullptr;
+        CIdxTreeEntry* pTreeEntry = nullptr;
         if (i_modelIdx.isValid()) {
-            pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+            pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         }
-        if (pModelTreeEntry != nullptr) {
-            CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+
+        // The trace admin object of the original index tree got to be modified.
+        // If object data is changed, the model is informed with the dataChanged signal
+        // and updates the data in the model used for the tree view.
+        if (pTreeEntry != nullptr) {
+            CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
             CTrcAdminObj* pTrcAdminObj = nullptr;
-            if (pModelTreeEntry->isLeave()) {
-                pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pModelTreeEntry->getIdxTreeEntry());
+            if (pTreeEntry->isLeave()) {
+                pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(m_pIdxTreeOrig->findEntry(pTreeEntry->keyInTree()));
             }
             switch (i_modelIdx.column()) {
                 case EColumnEnabled: {
@@ -725,7 +800,6 @@ bool CModelIdxTreeTrcAdminObjs::setData( const QModelIndex& i_modelIdx, const QV
         }
         bOk = true;
     }
-
     if (bOk) {
         // Please note that if the name has been changed there is no need to emit the
         // dataChanged signal here. The index tree will change the name of the node and
@@ -742,12 +816,10 @@ bool CModelIdxTreeTrcAdminObjs::setData( const QModelIndex& i_modelIdx, const QV
         // So we do it here for all attributes.
         emit dataChanged(i_modelIdx, i_modelIdx);
     }
-
     #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(bool2Str(bOk));
     }
     #endif
-
     return bOk;
 }

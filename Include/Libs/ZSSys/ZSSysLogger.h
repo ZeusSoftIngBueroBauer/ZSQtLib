@@ -33,13 +33,7 @@ may result in using the software modules.
 
 #include <QtCore/qobject.h>
 
-
-class QMutex;
-
-
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeLoggers;
 class CLogServer;
@@ -59,7 +53,7 @@ public: // class methods
     /*! Returns the class name of the class. */
     static QString ClassName() { return "CLogger"; }
 protected: // ctors and dtor
-    CLogger( const QString& i_strLeaveName );
+    CLogger(const QString& i_strLeaveName);
     virtual ~CLogger();
 signals:
     /*! @brief Emitted if ObjState, Enabled, StateOnOff or DetailLevel has been changed. */
@@ -103,13 +97,13 @@ private: // Don't use QObject::objectName
     QString objectName() const;
 protected: // instance members
     /*!< Counts the number of times the tree entry changed signal has been blocked. */
-    int m_iBlockTreeEntryChangedSignalCounter;
+    int m_iBlockTreeEntryChangedSignalCounter = 0;
     /*!< Flag to indicate whether the current thread name should be added to the log entry. */
-    bool m_bAddThreadName;
+    bool m_bAddThreadName = false;
     /*!< Flag to indicate whether the current date time should be added to the log entry. */
-    bool m_bAddDateTime;
+    bool m_bAddDateTime = false;
     /*!< Flag to indicate whether the current process time should be added to the log entry. */
-    bool m_bAddSystemTime;
+    bool m_bAddSystemTime = false;
     /*!< Namespace of the class. May be empty. */
     QString m_strNameSpace;
     /*!< Class or module name. May be empty. */
@@ -120,11 +114,11 @@ protected: // instance members
          also be enabled or disabled by this flag. This is useful if a group of
          objects belonging to a namespace should be temporarily disabled and enabled
          later on restoring the previous detail level. */
-    EEnabled m_enabled;
+    EEnabled m_enabled = EEnabled::Yes;
     /*!< Defines the current detail level of the log outputs for the
          module, class or instance referencing this object. If set to
          None log output is disabled. */
-    ELogDetailLevel m_eDetailLevel;
+    ELogDetailLevel m_eDetailLevel = ELogDetailLevel::None;
     /*!< Data may also be suppressed by applying a filter.
          Filtering can be done in two ways:
          - Strings may be defined which must occur in the log entry.
@@ -141,8 +135,6 @@ protected: // instance members
 
 }; // class CLogger
 
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_Logger_h

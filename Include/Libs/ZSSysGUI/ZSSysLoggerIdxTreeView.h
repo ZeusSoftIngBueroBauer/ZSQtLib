@@ -27,24 +27,13 @@ may result in using the software modules.
 #ifndef ZSSysGUI_LoggerIdxTreeView_h
 #define ZSSysGUI_LoggerIdxTreeView_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qstyleditemdelegate.h>
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
 
-namespace ZS
-{
-namespace System
-{
-namespace GUI
+#include <QtWidgets/qstyleditemdelegate.h>
+#include <QtWidgets/qtreeview.h>
+
+namespace ZS::System::GUI
 {
 class CModelIdxTreeLoggers;
 
@@ -61,32 +50,32 @@ public: // ctors and dtor
     virtual ~CDelegateIdxTreeLoggers();
 public: // instance methods
     bool isCheckBoxEnabledHit(
-        const QRect&       i_rectVisual,
-        const QPoint&      i_ptPos,
+        const QRect& i_rectVisual,
+        const QPoint& i_ptPos,
         const QModelIndex& i_modelIdx );
     bool isCheckBoxAddThreadNameHit(
-        const QRect&       i_rectVisual,
-        const QPoint&      i_ptPos,
+        const QRect& i_rectVisual,
+        const QPoint& i_ptPos,
         const QModelIndex& i_modelIdx );
     bool isCheckBoxAddDateTimeHit(
-        const QRect&       i_rectVisual,
-        const QPoint&      i_ptPos,
+        const QRect& i_rectVisual,
+        const QPoint& i_ptPos,
         const QModelIndex& i_modelIdx );
     bool isCheckBoxAddSystemTimeHit(
-        const QRect&       i_rectVisual,
-        const QPoint&      i_ptPos,
+        const QRect& i_rectVisual,
+        const QPoint& i_ptPos,
         const QModelIndex& i_modelIdx );
 public: // overridables of base class QItemDelegate
     virtual void paint(
-        QPainter*                   i_pPainter,
+        QPainter* i_pPainter,
         const QStyleOptionViewItem& i_styleOption,
-        const QModelIndex&          i_modelIdx ) const;
-    QWidget* createEditor( QWidget* i_pWdgtParent, const QStyleOptionViewItem& i_styleOption, const QModelIndex& i_modelIdx ) const;
-    void setEditorData( QWidget* i_pWdgtEditor, const QModelIndex& i_modelIdx ) const;
-    void setModelData(QWidget* i_pWdgtEditor, QAbstractItemModel* i_pModel, const QModelIndex& i_modelIdx ) const;
-    void updateEditorGeometry( QWidget* i_pWdgtEditor, const QStyleOptionViewItem& i_styleOption, const QModelIndex& i_modelIdx ) const;
+        const QModelIndex& i_modelIdx ) const;
+    QWidget* createEditor(QWidget* i_pWdgtParent, const QStyleOptionViewItem& i_styleOption, const QModelIndex& i_modelIdx) const;
+    void setEditorData(QWidget* i_pWdgtEditor, const QModelIndex& i_modelIdx) const;
+    void setModelData(QWidget* i_pWdgtEditor, QAbstractItemModel* i_pModel, const QModelIndex& i_modelIdx) const;
+    void updateEditorGeometry(QWidget* i_pWdgtEditor, const QStyleOptionViewItem& i_styleOption, const QModelIndex& i_modelIdx) const;
 protected slots:
-    void onComboDetailLevelActivated( int i_idx );
+    void onComboDetailLevelActivated(int i_idx);
     void onEdtDataFilterEditingFinished();
 private: // copy ctor not implemented
     CDelegateIdxTreeLoggers( const CDelegateIdxTreeLoggers& );
@@ -115,44 +104,40 @@ public: // instance methods (hiding not overridable methods with same name in QT
     virtual void expandAll();
     virtual void collapseAll();
 public: // overridables
-    virtual void expandRecursive( const QModelIndex& i_modelIdx );      // to distinguish from QTreeView method "expand".
-    virtual void collapseRecursive( const QModelIndex& i_modelIdx );    // to distinguish from QTreeView method "collapse".
+    virtual void expandRecursive(const QModelIndex& i_modelIdx);      // to distinguish from QTreeView method "expand".
+    virtual void collapseRecursive(const QModelIndex& i_modelIdx);    // to distinguish from QTreeView method "collapse".
 public: // slots (hiding not overridable slots with same name in QTreeView)
-    virtual void expand( const QModelIndex& i_modelIdx );
-    virtual void collapse( const QModelIndex& i_modelIdx );
+    virtual void expand(const QModelIndex& i_modelIdx);
+    virtual void collapse(const QModelIndex& i_modelIdx);
 protected slots:
-    void onCollapsed( const QModelIndex& i_modelIdx );
-    void onExpanded( const QModelIndex& i_modelIdx );
+    void onCollapsed(const QModelIndex& i_modelIdx);
+    void onExpanded(const QModelIndex& i_modelIdx);
 protected: // overridables of base class QTreeView
-    virtual void keyPressEvent( QKeyEvent* i_pEv );
-    virtual void mousePressEvent( QMouseEvent* i_pEv );
-    virtual void mouseReleaseEvent( QMouseEvent* i_pEv );
+    virtual void keyPressEvent(QKeyEvent* i_pEv);
+    virtual void mousePressEvent(QMouseEvent* i_pEv);
+    virtual void mouseReleaseEvent(QMouseEvent* i_pEv);
 protected slots:
-    void onActionNameSpaceExpandTriggered( bool i_bChecked );
-    void onActionNameSpaceCollapseTriggered( bool i_bChecked );
-    void onActionNameSpaceEnableLoggersTriggered( bool i_bChecked );
-    void onActionNameSpaceDisableLoggersTriggered( bool i_bChecked );
-    void onActionNameSpaceSetLoggersDetailLevelTriggered( bool i_bChecked );
-    void onActionNameSpaceSetLoggersDataFilterTriggered( bool i_bChecked );
+    void onActionNameSpaceExpandTriggered(bool i_bChecked);
+    void onActionNameSpaceCollapseTriggered(bool i_bChecked);
+    void onActionNameSpaceEnableLoggersTriggered(bool i_bChecked);
+    void onActionNameSpaceDisableLoggersTriggered(bool i_bChecked);
+    void onActionNameSpaceSetLoggersDetailLevelTriggered(bool i_bChecked);
+    void onActionNameSpaceSetLoggersDataFilterTriggered(bool i_bChecked);
 protected: // instance members
-    CDelegateIdxTreeLoggers* m_pDelegate;
-    QMenu*      m_pMenuNameSpaceContext;
-    QAction*    m_pActionNameSpaceTitle;
-    QAction*    m_pActionNameSpaceExpand;
-    QAction*    m_pActionNameSpaceCollapse;
-    QAction*    m_pActionNameSpaceEnableLoggers;
-    QAction*    m_pActionNameSpaceDisableLoggers;
-    QAction*    m_pActionNameSpaceSetLoggersDetailLevel;
-    QAction*    m_pActionNameSpaceSetLoggersDataFilter;
+    CDelegateIdxTreeLoggers* m_pDelegate = nullptr;
+    QMenu* m_pMenuNameSpaceContext = nullptr;
+    QAction* m_pActionNameSpaceTitle = nullptr;
+    QAction* m_pActionNameSpaceExpand = nullptr;
+    QAction* m_pActionNameSpaceCollapse = nullptr;
+    QAction* m_pActionNameSpaceEnableLoggers = nullptr;
+    QAction* m_pActionNameSpaceDisableLoggers = nullptr;
+    QAction* m_pActionNameSpaceSetLoggersDetailLevel = nullptr;
+    QAction* m_pActionNameSpaceSetLoggersDataFilter = nullptr;
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
 
 }; // class CTreeViewIdxTreeLoggers
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_LoggerIdxTreeView_h

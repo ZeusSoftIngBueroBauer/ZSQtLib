@@ -24,24 +24,8 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtWidgets/qapplication.h>
-#include <QtGui/qevent.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qmenu.h>
-#include <QtGui/qinputdialog.h>
-#else
-#include <QtWidgets/qcheckbox.h>
-#include <QtWidgets/qcombobox.h>
-#include <QtWidgets/qmenu.h>
-#include <QtWidgets/qinputdialog.h>
-#endif
-
 #include "ZSSysGUI/ZSSysLoggerIdxTreeView.h"
 #include "ZSSysGUI/ZSSysLoggerIdxTreeModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSysGUI/ZSSysEditEnumValueDlg.h"
 #include "ZSSysGUI/ZSSysEditStringValueDlg.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
@@ -49,6 +33,13 @@ may result in using the software modules.
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysLogger.h"
 #include "ZSSys/ZSSysLoggerIdxTree.h"
+
+#include <QtGui/qevent.h>
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qcheckbox.h>
+#include <QtWidgets/qcombobox.h>
+#include <QtWidgets/qmenu.h>
+#include <QtWidgets/qinputdialog.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -79,10 +70,6 @@ CDelegateIdxTreeLoggers::CDelegateIdxTreeLoggers(QObject* i_pObjParent) :
 CDelegateIdxTreeLoggers::~CDelegateIdxTreeLoggers()
 //------------------------------------------------------------------------------
 {
-    m_rectChkBoxEnabled = QRect(0, 0, 0, 0);
-    m_rectChkBoxAddThreadName = QRect(0, 0, 0, 0);
-    m_rectChkBoxAddDateTime = QRect(0, 0, 0, 0);
-    m_rectChkBoxAddSystemTime = QRect(0, 0, 0, 0);
 }
 
 /*==============================================================================
@@ -91,8 +78,8 @@ public: // instance methods
 
 //------------------------------------------------------------------------------
 bool CDelegateIdxTreeLoggers::isCheckBoxEnabledHit(
-    const QRect&       i_rectVisual,
-    const QPoint&      i_ptPos,
+    const QRect& i_rectVisual,
+    const QPoint& i_ptPos,
     const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
@@ -130,8 +117,8 @@ bool CDelegateIdxTreeLoggers::isCheckBoxEnabledHit(
 
 //------------------------------------------------------------------------------
 bool CDelegateIdxTreeLoggers::isCheckBoxAddThreadNameHit(
-    const QRect&       i_rectVisual,
-    const QPoint&      i_ptPos,
+    const QRect& i_rectVisual,
+    const QPoint& i_ptPos,
     const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
@@ -169,8 +156,8 @@ bool CDelegateIdxTreeLoggers::isCheckBoxAddThreadNameHit(
 
 //------------------------------------------------------------------------------
 bool CDelegateIdxTreeLoggers::isCheckBoxAddDateTimeHit(
-    const QRect&       i_rectVisual,
-    const QPoint&      i_ptPos,
+    const QRect& i_rectVisual,
+    const QPoint& i_ptPos,
     const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
@@ -208,8 +195,8 @@ bool CDelegateIdxTreeLoggers::isCheckBoxAddDateTimeHit(
 
 //------------------------------------------------------------------------------
 bool CDelegateIdxTreeLoggers::isCheckBoxAddSystemTimeHit(
-    const QRect&       i_rectVisual,
-    const QPoint&      i_ptPos,
+    const QRect& i_rectVisual,
+    const QPoint& i_ptPos,
     const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
@@ -251,34 +238,30 @@ public: // overridables of base class QItemDelegate
 
 //------------------------------------------------------------------------------
 void CDelegateIdxTreeLoggers::paint(
-    QPainter*                   i_pPainter,
+    QPainter* i_pPainter,
     const QStyleOptionViewItem& i_styleOption,
-    const QModelIndex&          i_modelIdx ) const
+    const QModelIndex& i_modelIdx ) const
 //------------------------------------------------------------------------------
 {
     bool bHandled = false;
 
-    if( i_modelIdx.isValid() )
-    {
-        const CModelIdxTreeEntry* pCModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
+    if (i_modelIdx.isValid()) {
+        const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
         QStyleOptionViewItem styleOption  = i_styleOption;
-
-        switch( i_modelIdx.column() )
+        switch (i_modelIdx.column())
         {
             case CModelIdxTreeLoggers::EColumnEnabled:
             case CModelIdxTreeLoggers::EColumnAddThreadName:
             case CModelIdxTreeLoggers::EColumnAddDateTime:
             case CModelIdxTreeLoggers::EColumnAddSystemTime:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     bool bVal = i_modelIdx.model()->data(i_modelIdx, Qt::DisplayRole).toBool();
                     QStyleOptionButton styleOption;
                     QRect rctEditor = QApplication::style()->subElementRect(QStyle::SE_CheckBoxIndicator, &styleOption);
                     styleOption.rect = i_styleOption.rect;
                     styleOption.rect.setLeft(i_styleOption.rect.x() + i_styleOption.rect.width()/2 - rctEditor.width()/2);
-                    if( bVal ) {
+                    if (bVal) {
                         styleOption.state = QStyle::State_On|QStyle::State_Enabled;
                     }
                     else {
@@ -293,14 +276,13 @@ void CDelegateIdxTreeLoggers::paint(
             {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( i_modelIdx.isValid() )
-
-    if( !bHandled )
+        }
+    }
+    if (!bHandled)
     {
         QStyledItemDelegate::paint(i_pPainter, i_styleOption, i_modelIdx);
     }
-} // paint
+}
 
 //------------------------------------------------------------------------------
 QWidget* CDelegateIdxTreeLoggers::createEditor(
@@ -310,20 +292,17 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
 //------------------------------------------------------------------------------
 {
     QWidget* pWdgtEditor = nullptr;
+    if (i_modelIdx.isValid()) {
+        const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
 
-    if( i_modelIdx.isValid() )
-    {
-        const CModelIdxTreeEntry* pCModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        switch( i_modelIdx.column() )
+        switch (i_modelIdx.column())
         {
             case CModelIdxTreeLoggers::EColumnEnabled:
             case CModelIdxTreeLoggers::EColumnAddThreadName:
             case CModelIdxTreeLoggers::EColumnAddDateTime:
             case CModelIdxTreeLoggers::EColumnAddSystemTime:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     // Dont't create an editor for the enabled check box. Otherwise the user
                     // would need to click twice on the cell in order to toggle the value.
                     // Changing the enabled value is realized by the TreeViewWidget's method
@@ -334,14 +313,12 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
             }
             case CModelIdxTreeLoggers::EColumnLogLevel:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     QComboBox* pCmb = new QComboBox(i_pWdgtParent);
-                    pCmb->setObjectName(pCModelTreeEntry->keyInTree() + ".LogLevel");
+                    pCmb->setObjectName(pTreeEntry->keyInTree() + ".LogLevel");
                     pWdgtEditor = pCmb;
                     CEnumLogDetailLevel eDetailLevel;
-                    for( eDetailLevel = 0; eDetailLevel < CEnumLogDetailLevel::count(); ++eDetailLevel )
-                    {
+                    for (eDetailLevel = 0; eDetailLevel < CEnumLogDetailLevel::count(); ++eDetailLevel) {
                         pCmb->addItem(eDetailLevel.toString());
                     }
                     QObject::connect(
@@ -352,10 +329,9 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
             }
             case CModelIdxTreeLoggers::EColumnDataFilter:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     QLineEdit* pEdt = new QLineEdit(i_pWdgtParent);
-                    pEdt->setObjectName(pCModelTreeEntry->keyInTree() + ".DataFilter");
+                    pEdt->setObjectName(pTreeEntry->keyInTree() + ".DataFilter");
                     pWdgtEditor = pEdt;
                     QObject::connect(
                         pEdt, &QLineEdit::editingFinished,
@@ -367,9 +343,8 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
             {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( i_modelIdx.isValid() )
-
+        }
+    }
     return pWdgtEditor;
 }
 
@@ -379,20 +354,16 @@ void CDelegateIdxTreeLoggers::setEditorData(
 //------------------------------------------------------------------------------
 {
     bool bHandled = false;
-
-    if( i_modelIdx.isValid() )
-    {
-        const CModelIdxTreeEntry* pCModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        switch( i_modelIdx.column() )
+    if (i_modelIdx.isValid()) {
+        const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        switch (i_modelIdx.column())
         {
             case CModelIdxTreeLoggers::EColumnEnabled:
             case CModelIdxTreeLoggers::EColumnAddThreadName:
             case CModelIdxTreeLoggers::EColumnAddDateTime:
             case CModelIdxTreeLoggers::EColumnAddSystemTime:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     // No editor is used for the enabled check box. Otherwise the user
                     // would need to click twice on the cell in order to toggle the value.
                     // Changing the enabled value is realized by the TreeViewWidget's method
@@ -402,11 +373,9 @@ void CDelegateIdxTreeLoggers::setEditorData(
             }
             case CModelIdxTreeLoggers::EColumnLogLevel:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     QComboBox* pWdgtEditor = dynamic_cast<QComboBox*>(i_pWdgtEditor);
-                    if( pWdgtEditor != nullptr )
-                    {
+                    if (pWdgtEditor != nullptr) {
                         QString strVal = i_modelIdx.data(Qt::EditRole).toString();
                         int idx = pWdgtEditor->findText(strVal);
                         if (idx >= 0) {
@@ -420,11 +389,9 @@ void CDelegateIdxTreeLoggers::setEditorData(
             }
             case CModelIdxTreeLoggers::EColumnDataFilter:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     QLineEdit* pWdgtEditor = dynamic_cast<QLineEdit*>(i_pWdgtEditor);
-                    if( pWdgtEditor != nullptr )
-                    {
+                    if (pWdgtEditor != nullptr) {
                         QString strVal = i_modelIdx.data(Qt::EditRole).toString();
                         pWdgtEditor->setText(strVal);
                         bHandled = true;
@@ -436,15 +403,12 @@ void CDelegateIdxTreeLoggers::setEditorData(
             {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( i_modelIdx.isValid() )
-
-    if( !bHandled )
-    {
+        }
+    }
+    if (!bHandled) {
         QStyledItemDelegate::setEditorData(i_pWdgtEditor, i_modelIdx);
     }
-
-} // setEditorData
+}
 
 //------------------------------------------------------------------------------
 void CDelegateIdxTreeLoggers::setModelData(
@@ -455,19 +419,16 @@ void CDelegateIdxTreeLoggers::setModelData(
 {
     bool bHandled = false;
 
-    if( i_modelIdx.isValid() )
-    {
-        const CModelIdxTreeEntry* pCModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        switch( i_modelIdx.column() )
+    if (i_modelIdx.isValid()) {
+        const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        switch (i_modelIdx.column())
         {
             case CModelIdxTreeLoggers::EColumnEnabled:
             case CModelIdxTreeLoggers::EColumnAddThreadName:
             case CModelIdxTreeLoggers::EColumnAddDateTime:
             case CModelIdxTreeLoggers::EColumnAddSystemTime:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     // No editor is used for the enabled check box. Otherwise the user
                     // would need to click twice on the cell in order to toggle the value.
                     // Changing the enabled value is realized by the TreeViewWidget's method
@@ -477,11 +438,9 @@ void CDelegateIdxTreeLoggers::setModelData(
             }
             case CModelIdxTreeLoggers::EColumnLogLevel:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     QComboBox* pWdgtEditor = dynamic_cast<QComboBox*>(i_pWdgtEditor);
-                    if( pWdgtEditor != nullptr )
-                    {
+                    if (pWdgtEditor != nullptr) {
                         i_pModel->setData(i_modelIdx, pWdgtEditor->currentText(), Qt::EditRole);
                         bHandled = true;
                     }
@@ -490,11 +449,9 @@ void CDelegateIdxTreeLoggers::setModelData(
             }
             case CModelIdxTreeLoggers::EColumnDataFilter:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     QLineEdit* pWdgtEditor = dynamic_cast<QLineEdit*>(i_pWdgtEditor);
-                    if( pWdgtEditor != nullptr )
-                    {
+                    if (pWdgtEditor != nullptr) {
                         i_pModel->setData(i_modelIdx, pWdgtEditor->text(), Qt::EditRole);
                         bHandled = true;
                     }
@@ -505,15 +462,12 @@ void CDelegateIdxTreeLoggers::setModelData(
             {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( i_modelIdx.isValid() )
-
-    if( !bHandled )
-    {
+        }
+    }
+    if (!bHandled) {
         QStyledItemDelegate::setModelData(i_pWdgtEditor, i_pModel, i_modelIdx);
     }
-
-} // setModelData
+}
 
 //------------------------------------------------------------------------------
 void CDelegateIdxTreeLoggers::updateEditorGeometry(
@@ -524,19 +478,16 @@ void CDelegateIdxTreeLoggers::updateEditorGeometry(
 {
     bool bHandled = false;
 
-    if( i_modelIdx.isValid() )
-    {
-        const CModelIdxTreeEntry* pCModelTreeEntry = static_cast<const CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        switch( i_modelIdx.column() )
+    if (i_modelIdx.isValid()) {
+        const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        switch (i_modelIdx.column())
         {
             case CModelIdxTreeLoggers::EColumnEnabled:
             case CModelIdxTreeLoggers::EColumnAddThreadName:
             case CModelIdxTreeLoggers::EColumnAddDateTime:
             case CModelIdxTreeLoggers::EColumnAddSystemTime:
             {
-                if( pCModelTreeEntry->isLeave() )
-                {
+                if (pTreeEntry->isLeave()) {
                     // No editor is used for the enabled check box. Otherwise the user
                     // would need to click twice on the cell in order to toggle the value.
                     // Changing the enabled value is realized by the TreeViewWidget's method
@@ -548,15 +499,12 @@ void CDelegateIdxTreeLoggers::updateEditorGeometry(
             {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( i_modelIdx.isValid() )
-
-    if( !bHandled )
-    {
+        }
+    }
+    if (!bHandled) {
         QStyledItemDelegate::updateEditorGeometry(i_pWdgtEditor, i_styleOption, i_modelIdx);
     }
-
-} // updateEditorGeometry
+}
 
 /*==============================================================================
 protected slots:
@@ -567,9 +515,7 @@ void CDelegateIdxTreeLoggers::onComboDetailLevelActivated( int i_idx )
 //------------------------------------------------------------------------------
 {
     QComboBox* pCmb = dynamic_cast<QComboBox*>(sender());
-
-    if( pCmb != nullptr )
-    {
+    if (pCmb != nullptr) {
         emit commitData(pCmb);
         emit closeEditor(pCmb);
     }
@@ -592,21 +538,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeLoggers::CTreeViewIdxTreeLoggers(
-    CModelIdxTreeLoggers* i_pModel,
-    QWidget*              i_pWdgtParent ) :
+    CModelIdxTreeLoggers* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
-    QTreeView(i_pWdgtParent),
-    m_pDelegate(nullptr),
-    m_pMenuNameSpaceContext(nullptr),
-    m_pActionNameSpaceTitle(nullptr),
-    m_pActionNameSpaceExpand(nullptr),
-    m_pActionNameSpaceCollapse(nullptr),
-    m_pActionNameSpaceEnableLoggers(nullptr),
-    m_pActionNameSpaceDisableLoggers(nullptr),
-    m_pActionNameSpaceSetLoggersDetailLevel(nullptr),
-    m_pActionNameSpaceSetLoggersDataFilter(nullptr),
-    m_modelIdxSelectedOnMousePressEvent(),
-    m_modelIdxSelectedOnMouseReleaseEvent()
+    QTreeView(i_pWdgtParent)
 {
     setModel(i_pModel);
 
@@ -694,26 +628,13 @@ CTreeViewIdxTreeLoggers::CTreeViewIdxTreeLoggers(
     QObject::connect(
         m_pActionNameSpaceSetLoggersDataFilter, &QAction::triggered,
         this, &CTreeViewIdxTreeLoggers::onActionNameSpaceSetLoggersDataFilterTriggered);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeLoggers::~CTreeViewIdxTreeLoggers()
 //------------------------------------------------------------------------------
 {
-    m_pDelegate = nullptr;
-    m_pMenuNameSpaceContext = nullptr;
-    m_pActionNameSpaceTitle = nullptr;
-    m_pActionNameSpaceExpand = nullptr;
-    m_pActionNameSpaceCollapse = nullptr;
-    m_pActionNameSpaceEnableLoggers = nullptr;
-    m_pActionNameSpaceDisableLoggers = nullptr;
-    m_pActionNameSpaceSetLoggersDetailLevel = nullptr;
-    m_pActionNameSpaceSetLoggersDataFilter = nullptr;
-    //m_modelIdxSelectedOnMousePressEvent;
-    //m_modelIdxSelectedOnMouseReleaseEvent;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // overridable slots of base class QTreeView
@@ -745,23 +666,13 @@ public: // overridables
 void CTreeViewIdxTreeLoggers::expandRecursive( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-    if( pModelTreeEntry != nullptr )
-    {
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            CModelIdxTreeEntry* pModelTreeEntryChild;
-            QModelIndex         modelIdxChild;
-
-            for( int idxEntry = 0; idxEntry < pModelBranch->count(); ++idxEntry )
-            {
-                pModelTreeEntryChild = pModelBranch->at(idxEntry);
-
-                if( pModelTreeEntryChild->isRoot() || pModelTreeEntryChild->isBranch() )
-                {
-                    modelIdxChild = model()->index(idxEntry, 0, i_modelIdx);
+    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            for (int idxEntry = 0; idxEntry < pTreeEntry->count(); ++idxEntry) {
+                CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
+                if (pTreeEntryChild->isBranch()) {
+                    QModelIndex modelIdxChild = model()->index(idxEntry, 0, i_modelIdx);
                     expandRecursive(modelIdxChild);
                 }
             }
@@ -774,30 +685,19 @@ void CTreeViewIdxTreeLoggers::expandRecursive( const QModelIndex& i_modelIdx )
 void CTreeViewIdxTreeLoggers::collapseRecursive( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-    if( pModelTreeEntry != nullptr )
-    {
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            QModelIndex         modelIdx;
-
-            for( int idxEntry = 0; idxEntry < pModelBranch->count(); ++idxEntry )
-            {
-                pModelTreeEntry = pModelBranch->at(idxEntry);
-
-                if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-                {
-                    modelIdx = model()->index(idxEntry, 0, i_modelIdx);
+    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            for (int idxEntry = 0; idxEntry < pTreeEntry->count(); ++idxEntry) {
+                CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
+                if (pTreeEntry->isBranch()) {
+                    QModelIndex modelIdx = model()->index(idxEntry, 0, i_modelIdx);
                     collapseRecursive(modelIdx);
                 }
             }
-
             collapse(i_modelIdx);
-
-        } // if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-    } // if( pModelTreeEntry != nullptr )
+        }
+    }
 }
 
 /*==============================================================================
@@ -813,8 +713,7 @@ void CTreeViewIdxTreeLoggers::expand( const QModelIndex& i_modelIdx )
     // state of the model tree node in order to restore this state on changing
     // the sort order of the model.
     QTreeView::expand(i_modelIdx);
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         onExpanded(i_modelIdx);
     }
 }
@@ -828,8 +727,7 @@ void CTreeViewIdxTreeLoggers::collapse( const QModelIndex& i_modelIdx )
     // state of the model tree node in order to restore this state on changing
     // the sort order of the model.
     QTreeView::collapse(i_modelIdx);
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         onCollapsed(i_modelIdx);
     }
 }
@@ -842,16 +740,11 @@ protected slots:
 void CTreeViewIdxTreeLoggers::onCollapsed( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            //pModelIdxTree->setIsExpanded(pModelBranch, false);
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            //pModelIdxTree->setIsExpanded(pTreeEntry, false);
         }
     }
 }
@@ -860,8 +753,7 @@ void CTreeViewIdxTreeLoggers::onCollapsed( const QModelIndex& i_modelIdx )
 void CTreeViewIdxTreeLoggers::onExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
         //resizeColumnToContents(i_modelIdx.column());
         #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -869,13 +761,9 @@ void CTreeViewIdxTreeLoggers::onExpanded( const QModelIndex& i_modelIdx )
         #endif
 
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            //pModelIdxTree->setIsExpanded(pModelBranch, true);
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            //pModelIdxTree->setIsExpanded(pTreeEntry, true);
         }
     }
 }
@@ -896,195 +784,148 @@ void CTreeViewIdxTreeLoggers::keyPressEvent( QKeyEvent* i_pEv )
      || i_pEv->key() == Qt::Key_F5 )
     {
         QModelIndex modelIdxSelected = selectionModel()->currentIndex();
-
-        if( modelIdxSelected.isValid() )
-        {
+        if (modelIdxSelected.isValid()) {
             QAbstractItemModel* pModelAbstract = const_cast<QAbstractItemModel*>(modelIdxSelected.model());
-
-            if( pModelAbstract != nullptr )
-            {
-                if( i_pEv->key() == Qt::Key_F5 )
-                {
+            if (pModelAbstract != nullptr) {
+                if (i_pEv->key() == Qt::Key_F5) {
                     //pModelAbstract->beginReset();
                     //pModelAbstract->endReset();
                 }
-                else // if( i_pEv->key() != Qt::Key_F5 )
-                {
-                    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-                    if( pModelTreeEntry->isLeave() )
-                    {
-                        if( modelIdxSelected.column() == CModelIdxTreeLoggers::EColumnEnabled )
-                        {
+                else {
+                    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
+                    if (pTreeEntry->isLeave()) {
+                        if (modelIdxSelected.column() == CModelIdxTreeLoggers::EColumnEnabled) {
                             QVariant val = pModelAbstract->data(modelIdxSelected, Qt::DisplayRole);
                             #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                            if( val.canConvert(QVariant::Bool) )
+                            if (val.canConvert(QVariant::Bool)) {
                             #else
                             // static_cast to avoid deprecation warning
-                            if( val.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                            if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                             #endif
-                            {
                                 pModelAbstract->setData(modelIdxSelected, !val.toBool(), Qt::EditRole);
                             }
                             bEventHandled = true;
                         }
                     }
                 }
-            } // if( pModelAbstract != nullptr )
-        } // if( modelIdxSelected.isValid() )
-    } // if( i_pEv->key() == Qt::Key_Return ...
-
-    if( !bEventHandled )
-    {
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::keyPressEvent(i_pEv);
     }
-
-} // keyPressEvent
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTreeLoggers::mousePressEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
     m_modelIdxSelectedOnMousePressEvent = indexAt(i_pEv->pos());
-
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-
-        if( pModelTreeEntry != nullptr )
-        {
-            if( i_pEv->buttons() & Qt::RightButton )
-            {
-                if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-                {
-                    if( m_modelIdxSelectedOnMousePressEvent.column() == CIdxTreeModel::EColumnTreeEntryName )
-                    {
-                        if( m_pMenuNameSpaceContext != nullptr )
-                        {
-                            m_pActionNameSpaceTitle->setText( "Name Space: " + pModelTreeEntry->name() );
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
+        if (pTreeEntry != nullptr) {
+            if (i_pEv->buttons() & Qt::RightButton) {
+                if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+                    if (m_modelIdxSelectedOnMousePressEvent.column() == CIdxTreeModel::EColumnTreeEntryName) {
+                        if (m_pMenuNameSpaceContext != nullptr) {
+                            m_pActionNameSpaceTitle->setText( "Name Space: " + pTreeEntry->name() );
                             m_pMenuNameSpaceContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                         }
                         bEventHandled = true;
                     }
                 }
-            } // if( i_pEv->buttons() & Qt::RightButton )
-        } // if( pModelTreeEntry != nullptr )
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-    if( !bEventHandled )
-    {
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::mousePressEvent(i_pEv);
     }
-
-} // mousePressEvent
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
     m_modelIdxSelectedOnMouseReleaseEvent = indexAt(i_pEv->pos());
-
-    if( m_modelIdxSelectedOnMouseReleaseEvent.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-
-        if( pModelTreeEntry != nullptr && pModelTreeEntry->isLeave() )
-        {
+    if (m_modelIdxSelectedOnMouseReleaseEvent.isValid()) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        if (pTreeEntry != nullptr && pTreeEntry->isLeave()) {
             QAbstractItemModel* pModelAbstract = const_cast<QAbstractItemModel*>(m_modelIdxSelectedOnMouseReleaseEvent.model());
             CDelegateIdxTreeLoggers* pDelegate = dynamic_cast<CDelegateIdxTreeLoggers*>(itemDelegate());
             QRect rectVisual = visualRect(m_modelIdxSelectedOnMouseReleaseEvent);
-
-            switch( m_modelIdxSelectedOnMouseReleaseEvent.column() )
-            {
-                case CModelIdxTreeLoggers::EColumnEnabled:
-                {
-                    if( pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent) )
-                    {
+            switch (m_modelIdxSelectedOnMouseReleaseEvent.column()) {
+                case CModelIdxTreeLoggers::EColumnEnabled: {
+                    if (pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( val.canConvert(QVariant::Bool) )
+                        if (val.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( val.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
                     }
                     break;
                 }
-                case CModelIdxTreeLoggers::EColumnAddThreadName:
-                {
-                    if( pDelegate != nullptr && pDelegate->isCheckBoxAddThreadNameHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent) )
-                    {
+                case CModelIdxTreeLoggers::EColumnAddThreadName: {
+                    if (pDelegate != nullptr && pDelegate->isCheckBoxAddThreadNameHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( val.canConvert(QVariant::Bool) )
+                        if (val.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( val.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
                     }
                     break;
                 }
-                case CModelIdxTreeLoggers::EColumnAddDateTime:
-                {
-                    if( pDelegate != nullptr && pDelegate->isCheckBoxAddDateTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent) )
-                    {
+                case CModelIdxTreeLoggers::EColumnAddDateTime: {
+                    if (pDelegate != nullptr && pDelegate->isCheckBoxAddDateTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( val.canConvert(QVariant::Bool) )
+                        if (val.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( val.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
                     }
                     break;
                 }
-                case CModelIdxTreeLoggers::EColumnAddSystemTime:
-                {
-                    if( pDelegate != nullptr && pDelegate->isCheckBoxAddSystemTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent) )
-                    {
+                case CModelIdxTreeLoggers::EColumnAddSystemTime: {
+                    if (pDelegate != nullptr && pDelegate->isCheckBoxAddSystemTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( val.canConvert(QVariant::Bool) )
+                        if (val.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( val.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
                     }
                     break;
                 }
-                default:
-                {
+                default: {
                     break;
                 }
-            } // switch( m_modelIdxSelectedOnMouseReleaseEvent.column() )
-        } // if( pModelTreeEntry != nullptr && pModelTreeEntry->isLeave() )
-    } // if( m_modelIdxSelectedOnMouseReleaseEvent.isValid() )
-
-    if( !bEventHandled )
-    {
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::mouseReleaseEvent(i_pEv);
     }
-
-} // mouseReleaseEvent
+}
 
 /*==============================================================================
 protected slots:
@@ -1094,11 +935,9 @@ protected slots:
 void CTreeViewIdxTreeLoggers::onActionNameSpaceExpandTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
-        {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             resizeColumnToContents(idxClm);
         }
     }
@@ -1108,8 +947,7 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceExpandTriggered( bool i_bChecked 
 void CTreeViewIdxTreeLoggers::onActionNameSpaceCollapseTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         collapseRecursive(m_modelIdxSelectedOnMousePressEvent);
     }
 }
@@ -1118,22 +956,11 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceCollapseTriggered( bool i_bChecke
 void CTreeViewIdxTreeLoggers::onActionNameSpaceEnableLoggersTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
-        if( pModelIdxTree != nullptr )
-        {
-            CIdxTreeLoggers* pIdxTree = pModelIdxTree->idxTree();
-            CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-            if( pIdxTree != nullptr && pModelTreeEntry != nullptr )
-            {
-                CIdxTreeLocker idxTreeLocker(pIdxTree);
-                CIdxTreeEntry* pBranch = pModelTreeEntry->getIdxTreeEntry();
-                if( pBranch != nullptr )
-                {
-                    pIdxTree->setEnabled(pBranch, EEnabled::Yes);
-                }
-            }
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
+            pModelIdxTree->setEnabled(pTreeEntry, EEnabled::Yes);
         }
     }
 }
@@ -1142,22 +969,11 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceEnableLoggersTriggered( bool i_bC
 void CTreeViewIdxTreeLoggers::onActionNameSpaceDisableLoggersTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
-        if( pModelIdxTree != nullptr )
-        {
-            CIdxTreeLoggers* pIdxTree = pModelIdxTree->idxTree();
-            CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-            if( pIdxTree != nullptr && pModelTreeEntry != nullptr )
-            {
-                CIdxTreeLocker idxTreeLocker(pIdxTree);
-                CIdxTreeEntry* pBranch = pModelTreeEntry->getIdxTreeEntry();
-                if( pBranch != nullptr )
-                {
-                    pIdxTree->setEnabled(pBranch, EEnabled::No);
-                }
-            }
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
+            pModelIdxTree->setEnabled(pTreeEntry, EEnabled::No);
         }
     }
 }
@@ -1166,83 +982,56 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceDisableLoggersTriggered( bool i_b
 void CTreeViewIdxTreeLoggers::onActionNameSpaceSetLoggersDetailLevelTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
-        if( pModelIdxTree != nullptr )
-        {
-            CIdxTreeLoggers* pIdxTree = pModelIdxTree->idxTree();
-            CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-            if( pIdxTree != nullptr && pModelTreeEntry != nullptr )
-            {
-                CIdxTreeLocker idxTreeLocker(pIdxTree);
-                CIdxTreeEntry* pBranch = pModelTreeEntry->getIdxTreeEntry();
-                if( pBranch != nullptr )
-                {
-                    CDlgEditEnumValue* pDlg = CDlgEditEnumValue::CreateInstance(
-                        /* strTitle    */ QCoreApplication::applicationName(),
-                        /* strObjName  */ "LogLevel",
-                        /* pWdgtParent */ this );
-                    pDlg->setValueName("LogLevel");
-                    pDlg->setComboItems(CEnumLogDetailLevel::s_arEnumEntries);
-                    pDlg->setEnumerator(0);
-                    if( pDlg->exec() == QDialog::Accepted )
-                    {
-                        try
-                        {
-                            int iDetailLevel = pDlg->getEnumerator();
-                            CEnumLogDetailLevel eDetailLevel(iDetailLevel);
-                            pIdxTree->setDetailLevel(pBranch, eDetailLevel.enumerator());
-                        }
-                        catch(CException&)
-                        {
-                        }
-                    }
-                    CDlgEditEnumValue::DestroyInstance(pDlg);
-                    pDlg = nullptr;
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
+            CDlgEditEnumValue* pDlg = CDlgEditEnumValue::CreateInstance(
+                /* strTitle    */ QCoreApplication::applicationName(),
+                /* strObjName  */ "LogLevel",
+                /* pWdgtParent */ this );
+            pDlg->setValueName("LogLevel");
+            pDlg->setComboItems(CEnumLogDetailLevel::s_arEnumEntries);
+            pDlg->setEnumerator(0);
+            if (pDlg->exec() == QDialog::Accepted) {
+                try {
+                    int iDetailLevel = pDlg->getEnumerator();
+                    CEnumLogDetailLevel eDetailLevel(iDetailLevel);
+                    pModelIdxTree->setLogLevel(pTreeEntry, eDetailLevel.enumerator());
+                }
+                catch (CException&) {
                 }
             }
+            CDlgEditEnumValue::DestroyInstance(pDlg);
+            pDlg = nullptr;
         }
     }
-} // onActionNameSpaceSetLoggersDetailLevelTriggered
+}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTreeLoggers::onActionNameSpaceSetLoggersDataFilterTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
-        if( pModelIdxTree != nullptr )
-        {
-            CIdxTreeLoggers* pIdxTree = pModelIdxTree->idxTree();
-            CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
-            if( pIdxTree != nullptr && pModelTreeEntry != nullptr )
-            {
-                CIdxTreeEntry* pBranch = pModelTreeEntry->getIdxTreeEntry();
-                if( pBranch != nullptr )
-                {
-                    CDlgEditStringValue* pDlg = CDlgEditStringValue::CreateInstance(
-                        /* strTitle    */ QCoreApplication::applicationName(),
-                        /* strObjName  */ "DataFilter",
-                        /* pWdgtParent */ this );
-                    pDlg->setValueName("DataFilter");
-                    pDlg->setValue("");
-                    if( pDlg->exec() == QDialog::Accepted )
-                    {
-                        try
-                        {
-                            QString strDataFilter = pDlg->getValue();
-                            pIdxTree->setDataFilter(pBranch, strDataFilter);
-                        }
-                        catch(CException&)
-                        {
-                        }
-                    }
-                    CDlgEditEnumValue::DestroyInstance(pDlg);
-                    pDlg = nullptr;
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
+        if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
+            CDlgEditStringValue* pDlg = CDlgEditStringValue::CreateInstance(
+                /* strTitle    */ QCoreApplication::applicationName(),
+                /* strObjName  */ "DataFilter",
+                /* pWdgtParent */ this );
+            pDlg->setValueName("DataFilter");
+            pDlg->setValue("");
+            if (pDlg->exec() == QDialog::Accepted) {
+                try {
+                    QString strDataFilter = pDlg->getValue();
+                    pModelIdxTree->setDataFilter(pTreeEntry, strDataFilter);
+                }
+                catch (CException&) {
                 }
             }
+            CDlgEditEnumValue::DestroyInstance(pDlg);
+            pDlg = nullptr;
         }
     }
 }

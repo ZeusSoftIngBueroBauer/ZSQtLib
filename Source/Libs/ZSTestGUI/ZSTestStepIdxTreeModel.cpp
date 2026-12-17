@@ -97,15 +97,12 @@ public: // ctors and dtor
 CModeldxTreeTestSteps::CModeldxTreeTestSteps(
     CTestStepIdxTree* i_pTestStepIdxTree, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CIdxTreeModel(i_pTestStepIdxTree, i_pObjParent),
-    m_pTest(i_pTestStepIdxTree->getTest()),
-    m_pTestStepCurr(nullptr),
-    m_bShowExpectedAndResultValuesOnlyIfTestStepFailed(true)
+    CIdxTreeModel("TestSteps", i_pObjParent),
+    m_pTest(i_pTestStepIdxTree->getTest())
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "IdxTree: " + QString(i_pTestStepIdxTree == nullptr ? "nullptr" : i_pTestStepIdxTree->objectName());
     }
     CMethodTracer mthTracer(
@@ -115,11 +112,12 @@ CModeldxTreeTestSteps::CModeldxTreeTestSteps(
         /* strAddInfo   */ strMthInArgs );
     #endif
 
+    setIdxTree(i_pTestStepIdxTree);
+
     QObject::connect(
         m_pTest, &CTest::currentTestStepChanged,
         this, &CModeldxTreeTestSteps::onTestCurrentTestStepChanged);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CModeldxTreeTestSteps::~CModeldxTreeTestSteps()
@@ -133,12 +131,7 @@ CModeldxTreeTestSteps::~CModeldxTreeTestSteps()
         /* strAddInfo   */ "" );
     mthTracer.onAdminObjAboutToBeReleased();
     #endif
-
-    m_pTest = nullptr;
-    m_pTestStepCurr = nullptr;
-    m_bShowExpectedAndResultValuesOnlyIfTestStepFailed = false;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -148,7 +141,7 @@ public: // instance methods
 CTestStepIdxTree* CModeldxTreeTestSteps::idxTree()
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CTestStepIdxTree*>(m_pIdxTree);
+    return dynamic_cast<CTestStepIdxTree*>(m_pIdxTreeOrig);
 }
 
 /*==============================================================================
@@ -161,8 +154,7 @@ void CModeldxTreeTestSteps::setShowExpectedAndResultValuesOnlyIfTestStepFailed( 
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = bool2Str(i_bSet);
     }
     CMethodTracer mthTracer(
@@ -172,10 +164,8 @@ void CModeldxTreeTestSteps::setShowExpectedAndResultValuesOnlyIfTestStepFailed( 
         /* strAddInfo   */ strMthInArgs );
     #endif
 
-    if( m_bShowExpectedAndResultValuesOnlyIfTestStepFailed != i_bSet )
-    {
+    if (m_bShowExpectedAndResultValuesOnlyIfTestStepFailed != i_bSet) {
         m_bShowExpectedAndResultValuesOnlyIfTestStepFailed = i_bSet;
-
         beginResetModel();
         endResetModel();
     }
@@ -191,8 +181,7 @@ void CModeldxTreeTestSteps::onTestCurrentTestStepChanged( ZS::Test::CTestStep* i
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "TestStep: " + QString(i_pTestStep == nullptr ? "nullptr" : i_pTestStep->path());
     }
     CMethodTracer mthTracer(
@@ -202,21 +191,17 @@ void CModeldxTreeTestSteps::onTestCurrentTestStepChanged( ZS::Test::CTestStep* i
         /* strMthInArgs */ strMthInArgs );
     #endif
 
-    if( m_pTestStepCurr != nullptr )
-    {
+    if (m_pTestStepCurr != nullptr) {
         QModelIndex modelIdxTL = index(m_pTestStepCurr->keyInTree(), 0);
         QModelIndex modelIdxBR = index(m_pTestStepCurr->keyInTree(), columnCount()-1);
-
         emit_dataChanged(modelIdxTL, modelIdxBR);
     }
 
     m_pTestStepCurr = i_pTestStep;
 
-    if( m_pTestStepCurr != nullptr )
-    {
+    if (m_pTestStepCurr != nullptr) {
         QModelIndex modelIdxTL = index(m_pTestStepCurr->keyInTree(), 0);
         QModelIndex modelIdxBR = index(m_pTestStepCurr->keyInTree(), columnCount()-1);
-
         emit_dataChanged(modelIdxTL, modelIdxBR);
     }
 }
@@ -231,8 +216,7 @@ int CModeldxTreeTestSteps::columnCount( const QModelIndex& i_modelIdxParent ) co
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if(m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsVerbose)) {
         strMthInArgs = "ModelIdxParent {" + modelIdx2Str(i_modelIdxParent) + "}";
     }
     CMethodTracer mthTracer(
@@ -240,29 +224,26 @@ int CModeldxTreeTestSteps::columnCount( const QModelIndex& i_modelIdxParent ) co
         /* iFilterLevel */ EMethodTraceDetailLevel::ArgsVerbose,
         /* strMethod    */ "columnCount",
         /* strAddInfo   */ strMthInArgs );
-    if( mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose) )
-    {
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose)) {
         mthTracer.setMethodReturn(EColumnCount);
     }
     #endif
-
     return EColumnCount;
 }
 
 //------------------------------------------------------------------------------
 QVariant CModeldxTreeTestSteps::headerData(
-    int             i_iSection,
+    int i_iSection,
     Qt::Orientation i_orientation,
-    int             i_iRole ) const
+    int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if(m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose))
-    {
-        strMthInArgs = "Section: " + QString::number(i_iSection);
-        strMthInArgs += ", Orientation: " + qOrientation2Str(i_orientation);
-        strMthInArgs += ", Role: " + qItemDataRole2Str(i_iRole);
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsVerbose)) {
+        strMthInArgs = "Section: " + QString::number(i_iSection) +
+            ", Orientation: " + qOrientation2Str(i_orientation) +
+            ", Role: " + qItemDataRole2Str(i_iRole);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -272,29 +253,21 @@ QVariant CModeldxTreeTestSteps::headerData(
     #endif
 
     QVariant varData;
-
-    if( i_orientation == Qt::Horizontal )
-    {
-        if( i_iRole == Qt::DisplayRole )
-        {
+    if (i_orientation == Qt::Horizontal) {
+        if (i_iRole == Qt::DisplayRole) {
             varData = column2Str(i_iSection, EEnumEntryAliasStrText);
         }
     }
-    else // if( i_orientation == Qt::Vertical )
-    {
-        if( i_iRole == Qt::DisplayRole )
-        {
+    else {
+        if (i_iRole == Qt::DisplayRole) {
             varData = QString::number(i_iSection+1);
         }
     }
-
     #ifdef ZS_TRACE_GUI_MODELS
-    if( mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose) )
-    {
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose)) {
         mthTracer.setMethodReturn(varData.toString());
     }
     #endif
-
     return varData;
 }
 
@@ -304,10 +277,9 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
-    if(m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose))
-    {
-        strMthInArgs = "ModelIdx {" + modelIdx2Str(i_modelIdx) + "}";
-        strMthInArgs += ", Role: " + qItemDataRole2Str(i_iRole);
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsVerbose)) {
+        strMthInArgs = "ModelIdx {" + modelIdx2Str(i_modelIdx) + "}" +
+            ", Role: " + qItemDataRole2Str(i_iRole);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -317,63 +289,36 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
     #endif
 
     QVariant varData;
-
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-    if( i_modelIdx.isValid() )
-    {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid()) {
+        pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
-
-    CIdxTreeEntry* pIdxTreeEntry = nullptr;
-
-    if( pModelTreeEntry != nullptr )
-    {
-        pIdxTreeEntry = dynamic_cast<CIdxTreeEntry*>(pModelTreeEntry->getIdxTreeEntry());
-    }
-
-    if( pIdxTreeEntry != nullptr )
-    {
-        CAbstractTestStepIdxTreeEntry* pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
-
+    if (pTreeEntry != nullptr) {
+        CAbstractTestStepIdxTreeEntry* pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
         CTestStepGroup* pTestStepGroup = nullptr;
-        CTestStep*      pTestStep = nullptr;
-
-        if( pTestStepEntry->isGroup() )
-        {
+        CTestStep* pTestStep = nullptr;
+        if (pTestStepEntry->isGroup()) {
             pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTestStepEntry);
         }
-        else if( pTestStepEntry->isLeave() )
-        {
+        else if (pTestStepEntry->isLeave()) {
             pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
         }
-
         CEnumTestResult testResult = pTestStepEntry->getTestResult();
-
-        switch( i_modelIdx.column() )
-        {
-            case EColumnName:
-            {
-                if(i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole)
-                {
-                    varData = pModelTreeEntry->name();
+        switch (i_modelIdx.column()) {
+            case EColumnName: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    varData = pTreeEntry->name();
                 }
-                else if(i_iRole == Qt::DecorationRole)
-                {
-                    varData = CModeldxTreeTestSteps::getIcon(pModelTreeEntry->entryTypeSymbol());
+                else if (i_iRole == Qt::DecorationRole) {
+                    varData = CModeldxTreeTestSteps::getIcon(pTreeEntry->entryTypeSymbol());
                 }
-                else if(i_iRole == Qt::FontRole)
-                {
+                else if (i_iRole == Qt::FontRole) {
                     QFont fnt;
-
-                    if( pTestStep != nullptr && pTestStep == m_pTestStepCurr )
-                    {
+                    if (pTestStep != nullptr && pTestStep == m_pTestStepCurr) {
                         fnt.setBold(true);
                     }
-                    else if( pTestStepGroup != nullptr && m_pTestStepCurr != nullptr )
-                    {
-                        if( m_pTestStepCurr->isChildOf(pTestStepGroup) )
-                        {
+                    else if (pTestStepGroup != nullptr && m_pTestStepCurr != nullptr) {
+                        if (m_pTestStepCurr->isChildOf(pTestStepGroup)) {
                             fnt.setBold(true);
                         }
                     }
@@ -381,24 +326,17 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
                 }
                 break;
             }
-            case EColumnBreakpoint:
-            {
-                if( pTestStep != nullptr )
-                {
-                    if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                    {
+            case EColumnBreakpoint: {
+                if (pTestStep != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
                         varData = pTestStep->isBreakpointSet();
                     }
-                    else if( i_iRole == Qt::ForegroundRole )
-                    {
-                        if( pTestStep->isBreakpointSet() )
-                        {
-                            if( pTestStep->isBreakpointEnabled() )
-                            {
+                    else if (i_iRole == Qt::ForegroundRole) {
+                        if (pTestStep->isBreakpointSet()) {
+                            if (pTestStep->isBreakpointEnabled()) {
                                 varData = QColor(Qt::red);
                             }
-                            else
-                            {
+                            else {
                                 varData = QColor(Qt::darkGray);
                             }
                         }
@@ -406,185 +344,132 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
                 }
                 break;
             }
-            case EColumnEnabled:
-            {
-                if( pTestStepGroup != nullptr || pTestStep != nullptr )
-                {
-                    if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                    {
+            case EColumnEnabled: {
+                if (pTestStepGroup != nullptr || pTestStep != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
                         varData = static_cast<int>(pTestStepEntry->getEnabled());
                     }
                 }
                 break;
             }
-            case EColumnResult:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
+            case EColumnResult: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
                     varData = testResult.toString();
                 }
-                else if( i_iRole == Qt::ForegroundRole )
-                {
-                    if( testResult == ETestResult::TestFailed )
-                    {
+                else if (i_iRole == Qt::ForegroundRole) {
+                    if (testResult == ETestResult::TestFailed) {
                         varData = QColor(Qt::red);
                     }
-                    else if( testResult == ETestResult::TestPassed )
-                    {
+                    else if (testResult == ETestResult::TestPassed) {
                         varData = QColor(Qt::darkGreen);
                     }
-                    else if( testResult == ETestResult::TestSkipped )
-                    {
+                    else if (testResult == ETestResult::TestSkipped) {
                         varData = QColor(Qt::darkGray);
                     }
-                    else
-                    {
+                    else {
                         varData = QColor(Qt::blue);
                     }
                 }
                 break;
             }
-            case EColumnDuration:
-            {
-                if( pTestStepEntry != nullptr )
-                {
-                    if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                    {
-                        if( testResult == ETestResult::Undefined )
-                        {
+            case EColumnDuration: {
+                if (pTestStepEntry != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                        if (testResult == ETestResult::Undefined) {
                             varData = "...";
                         }
-                        else
-                        {
+                        else {
                             varData = pTestStepEntry->testDuration2StrInBestUnit();
                         }
                     }
                 }
                 break;
             }
-            case EColumnOperation:
-            {
-                if( pTestStep != nullptr )
-                {
-                    if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                    {
+            case EColumnOperation: {
+                if (pTestStep != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
                         varData = pTestStep->getOperation();
                     }
-                    else if( i_iRole == Qt::ToolTipRole )
-                    {
+                    else if (i_iRole == Qt::ToolTipRole) {
                         varData = pTestStep->getToolTip();
                     }
                 }
                 break;
             }
-            case EColumnDescription:
-            {
-                if( pTestStep != nullptr )
-                {
-                    if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                    {
+            case EColumnDescription: {
+                if (pTestStep != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
                         varData = pTestStep->getDescription();
                     }
-                    else if( i_iRole == Qt::ToolTipRole )
-                    {
+                    else if (i_iRole == Qt::ToolTipRole) {
                         varData = pTestStep->getToolTip();
                     }
                 }
                 break;
             }
-            case EColumnExpectedValues:
-            {
-                if( pTestStep != nullptr )
-                {
-                    if(i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole)
-                    {
+            case EColumnExpectedValues: {
+                if (pTestStep != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
                         bool bShow = true;
-
-                        if(m_bShowExpectedAndResultValuesOnlyIfTestStepFailed)
-                        {
-                            if(testResult != ETestResult::TestFailed)
-                            {
+                        if (m_bShowExpectedAndResultValuesOnlyIfTestStepFailed) {
+                            if (testResult != ETestResult::TestFailed) {
                                 bShow = false;
                             }
                         }
-                        if(bShow)
+                        if (bShow)
                         {
                             varData = pTestStep->getExpectedValues().join("\n");
                         }
                     }
-                    else if(i_iRole == Qt::ToolTipRole)
-                    {
+                    else if (i_iRole == Qt::ToolTipRole) {
                         varData = pTestStep->getToolTip();
                     }
                 }
                 break;
             }
-            case EColumnResultValues:
-            {
-                if( pTestStep != nullptr )
-                {
-                    if(i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole)
-                    {
-                        QStringList strlstExpectedValues;
-                        QStringList strlstResultValues;
-                        QString     strExpectedVal;
-                        QString     strResultVal;
-                        int         idxVal;
-                        bool        bShow = true;
-
-                        if(m_bShowExpectedAndResultValuesOnlyIfTestStepFailed)
-                        {
-                            if(testResult != ETestResult::TestFailed)
-                            {
+            case EColumnResultValues: {
+                if (pTestStep != nullptr) {
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                        bool bShow = true;
+                        if (m_bShowExpectedAndResultValuesOnlyIfTestStepFailed) {
+                            if (testResult != ETestResult::TestFailed) {
                                 bShow = false;
                             }
                         }
-                        if(bShow)
-                        {
-                            strlstExpectedValues = pTestStep->getExpectedValues();
-                            strlstResultValues = pTestStep->getResultValues();
-
-                            for(idxVal = 0; idxVal < strlstResultValues.size(); idxVal++)
-                            {
-                                strResultVal = strlstResultValues[idxVal];
-
-                                if(idxVal < strlstExpectedValues.size())
-                                {
+                        if (bShow) {
+                            QStringList strlstExpectedValues = pTestStep->getExpectedValues();
+                            QStringList strlstResultValues = pTestStep->getResultValues();
+                            for (int idxVal = 0; idxVal < strlstResultValues.size(); idxVal++) {
+                                QString strResultVal = strlstResultValues[idxVal];
+                                QString strExpectedVal;
+                                if (idxVal < strlstExpectedValues.size()) {
                                     strExpectedVal = strlstExpectedValues[idxVal];
                                 }
-                                else
-                                {
+                                else {
                                     strExpectedVal = "";
                                 }
-                                if(strResultVal.compare(strExpectedVal, Qt::CaseSensitive) != 0)
-                                {
+                                if (strResultVal.compare(strExpectedVal, Qt::CaseSensitive) != 0) {
                                     strlstResultValues[idxVal] = "!! " + strResultVal + " !!";
                                 }
                             }
                             varData = strlstResultValues.join("\n");
                         }
                     }
-                    else if(i_iRole == Qt::ToolTipRole)
-                    {
+                    else if (i_iRole == Qt::ToolTipRole) {
                         varData = pTestStep->getToolTip();
                     }
                 }
                 break;
             }
-            default:
-            {
+            default: {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( pIdxTreeEntry != nullptr )
-
+        }
+    }
     #ifdef ZS_TRACE_GUI_MODELS
-    if(mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose))
-    {
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsVerbose)) {
         mthTracer.setMethodReturn(varData.toString());
     }
     #endif
-
     return varData;
-
 } // data

@@ -28,7 +28,6 @@ may result in using the software modules.
 #define ZSSysGUI_LoggerIdxTreeModel_h
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
-#include "ZSSysGUI/ZSSysIdxTreeThreadSafeModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
 namespace ZS::System
@@ -40,7 +39,7 @@ class CIdxTreeLoggers;
 namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public CThreadSafeIdxTreeModel
+class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
@@ -62,20 +61,20 @@ public: // type definitions and constants
         EColumnCount
     };
 public: // class methods
-    static QIcon GetIcon( const QString& i_strEntryType );
+    static QIcon GetIcon(const QString& i_strEntryType);
 public: // ctors and dtor
-    CModelIdxTreeLoggers(CIdxTreeLoggers* i_pIdxTree = nullptr, QObject* i_pObjParent = nullptr);
+    CModelIdxTreeLoggers(QObject* i_pObjParent = nullptr);
     virtual ~CModelIdxTreeLoggers();
 public: // instance methods
-    CIdxTreeLoggers* idxTree();
-public: // instance methods
-    //virtual void reset();
+    void setEnabled(CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled);
+    void setLogLevel(CIdxTreeEntry* i_pTreeEntry, ELogDetailLevel i_detailLevel);
+    void setDataFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
 public: // overridables of base class QAbstractItemModel
-    virtual int columnCount( const QModelIndex& i_modelIdxParent = QModelIndex() ) const override;
-    virtual QVariant headerData( int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const;
-    virtual Qt::ItemFlags flags( const QModelIndex& i_modelIdx ) const override;
-    virtual QVariant data( const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole ) const override;
-    virtual bool setData( const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole ) override;
+    virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const;
+    virtual Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
+    virtual QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
+    virtual bool setData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) override;
 protected: // class members (hiding class members of base class CIdxTreeModel)
     static bool     s_bIconsCreated;
     static QPixmap* s_pPxmBranchEntryNormalOff;

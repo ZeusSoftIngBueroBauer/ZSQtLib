@@ -322,19 +322,19 @@ void CWdgtIdxTree::onTreeViewCurrentRowChanged(
         /* strMethodInArgs    */ strMthInArgs );
 
     if (i_modelIdxCurr.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
-        CModelIdxTreeEntry* pModelTreeEntryBranch = nullptr;
-        if (pModelTreeEntry != nullptr) {
-            if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-                pModelTreeEntryBranch = pModelTreeEntry;
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
+        CIdxTreeEntry* pTreeEntryBranch = nullptr;
+        if (pTreeEntry != nullptr) {
+            if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+                pTreeEntryBranch = pTreeEntry;
             }
         }
-        if (pModelTreeEntryBranch != nullptr) {
+        if (pTreeEntryBranch != nullptr) {
             if (m_pEdtBranch != nullptr) {
-                m_pEdtBranch->setText(pModelTreeEntryBranch->keyInTree());
+                m_pEdtBranch->setText(pTreeEntryBranch->keyInTree());
             }
             if (m_pWdgtTableViewBranchContent != nullptr) {
-                m_pWdgtTableViewBranchContent->setKeyInTreeOfRootEntry(pModelTreeEntryBranch->keyInTree());
+                m_pWdgtTableViewBranchContent->setKeyInTreeOfRootEntry(pTreeEntryBranch->keyInTree());
             }
         }
         else {

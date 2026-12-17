@@ -13,9 +13,6 @@ Content: This file is part of the ZSQtLib.
 
 *******************************************************************************/
 
-#include <QtGui/QBitmap>
-#include <QtGui/QPainter>
-
 #include "ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeModel.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
@@ -24,6 +21,9 @@ Content: This file is part of the ZSQtLib.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtGui/QBitmap>
+#include <QtGui/QPainter>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -46,21 +46,21 @@ CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
     CDrawingScene* i_pDrawingScene, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
     CIdxTreeModel(
-        i_pDrawingScene->getGraphObjsIdxTree(),
-        true, (Qt::CopyAction | Qt::MoveAction),
-        i_pObjParent, NameSpace() + "::Widgets::TreeView", ClassName()),
-    m_pDrawingScene(i_pDrawingScene),
-    m_iconRootEntry(),
-    m_iconSelectionPointEntry(),
-    m_iconLabelEntry(),
-    m_iconBranchEntry(),
-    m_iconLeaveEntry()
+        /* strName              */ "GraphObjsTree",
+        /* bNamesAreEditable    */ true,
+        /* supportedDropActions */ (Qt::CopyAction | Qt::MoveAction),
+        /* pObjParent           */ i_pObjParent,
+        /* strNameSpace         */ NameSpace() + "::Widgets::TreeView",
+        /* strClassName         */ ClassName()),
+    m_pDrawingScene(i_pDrawingScene)
 {
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "ctor",
         /* strAddInfo   */ "" );
+
+    setIdxTree(i_pDrawingScene->getGraphObjsIdxTree());
 
     QPixmap pxmRootEntryNormalOff(":/ZS/TreeView/FileExplorer/TreeViewFileExplorerBranchEntryNormalOff.png");
     QPixmap pxmRootEntryNormalOn(":/ZS/TreeView/FileExplorer/TreeViewFileExplorerBranchEntryNormalOn.png");
@@ -111,15 +111,7 @@ CModelIdxTreeGraphObjs::~CModelIdxTreeGraphObjs()
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strAddInfo   */ "" );
-
-    m_pDrawingScene = nullptr;
-    //m_iconRootEntry;
-    //m_iconSelectionPointEntry;
-    //m_iconLabelEntry;
-    //m_iconBranchEntry;
-    //m_iconLeaveEntry;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // must overridables of base class QAbstractItemModel
@@ -130,13 +122,10 @@ QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRol
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if(m_pTrcAdminObjNoisyMethods != nullptr && m_pTrcAdminObjNoisyMethods->areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        strMthInArgs = "ModelIdx {" + modelIdx2Str(i_modelIdx) + "}";
-        strMthInArgs += ", Role: " + qItemDataRole2Str(i_iRole);
+    if (areMethodCallsActive(m_pTrcAdminObjNoisyMethods, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdx {" + modelIdx2Str(i_modelIdx) + "}" +
+            ", Role: " + qItemDataRole2Str(i_iRole);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObjNoisyMethods,
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -144,49 +133,27 @@ QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRol
         /* strAddInfo   */ strMthInArgs );
 
     QVariant varData;
-
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-    if( i_modelIdx.isValid() )
-    {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid()) {
+        pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
-
-    CIdxTreeEntry* pIdxTreeEntry = nullptr;
-
-    if( pModelTreeEntry != nullptr )
-    {
-        pIdxTreeEntry = m_pIdxTree->findEntry(pModelTreeEntry->keyInTree());
-    }
-
-    if( pIdxTreeEntry != nullptr )
-    {
-        QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(pIdxTreeEntry);
-        CGraphObj*     pGraphObj     = dynamic_cast<CGraphObj*>(pIdxTreeEntry);
-
-        if( i_modelIdx.column() == EColumnTreeEntryName )
-        {
-            if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-            {
-                varData = pIdxTreeEntry->name();
+    if (pTreeEntry != nullptr) {
+        QGraphicsItem* pGraphicsItem = dynamic_cast<QGraphicsItem*>(pTreeEntry);
+        CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
+        if (i_modelIdx.column() == EColumnTreeEntryName) {
+            if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                varData = pTreeEntry->name();
             }
-            else if( i_iRole == Qt::DecorationRole )
-            {
-                if( pIdxTreeEntry->isRoot() )
-                {
+            else if (i_iRole == Qt::DecorationRole) {
+                if (pTreeEntry->isRoot()) {
                     varData = m_iconRootEntry;
                 }
-                else if( pGraphObj != nullptr && pGraphicsItem != nullptr )
-                {
-                    CObjFactory* pObjFactory = nullptr;
-
-                    pObjFactory = CObjFactory::findObjFactory(pGraphObj->factoryGroupName(), pGraphObj->typeAsString());
-
-                    if( pObjFactory != nullptr )
-                    {
+                else if (pGraphObj != nullptr && pGraphicsItem != nullptr) {
+                    CObjFactory* pObjFactory =
+                        CObjFactory::findObjFactory(pGraphObj->factoryGroupName(), pGraphObj->typeAsString());
+                    if (pObjFactory != nullptr) {
                         QPixmap pxm = pObjFactory->toolIconPixmap();
-                        if( pGraphicsItem->isSelected() )
-                        {
+                        if (pGraphicsItem->isSelected()) {
                             QPainter painter(&pxm);
                             painter.setPen(Qt::red);
                             painter.setBrush(Qt::white);
@@ -195,20 +162,16 @@ QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRol
                         }
                         varData = pxm;
                     }
-                    else if( pGraphObj->isSelectionPoint() )
-                    {
+                    else if (pGraphObj->isSelectionPoint()) {
                         varData = m_iconSelectionPointEntry;
                     }
-                    else if( pGraphObj->isLabel() )
-                    {
+                    else if (pGraphObj->isLabel()) {
                         varData = m_iconLabelEntry;
                     }
-                    else if( pIdxTreeEntry->isBranch() )
-                    {
+                    else if (pTreeEntry->isBranch()) {
                         varData = m_iconBranchEntry;
                     }
-                    else
-                    {
+                    else {
                         varData = m_iconLeaveEntry;
                     }
                     #pragma message(__TODO__"Small icons for states")
@@ -218,15 +181,12 @@ QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRol
                     }
                     if( pGraphicsItem->isSelected() ) {
                     }
-                } // if( pGraphObj != nullptr && pGraphicsItem != nullptr )
-            } // if( i_iRole == Qt::DecorationRole )
-        } // if( i_modelIdx.column() == EColumnTreeEntryName )
-
+                }
+            }
+        }
         else {
             varData = CIdxTreeModel::data(i_modelIdx, i_iRole);
         }
-    } // if( pIdxTreeEntry != nullptr )
-
+    }
     return varData;
-
-} // data
+}

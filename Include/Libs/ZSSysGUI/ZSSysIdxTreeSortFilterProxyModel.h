@@ -27,9 +27,7 @@ may result in using the software modules.
 #ifndef ZSSysGUI_IdxTreeSortFilterProxyModel_h
 #define ZSSysGUI_IdxTreeSortFilterProxyModel_h
 
-//#include "ZSSysGUI/ZSSysIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
-#include "ZSSys/ZSSysIdxTree.h"
 #include <QtCore/qsortfilterproxymodel.h>
 
 namespace ZS::System
@@ -73,7 +71,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CSortFilterProxyIdxTreeModel"; }
 public: // ctors and dtor
-    CSortFilterProxyIdxTreeModel(CIdxTree* i_pIdxTree, QObject* i_pObjParent = nullptr);
+    CSortFilterProxyIdxTreeModel(const QString& i_strName, QObject* i_pObjParent = nullptr);
     virtual ~CSortFilterProxyIdxTreeModel();
 #if 0
 signals:
@@ -187,26 +185,6 @@ protected: // reimplemented to trace emitting signals for debugging purposes
 protected: // class members
     static int s_iInstCount;
 protected: // instance members
-    /*!< Pointer to index tree which should be indicated by the tree view
-         connected to the model. */
-    CIdxTree* m_pIdxTree = nullptr;
-    /*!< Flag to indicate whether the names of the tree entries may be changed
-         by the delegate assigned to the tree view.
-         Default: true */
-    bool m_bNamesAreEditable = true;
-    /*!< Drop actions the model supports.
-         Defaults is (Qt::CopyAction | Qt::MoveAction) */
-    Qt::DropActions m_supportedDropActions;
-    /*!< true if leaves should not be indicated.
-         false otherwise. */
-    bool m_bExcludeLeaves = false;
-    /*!< Sort order in which the entries should be indicated by the tree view. */
-    EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::ConfigAscending;
-    /*!< Most recently calculated column widths. */
-    QVector<int> m_ariClmWidths;
-    /*!< Flag to indicate that the model is being destroyed to optimize (speed up)
-         clearing the tree by suppressing emitting signals (begin/endRemoveRows). */
-    bool m_bIsAboutToBeDestroyed = false;
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.
          The object will not be created if the index tree's belongs to the trace server. */

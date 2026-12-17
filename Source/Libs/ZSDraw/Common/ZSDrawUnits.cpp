@@ -120,15 +120,15 @@ CUnitsLength::CUnitsLength(CIdxTreeEntry* i_pParentBranch) :
     //m_treeEntryPixel.setFactorConvertFromSIUnit();
 
     // To allow "short" unit strings like "mm" we add shortcuts to each unit.
-    m_pTree->addShortcut(&m_treeEntryMicroMeter, "um");
-    m_pTree->addShortcut(&m_treeEntryMilliMeter, "mm");
-    m_pTree->addShortcut(&m_treeEntryCentiMeter, "cm");
-    m_pTree->addShortcut(&m_treeEntryDeziMeter, "dm");
-    m_pTree->addShortcut(&m_treeEntryMeter, "m");
-    m_pTree->addShortcut(&m_treeEntryKiloMeter, "km");
-    m_pTree->addShortcut(&m_treeEntryInch, "in");
-    m_pTree->addShortcut(&m_treeEntryPixel, "px");
-    m_pTree->addShortcut(&m_treeEntryDots, "dots");
+    m_pIdxTree->addShortcut(&m_treeEntryMicroMeter, "um");
+    m_pIdxTree->addShortcut(&m_treeEntryMilliMeter, "mm");
+    m_pIdxTree->addShortcut(&m_treeEntryCentiMeter, "cm");
+    m_pIdxTree->addShortcut(&m_treeEntryDeziMeter, "dm");
+    m_pIdxTree->addShortcut(&m_treeEntryMeter, "m");
+    m_pIdxTree->addShortcut(&m_treeEntryKiloMeter, "km");
+    m_pIdxTree->addShortcut(&m_treeEntryInch, "in");
+    m_pIdxTree->addShortcut(&m_treeEntryPixel, "px");
+    m_pIdxTree->addShortcut(&m_treeEntryDots, "dots");
 
     // reasonable value close to what many monitors are using
     setScreenResolutionInPxPerMM(4.0);
@@ -434,8 +434,8 @@ CUnitsAngle::CUnitsAngle( CIdxTreeEntry* i_pParentBranch ) :
     initialize(false);
 
     // To allow "short" unit strings like "°" we add shortcuts to each unit.
-    //m_pTree->addShortcut(&m_treeEntryDegree, QString::fromLatin1("°"));
-    m_pTree->addShortcut(&m_treeEntryDegree, ZS::System::Math::c_chSymbolDegree);
+    //m_pIdxTree->addShortcut(&m_treeEntryDegree, QString::fromLatin1("°"));
+    m_pIdxTree->addShortcut(&m_treeEntryDegree, ZS::System::Math::c_chSymbolDegree);
 
 } // ctor
 

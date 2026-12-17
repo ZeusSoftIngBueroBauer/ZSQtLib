@@ -29,23 +29,16 @@ may result in using the software modules.
 #include "ZSPhysValGUI/ZSPhysTreeEntriesWdgt.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
 
+#include <QtCore/qabstractitemmodel.h>
 #include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qsplitter.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
 
 using namespace ZS::System;
-using namespace ZS::System::GUI;
 using namespace ZS::PhysVal;
 using namespace ZS::PhysVal::GUI;
 
@@ -60,14 +53,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtUnits::CWdgtUnits(
-    QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
-    m_pLytMain(nullptr),
-    m_pSplitter(nullptr),
-    m_pWdgtTreeView(nullptr),
-    m_pWdgtTreeEntries(nullptr)
+    QWidget(i_pWdgtParent, i_wflags)
 {
     setObjectName( CIdxTreeUnits::GetInstance()->objectName() );
 
@@ -101,41 +89,28 @@ CWdgtUnits::CWdgtUnits(
     //===================
 
     QSettings settings;
-
     restoreGeometry( settings.value(ClassName() + "/" + objectName() + "/Geometry").toByteArray() );
-
     QList<int> listSizes = m_pSplitter->sizes();
-    for( int idx = 0; idx < listSizes.count(); idx++ )
-    {
+    for (int idx = 0; idx < listSizes.count(); idx++) {
         listSizes[idx] = settings.value( ClassName() + "/" + objectName() + "/SplitterHeight" + QString::number(idx), 50 ).toInt();
     }
     m_pSplitter->setSizes(listSizes);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtUnits::~CWdgtUnits()
 //------------------------------------------------------------------------------
 {
     QSettings settings;
-
     QList<int> listSizes = m_pSplitter->sizes();
-    for( int idx = 0; idx < listSizes.count(); idx++ )
-    {
+    for (int idx = 0; idx < listSizes.count(); idx++) {
         settings.setValue( ClassName() + "/" + objectName() + "/SplitterHeight" + QString::number(idx), listSizes[idx] );
     }
     settings.setValue( ClassName() + "/" + objectName() + "/Geometry", saveGeometry());
-
     QObject::disconnect(
         m_pWdgtTreeView, &CWdgtUnitsTree::currentRowChanged,
         this, &CWdgtUnits::onTreeViewCurrentRowChanged );
-
-    m_pLytMain = nullptr;
-    m_pSplitter = nullptr;
-    m_pWdgtTreeView = nullptr;
-    m_pWdgtTreeEntries = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected slots:
@@ -143,20 +118,15 @@ protected slots:
 
 //------------------------------------------------------------------------------
 void CWdgtUnits::onTreeViewCurrentRowChanged(
-    const QModelIndex& i_modelIdxCurr,
-    const QModelIndex& i_modelIdxPrev )
+    const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdxCurr.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
-
-        if( pModelTreeEntry != nullptr )
-        {
-            m_pWdgtTreeEntries->setKeyInTreeOfRootEntry(pModelTreeEntry->keyInTree());
+    if (i_modelIdxCurr.isValid()) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdxCurr.internalPointer());
+        if (pTreeEntry != nullptr) {
+            m_pWdgtTreeEntries->setKeyInTreeOfRootEntry(pTreeEntry->keyInTree());
         }
-        else
-        {
+        else {
             m_pWdgtTreeEntries->setKeyInTreeOfRootEntry("");
         }
     }

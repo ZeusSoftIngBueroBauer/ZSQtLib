@@ -30,13 +30,8 @@ may result in using the software modules.
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -57,7 +52,7 @@ public: // class methods
 CDlgTrcAdminObjEditFilterExpressions* CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
     const QString& i_strDlgTitle,
     const QString& i_strObjName,
-    CIdxTreeTrcAdminObjs* i_pIdxTree,
+    CModelIdxTreeTrcAdminObjs* i_pModel,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags )
 //------------------------------------------------------------------------------
@@ -69,7 +64,7 @@ CDlgTrcAdminObjEditFilterExpressions* CDlgTrcAdminObjEditFilterExpressions::Crea
     return new CDlgTrcAdminObjEditFilterExpressions(
         /* strDlgTitle */ i_strDlgTitle,
         /* strObjName  */ i_strObjName,
-        /* pIdxTree    */ i_pIdxTree,
+        /* pModel      */ i_pModel,
         /* pWdgtParent */ i_pWdgtParent,
         /* wFlags      */ i_wFlags );
 }
@@ -89,7 +84,7 @@ protected: // ctor
 CDlgTrcAdminObjEditFilterExpressions::CDlgTrcAdminObjEditFilterExpressions(
     const QString& i_strDlgTitle,
     const QString& i_strObjName,
-    CIdxTreeTrcAdminObjs* i_pIdxTree,
+    CModelIdxTreeTrcAdminObjs* i_pModel,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags ) :
 //------------------------------------------------------------------------------
@@ -100,20 +95,12 @@ CDlgTrcAdminObjEditFilterExpressions::CDlgTrcAdminObjEditFilterExpressions(
         /* strObjName   */ i_strObjName,
         /* pWdgtParent  */ i_pWdgtParent,
         /* wFlags       */ i_wFlags ),
-    m_pIdxTree(i_pIdxTree),
-    m_strKeyInTree(),
-    m_eFilter(EMethodTraceFilterProperty::Undefined),
-    m_pLyt(nullptr),
-    m_pWdgtEditFilterExpressions(nullptr),
-    m_pLytLineBtns(nullptr),
-    m_pBtnApply(nullptr),
-    m_pBtnOk(nullptr),
-    m_pBtnCancel(nullptr)
+    m_pModel(i_pModel)
 {
     m_pLyt = new QVBoxLayout();
     setLayout(m_pLyt);
 
-    m_pWdgtEditFilterExpressions = new CWdgtTrcAdminObjEditFilterExpressions(i_pIdxTree);
+    m_pWdgtEditFilterExpressions = new CWdgtTrcAdminObjEditFilterExpressions(m_pModel);
     m_pLyt->addWidget(m_pWdgtEditFilterExpressions);
     QObject::connect(
         m_pWdgtEditFilterExpressions, &CWdgtTrcAdminObjEditFilterExpressions::contentChanged,
@@ -149,8 +136,7 @@ CDlgTrcAdminObjEditFilterExpressions::CDlgTrcAdminObjEditFilterExpressions(
     QObject::connect(
         m_pBtnCancel, &QPushButton::clicked,
         this, &CDlgTrcAdminObjEditFilterExpressions::onBtnCancelClicked);
-
-} // ctor
+}
 
 /*==============================================================================
 public: // dtor
@@ -160,15 +146,6 @@ public: // dtor
 CDlgTrcAdminObjEditFilterExpressions::~CDlgTrcAdminObjEditFilterExpressions()
 //------------------------------------------------------------------------------
 {
-    m_pIdxTree = nullptr;
-    //m_strKeyInTree;
-    m_eFilter = static_cast<EMethodTraceFilterProperty>(0);
-    m_pLyt = nullptr;
-    m_pWdgtEditFilterExpressions = nullptr;
-    m_pLytLineBtns = nullptr;
-    m_pBtnApply = nullptr;
-    m_pBtnOk = nullptr;
-    m_pBtnCancel = nullptr;
 }
 
 /*==============================================================================

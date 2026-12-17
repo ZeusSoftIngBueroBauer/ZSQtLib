@@ -180,7 +180,7 @@ QString CModelPhysUnitsGrp::modelIdx2Str(
     if( !i_modelIdx.isValid() ) {
         str = "Invalid";
     } else {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         str  = "Row: " + QString::number(i_modelIdx.row());
         if( i_iRole >= static_cast<int>(CModelPhysUnitsGrp::ERole::FirstDataColumnRole) ) {
             str += ", Clm: " + QString::number(i_modelIdx.column());
@@ -189,7 +189,7 @@ QString CModelPhysUnitsGrp::modelIdx2Str(
         } else {
             str += ", Clm: " + QString::number(i_modelIdx.column());
         }
-        str += ", Entry: " + QString(pModelTreeEntry == nullptr ? "nullptr" : pModelTreeEntry->keyInTree());
+        str += ", Entry: " + QString(pTreeEntry == nullptr ? "nullptr" : pTreeEntry->keyInTree());
         if( i_bIncludeId ) {
             str += ", Id: " + QString::number(i_modelIdx.internalId()) + " (" + pointer2Str(i_modelIdx.internalPointer()) + ")";
         }
@@ -204,25 +204,18 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CModelPhysUnitsGrp::CModelPhysUnitsGrp(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CIdxTreeBranchContentModel(CIdxTreeUnits::GetInstance(), i_pObjParent),
-    m_viewMode(EViewModeNormal),
-    m_pUnitsGrp(nullptr)
+    CIdxTreeBranchContentModel(CIdxTreeUnits::GetInstance(), i_pObjParent)
 {
     fillRoleNames();
 
     #ifdef ZS_TRACE_GUI_MODELS
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
-    }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "ctor",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ "" );
     #endif
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CModelPhysUnitsGrp::~CModelPhysUnitsGrp()
@@ -235,11 +228,7 @@ CModelPhysUnitsGrp::~CModelPhysUnitsGrp()
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
     #endif
-
-    m_viewMode = static_cast<EViewMode>(0);
-    m_pUnitsGrp = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods

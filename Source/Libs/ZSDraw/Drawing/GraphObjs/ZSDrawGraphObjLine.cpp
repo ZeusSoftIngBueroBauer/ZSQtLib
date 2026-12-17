@@ -2347,8 +2347,8 @@ QVariant CGraphObjLine::itemChange( GraphicsItemChange i_change, const QVariant&
     if (bZValueChanged) {
         emit_zValueChanged(zValue());
     }
-    if (bTreeEntryChanged && m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (bTreeEntryChanged && m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {

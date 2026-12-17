@@ -439,15 +439,15 @@ public: // instance methods
 //    // expanded states of the nodes the exanded state of the model nodes
 //    // is saved. After the model has been sorted the expanded states are recalled.
 //
-//    QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = pModel->treeEntriesMap();
+//    QMap<QString, CIdxTreeEntry*> mappTreeEntries = pModel->treeEntriesMap();
 //    QStringList strlstKeysOfExpandedModelEntries;
-//    CModelIdxTreeEntry* pModelBranch;
+//    CIdxTreeEntry* pModelBranch;
 //
-//    for (auto pModelTreeEntry : mappTreeEntries) {
-//        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-//            pModelBranch = pModelTreeEntry;
+//    for (auto pTreeEntry : mappTreeEntries) {
+//        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+//            pModelBranch = pTreeEntry;
 //            if (pModelBranch->isExpanded() && pModel->areAllParentBranchesExpanded(pModelBranch)) {
-//                strlstKeysOfExpandedModelEntries << pModelTreeEntry->keyInTree();
+//                strlstKeysOfExpandedModelEntries << pTreeEntry->keyInTree();
 //            }
 //        }
 //    }
@@ -539,17 +539,14 @@ void CTreeViewGraphObjs::expandRecursive( const QModelIndex& i_modelIdx )
         /* strMethod    */ "expandRecursive",
         /* strMthInArgs */ strMthInArgs );
 
-    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-    if (pModelTreeEntry != nullptr) {
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
+    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
             expand(i_modelIdx);
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            CModelIdxTreeEntry* pModelTreeEntryChild;
-            QModelIndex modelIdxChild;
-            for (int idxEntry = 0; idxEntry < pModelBranch->count(); ++idxEntry) {
-                pModelTreeEntryChild = pModelBranch->at(idxEntry);
-                if (pModelTreeEntryChild->isRoot() || pModelTreeEntryChild->isBranch()) {
-                    modelIdxChild = model()->index(idxEntry, 0, i_modelIdx);
+            for (int idxEntry = 0; idxEntry < pTreeEntry->count(); ++idxEntry) {
+                CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
+                if (pTreeEntryChild->isBranch()) {
+                    QModelIndex modelIdxChild = model()->index(idxEntry, 0, i_modelIdx);
                     expandRecursive(modelIdxChild);
                 }
             }
@@ -571,15 +568,13 @@ void CTreeViewGraphObjs::collapseRecursive( const QModelIndex& i_modelIdx )
         /* strMethod    */ "collapseRecursive",
         /* strMthInArgs */ strMthInArgs );
 
-    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-    if (pModelTreeEntry != nullptr) {
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            QModelIndex modelIdx;
-            for (int idxEntry = 0; idxEntry < pModelBranch->count(); ++idxEntry) {
-                pModelTreeEntry = pModelBranch->at(idxEntry);
-                if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-                    modelIdx = model()->index(idxEntry, 0, i_modelIdx);
+    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            for (int idxEntry = 0; idxEntry < pTreeEntry->count(); ++idxEntry) {
+                CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
+                if (pTreeEntry->isBranch()) {
+                    QModelIndex modelIdx = model()->index(idxEntry, 0, i_modelIdx);
                     collapseRecursive(modelIdx);
                 }
             }
@@ -610,7 +605,6 @@ void CTreeViewGraphObjs::expand( const QModelIndex& i_modelIdx )
     // nodes of the tree view. This is a workaround to store the "expanded"
     // state of the model tree node in order to restore this state on changing
     // the sort order of the model.
-
     QTreeView::expand(i_modelIdx);
     if (i_modelIdx.isValid()) {
         onExpanded(i_modelIdx);
@@ -635,7 +629,6 @@ void CTreeViewGraphObjs::collapse( const QModelIndex& i_modelIdx )
     // nodes of the tree view. This is a workaround to store the "expanded"
     // state of the model tree node in order to restore this state on changing
     // the sort order of the model.
-
     QTreeView::collapse(i_modelIdx);
     if (i_modelIdx.isValid()) {
         onCollapsed(i_modelIdx);
@@ -662,10 +655,9 @@ void CTreeViewGraphObjs::onCollapsed( const QModelIndex& i_modelIdx )
 
     if (i_modelIdx.isValid()) {
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            //pModelIdxTree->setIsExpanded(pModelBranch, false);
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            //pModelIdxTree->setIsExpanded(pTreeEntry, false);
         }
     }
 }
@@ -692,10 +684,9 @@ void CTreeViewGraphObjs::onExpanded( const QModelIndex& i_modelIdx )
         #endif
 
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            //pModelIdxTree->setIsExpanded(pModelBranch, true);
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            //pModelIdxTree->setIsExpanded(pTreeEntry, true);
         }
     }
 }
@@ -748,13 +739,13 @@ void CTreeViewGraphObjs::onDrawingSceneSelectionChanged()
     QItemSelectionModel* pSelModel = selectionModel();
     QModelIndex modelIdxSelected = pSelModel->currentIndex();
     if (modelIdxSelected.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdxSelected.internalPointer());
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
             strMthInArgs = "ModelIdxSelected {" + CIdxTreeModel::modelIdx2Str(modelIdxSelected) + "}";
             mthTracer.trace(strMthInArgs);
         }
-        if (pModelTreeEntry != nullptr) {
-            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+        if (pTreeEntry != nullptr) {
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
             if (pGraphObj != nullptr && !pGraphObj->isRoot()) {
                 if (!pGraphObj->isSelectionPoint() && !pGraphObj->isLabel()) {
                     pGraphObjDeselected = pGraphObj;
@@ -766,7 +757,6 @@ void CTreeViewGraphObjs::onDrawingSceneSelectionChanged()
     if (pGraphObjDeselected != nullptr) {
         pGraphObjDeselected->setIsHighlighted(false);
     }
-
     QGraphicsItem* pGraphicsItemSelected = nullptr;
     CGraphObj* pGraphObjSelected = nullptr;
     QList<QGraphicsItem*> arpSelectedItems = m_pDrawingScene->selectedItems();
@@ -774,7 +764,6 @@ void CTreeViewGraphObjs::onDrawingSceneSelectionChanged()
         pGraphicsItemSelected = arpSelectedItems.last();
         pGraphObjSelected = dynamic_cast<CGraphObj*>(pGraphicsItemSelected);
     }
-
     if (pGraphObjSelected != nullptr) {
         QModelIndex modelIdx =
             dynamic_cast<CModelIdxTreeGraphObjs*>(model())->index(pGraphObjSelected->keyInTree(), 0);
@@ -830,13 +819,13 @@ void CTreeViewGraphObjs::keyPressEvent( QKeyEvent* i_pEv )
     QItemSelectionModel* pSelModel = selectionModel();
     QModelIndex modelIdxSelected = pSelModel->currentIndex();
     if (modelIdxSelected.isValid()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdxSelected.internalPointer());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdxSelected.internalPointer());
         if (mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
             strMthInArgs = "ModelIdxSelected {" + CIdxTreeModel::modelIdx2Str(modelIdxSelected) + "}";
             mthTracer.trace(strMthInArgs);
         }
 
-        if (pModelTreeEntry != nullptr) {
+        if (pTreeEntry != nullptr) {
             switch (i_pEv->key()) {
                 case Qt::Key_F2: { // Rename
                     // Handled by delegate.
@@ -847,14 +836,14 @@ void CTreeViewGraphObjs::keyPressEvent( QKeyEvent* i_pEv )
                     break;
                 }
                 case Qt::Key_Delete: {
-                    CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+                    CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
                     if (pGraphObj != nullptr && !pGraphObj->isRoot()) {
                         // Selection points and labels cannot be deleted by the user
                         // but will be implicitly deleted if the item is deselected.
                         if (!pGraphObj->isSelectionPoint() && !pGraphObj->isLabel()) {
                             int iRet = QMessageBox::Yes;
                             if (!m_bSilentlyExecuteDeleteRequests) {
-                                QString strMsg = "Do you really want to delete \"" + pModelTreeEntry->keyInTree() + "\"?";
+                                QString strMsg = "Do you really want to delete \"" + pTreeEntry->keyInTree() + "\"?";
                                 iRet = QMessageBox::question(
                                     /* pWdgtParent     */ this,
                                     /* strTitle        */ ZS::System::GUI::getMainWindowTitle(),
@@ -865,7 +854,7 @@ void CTreeViewGraphObjs::keyPressEvent( QKeyEvent* i_pEv )
                             if (iRet == QMessageBox::Yes) {
                                 delete pGraphObj;
                                 pGraphObj = nullptr;
-                                pModelTreeEntry = nullptr;
+                                pTreeEntry = nullptr;
                             }
                         }
                     }
@@ -915,9 +904,9 @@ void CTreeViewGraphObjs::mousePressEvent( QMouseEvent* i_pEv )
             QString strMthInArgs = "ModelIdxPressed {" + CIdxTreeModel::modelIdx2Str(m_modelIdxSelectedOnMousePressEvent) + "}";
             mthTracer.trace(strMthInArgs);
         }
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-        if (pModelTreeEntry != nullptr) {
-            CGraphObj* pGraphObjClicked = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
+        if (pTreeEntry != nullptr) {
+            CGraphObj* pGraphObjClicked = dynamic_cast<CGraphObj*>(pTreeEntry);
             if (pGraphObjClicked != nullptr && !pGraphObjClicked->isRoot()) {
                 QGraphicsItem* pGraphicsItemClicked = dynamic_cast<QGraphicsItem*>(pGraphObjClicked);
                 CGraphObj*     pGraphObj = pGraphObjClicked;
@@ -1001,9 +990,9 @@ void CTreeViewGraphObjs::mouseDoubleClickEvent( QMouseEvent* i_pEv )
             QString strMthInArgs = "ModelIdxClicked {" + CIdxTreeModel::modelIdx2Str(modelIdx) + "}";
             mthTracer.trace(strMthInArgs);
         }
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
-        if (pModelTreeEntry != nullptr) {
-            CGraphObj* pGraphObjClicked = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+        if (pTreeEntry != nullptr) {
+            CGraphObj* pGraphObjClicked = dynamic_cast<CGraphObj*>(pTreeEntry);
             if (pGraphObjClicked != nullptr && !pGraphObjClicked->isRoot()) {
                 QGraphicsItem* pGraphicsItemClicked = dynamic_cast<QGraphicsItem*>(pGraphObjClicked);
                 if (pGraphicsItemClicked != nullptr) {
@@ -1011,7 +1000,7 @@ void CTreeViewGraphObjs::mouseDoubleClickEvent( QMouseEvent* i_pEv )
                     }
                     else if (i_pEv->buttons() & Qt::RightButton) {
                         if (m_pMenuGraphObjContext != nullptr) {
-                            m_pActionGraphObjTitle->setText( "Object: " + pModelTreeEntry->name() );
+                            m_pActionGraphObjTitle->setText( "Object: " + pTreeEntry->name() );
                             m_pMenuGraphObjContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                         }
                         bEventHandled = true;
@@ -1073,9 +1062,9 @@ void CTreeViewGraphObjs::selectionChanged(
 
     QHash<QString, CGraphObj*> hshpGraphObjsSelected;
     for (const auto& modelIdx : i_selected.indexes()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
-        if (pModelTreeEntry != nullptr && !pModelTreeEntry->getIdxTreeEntry()->isAboutToBeDestroyed()) {
-            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+        if (pTreeEntry != nullptr && !pTreeEntry->isAboutToBeDestroyed()) {
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
             if (pGraphObj != nullptr && !pGraphObj->isRoot()) {
                 // Selection points and labels cannot be selected but instead select their parents (if not already selected).
                 if (pGraphObj->isSelectionPoint() || pGraphObj->isLabel()) {
@@ -1094,9 +1083,9 @@ void CTreeViewGraphObjs::selectionChanged(
 
     QHash<QString, CGraphObj*> hshpGraphObjsDeselected;
     for (const auto& modelIdx : i_deselected.indexes()) {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
-        if (pModelTreeEntry != nullptr && !pModelTreeEntry->getIdxTreeEntry()->isAboutToBeDestroyed()) {
-            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+        if (pTreeEntry != nullptr && !pTreeEntry->isAboutToBeDestroyed()) {
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
             if (pGraphObj != nullptr && !pGraphObj->isRoot()) {
                 // Selection points and labels can neither be selected nor deselected.
                 if (pGraphObj->isSelectionPoint() || pGraphObj->isLabel()) {
@@ -1226,17 +1215,17 @@ void CTreeViewGraphObjs::onActionGraphObjDeleteTriggered( bool i_bChecked )
             mthTracer.trace(strMthInArgs);
         }
 
-        CModelIdxTreeEntry* pModelTreeEntry =
-            static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-        if (pModelTreeEntry != nullptr) {
-            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pModelTreeEntry->getIdxTreeEntry());
+        CIdxTreeEntry* pTreeEntry =
+            static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
+        if (pTreeEntry != nullptr) {
+            CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
             if (pGraphObj != nullptr && !pGraphObj->isRoot()) {
                 // Selection points and labels cannot be deleted by the user
                 // but will be implicitly deleted if the item is deselected.
                 if (!pGraphObj->isSelectionPoint() && !pGraphObj->isLabel()) {
                     int iRet = QMessageBox::Yes;
                     if (!m_bSilentlyExecuteDeleteRequests) {
-                        QString strMsg = "Do you really want to delete \"" + pModelTreeEntry->keyInTree() + "\"?";
+                        QString strMsg = "Do you really want to delete \"" + pTreeEntry->keyInTree() + "\"?";
                         iRet = QMessageBox::question(
                             /* pWdgtParent     */ this,
                             /* strTitle        */ ZS::System::GUI::getMainWindowTitle(),
@@ -1247,7 +1236,7 @@ void CTreeViewGraphObjs::onActionGraphObjDeleteTriggered( bool i_bChecked )
                     if (iRet == QMessageBox::Yes) {
                         delete pGraphObj;
                         pGraphObj = nullptr;
-                        pModelTreeEntry = nullptr;
+                        pTreeEntry = nullptr;
                     }
                 }
             }

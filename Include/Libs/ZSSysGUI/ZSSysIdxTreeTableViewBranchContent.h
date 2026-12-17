@@ -32,6 +32,7 @@ may result in using the software modules.
 
 namespace ZS::System
 {
+class CIdxTree;
 class CTrcAdminObj;
 }
 
@@ -48,7 +49,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTableViewIdxTreeBranchContent"; }
 public: // ctors and dtor
-    CTableViewIdxTreeBranchContent( CIdxTree* i_pIdxTree, QWidget* i_pWdgtParent = nullptr );
+    CTableViewIdxTreeBranchContent(const QString& i_strName, QWidget* i_pWdgtParent = nullptr );
     virtual ~CTableViewIdxTreeBranchContent();
 signals:
     void sortOrderChanged(const QString& i_strSortOrder);

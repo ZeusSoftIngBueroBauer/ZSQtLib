@@ -35,11 +35,14 @@ class QLineEdit;
 
 namespace ZS::System
 {
+class CIdxTree;
 class CTrcAdminObj;
 }
 
 namespace ZS::System::GUI
 {
+class CIdxTreeModel;
+
 //******************************************************************************
 class ZSSYSGUIDLL_API CDelegateIdxTree : public QStyledItemDelegate
 //******************************************************************************
@@ -102,13 +105,13 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTreeViewIdxTree"; }
 public: // ctors and dtor
-    CTreeViewIdxTree(CIdxTree* i_pIdxTree, QWidget* i_pWdgtParent = nullptr);
+    CTreeViewIdxTree(const QString& i_strName, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewIdxTree();
 signals:
     void sortOrderChanged(const QString& i_strSortOrder);
     void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 public: // instance methods
-    //void setIdxTree(CIdxTree* i_pIdxTree);
+    void setIdxTree(CIdxTree* i_pIdxTree);
     CIdxTree* idxTree() { return m_pIdxTree; }
 public: // instance methods
     void setExcludeLeaves(bool i_bExcludeLeaves);
@@ -170,13 +173,10 @@ protected slots:
     void onActionLeavePasteTriggered( bool i_bChecked );
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
-protected: // auxiliary instance methods (method tracing)
-    QString modelIndex2String(const QModelIndex& i_modelIdx) const;
 protected: // instance members
     CIdxTree* m_pIdxTree = nullptr;
     CDelegateIdxTree* m_pDelegate = nullptr;
-    bool m_bUseThreadSafeModel = false;
-    QAbstractItemModel* m_pModel = nullptr;
+    CIdxTreeModel* m_pModel = nullptr;
     CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;
     QMenu* m_pMenuBranchContext = nullptr;
     QAction* m_pActionBranchTitle = nullptr;

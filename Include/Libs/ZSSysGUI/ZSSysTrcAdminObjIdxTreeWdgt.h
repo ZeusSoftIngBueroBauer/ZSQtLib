@@ -29,6 +29,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
+
 #include <QtWidgets/qwidget.h>
 
 class QModelIndex;
@@ -67,13 +68,14 @@ protected slots:
     void onBtnTreeViewExpandAllClicked( bool i_bChecked );
     void onBtnTreeViewCollapseAllClicked( bool i_bChecked );
 protected: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree = nullptr;
     QSize m_szBtns;
     QVBoxLayout* m_pLytMain = nullptr;
     QHBoxLayout* m_pLytHeadLine = nullptr;
     QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
     QPushButton* m_pBtnTreeViewExpandAll = nullptr;
     QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
+    CIdxTreeTrcAdminObjs* m_pIdxTree = nullptr;
+    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
     CTreeViewIdxTreeTrcAdminObjs* m_pTreeView = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;

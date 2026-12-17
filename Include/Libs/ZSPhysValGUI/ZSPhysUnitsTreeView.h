@@ -27,31 +27,21 @@ may result in using the software modules.
 #ifndef ZSPhysValGUI_PhysUnitsTreeView_h
 #define ZSPhysValGUI_PhysUnitsTreeView_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "ZSPhysValGUI/ZSPhysValGUIDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
+#include <QtWidgets/qtreeview.h>
 
-namespace ZS
-{
-namespace System
-{
-namespace GUI
+namespace ZS::System::GUI
 {
 class CIdxTreeModel;
 }
-}
-namespace PhysVal
+
+namespace ZS::PhysVal
 {
 class CIdxTreeUnits;
+}
 
-namespace GUI
+namespace ZS::PhysVal::GUI
 {
 //******************************************************************************
 class ZSPHYSVALGUIDLL_API CTreeViewUnits : public QTreeView
@@ -62,7 +52,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::PhysVal::GUI"; }
     static QString ClassName() { return "CTreeViewUnits"; }
 public: // ctors and dtor
-    CTreeViewUnits(QWidget* i_pWdgtParent = nullptr);
+    CTreeViewUnits(ZS::System::GUI::CIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewUnits();
 public: // instance methods (hiding not overridable methods with same name in QTreeView)
     virtual void expandAll();
@@ -81,24 +71,16 @@ protected: // overridables of base class QTreeView
 protected slots:
     void onActionNameSpaceExpandTriggered( bool i_bChecked );
     void onActionNameSpaceCollapseTriggered( bool i_bChecked );
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTreeUnits* m_pIdxTree;
-    ZS::System::GUI::CIdxTreeModel* m_pModel;
-    QMenu* m_pMenuNameSpaceContext;
-    QAction* m_pActionNameSpaceTitle;
-    QAction* m_pActionNameSpaceExpand;
-    QAction* m_pActionNameSpaceCollapse;
+    QMenu* m_pMenuNameSpaceContext = nullptr;
+    QAction* m_pActionNameSpaceTitle = nullptr;
+    QAction* m_pActionNameSpaceExpand = nullptr;
+    QAction* m_pActionNameSpaceCollapse = nullptr;
     QModelIndex m_modelIdxSelectedOnMousePressEvent;
     QModelIndex m_modelIdxSelectedOnMouseReleaseEvent;
 
 }; // class CTreeViewUnits
 
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::PhysVal::GUI
 
 #endif // #ifndef ZSPhysValGUI_PhysUnitsTreeView_h

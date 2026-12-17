@@ -26,6 +26,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContentWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
+#include "ZSSysGUI/ZSSysIdxTreeModel.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysEnumEntry.h"
 #include "ZSSys/ZSSysException.h"

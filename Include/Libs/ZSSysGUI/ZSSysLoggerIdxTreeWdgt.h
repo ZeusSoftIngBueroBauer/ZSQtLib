@@ -27,32 +27,26 @@ may result in using the software modules.
 #ifndef ZSSysGUI_LoggerIdxTreeWdgt_h
 #define ZSSysGUI_LoggerIdxTreeWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
 
-class QAbstractItemModel;
+#include <QtWidgets/qwidget.h>
+
 class QModelIndex;
 class QPushButton;
-class QTreeView;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeLoggers;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
+class CModelIdxTreeLoggers;
+class CTreeViewIdxTreeLoggers;
+
 //******************************************************************************
 class ZSSYSGUIDLL_API CWdgtIdxTreeLoggers : public QWidget
 //******************************************************************************
@@ -71,22 +65,18 @@ protected slots:
     void onBtnTreeViewExpandAllClicked( bool i_bChecked );
     void onBtnTreeViewCollapseAllClicked( bool i_bChecked );
 protected: // instance members
-    QSize               m_szBtns;
-    QVBoxLayout*        m_pLytMain;
-    QHBoxLayout*        m_pLytHeadLine;
-    QPushButton*        m_pBtnTreeViewResizeRowsAndColumnsToContents;
-    QPushButton*        m_pBtnTreeViewExpandAll;
-    QPushButton*        m_pBtnTreeViewCollapseAll;
-    CIdxTreeLoggers*    m_pIdxTree;
-    QAbstractItemModel* m_pModel;
-    QTreeView*          m_pTreeView;
+    QSize m_szBtns;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnTreeViewExpandAll = nullptr;
+    QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
+    CIdxTreeLoggers* m_pIdxTree = nullptr;
+    CModelIdxTreeLoggers* m_pModel = nullptr;
+    CTreeViewIdxTreeLoggers* m_pTreeView = nullptr;
 
 }; // class CWdgtIdxTreeLoggers
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_LoggerIdxTreeWdgt_h

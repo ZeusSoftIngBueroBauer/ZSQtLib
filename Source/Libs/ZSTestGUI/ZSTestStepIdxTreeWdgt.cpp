@@ -32,21 +32,12 @@ may result in using the software modules.
 
 #include <QtCore/qsettings.h>
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qgroupbox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
 #include <QtWidgets/qgroupbox.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qsplitter.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -68,9 +59,9 @@ public: // type definitions and constants
 /* enum class EViewMode
 ==============================================================================*/
 
-static const SEnumEntry s_arEnumStrWdgtIdxTreeViewModes[] = {                                      // IdxName,                  Symbol
-    /* 0 */ SEnumEntry( static_cast<int>(CWdgtIdxTreeTestSteps::EViewMode::NavPanelOnly),            "NavPanelOnly",            "NP"   ),
-    /* 1 */ SEnumEntry( static_cast<int>(CWdgtIdxTreeTestSteps::EViewMode::NavPanelAndLeaveContent), "NavPanelAndLeaveContent", "NPLC" )
+static const SEnumEntry s_arEnumStrWdgtIdxTreeViewModes[] = {
+    SEnumEntry(static_cast<int>(CWdgtIdxTreeTestSteps::EViewMode::NavPanelOnly), "NavPanelOnly", "NP"),
+    SEnumEntry(static_cast<int>(CWdgtIdxTreeTestSteps::EViewMode::NavPanelAndLeaveContent), "NavPanelAndLeaveContent", "NPLC")
 };
 
 //------------------------------------------------------------------------------
@@ -96,37 +87,14 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTestSteps::CWdgtIdxTreeTestSteps(
-    CTest*          i_pTest,
-    QWidget*        i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    CTest* i_pTest, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
+    QWidget(i_pWdgtParent, i_wflags),
     m_strSettingsKey("WdgtIdxTreeTestSteps"),
     m_pTest(i_pTest),
-    m_viewMode(EViewMode::NavPanelOnly),
-    m_szBtns(24, 24),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnStart(nullptr),
-    m_pBtnStep(nullptr),
-    m_pBtnPause(nullptr),
-    m_pBtnStop(nullptr),
-    m_pBtnViewMode(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pLblTestStepIntervalInMs(nullptr),
-    m_pEdtTestStepIntervalInMs(nullptr),
-    m_pLblTestStepCurr(nullptr),
-    m_pEdtTestStepCurr(nullptr),
-    m_pTestStepsModel(nullptr),
-    m_pSplitter(nullptr),
-    m_pTreeViewTestSteps(nullptr),
-    m_pGrpWdgtTestStep(nullptr),
-    m_pLytGrpWdgtTestStep(nullptr),
-    m_pWdgtTestStep(nullptr)
+    m_szBtns(24, 24)
 {
-    setObjectName( "WdgtTest" + m_pTest->objectName() );
+    setObjectName("WdgtTest" + m_pTest->objectName());
 
     m_pLytMain = new QVBoxLayout;
     setLayout(m_pLytMain);
@@ -379,12 +347,9 @@ CWdgtIdxTreeTestSteps::CWdgtIdxTreeTestSteps(
     QObject::connect(
         m_pTreeViewTestSteps->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtIdxTreeTestSteps::onTreeViewTestStepsSelectionModelCurrentRowChanged);
-    if( m_pTreeViewTestSteps != nullptr )
-    {
-        QObject::connect(
-            m_pTreeViewTestSteps, &QTreeView::expanded,
-            this, &CWdgtIdxTreeTestSteps::onTreeViewTestStepsExpanded);
-    }
+    QObject::connect(
+        m_pTreeViewTestSteps, &QTreeView::expanded,
+        this, &CWdgtIdxTreeTestSteps::onTreeViewTestStepsExpanded);
 
     // Connect to state changed signal of test
     //----------------------------------------
@@ -405,50 +370,21 @@ CWdgtIdxTreeTestSteps::CWdgtIdxTreeTestSteps(
     // <TreeView> Resize
     //------------------
 
-    if( m_pTreeViewTestSteps != nullptr )
-    {
+    if (m_pTreeViewTestSteps != nullptr) {
         m_pTreeViewTestSteps->resizeColumnToContents(CModeldxTreeTestSteps::EColumnName);
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTestSteps::~CWdgtIdxTreeTestSteps()
 //------------------------------------------------------------------------------
 {
-    try
-    {
+    try {
         delete m_pTestStepsModel;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    //m_strSettingsKey;
-    m_pTest = nullptr;
-    m_viewMode = static_cast<EViewMode>(0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnStart = nullptr;
-    m_pBtnStep = nullptr;
-    m_pBtnPause = nullptr;
-    m_pBtnStop = nullptr;
-    m_pBtnViewMode = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pLblTestStepIntervalInMs = nullptr;
-    m_pEdtTestStepIntervalInMs = nullptr;
-    m_pLblTestStepCurr = nullptr;
-    m_pEdtTestStepCurr = nullptr;
-    m_pTestStepsModel = nullptr;
-    m_pSplitter = nullptr;
-    m_pTreeViewTestSteps = nullptr;
-    m_pGrpWdgtTestStep = nullptr;
-    m_pLytGrpWdgtTestStep = nullptr;
-    m_pWdgtTestStep = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -458,87 +394,67 @@ public: // instance methods
 void CWdgtIdxTreeTestSteps::setViewMode( EViewMode i_viewMode )
 //------------------------------------------------------------------------------
 {
-    if( i_viewMode != m_viewMode )
-    {
+    if (i_viewMode != m_viewMode) {
         m_viewMode = i_viewMode;
-
-        if( m_viewMode == EViewMode::NavPanelOnly )
-        {
+        if (m_viewMode == EViewMode::NavPanelOnly) {
             QSettings settings;
             settings.setValue( m_strSettingsKey+"/Geometry", saveGeometry() );
-            if( m_pSplitter != nullptr ) {
+            if (m_pSplitter != nullptr) {
                 QList<int> listSizes = m_pSplitter->sizes();
-                for( int idx = 0; idx < listSizes.count(); idx++ ) {
+                for (int idx = 0; idx < listSizes.count(); idx++) {
                     settings.setValue(m_strSettingsKey + "/Geometry/Splitter/Wdgt" + QString::number(idx) + "Height", listSizes[idx]);
                 }
             }
-
             m_pTreeViewTestSteps->setColumnHidden(
                 CModeldxTreeTestSteps::EColumnExpectedValues, false);
             m_pTreeViewTestSteps->setColumnHidden(
                 CModeldxTreeTestSteps::EColumnResultValues, false);
-
-            if( m_pSplitter != nullptr )
-            {
+            if (m_pSplitter != nullptr) {
                 // Reparent tree view. This will remove the tree view
                 // from the splitter but does not destroy the tree view.
                 m_pLytMain->addWidget(m_pTreeViewTestSteps);
-
                 delete m_pSplitter;
                 m_pSplitter = nullptr;
                 m_pGrpWdgtTestStep = nullptr;
                 m_pLytGrpWdgtTestStep = nullptr;
                 m_pWdgtTestStep = nullptr;
             }
-        } // if( m_viewMode == EViewMode::NavPanelOnly )
-
-        else if( m_viewMode == EViewMode::NavPanelAndLeaveContent )
-        {
+        }
+        else if (m_viewMode == EViewMode::NavPanelAndLeaveContent) {
             m_pTreeViewTestSteps->setColumnHidden(
                 CModeldxTreeTestSteps::EColumnExpectedValues, true);
             m_pTreeViewTestSteps->setColumnHidden(
                 CModeldxTreeTestSteps::EColumnResultValues, true);
-
-            if( m_pSplitter == nullptr )
-            {
+            if (m_pSplitter == nullptr) {
                 m_pSplitter = new QSplitter(Qt::Horizontal);
                 m_pLytMain->addWidget(m_pSplitter, 1);
-
                 m_pSplitter->addWidget(m_pTreeViewTestSteps);
-
-                if( m_pGrpWdgtTestStep == nullptr )
-                {
+                if (m_pGrpWdgtTestStep == nullptr) {
                     m_pGrpWdgtTestStep = new QGroupBox("Selected Test Step Details");
                     m_pLytGrpWdgtTestStep = new QVBoxLayout();
                     m_pGrpWdgtTestStep->setLayout(m_pLytGrpWdgtTestStep);
                     m_pWdgtTestStep = new CWdgtTestStep();
                     m_pLytGrpWdgtTestStep->addWidget(m_pWdgtTestStep);
-
                     CTestStep* pTestStep = getSelectedTestStep();
                     m_pWdgtTestStep->setTestStep(pTestStep);
                 }
                 m_pSplitter->addWidget(m_pGrpWdgtTestStep);
             }
-
             QSettings settings;
             restoreGeometry( settings.value(m_strSettingsKey+"/Geometry").toByteArray() );
-            if( m_pSplitter != nullptr ) {
+            if (m_pSplitter != nullptr) {
                 QList<int> listSizes = m_pSplitter->sizes();
-                for( int idx = 0; idx < listSizes.count(); idx++ ) {
+                for (int idx = 0; idx < listSizes.count(); idx++) {
                     listSizes[idx] = settings.value(
                         m_strSettingsKey + "/Geometry/Splitter/Wdgt" + QString::number(idx) + "Height", 50 ).toInt();
                 }
                 m_pSplitter->setSizes(listSizes);
             }
-        } // if( m_viewMode == EViewMode::NavPanelAndLeaveContent )
-
+        }
         QPixmap pxmViewMode = viewMode2Pixmap(m_viewMode, m_szBtns);
-
         m_pBtnViewMode->setIcon(pxmViewMode);
-
-    } // if( i_viewMode != m_viewMode )
-
-} // setViewMode
+    }
+}
 
 /*==============================================================================
 protected slots:
@@ -581,13 +497,10 @@ void CWdgtIdxTreeTestSteps::onBtnViewModeClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
     EViewMode viewModeNew = m_viewMode;
-
-    if( m_viewMode == EViewMode::NavPanelOnly )
-    {
+    if (m_viewMode == EViewMode::NavPanelOnly) {
         viewModeNew = EViewMode::NavPanelAndLeaveContent;
     }
-    else
-    {
+    else {
         viewModeNew = EViewMode::NavPanelOnly;
     }
     setViewMode(viewModeNew);
@@ -597,12 +510,8 @@ void CWdgtIdxTreeTestSteps::onBtnViewModeClicked( bool i_bChecked )
 void CWdgtIdxTreeTestSteps::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool /*i_bChecked*/ )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeViewTestSteps != nullptr )
-    {
-        int idxClm;
-
-        for( idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++ )
-        {
+    if (m_pTreeViewTestSteps != nullptr) {
+        for (int idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++) {
             m_pTreeViewTestSteps->resizeColumnToContents(idxClm);
         }
     }
@@ -612,12 +521,9 @@ void CWdgtIdxTreeTestSteps::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( 
 void CWdgtIdxTreeTestSteps::onBtnTreeViewExpandAllClicked( bool /*i_bChecked*/ )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeViewTestSteps != nullptr )
-    {
+    if (m_pTreeViewTestSteps != nullptr) {
         m_pTreeViewTestSteps->expandAll();
-
-        for( int idxClm = 0; idxClm < m_pTestStepsModel->columnCount(); idxClm++ )
-        {
+        for (int idxClm = 0; idxClm < m_pTestStepsModel->columnCount(); idxClm++) {
             m_pTreeViewTestSteps->resizeColumnToContents(idxClm);
         }
     }
@@ -627,8 +533,7 @@ void CWdgtIdxTreeTestSteps::onBtnTreeViewExpandAllClicked( bool /*i_bChecked*/ )
 void CWdgtIdxTreeTestSteps::onBtnTreeViewCollapseAllClicked( bool /*i_bChecked*/ )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeViewTestSteps != nullptr )
-    {
+    if (m_pTreeViewTestSteps != nullptr) {
         m_pTreeViewTestSteps->collapseAll();
     }
 }
@@ -652,22 +557,19 @@ protected slots:
 void CWdgtIdxTreeTestSteps::onTestStateChanged( const ZS::Test::CEnumTestState& i_state )
 //------------------------------------------------------------------------------
 {
-    if( i_state == ETestState::Idle )
-    {
+    if (i_state == ETestState::Idle) {
         m_pBtnStart->setEnabled(true);
         m_pBtnStep->setEnabled(true);
         m_pBtnPause->setEnabled(false);
         m_pBtnStop->setEnabled(false);
     }
-    else if( i_state == ETestState::Running )
-    {
+    else if (i_state == ETestState::Running) {
         m_pBtnStart->setEnabled(false);
         m_pBtnStep->setEnabled(false);
         m_pBtnPause->setEnabled(true);
         m_pBtnStop->setEnabled(true);
     }
-    else if( i_state == ETestState::Paused )
-    {
+    else if (i_state == ETestState::Paused) {
         m_pBtnStart->setEnabled(true);
         m_pBtnStep->setEnabled(true);
         m_pBtnPause->setEnabled(false);
@@ -685,12 +587,10 @@ void CWdgtIdxTreeTestSteps::onTestRunModeChanged( const ZS::System::CEnumRunMode
 void CWdgtIdxTreeTestSteps::onCurrentTestStepChanged( CTestStep* i_pTestStep )
 //------------------------------------------------------------------------------
 {
-    if( i_pTestStep == nullptr )
-    {
+    if (i_pTestStep == nullptr) {
         m_pEdtTestStepCurr->setText("---");
     }
-    else // if( i_pTestStep != nullptr )
-    {
+    else {
         m_pEdtTestStepCurr->setText( i_pTestStep->path() );
     }
 }
@@ -699,8 +599,7 @@ void CWdgtIdxTreeTestSteps::onCurrentTestStepChanged( CTestStep* i_pTestStep )
 void CWdgtIdxTreeTestSteps::onTestStepIntervalChanged( int i_iInterval_ms )
 //------------------------------------------------------------------------------
 {
-    if( m_pEdtTestStepIntervalInMs->text() != QString::number(i_iInterval_ms) )
-    {
+    if (m_pEdtTestStepIntervalInMs->text() != QString::number(i_iInterval_ms)) {
         m_pEdtTestStepIntervalInMs->setText(QString::number(i_iInterval_ms));
     }
 }
@@ -728,8 +627,7 @@ protected slots:
 void CWdgtIdxTreeTestSteps::onTreeViewTestStepsExpanded( const QModelIndex& i_iModelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_iModelIdx.isValid() )
-    {
+    if (i_iModelIdx.isValid()) {
         #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
         m_pTreeViewTestSteps->resizeColumnToContents(i_iModelIdx.column());
         #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
@@ -740,12 +638,10 @@ void CWdgtIdxTreeTestSteps::onTreeViewTestStepsExpanded( const QModelIndex& i_iM
 
 //------------------------------------------------------------------------------
 void CWdgtIdxTreeTestSteps::onTreeViewTestStepsSelectionModelCurrentRowChanged(
-    const QModelIndex& i_modelIdxCurr,
-    const QModelIndex& i_modelIdxPrev )
+    const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev )
 //------------------------------------------------------------------------------
 {
-    if( m_pWdgtTestStep != nullptr )
-    {
+    if (m_pWdgtTestStep != nullptr) {
         CTestStep* pTestStep = getSelectedTestStep();
         m_pWdgtTestStep->setTestStep(pTestStep);
     }
@@ -762,22 +658,13 @@ CTestStep* CWdgtIdxTreeTestSteps::getSelectedTestStep() const
     CTestStep* pTestStep = nullptr;
 
     QModelIndex modelIdx = m_pTreeViewTestSteps->selectionModel()->currentIndex();
-    if( modelIdx.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry =
-            static_cast<CModelIdxTreeEntry*>(modelIdx.internalPointer());
-        if( pModelTreeEntry != nullptr )
-        {
-            CIdxTreeEntry* pIdxTreeEntry =
-                dynamic_cast<CIdxTreeEntry*>(pModelTreeEntry->getIdxTreeEntry());
-            if( pIdxTreeEntry != nullptr )
-            {
-                CAbstractTestStepIdxTreeEntry* pTestStepEntry =
-                    dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
-                if( pTestStepEntry != nullptr && pTestStepEntry->isLeave() )
-                {
-                    pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
-                }
+    if (modelIdx.isValid()) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+        if (pTreeEntry != nullptr) {
+            CAbstractTestStepIdxTreeEntry* pTestStepEntry =
+                dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+            if (pTestStepEntry != nullptr && pTestStepEntry->isLeave()) {
+                pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
             }
         }
     }

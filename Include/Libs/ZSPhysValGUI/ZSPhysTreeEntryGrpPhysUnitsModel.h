@@ -97,8 +97,8 @@ protected: // class members
     static QHash<QByteArray, int> s_roleValues;
     static QHash<int, QByteArray> s_clm2Name;
 protected: // instance members
-    EViewMode m_viewMode;
-    CUnitsTreeEntryGrpPhysUnits* m_pUnitsGrp;
+    EViewMode m_viewMode = EViewModeNormal;
+    CUnitsTreeEntryGrpPhysUnits* m_pUnitsGrp = nullptr;
 
 }; // class CModelPhysUnitsGrp
 

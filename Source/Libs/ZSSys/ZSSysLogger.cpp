@@ -78,19 +78,7 @@ protected: // ctors and dtor
 CLogger::CLogger( const QString& i_strLeaveName ) :
 //------------------------------------------------------------------------------
     QObject(),
-    CIdxTreeEntry(EEntryType::Leave, i_strLeaveName),
-    m_iBlockTreeEntryChangedSignalCounter(0),
-    m_bAddThreadName(false),
-    m_bAddDateTime(false),
-    m_bAddSystemTime(false),
-    m_strNameSpace(),
-    m_strClassName(),
-    m_strObjName(),
-    m_enabled(EEnabled::Yes),
-    m_eDetailLevel(ELogDetailLevel::None),
-    m_strDataFilter(),
-    m_strlstDataFilterInclude(),
-    m_strlstDataFilterExclude()
+    CIdxTreeEntry(EEntryType::Leave, i_strLeaveName)
 {
     #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtx = new QRecursiveMutex();
@@ -164,7 +152,7 @@ public: // instance methods
 CIdxTreeLoggers* CLogger::getLoggersIdxTree()
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CIdxTreeLoggers*>(m_pTree);
+    return dynamic_cast<CIdxTreeLoggers*>(m_pIdxTree);
 }
 
 //------------------------------------------------------------------------------
@@ -285,9 +273,9 @@ void CLogger::setEnabled( EEnabled i_enabled )
     {
         m_enabled = i_enabled;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -337,9 +325,9 @@ void CLogger::setLogLevel( ELogDetailLevel i_eDetailLevel )
     {
         m_eDetailLevel = i_eDetailLevel;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -547,9 +535,9 @@ void CLogger::setDataFilter( const QString& i_strFilter )
             }
         }
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -628,9 +616,9 @@ void CLogger::setAddThreadName( bool i_bAdd )
     {
         m_bAddThreadName = i_bAdd;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -664,9 +652,9 @@ void CLogger::setAddDateTime( bool i_bAdd )
     {
         m_bAddDateTime = i_bAdd;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -701,9 +689,9 @@ void CLogger::setAddSystemTime( bool i_bAdd )
     {
         m_bAddSystemTime = i_bAdd;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -738,9 +726,9 @@ void CLogger::setNameSpace( const QString& i_strNameSpace )
     {
         m_strNameSpace = i_strNameSpace;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -773,9 +761,9 @@ void CLogger::setClassName( const QString& i_strClassName )
     {
         m_strClassName = i_strClassName;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -806,9 +794,9 @@ void CLogger::setObjectName( const QString& i_strObjName )
     {
         m_strObjName = i_strObjName;
 
-        if( m_pTree != nullptr )
+        if( m_pIdxTree != nullptr )
         {
-            if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+            if( !isTreeEntryChangedSignalBlocked() ) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -866,7 +854,10 @@ bool CLogger::blockTreeEntryChangedSignal( bool i_bBlock )
         }
         --m_iBlockTreeEntryChangedSignalCounter;
 
-         if( !isTreeEntryChangedSignalBlocked() ) m_pTree->onTreeEntryChanged(this);
+        if( !isTreeEntryChangedSignalBlocked() )
+        {
+            m_pIdxTree->onTreeEntryChanged(this);
+        }
     }
 
     return bPreviouslyLocked;

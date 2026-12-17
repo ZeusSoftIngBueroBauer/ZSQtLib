@@ -761,14 +761,14 @@ void CGraphObj::rename( const QString& i_strNameNew )
         /* strMethod    */ "CGraphObj::rename",
         /* strAddInfo   */ strMthInArgs );
 
-    if (m_pTree == nullptr) {
+    if (m_pIdxTree == nullptr) {
         SErrResultInfo errResultInfo = ErrResultInfoCritical("rename", EResultObjNotInList, m_strName);
         throw CException(__FILE__, __LINE__, errResultInfo);
     }
 
     if (m_strName != i_strNameNew) {
         // "setName" is called as reentry by the index tree.
-        m_pTree->rename(this, i_strNameNew);
+        m_pIdxTree->rename(this, i_strNameNew);
     }
 }
 
@@ -1056,8 +1056,8 @@ void CGraphObj::setDrawSettings( const CDrawSettings& i_drawSettings )
     if (m_drawSettings != i_drawSettings) {
         CDrawSettings drawSettingsOld = m_drawSettings;
         m_drawSettings = i_drawSettings;
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
         onDrawSettingsChanged(drawSettingsOld);
     }
@@ -1194,8 +1194,8 @@ void CGraphObj::setPenColor( const QColor& i_clr, bool i_bImmediatelyApplySettin
         if (m_drawSettings.penColor() != i_clr) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setPenColor(i_clr);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1241,8 +1241,8 @@ void CGraphObj::setPenWidth( int i_iPenWidth, bool i_bImmediatelyApplySetting )
         if (m_drawSettings.penWidth() != i_iPenWidth) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setPenWidth(i_iPenWidth);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1292,8 +1292,8 @@ void CGraphObj::setLineStyle( const CEnumLineStyle& i_lineStyle, bool i_bImmedia
         if (m_drawSettings.lineStyle() != i_lineStyle) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setLineStyle(i_lineStyle);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1343,8 +1343,8 @@ void CGraphObj::setFillColor( const QColor& i_clr, bool i_bImmediatelyApplySetti
         if (m_drawSettings.fillColor() != i_clr) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setFillColor(i_clr);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1390,8 +1390,8 @@ void CGraphObj::setFillStyle( const CEnumFillStyle& i_fillStyle, bool i_bImmedia
         if (m_drawSettings.fillStyle() != i_fillStyle) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setFillStyle(i_fillStyle);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1441,8 +1441,8 @@ void CGraphObj::setLineRecordType( const CEnumLineRecordType& i_recordType, bool
         if (m_drawSettings.lineRecordType() != i_recordType) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setLineRecordType(i_recordType);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1488,8 +1488,8 @@ void CGraphObj::setLineExtent( int i_iLineExtent, bool i_bImmediatelyApplySettin
         if (m_drawSettings.lineExtent() != i_iLineExtent) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setLineExtent(i_iLineExtent);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1540,8 +1540,8 @@ void CGraphObj::setLineEndStyle(
         if (m_drawSettings.lineEndStyle(i_linePoint) != i_endStyle) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setLineEndStyle(i_linePoint, i_endStyle);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1588,8 +1588,8 @@ void CGraphObj::setArrowHeadBaseLineType(
         if (m_drawSettings.arrowHeadBaseLineType(i_linePoint) != i_baseLineType) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setArrowHeadBaseLineType(i_linePoint, i_baseLineType);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1636,8 +1636,8 @@ void CGraphObj::setArrowHeadFillStyle(
         if (m_drawSettings.arrowHeadFillStyle(i_linePoint) != i_fillStyle) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setArrowHeadFillStyle(i_linePoint, i_fillStyle);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1685,8 +1685,8 @@ void CGraphObj::setArrowHeadWidth(
         if (m_drawSettings.arrowHeadWidth(i_linePoint) != i_width) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setArrowHeadWidth(i_linePoint, i_width);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1733,8 +1733,8 @@ void CGraphObj::setArrowHeadLength(
         if (m_drawSettings.arrowHeadLength(i_linePoint) != i_length) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setArrowHeadLength(i_linePoint, i_length);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1784,8 +1784,8 @@ void CGraphObj::setTextColor( const QColor& i_clr, bool i_bImmediatelyApplySetti
         if (m_drawSettings.textColor() != i_clr) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setTextColor(i_clr);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1831,8 +1831,8 @@ void CGraphObj::setFont(const QFont& i_fnt, bool i_bImmediatelyApplySetting)
         if (m_drawSettings.textFont() != i_fnt) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setTextFont(i_fnt);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1878,8 +1878,8 @@ void CGraphObj::setTextSize( ETextSize i_size, bool i_bImmediatelyApplySetting )
         if (m_drawSettings.textSize() != i_size) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setTextSize(i_size);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1925,8 +1925,8 @@ void CGraphObj::setTextStyle( const CEnumTextStyle& i_textStyle, bool i_bImmedia
         if (m_drawSettings.textStyle() != i_textStyle) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setTextStyle(i_textStyle);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -1972,8 +1972,8 @@ void CGraphObj::setTextEffect( const CEnumTextEffect& i_textEffect, bool i_bImme
         if (m_drawSettings.textEffect() != i_textEffect) {
             CDrawSettings drawSettingsOld = m_drawSettings;
             m_drawSettings.setTextEffect(i_textEffect);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             onDrawSettingsChanged(drawSettingsOld);
         }
@@ -2577,8 +2577,8 @@ public: // overridables
 //    int idx = m_arAlignments.size();
 //    m_arAlignments.append(i_alignment);
 //
-//    if (m_pTree != nullptr) {
-//        m_pTree->onTreeEntryChanged(this);
+//    if (m_pIdxTree != nullptr) {
+//        m_pIdxTree->onTreeEntryChanged(this);
 //    }
 //    return idx;
 //}
@@ -2620,8 +2620,8 @@ public: // overridables
 //    }
 //    m_arAlignments[i_idx] = i_alignment;
 //
-//    if (m_pTree != nullptr) {
-//        m_pTree->onTreeEntryChanged(this);
+//    if (m_pIdxTree != nullptr) {
+//        m_pIdxTree->onTreeEntryChanged(this);
 //    }
 //}
 //
@@ -2645,8 +2645,8 @@ public: // overridables
 //    }
 //    m_arAlignments.removeAt(i_idx);
 //
-//    if (m_pTree != nullptr) {
-//        m_pTree->onTreeEntryChanged(this);
+//    if (m_pIdxTree != nullptr) {
+//        m_pIdxTree->onTreeEntryChanged(this);
 //    }
 //}
 //
@@ -2663,8 +2663,8 @@ public: // overridables
 //
 //    m_arAlignments.clear();
 //
-//    if (m_pTree != nullptr) {
-//        m_pTree->onTreeEntryChanged(this);
+//    if (m_pIdxTree != nullptr) {
+//        m_pIdxTree->onTreeEntryChanged(this);
 //    }
 //}
 
@@ -5512,8 +5512,8 @@ bool CGraphObj::addTextLabel(
             EGraphObjTypeLabel, i_strName, strText, SGraphObjSelectionPoint(this, i_selPtType, i_selPt));
         m_hshTextLabelDscrs.insert(i_strName, labelDscr);
         emit_textLabelAdded(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -5582,8 +5582,8 @@ bool CGraphObj::addTextLabel(
             EGraphObjTypeLabel, i_strName, strText, SGraphObjSelectionPoint(this, i_selPtType, i_idxPt));
         m_hshTextLabelDscrs.insert(i_strName, labelDscr);
         emit_textLabelAdded(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -5630,8 +5630,8 @@ bool CGraphObj::removeTextLabel(const QString& i_strName)
             pGraphObjLabel = nullptr;
         }
         emit_textLabelRemoved(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -5688,8 +5688,8 @@ bool CGraphObj::renameTextLabel(const QString& i_strName, const QString& i_strNa
             }
         }
         emit_textLabelRenamed(i_strName, i_strNameNew);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -5735,8 +5735,8 @@ void CGraphObj::setTextLabelText(const QString& i_strName, const QString& i_strT
                 pGraphObjLabel->setText(i_strText);
             }
             emit_textLabelChanged(i_strName);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
         }
     }
@@ -5811,8 +5811,8 @@ void CGraphObj::setTextLabelAnchorPoint(
             pGraphObjLabel->setLinkedObjectSelectionPoint(labelDscr.m_selPt);
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -5871,8 +5871,8 @@ void CGraphObj::setTextLabelAnchorPoint(
             pGraphObjLabel->setLinkedObjectSelectionPoint(labelDscr.m_selPt);
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -5941,8 +5941,8 @@ void CGraphObj::showTextLabel(const QString& i_strName)
         // The labels anchor line should be drawn before the object is drawn.
         // Otherwise the anchor lines may cover the painting of this object.
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 } // showTextLabel
@@ -5988,8 +5988,8 @@ void CGraphObj::hideTextLabel(const QString& i_strName)
         delete pGraphObjLabel;
         pGraphObjLabel = nullptr;
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6048,8 +6048,8 @@ void CGraphObj::setTextLabelPolarCoorsToLinkedSelectionPoint(const QString& i_st
             pGraphObjLabel->setPolarCoorsToLinkedSelectionPoint(i_polarCoors);
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6104,8 +6104,8 @@ void CGraphObj::showTextLabelAnchorLine(const QString& i_strName)
             pGraphObjLabel->showAnchorLines();
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6144,8 +6144,8 @@ void CGraphObj::hideTextLabelAnchorLine(const QString& i_strName)
             pGraphObjLabel->hideAnchorLines();
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6290,8 +6290,8 @@ void CGraphObj::setGeometryLabelAnchorPoint(
             pGraphObjLabel->setLinkedObjectSelectionPoint(labelDscr.m_selPt);
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6337,8 +6337,8 @@ void CGraphObj::setGeometryLabelAnchorPoint(
             pGraphObjLabel->setLinkedObjectSelectionPoint(labelDscr.m_selPt);
         }
         emit_textLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6425,8 +6425,8 @@ void CGraphObj::showGeometryLabel(const QString& i_strName)
             QObject::connect(
                 pGraphObjLabel, &CGraphObj::aboutToBeDestroyed,
                 this, &CGraphObj::onGeometryLabelAboutToBeDestroyed);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
             // Please note that labels should not belong as child to the graphics items
             // for which the labels are created. Otherwise the "boundingRect" call of groups
@@ -6439,8 +6439,8 @@ void CGraphObj::showGeometryLabel(const QString& i_strName)
             // The labels anchor line should be drawn before the object is drawn.
             // Otherwise the anchor lines may cover the painting of this object.
             emit_geometryLabelChanged(i_strName);
-            if (m_pTree != nullptr) {
-                m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                m_pIdxTree->onTreeEntryChanged(this);
             }
         }
     }
@@ -6491,8 +6491,8 @@ void CGraphObj::hideGeometryLabel(const QString& i_strName)
         delete pGraphObjLabel;
         pGraphObjLabel = nullptr;
         emit_geometryLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6551,8 +6551,8 @@ void CGraphObj::setGeometryLabelPolarCoorsToLinkedSelectionPoint(const QString& 
             pGraphObjLabel->setPolarCoorsToLinkedSelectionPoint(i_polarCoors);
         }
         emit_geometryLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6607,8 +6607,8 @@ void CGraphObj::showGeometryLabelAnchorLine(const QString& i_strName)
             pGraphObjLabel->showAnchorLines();
         }
         emit_geometryLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6647,8 +6647,8 @@ void CGraphObj::hideGeometryLabelAnchorLine(const QString& i_strName)
             pGraphObjLabel->hideAnchorLines();
         }
         emit_geometryLabelChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -6726,8 +6726,8 @@ bool CGraphObj::addGeometryLabel(
             i_labelType, i_strName, "", SGraphObjSelectionPoint(this, i_selPtType, i_selPt));
         m_hshGeometryLabelDscrs.insert(i_strName, labelDscr);
         emit_geometryLabelAdded(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -6788,8 +6788,8 @@ bool CGraphObj::addGeometryLabel(
             i_labelType, i_strName, "", SGraphObjSelectionPoint(this, i_selPtType, i_idxPt));
         m_hshGeometryLabelDscrs.insert(i_strName, labelDscr);
         emit_geometryLabelAdded(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -6835,8 +6835,8 @@ bool CGraphObj::removeGeometryLabel(const QString& i_strName)
             pGraphObjLabel = nullptr;
         }
         emit_geometryLabelRemoved(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -7102,8 +7102,8 @@ bool CGraphObj::addConnectionPoint(
             pGraphObjCnctPt, &CGraphObj::nameChanged,
             this, &CGraphObj::onConnectionPointNameChanged);
         emit_connectionPointAdded(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -7171,8 +7171,8 @@ bool CGraphObj::addConnectionPoint(
             pGraphObjCnctPt, &CGraphObj::aboutToBeDestroyed,
             this, &CGraphObj::onConnectionPointAboutToBeDestroyed);
         emit_connectionPointAdded(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
@@ -7298,8 +7298,8 @@ bool CGraphObj::removeConnectionPoint(const QString& i_strName)
         pGraphicsItemConnectionPoint = nullptr;
     }
     emit_connectionPointRemoved(i_strName);
-    if (m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(true);
@@ -7346,8 +7346,8 @@ void CGraphObj::setConnectionPointAnchorPoint(
         SGraphObjSelectionPoint selPt(this, i_selPtType, i_selPt);
         pGraphObjCnctPt->setLinkedObjectSelectionPoint(selPt);
         emit_connectionPointChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -7390,8 +7390,8 @@ void CGraphObj::setConnectionPointAnchorPoint(
         SGraphObjSelectionPoint selPt(this, i_selPtType, i_idxPt);
         pGraphObjCnctPt->setLinkedObjectSelectionPoint(selPt);
         emit_connectionPointChanged(i_strName);
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -7449,8 +7449,8 @@ void CGraphObj::setConnectionPointPolarCoorsToLinkedSelectionPoint(
         pGraphObjCnctPt->setPolarCoorsToLinkedSelectionPoint(i_polarCoors);
     }
     emit_connectionPointChanged(i_strName);
-    if (m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 }
 
@@ -7504,8 +7504,8 @@ void CGraphObj::showConnectionPointAnchorLine(const QString& i_strName)
         pGraphObjCnctPt->showAnchorLine();
     }
     emit_connectionPointChanged(i_strName);
-    if (m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 }
 
@@ -7540,8 +7540,8 @@ void CGraphObj::hideConnectionPointAnchorLine(const QString& i_strName)
         pGraphObjCnctPt->hideAnchorLine();
     }
     emit_connectionPointChanged(i_strName);
-    if (m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 }
 

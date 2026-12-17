@@ -309,8 +309,6 @@ CIdxTree::CIdxTree(
     if (m_pRoot == nullptr) {
         m_pRoot = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Root, i_strObjName);
     }
-
-    // The root entry will neither be added to the list nor to the map of tree entries.
     m_pRoot->setTree(this);
 }
 
@@ -344,7 +342,7 @@ CIdxTree::~CIdxTree()
     // The root entry has neither been added to the list nor to the map of tree entries.
     // We have to ensure that the destructor of the root entry does not try to remove
     // itself from the index tree by invoking the remove method.
-    m_pRoot->setTree(nullptr);
+    //m_pRoot->setTree(nullptr);
 
     try {
         delete m_pRoot;
@@ -418,6 +416,20 @@ QString CIdxTree::className() const
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTree* CIdxTree::clone() const
+//------------------------------------------------------------------------------
+{
+    CIdxTreeEntry* pRootEntry = new CIdxTreeEntry(*m_pRoot);
+    CIdxTree* pIdxTree = new CIdxTree(objectName() + "-Clone", pRootEntry);
+
+    for (CIdxTreeEntry* pTreeEntry : m_pRoot->childs()) {
+        pIdxTree->copy(pTreeEntry, pRootEntry);
+    }
+    return pIdxTree;
+}
+
 
 //------------------------------------------------------------------------------
 /*! Clears the tree by deleting and removing all entries but keeping only the
@@ -789,7 +801,7 @@ public: // overridables (createBranch and createLeave must be overridden to crea
 
     @return Newly created branch node.
 */
-CIdxTreeEntry* CIdxTree::createBranch (const QString& i_strName) const
+CIdxTreeEntry* CIdxTree::createBranch(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -825,7 +837,7 @@ CIdxTreeEntry* CIdxTree::createBranch (const QString& i_strName) const
 
     @return Newly created leave node.
 */
-CIdxTreeEntry* CIdxTree::createLeave (const QString& i_strName) const
+CIdxTreeEntry* CIdxTree::createLeave(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
@@ -3921,10 +3933,6 @@ void CIdxTree::updateKeyInTree(CIdxTreeEntry* i_pTreeEntry)
         }
     }
 }
-
-/*==============================================================================
-protected: // instance methods
-==============================================================================*/
 
 //------------------------------------------------------------------------------
 /*! Auxiliary method to delete all childs of the given branch.

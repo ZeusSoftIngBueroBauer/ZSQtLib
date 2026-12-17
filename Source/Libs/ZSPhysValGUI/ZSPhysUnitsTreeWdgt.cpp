@@ -60,13 +60,7 @@ public: // ctors and dtor
 CWdgtUnitsTree::CWdgtUnitsTree(QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
-    m_szBtns(24, 24),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pTreeView(nullptr)
+    m_szBtns(24, 24)
 {
     setObjectName( CIdxTreeUnits::GetInstance()->objectName() );
 
@@ -135,7 +129,9 @@ CWdgtUnitsTree::CWdgtUnitsTree(QWidget* i_pWdgtParent) :
     // <TreeView>
     //===============================
 
-    m_pTreeView = new CTreeViewUnits();
+    CIdxTreeModel* pModel = new CIdxTreeModel("Units", false, Qt::IgnoreAction);
+    pModel->setIdxTree(CIdxTreeUnits::GetInstance());
+    m_pTreeView = new CTreeViewUnits(pModel);
     m_pLytMain->addWidget(m_pTreeView, 1);
 
     QObject::connect(
@@ -146,8 +142,7 @@ CWdgtUnitsTree::CWdgtUnitsTree(QWidget* i_pWdgtParent) :
         this, &CWdgtUnitsTree::onTreeViewCurrentRowChanged );
 
     m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtUnitsTree::~CWdgtUnitsTree()
@@ -159,16 +154,7 @@ CWdgtUnitsTree::~CWdgtUnitsTree()
     QObject::disconnect(
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtUnitsTree::onTreeViewCurrentRowChanged );
-
-    m_szBtns = QSize(0, 0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pTreeView = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected slots:
@@ -178,8 +164,7 @@ protected slots:
 void CWdgtUnitsTree::onTreeViewExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         m_pTreeView->resizeColumnToContents(i_modelIdx.column());
     }
 }
@@ -201,10 +186,8 @@ protected slots:
 void CWdgtUnitsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeView != nullptr )
-    {
-        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
-        {
+    if (m_pTreeView != nullptr) {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }
@@ -214,19 +197,16 @@ void CWdgtUnitsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_
 void CWdgtUnitsTree::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         QObject::disconnect(
             m_pTreeView, &CTreeViewUnits::expanded,
             this, &CWdgtUnitsTree::onTreeViewExpanded );
 
         m_pTreeView->expandAll();
 
-        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
-        {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
-
         QObject::connect(
             m_pTreeView, &CTreeViewUnits::expanded,
             this, &CWdgtUnitsTree::onTreeViewExpanded );
@@ -237,8 +217,7 @@ void CWdgtUnitsTree::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 void CWdgtUnitsTree::onBtnTreeViewCollapseAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         m_pTreeView->collapseAll();
     }
 }

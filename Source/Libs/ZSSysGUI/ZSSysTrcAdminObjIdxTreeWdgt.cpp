@@ -136,7 +136,9 @@ CWdgtIdxTreeTrcAdminObjs::CWdgtIdxTreeTrcAdminObjs(
     // <TreeView> Trace Admin Objects
     //===============================
 
-    m_pTreeView = new CTreeViewIdxTreeTrcAdminObjs(m_pIdxTree, nullptr);
+    m_pModel = new CModelIdxTreeTrcAdminObjs(nullptr);
+    m_pModel->setIdxTree(m_pIdxTree);
+    m_pTreeView = new CTreeViewIdxTreeTrcAdminObjs(m_pModel, nullptr);
     m_pLytMain->addWidget(m_pTreeView, 1);
 
     QObject::connect(

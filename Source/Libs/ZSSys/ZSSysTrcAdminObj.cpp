@@ -289,33 +289,12 @@ protected: // ctors and dtor (trace admin objects may only be created by the tra
 CTrcAdminObj::CTrcAdminObj() :
 //------------------------------------------------------------------------------
     QObject(),
-    CIdxTreeEntry(EEntryType::Leave, ""),
-    m_iBlockTreeEntryChangedSignalCounter(0),
-    m_strNameSpace(),
-    m_strClassName(),
-    m_strObjName(),
-    m_strObjThreadName(),
-    m_iLockCount(0),
-    m_bDeleteOnUnlock(false),
-    m_iRefCount(0),
-    m_enabled(EEnabled::Yes),
-    m_eTrcDetailLevelMethodCalls(EMethodTraceDetailLevel::None),
-    m_eTrcDetailLevelRuntimeInfo(ELogDetailLevel::None),
-    m_strObjNameFilter(),
-    m_strlstObjNameFilterInclude(),
-    m_strlstObjNameFilterExclude(),
-    m_strMethodNameFilter(),
-    m_strlstMethodNameFilterInclude(),
-    m_strlstMethodNameFilterExclude(),
-    m_strDataFilter(),
-    m_strlstDataFilterInclude(),
-    m_strlstDataFilterExclude()
+    CIdxTreeEntry(EEntryType::Leave, "")
 {
     // The dummy object will not be added to the index tree.
     // But the dummy object is referenced by the creator.
     //m_iRefCount++;
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Constructs a trace admin object instance.
@@ -386,26 +365,9 @@ CTrcAdminObj::CTrcAdminObj(
 //------------------------------------------------------------------------------
     QObject(),
     CIdxTreeEntry(EEntryType::Leave, i_strTreeEntryName),
-    m_iBlockTreeEntryChangedSignalCounter(0),
     m_strNameSpace(i_strNameSpace),
     m_strClassName(i_strClassName),
-    m_strObjName(i_strObjName),
-    m_strObjThreadName(),
-    m_iLockCount(0),
-    m_bDeleteOnUnlock(false),
-    m_iRefCount(0),
-    m_enabled(EEnabled::Yes),
-    m_eTrcDetailLevelMethodCalls(EMethodTraceDetailLevel::None),
-    m_eTrcDetailLevelRuntimeInfo(ELogDetailLevel::None),
-    m_strObjNameFilter(),
-    m_strlstObjNameFilterInclude(),
-    m_strlstObjNameFilterExclude(),
-    m_strMethodNameFilter(),
-    m_strlstMethodNameFilterInclude(),
-    m_strlstMethodNameFilterExclude(),
-    m_strDataFilter(),
-    m_strlstDataFilterInclude(),
-    m_strlstDataFilterExclude()
+    m_strObjName(i_strObjName)
 {
     #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtx = new QRecursiveMutex();
@@ -422,7 +384,7 @@ CTrcAdminObj::CTrcAdminObj(
             m_strObjThreadName = QString("Thread") + threadId2Str(QThread::currentThreadId());
         }
     }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Destroys the trace admin object instance removing itself from the index tree.
@@ -487,29 +449,7 @@ CTrcAdminObj::~CTrcAdminObj()
     catch (...) {
     }
     m_pMtx = nullptr;
-
-    m_iBlockTreeEntryChangedSignalCounter = 0;
-    //m_strNameSpace;
-    //m_strClassName;
-    //m_strObjName;
-    //m_strObjThreadName;
-    m_iLockCount = 0;
-    m_bDeleteOnUnlock = false;
-    m_iRefCount = 0;
-    m_enabled = static_cast<EEnabled>(0);
-    m_eTrcDetailLevelMethodCalls = static_cast<EMethodTraceDetailLevel>(0);
-    m_eTrcDetailLevelRuntimeInfo = static_cast<ELogDetailLevel>(0);
-    //m_strObjNameFilter;
-    //m_strlstObjNameFilterInclude;
-    //m_strlstObjNameFilterExclude;
-    //m_strMethodNameFilter;
-    //m_strlstMethodNameFilterInclude;
-    //m_strlstMethodNameFilterExclude;
-    //m_strDataFilter;
-    //m_strlstDataFilterInclude;
-    //m_strlstDataFilterExclude;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -525,7 +465,7 @@ public: // instance methods
 CIdxTreeTrcAdminObjs* CTrcAdminObj::getTraceAdminObjIdxTree()
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CIdxTreeTrcAdminObjs*>(m_pTree);
+    return dynamic_cast<CIdxTreeTrcAdminObjs*>(m_pIdxTree);
 }
 
 //------------------------------------------------------------------------------
@@ -623,7 +563,7 @@ void CTrcAdminObj::setNameSpace( const QString& i_strNameSpace )
 //------------------------------------------------------------------------------
 {
     // For trace admin objects added to the index tree the name space cannot be changed.
-    if (m_pTree != nullptr) {
+    if (m_pIdxTree != nullptr) {
         throw CException(
             __FILE__, __LINE__, EResultInvalidMethodCall,
             ClassName() + "::setNameSpace(" + i_strNameSpace + ")");
@@ -650,7 +590,7 @@ void CTrcAdminObj::setClassName( const QString& i_strClassName )
 //------------------------------------------------------------------------------
 {
     // For trace admin objects added to the index tree the class name cannot be changed.
-    if (m_pTree != nullptr) {
+    if (m_pIdxTree != nullptr) {
         throw CException(
             __FILE__, __LINE__, EResultInvalidMethodCall,
             ClassName() + "::setClassName(" + i_strClassName + ")");
@@ -684,8 +624,8 @@ void CTrcAdminObj::setObjectName( const QString& i_strObjName )
 {
     if (m_strObjName != i_strObjName) {
         m_strObjName = i_strObjName;
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
         emit objectNameChanged(m_strObjName);
     }
@@ -741,8 +681,8 @@ void CTrcAdminObj::setObjectThreadName( const QString& i_strThreadName )
     QMutexLocker mtxLocker(m_pMtx);
     if (m_strObjThreadName != i_strThreadName) {
         m_strObjThreadName = i_strThreadName;
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -769,8 +709,8 @@ QString CTrcAdminObj::toString() const
 //------------------------------------------------------------------------------
 {
     QString strNodeSeparator = "::";
-    if (m_pTree != nullptr) {
-        strNodeSeparator = m_pTree->nodeSeparator();
+    if (m_pIdxTree != nullptr) {
+        strNodeSeparator = m_pIdxTree->nodeSeparator();
     }
     return ZS::System::buildPathStr(strNodeSeparator, m_strNameSpace, m_strClassName, m_strObjName);
 }
@@ -1195,9 +1135,9 @@ int CTrcAdminObj::lock()
 {
     QMutexLocker mtxLocker(m_pMtx);
     ++m_iLockCount;
-    if (m_pTree != nullptr) {
+    if (m_pIdxTree != nullptr) {
         // Takes too much time as too often called.
-        //if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        //if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
     }
     return m_iLockCount;
 }
@@ -1221,9 +1161,9 @@ int CTrcAdminObj::unlock()
 {
     QMutexLocker mtxLocker(m_pMtx);
     --m_iLockCount;
-    if (m_pTree != nullptr) {
+    if (m_pIdxTree != nullptr) {
         // Takes too much time as too often called.
-        //if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        //if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
     }
     return m_iLockCount;
 }
@@ -1270,8 +1210,8 @@ void CTrcAdminObj::setDeleteOnUnlock( bool i_bDelete )
     QMutexLocker mtxLocker(m_pMtx);
     if (m_bDeleteOnUnlock != i_bDelete) {
         m_bDeleteOnUnlock = i_bDelete;
-        if (m_pTree != nullptr) {
-            //if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            //if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1312,9 +1252,9 @@ int CTrcAdminObj::incrementRefCount()
     QMutexLocker mtxLocker(m_pMtx);
     // Dummy objects will not be added to the index tree.
     // For dummy object no reference counter is used.
-    if (m_pTree != nullptr) {
+    if (m_pIdxTree != nullptr) {
         ++m_iRefCount;
-        if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
     }
     return m_iRefCount;
 }
@@ -1340,9 +1280,9 @@ int CTrcAdminObj::decrementRefCount()
     QMutexLocker mtxLocker(m_pMtx);
     // Dummy objects will not be added to the index tree.
     // For dummy object no reference counter is used.
-    if (m_pTree != nullptr) {
+    if (m_pIdxTree != nullptr) {
         --m_iRefCount;
-        if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
     }
     return m_iRefCount;
 }
@@ -1363,15 +1303,15 @@ void CTrcAdminObj::setRefCount( int i_iRefCount )
     QMutexLocker mtxLocker(m_pMtx);
     // Dummy objects will not be added to the index tree.
     // For dummy object no reference counter is used.
-    if (m_pTree == nullptr) {
+    if (m_pIdxTree == nullptr) {
         throw CException(
             __FILE__, __LINE__, EResultInvalidMethodCall,
             ClassName() + "::" + m_strObjName + ".setRefCount(" + QString::number(i_iRefCount) + ")");
     }
     else if (m_iRefCount != i_iRefCount) {
         m_iRefCount = i_iRefCount;
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1411,8 +1351,8 @@ void CTrcAdminObj::setEnabled( EEnabled i_enabled )
     if (m_enabled != i_enabled) {
         m_enabled = i_enabled;
         emit enabledChanged(m_enabled == EEnabled::Yes ? true : false);
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1436,15 +1376,15 @@ void CTrcAdminObj::setEnabled( bool i_bEnabled )
     if (i_bEnabled && m_enabled != EEnabled::Yes) {
         m_enabled = EEnabled::Yes;
         emit enabledChanged(true);
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
     else if (!i_bEnabled && m_enabled != EEnabled::No) {
         m_enabled = EEnabled::No;
         emit enabledChanged(false);
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1493,8 +1433,8 @@ void CTrcAdminObj::setMethodCallsTraceDetailLevel( EMethodTraceDetailLevel i_eDe
         m_eTrcDetailLevelMethodCalls = i_eDetailLevel;
         emit methodCallsTraceDetailLevelChanged(
             CEnumMethodTraceDetailLevel(m_eTrcDetailLevelMethodCalls).toString());
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1516,8 +1456,8 @@ void CTrcAdminObj::setMethodCallsTraceDetailLevel( const QString& i_strDetailLev
         if (m_eTrcDetailLevelMethodCalls != eDetailLevel.enumerator()) {
             m_eTrcDetailLevelMethodCalls = eDetailLevel.enumerator();
             emit methodCallsTraceDetailLevelChanged(i_strDetailLevel);
-            if (m_pTree != nullptr) {
-                if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
             }
         }
     }
@@ -1661,8 +1601,8 @@ void CTrcAdminObj::setRuntimeInfoTraceDetailLevel( ELogDetailLevel i_eDetailLeve
         m_eTrcDetailLevelRuntimeInfo = i_eDetailLevel;
         emit runtimeInfoTraceDetailLevelChanged(
             CEnumLogDetailLevel(m_eTrcDetailLevelRuntimeInfo).toString());
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1684,8 +1624,8 @@ void CTrcAdminObj::setRuntimeInfoTraceDetailLevel( const QString& i_strDetailLev
         if (m_eTrcDetailLevelRuntimeInfo != eDetailLevel.enumerator()) {
             m_eTrcDetailLevelRuntimeInfo = eDetailLevel.enumerator();
             emit runtimeInfoTraceDetailLevelChanged(i_strDetailLevel);
-            if (m_pTree != nullptr) {
-                if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+            if (m_pIdxTree != nullptr) {
+                if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
             }
         }
     }
@@ -1890,8 +1830,8 @@ void CTrcAdminObj::setObjectNameFilter( const QString& i_strFilter )
             m_strlstObjNameFilterExclude = strlstExclude;
         }
         emit objectNameFilterChanged(m_strObjNameFilter);
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -2036,8 +1976,8 @@ void CTrcAdminObj::setMethodNameFilter( const QString& i_strFilter )
             m_strlstMethodNameFilterExclude = strlstExclude;
         }
         emit methodNameFilterChanged(m_strMethodNameFilter);
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -2182,8 +2122,8 @@ void CTrcAdminObj::setTraceDataFilter( const QString& i_strFilter )
             m_strlstDataFilterExclude = strlstExclude;
         }
         emit traceDataFilterChanged(m_strDataFilter);
-        if (m_pTree != nullptr) {
-            if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -2290,7 +2230,7 @@ bool CTrcAdminObj::blockTreeEntryChangedSignal( bool i_bBlock )
             throw CException(__FILE__, __LINE__, errResultInfo);
         }
         --m_iBlockTreeEntryChangedSignalCounter;
-         if (!isTreeEntryChangedSignalBlocked()) m_pTree->onTreeEntryChanged(this);
+         if (!isTreeEntryChangedSignalBlocked()) m_pIdxTree->onTreeEntryChanged(this);
     }
     return bPreviouslyLocked;
 }

@@ -35,7 +35,6 @@ may result in using the software modules.
 
 namespace ZS::System
 {
-class CIdxTreeTrcAdminObjs;
 class CTrcAdminObj;
 }
 
@@ -52,40 +51,36 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTreeViewIdxTreeTrcAdminObjs"; }
 public: // ctors and dtor
-    CTreeViewIdxTreeTrcAdminObjs(
-        CIdxTreeTrcAdminObjs* i_pIdxTree,
-        QWidget* i_pWdgtParent = nullptr );
+    CTreeViewIdxTreeTrcAdminObjs(CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent = nullptr );
     virtual ~CTreeViewIdxTreeTrcAdminObjs();
 public: // instance methods (hiding not overridable methods with same name in QTreeView)
     virtual void expandAll();
     virtual void collapseAll();
 public: // overridables
-    virtual void expandRecursive( const QModelIndex& i_modelIdx );      // to distinguish from QTreeView method "expand".
-    virtual void collapseRecursive( const QModelIndex& i_modelIdx );    // to distinguish from QTreeView method "collapse".
+    virtual void expandRecursive(const QModelIndex& i_modelIdx);      // to distinguish from QTreeView method "expand".
+    virtual void collapseRecursive(const QModelIndex& i_modelIdx);    // to distinguish from QTreeView method "collapse".
 public: // slots (hiding not overridable slots with same name in QTreeView)
-    virtual void expand( const QModelIndex& i_modelIdx );
-    virtual void collapse( const QModelIndex& i_modelIdx );
+    virtual void expand(const QModelIndex& i_modelIdx);
+    virtual void collapse(const QModelIndex& i_modelIdx);
 protected slots:
-    void onCollapsed( const QModelIndex& i_modelIdx );
-    void onExpanded( const QModelIndex& i_modelIdx );
+    void onCollapsed(const QModelIndex& i_modelIdx);
+    void onExpanded(const QModelIndex& i_modelIdx);
 protected: // overridables of base class QTreeView
-    virtual void keyPressEvent( QKeyEvent* i_pEv ) override;
-    virtual void mousePressEvent( QMouseEvent* i_pEv ) override;
-    virtual void mouseReleaseEvent( QMouseEvent* i_pEv ) override;
-    virtual void paintEvent( QPaintEvent* i_pEv ) override;
+    virtual void keyPressEvent(QKeyEvent* i_pEv) override;
+    virtual void mousePressEvent(QMouseEvent* i_pEv) override;
+    virtual void mouseReleaseEvent(QMouseEvent* i_pEv) override;
+    virtual void paintEvent(QPaintEvent* i_pEv) override;
 protected slots:
-    void onActionNameSpaceExpandTriggered( bool i_bChecked );
-    void onActionNameSpaceCollapseTriggered( bool i_bChecked );
-    void onActionNameSpaceEnableAdminObjsTriggered( bool i_bChecked );
-    void onActionNameSpaceDisableAdminObjsTriggered( bool i_bChecked );
-    void onActionNameSpaceSetAdminObjsMethodCallsDetailLevelTriggered( bool i_bChecked );
-    void onActionNameSpaceSetAdminObjsRuntimeInfoDetailLevelTriggered( bool i_bChecked );
-    void onActionNameSpaceSetAdminObjsObjectNameFilterTriggered( bool i_bChecked );
-    void onActionNameSpaceSetAdminObjsMethodNameFilterTriggered( bool i_bChecked );
-    void onActionNameSpaceSetAdminObjsTraceDataFilterTriggered( bool i_bChecked );
+    void onActionNameSpaceExpandTriggered(bool i_bChecked);
+    void onActionNameSpaceCollapseTriggered(bool i_bChecked);
+    void onActionNameSpaceEnableAdminObjsTriggered(bool i_bChecked);
+    void onActionNameSpaceDisableAdminObjsTriggered(bool i_bChecked);
+    void onActionNameSpaceSetAdminObjsMethodCallsDetailLevelTriggered(bool i_bChecked);
+    void onActionNameSpaceSetAdminObjsRuntimeInfoDetailLevelTriggered(bool i_bChecked);
+    void onActionNameSpaceSetAdminObjsObjectNameFilterTriggered(bool i_bChecked);
+    void onActionNameSpaceSetAdminObjsMethodNameFilterTriggered(bool i_bChecked);
+    void onActionNameSpaceSetAdminObjsTraceDataFilterTriggered(bool i_bChecked);
 protected: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree = nullptr;
-    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
     QMenu* m_pMenuNameSpaceContext = nullptr;
     QAction* m_pActionNameSpaceTitle = nullptr;
     QAction* m_pActionNameSpaceExpand = nullptr;

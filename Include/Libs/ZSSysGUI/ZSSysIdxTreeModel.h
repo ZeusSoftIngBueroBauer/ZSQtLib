@@ -90,7 +90,7 @@ protected: // class methods
     static bool areIconsCreated();
 public: // ctors and dtor
     CIdxTreeModel(
-        CIdxTree* i_pIdxTree,
+        const QString& i_strName,
         bool i_bNamesAreEditable,
         Qt::DropActions i_supportedDropActions = (Qt::CopyAction | Qt::MoveAction),
         QObject* i_pObjParent = nullptr,
@@ -98,10 +98,10 @@ public: // ctors and dtor
         const QString& i_strNameOfDerivedClass = "");
     virtual ~CIdxTreeModel();
 protected: // ctor
-    CIdxTreeModel(
-        QObject* i_pObjParent = nullptr,
-        const QString& i_strNameSpaceOfDerivedClass = "",
-        const QString& i_strNameOfDerivedClass = "");
+    //CIdxTreeModel(
+    //    QObject* i_pObjParent = nullptr,
+    //    const QString& i_strNameSpaceOfDerivedClass = "",
+    //    const QString& i_strNameOfDerivedClass = "");
 signals:
     void idxTreeChanged(QObject* i_pIdxTree);
 public: // instance methods
@@ -125,9 +125,9 @@ public: // instance methods
     CIdxTreeEntry* findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const;
     CIdxTreeEntry* findLeave(const QString& i_strPath) const;
     CIdxTreeEntry* findLeave(const QString& i_strParentPath, const QString& i_strLeaveName) const;
-    CIdxTreeEntry* findEntry( const QString& i_strKeyInTree ) const;
+    CIdxTreeEntry* findEntry(const QString& i_strKeyInTree) const;
 public: // instance methods
-    QModelIndex index( const QString& i_strKeyInTree, int i_iClm ) const;
+    QModelIndex index(const QString& i_strKeyInTree, int i_iClm) const;
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected slots: // overridables
@@ -139,6 +139,10 @@ protected slots: // overridables
     virtual void onIdxTreeEntryMoved();
     virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
     virtual void onIdxTreeEntryRenamed();
+protected: // instance methods
+    void clear(CIdxTreeEntry* i_pBranch = nullptr, bool i_bDestroyTreeEntries = true);
+    void collectEntriesRecursive(CIdxTreeEntry* i_pBranch, QVector<CIdxTreeEntry*>& io_arEntries);
+    void remove(CIdxTreeEntry* i_pTreeEntry);
 public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
@@ -197,9 +201,14 @@ protected: // class members
     static QHash<QByteArray, int> s_roleValues;
     static QHash<int, QByteArray> s_clm2Name;
 protected: // instance members
-    /*!< Pointer to index tree which should be indicated by the tree view
-         connected to the model. */
-    CIdxTree* m_pIdxTree = nullptr;
+    /*!< Pointer to the original index tree which should be indicated by the tree view using the model. */
+    CIdxTree* m_pIdxTreeOrig = nullptr;
+    /*!< Pointer to the used index tree. If the original index tree does not live in the GUI thread
+         or if the index tree may be modified by different threads, the original index tree must be
+         cloned for thread safe access In this case, the cloned index true is used by the model.
+         If the original tree may be directly accesses (as it lives in the GUI thread or is not
+         modified by different threads), the original index tree is used. */
+    CIdxTree* m_pIdxTreeUsed = nullptr;
     /*!< Flag to indicate whether the names of the tree entries may be changed
          by the delegate assigned to the tree view.
          Default: true */

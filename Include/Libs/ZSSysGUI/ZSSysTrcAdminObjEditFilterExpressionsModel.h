@@ -32,15 +32,16 @@ may result in using the software modules.
 
 #include <QtCore/qabstractitemmodel.h>
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeTrcAdminObjs;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
+class CModelIdxTreeTrcAdminObjs;
+
 //******************************************************************************
 class ZSSYSGUIDLL_API CModelTrcAdminObjEditFilterExpressions : public QAbstractTableModel
 //******************************************************************************
@@ -61,7 +62,7 @@ public: // type definitions and constants
     };
     static QString column2Str(int i_clm);
 public: // ctors and dtor
-    CModelTrcAdminObjEditFilterExpressions(CIdxTreeTrcAdminObjs* i_pIdxTree, QObject* i_pObjParent = nullptr);
+    CModelTrcAdminObjEditFilterExpressions(CModelIdxTreeTrcAdminObjs* i_pModel, QObject* i_pObjParent = nullptr);
     virtual ~CModelTrcAdminObjEditFilterExpressions();
 signals:
     /*! This signal is emitted if the indicated content has been changed. */
@@ -100,8 +101,8 @@ protected: // type definitions and constants
         bool operator == (const SFilterExpression& i_other) const;
         bool operator != (const SFilterExpression& i_other) const;
     public: // struct members
-        bool m_bSelected;
-        EMethodTraceFilterExpressionType m_filterType;
+        bool m_bSelected = false;
+        EMethodTraceFilterExpressionType m_filterType = EMethodTraceFilterExpressionType::Include;
         QString m_strFilter;
         ZS::System::SErrResultInfo m_errResultInfo;
     };
@@ -109,26 +110,22 @@ protected: // auxiliary instance methods
     QList<SFilterExpression> getFilterExpressions(CTrcAdminObj* i_pTrcAdminObj) const;
     QString toFilterExpression(const QList<SFilterExpression>& i_arFilterExpressions) const;
 protected: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree;
+    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
     QString m_strKeyInTree;
-    CEnumMethodTraceFilterProperty m_eFilter;
+    CEnumMethodTraceFilterProperty m_eFilter = EMethodTraceFilterProperty::Undefined;
     QList<SFilterExpression> m_arFilterExpressions;
     /*!< Flag to indicate that the content of a data row has been changed while the "contentChanged"
          signal was blocked by the "contentChanged" counter. */
-    bool m_bContentChanged;
+    bool m_bContentChanged = false;
     /*!< Counts how ofter the "contentChanged" signal has been blocked. A value greater than 0
          for the counter means that the signal "contentChanged" should not be emitted. Instead
          the flag m_bContentChanged should be set to true.
          If the counter is decremented and reaches 0 the flag "m_bContentChanged" is checked and
          the signal "contentChanged" is emitted if the flag is set. */
-    int m_iContentChangedSignalBlockedCounter;
+    int m_iContentChangedSignalBlockedCounter = 0;
 
 }; // class CModelTrcAdminObjEditFilterExpressions
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_TrcAdminObjEditFilterExpressionsModel_h

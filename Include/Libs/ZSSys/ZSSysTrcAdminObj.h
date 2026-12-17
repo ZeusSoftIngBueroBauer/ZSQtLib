@@ -280,7 +280,7 @@ private: // Don't use QObject::objectName
     QString objectName() const;
 protected: // instance members
     /*!< Counts the number of times the tree entry changed signal has been blocked. */
-    int m_iBlockTreeEntryChangedSignalCounter;
+    int m_iBlockTreeEntryChangedSignalCounter = 0;
     /*!< Namespace of the class. May be empty. */
     QString m_strNameSpace;
     /*!< Class or module name. */
@@ -295,30 +295,30 @@ protected: // instance members
          Otherwise the method tracer will trace MethodLeave before the method
          is really left. If it is a long living method (e.g. exec of an event loop)
          this would be really not good. */
-    int m_iLockCount;
+    int m_iLockCount = 0;
     /*!< Flag to indicate that the trace admin object is no longer needed and
          should be deleted if it gets unlocked. */
-    bool m_bDeleteOnUnlock;
+    bool m_bDeleteOnUnlock = false;
     /*!< Usually trace admin objects are only referenced by one specific module,
          class or instance of a class to control the detail level of method
          trace outputs. In certain circumstances or in case of a copy and paste
          error the same trace admin object may be referenced by several modules,
          classes or instances of classes. If so the reference counter may become
          greater than 1. */
-    int m_iRefCount;
+    int m_iRefCount = 0;
     /*!< Tracing cannot only be controlled via the detail level but tracing can
          also be enabled or disabled by this flag. This is useful if a group of
          objects belonging to a namespace should be temporarily disabled and enabled
          later on restoring the previous detail level. */
-    EEnabled m_enabled;
+    EEnabled m_enabled = EEnabled::Yes;
     /*!< Defines the current detail level of the method trace outputs for the
          module, class or instance referencing this object. If set to
          None method trace output is disabled. */
-    EMethodTraceDetailLevel m_eTrcDetailLevelMethodCalls;
+    EMethodTraceDetailLevel m_eTrcDetailLevelMethodCalls = EMethodTraceDetailLevel::None;
     /*!< Defines the current detail level of the runtime info trace outputs for the
          module, class or instance referencing this object. If set to
          None method trace output is disabled. */
-    ELogDetailLevel m_eTrcDetailLevelRuntimeInfo;
+    ELogDetailLevel m_eTrcDetailLevelRuntimeInfo = ELogDetailLevel::None;
     /*!< Trace data may be suppressed or explicitly allowed for certain object names by
          applying a filter. This filter is a regular expression which allows to define a
          positive pattern where only the object names will be traced matching the expression
@@ -417,7 +417,8 @@ public: // instance methods
     bool isRuntimeInfoActive( const QString& i_strObjName, ELogDetailLevel i_eFilterDetailLevel ) const;
     bool isRuntimeInfoActive( const QString& i_strObjName, const QString& i_strMethodName, ELogDetailLevel i_eFilterDetailLevel ) const;
 private: // instance members
-    CTrcAdminObjRefAnchor* m_pRefAnchor;    /*!< Pointer to reference anchor which should be guarded. */
+    /*!< Pointer to reference anchor which should be guarded. */
+    CTrcAdminObjRefAnchor* m_pRefAnchor = nullptr;
 };
 
 } // namespace System

@@ -24,17 +24,13 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtWidgets/qapplication.h>
-#include <QtGui/qevent.h>
-
 #include "ZSPhysValGUI/ZSPhysUnitsTreeView.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
+#include "ZSSysGUI/ZSSysIdxTreeModel.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmenu.h>
-#else
+#include <QtWidgets/qapplication.h>
 #include <QtWidgets/qmenu.h>
-#endif
+#include <QtGui/qevent.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -53,11 +49,9 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CTreeViewUnits::CTreeViewUnits(QWidget* i_pWdgtParent) :
+CTreeViewUnits::CTreeViewUnits(CIdxTreeModel* i_pModel, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent),
-    m_pIdxTree(CIdxTreeUnits::GetInstance()),
-    m_pModel(nullptr),
     m_pMenuNameSpaceContext(nullptr),
     m_pActionNameSpaceTitle(nullptr),
     m_pActionNameSpaceExpand(nullptr),
@@ -65,18 +59,9 @@ CTreeViewUnits::CTreeViewUnits(QWidget* i_pWdgtParent) :
     m_modelIdxSelectedOnMousePressEvent(),
     m_modelIdxSelectedOnMouseReleaseEvent()
 {
-    setObjectName(m_pIdxTree->objectName());
+    setObjectName("Units");
 
-    QObject::connect(
-        m_pIdxTree, &CIdxTreeUnits::aboutToBeDestroyed,
-        this, &CTreeViewUnits::onIdxTreeAboutToBeDestroyed);
-
-    m_pModel = new CIdxTreeModel(
-        /* pIdxTree             */ CIdxTreeUnits::GetInstance(),
-        /* bNamesAreEditable    */ false,
-        /* supportedDropActions */ Qt::IgnoreAction );
-
-    setModel(m_pModel);
+    setModel(i_pModel);
 
     setSelectionBehavior(QAbstractItemView::SelectItems);
     setSelectionMode(QAbstractItemView::SingleSelection);
@@ -124,24 +109,7 @@ CTreeViewUnits::CTreeViewUnits(QWidget* i_pWdgtParent) :
 CTreeViewUnits::~CTreeViewUnits()
 //------------------------------------------------------------------------------
 {
-    try
-    {
-        delete m_pModel;
-    }
-    catch(...)
-    {
-    }
-
-    m_pIdxTree = nullptr;
-    m_pModel = nullptr;
-    m_pMenuNameSpaceContext = nullptr;
-    m_pActionNameSpaceTitle = nullptr;
-    m_pActionNameSpaceExpand = nullptr;
-    m_pActionNameSpaceCollapse = nullptr;
-    //m_modelIdxSelectedOnMousePressEvent;
-    //m_modelIdxSelectedOnMouseReleaseEvent;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // overridable slots of base class QTreeView
@@ -173,23 +141,13 @@ public: // overridables
 void CTreeViewUnits::expandRecursive( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-    if( pModelTreeEntry != nullptr )
-    {
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            CModelIdxTreeEntry* pModelTreeEntryChild;
-            QModelIndex         modelIdxChild;
-
-            for( int idxEntry = 0; idxEntry < pModelBranch->count(); ++idxEntry )
-            {
-                pModelTreeEntryChild = pModelBranch->at(idxEntry);
-
-                if( pModelTreeEntryChild->isRoot() || pModelTreeEntryChild->isBranch() )
-                {
-                    modelIdxChild = model()->index(idxEntry, 0, i_modelIdx);
+    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            for (int idxEntry = 0; idxEntry < pTreeEntry->count(); ++idxEntry) {
+                CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
+                if (pTreeEntryChild->isBranch()) {
+                    QModelIndex modelIdxChild = model()->index(idxEntry, 0, i_modelIdx);
                     expandRecursive(modelIdxChild);
                 }
             }
@@ -202,22 +160,13 @@ void CTreeViewUnits::expandRecursive( const QModelIndex& i_modelIdx )
 void CTreeViewUnits::collapseRecursive( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
-    if( pModelTreeEntry != nullptr )
-    {
-        if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-        {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            QModelIndex         modelIdx;
-
-            for( int idxEntry = 0; idxEntry < pModelBranch->count(); ++idxEntry )
-            {
-                pModelTreeEntry = pModelBranch->at(idxEntry);
-
-                if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-                {
-                    modelIdx = model()->index(idxEntry, 0, i_modelIdx);
+    CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (pTreeEntry != nullptr) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            for (int idxEntry = 0; idxEntry < pTreeEntry->count(); ++idxEntry) {
+                CIdxTreeEntry* pTreeEntryChild = pTreeEntry->at(idxEntry);
+                if (pTreeEntryChild->isBranch()) {
+                    QModelIndex modelIdx = model()->index(idxEntry, 0, i_modelIdx);
                     collapseRecursive(modelIdx);
                 }
             }
@@ -239,8 +188,7 @@ void CTreeViewUnits::expand( const QModelIndex& i_modelIdx )
     // state of the model tree node in order to restore this state on changing
     // the sort order of the model.
     QTreeView::expand(i_modelIdx);
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         onExpanded(i_modelIdx);
     }
 }
@@ -254,8 +202,7 @@ void CTreeViewUnits::collapse( const QModelIndex& i_modelIdx )
     // state of the model tree node in order to restore this state on changing
     // the sort order of the model.
     QTreeView::collapse(i_modelIdx);
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         onCollapsed(i_modelIdx);
     }
 }
@@ -270,10 +217,9 @@ void CTreeViewUnits::onCollapsed( const QModelIndex& i_modelIdx )
 {
     if (i_modelIdx.isValid()) {
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            //pModelIdxTree->setIsExpanded(pModelBranch, false);
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            //pModelIdxTree->setIsExpanded(pTreeEntry, false);
         }
     }
 }
@@ -289,10 +235,9 @@ void CTreeViewUnits::onExpanded( const QModelIndex& i_modelIdx )
         // Cannot invoke resizeColumnToContents as this leads to an exception.
         #endif
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-        if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-            CModelIdxTreeEntry* pModelBranch = pModelTreeEntry;
-            //pModelIdxTree->setIsExpanded(pModelBranch, true);
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+            //pModelIdxTree->setIsExpanded(pTreeEntry, true);
         }
     }
 }
@@ -306,39 +251,27 @@ void CTreeViewUnits::mousePressEvent( QMouseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
     m_modelIdxSelectedOnMousePressEvent = indexAt(i_pEv->pos());
-
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
-
-        if( pModelTreeEntry != nullptr )
-        {
-            if( i_pEv->buttons() & Qt::RightButton )
-            {
-                if( pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch() )
-                {
-                    if( m_modelIdxSelectedOnMousePressEvent.column() == CIdxTreeModel::EColumnTreeEntryName )
-                    {
-                        if( m_pMenuNameSpaceContext != nullptr )
-                        {
-                            m_pActionNameSpaceTitle->setText( "Name Space: " + pModelTreeEntry->name() );
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
+        if (pTreeEntry != nullptr) {
+            if (i_pEv->buttons() & Qt::RightButton) {
+                if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+                    if (m_modelIdxSelectedOnMousePressEvent.column() == CIdxTreeModel::EColumnTreeEntryName) {
+                        if (m_pMenuNameSpaceContext != nullptr) {
+                            m_pActionNameSpaceTitle->setText( "Name Space: " + pTreeEntry->name() );
                             m_pMenuNameSpaceContext->popup(QWidget::mapToGlobal(i_pEv->pos()));
                         }
                         bEventHandled = true;
                     }
                 }
-            } // if( i_pEv->buttons() & Qt::RightButton )
-        } // if( pModelTreeEntry != nullptr )
-    } // if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-
-    if( !bEventHandled )
-    {
+            }
+        }
+    }
+    if (!bEventHandled) {
         QTreeView::mousePressEvent(i_pEv);
     }
-
-} // mousePressEvent
+}
 
 /*==============================================================================
 protected slots:
@@ -348,11 +281,9 @@ protected slots:
 void CTreeViewUnits::onActionNameSpaceExpandTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
-        {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             resizeColumnToContents(idxClm);
         }
     }
@@ -362,19 +293,7 @@ void CTreeViewUnits::onActionNameSpaceExpandTriggered( bool i_bChecked )
 void CTreeViewUnits::onActionNameSpaceCollapseTriggered( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_modelIdxSelectedOnMousePressEvent.isValid() )
-    {
+    if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         collapseRecursive(m_modelIdxSelectedOnMousePressEvent);
     }
-}
-
-/*==============================================================================
-protected slots:
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CTreeViewUnits::onIdxTreeAboutToBeDestroyed()
-//------------------------------------------------------------------------------
-{
-    m_pIdxTree = nullptr;
 }

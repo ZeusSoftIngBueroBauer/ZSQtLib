@@ -551,8 +551,8 @@ public: // overridables
     virtual QString pathNameOfLinkedObject() const;
     virtual void rename(const QString& i_strNameNew);
 public: // overridables of base class CIdxTreeEntry
-    virtual void setName(const QString& i_strName) override;
-    virtual void setKeyInTree(const QString& i_strKey) override;
+    void setName(const QString& i_strName) override;
+    void setKeyInTree(const QString& i_strKey) override;
 public: // instance methods
     QString factoryGroupName() const;
 public: // overridables

@@ -271,8 +271,8 @@ void CGraphObjLabel::setText( const QString& i_strText )
         /* strAddInfo   */ strMthInArgs );
 
     QGraphicsSimpleTextItem::setText(i_strText);
-    if (m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 }
 
@@ -338,8 +338,8 @@ void CGraphObjLabel::setLinkedObjectSelectionPoint(const SGraphObjSelectionPoint
         updateText();
         updatePosition();
 
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -402,8 +402,8 @@ void CGraphObjLabel::setPolarCoorsToLinkedSelectionPoint(const SPolarCoors& i_po
     if (m_polarCoorsToLinkedSelPt != i_polarCoors) {
         m_polarCoorsToLinkedSelPt = i_polarCoors;
         updatePosition();
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -440,8 +440,8 @@ void CGraphObjLabel::showAnchorLines()
             scene()->update(rctBounding);
             updateAnchorLines();
         }
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -469,8 +469,8 @@ void CGraphObjLabel::hideAnchorLines()
         else {
             m_bShowAnchorLine = false;
         }
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -991,8 +991,8 @@ QVariant CGraphObjLabel::itemChange( GraphicsItemChange i_change, const QVariant
         updateAnchorLines();
     }
 
-    if (bTreeEntryChanged && m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (bTreeEntryChanged && m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 
     valChanged = QGraphicsItem::itemChange(i_change, i_value);

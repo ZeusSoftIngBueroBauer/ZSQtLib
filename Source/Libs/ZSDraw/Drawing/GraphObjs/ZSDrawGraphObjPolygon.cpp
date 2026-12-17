@@ -235,8 +235,8 @@ void CGraphObjPolygon::setType(EGraphObjType i_graphObjType)
         m_type = i_graphObjType;
         m_strType = graphObjType2Str(m_type);
         update();
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
         emit_typeChanged(m_type);
     }
@@ -3052,8 +3052,8 @@ QVariant CGraphObjPolygon::itemChange( GraphicsItemChange i_change, const QVaria
     if (bZValueChanged) {
         emit_zValueChanged(zValue());
     }
-    if (bTreeEntryChanged && m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (bTreeEntryChanged && m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {

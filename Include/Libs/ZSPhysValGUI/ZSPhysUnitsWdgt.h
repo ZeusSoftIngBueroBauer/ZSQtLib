@@ -27,16 +27,9 @@ may result in using the software modules.
 #ifndef ZSPhysValGUI_PhysUnitsWdgt_h
 #define ZSPhysValGUI_PhysUnitsWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSPhysValGUI/ZSPhysValGUIDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
+#include <QtWidgets/qwidget.h>
 
 class QModelIndex;
 class QPushButton;
@@ -44,13 +37,12 @@ class QSplitter;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace PhysVal
+namespace ZS::PhysVal
 {
 class CIdxTreeUnits;
+}
 
-namespace GUI
+namespace ZS::PhysVal::GUI
 {
 class CWdgtUnitsTree;
 class CWdgtTreeEntries;
@@ -72,17 +64,13 @@ protected slots:
     void onTreeViewCurrentRowChanged(
         const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev);
 protected: // instance members
-    QVBoxLayout* m_pLytMain;
-    QSplitter* m_pSplitter;
-    CWdgtUnitsTree* m_pWdgtTreeView;
-    CWdgtTreeEntries* m_pWdgtTreeEntries;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QSplitter* m_pSplitter = nullptr;
+    CWdgtUnitsTree* m_pWdgtTreeView = nullptr;
+    CWdgtTreeEntries* m_pWdgtTreeEntries = nullptr;
 
 }; // class CWdgtUnits
 
-} // namespace GUI
-
-} // namespace PhysVal
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSPhysValGUI_PhysUnitsWdgt_h

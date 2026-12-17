@@ -51,6 +51,7 @@ public: // ctor
 
 static CInitModuleSysIdxTreeEntry s_initModule;
 
+
 /*******************************************************************************
 Type definitions and constants
 *******************************************************************************/
@@ -59,11 +60,11 @@ Type definitions and constants
 ==============================================================================*/
 
 static const SEnumEntry s_arEnumStrIdxTreeEntryTypes[] = {
-    /*  0 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Root), "Root", "R"),
-    /*  1 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Branch), "Branch", "B"),
-    /*  2 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Leave), "Leave", "L"),
-    /*  3 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Count), "Count", "*"),
-    /*  4 */ SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Undefined), "Undefined", "?")
+    SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Root), "Root", "R"),
+    SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Branch), "Branch", "B"),
+    SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Leave), "Leave", "L"),
+    SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Count), "Count", "*"),
+    SEnumEntry(static_cast<int>(CIdxTreeEntry::EEntryType::Undefined), "Undefined", "?")
 };
 
 
@@ -78,7 +79,7 @@ public: // class methods
 //-----------------------------------------------------------------------------
 /*! @brief Converts the base entry type into its string representation.
 */
-QString CIdxTreeEntry::entryType2Str( EEntryType i_entryType, int i_alias )
+QString CIdxTreeEntry::entryType2Str(EEntryType i_entryType, int i_alias)
 //-----------------------------------------------------------------------------
 {
     return SEnumEntry::enumerator2Str(
@@ -119,7 +120,7 @@ public: // ctors
         Branch, which may contain child.
     @param i_strName [in] Name of the entry.
 */
-CIdxTreeEntry::CIdxTreeEntry( EEntryType i_entryType, const QString& i_strName ) :
+CIdxTreeEntry::CIdxTreeEntry(EEntryType i_entryType, const QString& i_strName) :
 //-----------------------------------------------------------------------------
     m_entryType(i_entryType),
     m_strName(i_strName)
@@ -136,8 +137,9 @@ CIdxTreeEntry::CIdxTreeEntry( EEntryType i_entryType, const QString& i_strName )
 
     @note The childs of i_other will not be copied.
 */
-CIdxTreeEntry::CIdxTreeEntry( const CIdxTreeEntry& i_other ) :
+CIdxTreeEntry::CIdxTreeEntry(const CIdxTreeEntry& i_other) :
 //-----------------------------------------------------------------------------
+    m_pIdxTree(i_other.m_pIdxTree),
     m_entryType(i_other.m_entryType),
     m_strName(i_other.m_strName)
 {
@@ -164,7 +166,45 @@ CIdxTreeEntry::~CIdxTreeEntry()
 }
 
 /*=============================================================================
-protected: // destructor
+public: // instance methods (for ctors and dtor)
+=============================================================================*/
+
+//-----------------------------------------------------------------------------
+/*! Sets the index tree the entry belongs to.
+
+    This method is for internal use only and is called by the index tree on
+    on adding new entries.
+
+    @param i_pTree [in]
+        Pointer to index tree the tree entry belongs to.
+*/
+void CIdxTreeEntry::setTree(CIdxTree* i_pIdxTree)
+//-----------------------------------------------------------------------------
+{
+    if ((m_pIdxTree != nullptr) && (i_pIdxTree != nullptr)) {
+        throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    }
+    m_pIdxTree = i_pIdxTree;
+}
+
+//------------------------------------------------------------------------------
+/*! Rapid clearing without destructor calls.
+*/
+void CIdxTreeEntry::clearWithoutDelete()
+//------------------------------------------------------------------------------
+{
+    if (!m_arpTreeEntries.empty()) {
+        for (int idxEntry = 0; idxEntry < m_arpTreeEntries.size(); ++idxEntry) {
+            CIdxTreeEntry* pTreeEntry = m_arpTreeEntries[idxEntry];
+            pTreeEntry->clearWithoutDelete();
+        }
+    }
+    m_mappTreeEntries.clear();
+    m_arpTreeEntries.clear();
+}
+
+/*=============================================================================
+protected: // instance methods (for dtor)
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
@@ -203,10 +243,10 @@ void CIdxTreeEntry::clear()
         m_arpTreeEntries.clear();
     }
 
-    if (m_pTree != nullptr) {
-        m_pTree->remove(this);
+    if (m_pIdxTree != nullptr) {
+        m_pIdxTree->remove(this);
     }
-    m_pTree = nullptr;
+    m_pIdxTree = nullptr;
 
     if (m_pParentBranch != nullptr) {
         m_pParentBranch->removeChild(this);
@@ -228,7 +268,8 @@ public: // overridables of base class CIdxTreeEntry
 //-----------------------------------------------------------------------------
 /*! Creates a clone of the entry.
 
-    @note Cloning a branch does not copy the childs of the branch but creates an empty branch.
+    @note Cloning a branch does not copy the childs of the branch
+          but creates an empty branch.
 */
 CIdxTreeEntry* CIdxTreeEntry::clone() const
 //-----------------------------------------------------------------------------
@@ -242,7 +283,44 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-/*! Returns the symbol of the entry type as a string.
+/*! Returns true if entry is the root entry, false otherwise.
+*/
+bool CIdxTreeEntry::isRoot() const
+//-----------------------------------------------------------------------------
+{
+    return (m_entryType == EEntryType::Root);
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns true if entry is a branch entry, false otherwise.
+    Must be overrided by derived class if more than just on branch
+    type should be supported and the entry type is something different
+    than EEntryType::Branch.
+*/
+bool CIdxTreeEntry::isBranch() const
+//-----------------------------------------------------------------------------
+{
+    return (m_entryType == EEntryType::Branch);
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns true if entry is a leave entry, false otherwise.
+    Must be overrided by derived class if more than just on leave
+    type should be supported and the entry type is something different
+    than EEntryType::Leave.
+*/
+bool CIdxTreeEntry::isLeave() const
+//-----------------------------------------------------------------------------
+{
+    return (m_entryType == EEntryType::Leave);
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the entry type's string representation as a short symbol.
+
+    Must be overrided by derived class if more than just on branch or
+    leave type should be supported and the entry type is something different
+    than EEntryType::Branch or EEntryType::Leave.
 
     @return String representation of the entry type (Range ["R", "B", "L"]).
 */
@@ -254,6 +332,10 @@ QString CIdxTreeEntry::entryTypeSymbol() const
 
 //-----------------------------------------------------------------------------
 /*! Returns the string representation of the entry type.
+
+    Must be overrided by derived class if more than just on branch or
+    leave type should be supported and the entry type is something different
+    than EEntryType::Branch or EEntryType::Leave.
 
     @param i_alias [in] Range [IdxName, Symbol]
         Selects one of the configured enumeration alias strings.
@@ -270,7 +352,17 @@ QString CIdxTreeEntry::entryType2Str( int i_alias ) const
 }
 
 //-----------------------------------------------------------------------------
-/*! Returns the path string of the entry within the index tree.
+/*! Returns the name of the tree entry (e.g. "Volt").
+*/
+QString CIdxTreeEntry::name() const
+//-----------------------------------------------------------------------------
+{
+    return m_strName;
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the path (incl. name, excluding the name of the root entry)
+    of the tree entry (e.g. "Voltage::Volt)".
 
     The path ends with the name of the node.
     The path does not start with the type name and does not contain the name
@@ -283,15 +375,7 @@ QString CIdxTreeEntry::path() const
 {
     QMutexLocker mtxLocker(m_pMtx);
     QString strPath;
-    if (m_pTree != nullptr) {
-        CIdxTreeEntry* pParentBranch = m_pParentBranch;
-        QString strNodeSeparator = m_pTree->nodeSeparator();
-        while (pParentBranch != nullptr && pParentBranch != m_pTree->root()) {
-            strPath.insert(0, pParentBranch->name() + strNodeSeparator);
-            pParentBranch = pParentBranch->parentBranch();
-        }
-    }
-    strPath += m_strName;
+    m_pIdxTree->splitPathStr(m_strKeyInTree, &strPath, nullptr);
     return strPath;
 }
 
@@ -300,23 +384,33 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
+/*! Returns the index tree of the entry. */
+CIdxTree* CIdxTreeEntry::tree() const
+//-----------------------------------------------------------------------------
+{
+    return m_pIdxTree;
+}
+
+//-----------------------------------------------------------------------------
 /*! Returns the node separator.
 
-    @return Node separater which has been set at the index tree.
+    @return Node separater which has been set at the index tree (e.g. ".", "::", "/", etc.).
 */
 QString CIdxTreeEntry::nodeSeparator() const
 //-----------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(m_pMtx);
-    return m_pTree != nullptr ? m_pTree->nodeSeparator() : "::";
+    return m_pIdxTree != nullptr ? m_pIdxTree->nodeSeparator() : "::";
 }
 
 //-----------------------------------------------------------------------------
 /*! Returns the unique key string of the entry within the index tree.
 
+    This includes the Entry type followed by ":" and the path of the entry.
     The key does not include the name of the root entry.
 
-    @return Unique key of the tree entry (e.g. "L:ZS::Data::CDataTable::Customers").
+    @return Unique key of the tree entry
+        (e.g. "L:ZS::Data::CDataTable::Customers", "L:Voltage.Volt").
 */
 QString CIdxTreeEntry::keyInTree() const
 //-----------------------------------------------------------------------------
@@ -337,6 +431,15 @@ QString CIdxTreeEntry::keyInTree() const
 /*=============================================================================
 public: // instance methods
 =============================================================================*/
+
+//-----------------------------------------------------------------------------
+/*! Returns the parent branch of the entry.
+*/
+CIdxTreeEntry* CIdxTreeEntry::parentBranch() const
+//-----------------------------------------------------------------------------
+{
+    return m_pParentBranch;
+}
 
 //-----------------------------------------------------------------------------
 /*! Returns the name of the parent branch.
@@ -388,6 +491,24 @@ QString CIdxTreeEntry::parentBranchKeyInTree() const
         strKeyInTree = m_pParentBranch->keyInTree();
     }
     return strKeyInTree;
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the unique key of the entry within the parent branch (e.g. "L:Customers").
+*/
+QString CIdxTreeEntry::keyInParentBranch() const
+//-----------------------------------------------------------------------------
+{
+    return m_strKeyInParentBranch;
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the index of the entry within it's parent branches vector of child entries.
+*/
+int CIdxTreeEntry::indexInParentBranch() const
+//-----------------------------------------------------------------------------
+{
+    return m_idxInParentBranch;
 }
 
 /*=============================================================================
@@ -486,11 +607,11 @@ QString CIdxTreeEntry::getCalculatedKeyInTree() const
 {
     QMutexLocker mtxLocker(m_pMtx);
     QString strEntryType = entryType2Str(EEnumEntryAliasStrSymbol);
-    QString strNodeSeparator = m_pTree != nullptr ? m_pTree->nodeSeparator() : "/";
+    QString strNodeSeparator = m_pIdxTree != nullptr ? m_pIdxTree->nodeSeparator() : "/";
     QString strKeyInTree = strEntryType + ":";
     QString strParentPath;
     CIdxTreeEntry* pParentBranch = parentBranch();
-    CIdxTreeEntry* pRoot = m_pTree != nullptr ? m_pTree->root() : nullptr;
+    CIdxTreeEntry* pRoot = m_pIdxTree != nullptr ? m_pIdxTree->root() : nullptr;
     if (pParentBranch != nullptr && pParentBranch != pRoot) {
         strParentPath = pParentBranch->path();
     }
@@ -529,13 +650,77 @@ bool CIdxTreeEntry::isAboutToBeDestroyed() const
 }
 
 /*=============================================================================
+public: // operators (for branch entries)
+=============================================================================*/
+
+//-----------------------------------------------------------------------------
+/*! Returns the pointer to the child object at the given index.
+    @param i_idx [in] Index of the child entry.
+    @return Pointer to child entry. */
+CIdxTreeEntry* CIdxTreeEntry::operator [] (int i_idx)
+//-----------------------------------------------------------------------------
+{
+    return m_arpTreeEntries[i_idx];
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the pointer to the child object at the given index.
+    @param i_idx [in] Index of the child entry.
+    @return Pointer to child entry. */
+const CIdxTreeEntry* CIdxTreeEntry::operator [] (int i_idx) const
+//-----------------------------------------------------------------------------
+{
+    return m_arpTreeEntries[i_idx];
+}
+
+/*=============================================================================
 public: // instance methods (for branch entries)
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
+/*! Returns true if the entry has no child entries. */
+//-----------------------------------------------------------------------------
+bool CIdxTreeEntry::empty() const
+{
+    return (m_arpTreeEntries.size() == 0);
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the number of child entries. */
+int CIdxTreeEntry::count() const
+//-----------------------------------------------------------------------------
+{
+    return m_arpTreeEntries.size();
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the number of child entries (same as count). */
+int CIdxTreeEntry::length() const
+//-----------------------------------------------------------------------------
+{
+    return m_arpTreeEntries.size();
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the number of child entries (same as count). */
+int CIdxTreeEntry::size() const
+//-----------------------------------------------------------------------------
+{
+    return m_arpTreeEntries.size();
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the child items. */
+QVector<CIdxTreeEntry*> CIdxTreeEntry::childs() const
+//-----------------------------------------------------------------------------
+{
+    return m_arpTreeEntries;
+}
+
+//-----------------------------------------------------------------------------
 /*! Returns the child entry at the given index.
 */
-CIdxTreeEntry* CIdxTreeEntry::at( int i_idx ) const
+CIdxTreeEntry* CIdxTreeEntry::at(int i_idx) const
 //-----------------------------------------------------------------------------
 {
     return m_arpTreeEntries.at(i_idx);
@@ -1126,7 +1311,9 @@ void CIdxTreeEntry::setName( const QString& i_strName )
 void CIdxTreeEntry::setKeyInTree( const QString& i_strKey )
 //-----------------------------------------------------------------------------
 {
+    QString strNamePrev = name();
     m_strKeyInTree = i_strKey;
+    m_pParentBranch->onChildRenamed(this, strNamePrev);
 }
 
 //-----------------------------------------------------------------------------
@@ -1141,6 +1328,30 @@ void CIdxTreeEntry::setIndexInTree( int i_idx )
 //-----------------------------------------------------------------------------
 {
     m_idxInTree = i_idx;
+}
+
+/*=============================================================================
+protected: // instance methods
+=============================================================================*/
+
+//-----------------------------------------------------------------------------
+void CIdxTreeEntry::onChildRenamed(CIdxTreeEntry* i_pTreeEntry, const QString& i_strNamePrev)
+//-----------------------------------------------------------------------------
+{
+    QString strKeyInParentBranchPrev =
+        i_pTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol) + ":" + i_strNamePrev;;
+    QString strKeyInParentBranchNew = i_pTreeEntry->keyInParentBranch();
+
+    if (strKeyInParentBranchNew != strKeyInParentBranchPrev) {
+        if (!m_mappTreeEntries.contains(strKeyInParentBranchPrev)) {
+            throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInParentBranchNew);
+        }
+        if (m_mappTreeEntries.contains(strKeyInParentBranchNew)) {
+            throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInParentBranchNew);
+        }
+        m_mappTreeEntries.remove(strKeyInParentBranchPrev);
+        m_mappTreeEntries.insert(strKeyInParentBranchNew, i_pTreeEntry);
+    }
 }
 
 /*=============================================================================
@@ -1238,18 +1449,4 @@ void CIdxTreeEntry::removeShortcut( const QString& i_strUniqueName )
 //-----------------------------------------------------------------------------
 {
     m_strlstShortcuts.removeOne(i_strUniqueName);
-}
-
-//-----------------------------------------------------------------------------
-/*! Sets the index tree the entry belongs to.
-
-    This method is for internal use only and is called by the index tree on
-    on adding new entries.
-
-    @param i_pTree [in] Pointer to index tree the tree entry belongs to.
-*/
-void CIdxTreeEntry::setTree( CIdxTree* i_pTree )
-//-----------------------------------------------------------------------------
-{
-    m_pTree = i_pTree;
 }

@@ -14,6 +14,7 @@ Content: This file is part of the ZSQtLib.
 *******************************************************************************/
 
 #include "ZSSysGUI/ZSSysTrcAdminObjEditFilterExpressionsModel.h"
+#include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysComboBoxItemDelegate.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysRefCountGuard.h"
@@ -64,14 +65,8 @@ protected: // type definitions and constants
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelTrcAdminObjEditFilterExpressions::SFilterExpression::SFilterExpression() :
+CModelTrcAdminObjEditFilterExpressions::SFilterExpression::SFilterExpression() = default;
 //------------------------------------------------------------------------------
-    m_bSelected(false),
-    m_filterType(EMethodTraceFilterExpressionType::Include),
-    m_strFilter(),
-    m_errResultInfo()
-{
-}
 
 //------------------------------------------------------------------------------
 CModelTrcAdminObjEditFilterExpressions::SFilterExpression::SFilterExpression(
@@ -117,15 +112,10 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CModelTrcAdminObjEditFilterExpressions::CModelTrcAdminObjEditFilterExpressions(
-    CIdxTreeTrcAdminObjs* i_pIdxTree, QObject* i_pObjParent) :
+    CModelIdxTreeTrcAdminObjs* i_pModel, QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
     QAbstractTableModel(i_pObjParent),
-    m_pIdxTree(i_pIdxTree),
-    m_strKeyInTree(),
-    m_eFilter(EMethodTraceFilterProperty::Undefined),
-    m_arFilterExpressions(),
-    m_bContentChanged(false),
-    m_iContentChangedSignalBlockedCounter(0)
+    m_pModel(i_pModel)
 {
     setObjectName("TrcAdminObjEditFilterExpression");
 }
@@ -134,12 +124,6 @@ CModelTrcAdminObjEditFilterExpressions::CModelTrcAdminObjEditFilterExpressions(
 CModelTrcAdminObjEditFilterExpressions::~CModelTrcAdminObjEditFilterExpressions()
 //------------------------------------------------------------------------------
 {
-    m_pIdxTree = nullptr;
-    //m_strKeyInTree;
-    m_eFilter = static_cast<EMethodTraceFilterProperty>(0);
-    //m_arFilterExpressions;
-    m_bContentChanged = false;
-    m_iContentChangedSignalBlockedCounter = 0;
 }
 
 /*==============================================================================
@@ -196,7 +180,7 @@ bool CModelTrcAdminObjEditFilterExpressions::hasChanges() const
 //------------------------------------------------------------------------------
 {
     bool bHasChanges = false;
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+    CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
     if (pTreeEntry != nullptr) {
         if (pTreeEntry->isLeave()) {
             CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
@@ -230,7 +214,7 @@ void CModelTrcAdminObjEditFilterExpressions::acceptChanges()
 //------------------------------------------------------------------------------
 {
     bool bHasChanges = false;
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+    CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
     if (pTreeEntry != nullptr) {
         if (pTreeEntry->isLeave()) {
             CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
@@ -252,13 +236,13 @@ void CModelTrcAdminObjEditFilterExpressions::acceptChanges()
             CRefCountGuard refCountGuard(&m_iContentChangedSignalBlockedCounter);
             QString strFilter = toFilterExpression(m_arFilterExpressions);
             if (m_eFilter == EMethodTraceFilterProperty::ObjectName) {
-                m_pIdxTree->setObjectNameFilter(pTreeEntry, strFilter);
+                m_pModel->setObjectNameFilter(pTreeEntry, strFilter);
             }
             else if (m_eFilter == EMethodTraceFilterProperty::MethodName) {
-                m_pIdxTree->setMethodNameFilter(pTreeEntry, strFilter);
+                m_pModel->setMethodNameFilter(pTreeEntry, strFilter);
             }
             else if (m_eFilter == EMethodTraceFilterProperty::TraceData) {
-                m_pIdxTree->setTraceDataFilter(pTreeEntry, strFilter);
+                m_pModel->setTraceDataFilter(pTreeEntry, strFilter);
             }
         }
     }
@@ -531,7 +515,7 @@ Qt::ItemFlags CModelTrcAdminObjEditFilterExpressions::flags(const QModelIndex& i
     Qt::ItemFlags uFlags = uFlags = QAbstractItemModel::flags(i_modelIdx);
     if (i_modelIdx.isValid()) {
         //CTrcAdminObj* pTrcAdminObj = nullptr;
-        CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+        CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
         if (pTreeEntry != nullptr) {
             //if (pTreeEntry->isLeave()) {
             //    pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
@@ -622,7 +606,7 @@ void CModelTrcAdminObjEditFilterExpressions::fillModel()
         clearModel();
     }
     CTrcAdminObj* pTrcAdminObj = nullptr;
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+    CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
     if (pTreeEntry != nullptr) {
         if (pTreeEntry->isLeave()) {
             pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
@@ -648,7 +632,7 @@ void CModelTrcAdminObjEditFilterExpressions::connectWithTraceAdminObjFilterChang
 //------------------------------------------------------------------------------
 {
     CTrcAdminObj* pTrcAdminObj = nullptr;
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+    CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
     if (pTreeEntry != nullptr) {
         if (pTreeEntry->isLeave()) {
             pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
@@ -678,7 +662,7 @@ void CModelTrcAdminObjEditFilterExpressions::disconnectFromTraceAdminObjFilterCh
 //------------------------------------------------------------------------------
 {
     CTrcAdminObj* pTrcAdminObj = nullptr;
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(m_strKeyInTree);
+    CIdxTreeEntry* pTreeEntry = m_pModel->findEntry(m_strKeyInTree);
     if (pTreeEntry != nullptr) {
         if (pTreeEntry->isLeave()) {
             pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);

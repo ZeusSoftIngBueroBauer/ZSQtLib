@@ -24,21 +24,14 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qpushbutton.h>
-#endif
-
 #include "ZSSysGUI/ZSSysLoggerIdxTreeWdgt.h"
 #include "ZSSysGUI/ZSSysLoggerIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysLoggerIdxTreeView.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysLoggerIdxTree.h"
+
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qpushbutton.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -56,19 +49,11 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeLoggers::CWdgtIdxTreeLoggers(
-    CIdxTreeLoggers* i_pIdxTree,
-    QWidget*         i_pWdgtParent ) :
+    CIdxTreeLoggers* i_pIdxTree, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
     m_szBtns(24, 24),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pIdxTree(i_pIdxTree),
-    m_pModel(nullptr),
-    m_pTreeView(nullptr)
+    m_pIdxTree(i_pIdxTree)
 {
     setObjectName( i_pIdxTree == nullptr ? "IdxTreeLoggers" : i_pIdxTree->objectName() );
 
@@ -137,16 +122,15 @@ CWdgtIdxTreeLoggers::CWdgtIdxTreeLoggers(
     // <TreeView> Loggers
     //===================
 
-    m_pModel = new CModelIdxTreeLoggers(m_pIdxTree, nullptr);
-    m_pTreeView = new CTreeViewIdxTreeLoggers(
-        dynamic_cast<CModelIdxTreeLoggers*>(m_pModel), nullptr);
+    m_pModel = new CModelIdxTreeLoggers(nullptr);
+    m_pModel->setIdxTree(m_pIdxTree);
+    m_pTreeView = new CTreeViewIdxTreeLoggers(m_pModel, nullptr);
     m_pLytMain->addWidget(m_pTreeView, 1);
 
     // Connect to the signals of the tree view
     //----------------------------------------
 
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         QObject::connect(
             m_pTreeView, &QTreeView::expanded,
             this, &CWdgtIdxTreeLoggers::onTreeViewExpanded);
@@ -155,36 +139,21 @@ CWdgtIdxTreeLoggers::CWdgtIdxTreeLoggers(
     // <Line> Buttons
     //===============
 
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
     }
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeLoggers::~CWdgtIdxTreeLoggers()
 //------------------------------------------------------------------------------
 {
-    try
-    {
+    try {
         delete m_pModel;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    m_szBtns = QSize(0, 0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pIdxTree = nullptr;
-    m_pModel = nullptr;
-    m_pTreeView = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected slots:
@@ -194,8 +163,7 @@ protected slots:
 void CWdgtIdxTreeLoggers::onTreeViewExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
-    if( i_modelIdx.isValid() )
-    {
+    if (i_modelIdx.isValid()) {
         m_pTreeView->resizeColumnToContents(i_modelIdx.column());
     }
 }
@@ -208,10 +176,8 @@ protected slots:
 void CWdgtIdxTreeLoggers::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeView != nullptr )
-    {
-        for( int idxClm = 0; idxClm < m_pModel->columnCount(); idxClm++ )
-        {
+    if (m_pTreeView != nullptr) {
+        for (int idxClm = 0; idxClm < m_pModel->columnCount(); idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }
@@ -221,19 +187,14 @@ void CWdgtIdxTreeLoggers::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bo
 void CWdgtIdxTreeLoggers::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         QObject::disconnect(
             m_pTreeView, &QTreeView::expanded,
             this, &CWdgtIdxTreeLoggers::onTreeViewExpanded);
-
         m_pTreeView->expandAll();
-
-        for( int idxClm = 0; idxClm < m_pModel->columnCount(); idxClm++ )
-        {
+        for (int idxClm = 0; idxClm < m_pModel->columnCount(); idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
-
         QObject::connect(
             m_pTreeView, &QTreeView::expanded,
             this, &CWdgtIdxTreeLoggers::onTreeViewExpanded);
@@ -244,8 +205,7 @@ void CWdgtIdxTreeLoggers::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 void CWdgtIdxTreeLoggers::onBtnTreeViewCollapseAllClicked( bool i_bChecked )
 //------------------------------------------------------------------------------
 {
-    if( m_pTreeView != nullptr )
-    {
+    if (m_pTreeView != nullptr) {
         m_pTreeView->collapseAll();
     }
 }

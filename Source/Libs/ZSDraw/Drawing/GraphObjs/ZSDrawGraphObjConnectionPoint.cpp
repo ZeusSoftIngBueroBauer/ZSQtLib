@@ -1308,8 +1308,8 @@ void CGraphObjConnectionPoint::setLinkedObjectSelectionPoint(const SGraphObjSele
 
         updatePosition();
 
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1381,8 +1381,8 @@ void CGraphObjConnectionPoint::setPolarCoorsToLinkedSelectionPoint(const SPolarC
     if (m_polarCoorsToLinkedSelPt != i_polarCoors) {
         m_polarCoorsToLinkedSelPt = i_polarCoors;
         updatePosition();
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1419,8 +1419,8 @@ void CGraphObjConnectionPoint::showAnchorLine()
             scene()->update(rctBounding);
             updateAnchorLine();
         }
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -1448,8 +1448,8 @@ void CGraphObjConnectionPoint::hideAnchorLine()
         else {
             m_bShowAnchorLine = false;
         }
-        if (m_pTree != nullptr) {
-            m_pTree->onTreeEntryChanged(this);
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->onTreeEntryChanged(this);
         }
     }
 }
@@ -2265,8 +2265,8 @@ QVariant CGraphObjConnectionPoint::itemChange( GraphicsItemChange i_change, cons
     if (bZValueChanged) {
         emit_zValueChanged(zValue());
     }
-    if (bTreeEntryChanged && m_pTree != nullptr) {
-        m_pTree->onTreeEntryChanged(this);
+    if (bTreeEntryChanged && m_pIdxTree != nullptr) {
+        m_pIdxTree->onTreeEntryChanged(this);
     }
 
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {

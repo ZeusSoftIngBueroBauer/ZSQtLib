@@ -25,7 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSSysGUI/ZSSysLoggerIdxTreeModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysLoggerIdxTree.h"
 #include "ZSSys/ZSSysLogger.h"
@@ -68,11 +67,10 @@ public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QIcon CModelIdxTreeLoggers::GetIcon( const QString& i_strEntryType )
+QIcon CModelIdxTreeLoggers::GetIcon(const QString& i_strEntryType)
 //------------------------------------------------------------------------------
 {
     QIcon icon;
-
     if (!s_bIconsCreated) {
         #ifdef _WINDOWS
         #pragma push_macro("_ZSSYS_DBGNEW_CLIENT_BLOCK_SUBTYPE")
@@ -130,10 +128,9 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeLoggers::CModelIdxTreeLoggers(
-    CIdxTreeLoggers* i_pLoggerIdxTree, QObject* i_pObjParent ) :
+CModelIdxTreeLoggers::CModelIdxTreeLoggers(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CThreadSafeIdxTreeModel(i_pLoggerIdxTree, i_pObjParent)
+    CIdxTreeModel("Loggers", i_pObjParent)
 {
 }
 
@@ -161,17 +158,62 @@ CModelIdxTreeLoggers::~CModelIdxTreeLoggers()
 
         s_bIconsCreated = false;
     }
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
+////------------------------------------------------------------------------------
+//CIdxTreeLoggers* CModelIdxTreeLoggers::idxTree()
+////------------------------------------------------------------------------------
+//{
+//    return dynamic_cast<CIdxTreeLoggers*>(m_pIdxTreeOrig);
+//}
+
 //------------------------------------------------------------------------------
-CIdxTreeLoggers* CModelIdxTreeLoggers::idxTree()
+void CModelIdxTreeLoggers::setEnabled(
+    CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled)
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CIdxTreeLoggers*>(m_pIdxTree);
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
+        if (pLogger != nullptr) {
+            pLogger->setEnabled(i_enabled);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeLoggers::setLogLevel(
+    CIdxTreeEntry* i_pTreeEntry, ELogDetailLevel i_detailLevel)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
+        if (pLogger != nullptr) {
+            pLogger->setLogLevel(i_detailLevel);
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+void CModelIdxTreeLoggers::setDataFilter(
+    CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
+//------------------------------------------------------------------------------
+{
+    if (m_pIdxTreeOrig != nullptr) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
+        CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
+        if (pLogger != nullptr) {
+            pLogger->setDataFilter(i_strFilter);
+        }
+    }
 }
 
 /*==============================================================================
@@ -195,158 +237,115 @@ QVariant CModelIdxTreeLoggers::headerData(
 //------------------------------------------------------------------------------
 {
     QVariant varData;
-
-    if( i_orientation == Qt::Horizontal )
-    {
-        if( i_iSection >= 0 && i_iSection < CIdxTreeModel::EColumnCount )
-        {
-            varData = CThreadSafeIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
+    if (i_orientation == Qt::Horizontal) {
+        if (i_iSection >= 0 && i_iSection < CIdxTreeModel::EColumnCount) {
+            varData = CIdxTreeModel::headerData(i_iSection, i_orientation, i_iRole);
         }
-        else if( i_iSection >= CIdxTreeModel::EColumnCount )
-        {
-            switch( i_iSection )
-            {
-                case EColumnEnabled:
-                {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+        else if (i_iSection >= CIdxTreeModel::EColumnCount) {
+            switch (i_iSection) {
+                case EColumnEnabled: {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "Enabled";
                     }
                     break;
                 }
-                case EColumnLogLevel:
-                {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                case EColumnLogLevel: {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "LogLevel";
                     }
                     break;
                 }
                 case EColumnDataFilter:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "DataFilter";
                     }
                     break;
                 }
-                case EColumnAddThreadName:
-                {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                case EColumnAddThreadName: {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "AddThreadName";
                     }
                     break;
                 }
                 case EColumnAddDateTime:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "AddDateTime";
                     }
                     break;
                 }
                 case EColumnAddSystemTime:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "AddSystemTime";
                     }
                     break;
                 }
                 case EColumnNameSpace:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "NameSpace";
                     }
                     break;
                 }
                 case EColumnClassName:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "ClassName";
                     }
                     break;
                 }
                 case EColumnObjName:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "ObjName";
                     }
                     break;
                 }
                 case EColumnObjAddress:
                 {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "ObjAddress";
                     }
                     break;
                 }
-                default:
-                {
-                    if( i_iRole == Qt::DisplayRole )
-                    {
+                default: {
+                    if (i_iRole == Qt::DisplayRole) {
                         varData = "?";
                     }
-                    else if( i_iRole == Qt::SizeHintRole )
-                    {
+                    else if (i_iRole == Qt::SizeHintRole) {
                         //varData = QSize(10,16);
                     }
                     break;
                 }
-            } // switch( i_iSection )
-        } // if( i_iSection >= CIdxTreeModel::EColumnCount )
-    } // if( i_orientation == Qt::Horizontal )
-
-    else // if( i_orientation == Qt::Vertical )
-    {
+            }
+        }
     }
-
     return varData;
-
-} // headerData
+}
 
 //------------------------------------------------------------------------------
-Qt::ItemFlags CModelIdxTreeLoggers::flags( const QModelIndex& i_modelIdx ) const
+Qt::ItemFlags CModelIdxTreeLoggers::flags(const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
 {
     Qt::ItemFlags uFlags = QAbstractItemModel::flags(i_modelIdx);
-
-    if( i_modelIdx.isValid() )
-    {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
-        CModelIdxTreeEntry* pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
-
+    if (i_modelIdx.isValid()) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         CLogger* pLogger = nullptr;
-
-        if( pModelTreeEntry != nullptr && pModelTreeEntry->isLeave() )
-        {
-            pLogger = dynamic_cast<CLogger*>(pModelTreeEntry->getIdxTreeEntry());
+        if (pTreeEntry != nullptr && pTreeEntry->isLeave()) {
+            pLogger = dynamic_cast<CLogger*>(pTreeEntry);
         }
-
-        switch( i_modelIdx.column() )
-        {
-            case EColumnEnabled:
-            case EColumnLogLevel:
-            case EColumnDataFilter:
-            case EColumnAddThreadName:
-            case EColumnAddDateTime:
-            case EColumnAddSystemTime:
-            {
-                if( pLogger != nullptr )
-                {
-                    uFlags |= Qt::ItemIsEditable;
-                }
-                break;
+        if (pLogger != nullptr) {
+            if ((i_modelIdx.column() == EColumnEnabled)
+             || (i_modelIdx.column() == EColumnAddThreadName)
+             || (i_modelIdx.column() == EColumnAddDateTime)
+             || (i_modelIdx.column() == EColumnAddSystemTime)) {
+                uFlags |= Qt::ItemIsUserCheckable;
             }
-            default:
-            {
-                break;
+            else if ((i_modelIdx.column() == EColumnLogLevel)
+                  || (i_modelIdx.column() == EColumnDataFilter)) {
+                    uFlags |= Qt::ItemIsEditable;
             }
         }
     }
@@ -354,224 +353,157 @@ Qt::ItemFlags CModelIdxTreeLoggers::flags( const QModelIndex& i_modelIdx ) const
 }
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole ) const
+QVariant CModelIdxTreeLoggers::data(const QModelIndex& i_modelIdx, int i_iRole) const
 //------------------------------------------------------------------------------
 {
     QVariant varData;
-
-    CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-    if( i_modelIdx.isValid() )
-    {
-        pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    CIdxTreeEntry* pTreeEntry = nullptr;
+    if (i_modelIdx.isValid()) {
+        pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
-
-    if( pModelTreeEntry != nullptr )
-    {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
+    if (pTreeEntry != nullptr) {
         CLogger* pLogger = nullptr;
-
-        if( pModelTreeEntry->isLeave() )
-        {
-            pLogger = dynamic_cast<CLogger*>(pModelTreeEntry->getIdxTreeEntry());
+        if (pTreeEntry->isLeave()) {
+            pLogger = dynamic_cast<CLogger*>(pTreeEntry);
         }
-
-        switch( i_modelIdx.column() )
-        {
-            case CIdxTreeModel::EColumnTreeEntryName:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole || i_iRole == Qt::ToolTipRole || i_iRole == Qt::ForegroundRole)
-                {
-                    QString strKeyInTree = pModelTreeEntry->keyInTree();
-
-                    if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                    {
-                        varData = pModelTreeEntry->name();
+        switch (i_modelIdx.column()) {
+            case CIdxTreeModel::EColumnTreeEntryName: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole || i_iRole == Qt::ToolTipRole || i_iRole == Qt::ForegroundRole) {
+                    QString strKeyInTree = pTreeEntry->keyInTree();
+                    if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                        varData = pTreeEntry->name();
                     }
-                    else if( i_iRole == Qt::ToolTipRole )
-                    {
-                        QString strData;
-                        strData  = "KeyInTree: " + strKeyInTree;
-                        strData += "\nKeyInParentBranch: " + pModelTreeEntry->keyInParentBranch();
-                        strData += "\nIdxInTree: " + QString::number(pModelTreeEntry->indexInTree());
-                        strData += "\nIdxInParentBranch: " + QString::number(pModelTreeEntry->indexInParentBranch());
-                        strData += "\nSelected: " + bool2Str(pModelTreeEntry->isSelected()) ;
-                        if( pModelTreeEntry->isLeave() )
-                        {
-                            strData += "\nExpanded: " + bool2Str(pModelTreeEntry->isExpanded());
-                        }
+                    else if (i_iRole == Qt::ToolTipRole) {
+                        QString strData = "KeyInTree: " + strKeyInTree +
+                            "\nKeyInParentBranch: " + pTreeEntry->keyInParentBranch() +
+                            "\nIdxInTree: " + QString::number(pTreeEntry->indexInTree()) +
+                            "\nIdxInParentBranch: " + QString::number(pTreeEntry->indexInParentBranch());
                         varData = strData;
                     }
                 }
-                else if( i_iRole == Qt::DecorationRole )
-                {
-                    varData = GetIcon(pModelTreeEntry->entryTypeSymbol());
+                else if (i_iRole == Qt::DecorationRole) {
+                    varData = GetIcon(pTreeEntry->entryTypeSymbol());
                 }
                 break;
             }
-            case CIdxTreeModel::EColumnInternalId:
-            {
-                if( i_iRole == Qt::DisplayRole )
-                {
+            case CIdxTreeModel::EColumnInternalId: {
+                if (i_iRole == Qt::DisplayRole) {
                     varData = QString::number(i_modelIdx.internalId()) + " (" + pointer2Str(i_modelIdx.internalPointer()) + ")";
                 }
                 break;
             }
-            case CIdxTreeModel::EColumnTreeEntryType:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    varData = pModelTreeEntry->entryType2Str();
+            case CIdxTreeModel::EColumnTreeEntryType: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    varData = pTreeEntry->entryType2Str();
                 }
                 break;
             }
-            case CIdxTreeModel::EColumnIdxInTree:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    varData = pModelTreeEntry->indexInTree();
+            case CIdxTreeModel::EColumnIdxInTree: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    varData = pTreeEntry->indexInTree();
                 }
                 break;
             }
-            case CIdxTreeModel::EColumnIdxInParentBranch:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    varData = pModelTreeEntry->indexInParentBranch();
+            case CIdxTreeModel::EColumnIdxInParentBranch: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    varData = pTreeEntry->indexInParentBranch();
                 }
                 break;
             }
-            case CIdxTreeModel::EColumnKeyInTree:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    varData = pModelTreeEntry->keyInTree();
+            case CIdxTreeModel::EColumnKeyInTree: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    varData = pTreeEntry->keyInTree();
                 }
                 break;
             }
-            case CIdxTreeModel::EColumnKeyInParentBranch:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    varData = pModelTreeEntry->keyInParentBranch();
+            case CIdxTreeModel::EColumnKeyInParentBranch: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    varData = pTreeEntry->keyInParentBranch();
                 }
                 break;
             }
-            case EColumnEnabled:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnEnabled: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->isEnabled();
                     }
                 }
                 break;
             }
-            case EColumnLogLevel:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnLogLevel: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    if (pLogger != nullptr) {
                         varData = CEnumLogDetailLevel(pLogger->getLogLevel()).toString();
                     }
                 }
                 break;
             }
-            case EColumnDataFilter:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnDataFilter: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->getDataFilter();
                     }
                 }
                 break;
             }
-            case EColumnAddThreadName:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnAddThreadName: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->addThreadName();
                     }
                 }
                 break;
             }
-            case EColumnAddDateTime:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnAddDateTime: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->addDateTime();
                     }
                 }
                 break;
             }
-            case EColumnAddSystemTime:
-            {
-                if( i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnAddSystemTime: {
+                if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->addSystemTime();
                     }
                 }
                 break;
             }
-            case EColumnNameSpace:
-            {
-                if( i_iRole == Qt::DisplayRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnNameSpace: {
+                if (i_iRole == Qt::DisplayRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->getNameSpace();
                     }
                 }
                 break;
             }
-            case EColumnClassName:
-            {
-                if( i_iRole == Qt::DisplayRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnClassName: {
+                if (i_iRole == Qt::DisplayRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->getClassName();
                     }
                 }
                 break;
             }
-            case EColumnObjName:
-            {
-                if( i_iRole == Qt::DisplayRole )
-                {
-                    if( pLogger != nullptr )
-                    {
+            case EColumnObjName: {
+                if (i_iRole == Qt::DisplayRole) {
+                    if (pLogger != nullptr) {
                         varData = pLogger->getObjectName();
                     }
                 }
                 break;
             }
-            case EColumnObjAddress:
-            {
-                if( i_iRole == Qt::DisplayRole )
-                {
-                    if( pLogger != nullptr )
-                    {
-                        if( sizeof(pLogger) == sizeof(quint32) ) // 32 bit machines
-                        {
+            case EColumnObjAddress: {
+                if (i_iRole == Qt::DisplayRole) {
+                    if (pLogger != nullptr) {
+                        if (sizeof(pLogger) == sizeof(quint32)) { // 32 bit machines
                             quint32 ulAddr;
                             quint32* pulAddr = &ulAddr;
                             memcpy( pulAddr, &pLogger, sizeof(pLogger) );
                             varData = "0x" + QString::number(ulAddr,16);
                         }
-                        else if( sizeof(pLogger) == sizeof(quint64) ) // 64 bit machines
-                        {
+                        else if (sizeof(pLogger) == sizeof(quint64)) { // 64 bit machines
                             quint64 ulAddr;
                             quint64* pulAddr = &ulAddr;
                             memcpy( pulAddr, &pLogger, sizeof(pLogger) );
@@ -581,180 +513,141 @@ QVariant CModelIdxTreeLoggers::data( const QModelIndex& i_modelIdx, int i_iRole 
                 }
                 break;
             }
-            default:
-            {
+            default: {
                 break;
             }
-        } // switch( i_modelIdx.column() )
-    } // if( pModelTreeEntry != nullptr )
-
+        }
+    }
     return varData;
-
-} // data
+}
 
 //------------------------------------------------------------------------------
 bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
 //------------------------------------------------------------------------------
 {
     bool bOk = false;
-
-    if( i_iRole == Qt::EditRole && i_varData.isValid() && i_modelIdx.isValid() )
-    {
-        CModelIdxTreeEntry* pModelTreeEntry = nullptr;
-
-        if( i_modelIdx.isValid() )
-        {
-            pModelTreeEntry = static_cast<CModelIdxTreeEntry*>(i_modelIdx.internalPointer());
+    if (i_iRole == Qt::EditRole && i_varData.isValid() && i_modelIdx.isValid()) {
+        CIdxTreeEntry* pTreeEntry = nullptr;
+        if (i_modelIdx.isValid()) {
+            pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         }
 
-        if( pModelTreeEntry != nullptr )
-        {
-            CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
+        // The logger of the original index tree got to be modified.
+        // If object data is changed, the model is informed with the dataChanged signal
+        // and updates the data in the model used for the tree view.
+        if (pTreeEntry != nullptr) {
+            CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
             CLogger* pLogger = nullptr;
-
-            if( pModelTreeEntry->isLeave() )
-            {
-                pLogger = dynamic_cast<CLogger*>(pModelTreeEntry->getIdxTreeEntry());
+            if (pTreeEntry->isLeave()) {
+                pLogger = dynamic_cast<CLogger*>(m_pIdxTreeOrig->findEntry(pTreeEntry->keyInTree()));
             }
-
-            switch( i_modelIdx.column() )
-            {
-                case EColumnEnabled:
-                {
-                    if( pLogger != nullptr )
-                    {
+            switch (i_modelIdx.column()) {
+                case EColumnEnabled: {
+                    if (pLogger != nullptr) {
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.canConvert(QVariant::Bool) )
+                        if (i_varData.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
-                            try
-                            {
+                            try {
                                 CEnumEnabled enabled = static_cast<EEnabled>(i_varData.toBool());
                                 pLogger->setEnabled(enabled.enumerator());
                             }
-                            catch(CException&)
-                            {
+                            catch (CException&) {
                             }
                         }
                     }
                     break;
                 }
-                case EColumnLogLevel:
-                {
-                    if( pLogger != nullptr )
-                    {
+                case EColumnLogLevel: {
+                    if (pLogger != nullptr) {
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.type() == QVariant::Int )
+                        if (i_varData.type() == QVariant::Int) {
                         #else
-                        if( i_varData.typeId() == QMetaType::Int )
+                        if (i_varData.typeId() == QMetaType::Int) {
                         #endif
-                        {
-                            try
-                            {
+                            try {
                                 CEnumLogDetailLevel eDetailLevel(i_varData.toInt());
                                 pLogger->setLogLevel(eDetailLevel.enumerator());
                             }
-                            catch(CException&)
-                            {
+                            catch (CException&) {
                             }
                         }
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.type() == QVariant::String )
+                        if (i_varData.type() == QVariant::String) {
                         #else
-                        if( i_varData.typeId() == QMetaType::QString )
+                        if (i_varData.typeId() == QMetaType::QString) {
                         #endif
-                        {
-                            try
-                            {
+                            try {
                                 CEnumLogDetailLevel eDetailLevel(i_varData.toString());
                                 pLogger->setLogLevel(eDetailLevel.enumerator());
                             }
-                            catch(CException&)
-                            {
+                            catch (CException&) {
                             }
                         }
                     }
                     break;
                 }
-                case EColumnDataFilter:
-                {
-                    if( pLogger != nullptr )
-                    {
+                case EColumnDataFilter: {
+                    if (pLogger != nullptr) {
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.type() == QVariant::String )
+                        if (i_varData.type() == QVariant::String) {
                         #else
-                        if( i_varData.typeId() == QMetaType::QString )
+                        if (i_varData.typeId() == QMetaType::QString) {
                         #endif
-                        {
                             pLogger->setDataFilter(i_varData.toString());
                         }
                     }
                     break;
                 }
-                case EColumnAddThreadName:
-                {
-                    if( pLogger != nullptr )
-                    {
+                case EColumnAddThreadName: {
+                    if (pLogger != nullptr) {
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.canConvert(QVariant::Bool) )
+                        if (i_varData.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pLogger->setAddThreadName(i_varData.toBool());
                         }
                     }
                     break;
                 }
-                case EColumnAddDateTime:
-                {
-                    if( pLogger != nullptr )
-                    {
+                case EColumnAddDateTime: {
+                    if (pLogger != nullptr) {
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.canConvert(QVariant::Bool) )
+                        if (i_varData.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pLogger->setAddDateTime(i_varData.toBool());
                         }
                     }
                     break;
                 }
-                case EColumnAddSystemTime:
-                {
-                    if( pLogger != nullptr )
-                    {
+                case EColumnAddSystemTime: {
+                    if (pLogger != nullptr) {
                         #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if( i_varData.canConvert(QVariant::Bool) )
+                        if (i_varData.canConvert(QVariant::Bool)) {
                         #else
                         // static_cast to avoid deprecation warning
-                        if( i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool)) )
+                        if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
                         #endif
-                        {
                             pLogger->setAddSystemTime(i_varData.toBool());
                         }
                     }
                     break;
                 }
-                default:
-                {
+                default: {
                     break;
                 }
-            } // switch( i_modelIdx.column() )
-        } // if( pModelTreeEntry != nullptr )
-
+            }
+        }
         bOk = true;
-
-    } // if( i_iRole == Qt::EditRole && i_varData.isValid() && i_modelIdx.isValid() )
-
-    if( bOk )
+    }
+    if (bOk)
     {
         // Please note that if the name has been changed there is no need to emit the
         // dataChanged signal here. The index tree will change the name of the node and
@@ -771,7 +664,5 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
         // So we do it here for all attributes.
         emit dataChanged(i_modelIdx, i_modelIdx);
     }
-
     return bOk;
-
-} // setData
+}

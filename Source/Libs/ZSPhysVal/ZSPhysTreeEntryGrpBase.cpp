@@ -284,7 +284,7 @@ int CUnitsTreeEntryGrpBase::setReferenceValue(
         bChanged = true;
     }
     if( bChanged ) {
-        m_pTree->onTreeEntryChanged(this);
+        m_pIdxTree->onTreeEntryChanged(this);
     }
     return idx;
 }

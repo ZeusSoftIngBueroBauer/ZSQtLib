@@ -159,6 +159,7 @@ public:
     QString nameSpace() const;
     QString className() const;
 public: // instance methods
+    CIdxTree* clone() const;
     void clear(); // keeps the root entry
 signals:
     /*! Signal which will be emitted if the index tree is about to be destroyed. */
@@ -301,17 +302,17 @@ public: // instance methods for testing
         When using this method and accessing the individual elements in the map,
         special caution is required in multithreaded applications and you may need
         to lock the index tree before accessing the elements and unlock the tree afterwards. */
-    QMap<QString, CIdxTreeEntry*> treeEntriesMap() const { return m_mappTreeEntries; }
+    QMap<QString, CIdxTreeEntry*>& treeEntriesMap() { return m_mappTreeEntries; }
     /*! Returns the vector with pointers to all tree entries.
         When using this method and accessing the individual elements in the map,
         special caution is required in multithreaded applications and you may need
         to lock the index tree before accessing the elements and unlock the tree afterwards. */
-    QVector<CIdxTreeEntry*> treeEntriesVec() const { return m_arpTreeEntries; }
+    QVector<CIdxTreeEntry*>& treeEntriesVec() { return m_arpTreeEntries; }
     /*! Returns the map with free indices in the vector of entries.
         When using this method and accessing the individual elements in the map,
         special caution is required in multithreaded applications and you may need
         to lock the index tree before accessing the elements and unlock the tree afterwards. */
-    QMap<int, int> freeIdxsMap() const { return m_mapFreeIdxs; }
+    QMap<int, int>& freeIdxsMap() { return m_mapFreeIdxs; }
 public: // iterator methods
     iterator begin( iterator::ETraversalOrder i_traversalOrder = iterator::ETraversalOrder::Index );
     iterator end();
@@ -369,14 +370,20 @@ class CIdxTreeLocker
 //******************************************************************************
 {
 public:
-    CIdxTreeLocker(CIdxTree* i_pIdxTree) : m_pIdxTree(i_pIdxTree) {
-        m_pIdxTree->lock();
+    CIdxTreeLocker(CIdxTree* i_pIdxTree) : m_pIdxTree(i_pIdxTree)
+    {
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->lock();
+        }
     }
-    ~CIdxTreeLocker() {
-        m_pIdxTree->unlock();
+    ~CIdxTreeLocker()
+    {
+        if (m_pIdxTree != nullptr) {
+            m_pIdxTree->unlock();
+        }
     }
 private:
-    CIdxTree* m_pIdxTree;
+    CIdxTree* m_pIdxTree = nullptr;
 };
 
 } // namespace ZS::System
