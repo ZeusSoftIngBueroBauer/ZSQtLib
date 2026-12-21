@@ -24,23 +24,17 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "ZSSysGUI/ZSSysRequestSequencerDlg.h"
 #include "ZSSysGUI/ZSSysRequestSequencerWdgt.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysRequestSequencer.h"
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qtreeview.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

@@ -290,7 +290,7 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeTrcAdminObjs::columnCount( const QModelIndex& i_modelIdxParent ) const
+int CModelIdxTreeTrcAdminObjs::rowCount( const QModelIndex& i_modelIdxParent ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -305,18 +305,35 @@ int CModelIdxTreeTrcAdminObjs::columnCount( const QModelIndex& i_modelIdxParent 
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
+    int iRowCount = CIdxTreeModel::rowCount(i_modelIdxParent);
     #ifdef ZS_TRACE_GUI_MODELS
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(iRowCount);
+    }
+    #endif
+    return iRowCount;
+}
+
+//------------------------------------------------------------------------------
+int CModelIdxTreeTrcAdminObjs::columnCount( const QModelIndex& i_modelIdxParent ) const
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdxParent {" + modelIdx2Str(i_modelIdxParent) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "columnCount",
+        /* strMethodInArgs    */ strMthInArgs );
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
         mthTracer.setMethodReturn(EColumnCount);
     }
     #endif
-
     return EColumnCount;
 }
-
-/*==============================================================================
-public: // overridables of base class QAbstractItemModel
-==============================================================================*/
 
 //------------------------------------------------------------------------------
 QVariant CModelIdxTreeTrcAdminObjs::headerData(
@@ -497,7 +514,10 @@ QVariant CModelIdxTreeTrcAdminObjs::data( const QModelIndex& i_modelIdx, int i_i
 
     QVariant varData;
     CIdxTreeEntry* pTreeEntry = nullptr;
-    if (i_modelIdx.isValid()) {
+    if (!i_modelIdx.isValid()) {
+        pTreeEntry = m_pIdxTreeUsed->root();
+    }
+    else {
         pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pTreeEntry != nullptr) {

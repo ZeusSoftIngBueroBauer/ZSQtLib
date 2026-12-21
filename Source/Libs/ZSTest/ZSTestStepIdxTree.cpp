@@ -43,12 +43,7 @@ may result in using the software modules.
 #include <QtCore/qfile.h>
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtXml/qxmlstream.h>
-#else
 #include <QtCore/qxmlstream.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -88,6 +83,14 @@ CTestStepIdxTree::CTestStepIdxTree( CTest* i_pTest ) :
 }
 
 //------------------------------------------------------------------------------
+CTestStepIdxTree::CTestStepIdxTree(const CTestStepIdxTree& i_other) :
+//------------------------------------------------------------------------------
+    CIdxTree(i_other),
+    m_pTest(i_other.m_pTest)
+{
+}
+
+//------------------------------------------------------------------------------
 CTestStepIdxTree::~CTestStepIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -96,6 +99,32 @@ CTestStepIdxTree::~CTestStepIdxTree()
         /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "dtor",
         /* strMthArgs   */ "");
+}
+
+/*==============================================================================
+public: // overridables of base class CIdxTree
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTree* CTestStepIdxTree::clone() const
+//------------------------------------------------------------------------------
+{
+    CMutexLocker mtxLocker(m_pMtx);
+    return new CTestStepIdxTree(*this);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTestStepIdxTree::createBranch(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return new CTestStepGroup(m_pTest, i_strName);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTestStepIdxTree::createLeave(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return new CTestStep(m_pTest, i_strName, "", nullptr, "");
 }
 
 /*==============================================================================

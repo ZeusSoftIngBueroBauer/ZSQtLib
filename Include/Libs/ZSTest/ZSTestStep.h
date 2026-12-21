@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSTest/ZSTestStepIdxTreeEntry.h"
 
-namespace ZS
-{
-namespace Test
+namespace ZS::Test
 {
 //******************************************************************************
 /*! @brief Single test step. Test steps are organized as leaves of the index tree.
@@ -46,12 +44,15 @@ public: // class methods
     static int testStepCount();
 public: // ctors and dtor
     CTestStep(
-        CTest*          i_pTest,
-        const QString&  i_strName,
-        const QString&  i_strOperation,
+        CTest* i_pTest,
+        const QString& i_strName,
+        const QString& i_strOperation,
         CTestStepGroup* i_pTSGrpParent,
-        const char*     i_szDoTestStepSlotFct );
+        const char* i_szDoTestStepSlotFct );
+    CTestStep(const CTestStep& i_other);
     virtual ~CTestStep();
+public: // overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 signals:
     /*! @brief This signal is emitted to trigger the next step. */
     void doTestStep( ZS::Test::CTestStep* i_pTestStep );
@@ -103,8 +104,6 @@ public: // instance methods
     virtual void doTestStep();
 private: // default ctor not allowed
     CTestStep();
-private: // copy ctor not allowed
-    CTestStep( const CTestStep& );
 private: // class members
     /*!< Counter for number of created instances. */
     static int s_iInstCount;
@@ -113,6 +112,8 @@ protected: // instance members
     QString m_strOperation;
     /*!< Description of the test step. */
     QString m_strDescription;
+    /*!< The test step function to be executed stored. */
+    QString m_strDoTestStepSlotFct;
     /*!< Hash with config values assigned to the test step. */
     QHash<QString, QVariant> m_hshConfigValues;
     /*!< List with the expected result values. */
@@ -122,18 +123,16 @@ protected: // instance members
     /*!< List with the result values. */
     QStringList m_strlstResultValues;
     /*!< Start time of the test step in seconds since start of the whole test. */
-    double m_fTimeTestStart_s;
+    double m_fTimeTestStart_s = 0.0;
     /*!< End time of the test step in seconds since start of the whole test. */
-    double m_fTimeTestEnd_s;
+    double m_fTimeTestEnd_s = 0.0;
     /*!< True if the test execution should stop before executing the step. */
-    bool m_bBreakpoint;
+    bool m_bBreakpoint = false;
     /*!< True if the breakpoint is enabled. */
-    ZS::System::EEnabled m_breakpointEnabled;
+    ZS::System::EEnabled m_breakpointEnabled = ZS::System::EEnabled::Yes;
 
 }; // class CTestStep
 
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test
 
 #endif // #ifndef ZSTest_TestStep_h

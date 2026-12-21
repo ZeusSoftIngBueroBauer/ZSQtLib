@@ -33,15 +33,9 @@ may result in using the software modules.
 
 #include <QtCore/qabstractitemmodel.h>
 #include <QtGui/qtextdocument.h>
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qitemdelegate.h>
-#include <QtGui/qtableview.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qitemdelegate.h>
 #include <QtWidgets/qtableview.h>
 #include <QtWidgets/qtreeview.h>
-#endif
 
 class QCheckBox;
 class QComboBox;
@@ -96,10 +90,8 @@ signals:
     void textItemAdded( const QString& i_strText );
 public: // instance methods
     QString getDefaultThreadColorsFilePath() const;
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     void loadThreadColors(const QString& i_strAbsFilePath = "");
     void saveThreadColors(const QString& i_strAbsFilePath = "");
-    #endif
 public: // instance methods
     ZS::System::SErrResultInfo readTraceMethodFile(const QString& i_strAbsFilePath);
     ZS::System::SErrResultInfo writeTraceMethodFile(const QString& i_strAbsFilePath);

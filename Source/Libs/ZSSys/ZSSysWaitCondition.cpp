@@ -249,7 +249,6 @@ void CWaitCondition::notify_one()
 
     For further information please refer to documentation of class QMutex.
 */
-#if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 bool CWaitCondition::wait(CMutex* i_pMutexLocked, QDeadlineTimer i_deadline)
 //------------------------------------------------------------------------------
 {
@@ -279,14 +278,12 @@ bool CWaitCondition::wait(CMutex* i_pMutexLocked, QDeadlineTimer i_deadline)
     }
     return bOk;
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 
 //------------------------------------------------------------------------------
 /*! @brief Locks the mutex.
 
     For further information please refer to documentation of class QMutex.
 */
-#if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 bool CWaitCondition::wait(QReadWriteLock* i_pReadWriteLock, QDeadlineTimer i_deadline)
 //------------------------------------------------------------------------------
 {
@@ -316,7 +313,6 @@ bool CWaitCondition::wait(QReadWriteLock* i_pReadWriteLock, QDeadlineTimer i_dea
     }
     return bOk;
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 
 //------------------------------------------------------------------------------
 /*! @brief Locks the mutex.

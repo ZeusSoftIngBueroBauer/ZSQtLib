@@ -35,6 +35,8 @@ may result in using the software modules.
 using namespace ZS::System;
 
 
+#if 0 // __TODO__
+
 /*******************************************************************************
 class CEnumerationIdxTree : public ZS::System::CIdxTree
 *******************************************************************************/
@@ -43,11 +45,7 @@ class CEnumerationIdxTree : public ZS::System::CIdxTree
 protected: // class members
 ==============================================================================*/
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 QRecursiveMutex CEnumerationIdxTree::s_mtx;
-#else
-QMutex CEnumerationIdxTree::s_mtx(QMutex::Recursive);
-#endif
 QHash<QString, CEnumerationIdxTree*> CEnumerationIdxTree::s_hshpInstances;
 
 /*==============================================================================
@@ -55,7 +53,7 @@ public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CEnumerationIdxTree* CEnumerationIdxTree::GetInstance( const QString& i_strName )
+CEnumerationIdxTree* CEnumerationIdxTree::GetInstance(const QString& i_strName)
 //------------------------------------------------------------------------------
 {
     // The class may be accessed from within different thread contexts and
@@ -76,75 +74,60 @@ CEnumerationIdxTree* CEnumerationIdxTree::CreateInstance(
     const QString& i_strName,
     CIdxTreeEntry* i_pRootTreeEntry,
     const QString& i_strNodeSeparator,
-    bool           i_bCreateMutex,
-    QObject*       i_pObjParent )
+    bool i_bCreateMutex,
+    QObject* i_pObjParent )
 //------------------------------------------------------------------------------
 {
     // The class may be accessed from within different thread contexts and
     // therefore accessing the class must be serialized using a mutex ..
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( s_hshpInstances.contains(i_strName) )
-    {
-        throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, "CEnumerationIdxTree::" + i_strName);
+    if (s_hshpInstances.contains(i_strName)) {
+        throw CException(
+            __FILE__, __LINE__, EResultObjAlreadyInList, "CEnumerationIdxTree::" + i_strName);
     }
-
     CEnumerationIdxTree* pIdxTree = new CEnumerationIdxTree(
         /* strName          */ i_strName,
         /* pRootEntry       */ i_pRootTreeEntry,
         /* strNodeSeparator */ i_strNodeSeparator,
         /* bCreateMutex     */ i_bCreateMutex,
         /* pObjParent       */ i_pObjParent );
-
     s_hshpInstances[i_strName] = pIdxTree;
-
     return pIdxTree;
-
-} // CreateInstance
+}
 
 //------------------------------------------------------------------------------
-void CEnumerationIdxTree::DestroyInstance( const QString& i_strName )
+void CEnumerationIdxTree::DestroyInstance(const QString& i_strName)
 //------------------------------------------------------------------------------
 {
     // The class may be accessed from within different thread contexts and
     // therefore accessing the class must be serialized using a mutex ..
     QMutexLocker mtxLocker(&s_mtx);
-
     CEnumerationIdxTree* pIdxTree = s_hshpInstances.value(i_strName, nullptr);
-
-    if( pIdxTree == nullptr )
-    {
-        throw CException(__FILE__, __LINE__, EResultObjNotInList, "CEnumerationIdxTree::" + i_strName);
+    if (pIdxTree == nullptr) {
+        throw CException(
+            __FILE__, __LINE__, EResultObjNotInList, "CEnumerationIdxTree::" + i_strName);
     }
-
     s_hshpInstances.remove(i_strName);
-
     delete pIdxTree;
     pIdxTree = nullptr;
-
-} // DestroyInstance
+}
 
 //------------------------------------------------------------------------------
-void CEnumerationIdxTree::DestroyInstance( CEnumerationIdxTree* i_pIdxTree )
+void CEnumerationIdxTree::DestroyInstance(CEnumerationIdxTree* i_pIdxTree)
 //------------------------------------------------------------------------------
 {
     // The class may be accessed from within different thread contexts and
     // therefore accessing the class must be serialized using a mutex ..
     QMutexLocker mtxLocker(&s_mtx);
-
     QString strName = i_pIdxTree->objectName();
-
-    if( !s_hshpInstances.contains(strName) )
-    {
-        throw CException(__FILE__, __LINE__, EResultObjNotInList, "CEnumerationIdxTree::" + strName);
+    if (!s_hshpInstances.contains(strName)) {
+        throw CException(
+            __FILE__, __LINE__, EResultObjNotInList, "CEnumerationIdxTree::" + strName);
     }
-
     s_hshpInstances.remove(strName);
-
     delete i_pIdxTree;
     i_pIdxTree = nullptr;
-
-} // DestroyInstance
+}
 
 /*==============================================================================
 protected: // ctors and dtor
@@ -155,8 +138,8 @@ CEnumerationIdxTree::CEnumerationIdxTree(
     const QString& i_strName,
     CIdxTreeEntry* i_pRootTreeEntry,
     const QString& i_strNodeSeparator,
-    bool           i_bCreateMutex,
-    QObject*       i_pObjParent ) :
+    bool i_bCreateMutex,
+    QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
     CIdxTree(
         /* strIdxTreeName   */ i_strName,
@@ -167,26 +150,95 @@ CEnumerationIdxTree::CEnumerationIdxTree(
         /* strNameSpace     */ NameSpace(),
         /* strClassName     */ ClassName())
 {
-    QString strAddTrcInfo;
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "ctor",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ "" );
+}
 
-} // ctor
+//------------------------------------------------------------------------------
+CEnumerationIdxTree::CEnumerationIdxTree(const CEnumerationIdxTree& i_other) :
+//------------------------------------------------------------------------------
+    CIdxTree(i_other)
+{
+}
 
 //------------------------------------------------------------------------------
 CEnumerationIdxTree::~CEnumerationIdxTree()
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "dtor",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ "" );
+}
 
-} // dtor
+/*==============================================================================
+public: // overridables of base class CIdxTree
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTree* CEnumerationIdxTree::clone() const
+//------------------------------------------------------------------------------
+{
+    CMutexLocker mtxLocker(m_pMtx);
+    return new CEnumerationIdxTree(*this);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CEnumerationIdxTree::createBranch(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ nameSpace(),
+        /* strClassName       */ className(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "createBranch",
+        /* strMethodInArgs    */ strMthInArgs);
+
+    CMutexLocker mtxLocker(m_pMtx);
+    CIdxTreeEntry* pBranch = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Branch, i_strName);
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        mthTracer.setMethodReturn(pBranch == nullptr ? "null" : pBranch->name());
+    }
+    return pBranch;
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CEnumerationIdxTree::createLeave(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ nameSpace(),
+        /* strClassName       */ className(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "createLeave",
+        /* strMethodInArgs    */ strMthInArgs);
+
+    CMutexLocker mtxLocker(m_pMtx);
+    CIdxTreeEntry* pLeave = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Leave, i_strName);
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        mthTracer.setMethodReturn(pLeave == nullptr ? "null" : pLeave->name());
+    }
+    return pLeave;
+}
+
+#endif // #if 0 // __TODO__

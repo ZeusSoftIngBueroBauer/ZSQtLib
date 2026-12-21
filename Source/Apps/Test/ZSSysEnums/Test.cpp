@@ -622,22 +622,14 @@ void CTest::doTestStepEnumEntryClassMethodsEnumerator2Val( ZS::Test::CTestStep* 
         }
 
         strExpectedValue = "SEnumEntry::enumerator2Val(" + strEnumerator + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valExpected.canConvert(QVariant::Double) ) {
-#else
         if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strExpectedValue += QString::number(valExpected.toDouble(),'f',1);
         }
         strlstExpectedValues.append(strExpectedValue);
 
         valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator));
         strResultValue = "SEnumEntry::enumerator2Val(" + strEnumerator + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
         strlstResultValues.append(strResultValue);
@@ -653,11 +645,7 @@ void CTest::doTestStepEnumEntryClassMethodsEnumerator2Val( ZS::Test::CTestStep* 
         strEnumerator = QString::number(static_cast<int>(enumerator));
         strResultValue = "SEnumEntry::enumerator2Val(" + strEnumerator + "): ";
         valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator));
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
     }
@@ -677,11 +665,7 @@ void CTest::doTestStepEnumEntryClassMethodsEnumerator2Val( ZS::Test::CTestStep* 
         strEnumerator = QString::number(static_cast<int>(enumerator));
         strResultValue = "SEnumEntry::enumerator2Val(" + strEnumerator + "): ";
         valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator));
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
     }
@@ -704,11 +688,7 @@ void CTest::doTestStepEnumEntryClassMethodsEnumerator2Val( ZS::Test::CTestStep* 
         strlstExpectedValues.append(strExpectedValue);
 
         strResultValue = "SEnumEntry::enumerator2Val(" + strEnumerator + ", Double, &bOk): ";
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator), QVariant::Double, &bOk);
-        #else
         valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator), QMetaType::Double, &bOk);
-        #endif
         if( bOk ) strResultValue += QString::number(valResult.toDouble(),'f',1) + ", " + bool2Str(bOk);
         else strResultValue += valResult.toString() + ", " + bool2Str(bOk);
         strlstResultValues.append(strResultValue);
@@ -725,11 +705,7 @@ void CTest::doTestStepEnumEntryClassMethodsEnumerator2Val( ZS::Test::CTestStep* 
         strlstExpectedValues.append(strExpectedValue);
 
         strResultValue = "SEnumEntry::enumerator2Val(" + strEnumerator + ", Double, &bOk): ";
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator), QVariant::Double, &bOk);
-        #else
         valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator), QMetaType::Double, &bOk);
-        #endif
         if( bOk ) strResultValue += QString::number(valResult.toDouble(),'f',1) + ", " + bool2Str(bOk);
         else strResultValue += valResult.toString() + ", " + bool2Str(bOk);
     }
@@ -750,11 +726,7 @@ void CTest::doTestStepEnumEntryClassMethodsEnumerator2Val( ZS::Test::CTestStep* 
         strlstExpectedValues.append(strExpectedValue);
 
         strResultValue = "SEnumEntry::enumerator2Val(" + strEnumerator + ", Double, &bOk): ";
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator), QVariant::Double, &bOk);
-        #else
         valResult = SEnumEntry::enumerator2Val(pEnumArr, iEnumArrLen, static_cast<int>(enumerator), QMetaType::Double, &bOk);
-        #endif
         if( bOk ) strResultValue += QString::number(valResult.toDouble(),'f',1) + ", " + bool2Str(bOk);
         else strResultValue += valResult.toString() + ", " + bool2Str(bOk);
     }
@@ -1075,11 +1047,7 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
 
         strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + "): ";
         valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strValResult = QString::number(valResult.toDouble(),'f',1);
         }
         else {
@@ -1140,21 +1108,10 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
             strlstExpectedValues.append(strExpectedValue);
 
             strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", Double, " + strAlias + "): ";
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Double, idxAlias);
-            if( valResult.canConvert(QVariant::Double) ) {
-                strValResult = QString::number(valResult.toDouble(),'f',1);
-            }
-            #else
             valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::Double, idxAlias);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
             if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#else
-            if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
                 strValResult = QString::number(valResult.toDouble(),'f',1);
             }
-            #endif
             else {
                 strValResult = "";
             }
@@ -1178,13 +1135,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-    #else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-    #endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -1205,13 +1157,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -1232,13 +1179,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -1259,13 +1201,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Int, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Int, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Int) ) {
-#else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::Int, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Int)) ) {
-#endif
         strValResult = QString::number(valResult.toInt());
     }
     else {
@@ -1286,13 +1223,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -1313,13 +1245,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -1340,13 +1267,8 @@ void CTest::doTestStepEnumEntryClassMethodsStr2Val( ZS::Test::CTestStep* i_pTest
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -2054,11 +1976,7 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
 
         strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + "): ";
         valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strValResult = QString::number(valResult.toDouble(),'f',1);
         }
         else {
@@ -2119,13 +2037,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
             strlstExpectedValues.append(strExpectedValue);
 
             strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", Double, " + strAlias + "): ";
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Double, idxAlias);
-            if( valResult.canConvert(QVariant::Double) ) {
-            #else
             valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::Double, idxAlias);
             if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-            #endif
                 strValResult = QString::number(valResult.toDouble(),'f',1);
             }
             else {
@@ -2151,13 +2064,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -2178,13 +2086,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -2205,13 +2108,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -2232,13 +2130,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Int, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Int, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Int) ) {
-#else
     valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::Int, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Int)) ) {
-#endif
         strValResult = QString::number(valResult.toInt());
     }
     else {
@@ -2259,13 +2152,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -2286,13 +2174,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strValResult = QString::number(valResult.toDouble(),'f',1);
     }
     else {
@@ -2315,13 +2198,8 @@ void CTest::doTestStepEnumEntryClassMethodsMapStr2Val( ZS::Test::CTestStep* i_pT
     try
     {
         strResultValue = "SEnumEntry::str2Val(" + strEnumeratorSource + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         valResult = SEnumEntry::str2Val(armapsStr2Enumerators, pEnumArr, iEnumArrLen, strEnumeratorSource, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strValResult = QString::number(valResult.toDouble(),'f',1);
         }
         else {
@@ -7978,22 +7856,14 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
         }
 
         strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valExpected.canConvert(QVariant::Double) ) {
-#else
         if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strExpectedValue += QString::number(valExpected.toDouble(),'f',1);
         }
         strlstExpectedValues.append(strExpectedValue);
 
         valResult = CEnumProcessorClock::toValue(enumerator);
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
         strlstResultValues.append(strResultValue);
@@ -8011,11 +7881,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     {
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + "): ";
         valResult = CEnumProcessorClock::toValue(enumerator);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
     }
@@ -8042,11 +7908,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     {
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + "): ";
         valResult = CEnumProcessorClock::toValue(enumerator);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
     }
@@ -8091,11 +7953,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
         }
 
         strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", Double, &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valExpected.canConvert(QVariant::Double) ) {
-#else
         if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
         }
         else {
@@ -8104,11 +7962,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
         strlstExpectedValues.append(strExpectedValue);
 
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", Double, &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = CEnumProcessorClock::toValue(enumerator, QVariant::Double, &bOk);
-#else
         valResult = CEnumProcessorClock::toValue(enumerator, QMetaType::Double, &bOk);
-#endif
         if( bOk ) strResultValue += QString::number(valResult.toDouble(),'f',1) + ", " + bool2Str(bOk);
         else strResultValue += valResult.toString() + ", " + bool2Str(bOk);
         strlstResultValues.append(strResultValue);
@@ -8127,11 +7981,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     try
     {
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", Double, &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = CEnumProcessorClock::toValue(enumerator, QVariant::Double, &bOk);
-#else
         valResult = CEnumProcessorClock::toValue(enumerator, QMetaType::Double, &bOk);
-#endif
         if( bOk ) strResultValue += QString::number(valResult.toDouble(),'f',1) + ", " + bool2Str(bOk);
         else strResultValue += valResult.toString() + ", " + bool2Str(bOk);
     }
@@ -8157,11 +8007,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     try
     {
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", Double, &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = CEnumProcessorClock::toValue(enumerator, QVariant::Double, &bOk);
-#else
         valResult = CEnumProcessorClock::toValue(enumerator, QMetaType::Double, &bOk);
-#endif
         if( bOk ) strResultValue += QString::number(valResult.toDouble(),'f',1) + ", " + bool2Str(bOk);
         else strResultValue += valResult.toString() + ", " + bool2Str(bOk);
     }
@@ -8206,11 +8052,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
         }
 
         strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valExpected.canConvert(QVariant::Double) ) {
-#else
         if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strExpectedValue += QString::number(valExpected.toDouble(),'f',1);
         }
         else {
@@ -8220,11 +8062,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
 
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + "): ";
         valResult = CEnumProcessorClock::toValue(strEnumerator);
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1);
         }
         strlstResultValues.append(strResultValue);
@@ -8278,11 +8116,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
             }
 
             strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", Double, " + strAlias + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            if( valExpected.canConvert(QVariant::Double) ) {
-#else
             if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
                 strExpectedValue += QString::number(valExpected.toDouble(),'f',1);
             }
             else {
@@ -8291,13 +8125,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
             strlstExpectedValues.append(strExpectedValue);
 
             strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", Double, " + strAlias + "): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Double, idxAlias);
-            if( valResult.canConvert(QVariant::Double) ) {
-#else
             valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::Double, idxAlias);
             if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
                 strResultValue += QString::number(valResult.toDouble(),'f',1);
             }
             else {
@@ -8318,11 +8147,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     valExpected = 5.12e8;
 
     strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if( valExpected.canConvert(QVariant::Double) ) {
-#else
     if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8331,13 +8156,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8353,11 +8173,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     valExpected = QVariant();
 
     strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if( valExpected.canConvert(QVariant::Double) ) {
-#else
     if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8366,13 +8182,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8388,11 +8199,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     valExpected = 5.12e8;
 
     strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if( valExpected.canConvert(QVariant::Double) ) {
-#else
     if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8401,13 +8208,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8423,11 +8225,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     valExpected = 5.12e8;
 
     strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Int, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if( valExpected.canConvert(QVariant::Double) ) {
-#else
     if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8436,13 +8234,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Int, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Int, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::Int, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8458,11 +8251,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     valExpected = QVariant();
 
     strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if( valExpected.canConvert(QVariant::Double) ) {
-#else
     if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8471,13 +8260,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8493,11 +8277,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     valExpected = 5.12e8;
 
     strExpectedValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if( valExpected.canConvert(QVariant::Double) ) {
-#else
     if( valExpected.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strExpectedValue += QString::number(valExpected.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8506,13 +8286,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     strlstExpectedValues.append(strExpectedValue);
 
     strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-    if( valResult.canConvert(QVariant::Double) ) {
-#else
     valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
     if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
         strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
     }
     else {
@@ -8534,13 +8309,8 @@ void CTest::doTestStepEnumClassTemplateUserDefinedClassMethodToValue( ZS::Test::
     try
     {
         strResultValue = "CEnumProcessorClock::toValue(" + strEnumerator + ", " + strAlias + ", Invalid, " + strCaseSensitivity + ", &bOk): ";
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        valResult = CEnumProcessorClock::toValue(strEnumerator, QVariant::Invalid, idxAlias, caseSensitivity, &bOk);
-        if( valResult.canConvert(QVariant::Double) ) {
-#else
         valResult = CEnumProcessorClock::toValue(strEnumerator, QMetaType::UnknownType, idxAlias, caseSensitivity, &bOk);
         if( valResult.canConvert(static_cast<QMetaType>(QMetaType::Double)) ) {
-#endif
             strResultValue += QString::number(valResult.toDouble(),'f',1) + ", true";
         }
         else {
@@ -13347,11 +13117,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedInstMethodToValue( ZS::Test::C
             strExpectedValue = strEnumerator + ".toValue(QVariant::Double, &bOk): " + val.toString() + ", " + bool2Str(bOk);
             strlstExpectedValues.append(strExpectedValue);
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            val = enumInst.toValue(QVariant::Double, &bOk);
-#else
             val = enumInst.toValue(QMetaType::Double, &bOk);
-#endif
             strResultValue = strEnumerator + ".toValue(QVariant::Double, &bOk): " + val.toString() + ", " + bool2Str(bOk);
         }
         catch( CException& exc )
@@ -13376,11 +13142,7 @@ void CTest::doTestStepEnumClassTemplateUserDefinedInstMethodToValue( ZS::Test::C
             strExpectedValue = strEnumerator + ".toValue(QVariant::Invalid, &bOk): " + val.toString() + ", " + bool2Str(bOk);
             strlstExpectedValues.append(strExpectedValue);
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            val = enumInst.toValue(QVariant::Invalid, &bOk);
-#else
             val = enumInst.toValue(QMetaType::UnknownType, &bOk);
-#endif
             strResultValue = strEnumerator + ".toValue(QVariant::Invalid, &bOk): " + val.toString() + ", " + bool2Str(bOk);
         }
         catch( CException& exc )

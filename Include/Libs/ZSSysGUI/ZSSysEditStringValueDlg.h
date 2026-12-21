@@ -29,11 +29,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysDialog.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qspinbox.h>
-#else
 #include <QtWidgets/qspinbox.h>
-#endif
 
 class QHBoxLayout;
 class QVBoxLayout;

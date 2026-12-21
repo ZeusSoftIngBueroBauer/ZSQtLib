@@ -628,11 +628,7 @@ void CWdgtIdxTreeTestSteps::onTreeViewTestStepsExpanded( const QModelIndex& i_iM
 //------------------------------------------------------------------------------
 {
     if (i_iModelIdx.isValid()) {
-        #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-        m_pTreeViewTestSteps->resizeColumnToContents(i_iModelIdx.column());
-        #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         // Cannot invoke resizeColumnToContents as this leads to an exception.
-        #endif
     }
 }
 

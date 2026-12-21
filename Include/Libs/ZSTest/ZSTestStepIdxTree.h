@@ -33,9 +33,7 @@ may result in using the software modules.
 class QXmlStreamReader;
 class QXmlStreamWriter;
 
-namespace ZS
-{
-namespace Test
+namespace ZS::Test
 {
 class CTest;
 class CTestStepGroup;
@@ -50,8 +48,13 @@ public: // class methods
     static QString NameSpace() { return "ZS::Test"; }
     static QString ClassName() { return "CTestStepIdxTree"; }
 public: // ctors and dtor
-    CTestStepIdxTree( CTest* i_pTest );
+    CTestStepIdxTree(CTest* i_pTest);
+    CTestStepIdxTree(const CTestStepIdxTree& i_other);
     virtual ~CTestStepIdxTree();
+public: // overridables of base class CIdxTree
+    ZS::System::CIdxTree* clone() const override;
+    ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
+    ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods
     CTest* getTest() { return m_pTest; }
 public: // instance methods find test step groups
@@ -69,17 +72,13 @@ public: // overridables
     virtual ZS::System::SErrResultInfo recall( const QString& i_strAbsFilePath );
 protected: // auxiliary instance methods
     virtual void save( QXmlStreamWriter& xmlStreamWriter, ZS::System::CIdxTreeEntry* i_pTreeEntry ) const;
-private: // copy ctor not allowed
-    CTestStepIdxTree( const CTestStepIdxTree& );
 private: // assignment operator not allowed
     CTestStepIdxTree& operator = ( const CTestStepIdxTree& );
 protected: // instance members
-    CTest* m_pTest;
+    CTest* m_pTest = nullptr;
 
 }; // class CTestStepIdxTree
 
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test
 
 #endif // #ifndef ZSTest_TestStepIdxTree_h

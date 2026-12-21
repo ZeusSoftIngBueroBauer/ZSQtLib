@@ -24,26 +24,18 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
-#include <QtWidgets/qcombobox.h>
-#include <QtWidgets/qlabel.h>
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qpushbutton.h>
-#endif
-
 #include "ZSSysGUI/ZSSysEditEnumValueDlg.h"
 #include "ZSSysGUI/ZSSysSepLine.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qcombobox.h>
+#include <QtWidgets/qlabel.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qpushbutton.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

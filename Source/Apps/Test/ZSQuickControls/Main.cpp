@@ -34,10 +34,6 @@ using namespace ZS::Apps::Test::QuickControls;
 
 int main(int argc, char *argv[])
 {
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
-    #endif
-
     // Set the OpenGL type before instantiating the application.
     // In this example, we're forcing use of ANGLE.
     // If started from Qt Creator OpenGLES cannot be used for some graphic cards.

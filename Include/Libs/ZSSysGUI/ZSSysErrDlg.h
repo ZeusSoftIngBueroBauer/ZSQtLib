@@ -27,16 +27,10 @@ may result in using the software modules.
 #ifndef ZSSysGUI_ErrDlg_h
 #define ZSSysGUI_ErrDlg_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qdialog.h>
-#else
-#include <QtWidgets/qdialog.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysErrResult.h"
+
+#include <QtWidgets/qdialog.h>
 
 class QDialogButtonBox;
 class QLabel;

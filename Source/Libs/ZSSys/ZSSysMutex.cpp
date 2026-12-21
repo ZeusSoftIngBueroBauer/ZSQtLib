@@ -47,7 +47,6 @@ class CMutex : public QMutex
 public: // ctors and dtor
 ==============================================================================*/
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 //------------------------------------------------------------------------------
 /*! @brief Constructs a new mutex. The mutex is created in an unlocked state.
 
@@ -59,11 +58,6 @@ CMutex::CMutex(const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     QMutex(),
     m_strObjName(i_strObjName)
-    #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(EMethodTraceDetailLevel::None),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
-    #endif
 {
     #ifdef ZS_TRACE_MUTEXES
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), i_strObjName);
@@ -79,9 +73,7 @@ CMutex::CMutex(const QString& i_strObjName) :
         /* strMthInArgs       */ "" );
     #endif
 }
-#endif
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 //------------------------------------------------------------------------------
 /*! @brief Constructs a new mutex. The mutex is created in an unlocked state.
 
@@ -98,9 +90,7 @@ CMutex::CMutex(const QString& i_strObjName, EMethodTraceDetailLevel i_eTrcMthFil
     QMutex(),
     m_strObjName(i_strObjName)
     #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(i_eTrcMthFileDetailLevel),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
+    ,m_eTrcMthFileDetailLevel(i_eTrcMthFileDetailLevel)
     #endif
 {
     #ifdef ZS_TRACE_MUTEXES
@@ -118,91 +108,6 @@ CMutex::CMutex(const QString& i_strObjName, EMethodTraceDetailLevel i_eTrcMthFil
         /* strMthInArgs       */ "" );
     #endif
 }
-#endif
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-//------------------------------------------------------------------------------
-/*! @brief Constructs a new mutex. The mutex is created in an unlocked state.
-
-    For further information please refer to documentation of class QMutex.
-
-    @param i_strObjName [in] Descriptive name of the mutex locker.
-    @param i_mode [in]
-        If mode is QMutex::Recursive, a thread can lock the same mutex multiple
-        times and the mutex won't be unlocked until a corresponding number of
-        unlock() calls have been made. The default is QMutex::NonRecursive.
-*/
-CMutex::CMutex(const QString& i_strObjName, QMutex::RecursionMode i_mode) :
-//------------------------------------------------------------------------------
-    QMutex(i_mode),
-    m_strObjName(i_strObjName)
-    #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(EMethodTraceDetailLevel::None),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
-    #endif
-{
-    #ifdef ZS_TRACE_MUTEXES
-    m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), i_strObjName);
-    CMethodTracer mthTracer(
-        /* pAdminObj          */ m_pTrcAdminObj,
-        /* pTrcMthFile        */ m_pTrcMthFile,
-        /* iTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strNameSpace       */ NameSpace(),
-        /* strClassName       */ ClassName(),
-        /* strObjName         */ m_strObjName,
-        /* strMethod          */ "ctor",
-        /* strMthInArgs       */ "" );
-    #endif
-}
-#endif
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-//------------------------------------------------------------------------------
-/*! @brief Constructs a new mutex. The mutex is created in an unlocked state.
-
-    For further information please refer to documentation of class QMutex.
-
-    @param i_strObjName [in] Descriptive name of the mutex locker.
-    @param i_eTrcMthFileDetailLevel [in]
-        If trace outputs should not be forwarded to the trace server but directly
-        to a trace method file allocated by the server, this detail level has to
-        be to a value greater than None.
-    @param i_mode [in]
-        If mode is QMutex::Recursive, a thread can lock the same mutex multiple
-        times and the mutex won't be unlocked until a corresponding number of
-        unlock() calls have been made. The default is QMutex::NonRecursive.
-*/
-CMutex::CMutex(
-    const QString& i_strObjName,
-    EMethodTraceDetailLevel i_eTrcMthFileDetailLevel,
-    QMutex::RecursionMode i_mode) :
-//------------------------------------------------------------------------------
-    QMutex(i_mode),
-    m_strObjName(i_strObjName)
-    #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(i_eTrcMthFileDetailLevel),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
-    #endif
-{
-    #ifdef ZS_TRACE_MUTEXES
-    QString strLocalTrcFileAbsFilePath = CTrcServer::GetLocalTrcFileAbsoluteFilePath();
-    m_pTrcMthFile = CTrcMthFile::Alloc(strLocalTrcFileAbsFilePath);
-    CMethodTracer mthTracer(
-        /* pAdminObj          */ m_pTrcAdminObj,
-        /* pTrcMthFile        */ m_pTrcMthFile,
-        /* iTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strNameSpace       */ NameSpace(),
-        /* strClassName       */ ClassName(),
-        /* strObjName         */ m_strObjName,
-        /* strMethod          */ "ctor",
-        /* strMthInArgs       */ "" );
-    #endif
-}
-#endif
 
 //------------------------------------------------------------------------------
 /*! @brief Destroys the mutex.
@@ -584,8 +489,6 @@ EMethodTraceDetailLevel CMutex::getMethodTraceDetailLevel() const
 class CRecursiveMutex : public QRecursiveMutex
 *******************************************************************************/
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-
 /*==============================================================================
 public: // ctors and dtor
 ==============================================================================*/
@@ -601,11 +504,6 @@ CRecursiveMutex::CRecursiveMutex(const QString& i_strObjName) :
 //------------------------------------------------------------------------------
     QRecursiveMutex(),
     m_strObjName(i_strObjName)
-    #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(EMethodTraceDetailLevel::None),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
-    #endif
 {
     #ifdef ZS_TRACE_MUTEXES
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), i_strObjName);
@@ -638,9 +536,7 @@ CRecursiveMutex::CRecursiveMutex( const QString& i_strObjName, EMethodTraceDetai
     QRecursiveMutex(),
     m_strObjName(i_strObjName)
     #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(i_eTrcMthFileDetailLevel),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
+    ,m_eTrcMthFileDetailLevel(i_eTrcMthFileDetailLevel)
     #endif
 {
     #ifdef ZS_TRACE_MUTEXES
@@ -1037,8 +933,6 @@ EMethodTraceDetailLevel CRecursiveMutex::getMethodTraceDetailLevel() const
     return eDetailLevel;
 }
 
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-
 
 /*******************************************************************************
 class CMutexLocker
@@ -1064,14 +958,6 @@ public: // ctors and dtor
 CMutexLocker::CMutexLocker(CMutex* i_pMutex) :
 //------------------------------------------------------------------------------
     m_pMtx(i_pMutex)
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    ,m_pRecursiveMtx(nullptr)
-    #endif
-    #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(EMethodTraceDetailLevel::None),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
-    #endif
 {
     if( m_pMtx != nullptr )
     {
@@ -1111,16 +997,9 @@ CMutexLocker::CMutexLocker(CMutex* i_pMutex) :
         Mutex to be locked and unlocked if the dtor of the locker is called.
         nullptr may be passed. In that case the locker does nothing.
 */
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 CMutexLocker::CMutexLocker(CRecursiveMutex* i_pMutex) :
 //------------------------------------------------------------------------------
-    m_pMtx(nullptr),
     m_pRecursiveMtx(i_pMutex)
-    #ifdef ZS_TRACE_MUTEXES
-    ,m_eTrcMthFileDetailLevel(EMethodTraceDetailLevel::None),
-    m_pTrcMthFile(nullptr),
-    m_pTrcAdminObj(nullptr)
-    #endif
 {
     if( m_pRecursiveMtx != nullptr )
     {
@@ -1146,7 +1025,6 @@ CMutexLocker::CMutexLocker(CRecursiveMutex* i_pMutex) :
         m_pRecursiveMtx->lock();
     }
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 
 //------------------------------------------------------------------------------
 /*! @brief Destroys the mutex.
@@ -1156,11 +1034,7 @@ CMutexLocker::CMutexLocker(CRecursiveMutex* i_pMutex) :
 CMutexLocker::~CMutexLocker()
 //------------------------------------------------------------------------------
 {
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     if( m_pMtx != nullptr || m_pRecursiveMtx != nullptr )
-    #else
-    if (m_pMtx != nullptr)
-    #endif
     {
         #ifdef ZS_TRACE_MUTEXES
         CMethodTracer mthTracer(
@@ -1179,12 +1053,10 @@ CMutexLocker::~CMutexLocker()
         {
             m_pMtx->unlock();
         }
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         else if( m_pRecursiveMtx != nullptr )
         {
             m_pRecursiveMtx->unlock();
         }
-        #endif
 
         #ifdef ZS_TRACE_MUTEXES
         if( m_pTrcAdminObj != nullptr )
@@ -1199,9 +1071,7 @@ CMutexLocker::~CMutexLocker()
     }
 
     m_pMtx = nullptr;
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pRecursiveMtx = nullptr;
-    #endif
 }
 
 /*==============================================================================
@@ -1222,12 +1092,10 @@ QString CMutexLocker::objectName() const
     {
         strObjName = m_pMtx->objectName();
     }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     else if( m_pRecursiveMtx != nullptr )
     {
         strObjName = m_pRecursiveMtx->objectName();
     }
-    #endif
     return strObjName;
 }
 
@@ -1260,12 +1128,10 @@ void CMutexLocker::relock()
     {
         m_pMtx->lock();
     }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     else if( m_pRecursiveMtx != nullptr )
     {
         m_pRecursiveMtx->lock();
     }
-    #endif
 }
 
 //------------------------------------------------------------------------------
@@ -1293,12 +1159,10 @@ void CMutexLocker::unlock()
     {
         m_pMtx->unlock();
     }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     else if( m_pRecursiveMtx != nullptr )
     {
         m_pRecursiveMtx->unlock();
     }
-    #endif
 }
 
 /*==============================================================================

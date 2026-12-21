@@ -28,13 +28,7 @@ may result in using the software modules.
 #define ZSSysGUI_TableView_h
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtableview.h>
-#else
 #include <QtWidgets/qtableview.h>
-#endif
-
 
 namespace ZS
 {

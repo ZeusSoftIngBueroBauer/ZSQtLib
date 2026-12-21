@@ -79,6 +79,14 @@ CTestStepGroup::CTestStepGroup(
 }
 
 //------------------------------------------------------------------------------
+CTestStepGroup::CTestStepGroup(const CTestStepGroup& i_other) :
+//------------------------------------------------------------------------------
+    CAbstractTestStepIdxTreeEntry(
+        i_other.m_pTest, CIdxTreeEntry::EEntryType::Branch, i_other.m_strName, i_other.getParentGroup())
+{
+}
+
+//------------------------------------------------------------------------------
 CTestStepGroup::~CTestStepGroup()
 //------------------------------------------------------------------------------
 {
@@ -104,6 +112,17 @@ CTestStepGroup::CTestStepGroup(
 //------------------------------------------------------------------------------
     CAbstractTestStepIdxTreeEntry(i_pTest, i_entryType, i_strName, nullptr)
 {
+}
+
+/*==============================================================================
+public: // overridables of base class CidxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTestStepGroup::clone() const
+//------------------------------------------------------------------------------
+{
+    return new CTestStepGroup(*this);
 }
 
 /*==============================================================================

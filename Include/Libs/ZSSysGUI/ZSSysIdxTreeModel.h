@@ -147,22 +147,22 @@ public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
 public: // overridables of base class QAbstractItemModel
-    virtual QHash<int, QByteArray> roleNames() const override;
-    virtual int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
-    virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
-    virtual QModelIndex index(int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
-    virtual QModelIndex parent(const QModelIndex& i_modelIdx) const override;
+    QHash<int, QByteArray> roleNames() const override;
+    int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    QModelIndex index(int i_iRow, int i_iCol, const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    QModelIndex parent(const QModelIndex& i_modelIdx) const override;
 public: // overridables of base class QAbstractItemModel
-    virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
-    virtual Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
-    virtual Qt::DropActions supportedDropActions() const override;
-    virtual QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
-    virtual bool setData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) override;
+    QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
+    Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
+    Qt::DropActions supportedDropActions() const override;
+    QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
+    bool setData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) override;
 public: // overridables of base class QAbstractItemModel
-    virtual QStringList mimeTypes() const override;
-    virtual QMimeData* mimeData(const QModelIndexList& i_arModelIdxs) const override;
-    virtual bool canDropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) const; // override; virtual method of base class since Qt version ?
-    virtual bool dropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) override;
+    QStringList mimeTypes() const override;
+    QMimeData* mimeData(const QModelIndexList& i_arModelIdxs) const override;
+    bool canDropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) const; // override; virtual method of base class since Qt version ?
+    bool dropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) override;
 public: // instance methods for editing data
     SErrResultInfo canSetData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) const;
 protected: // to trace emitting signals for debugging purposes

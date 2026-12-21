@@ -29,11 +29,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#else
 #include <QtWidgets/qstyleditemdelegate.h>
-#endif
 
 namespace ZS
 {

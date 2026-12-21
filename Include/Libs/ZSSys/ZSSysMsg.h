@@ -505,11 +505,7 @@ public: // ctors and dtor
         ETransmitDir     i_transmitDir,
         bool             i_bBold,
         const QString&   i_strMsg,
-        #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
         const QDateTime& i_dtUtc = QDateTime::currentDateTimeUtc(),
-        #else
-        const QDateTime& i_dtUtc = QDateTime::currentDateTime().toUTC(),
-        #endif
         double           i_fSysTime_s = Time::getProcTimeInSec() );
     virtual ~CMsgReqAddLogItem();
 public: // instance methods

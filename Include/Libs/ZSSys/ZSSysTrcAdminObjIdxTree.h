@@ -32,9 +32,7 @@ may result in using the software modules.
 
 class QXmlStreamWriter;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 class CTrcServer;
@@ -53,7 +51,12 @@ public: // ctors and dtor
         QObject* i_pObjParent,
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelMutex = EMethodTraceDetailLevel::None );
+    CIdxTreeTrcAdminObjs(const CIdxTreeTrcAdminObjs& i_other);
     virtual ~CIdxTreeTrcAdminObjs();
+public: // overridables of base class CIdxTree
+    CIdxTree* clone() const override;
+    CIdxTreeEntry* createBranch(const QString& i_strName) const override;
+    CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods to get and release admin objects
     CTrcAdminObj* getTraceAdminObj(
         const QString& i_strNameSpace,
@@ -72,15 +75,15 @@ public: // instance methods to get and release admin objects
     void releaseTraceAdminObj( CTrcAdminObj* i_pTrcAdminObj );
 public: // instance methods to insert branch nodes and admin objects
     CIdxTreeEntry* insertBranch(
-        int            i_iParentBranchIdxInTree,
+        int i_iParentBranchIdxInTree,
         const QString& i_strBranchName,
-        int            i_idxInTree );
+        int i_idxInTree );
     CTrcAdminObj* insertTraceAdminObj(
-        int            i_iParentBranchIdxInTree,
+        int i_iParentBranchIdxInTree,
         const QString& i_strNameSpace,
         const QString& i_strClassName,
         const QString& i_strObjName,
-        int            i_idxInTree );
+        int i_idxInTree );
 public: // instance methods to recursively modify admin objects via object index of node entries
     void setEnabled( int i_idxInTree, EEnabled i_enabled );
     void setMethodCallsTraceDetailLevel( int i_idxInTree, EMethodTraceDetailLevel i_eDetailLevel = EMethodTraceDetailLevel::None );
@@ -104,8 +107,6 @@ protected: // auxiliary instance methods
 
 }; // class CIdxTreeTrcAdminObjs
 
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_TrcAdminObjIdxTree_h

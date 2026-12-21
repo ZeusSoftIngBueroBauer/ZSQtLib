@@ -25,9 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include <QtCore/qfileinfo.h>
-#if QT_VERSION >= QT_VERSION_CHECK(5, 10, 0)
 #include <QtCore/qrandom.h>
-#endif
 #include <QtCore/qthread.h>
 
 #include "Test.h"

@@ -24,27 +24,24 @@ may result in using the software modules.
 
 *******************************************************************************/
 
+#include "ZSIpcGUI/ZSIpcServerWdgt.h"
+#include "ZSIpcGUI/ZSIpcTrcMsgLogWdgt.h"
+#include "ZSIpcGUI/ZSIpcModelSrvCltConnection.h"
+#include "ZSIpc/ZSIpcServer.h"
+#include "ZSSysGUI/ZSSysProgressBar.h"
+#include "ZSSysGUI/ZSSysSepLine.h"
+#include "ZSSys/ZSSysErrResult.h"
+#include "ZSSys/ZSSysException.h"
+#include "ZSSys/ZSSysTrcAdminObj.h"
+#include "ZSSys/ZSSysTrcMethod.h"
+#include "ZSSys/ZSSysTrcServer.h"
+
 #include <QtCore/qdatetime.h>
 #include <QtCore/qsettings.h>
 #include <QtCore/qthread.h>
 #include <QtCore/qtimer.h>
 #include <QtNetwork/qhostinfo.h>
 #include <QtGui/qvalidator.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qformlayout.h>
-#include <QtGui/qgroupbox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#include <QtGui/qtableview.h>
-#include <QtGui/qtextedit.h>
-#else
 #include <QtWidgets/qapplication.h>
 #include <QtWidgets/qcheckbox.h>
 #include <QtWidgets/qcombobox.h>
@@ -57,19 +54,6 @@ may result in using the software modules.
 #include <QtWidgets/qsplitter.h>
 #include <QtWidgets/qtableview.h>
 #include <QtWidgets/qtextedit.h>
-#endif
-
-#include "ZSIpcGUI/ZSIpcServerWdgt.h"
-#include "ZSIpcGUI/ZSIpcTrcMsgLogWdgt.h"
-#include "ZSIpcGUI/ZSIpcModelSrvCltConnection.h"
-#include "ZSIpc/ZSIpcServer.h"
-#include "ZSSysGUI/ZSSysProgressBar.h"
-#include "ZSSysGUI/ZSSysSepLine.h"
-#include "ZSSys/ZSSysErrResult.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysTrcAdminObj.h"
-#include "ZSSys/ZSSysTrcMethod.h"
-#include "ZSSys/ZSSysTrcServer.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

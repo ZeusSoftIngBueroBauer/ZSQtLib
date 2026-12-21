@@ -354,7 +354,7 @@ CWindowsStyle::CWindowsStyle(
 
     setToDefault();
 
-    CIdxTreeEntry* pBranch = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Branch, "Windows");
+    CIdxTreeEntry* pBranch = new CIdxTreeBranchEntry("Windows");
     i_pIdxTreeStyles->add(pBranch);
 
     QMap<QString, QString> entriesSorted;
@@ -400,7 +400,7 @@ CWindowsStyle::CWindowsStyle(
 
     for( const QString& strCompleteBaseName : entriesSorted.keys() )
     {
-        CIdxTreeEntry* pLeave = new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Leave, strCompleteBaseName);
+        CIdxTreeEntry* pLeave = new CIdxTreeLeaveEntry(strCompleteBaseName);
         i_pIdxTreeStyles->add(pLeave, pBranch);
     }
 

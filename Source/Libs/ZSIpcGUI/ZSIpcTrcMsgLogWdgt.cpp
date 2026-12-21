@@ -24,30 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qdatetime.h>
-#include <QtCore/qsettings.h>
-#include <QtCore/qthread.h>
-#include <QtCore/qtimer.h>
-#include <QtGui/qvalidator.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtextedit.h>
-#else
-#include <QtWidgets/qapplication.h>
-#include <QtWidgets/qcheckbox.h>
-#include <QtWidgets/qlabel.h>
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qlineedit.h>
-#include <QtWidgets/qpushbutton.h>
-#include <QtWidgets/qtextedit.h>
-#endif
-
 #include "ZSIpcGUI/ZSIpcTrcMsgLogWdgt.h"
 #include "ZSIpc/ZSIpcClient.h"
 #include "ZSIpc/ZSIpcServer.h"
@@ -55,6 +31,19 @@ may result in using the software modules.
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysMsg.h"
 #include "ZSSys/ZSSysTime.h"
+
+#include <QtCore/qdatetime.h>
+#include <QtCore/qsettings.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qtimer.h>
+#include <QtGui/qvalidator.h>
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qcheckbox.h>
+#include <QtWidgets/qlabel.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qlineedit.h>
+#include <QtWidgets/qpushbutton.h>
+#include <QtWidgets/qtextedit.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

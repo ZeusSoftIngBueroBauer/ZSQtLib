@@ -27,15 +27,9 @@ may result in using the software modules.
 #ifndef ZSSysGUI_TextEdit_h
 #define ZSSysGUI_TextEdit_h
 
-#include <QtCore/qstring.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtextedit.h>
-#else
-#include <QtWidgets/qtextedit.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include <QtCore/qstring.h>
+#include <QtWidgets/qtextedit.h>
 
 namespace ZS
 {

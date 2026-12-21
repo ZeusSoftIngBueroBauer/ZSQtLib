@@ -46,13 +46,8 @@ may result in using the software modules.
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qmimedata.h>
 #include <QtGui/qevent.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlineedit.h>
-#else
 #include <QtWidgets/qapplication.h>
 #include <QtWidgets/qlineedit.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -403,7 +398,6 @@ CTest::CTest() :
     ZS::Test::CTest("Libs-Sys-IdxTree"),
     m_pIdxTree(nullptr)
 {
-#if 0
     // Sub-Group: CreateIdxTree
     //=========================
 
@@ -413,6 +407,8 @@ CTest::CTest() :
         /* pTest           */ this,
         /* strName         */ "Group " + QString::number(++idxSubGroup) + " CreateIdxTree TrcAdmObjs",
         /* pTSGrpParent    */ nullptr );
+
+#if 0
 
     int idxStep = 0;
 
@@ -2548,11 +2544,7 @@ void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
 
         strOperation = "IdxTree.move";
 
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         QStringList strlstArgs = strArgs.split(",", Qt::SkipEmptyParts);
-        #else
-        QStringList strlstArgs = strArgs.split(",", QString::SkipEmptyParts);
-        #endif
 
         if( strlstArgs.size() == 2 )
         {
@@ -2665,11 +2657,7 @@ void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
 
         strOperation = "IdxTree.copy";
 
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         QStringList strlstArgs = strArgs.split(",", Qt::SkipEmptyParts);
-        #else
-        QStringList strlstArgs = strArgs.split(",", QString::SkipEmptyParts);
-        #endif
 
         if( strlstArgs.size() == 2 )
         {
@@ -2785,11 +2773,7 @@ void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
 
         strOperation = "IdxTree.rename";
 
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         QStringList strlstArgs = strArgs.split(",", Qt::SkipEmptyParts);
-        #else
-        QStringList strlstArgs = strArgs.split(",", QString::SkipEmptyParts);
-        #endif
 
         if( strlstArgs.size() == 2 )
         {
@@ -3646,14 +3630,6 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
         QPoint      ptLocalPos(rct.x(), rct.y());
         QPoint      ptGlobalPos = pMainWindow->mapToGlobal(ptLocalPos);
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        QMouseEvent* pMouseEvent = new QMouseEvent(
-            /* type      */ mouseEvent,
-            /* ptPos     */ ptLocalPos,
-            /* button    */ mouseButton,
-            /* buttons   */ mouseButton,
-            /* modifiers */ Qt::NoModifier );
-#else
         QMouseEvent* pMouseEvent = new QMouseEvent(
             /* type      */ mouseEvent,
             /* localPos  */ ptLocalPos,
@@ -3661,7 +3637,6 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
             /* button    */ mouseButton,
             /* buttons   */ mouseButton,
             /* modifiers */ Qt::NoModifier );
-#endif
         QApplication::postEvent(pTreeViewIdxTree->viewport(), pMouseEvent);
         // delete pMouseEvent; Deleted by Qt
         pMouseEvent = nullptr;
@@ -3863,11 +3838,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
             strGrpArgs.remove(")");
             strGrpOperation = "Move";
 
-            #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
             QStringList strlstGrpArgs = strGrpArgs.split("->", Qt::SkipEmptyParts);
-            #else
-            QStringList strlstGrpArgs = strGrpArgs.split("->", QString::SkipEmptyParts);
-            #endif
 
             if( strlstGrpArgs.size() == 2 )
             {
@@ -4343,11 +4314,7 @@ int CTest::addEntry(
             // Expected behaviour is to use free entries or to append the new entry at the end.
             if( i_mapFreeIdxs.size() > 0 )
             {
-                #if QT_VERSION >= QT_VERSION_CHECK(5, 2, 0)
                 idxInTree = i_mapFreeIdxs.firstKey();
-                #else
-                idxInTree = i_mapFreeIdxs.begin().key();
-                #endif
                 i_mapFreeIdxs.remove(idxInTree);
 
                 treeEntryDscr.m_idxInTree = idxInTree;
@@ -4716,11 +4683,7 @@ void CTest::splitKey(
     // Remove Entry Type:
     strKeyPath.remove(0, 2);
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QStringList strlstPathNodes = strKeyPath.split(i_idxTree.nodeSeparator(), Qt::SkipEmptyParts);
-    #else
-    QStringList strlstPathNodes = strKeyPath.split(i_idxTree.nodeSeparator(), QString::SkipEmptyParts);
-    #endif
 
     // For each of the path nodes separate NameSpace, ClassName and ObjName to create Admin Object Tree Entries.
     //----------------------------------------------------------------------------------------------------------
@@ -4780,11 +4743,7 @@ void CTest::splitKey(
     // Remove Entry Type:
     strKeyPath.remove(0, 2);
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     o_strlstPathNodes = strKeyPath.split(i_idxTree.nodeSeparator(), Qt::SkipEmptyParts);
-    #else
-    o_strlstPathNodes = strKeyPath.split(i_idxTree.nodeSeparator(), QString::SkipEmptyParts);
-    #endif
 
     QString strPathNode;
     QString strPath;

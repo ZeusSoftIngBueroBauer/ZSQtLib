@@ -49,12 +49,14 @@ public: // class methods
 public: // ctors and dtor
     CUnitsTreeEntryUnitBase(
         CUnitsTreeEntryGrpBase* i_pParentBranch,
-        bool           i_bIsLogarithmic,
-        double         i_fLogFactor,
+        bool i_bIsLogarithmic,
+        double i_fLogFactor,
         const QString& i_strName,
         const QString& i_strSymbol,
         const QString& i_strFactorPrefix );
     virtual ~CUnitsTreeEntryUnitBase();
+public: // overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // operators
     bool operator == ( const CUnitsTreeEntryUnitBase& i_other ) const;
     bool operator != ( const CUnitsTreeEntryUnitBase& i_other ) const;

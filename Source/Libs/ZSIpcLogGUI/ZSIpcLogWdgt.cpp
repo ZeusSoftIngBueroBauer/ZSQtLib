@@ -24,47 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qfile.h>
-#include <QtCore/qfileinfo.h>
-#include <QtCore/qsettings.h>
-#include <QtCore/qtimer.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
-#include <QtXml/QXmlStreamReader>
-#include <QtXml/QXmlStreamWriter>
-#endif
-#else
-#include <QtCore/QXmlStreamReader>
-#include <QtCore/QXmlStreamWriter>
-#endif
-#include <QtXml/qdom.h>
-
-#include <QtGui/qevent.h>
-#include <QtGui/qpainter.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qboxlayout.h>
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtextedit.h>
-#else
-#include <QtWidgets/qapplication.h>
-#include <QtWidgets/qboxlayout.h>
-#include <QtWidgets/qcheckbox.h>
-#include <QtWidgets/qcombobox.h>
-#include <QtWidgets/qlabel.h>
-#include <QtWidgets/qlineedit.h>
-#include <QtWidgets/qmessagebox.h>
-#include <QtWidgets/qpushbutton.h>
-#include <QtWidgets/qtextedit.h>
-#endif
-
 #include "ZSIpcLogGUI/ZSIpcLogWdgt.h"
 #include "ZSIpcLog/ZSIpcLogClient.h"
 #include "ZSSysGUI/ZSSysEditIntValueDlg.h"
@@ -79,6 +38,25 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTrcMthFile.h"
+
+#include <QtCore/qfile.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qsettings.h>
+#include <QtCore/qtimer.h>
+#include <QtCore/QXmlStreamReader>
+#include <QtCore/QXmlStreamWriter>
+#include <QtXml/qdom.h>
+#include <QtGui/qevent.h>
+#include <QtGui/qpainter.h>
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qboxlayout.h>
+#include <QtWidgets/qcheckbox.h>
+#include <QtWidgets/qcombobox.h>
+#include <QtWidgets/qlabel.h>
+#include <QtWidgets/qlineedit.h>
+#include <QtWidgets/qmessagebox.h>
+#include <QtWidgets/qpushbutton.h>
+#include <QtWidgets/qtextedit.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -321,12 +299,10 @@ CWdgtLog::~CWdgtLog()
 {
     QSettings settings;
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     if( !m_strThreadClrFileAbsFilePath.isEmpty() )
     {
         saveThreadColors();
     }
-    #endif
 
     m_pLogClient = nullptr;
     m_pReqInProgress = nullptr;
@@ -393,7 +369,6 @@ QString CWdgtLog::getDefaultThreadColorsFilePath() const
     return strAppConfigDir + "/" + strThreadClrFileBaseName + "." + strThreadClrFileSuffix;
 }
 
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 //------------------------------------------------------------------------------
 void CWdgtLog::loadThreadColors( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
@@ -491,9 +466,7 @@ void CWdgtLog::loadThreadColors( const QString& i_strAbsFilePath )
     } // if( fileXML.open(QIODevice::ReadOnly) )
 
 } // loadThreadColors
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 //------------------------------------------------------------------------------
 void CWdgtLog::saveThreadColors( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
@@ -618,7 +591,6 @@ void CWdgtLog::saveThreadColors( const QString& i_strAbsFilePath )
     } // if( fileXML.open(QIODevice::WriteOnly) )
 
 } // saveThreadColors
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 
 /*==============================================================================
 public: // instance methods
@@ -1036,9 +1008,7 @@ void CWdgtLog::onIpcClientDisconnected( QObject* /*i_pClient*/ )
     m_pChkServerUseIpcServer->setEnabled(false);
     m_pChkServerUseIpcServer->setChecked(false);
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     saveThreadColors();
-    #endif
 
     m_strThreadClrFileAbsFilePath = "";
 
@@ -1134,9 +1104,7 @@ void CWdgtLog::onLogSettingsChanged( QObject* /*i_pLogClient*/ )
     QString strThreadClrFileAbsFilePath = getDefaultThreadColorsFilePath();
     if (strThreadClrFileAbsFilePath != m_strThreadClrFileAbsFilePath) {
         m_strThreadClrFileAbsFilePath = strThreadClrFileAbsFilePath;
-        #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
         loadThreadColors();
-        #endif
     }
     m_pChkServerLoggingEnabled->setChecked( m_pLogClient->getLogSettings().m_bEnabled );
     m_pChkServerUseIpcServer->setChecked( m_pLogClient->getLogSettings().m_bUseIpcServer );

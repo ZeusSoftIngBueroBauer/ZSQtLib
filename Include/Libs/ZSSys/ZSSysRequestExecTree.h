@@ -33,11 +33,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysDllMain.h"
 #include "ZSSys/ZSSysRequest.h"
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class QRecursiveMutex;
-#else
-class QMutex;
-#endif
 class QTimer;
 
 namespace ZS
@@ -130,17 +126,9 @@ protected slots:
 protected: // class members
     static CRequestExecTree* s_pInstance;
     /*!< Mutex to protect the class methods for multithreaded access. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     static QRecursiveMutex s_mtx;
-    #else
-    static QMutex s_mtx;
-    #endif
 protected: // instance members
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QRecursiveMutex* m_pMtx;
-    #else
-    QMutex* m_pMtx;
-    #endif
     /*!< Entries live longer than CRequest. */
     QHash<qint64,SRequestDscr*> m_hshRequestDscrs;
     /*!< Only if the CRequest is still alive. */

@@ -27,15 +27,8 @@ may result in using the software modules.
 #ifndef ZSTestGUI_TestStepIdxTreeDelegate_h
 #define ZSTestGUI_TestStepIdxTreeDelegate_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qitemdelegate.h>
-#else
-#include <QtWidgets/qitemdelegate.h>
-#endif
-
 #include "ZSTestGUI/ZSTestGUIDllMain.h"
+#include <QtWidgets/qitemdelegate.h>
 
 namespace ZS
 {

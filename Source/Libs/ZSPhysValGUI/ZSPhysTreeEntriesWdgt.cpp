@@ -37,19 +37,11 @@ may result in using the software modules.
 #include "ZSPhysVal/ZSPhysTreeEntryUnitBase.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#include <QtGui/qstackedwidget.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qsplitter.h>
 #include <QtWidgets/qstackedwidget.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

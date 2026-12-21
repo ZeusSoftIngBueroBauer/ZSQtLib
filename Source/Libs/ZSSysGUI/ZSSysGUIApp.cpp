@@ -24,20 +24,14 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qthread.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qmessagebox.h>
-#else
-#include <QtWidgets/qapplication.h>
-#include <QtWidgets/qmessagebox.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIApp.h"
 #include "ZSSys/ZSSysErrLog.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysMsg.h"
+
+#include <QtCore/qthread.h>
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qmessagebox.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -303,49 +297,39 @@ bool CGUIApp::notify( QObject* i_pObjRcv, QEvent* i_pEv )
             case EResultSeveritySuccess:
             {
                 msgBox.addButton("Ok",QMessageBox::AcceptRole);
-                #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
                 msgBox.setDefaultButton(QMessageBox::Ok);
                 msgBox.setEscapeButton(QMessageBox::Ok);
-                #endif
                 break;
             }
             case EResultSeverityInfo:
             {
                 msgBox.addButton("Ok",QMessageBox::AcceptRole);
-                #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
                 msgBox.setDefaultButton(QMessageBox::Ok);
                 msgBox.setEscapeButton(QMessageBox::Ok);
-                #endif
                 break;
             }
             case EResultSeverityWarning:
             {
                 msgBox.addButton("Ignore",QMessageBox::RejectRole);
                 msgBox.addButton("Abort",QMessageBox::AcceptRole);
-                #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
                 msgBox.setDefaultButton(QMessageBox::Abort);
                 msgBox.setEscapeButton(QMessageBox::Abort);
-                #endif
                 break;
             }
             case EResultSeverityError:
             {
                 msgBox.addButton("Ignore",QMessageBox::RejectRole);
                 msgBox.addButton("Abort",QMessageBox::AcceptRole);
-                #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
                 msgBox.setDefaultButton(QMessageBox::Abort);
                 msgBox.setEscapeButton(QMessageBox::Abort);
-                #endif
                 break;
             }
             case EResultSeverityCritical:
             {
                 msgBox.addButton("Ignore",QMessageBox::RejectRole);
                 msgBox.addButton("Abort",QMessageBox::AcceptRole);
-                #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
                 msgBox.setDefaultButton(QMessageBox::Abort);
                 msgBox.setEscapeButton(QMessageBox::Abort);
-                #endif
                 break;
             }
             default:

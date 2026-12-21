@@ -30,20 +30,11 @@ may result in using the software modules.
 
 #include <QtCore/qsettings.h>
 #include <QtCore/qtextstream.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qgroupbox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qsplitter.h>
-#else
 #include <QtWidgets/qgroupbox.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qsplitter.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

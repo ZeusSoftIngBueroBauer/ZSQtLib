@@ -37,34 +37,23 @@ may result in using the software modules.
 #include "ZSSys/ZSSysCommon.h"
 
 #include <QtCore/qglobal.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qgraphicsscene.h>
-#else
 #include <QtWidgets/qgraphicsscene.h>
-#endif
 
 class QXmlStreamWriter;
 class QXmlStreamAttributes;
 
-namespace ZS
-{
-namespace System
-{
-class CIdxTree;
-class CIdxTreeEntry;
-}
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CGraphObj;
 class CGraphObjConnectionPoint;
 class CGraphObjGroup;
 class CObjFactory;
+class CGraphObjsIdxTree;
 
 //******************************************************************************
 class ZSDRAWDLL_API CDrawingScene : public QGraphicsScene
@@ -136,7 +125,7 @@ public: // instance methods
     const ZS::System::GUI::Math::CScaleDivLinesMetrics& divLinesMetricsX() const { return m_divLinesMetricsX; }
     const ZS::System::GUI::Math::CScaleDivLinesMetrics& divLinesMetricsY() const { return m_divLinesMetricsY; }
 public: // instance methods
-    ZS::System::CIdxTree* getGraphObjsIdxTree() { return m_pGraphObjsIdxTree; }
+    CGraphObjsIdxTree* getGraphObjsIdxTree() { return m_pGraphObjsIdxTree; }
 public: // instance methods
     ZS::System::SErrResultInfo load(const QString& i_strFileName);
     ZS::System::SErrResultInfo save(const QString& i_strFileName);
@@ -367,7 +356,7 @@ protected: // instance members
     /*! Same object as GraphicsItemAddingShapePoints (just a different name for the same thing to avoid unnecessary dynamic_casts). */
     //CGraphObj* m_pGraphObjAddingShapePoints = nullptr;
     /*!< The graphical objects are added to the index tree. */
-    ZS::System::CIdxTree* m_pGraphObjsIdxTree = nullptr;
+    CGraphObjsIdxTree* m_pGraphObjsIdxTree = nullptr;
     //ZS::System::CIdxTree* m_pGraphObjsIdxTreeClipboard = nullptr;
     //QList<QGraphicsItem*> m_arpGraphicsItemsAcceptingHoverEvents = nullptr;
     //QList<QGraphicsItem*> m_arpGraphicsItemsBroughtToFront = nullptr;
@@ -401,8 +390,6 @@ protected: // instance members (method tracing)
 
 }; // class CDrawingScene
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawingScene_h

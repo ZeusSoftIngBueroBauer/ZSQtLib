@@ -29,12 +29,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
 #include <QtWidgets/qwidget.h>
-#endif
 
 class QLabel;
 class QPushButton;

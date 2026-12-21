@@ -31,19 +31,6 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysTextEdit.h"
 
 #include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qbuttongroup.h>
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qgroupbox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qradiobutton.h>
-#include <QtGui/qsplitter.h>
-#else
 #include <QtWidgets/qapplication.h>
 #include <QtWidgets/qbuttongroup.h>
 #include <QtWidgets/qcheckbox.h>
@@ -54,7 +41,6 @@ may result in using the software modules.
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qradiobutton.h>
 #include <QtWidgets/qsplitter.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

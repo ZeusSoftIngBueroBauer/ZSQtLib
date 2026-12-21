@@ -27,15 +27,8 @@ may result in using the software modules.
 #ifndef ZSTestGUI_Dlg_h
 #define ZSTestGUI_Dlg_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qdialog.h>
-#else
-#include <QtWidgets/qdialog.h>
-#endif
-
 #include "ZSTestGUI/ZSTestGUIDllMain.h"
+#include <QtWidgets/qdialog.h>
 
 class QVBoxLayout;
 

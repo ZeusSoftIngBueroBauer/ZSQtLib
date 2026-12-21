@@ -32,11 +32,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrResult.h"
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class QRecursiveMutex;
-#else
-class QMutex;
-#endif
 class QTimer;
 
 namespace ZS
@@ -150,11 +146,7 @@ protected slots:
     virtual void onServerDestroyed( QObject* i_pServer );
     virtual void onSocketPeerDestroyed( QObject* i_pSocketPeer );
 protected: // instance methods
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QRecursiveMutex* m_pMutex;
-    #else
-    QMutex* m_pMutex;
-    #endif
     /*!< Defines on which side of the connection the socket is existing. */
     ESrvCltType m_srvCltType;
     /*!< On client's side the server to which the socket should be connected to,

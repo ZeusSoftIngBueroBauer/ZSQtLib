@@ -29,9 +29,7 @@ may result in using the software modules.
 
 #include "ZSTest/ZSTestStepIdxTreeEntry.h"
 
-namespace ZS
-{
-namespace Test
+namespace ZS::Test
 {
 //******************************************************************************
 class ZSTESTDLL_API CTestStepGroup : public CAbstractTestStepIdxTreeEntry
@@ -44,15 +42,18 @@ public: // class methods
     static int testGroupCount();
 public: // ctors and dtor
     CTestStepGroup(
-        CTest*          i_pTest,
+        CTest* i_pTest,
         const QString&  i_strName,
         CTestStepGroup* i_pTSGrpParent = nullptr );
+    CTestStepGroup(const CTestStepGroup& i_other);
     virtual ~CTestStepGroup();
 protected: // ctor for class CTestGroupRoot
     CTestStepGroup(
         CTest* i_pTest,
         ZS::System::CIdxTreeEntry::EEntryType i_entryType,
         const QString& i_strName );
+public: // overridables of base class CidxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     void onTestStepResultChanged( CAbstractTestStepIdxTreeEntry* i_pTreeEntry, const CEnumTestResult& i_testResult );
 public: // must overridables of base class CAbstractTestStepIdxTreeEntry
@@ -60,16 +61,12 @@ public: // must overridables of base class CAbstractTestStepIdxTreeEntry
     virtual double getTestDurationInSec() const override;
 private: // default ctor not allowed
     CTestStepGroup();
-private: // copy ctor not allowed
-    CTestStepGroup( const CTestStepGroup& );
 private: // class members
     /*!< Counter for number of created instances. */
     static int s_iInstCount;
 
 }; // class CTestStepGroup
 
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test
 
 #endif // #ifndef ZSTest_TestStepGroup_h

@@ -75,11 +75,12 @@ public: // instance methods
     void setMethodNameFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
     void setTraceDataFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
 public: // overridables of base class QAbstractItemModel
-    virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
-    virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const;
-    virtual Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
-    virtual QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
-    virtual bool setData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) override;
+    int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
+    QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const;
+    Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
+    QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
+    bool setData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) override;
 protected: // class members (hiding class members of base class CIdxTreeModel)
     static bool     s_bIconsCreated;
     static QPixmap* s_pPxmBranchEntryNormalOff;

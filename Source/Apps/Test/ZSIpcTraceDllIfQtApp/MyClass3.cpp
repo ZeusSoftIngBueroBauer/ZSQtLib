@@ -281,7 +281,6 @@ void CMyClass3Thread::quit()
     return QThread::quit();
 }
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
 //------------------------------------------------------------------------------
 bool CMyClass3Thread::wait( QDeadlineTimer i_deadline )
 //------------------------------------------------------------------------------
@@ -307,7 +306,6 @@ bool CMyClass3Thread::wait( QDeadlineTimer i_deadline )
     }
     return bResult;
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
 
 //------------------------------------------------------------------------------
 bool CMyClass3Thread::wait( unsigned long i_time_ms )
@@ -539,11 +537,7 @@ CMyClass3::CMyClass3( const QString& i_strObjName, CMyClass3Thread* i_pMyClass3T
         /* szMethod     */ "ctor",
         /* szMthInArgs  */ strMthInArgs.toLatin1().data() );
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtxCounters = new CRecursiveMutex(ClassName() + "-" + objectName() + "-Counters");
-    #else
-    m_pMtxCounters = new CMutex(ClassName() + "-" + objectName() + "-Counters", QMutex::Recursive);
-    #endif
 
 } // ctor
 

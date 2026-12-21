@@ -47,24 +47,6 @@ exported methods
 Enum ETestResult
 ==============================================================================*/
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ETestResult>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumTestResult
-{
-public: // ctor
-    CInitEnumTestResult() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ETestResult>::s_arEnumEntries);
-                                                   // Enumerator,                              Name,        Symbol,  Text,        SCIPShort, SCPILong
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(ETestResult::Undefined),   "Undefined", "?",     "Undefined", "UND",     "UNDefined" ),
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(ETestResult::TestFailed),  "Failed",    "ERR",   "Failed",    "FAIL",    "FAILed"    ),
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(ETestResult::TestPassed),  "Passed",    "OK",    "Passed",    "PASS",    "PASSed"    ),
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(ETestResult::TestSkipped), "Skipped",    "-",    "Skipped",   "SKIP",    "SKIPped"   )
-    }
-};
-static CInitEnumTestResult s_initEnumTestResult;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ETestResult>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -74,30 +56,12 @@ template<> const QVector<SEnumEntry> CEnum<ETestResult>::s_arEnumEntries =
     /* 2 */ SEnumEntry( static_cast<int>(ETestResult::TestPassed),  "Passed",    "OK",    "Passed",    "PASS",    "PASSed"    ),
     /* 3 */ SEnumEntry( static_cast<int>(ETestResult::TestSkipped), "Skipped",   "-",     "Skipped",   "SKIP",    "SKIPped"   )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 
 
 /*==============================================================================
 Enum ETestState
 ==============================================================================*/
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ETestState>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumTestState
-{
-public: // ctor
-    CInitEnumTestState() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ETestState>::s_arEnumEntries);
-                                                     // Enumerator,                       Name,      Symbol,    Text,      SCIPShort, SCPILong
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(ETestState::Idle),    "Idle",    "Idle",    "Idle",    "IDLE",    "IDLE"    );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(ETestState::Running), "Running", "Running", "Running", "RUNN",    "RUNNing" );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(ETestState::Paused),  "Paused",  "Paused",  "Paused",  "PAUS",    "PAUSed"  );
-    }
-};
-static CInitEnumTestState s_initEnumTestState;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ETestState>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -106,7 +70,6 @@ template<> const QVector<SEnumEntry> CEnum<ETestState>::s_arEnumEntries =
     /* 1 */ SEnumEntry( static_cast<int>(ETestState::Running), "Running", "Running", "Running", "RUNN",    "RUNNing" ),
     /* 2 */ SEnumEntry( static_cast<int>(ETestState::Paused),  "Paused",  "Paused",  "Paused",  "PAUS",    "PAUSed"  )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 
 
 /*******************************************************************************

@@ -34,11 +34,7 @@ may result in using the software modules.
 #include <QtCore/qmap.h>
 #include <QtCore/qvector.h>
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class QRecursiveMutex;
-#else
-class QMutex;
-#endif
 
 namespace ZS::System
 {
@@ -81,17 +77,18 @@ public: // type definitions and constants
     };
     static QString entryType2Str(EEntryType i_entryType, int i_alias = EEnumEntryAliasStrName);
     static EEntryType str2EntryType(const QString& i_strEntryType, int i_alias = EEnumEntryAliasStrUndefined);
-public: // ctors and dtor
+protected: // ctors and dtor
     CIdxTreeEntry(EEntryType i_entryType, const QString& i_strName);
     CIdxTreeEntry(const CIdxTreeEntry& i_other);
+public:
     virtual ~CIdxTreeEntry();
+public: // overridable instance methods
+    virtual CIdxTreeEntry* clone() const = 0;
 protected: // instance methods (for ctors and dtor)
     void setTree(CIdxTree* i_pIdxTree);
     void clearWithoutDelete();
 protected: // instance methods (for dtor)
     void clear();
-public: // overridable instance methods
-    CIdxTreeEntry* clone() const;
 public: // instance methods
     bool isRoot() const;
     bool isBranch() const;
@@ -208,13 +205,45 @@ protected: // instance members
          @note  If you want to protect the index tree entry via
                 this mutex you must derive your own class for the tree entry and create the
                 mutex in the constructor of the derived class. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QRecursiveMutex* m_pMtx = nullptr;
-    #else
-    QMutex* m_pMtx = nullptr;
-    #endif
 
 }; // class CIdxTreeEntry
+
+//******************************************************************************
+class ZSSYSDLL_API CIdxTreeRootEntry : public CIdxTreeEntry
+//******************************************************************************
+{
+public: // ctors and dtor
+    CIdxTreeRootEntry(const QString& i_strName);
+    CIdxTreeRootEntry(const CIdxTreeRootEntry& i_other);
+    virtual ~CIdxTreeRootEntry();
+public: // overridable instance methods
+    CIdxTreeEntry* clone() const override;
+};
+
+//******************************************************************************
+class ZSSYSDLL_API CIdxTreeBranchEntry : public CIdxTreeEntry
+//******************************************************************************
+{
+public: // ctors and dtor
+    CIdxTreeBranchEntry(const QString& i_strName);
+    CIdxTreeBranchEntry(const CIdxTreeBranchEntry& i_other);
+    virtual ~CIdxTreeBranchEntry();
+public: // overridable instance methods
+    CIdxTreeEntry* clone() const override;
+};
+
+//******************************************************************************
+class ZSSYSDLL_API CIdxTreeLeaveEntry : public CIdxTreeEntry
+//******************************************************************************
+{
+public: // ctors and dtor
+    CIdxTreeLeaveEntry(const QString& i_strName);
+    CIdxTreeLeaveEntry(const CIdxTreeLeaveEntry& i_other);
+    virtual ~CIdxTreeLeaveEntry();
+public: // overridable instance methods
+    CIdxTreeEntry* clone() const override;
+};
 
 } // namespace ZS::System
 

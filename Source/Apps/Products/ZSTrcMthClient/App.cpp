@@ -43,14 +43,9 @@ may result in using the software modules.
 #include <QtGui/qbitmap.h>
 #include <QtWidgets/qstyle.h>
 #include <QtWidgets/qstylefactory.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmessagebox.h>
-#else
 #include <QtWidgets/qmessagebox.h>
 #include <QtWidgets/qstyle.h>
 #include <QtWidgets/qstylefactory.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -132,11 +127,7 @@ CApplication::CApplication(
 
     QString strRemoteAppName;
     QString strIniFileScope = "User";
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     for (int idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++)
-    #else
-    for (int idxArg = 0; idxArg < strListArgsPar.size() && idxArg < strListArgsVal.size(); idxArg++)
-    #endif
     {
         QString strArg = strListArgsPar[idxArg];
         QString strVal = strListArgsVal[idxArg];
@@ -188,11 +179,7 @@ CApplication::CApplication(
 
     QString strDesiredStyle = "Fusion";
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     for (int idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++)
-    #else
-    for (int idxArg = 0; idxArg < strListArgsPar.size() && idxArg < strListArgsVal.size(); idxArg++)
-    #endif
     {
         QString strArg = strListArgsPar[idxArg];
         QString strVal = strListArgsVal[idxArg];

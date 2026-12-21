@@ -30,11 +30,7 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysApp.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtreewidget.h>
-#else
 #include <QtWidgets/qtreewidget.h>
-#endif
 
 namespace ZS
 {

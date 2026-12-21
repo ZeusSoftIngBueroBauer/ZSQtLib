@@ -34,11 +34,7 @@ may result in using the software modules.
 
 namespace ZS::System
 {
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class CRecursiveMutex;
-#else
-class CMutex;
-#endif
 class CTrcAdminObj;
 class CTrcMthFile;
 
@@ -154,12 +150,15 @@ public: // ctors and dtor
         const QString& i_strNameOfDerivedClass = "",
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelMutex = EMethodTraceDetailLevel::None );
+protected:
+    CIdxTree(const CIdxTree& i_other);
+public:
     virtual ~CIdxTree();
 public:
     QString nameSpace() const;
     QString className() const;
 public: // instance methods
-    CIdxTree* clone() const;
+    virtual CIdxTree* clone() const = 0;
     void clear(); // keeps the root entry
 signals:
     /*! Signal which will be emitted if the index tree is about to be destroyed. */
@@ -214,11 +213,7 @@ signals:
 public: // instance methods
     bool isSetupForMultiThreadedAccess() const;
     /*! Returns a pointer to the mutex used to protect the index tree if access by different threads. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     CRecursiveMutex* mutex() { return m_pMtx; }
-    #else
-    CMutex* mutex() { return m_pMtx; }
-    #endif
     Q_INVOKABLE void lock();
     Q_INVOKABLE void unlock();
 public: // instance methods
@@ -238,8 +233,8 @@ public: // instance methods
     QString buildKeyInTreeStr(const QString& i_strEntryTypeSymbol, const QString& i_str1, const QString& i_str2, const QString& i_str3, const QString& i_str4, const QString& i_str5) const;
     QString splitPathStr(const QString& i_strPath, QString* o_pstrBranchPath, QString* o_pstrName) const;
 public: // overridables (createBranch and createLeave must be overridden to create entries using a generic tree view)
-    virtual CIdxTreeEntry* createBranch(const QString& i_strName) const;
-    virtual CIdxTreeEntry* createLeave(const QString& i_strName) const;
+    virtual CIdxTreeEntry* createBranch(const QString& i_strName) const = 0;
+    virtual CIdxTreeEntry* createLeave(const QString& i_strName) const = 0;
 public: // instance methods
     int treeEntriesVectorSize() const; // the number of used entries might be less
     CIdxTreeEntry* getEntry(int i_idxInTree) const; // may return nullptr as some vector entries may have been freed
@@ -335,11 +330,7 @@ protected: // instance members
     /*!< String used to seperate the node names with an entries path. */
     QString m_strNodeSeparator;
     /*!< Mutex to protect the instance if accessed by different threads. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     mutable CRecursiveMutex* m_pMtx = nullptr;
-    #else
-    mutable CMutex* m_pMtx = nullptr;
-    #endif
     /*!< Map with pointers to all tree entries. */
     QMap<QString, CIdxTreeEntry*> m_mappTreeEntries;
     /*!< Vector with pointers to all tree entries. */
@@ -353,7 +344,7 @@ protected: // instance members
     /*!< Trace detail level for method tracing.
          Trace output may not be controlled by trace admin objects
          if the index tree belongs the trace server. */
-    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel;
+    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel = EMethodTraceDetailLevel::None;
     /*<! Reference to local trace method file. Used if the Ipc Server belongs to
          the trace server itself and tracing through trace server cannot be used. */
     ZS::System::CTrcMthFile* m_pTrcMthFile = nullptr;

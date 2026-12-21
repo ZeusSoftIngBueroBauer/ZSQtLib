@@ -24,16 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qmutex.h>
-#include <QtCore/qdir.h>
-#include <QtCore/qthread.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtXml/qxmlstream.h>
-#else
-#include <QtCore/qxmlstream.h>
-#endif
-
 #include "ZSSys/ZSSysLoggerIdxTree.h"
 #include "ZSSys/ZSSysLogger.h"
 #include "ZSSys/ZSSysAux.h"
@@ -41,6 +31,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysMutex.h"
+
+#include <QtCore/qmutex.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qxmlstream.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -70,9 +65,42 @@ CIdxTreeLoggers::CIdxTreeLoggers( const QString& i_strObjName, QObject* i_pObjPa
 }
 
 //------------------------------------------------------------------------------
+CIdxTreeLoggers::CIdxTreeLoggers(const CIdxTreeLoggers& i_other) :
+//------------------------------------------------------------------------------
+    CIdxTree(i_other)
+{
+}
+
+//------------------------------------------------------------------------------
 CIdxTreeLoggers::~CIdxTreeLoggers()
 //------------------------------------------------------------------------------
 {
+}
+
+/*==============================================================================
+public: // overridables of base class CIdxTree
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTree* CIdxTreeLoggers::clone() const
+//------------------------------------------------------------------------------
+{
+    CMutexLocker mtxLocker(m_pMtx);
+    return new CIdxTreeLoggers(*this);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeLoggers::createBranch(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return new CIdxTreeBranchEntry(i_strName);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeLoggers::createLeave(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return new CLogger(i_strName);
 }
 
 /*==============================================================================

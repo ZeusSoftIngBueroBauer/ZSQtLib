@@ -232,9 +232,9 @@ QString ZS::System::GUI::qDragEnterEvent2Str(QDragEnterEvent* i_pEv)
     return qEvent2Str(i_pEv) +
         ", Accepted: " + bool2Str(i_pEv->isAccepted()) +
         ", DropAction: " + qDropAction2Str(i_pEv->dropAction()) +
-        ", MouseButtons: " + qMouseButtons2Str(i_pEv->mouseButtons()) +
-        ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->keyboardModifiers()) +
-        ", Pos: " + qPoint2Str(i_pEv->pos()) +
+        ", MouseButtons: " + qMouseButtons2Str(i_pEv->buttons()) +
+        ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->modifiers()) +
+        ", Pos: " + qPoint2Str(i_pEv->position().toPoint()) +
         ", MimeData: " + qMimeData2Str(i_pEv->mimeData());
 }
 
@@ -252,9 +252,9 @@ QString ZS::System::GUI::qDragMoveEvent2Str(QDragMoveEvent* i_pEv)
     return qEvent2Str(i_pEv) +
         ", Accepted: " + bool2Str(i_pEv->isAccepted()) +
         ", DropAction: " + qDropAction2Str(i_pEv->dropAction()) +
-        ", MouseButtons: " + qMouseButtons2Str(i_pEv->mouseButtons()) +
-        ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->keyboardModifiers()) +
-        ", Pos: " + qPoint2Str(i_pEv->pos()) +
+        ", MouseButtons: " + qMouseButtons2Str(i_pEv->buttons()) +
+        ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->modifiers()) +
+        ", Pos: " + qPoint2Str(i_pEv->position().toPoint()) +
         ", MimeData: " + qMimeData2Str(i_pEv->mimeData());
 }
 
@@ -264,9 +264,9 @@ QString ZS::System::GUI::qDropEvent2Str(QDropEvent* i_pEv)
 {
     return qEvent2Str(i_pEv) +
         ", DropAction: " + qDropAction2Str(i_pEv->dropAction()) +
-        ", MouseButtons: " + qMouseButtons2Str(i_pEv->mouseButtons()) +
-        ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->keyboardModifiers()) +
-        ", Pos: " + qPoint2Str(i_pEv->pos()) +
+        ", MouseButtons: " + qMouseButtons2Str(i_pEv->buttons()) +
+        ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->modifiers()) +
+        ", Pos: " + qPoint2Str(i_pEv->position().toPoint()) +
         ", MimeData: " + qMimeData2Str(i_pEv->mimeData());
 }
 
@@ -505,7 +505,7 @@ QString ZS::System::GUI::qMouseEvent2Str(QMouseEvent* i_pEv)
         ", Buttons: " + qMouseButtons2Str(i_pEv->buttons()) +
         ", KeyboardModifiers: " + qKeyboardModifiers2Str(i_pEv->modifiers()) +
         ", Pos: " + qPoint2Str(i_pEv->pos()) +
-        ", GlobalPos: " + qPoint2Str(i_pEv->globalPos());
+        ", GlobalPos: " + qPoint2Str(i_pEv->globalPosition());
 }
 
 //------------------------------------------------------------------------------
@@ -609,7 +609,6 @@ QString ZS::System::GUI::qPolygon2Str(const QPolygonF& i_plg)
 QAbstractSpinBox
 ==============================================================================*/
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 //------------------------------------------------------------------------------
 QString ZS::System::GUI::qSpinBoxStepType2Str(QAbstractSpinBox::StepType i_stepType, EEnumEntryAliasStr i_alias)
 //------------------------------------------------------------------------------
@@ -626,7 +625,6 @@ QString ZS::System::GUI::qSpinBoxStepType2Str(QAbstractSpinBox::StepType i_stepT
     }
     return str;
 }
-#endif
 
 /*==============================================================================
 QValidator

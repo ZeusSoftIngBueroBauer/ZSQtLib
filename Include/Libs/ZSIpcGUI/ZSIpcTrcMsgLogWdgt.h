@@ -27,16 +27,10 @@ may result in using the software modules.
 #ifndef ZSIpcGUI_TrcMsgLogWdgt_h
 #define ZSIpcGUI_TrcMsgLogWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSIpcGUI/ZSIpcGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
+
+#include <QtWidgets/qwidget.h>
 
 class QHBoxLayout;
 class QVBoxLayout;

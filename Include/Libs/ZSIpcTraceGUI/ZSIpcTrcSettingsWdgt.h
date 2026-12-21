@@ -27,17 +27,11 @@ may result in using the software modules.
 #ifndef ZSIpcTraceGUI_ServerWdgt_h
 #define ZSIpcTraceGUI_ServerWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSIpcTraceGUI/ZSIpcTrcGUIDllMain.h"
 #include "ZSIpcTrace/ZSIpcTrcClient.h"
 #include "ZSIpcTrace/ZSIpcTrcServer.h"
+
+#include <QtWidgets/qwidget.h>
 
 class QCheckBox;
 class QComboBox;

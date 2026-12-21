@@ -400,12 +400,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onExpanded( const QModelIndex& i_modelIdx )
         /* strMethodInArgs    */ strMthInArgs );
 
     if (i_modelIdx.isValid()) {
-        #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-        //resizeColumnToContents(i_modelIdx.column());
-        #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         // Cannot invoke resizeColumnToContents as this leads to an exception.
-        #endif
-
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
@@ -451,12 +446,8 @@ void CTreeViewIdxTreeTrcAdminObjs::keyPressEvent( QKeyEvent* i_pEv )
                     if (pTreeEntry->isLeave()) {
                         if (modelIdxSelected.column() == CModelIdxTreeTrcAdminObjs::EColumnEnabled) {
                             QVariant val = pModelAbstract->data(modelIdxSelected, Qt::DisplayRole);
-                            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                            if (val.canConvert(QVariant::Bool)) {
-                            #else
                             // static_cast to avoid deprecation warning
                             if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                            #endif
                                 pModelAbstract->setData(modelIdxSelected, !val.toBool(), Qt::EditRole);
                             }
                             bEventHandled = true;

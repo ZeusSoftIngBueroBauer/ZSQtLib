@@ -53,13 +53,14 @@ protected: // ctor
         ZS::System::CIdxTreeEntry::EEntryType i_entryType,
         const QString& i_strName,
         CTestStepGroup* i_pTSGrpParent );
+    CAbstractTestStepIdxTreeEntry(const CAbstractTestStepIdxTreeEntry& i_other);
 public: // dtor
     virtual ~CAbstractTestStepIdxTreeEntry();
 signals:
     void changed( ZS::System::CIdxTreeEntry* i_pTreeEntry );
 public: // overridables
     virtual bool isGroup() const;
-    virtual CTestStepGroup* getParentGroup();
+    virtual CTestStepGroup* getParentGroup() const;
 public: // instance methods
     CTest* getTest() { return m_pTest; }
 public: // overridables
@@ -85,8 +86,6 @@ protected: // overridables
     virtual void emit_changed();
 private: // default ctor not allowed
     CAbstractTestStepIdxTreeEntry();
-private: // copy ctor not allowed
-    CAbstractTestStepIdxTreeEntry( const CAbstractTestStepIdxTreeEntry& );
 protected: // instance members
     CTest* m_pTest = nullptr;
     ZS::System::EEnabled m_enabled = ZS::System::EEnabled::Yes;

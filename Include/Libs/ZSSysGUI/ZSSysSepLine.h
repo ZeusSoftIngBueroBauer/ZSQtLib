@@ -27,15 +27,8 @@ may result in using the software modules.
 #ifndef ZSSysGUI_SepLine_h
 #define ZSSysGUI_SepLine_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qframe.h>
-#else
-#include <QtWidgets/qframe.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include <QtWidgets/qframe.h>
 
 class QHBoxLayout;
 class QVBoxLayout;

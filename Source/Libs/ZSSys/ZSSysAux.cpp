@@ -56,12 +56,7 @@ may result in using the software modules.
 #include <QtCore/quuid.h>
 #include <QtCore/qurl.h>
 #include <QtCore/qvariant.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtXml/qxmlstream.h>
-#else
 #include <QtCore/qxmlstream.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -150,17 +145,11 @@ QList<QByteArray> ZS::System::strlst2ByteArrLst( const QStringList& i_strlst )
 {
     QList<QByteArray> arByteArr;
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
     arByteArr.reserve(i_strlst.size());
-    #endif
 
     for( int idx = 0; idx < i_strlst.size(); idx++ )
     {
-        #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-        arByteArr.append(i_strlst[idx].toAscii());
-        #else
         arByteArr.append(i_strlst[idx].toUtf8());
-        #endif
     }
     return arByteArr;
 
@@ -172,9 +161,7 @@ QStringList ZS::System::byteArrLst2StrLst( const QList<QByteArray>& i_arByteArr 
 {
     QStringList strlst;
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
     strlst.reserve(i_arByteArr.size());
-    #endif
 
     for( int idx = 0; idx < i_arByteArr.size(); idx++ )
     {
@@ -306,51 +293,6 @@ QList<QByteArray> ZS::System::split( const QByteArray& i_byteArr, const QByteArr
     return arByteArrs;
 
 } // split
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-bool ZS::System::dir_removeRecursively( const QString& i_strDirPath )
-//------------------------------------------------------------------------------
-{
-    bool bRemoved = true;
-
-    QDir dir(i_strDirPath);
-
-    if( dir.exists(i_strDirPath) )
-    {
-        QFileInfoList arFileInfos = dir.entryInfoList(QDir::NoDotAndDotDot|QDir::System|QDir::Hidden|QDir::AllDirs|QDir::Files,QDir::DirsFirst);
-        QFileInfo     fileInfo;
-        int           idxFile;
-
-        for( idxFile = 0; idxFile < arFileInfos.size(); idxFile++ )
-        {
-            fileInfo = arFileInfos[idxFile];
-
-            if( fileInfo.isDir() )
-            {
-                bRemoved = dir_removeRecursively( fileInfo.absoluteFilePath() );
-            }
-            else
-            {
-                bRemoved = QFile::remove( fileInfo.absoluteFilePath() );
-            }
-
-            if( !bRemoved )
-            {
-                break;
-            }
-        } // for( idxFile = 0; idxFile < arFileInfos.size(); idxFile++ )
-
-        if( bRemoved )
-        {
-            bRemoved = dir.rmdir(i_strDirPath);
-        }
-    } // if( dir.exists(i_strDirPath) )
-
-    return bRemoved;
-
-} // dir_removeRecursively
-#endif
 
 #ifdef _WINDOWS
 ////------------------------------------------------------------------------------
@@ -1078,23 +1020,6 @@ bool ZS::System::isNumeric( const QVariant& i_var )
 {
     bool bIsNumeric = false;
 
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    switch (i_var.type()) {
-        case QVariant::Int: // = 2,
-        case QVariant::UInt: // = 3,
-        case QVariant::LongLong: // = 4,
-        case QVariant::ULongLong: // = 5,
-        case QVariant::Double: // = 6,
-        {
-            bIsNumeric = true;
-            break;
-        }
-        default:
-        {
-            break;
-        }
-    }
-    #else
     switch (i_var.typeId()) {
         case QMetaType::Int: // = 2,
         case QMetaType::UInt: // = 3,
@@ -1110,7 +1035,6 @@ bool ZS::System::isNumeric( const QVariant& i_var )
             break;
         }
     }
-    #endif
     return bIsNumeric;
 
 } // isNumeric
@@ -1771,11 +1695,7 @@ static const ZS::System::SEnumEntry s_arEnumStrQEventType[] =
     /*   188 */ SEnumEntry( QEvent::GrabKeyboard, "GrabKeyboard", "GrabKeyboard" ),
     /*   189 */ SEnumEntry( QEvent::UngrabKeyboard, "UngrabKeyboard", "UngrabKeyboard" ),
     /*   190 */ SEnumEntry( 190, "190 (Unused)", "190 (Unused)" ),
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    /*   191 */ SEnumEntry( QEvent::MacGLClearDrawable, "MacGLClearDrawable", "Internal Cocoa, the window has changed, so we must clear" ),
-    #else
     /*   191 */ SEnumEntry( 191, "191 (Unused)", "191 (Unused)" ),
-    #endif
     /*   192 */ SEnumEntry( QEvent::StateMachineSignal, "StateMachineSignal", "StateMachineSignal" ),
     /*   193 */ SEnumEntry( QEvent::StateMachineWrapped, "StateMachineWrapped", "StateMachineWrapped" ),
     /*   194 */ SEnumEntry( QEvent::TouchBegin, "TouchBegin", "TouchBegin" ),
@@ -1797,24 +1717,6 @@ static const ZS::System::SEnumEntry s_arEnumStrQEventType[] =
     /*   202 */ SEnumEntry( 202, "GestureOverride", "GestureOverride" ),
     #endif
     /*   203 */ SEnumEntry( QEvent::WinIdChange, "WinIdChange", "WinIdChange" ),
-    #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    /*   204 */ SEnumEntry( 204, "204 (Unused)", "204 (Unused)" ),
-    /*   205 */ SEnumEntry( 205, "205 (Unused)", "205 (Unused)" ),
-    /*   206 */ SEnumEntry( 206, "206 (Unused)", "206 (Unused)" ),
-    /*   207 */ SEnumEntry( 207, "207 (Unused)", "207 (Unused)" ),
-    /*   208 */ SEnumEntry( 208, "208 (Unused)", "208 (Unused)" ),
-    /*   209 */ SEnumEntry( 209, "209 (Unused)", "209 (Unused)" ),
-    /*   210 */ SEnumEntry( 210, "210 (Unused)", "210 (Unused)" ),
-    /*   211 */ SEnumEntry( 211, "211 (Unused)", "211 (Unused)" ),
-    /*   212 */ SEnumEntry( 212, "212 (Unused)", "212 (Unused)" ),
-    /*   212 */ SEnumEntry( 213, "213 (Unused)", "213 (Unused)" ),
-    /*   212 */ SEnumEntry( 214, "214 (Unused)", "214 (Unused)" ),
-    /*   212 */ SEnumEntry( 215, "215 (Unused)", "215 (Unused)" ),
-    /*   212 */ SEnumEntry( 216, "216 (Unused)", "216 (Unused)" ),
-    /*   212 */ SEnumEntry( 217, "217 (Unused)", "217 (Unused)" ),
-    /*   212 */ SEnumEntry( 218, "218 (Unused)", "218 (Unused)" ),
-    /*   212 */ SEnumEntry( 219, "219 (Unused)", "219 (Unused)" ),
-    #else
     /*   204 */ SEnumEntry( 204, "ScrollPrepare", "ScrollPrepare" ),
     /*   205 */ SEnumEntry( 205, "Scroll", "Scroll" ),
     /*   206 */ SEnumEntry( 206, "Expose", "Expose" ),
@@ -1831,7 +1733,6 @@ static const ZS::System::SEnumEntry s_arEnumStrQEventType[] =
     /*   212 */ SEnumEntry( 217, "PlatformSurface", "PlatformSurface" ),
     /*   212 */ SEnumEntry( 218, "Pointer", "Pointer" ),
     /*   212 */ SEnumEntry( 219, "TabletTrackingChange", "TabletTrackingChange" ),
-    #endif
     /*   213 */ SEnumEntry( 220, "220 (Unused)", "220 (Unused)" )
 };
 
@@ -1928,11 +1829,7 @@ static const ZS::System::SEnumEntry s_arEnumStrQItemDataRole[] =
     /* 11 */ SEnumEntry( Qt::AccessibleTextRole,        "AccessibleTextRole" ),
     /* 12 */ SEnumEntry( Qt::AccessibleDescriptionRole, "AccessibleDescriptionRole" ),
     /* 13 */ SEnumEntry( Qt::SizeHintRole,              "SizeHintRole" ),
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
     /* 14 */ SEnumEntry( Qt::InitialSortOrderRole,      "InitialSortOrderRole" ),
-    #else
-    /* 14 */ SEnumEntry( 14,                            "? (14)" ),
-    #endif
     /* 15 */ SEnumEntry( 15,                            "? (15)" ),
     /* 16 */ SEnumEntry( 16,                            "? (16)" ),
     /* 17 */ SEnumEntry( 17,                            "? (17)" ),
@@ -2180,11 +2077,7 @@ static const ZS::System::SEnumEntry s_arEnumStrQKeyCode[] =
     /* 087: 0x000000b2 (     178) */ SEnumEntry( Qt::Key_twosuperior, "Key_twosuperior", "", "" ),
     /* 088: 0x000000b3 (     179) */ SEnumEntry( Qt::Key_threesuperior, "Key_threesuperior", "", "" ),
     /* 089: 0x000000b4 (     180) */ SEnumEntry( Qt::Key_acute, "Key_acute", "", "" ),
-    #if QT_VERSION < QT_VERSION_CHECK(6, 7, 0)
-    /* 090: 0x000000b5 (     181) */ SEnumEntry( Qt::Key_mu, "Key_mu", "", "" ),
-    #else
     /* 090: 0x000000b5 (     181) */ SEnumEntry( Qt::Key_micro, "Key_micro", "", "" ),
-    #endif
     /* 091: 0x000000b6 (     182) */ SEnumEntry( Qt::Key_paragraph, "Key_paragraph", "", "" ),
     /* 092: 0x000000b7 (     183) */ SEnumEntry( Qt::Key_periodcentered, "Key_periodcentered", "", "" ),
     /* 093: 0x000000b8 (     184) */ SEnumEntry( Qt::Key_cedilla, "Key_cedilla", "", "" ),
@@ -2369,10 +2262,8 @@ static const ZS::System::SEnumEntry s_arEnumStrQKeyCode[] =
     /* 272: 0x01000082 (16777346) */ SEnumEntry( Qt::Key_MediaPrevious, "Key_MediaPrevious", "", "" ),
     /* 273: 0x01000083 (16777347) */ SEnumEntry( Qt::Key_MediaNext, "Key_MediaNext", "", "" ),
     /* 274: 0x01000084 (16777348) */ SEnumEntry( Qt::Key_MediaRecord, "Key_MediaRecord", "", "" ),
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
     /* 275: 0x01000085 (16777349) */ SEnumEntry( Qt::Key_MediaPause, "Key_MediaPause", "", "" ),
     /* 276: 0x01000086 (16777350) */ SEnumEntry( Qt::Key_MediaTogglePlayPause, "Key_MediaTogglePlayPause", "", "" ),
-    #endif
     /* 277: 0x01000090 (16777360) */ SEnumEntry( Qt::Key_HomePage, "Key_HomePage", "", "" ),
     /* 278: 0x01000091 (16777361) */ SEnumEntry( Qt::Key_Favorites, "Key_Favorites", "", "" ),
     /* 279: 0x01000092 (16777362) */ SEnumEntry( Qt::Key_Search, "Key_Search", "", "" ),
@@ -2488,10 +2379,8 @@ static const ZS::System::SEnumEntry s_arEnumStrQKeyCode[] =
     /* 389: 0x0100010b (16777483) */ SEnumEntry( Qt::Key_PowerDown, "Key_PowerDown", "", "" ),
     /* 390: 0x0100010c (16777484) */ SEnumEntry( Qt::Key_Suspend, "Key_Suspend", "", "" ),
     /* 391: 0x0100010d (16777485) */ SEnumEntry( Qt::Key_ContrastAdjust, "Key_ContrastAdjust", "", "" ),
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
     /* 392: 0x0100010e (16777486) */ SEnumEntry( Qt::Key_LaunchG, "Key_LaunchG", "", "" ),
     /* 393: 0x0100010f (16777487) */ SEnumEntry( Qt::Key_LaunchH, "Key_LaunchH", "", "" ),
-    #endif
     /* 394: 0x0100ffff (16842751) */ SEnumEntry( Qt::Key_MediaLast, "Key_MediaLast", "", "" ),
     /* 395: 0x01010000 (16842752) */ SEnumEntry( Qt::Key_Select, "Key_Select", "", "" ),
     /* 396: 0x01010001 (16842753) */ SEnumEntry( Qt::Key_Yes, "Key_Yes", "", "" ),
@@ -2509,13 +2398,11 @@ static const ZS::System::SEnumEntry s_arEnumStrQKeyCode[] =
     /* 409: 0x01100004 (17825796) */ SEnumEntry( Qt::Key_Call, "Key_Call", "", "" ),
     /* 410: 0x01100005 (17825797) */ SEnumEntry( Qt::Key_Hangup, "Key_Hangup", "", "" ),
     /* 411: 0x01100006 (17825798) */ SEnumEntry( Qt::Key_Flip, "Key_Flip", "", "" ),
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
     /* 412: 0x01100007 (17825799) */ SEnumEntry( Qt::Key_ToggleCallHangup, "Key_ToggleCallHangup", "", "" ),
     /* 413: 0x01100008 (17825800) */ SEnumEntry( Qt::Key_VoiceDial, "Key_VoiceDial", "", "" ),
     /* 414: 0x01100009 (17825801) */ SEnumEntry( Qt::Key_LastNumberRedial, "Key_LastNumberRedial", "", "" ),
     /* 415: 0x01100020 (17825824) */ SEnumEntry( Qt::Key_Camera, "Key_Camera", "", "" ),
     /* 416: 0x01100021 (17825825) */ SEnumEntry( Qt::Key_CameraFocus, "Key_CameraFocus", "", "" ),
-    #endif
     /* 417: 0x01ffffff (33554431) */ SEnumEntry( Qt::Key_unknown, "Key_unknown" )
 };
 
@@ -2832,17 +2719,14 @@ QString ZS::System::qMouseButton2Str( Qt::MouseButton i_mouseButton )
     {
         str = "Middle";
     }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     else if( i_mouseButton == Qt::MouseButton::BackButton )
     {
         str = "Back";
     }
-    #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     else if( i_mouseButton == Qt::MouseButton::XButton1 )
     {
         str = "X1";
     }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     else if( i_mouseButton == Qt::MouseButton::ExtraButton1 )
     {
         str = "Extra1";
@@ -2851,12 +2735,10 @@ QString ZS::System::qMouseButton2Str( Qt::MouseButton i_mouseButton )
     {
         str = "Forward";
     }
-    #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     else if( i_mouseButton == Qt::MouseButton::XButton2 )
     {
         str = "X2";
     }
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     else if( i_mouseButton == Qt::MouseButton::ExtraButton2 )
     {
         str = "Extra2";
@@ -2957,14 +2839,13 @@ QString ZS::System::qMouseButton2Str( Qt::MouseButton i_mouseButton )
     {
         str = "All";
     }
-    #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 
     return str;
 
 } // qMouseButton2Str
 
 //------------------------------------------------------------------------------
-QString ZS::System::qMouseButtons2Str(  Qt::MouseButtons i_mouseButtons )
+QString ZS::System::qMouseButtons2Str(Qt::MouseButtons i_mouseButtons)
 //------------------------------------------------------------------------------
 {
     QString str;
@@ -2988,17 +2869,14 @@ QString ZS::System::qMouseButtons2Str(  Qt::MouseButtons i_mouseButtons )
             if (!str.isEmpty()) str += "|";
             str += "Middle";
         }
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
         if( i_mouseButtons & Qt::MouseButton::BackButton ) {
             if (!str.isEmpty()) str += "|";
             str += "Back";
         }
-        #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
         if( i_mouseButtons & Qt::MouseButton::XButton1 ) {
             if (!str.isEmpty()) str += "|";
             str += "X1";
         }
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
         if( i_mouseButtons & Qt::MouseButton::ExtraButton1 ) {
             if (!str.isEmpty()) str += "|";
             str += "Extra1";
@@ -3007,12 +2885,10 @@ QString ZS::System::qMouseButtons2Str(  Qt::MouseButtons i_mouseButtons )
             if (!str.isEmpty()) str += "|";
             str += "Forward";
         }
-        #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
         if( i_mouseButtons & Qt::MouseButton::XButton2 ) {
             if (!str.isEmpty()) str += "|";
             str += "X2";
         }
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
         if( i_mouseButtons & Qt::MouseButton::ExtraButton2 ) {
             if (!str.isEmpty()) str += "|";
             str += "Extra2";
@@ -3109,7 +2985,6 @@ QString ZS::System::qMouseButtons2Str(  Qt::MouseButtons i_mouseButtons )
             if (!str.isEmpty()) str += "|";
             str += "Extra24";
         }
-        #endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     }
     return str;
 
@@ -3435,78 +3310,6 @@ QRectF ZS::System::str2QRectF( const QString& i_str, bool* o_pbConverted, const 
 Enum QVariant::Type
 ==============================================================================*/
 
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-//------------------------------------------------------------------------------
-static const QHash<int, QString> s_hshEnumStrVariantTypes =
-//------------------------------------------------------------------------------
-{
-    { QVariant::Invalid, "Invalid" },
-    { QVariant::Bool, "Bool" },
-    { QVariant::Int, "Int" },
-    { QVariant::UInt, "UInt" },
-    { QVariant::LongLong, "LongLong" },
-    { QVariant::ULongLong, "ULongLong" },
-    { QVariant::Double, "Double" },
-    { QVariant::Char, "Char" },
-    { QVariant::Map, "Map" },
-    { QVariant::List, "List" },
-    { QVariant::String, "String" },
-    { QVariant::StringList, "StringList" },
-    { QVariant::ByteArray, "ByteArray" },
-    { QVariant::BitArray, "BitArray" },
-    { QVariant::Date, "Date" },
-    { QVariant::Time, "Time" },
-    { QVariant::DateTime, "DateTime" },
-    { QVariant::Url, "Url" },
-    { QVariant::Locale, "Locale" },
-    { QVariant::Rect, "Rect" },
-    { QVariant::RectF, "RectF" },
-    { QVariant::Size, "Size" },
-    { QVariant::SizeF, "SizeF" },
-    { QVariant::Line, "Line" },
-    { QVariant::LineF, "LineF" },
-    { QVariant::Point, "Point" },
-    { QVariant::PointF, "PointF" },
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    { QVariant::RegExp, "RegExp" },
-    #else
-    { QVariant::RegularExpression, "RegExp" },
-    #endif
-    { QVariant::Hash, "Hash" },
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 7, 0)
-    { QVariant::EasingCurve, "EasingCurve" },
-    #endif
-    #ifdef QT3_SUPPORT
-    { QVariant::ColorGroup, "ColorGroup" },
-    #endif
-    { QVariant::Font, "Font" },
-    { QVariant::Pixmap, "Pixmap" },
-    { QVariant::Brush, "Brush" },
-    { QVariant::Color, "Color" },
-    { QVariant::Palette, "Palette" },
-    { QVariant::Icon, "Icon" },
-    { QVariant::Image, "Image" },
-    { QVariant::Polygon, "Polygon" },
-    { QVariant::Region, "Region" },
-    { QVariant::Bitmap, "Bitmap" },
-    { QVariant::Cursor, "Cursor" },
-    { QVariant::SizePolicy, "SizePolicy" },
-    { QVariant::KeySequence, "KeySequence" },
-    { QVariant::Pen, "Pen" },
-    { QVariant::TextLength, "TextLength" },
-    { QVariant::TextFormat, "TextFormat" },
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    { QVariant::Matrix, "Matrix" },
-    #endif
-    { QVariant::Transform, "Transform" },
-    { QVariant::Matrix4x4, "Matrix4x4" },
-    { QVariant::Vector2D, "Vector2D" },
-    { QVariant::Vector3D, "Vector3D" },
-    { QVariant::Vector4D, "Vector4D" },
-    { QVariant::Quaternion, "Quaternion" },
-    { QVariant::UserType, "UserType" }
-};
-#else
 //------------------------------------------------------------------------------
 static const QHash<int, QString> s_hshEnumStrVariantTypes =
 //------------------------------------------------------------------------------
@@ -3600,7 +3403,6 @@ static const QHash<int, QString> s_hshEnumStrVariantTypes =
     /*  0x2000  8192 */ { QMetaType::QSizePolicy, "SizePolicy" },
     /* 0x10000 65536 */ { QMetaType::User, "User" }
 };
-#endif
 
 //------------------------------------------------------------------------------
 QString ZS::System::qVariantType2Str( int i_type )
@@ -3615,67 +3417,30 @@ QString ZS::System::qVariantType2Str( int i_type )
 QString ZS::System::qVariant2Str( const QVariant& i_var, bool i_bAddType )
 //------------------------------------------------------------------------------
 {
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    QString str = i_bAddType ? QString(qVariantType2Str(static_cast<int>(i_var.type())) + ": ") : "";
-    switch (i_var.type()) {
-    #else
     QString str = i_bAddType ? QString(qVariantType2Str(static_cast<int>(i_var.typeId())) + ": ") : "";
     switch (i_var.typeId()) {
-    #endif
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::Rect:
-        #else
         case QMetaType::QRect:
-        #endif
             str = qRect2Str(i_var.toRect());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::RectF:
-        #else
         case QMetaType::QRectF:
-        #endif
             str = qRect2Str(i_var.toRectF());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::Size:
-        #else
         case QMetaType::QSize:
-        #endif
             str = qSize2Str(i_var.toSize());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::SizeF:
-        #else
         case QMetaType::QSizeF:
-        #endif
             str = qSize2Str(i_var.toSizeF());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::Line:
-        #else
         case QMetaType::QLine:
-        #endif
             str = qLine2Str(i_var.toLine());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::LineF:
-        #else
         case QMetaType::QLineF:
-        #endif
             str = qLine2Str(i_var.toLineF());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::Point:
-        #else
         case QMetaType::QPoint:
-        #endif
             str = qPoint2Str(i_var.toPoint());
             break;
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        case QVariant::PointF:
-        #else
         case QMetaType::QPointF:
-        #endif
             str = qPoint2Str(i_var.toPointF());
             break;
         default:

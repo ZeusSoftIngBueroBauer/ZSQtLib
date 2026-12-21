@@ -32,9 +32,7 @@ may result in using the software modules.
 
 class QXmlStreamWriter;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CLogger;
 class CLogServer;
@@ -48,8 +46,13 @@ public: // class methods
     static QString NameSpace() { return "ZS::System"; }
     static QString ClassName() { return "CIdxTreeLoggers"; }
 public: // ctors and dtor
-    CIdxTreeLoggers( const QString& i_strObjName, QObject* i_pObjParent = nullptr );
+    CIdxTreeLoggers(const QString& i_strObjName, QObject* i_pObjParent = nullptr);
+    CIdxTreeLoggers(const CIdxTreeLoggers& i_other);
     virtual ~CIdxTreeLoggers();
+public: // overridables of base class CIdxTree
+    CIdxTree* clone() const override;
+    CIdxTreeEntry* createBranch(const QString& i_strName) const override;
+    CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods to get and release admin objects
     CLogger* getLogger(
         const QString& i_strName, // Use node separator "::" to include name space, class name etc.
@@ -58,14 +61,8 @@ public: // instance methods to get and release admin objects
         const QString& i_strDefaultDataFilter = QString() ); // Use QString() (null) to ignore
     CLogger* getLogger( int i_idxInTree );
 public: // instance methods to insert branch nodes and logger leaves
-    CIdxTreeEntry* insertBranch(
-        int            i_iParentBranchIdxInTree,
-        const QString& i_strBranchName,
-        int            i_idxInTree );
-    CLogger* insertLogger(
-        int            i_iParentBranchIdxInTree,
-        const QString& i_strLeaveName,
-        int            i_idxInTree );
+    CIdxTreeEntry* insertBranch(int i_iParentBranchIdxInTree, const QString& i_strBranchName, int i_idxInTree );
+    CLogger* insertLogger(int i_iParentBranchIdxInTree, const QString& i_strLeaveName, int i_idxInTree );
 public: // instance methods to recursively modify loggers via index of node entries
     void setEnabled( int i_idxInTree, EEnabled i_enabled );
     void setDetailLevel( int i_idxInTree, ELogDetailLevel i_eDetailLevel = ELogDetailLevel::None );
@@ -82,8 +79,6 @@ protected: // auxiliary instance methods
 
 }; // class CIdxTreeLoggers
 
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_LoggerIdxTree_h

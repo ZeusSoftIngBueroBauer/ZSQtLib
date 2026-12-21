@@ -34,20 +34,14 @@ may result in using the software modules.
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrResult.h"
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class QRecursiveMutex;
-#else
-class QMutex;
-#endif
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Ipc
+namespace ZS::Ipc
 {
 class CInProcMsgServer;
 class CInProcMsgSocket;
@@ -70,11 +64,11 @@ public: // instance methods
     void onServerListen( CInProcMsgServer* i_pServer );
     void onServerClose( CInProcMsgServer* i_pServer );
 protected: // instance members
-    QMutex*                              m_pMutex;
+    QMutex* m_pMutex = nullptr;
     QMap<unsigned int,CInProcMsgServer*> m_mapServers; // Map with listening servers (the key corresponds to the port)
-    bool                                 m_bDestroying;
-    bool                                 m_bTracingEnabled;
-    ZS::System::CTrcAdminObj*            m_pTrcAdminObj;
+    bool m_bDestroying = false;
+    bool m_bTracingEnabled = false;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CInProcMsgServersAdminObj
 
@@ -116,25 +110,19 @@ public: // overridables
 protected: // overridables of inherited class QObject (state machine)
     virtual bool event( QEvent* i_pEv );
 protected: // instance methods
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    QRecursiveMutex* m_pMutex;
-    #else
-    QMutex* m_pMutex;
-    #endif
-    ESocketState m_socketState;
+    QRecursiveMutex* m_pMutex = nullptr;
+    ESocketState m_socketState = ESocketStateUndefined;
     QString m_strHostName;
-    unsigned int m_uPort;
+    unsigned int m_uPort = 0;
     ZS::System::SErrResultInfo m_errResultInfo;
-    int m_iMaxPendingConnections;
+    int m_iMaxPendingConnections = 30;
     QVector<CInProcMsgSocket*> m_arpPendingConnections;
-    ZS::System::ECopyDepth m_copyDepthMsgReadBuff;
-    bool m_bTracingEnabled;
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::ECopyDepth m_copyDepthMsgReadBuff = ZS::System::ECopyDepth::FlatReleaseOwnwership;
+    bool m_bTracingEnabled = false;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CInProcMsgServer
 
-} // namespace Ipc
-
-} // namespace ZS
+} // namespace ZS::Ipc
 
 #endif // #ifndef ZSIpc_InProcMsgServer_h

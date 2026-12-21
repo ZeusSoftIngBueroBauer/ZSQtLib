@@ -24,19 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qdir.h>
-#include <QtCore/qfileinfo.h>
-#include <QtCore/qsettings.h>
-#include <QtCore/qthread.h>
-#include <QtCore/qtimer.h>
-#include <QtGui/qbitmap.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmessagebox.h>
-#else
-#include <QtWidgets/qmessagebox.h>
-#endif
-
 #include "App.h"
 #include "MainWindow.h"
 #include "Test.h"
@@ -47,6 +34,14 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTime.h"
+
+#include <QtCore/qdir.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qsettings.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qtimer.h>
+#include <QtGui/qbitmap.h>
+#include <QtWidgets/qmessagebox.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -138,11 +133,7 @@ CApplication::CApplication(
 
     parseAppArgs( i_argc, i_argv, strListArgsPar, strListArgsVal );
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     for( idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++ )
-    #else
-    for( idxArg = 0; idxArg < strListArgsPar.size() && idxArg < strListArgsVal.size(); idxArg++ )
-    #endif
     {
         strArg = strListArgsPar[idxArg];
         strVal = strListArgsVal[idxArg];

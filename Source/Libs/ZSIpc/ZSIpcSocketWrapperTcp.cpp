@@ -71,7 +71,6 @@ const STcpSocketIntVal2WrapperIntVal s_arTcpSocketError2WrapperError[] =
     /*  8 */ { QAbstractSocket::AddressInUseError,                EResultAddressAlreadyInUse },
     /*  9 */ { QAbstractSocket::SocketAddressNotAvailableError,   EResultSocketAddressNotAvailable },
     /* 10 */ { QAbstractSocket::UnsupportedSocketOperationError,  EResultUnsupportedSocketOperation },
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     /* 11 */ { QAbstractSocket::UnfinishedSocketOperationError,   EResultUnfinishedSocketOperation },
     /* 12 */ { QAbstractSocket::ProxyAuthenticationRequiredError, EResultProxyAuthenticationRequired },
     /* 13 */ { QAbstractSocket::SslHandshakeFailedError,          EResultSslHandshakeFailed },
@@ -80,7 +79,6 @@ const STcpSocketIntVal2WrapperIntVal s_arTcpSocketError2WrapperError[] =
     /* 16 */ { QAbstractSocket::ProxyConnectionTimeoutError,      EResultProxyTimeout },
     /* 17 */ { QAbstractSocket::ProxyNotFoundError,               EResultProxyNotFound },
     /* 18 */ { QAbstractSocket::ProxyProtocolError,               EResultProxyProtocol },
-    #endif
     /* 19 */ { QAbstractSocket::UnknownSocketError,               EResultUndefined }
 };
 
@@ -215,15 +213,9 @@ CTcpSocketWrapper::CTcpSocketWrapper(
     QObject::connect(
         m_pTcpSocket, &QTcpSocket::disconnected,
         this, &CTcpSocketWrapper::onDisconnected);
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     QObject::connect(
         m_pTcpSocket, &QTcpSocket::errorOccurred,
         this, &CTcpSocketWrapper::onError);
-    #else
-    QObject::connect(
-        m_pTcpSocket, qOverload<QAbstractSocket::SocketError>(&QTcpSocket::error),
-        this, &CTcpSocketWrapper::onError);
-    #endif
     QObject::connect(
         m_pTcpSocket, &QTcpSocket::stateChanged,
         this, &CTcpSocketWrapper::onStateChanged);
@@ -292,15 +284,9 @@ CTcpSocketWrapper::CTcpSocketWrapper(
     QObject::connect(
         m_pTcpSocket, &QTcpSocket::disconnected,
         this, &CTcpSocketWrapper::onDisconnected);
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     QObject::connect(
         m_pTcpSocket, &QTcpSocket::errorOccurred,
         this, &CTcpSocketWrapper::onError);
-    #else
-    QObject::connect(
-        m_pTcpSocket, qOverload<QAbstractSocket::SocketError>(&QTcpSocket::error),
-        this, &CTcpSocketWrapper::onError);
-    #endif
     QObject::connect(
         m_pTcpSocket, &QTcpSocket::stateChanged,
         this, &CTcpSocketWrapper::onStateChanged);
@@ -341,15 +327,9 @@ CTcpSocketWrapper::~CTcpSocketWrapper()
             QObject::disconnect(
                 m_pTcpSocket, &QTcpSocket::disconnected,
                 this, &CTcpSocketWrapper::onDisconnected);
-            #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
             QObject::disconnect(
                 m_pTcpSocket, &QTcpSocket::errorOccurred,
                 this, &CTcpSocketWrapper::onError);
-            #else
-            QObject::disconnect(
-                m_pTcpSocket, qOverload<QAbstractSocket::SocketError>(&QTcpSocket::error),
-                this, &CTcpSocketWrapper::onError);
-            #endif
             QObject::disconnect(
                 m_pTcpSocket, &QTcpSocket::stateChanged,
                 this, &CTcpSocketWrapper::onStateChanged);
@@ -681,7 +661,6 @@ SErrResultInfo CTcpSocketWrapper::errResultInfo() const
             errResultInfo.setSeverity(EResultSeverityError);
             break;
         }
-        #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
         case QAbstractSocket::UnfinishedSocketOperationError:
         case QAbstractSocket::ProxyAuthenticationRequiredError:
         case QAbstractSocket::SslHandshakeFailedError:
@@ -690,7 +669,6 @@ SErrResultInfo CTcpSocketWrapper::errResultInfo() const
         case QAbstractSocket::ProxyConnectionTimeoutError:
         case QAbstractSocket::ProxyNotFoundError:
         case QAbstractSocket::ProxyProtocolError:
-        #endif
         case QAbstractSocket::UnknownSocketError:
         default:
         {

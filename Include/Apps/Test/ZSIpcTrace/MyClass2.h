@@ -39,9 +39,7 @@ namespace ZS
 namespace System
 {
 class CMutex;
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class CRecursiveMutex;
-#endif
 class CWaitCondition;
 class CTrcAdminObj;
 }
@@ -82,9 +80,7 @@ public: // overridables of base class QThread
 public: // replacing methods of base class QThread
     void start( QThread::Priority i_priority = InheritPriority );
     void quit();
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
     bool wait( QDeadlineTimer i_deadline = QDeadlineTimer(QDeadlineTimer::Forever) );
-    #endif
     bool wait( unsigned long i_time_ms );
 protected: // replacing methods of base class QThread
     int exec();
@@ -136,11 +132,7 @@ protected: // overridables of base class QObject
 private: // instance members
     CMyClass2Thread* m_pMyClass2Thread;
     QTimer* m_pTmrMessages;
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     ZS::System::CRecursiveMutex* m_pMtxCounters;
-    #else
-    ZS::System::CMutex* m_pMtxCounters;
-    #endif
     int m_iRecursionCount;
     int m_iMsgCount;
     QString m_strMyClass3ObjName;

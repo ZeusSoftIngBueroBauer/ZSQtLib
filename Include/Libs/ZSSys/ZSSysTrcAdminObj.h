@@ -35,9 +35,7 @@ may result in using the software modules.
 
 class QMutex;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeTrcAdminObjs;
 class CTrcAdminObj;
@@ -128,7 +126,10 @@ protected: // ctors and dtor
         const QString& i_strClassName,
         const QString& i_strObjName,
         const QString& i_strTreeEntryName );
+    CTrcAdminObj(const CTrcAdminObj& i_other);
     virtual ~CTrcAdminObj();
+public: // overridables of base class CidxTreeEntry
+    CIdxTreeEntry* clone() const override;
 signals:
     /*! @brief Emitted if the name space has been changed. */
     void nameSpaceChanged( const QString& i_strNameSpace );
@@ -386,12 +387,18 @@ public: // instance methods
 private slots:
     void onTrcAdminObjDestroyed(QObject* i_pTrcAdminObj);
 private: // instance members
-    mutable QMutex m_mtx;           /*!< Mutex to protect the instance members. */
-    QString        m_strNameSpace;  /*!< Name space of the class to be traced. */
-    QString        m_strClassName;  /*!< Name of class to be traced. */
-    CTrcAdminObj*  m_pTrcAdminObj;  /*!< Pointer to trace admin object. */
-    int            m_idxInTree;     /*!< If once added the index in the tree is stored for faster access. */
-    int            m_iRefCount;     /*!< Counts how often the trace admin object is allocated but not released. */
+    /*!< Mutex to protect the instance members. */
+    mutable QMutex m_mtx;
+    /*!< Name space of the class to be traced. */
+    QString m_strNameSpace;
+    /*!< Class name of class to be traced. */
+    QString m_strClassName;
+    /*!< Pointer to trace admin object. */
+    CTrcAdminObj* m_pTrcAdminObj = nullptr;
+    /*!< If once added the index in the tree is stored for faster access. */
+    int m_idxInTree = -1;
+    /*!< Counts how often the trace admin object is allocated but not released. */
+    int m_iRefCount = 0;
 };
 
 //******************************************************************************
@@ -421,8 +428,6 @@ private: // instance members
     CTrcAdminObjRefAnchor* m_pRefAnchor = nullptr;
 };
 
-} // namespace System
-
-} // namespace ZS
+} // namespace System::ZS
 
 #endif // #ifndef ZSSys_TrcAdminObj_h

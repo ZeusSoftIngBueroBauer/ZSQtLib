@@ -24,24 +24,16 @@ may result in using the software modules.
 
 *******************************************************************************/
 
+#include "ZSSysGUI/ZSSysErrDlg.h"
+#include "ZSSys/ZSSysException.h"
+
 #include <QtCore/qcoreapplication.h>
 #include <QtCore/qdatetime.h>
 #include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qdialogbuttonbox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
 #include <QtWidgets/qdialogbuttonbox.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
-#endif
-
-#include "ZSSysGUI/ZSSysErrDlg.h"
-#include "ZSSys/ZSSysException.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

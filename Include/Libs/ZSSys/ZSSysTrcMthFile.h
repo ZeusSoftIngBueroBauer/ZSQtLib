@@ -35,11 +35,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysLogFile.h"
 
 class QFile;
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class QRecursiveMutex;
-#else
-class QMutex;
-#endif
 class QTextStream;
 
 namespace ZS
@@ -224,11 +220,7 @@ protected: // auxiliary instance methods
     QString currentThreadName() const;
 protected: // class members
     /*!< Mutex to protect the static and instance methods of the class for multithreaded access. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     static QRecursiveMutex s_mtx;
-    #else
-    static QMutex s_mtx;
-    #endif
     /*!< Map containing all existing (allocated) method trace file instances.
          The key of the entries is the absolute file path of the method trace files.
          The value is the pointer to the method trace file instance. */

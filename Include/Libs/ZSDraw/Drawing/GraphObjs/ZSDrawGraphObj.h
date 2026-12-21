@@ -456,8 +456,11 @@ protected: // ctor
         const QString& i_strType,
         const QString& i_strObjName,
         ZS::System::CIdxTreeEntry::EEntryType i_idxTreeEntryType = ZS::System::CIdxTreeEntry::EEntryType::Branch);
+    CGraphObj(const CGraphObj& i_other);
 public: // dtor
     virtual ~CGraphObj();
+public: // overridable instance methods
+    CIdxTreeEntry* clone() const override;
 signals:
     /*!< This signal is emitted if the object is going to be destroyed.
          Only the top most class in the hierachy of class inheritance should emit the signal.

@@ -24,15 +24,9 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#else
-#include <QtWidgets/qlayout.h>
-#endif
-
 #include "ZSSysGUI/ZSSysSepLine.h"
+
+#include <QtWidgets/qlayout.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

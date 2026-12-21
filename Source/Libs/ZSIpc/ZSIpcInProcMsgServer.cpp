@@ -24,10 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qmutex.h>
-#include <QtNetwork/qhostinfo.h>
-
 #include "ZSIpc/ZSIpcInProcMsgServer.h"
 #include "ZSIpc/ZSIpcInProcMsgSocket.h"
 #include "ZSIpc/ZSIpcSrvCltMsg.h"
@@ -37,6 +33,10 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qmutex.h>
+#include <QtNetwork/qhostinfo.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -76,11 +76,7 @@ public: // ctors and dtor
 CInProcMsgServersAdminObj::CInProcMsgServersAdminObj( bool i_bTracingEnabled ) :
 //------------------------------------------------------------------------------
     QObject(),
-    m_pMutex(nullptr),
-    m_mapServers(),
-    m_bDestroying(false),
-    m_bTracingEnabled(i_bTracingEnabled),
-    m_pTrcAdminObj(nullptr)
+    m_bTracingEnabled(i_bTracingEnabled)
 {
     #pragma push_macro("_ZSSYS_DBGNEW_CLIENT_BLOCK_SUBTYPE")
     #ifdef _WINDOWS
@@ -88,11 +84,9 @@ CInProcMsgServersAdminObj::CInProcMsgServersAdminObj( bool i_bTracingEnabled ) :
     #endif
     #define _ZSSYS_DBGNEW_CLIENT_BLOCK_SUBTYPE 0
 
-    if( m_bTracingEnabled )
-    {
+    if (m_bTracingEnabled) {
         m_pTrcAdminObj = CTrcServer::GetTraceAdminObj("ZS::Ipc", "CInProcMsgServersAdminObj", "theAdminObj");
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* eDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -120,16 +114,12 @@ CInProcMsgServersAdminObj::~CInProcMsgServersAdminObj()
 
     m_bDestroying = true;
 
-    if( m_mapServers.size() > 0 )
-    {
+    if (m_mapServers.size() > 0) {
         CInProcMsgServer* pServer;
-
         QMap<unsigned int,CInProcMsgServer*>::iterator itServers = m_mapServers.begin();
-
         while( itServers != m_mapServers.end() )
         {
             pServer = itServers.value();
-
             if( pServer != nullptr )
             {
                 try
@@ -354,27 +344,17 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CInProcMsgServer::CInProcMsgServer( const QString& i_strObjName, bool i_bTracingEnabled ) :
+CInProcMsgServer::CInProcMsgServer(const QString& i_strObjName, bool i_bTracingEnabled) :
 //------------------------------------------------------------------------------
     QObject(),
-    m_pMutex(nullptr),
-    m_socketState(ESocketStateUndefined),
     m_strHostName("127.0.0.1"),
-    m_uPort(0),
-    m_errResultInfo(),
-    m_iMaxPendingConnections(30),
-    m_arpPendingConnections(),
-    m_copyDepthMsgReadBuff(ECopyDepth::FlatReleaseOwnwership),
-    m_bTracingEnabled(i_bTracingEnabled),
-    m_pTrcAdminObj(nullptr)
+    m_bTracingEnabled(i_bTracingEnabled)
 {
     setObjectName(i_strObjName);
 
-    if( m_bTracingEnabled && !i_strObjName.contains("TrcServer") )
-    {
+    if (m_bTracingEnabled && !i_strObjName.contains("TrcServer")) {
         m_pTrcAdminObj = CTrcServer::GetTraceAdminObj("ZS::Ipc", "CInProcMsgServer", i_strObjName);
     }
-
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
         /* eDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -397,11 +377,7 @@ CInProcMsgServer::CInProcMsgServer( const QString& i_strObjName, bool i_bTracing
     #endif
     #pragma pop_macro("_ZSSYS_DBGNEW_CLIENT_BLOCK_SUBTYPE")
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMutex = new QRecursiveMutex();
-    #else
-    m_pMutex = new QMutex(QMutex::Recursive);
-    #endif
 
     m_arpPendingConnections.reserve(m_iMaxPendingConnections);
 

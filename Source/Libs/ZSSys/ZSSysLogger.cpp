@@ -75,16 +75,31 @@ protected: // ctors and dtor
     @param i_strName [in] Name of the logger.
         This is the name of the leave within the index tree.
 */
-CLogger::CLogger( const QString& i_strLeaveName ) :
+CLogger::CLogger(const QString& i_strLeaveName) :
 //------------------------------------------------------------------------------
     QObject(),
     CIdxTreeEntry(EEntryType::Leave, i_strLeaveName)
 {
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtx = new QRecursiveMutex();
-    #else
-    m_pMtx = new QMutex(QMutex::Recursive);
-    #endif
+}
+
+//------------------------------------------------------------------------------
+CLogger::CLogger(const CLogger& i_other) :
+//------------------------------------------------------------------------------
+    QObject(),
+    CIdxTreeEntry(i_other),
+    m_bAddThreadName(i_other.m_bAddThreadName),
+    m_bAddDateTime(i_other.m_bAddDateTime),
+    m_bAddSystemTime(i_other.m_bAddSystemTime),
+    m_strNameSpace(i_other.m_strNameSpace),
+    m_strClassName(i_other.m_strClassName),
+    m_strObjName(i_other.m_strObjName),
+    m_enabled(i_other.m_enabled),
+    m_eDetailLevel(i_other.m_eDetailLevel),
+    m_strDataFilter(i_other.m_strDataFilter),
+    m_strlstDataFilterInclude(i_other.m_strlstDataFilterInclude),
+    m_strlstDataFilterExclude(i_other.m_strlstDataFilterExclude)
+{
 }
 
 //------------------------------------------------------------------------------
@@ -101,42 +116,35 @@ CLogger::~CLogger()
 {
     emit aboutToBeDestroyed(this);
 
-    if( m_iBlockTreeEntryChangedSignalCounter != 0 )
-    {
+    if (m_iBlockTreeEntryChangedSignalCounter != 0) {
         SErrResultInfo errResultInfo(
             /* errSource         */ NameSpace(), ClassName(), keyInTree(), "dtor",
             /* result            */ EResultObjRefCounterIsNotZero,
             /* severity          */ EResultSeverityError,
             /* strAddErrInfoDscr */ "The dtor is called even if the treeEntryChangedBlocked counter is not 0 but " + QString::number(m_iBlockTreeEntryChangedSignalCounter));
-        if( CErrLog::GetInstance() != nullptr )
-        {
+        if (CErrLog::GetInstance() != nullptr) {
             CErrLog::GetInstance()->addEntry(errResultInfo);
         }
     }
 
-    try
-    {
+    try {
         delete m_pMtx;
     }
-    catch(...)
-    {
+    catch (...) {
     }
     m_pMtx = nullptr;
+}
 
-    m_iBlockTreeEntryChangedSignalCounter = 0;
-    m_bAddThreadName = false;
-    m_bAddDateTime = false;
-    m_bAddSystemTime = false;
-    //m_strNameSpace;
-    //m_strClassName;
-    //m_strObjName;
-    m_enabled = static_cast<EEnabled>(0);
-    m_eDetailLevel = static_cast<ELogDetailLevel>(0);
-    //m_strDataFilter;
-    //m_strlstDataFilterInclude;
-    //m_strlstDataFilterExclude;
+/*==============================================================================
+public: // overridable instance methods
+==============================================================================*/
 
-} // dtor
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CLogger::clone() const
+//------------------------------------------------------------------------------
+{
+    return new CLogger(*this);
+}
 
 /*==============================================================================
 public: // instance methods

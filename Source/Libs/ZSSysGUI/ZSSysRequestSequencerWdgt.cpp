@@ -24,25 +24,15 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
+#include "ZSSysGUI/ZSSysRequestSequencerWdgt.h"
+#include "ZSSysGUI/ZSSysRequestSequencerModel.h"
+#include "ZSSys/ZSSysException.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qheaderview.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qheaderview.h>
 #include <QtWidgets/qlabel.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtreeview.h>
-#endif
-
-#include "ZSSysGUI/ZSSysRequestSequencerWdgt.h"
-#include "ZSSysGUI/ZSSysRequestSequencerModel.h"
-#include "ZSSys/ZSSysException.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

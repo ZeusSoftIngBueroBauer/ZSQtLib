@@ -69,12 +69,22 @@ CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
     CIdxTreeEntry(i_entryType, i_strName),
     m_pTest(i_pTest)
 {
-    m_pIdxTree = i_pTest->getTestStepIdxTree();
+    //m_pIdxTree = i_pTest->getTestStepIdxTree();
 
     // The root entry will neither be added to the list nor to the map of tree entries.
     if (m_entryType != CIdxTreeEntry::EEntryType::Root) {
-        m_pIdxTree->add(this, i_pTSGrpParent);
+        m_pTest->getTestStepIdxTree()->add(this, i_pTSGrpParent);
     }
+}
+
+//------------------------------------------------------------------------------
+CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
+    const CAbstractTestStepIdxTreeEntry& i_other) :
+//------------------------------------------------------------------------------
+    QObject(),
+    CIdxTreeEntry(i_other),
+    m_pTest(i_other.m_pTest)
+{
 }
 
 //------------------------------------------------------------------------------
@@ -99,7 +109,7 @@ bool CAbstractTestStepIdxTreeEntry::isGroup() const
 }
 
 //------------------------------------------------------------------------------
-CTestStepGroup* CAbstractTestStepIdxTreeEntry::getParentGroup()
+CTestStepGroup* CAbstractTestStepIdxTreeEntry::getParentGroup() const
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CTestStepGroup*>(parentBranch());

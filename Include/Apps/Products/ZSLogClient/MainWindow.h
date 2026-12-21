@@ -27,13 +27,7 @@ may result in using the software modules.
 #ifndef ZSApps_LogClient_MainWindow_h
 #define ZSApps_LogClient_MainWindow_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmainwindow.h>
-#else
 #include <QtWidgets/qmainwindow.h>
-#endif
 
 class QAction;
 class QLabel;

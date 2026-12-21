@@ -42,32 +42,11 @@ may result in using the software modules.
 #include <QtCore/qfileinfo.h>
 #include <QtCore/qsettings.h>
 #include <QtCore/qtimer.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
-#include <QtXml/QXmlStreamReader>
-#include <QtXml/QXmlStreamWriter>
-#endif
-#else
 #include <QtCore/QXmlStreamReader>
 #include <QtCore/QXmlStreamWriter>
-#endif
 #include <QtXml/qdom.h>
-
 #include <QtGui/qevent.h>
 #include <QtGui/qpainter.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qboxlayout.h>
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtextedit.h>
-#else
 #include <QtWidgets/qapplication.h>
 #include <QtWidgets/qboxlayout.h>
 #include <QtWidgets/qcheckbox.h>
@@ -77,7 +56,6 @@ may result in using the software modules.
 #include <QtWidgets/qmessagebox.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtextedit.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -352,11 +330,9 @@ CWdgtTrcMthList::~CWdgtTrcMthList()
     settings.endGroup();
     settings.sync();
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     if (!m_strThreadClrFileAbsFilePath.isEmpty()) {
         saveThreadColors();
     }
-    #endif
 }
 
 /*==============================================================================
@@ -399,7 +375,6 @@ QString CWdgtTrcMthList::getDefaultThreadColorsFilePath() const
     return strAppConfigDir + "/" + strThreadClrFileBaseName + "." + strThreadClrFileSuffix;
 }
 
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 //------------------------------------------------------------------------------
 void CWdgtTrcMthList::loadThreadColors( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
@@ -474,9 +449,7 @@ void CWdgtTrcMthList::loadThreadColors( const QString& i_strAbsFilePath )
         }
     }
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 //------------------------------------------------------------------------------
 void CWdgtTrcMthList::saveThreadColors( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
@@ -587,7 +560,6 @@ void CWdgtTrcMthList::saveThreadColors( const QString& i_strAbsFilePath )
         xmlStreamWriter.writeEndDocument();
     }
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
 
 /*==============================================================================
 public: // instance methods
@@ -1053,9 +1025,7 @@ void CWdgtTrcMthList::onIpcClientDisconnected( QObject* /*i_pClient*/ )
     m_pChkServerUseIpcServer->setEnabled(false);
     m_pChkServerUseIpcServer->setChecked(false);
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     saveThreadColors();
-    #endif
 
     m_strThreadClrFileAbsFilePath = "";
 
@@ -1151,9 +1121,7 @@ void CWdgtTrcMthList::onTraceSettingsChanged( QObject* /*i_pTrcClient*/ )
     QString strThreadClrFileAbsFilePath = getDefaultThreadColorsFilePath();
     if (strThreadClrFileAbsFilePath != m_strThreadClrFileAbsFilePath) {
         m_strThreadClrFileAbsFilePath = strThreadClrFileAbsFilePath;
-        #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
         loadThreadColors();
-        #endif
     }
     m_pChkServerTracingEnabled->setChecked( m_pTrcClient->getTraceSettings().m_bEnabled );
     m_pChkServerUseIpcServer->setChecked( m_pTrcClient->getTraceSettings().m_bUseIpcServer );

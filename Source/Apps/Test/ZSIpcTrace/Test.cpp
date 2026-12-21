@@ -24,18 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qdir.h>
-#include <QtCore/qfile.h>
-#include <QtCore/qfileinfo.h>
-#include <QtCore/qtimer.h>
-#include <QtNetwork/qhostinfo.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qtextedit.h>
-#else
-#include <QtWidgets/qtextedit.h>
-#endif
-
 #include "Test.h"
 #include "TestConfig.h"
 #include "App.h"
@@ -54,6 +42,13 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysAux.h"
+
+#include <QtCore/qdir.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qtimer.h>
+#include <QtNetwork/qhostinfo.h>
+#include <QtWidgets/qtextedit.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -1523,11 +1518,7 @@ void CTest::doTestStepTraceMethodCall( ZS::Test::CTestStep* i_pTestStep )
 
         QString strExpectedResultsAbsFilePath;
         QVariant val = i_pTestStep->getConfigValue("ExpectedResultsFileName");
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         if( val.isValid() && val.canConvert(QVariant::String) )
-        #else
-        if( val.isValid() && val.canConvert(static_cast<QMetaType>(QMetaType::QString)) )
-        #endif
         {
             strExpectedResultsAbsFilePath = c_strExpectedResultsAbsDirPath + QDir::separator() + val.toString() + ".txt";
         }
@@ -2498,11 +2489,7 @@ void CTest::doTestStepObjectNameFilter( ZS::Test::CTestStep* i_pTestStep )
     QStringList strlstExpectedValues;
     QString strExpectedResultsAbsFilePath;
     QVariant val = i_pTestStep->getConfigValue("ExpectedResultsFileName");
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if (val.isValid() && val.canConvert(QVariant::String)) {
-    #else
     if (val.isValid() && val.canConvert(static_cast<QMetaType>(QMetaType::QString))) {
-    #endif
         strExpectedResultsAbsFilePath = c_strExpectedResultsAbsDirPath + QDir::separator() + val.toString() + ".txt";
     }
     if (strExpectedResultsAbsFilePath.isEmpty()) {
@@ -2584,11 +2571,7 @@ void CTest::doTestStepMethodNameFilter( ZS::Test::CTestStep* i_pTestStep )
     QStringList strlstExpectedValues;
     QString strExpectedResultsAbsFilePath;
     QVariant val = i_pTestStep->getConfigValue("ExpectedResultsFileName");
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if (val.isValid() && val.canConvert(QVariant::String)) {
-    #else
     if (val.isValid() && val.canConvert(static_cast<QMetaType>(QMetaType::QString))) {
-    #endif
         strExpectedResultsAbsFilePath = c_strExpectedResultsAbsDirPath + QDir::separator() + val.toString() + ".txt";
     }
     if (strExpectedResultsAbsFilePath.isEmpty()) {
@@ -2670,11 +2653,7 @@ void CTest::doTestStepTraceDataFilter( ZS::Test::CTestStep* i_pTestStep )
     QStringList strlstExpectedValues;
     QString strExpectedResultsAbsFilePath;
     QVariant val = i_pTestStep->getConfigValue("ExpectedResultsFileName");
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if (val.isValid() && val.canConvert(QVariant::String)) {
-    #else
     if (val.isValid() && val.canConvert(static_cast<QMetaType>(QMetaType::QString))) {
-    #endif
         strExpectedResultsAbsFilePath = c_strExpectedResultsAbsDirPath + QDir::separator() + val.toString() + ".txt";
     }
     if (strExpectedResultsAbsFilePath.isEmpty()) {
@@ -3301,13 +3280,7 @@ void CTest::splitMethodCallOperation(
     o_strlstInArgs.clear();
     o_strMthRet = "";
 
-    QStringList strlst;
-
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    strlst = i_strOperation.split("::", Qt::SkipEmptyParts);
-    #else
-    strlst = i_strOperation.split("::", QString::SkipEmptyParts);
-    #endif
+    QStringList strlst = i_strOperation.split("::", Qt::SkipEmptyParts);
 
     if( strlst.size() == 3 )
     {
@@ -3318,11 +3291,7 @@ void CTest::splitMethodCallOperation(
     if( strlst.size() == 2 )
     {
         o_strClassName = strlst[0];
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         strlst = strlst[1].split(".", Qt::SkipEmptyParts);
-        #else
-        strlst = strlst[1].split(".", QString::SkipEmptyParts);
-        #endif
         if( strlst.size() == 1 )
         {
             o_strMth = strlst[0];
@@ -3341,28 +3310,16 @@ void CTest::splitMethodCallOperation(
             {
                 QString strArgsRet = o_strMth.mid(idx1);
                 o_strMth = o_strMth.mid(0, idx1);
-                #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
                 strlst = strArgsRet.split(": ", Qt::SkipEmptyParts);
-                #else
-                strlst = strArgsRet.split(": ", QString::SkipEmptyParts);
-                #endif
                 if( strlst.size() == 1 )
                 {
                     strlst[0].remove("(").remove(")");
-                    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
                     o_strlstInArgs = strlst[0].split(", ", Qt::SkipEmptyParts);
-                    #else
-                    o_strlstInArgs = strlst[0].split(", ", QString::SkipEmptyParts);
-                    #endif
                 }
                 else if( strlst.size() == 2 )
                 {
                     strlst[0].remove("(").remove(")");
-                    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
                     o_strlstInArgs = strlst[0].split(", ", Qt::SkipEmptyParts);
-                    #else
-                    o_strlstInArgs = strlst[0].split(", ", QString::SkipEmptyParts);
-                    #endif
                     o_strMthRet = strlst[1];
                 }
                 if( o_strMth == "ctor" && o_strlstInArgs.size() >= 1 && o_strObjName.isEmpty() )

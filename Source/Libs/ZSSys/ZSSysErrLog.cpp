@@ -43,16 +43,8 @@ may result in using the software modules.
 #include <QtCore/qthread.h>
 #include <QtCore/qtimer.h>
 #include <QtCore/qwaitcondition.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
-#include <QtXml/QXmlStreamReader>
-#include <QtXml/QXmlStreamWriter>
-#endif
-#else
 #include <QtCore/QXmlStreamReader>
 #include <QtCore/QXmlStreamWriter>
-#endif
 
 #include <stdexcept>
 
@@ -181,19 +173,13 @@ class CErrLog : public QObject
 protected: // class members
 ==============================================================================*/
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 QRecursiveMutex CErrLog::s_mtx;
-#else
-QMutex CErrLog::s_mtx(QMutex::Recursive);
-#endif
 QHash<QString, CErrLog*> CErrLog::s_hshpInstances;
 int CErrLog::s_iMsgHandlerInstallCount = 0;
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-QtMsgHandler s_qtMsgHandlerSaved = nullptr;     /*<! The currently installed Qt message handler is saved here and will be restored if RemoveQtMsgHandler is called. */
-#else
-QtMessageHandler s_qtMsgHandlerSaved = nullptr; /*<! The currently installed Qt message handler is saved here and will be restored if RemoveQtMsgHandler is called. */
-#endif
+/*<! The currently installed Qt message handler is saved here and will be restored
+     if RemoveQtMsgHandler is called. */
+QtMessageHandler s_qtMsgHandlerSaved = nullptr;
 
 /*==============================================================================
 public: // class methods
@@ -425,20 +411,12 @@ void CErrLog::RemoveQtMsgHandler()
     {
         if( s_qtMsgHandlerSaved != nullptr )
         {
-            #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-            qInstallMsgHandler(s_qtMsgHandlerSaved);
-            #else
             qInstallMessageHandler(s_qtMsgHandlerSaved);
-            #endif
             s_qtMsgHandlerSaved = nullptr;
         }
         else
         {
-            #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-            qInstallMsgHandler(nullptr);
-            #else
             qInstallMessageHandler(nullptr);
-            #endif
         }
     }
     s_iMsgHandlerInstallCount--;
@@ -465,11 +443,7 @@ void CErrLog::RemoveQtMsgHandler()
 
     @note See qInstallMessageHander for further details.
 */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-void CErrLog::QtMsgHandler( QtMsgType i_msgType, const char* i_strMsg )
-#else
 void CErrLog::QtMsgHandler( QtMsgType i_msgType, const QMessageLogContext& i_context, const QString& i_strMsg )
-#endif
 //------------------------------------------------------------------------------
 {
     CErrLog* pErrLog = CErrLog::GetInstance();
@@ -558,11 +532,7 @@ void CErrLog::QtMsgHandler( QtMsgType i_msgType, const QMessageLogContext& i_con
 
     if( s_qtMsgHandlerSaved != nullptr )
     {
-        #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-        s_qtMsgHandlerSaved(i_msgType,i_strMsg);
-        #else
         s_qtMsgHandlerSaved(i_msgType,i_context,i_strMsg);
-        #endif
     }
 
 } // QtMsgHandler
@@ -734,11 +704,7 @@ CErrLog::CErrLog(
         #endif
     }
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtx = new QRecursiveMutex();
-    #else
-    m_pMtx = new QMutex(QMutex::Recursive);
-    #endif
 
     // Create and/or recall error log file
     //------------------------------------

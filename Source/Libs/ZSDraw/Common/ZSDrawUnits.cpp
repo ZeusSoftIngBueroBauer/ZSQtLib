@@ -465,7 +465,7 @@ public: // ctors and dtor
 */
 CUnits::CUnits() :
 //------------------------------------------------------------------------------
-    CIdxTreeUnits(new CIdxTreeEntry(CIdxTreeEntry::EEntryType::Root, "Units")),
+    CIdxTreeUnits(new CIdxTreeRootEntry("Units")),
     Length(root()),
     Angle(root())
 {

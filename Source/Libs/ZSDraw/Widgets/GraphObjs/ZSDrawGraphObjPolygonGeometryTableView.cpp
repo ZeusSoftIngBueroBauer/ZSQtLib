@@ -31,11 +31,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmenu.h>
-#else
 #include <QtWidgets/qmenu.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

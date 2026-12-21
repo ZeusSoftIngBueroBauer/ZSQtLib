@@ -27,15 +27,8 @@ may result in using the software modules.
 #ifndef ZSTestGUI_TestStepWdgt_h
 #define ZSTestGUI_TestStepWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSTestGUI/ZSTestGUIDllMain.h"
+#include <QtWidgets/qwidget.h>
 
 class QGroupBox;
 class QLabel;

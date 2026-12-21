@@ -24,17 +24,11 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
+#include "ZSSysGUI/ZSSysRequestExecTreeWdgt.h"
+#include "ZSSysGUI/ZSSysRequestExecTreeModel.h"
+#include "ZSSys/ZSSysRequestExecTree.h"
+#include "ZSSys/ZSSysException.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qheaderview.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qcheckbox.h>
 #include <QtWidgets/qheaderview.h>
 #include <QtWidgets/qlabel.h>
@@ -42,12 +36,6 @@ may result in using the software modules.
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtreeview.h>
-#endif
-
-#include "ZSSysGUI/ZSSysRequestExecTreeWdgt.h"
-#include "ZSSysGUI/ZSSysRequestExecTreeModel.h"
-#include "ZSSys/ZSSysRequestExecTree.h"
-#include "ZSSys/ZSSysException.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -205,7 +193,7 @@ CWdgtRequestExecTree::CWdgtRequestExecTree( const QString& i_strHeadline, QWidge
     m_pChkGarbageCollectorEnabled->setCheckState( CRequestExecTree::GetInstance()->isGarbageCollectorEnabled() ? Qt::Checked : Qt::Unchecked );
 
     QObject::connect(
-        m_pChkGarbageCollectorEnabled, &QCheckBox::stateChanged,
+        m_pChkGarbageCollectorEnabled, &QCheckBox::checkStateChanged,
         this, &CWdgtRequestExecTree::onChkGarbageCollecterEnabledStateChanged);
 
     // <CheckBox> Garbage Collector Interval

@@ -114,23 +114,13 @@ CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
 
     QHeaderView* pHdrView = header();
 
-    #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    if (!pHdrView->isClickable()) {
-        pHdrView->setClickable(true);
-    }
-    #else
     if (!pHdrView->sectionsClickable()) {
         pHdrView->setSectionsClickable(true);
     }
-    #endif
 
     pHdrView->setContextMenuPolicy(Qt::CustomContextMenu);
 
-    #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    if (pHdrView->isClickable())
-    #else
     if (pHdrView->sectionsClickable())
-    #endif
     {
         QObject::connect(
             header(), &QHeaderView::customContextMenuRequested,

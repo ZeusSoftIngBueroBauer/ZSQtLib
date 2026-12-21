@@ -28,15 +28,8 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qlabel.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlabel.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -127,11 +120,7 @@ void CPushButton::setPixmap(const QPixmap& i_pxm)
 QPixmap CPushButton::pixmap() const
 //------------------------------------------------------------------------------
 {
-    #if QT_VERSION < QT_VERSION_CHECK(5, 15, 0)
-    return *m_pLabel->pixmap();
-    #else
     return m_pLabel->pixmap(Qt::ReturnByValue);
-    #endif
 }
 
 //------------------------------------------------------------------------------

@@ -24,14 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#else
-#include <QtWidgets/qlayout.h>
-#endif
-
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeDlg.h"
 #include "ZSSysGUI/ZSSysTrcAdminObjIdxTreeWdgt.h"
 #include "ZSSys/ZSSysAux.h"
@@ -40,6 +32,9 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qlayout.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

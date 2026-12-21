@@ -24,21 +24,14 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qpushbutton.h>
-#endif
-
 #include "ZSPhysValGUI/ZSPhysUnitsTreeWdgt.h"
 #include "ZSPhysValGUI/ZSPhysUnitsTreeView.h"
 #include "ZSPhysVal/ZSPhysUnitsIdxTree.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qpushbutton.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

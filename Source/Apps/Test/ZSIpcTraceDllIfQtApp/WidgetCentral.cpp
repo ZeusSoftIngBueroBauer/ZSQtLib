@@ -24,20 +24,15 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlayout.h>
-#else
-#include <QtWidgets/qlayout.h>
-#endif
-
 #include "WidgetCentral.h"
 #include "App.h"
 #include "Test.h"
 
 #include "ZSTestGUI/ZSTestStepIdxTreeWdgt.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qlayout.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

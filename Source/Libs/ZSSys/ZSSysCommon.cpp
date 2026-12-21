@@ -40,22 +40,6 @@ Enum EMode
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EMode>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumMode
-{
-public: // ctor
-    CInitEnumMode() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EMode>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EMode::Edit),      "Edit",      "E", "Edit"      ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EMode::View),      "View",      "V", "View"      ) );
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(EMode::Undefined), "Undefined", "?", "Undefined" ) );
-    }
-};
-static CInitEnumMode s_initEnumMode;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EMode>::s_arEnumEntries(
 //------------------------------------------------------------------------------
@@ -64,7 +48,6 @@ template<> const QVector<SEnumEntry> CEnum<EMode>::s_arEnumEntries(
     /* 1 */ SEnumEntry( static_cast<int>(EMode::View),      "View",      "V", "View"      ),
     /* 2 */ SEnumEntry( static_cast<int>(EMode::Undefined), "Undefined", "?", "Undefined" )
 });
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -73,22 +56,6 @@ Enum ERunMode
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ERunMode>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumRunMode
-{
-public: // ctor
-    CInitEnumRunMode() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ERunMode>::s_arEnumEntries);
-        pVEnumEntries->append( /*  0 */ SEnumEntry( static_cast<int>(ERunMode::Continuous), "Continuous", "Cont", "Continuous", "CONT", "CONTinuous" ) );
-        pVEnumEntries->append( /*  1 */ SEnumEntry( static_cast<int>(ERunMode::SingleStep), "SingleStep", "Sing", "SingleStep", "SST",  "SSTep"      ) );
-        pVEnumEntries->append( /*  2 */ SEnumEntry( static_cast<int>(ERunMode::Undefined),  "Undefined",  "?",    "Undefined",  "UND",  "UNDefined"  ) );
-    }
-};
-static CInitEnumRunMode s_initEnumRunMode;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ERunMode>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -97,7 +64,6 @@ template<> const QVector<SEnumEntry> CEnum<ERunMode>::s_arEnumEntries =
     /*  1 */ SEnumEntry( static_cast<int>(ERunMode::SingleStep), "SingleStep", "Sing", "SingleStep", "SST",  "SSTep"      ),
     /*  2 */ SEnumEntry( static_cast<int>(ERunMode::Undefined),  "Undefined",  "?",    "Undefined",  "UND",  "UNDefined"  )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -106,22 +72,6 @@ Enum EYesNo
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EYesNo>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumYesNo
-{
-public: // ctor
-    CInitEnumYesNo() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EYesNo>::s_arEnumEntries);
-        pVEnumEntries->append( /*  0 */ SEnumEntry( static_cast<int>(EYesNo::No),        "No",        "No",  "No",        "NO",  "NO",       "false",      "False"     ) );
-        pVEnumEntries->append( /*  1 */ SEnumEntry( static_cast<int>(EYesNo::Yes),       "Yes",       "Yes", "Yes",       "YES", "YES",       "true",      "True"      ) );
-        pVEnumEntries->append( /*  2 */ SEnumEntry( static_cast<int>(EYesNo::Undefined), "Undefined", "?",   "Undefined", "UND", "UNDefined", "Undefined", "Undefined" ) );
-    }
-};
-static CInitEnumYesNo s_initEnumYesNo;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EYesNo>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -130,7 +80,6 @@ template<> const QVector<SEnumEntry> CEnum<EYesNo>::s_arEnumEntries =
     /*  1 */ SEnumEntry( static_cast<int>(EYesNo::Yes),       "Yes",       "Yes", "Yes",       "YES", "YES",       "true",      "True"      ),
     /*  2 */ SEnumEntry( static_cast<int>(EYesNo::Undefined), "Undefined", "?",   "Undefined", "UND", "UNDefined", "Undefined", "Undefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -139,22 +88,6 @@ Enum EStateOnOff
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EStateOnOff>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumStateOnOff
-{
-public: // ctor
-    CInitEnumStateOnOff() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EStateOnOff>::s_arEnumEntries);
-        pVEnumEntries->append( /*  0 */ SEnumEntry( static_cast<int>(EStateOnOff::Off),        "Off"       ) );
-        pVEnumEntries->append( /*  1 */ SEnumEntry( static_cast<int>(EStateOnOff::On),         "On"        ) );
-        pVEnumEntries->append( /*  2 */ SEnumEntry( static_cast<int>(EStateOnOff::Undefined),  "Undefined" ) );
-    }
-};
-static CInitEnumStateOnOff s_initEnumStateOnOff;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EStateOnOff>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -163,7 +96,6 @@ template<> const QVector<SEnumEntry> CEnum<EStateOnOff>::s_arEnumEntries =
     /*  1 */ SEnumEntry( static_cast<int>(EStateOnOff::On),         "On"        ),
     /*  2 */ SEnumEntry( static_cast<int>(EStateOnOff::Undefined),  "Undefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -172,22 +104,6 @@ Enum EEnabled
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EEnabled>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumEnabled
-{
-public: // ctor
-    CInitEnumEnabled() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EEnabled>::s_arEnumEntries);
-        pVEnumEntries->append( /*  0 */ SEnumEntry( static_cast<int>(EEnabled::No),        "No"  ) );
-        pVEnumEntries->append( /*  1 */ SEnumEntry( static_cast<int>(EEnabled::Yes),       "Yes" ) );
-        pVEnumEntries->append( /*  2 */ SEnumEntry( static_cast<int>(EEnabled::Undefined), "Undefined" ) );
-    }
-};
-static CInitEnumEnabled s_initEnumEnabled;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EEnabled>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -196,7 +112,6 @@ template<> const QVector<SEnumEntry> CEnum<EEnabled>::s_arEnumEntries =
     /*  1 */ SEnumEntry( static_cast<int>(EEnabled::Yes),       "Yes" ),
     /*  2 */ SEnumEntry( static_cast<int>(EEnabled::Undefined), "Undefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 /*==============================================================================
@@ -204,22 +119,6 @@ Enum ECopyDepth
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ECopyDepth>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumCopyDepth
-{
-public: // ctor
-    CInitEnumCopyDepth() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ECopyDepth>::s_arEnumEntries);
-        pVEnumEntries->append( /*  0 */ SEnumEntry( static_cast<int>(ECopyDepth::FlatKeepOwnership),     "FlatKeepOwnership",     "FKO" ) );
-        pVEnumEntries->append( /*  1 */ SEnumEntry( static_cast<int>(ECopyDepth::FlatReleaseOwnwership), "FlatReleaseOwnwership", "FRO" ) );
-        pVEnumEntries->append( /*  2 */ SEnumEntry( static_cast<int>(ECopyDepth::Deep),                  "Deep",                  "DEE" ) );
-    }
-};
-static CInitEnumCopyDepth s_initEnumCopyDepth;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ECopyDepth>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -228,7 +127,6 @@ template<> const QVector<SEnumEntry> CEnum<ECopyDepth>::s_arEnumEntries =
     /*  1 */ SEnumEntry( static_cast<int>(ECopyDepth::FlatReleaseOwnwership), "FlatReleaseOwnwership", "FRO" ),
     /*  2 */ SEnumEntry( static_cast<int>(ECopyDepth::Deep),                  "Deep",                  "DEE" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -237,25 +135,6 @@ Enum EObjState
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EObjState>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumObjState
-{
-public: // ctor
-    CInitEnumObjState() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EObjState>::s_arEnumEntries);
-        pVEnumEntries->append( /*  0 */ SEnumEntry( static_cast<int>(EObjState::Detached),   "Detached"   ) );
-        pVEnumEntries->append( /*  1 */ SEnumEntry( static_cast<int>(EObjState::Creating),   "Creating"   ) );
-        pVEnumEntries->append( /*  2 */ SEnumEntry( static_cast<int>(EObjState::Created),    "Created"    ) );
-        pVEnumEntries->append( /*  3 */ SEnumEntry( static_cast<int>(EObjState::Destroying), "Destroying" ) );
-        pVEnumEntries->append( /*  4 */ SEnumEntry( static_cast<int>(EObjState::Destroyed),  "Destroyed"  ) );
-        pVEnumEntries->append( /*  5 */ SEnumEntry( static_cast<int>(EObjState::Undefined),  "Undefined"  ) );
-    }
-};
-static CInitEnumObjState s_initEnumObjState;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EObjState>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -267,7 +146,6 @@ template<> const QVector<SEnumEntry> CEnum<EObjState>::s_arEnumEntries =
     /*  4 */ SEnumEntry( static_cast<int>(EObjState::Destroyed),  "Destroyed"  ),
     /*  5 */ SEnumEntry( static_cast<int>(EObjState::Undefined),  "Undefined"  )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -276,21 +154,6 @@ enum ERowVersion
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ERowVersion>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumRowVersion
-{
-public: // ctor
-    CInitEnumRowVersion() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ERowVersion>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(ERowVersion::Original),  "Original",  "O",    "Original",  "ORIG",    "ORIGinal",  "Ori" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(ERowVersion::Current),   "Current",   "C",    "Current",   "CURR",    "CURRent",   "Cur" ) )
-    }
-};
-static CInitEnumRowVersion s_initEnumRowVersion;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ERowVersion>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -298,7 +161,6 @@ template<> const QVector<SEnumEntry> CEnum<ERowVersion>::s_arEnumEntries =
     /* 0 */ SEnumEntry( static_cast<int>(ERowVersion::Original),  "Original",  "O",    "Original",  "ORIG",    "ORIGinal",  "Ori" ),
     /* 1 */ SEnumEntry( static_cast<int>(ERowVersion::Current),   "Current",   "C",    "Current",   "CURR",    "CURRent",   "Cur" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -307,25 +169,6 @@ enum ERowState
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ERowState>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumRowState
-{
-public: // ctor
-    CInitEnumRowState() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ERowState>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(ERowState::Unchanged), "Unchanged", "",    "Unchanged", "UNCH",    "UNCHanged", "Unc" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(ERowState::Detached),  "Detached",  "~",   "Detached",  "DET",     "DETached",  "Det" ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(ERowState::Added),     "Added",     "+",   "Added",     "ADD",     "ADDed",     "Add" ) );
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(ERowState::Removed),   "Removed",   "-",   "Removed",   "REM",     "REMoved",   "Rem" ) );
-        pVEnumEntries->append( /* 4 */ SEnumEntry( static_cast<int>(ERowState::Modified),  "Modified",  "*",   "Modified",  "MOD",     "MODified",  "Mod" ) );
-        pVEnumEntries->append( /* 5 */ SEnumEntry( static_cast<int>(ERowState::Undefined), "Undefined", "?",   "Undefined", "UND",     "UNDefined", "Und" ) );
-    }
-};
-static CInitEnumRowState s_initEnumRowState;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ERowState>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -337,7 +180,6 @@ template<> const QVector<SEnumEntry> CEnum<ERowState>::s_arEnumEntries =
     /* 4 */ SEnumEntry( static_cast<int>(ERowState::Modified),  "Modified",  "*",   "Modified",  "MOD",     "MODified",  "Mod" ),
     /* 5 */ SEnumEntry( static_cast<int>(ERowState::Undefined), "Undefined", "?",   "Undefined", "UND",     "UNDefined", "Und" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -346,22 +188,6 @@ Enum EContentToStrFormat
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EContentToStrFormat>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumContentToStrFormat
-{
-public: // ctor
-    CInitEnumContentToStrFormat() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EContentToStrFormat>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EContentToStrFormat::PlainText), "PlainText" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EContentToStrFormat::HtmlText),  "HtmlText"  ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EContentToStrFormat::Undefined), "Undefined" ) );
-    }
-};
-static CInitEnumContentToStrFormat s_initEnumContentToStrFormat;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EContentToStrFormat>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -370,7 +196,6 @@ template<> const QVector<SEnumEntry> CEnum<EContentToStrFormat>::s_arEnumEntries
     /* 1 */ SEnumEntry( static_cast<int>(EContentToStrFormat::HtmlText),  "HtmlText"  ),
     /* 2 */ SEnumEntry( static_cast<int>(EContentToStrFormat::Undefined), "Undefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -379,21 +204,6 @@ Enum ESearchDirection
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ESearchDirection>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumSearchDirection
-{
-public: // ctor
-    CInitEnumSearchDirection() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ESearchDirection>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry(static_cast<int>(ESearchDirection::Ascending),  "Ascending",  "A"));
-        pVEnumEntries->append( /* 1 */ SEnumEntry(static_cast<int>(ESearchDirection::Descending), "Descending", "D"));
-    }
-};
-static CInitEnumSearchDirection s_initEnumSearchDirection;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ESearchDirection>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -401,7 +211,6 @@ template<> const QVector<SEnumEntry> CEnum<ESearchDirection>::s_arEnumEntries =
     /* 0 */ SEnumEntry(static_cast<int>(ESearchDirection::Ascending),  "Ascending",  "A"),
     /* 1 */ SEnumEntry(static_cast<int>(ESearchDirection::Descending), "Descending", "D")
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -410,23 +219,6 @@ Enum EMethodDir
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EMethodDir>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumMethodDir
-{
-public: // ctor
-    CInitEnumMethodDir() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EMethodDir>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EMethodDir::Enter),     "Enter",     "E" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EMethodDir::Leave),     "Leave",     "L" ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EMethodDir::None),      "None",      "N" ) );
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(EMethodDir::Undefined), "Undefined", "?" ) );
-    }
-};
-static CInitEnumMethodDir s_initEnumMethodDir;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EMethodDir>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -436,7 +228,6 @@ template<> const QVector<SEnumEntry> CEnum<EMethodDir>::s_arEnumEntries =
     /* 2 */ SEnumEntry( static_cast<int>(EMethodDir::None),      "None",      "N" ),
     /* 3 */ SEnumEntry( static_cast<int>(EMethodDir::Undefined), "Undefined", "?" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -445,22 +236,6 @@ Enum ETransmitDir
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ETransmitDir>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumTransmitDir
-{
-public: // ctor
-    CInitEnumTransmitDir() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<ETransmitDir>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(ETransmitDir::Receive),   "Receive",   "RCV",  "In",  "I", "Read",  "R" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(ETransmitDir::Send),      "Send",      "SND",  "Out", "O", "Write", "W" ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(ETransmitDir::Undefined), "Undefined", "?",    "",    "",  "",      ""  ) );
-    }
-};
-static CInitEnumTransmitDir s_initEnumTransmitDir;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ETransmitDir>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -469,7 +244,6 @@ template<> const QVector<SEnumEntry> CEnum<ETransmitDir>::s_arEnumEntries =
     /* 1 */ SEnumEntry( static_cast<int>(ETransmitDir::Send),      "Send",      "SND",  "Out", "O", "Write", "W" ),
     /* 2 */ SEnumEntry( static_cast<int>(ETransmitDir::Undefined), "Undefined", "?",    "",    "",  "",      ""  )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -478,22 +252,6 @@ Enum EIODir
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EIODir>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumIODir
-{
-public: // ctor
-    CInitEnumIODir() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EIODir>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EIODir::Out),       "In",        "I",    "In",        "IN",      "IN"        ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EIODir::In),        "Out",       "O",    "Out",       "OUT",     "OUT"       ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EIODir::Undefined), "Undefined", "?",    "Undefined", "UND",     "UNDefined" ) );
-    }
-};
-static CInitEnumIODir s_initEnumIODir;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EIODir>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -502,7 +260,6 @@ template<> const QVector<SEnumEntry> CEnum<EIODir>::s_arEnumEntries =
     /* 1 */ SEnumEntry( static_cast<int>(EIODir::In),        "Out",       "O",    "Out",       "OUT",     "OUT"       ),
     /* 2 */ SEnumEntry( static_cast<int>(EIODir::Undefined), "Undefined", "?",    "Undefined", "UND",     "UNDefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -511,21 +268,6 @@ Enum EOrientation
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EOrientation>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumOrientation
-{
-public: // ctor
-    CInitEnumOrientation() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EOrientation>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EOrientation::Horizontal), "Horizontal", "H", "Horizontal" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EOrientation::Vertical),   "Vertical",   "V", "Vertical"   ) );
-    }
-};
-static CInitEnumOrientation s_initEnumOrientation;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EOrientation>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -533,7 +275,6 @@ template<> const QVector<SEnumEntry> CEnum<EOrientation>::s_arEnumEntries =
     /* 0 */ SEnumEntry( static_cast<int>(EOrientation::Horizontal), "Horizontal", "H", "Horizontal" ),
     /* 1 */ SEnumEntry( static_cast<int>(EOrientation::Vertical),   "Vertical",   "V", "Vertical"   )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -610,22 +351,6 @@ Enum EComparisonOperator
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EComparisonOperator>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumComparisonOperator
-{
-public: // ctor
-    CInitEnumComparisonOperator() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EComparisonOperator>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EComparisonOperator::Equal),     "Equal",     "==" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EComparisonOperator::Unequal),   "Unequal",   "!=" ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EComparisonOperator::Undefined), "Undefined", "?"  ) );
-    }
-};
-static CInitEnumComparisonOperator s_initEnumComparisonOperator;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EComparisonOperator>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -634,7 +359,6 @@ template<> const QVector<SEnumEntry> CEnum<EComparisonOperator>::s_arEnumEntries
     /* 1 */ SEnumEntry( static_cast<int>(EComparisonOperator::Unequal),   "Unequal",   "!=" ),
     /* 2 */ SEnumEntry( static_cast<int>(EComparisonOperator::Undefined), "Undefined", "?"  )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -643,23 +367,6 @@ Enum EValueValidity
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EValueValidity>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumValueValidity
-{
-public: // ctor
-    CInitEnumValueValidity() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EValueValidity>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EValueValidity::Invalid),   "Invalid",   "---",    "Invalid",   "INV",     "INValid",   "Inv",      "-" ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EValueValidity::Null),      "Null",      "(null)", "Null",      "nullptr", "nullptr",   "N",        "n" ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EValueValidity::Valid),     "Valid",     "",       "Valid",     "VAL",     "VALid",     "Val",       "" ) );
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(EValueValidity::Undefined), "Undefined", "?",      "Undefined", "UND",     "UNDefined", "Undefined", "" ) );
-    }
-};
-static CInitEnumValueValidity s_initEnumValueValidity;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EValueValidity>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -669,7 +376,6 @@ template<> const QVector<SEnumEntry> CEnum<EValueValidity>::s_arEnumEntries =
     /* 2 */ SEnumEntry( static_cast<int>(EValueValidity::Valid),     "Valid",     "",       "Valid",     "VAL",     "VALid",     "Val",       "" ),
     /* 3 */ SEnumEntry( static_cast<int>(EValueValidity::Undefined), "Undefined", "?",      "Undefined", "UND",     "UNDefined", "Undefined", "" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -678,23 +384,6 @@ enum EDimensionType
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EDimensionType>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumDimensionType
-{
-public: // ctor
-    CInitEnumDimensionType() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&CEnum<EDimensionType>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EDimensionType::SingleValue),     "SingleValue",     "S", "Single Value",     "SING", "SINGle"       ) );
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EDimensionType::OneDimensional),  "OneDimensional",  "O", "One Dimensional",  "ONED", "ODIMensional" ) );
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EDimensionType::MoreDimensional), "MoreDimensional", "M", "More Dimensional", "MDIM", "MDIMensional" ) );
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(EDimensionType::Undefined),       "Undefined",       "?", "Undefined",        "UND",  "UNDefined"    ) );
-    }
-};
-static CInitEnumDimensionType s_initEnumDimensionType;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EDimensionType>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -704,7 +393,6 @@ template<> const QVector<SEnumEntry> CEnum<EDimensionType>::s_arEnumEntries =
     /* 2 */ SEnumEntry( static_cast<int>(EDimensionType::MoreDimensional), "MoreDimensional", "M", "More Dimensional", "MDIM", "MDIMensional" ),
     /* 3 */ SEnumEntry( static_cast<int>(EDimensionType::Undefined),       "Undefined",       "?", "Undefined",        "UND",  "UNDefined"    )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 
@@ -1202,26 +890,6 @@ Enum EMethodTraceDetailLevel
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EMethodTraceDetailLevel>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumTraceDetailLevelMethodCalls
-{
-public: // ctor
-    CInitEnumDimensionType() {
-    //------------------------------------------------------------------------------() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&ZS::System::<EMethodTraceDetailLevel>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::None),         "None",         "-",    "None",               "NONE", "NONE"      ),
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::EnterLeave),   "EnterLeave",   "EL",   "Enter Leave",        "ELEA", "ELEAve"    ),
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::ArgsNormal),   "ArgsNormal",   "Args", "Arguments Normal",   "ANOR", "ANORmal"   ),
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::ArgsDetailed), "ArgsDetailed", "Int",  "Arguments Detailed", "ADET", "ADETailed" ),
-        pVEnumEntries->append( /* 4 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::ArgsVerbose),  "ArgsVerbose",  "Inf",  "Arguments Verbose",  "AVER", "AVERbose"  ),
-        pVEnumEntries->append( /* 5 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::Undefined),    "Undefined",    "?",    "Undefined",          "UND",  "UNDefined" )
-    }
-};
-static CInitEnumTraceDetailLevelMethodCalls s_initEnumTraceDetailLevelMethodCalls;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EMethodTraceDetailLevel>::s_arEnumEntries{
 //------------------------------------------------------------------------------
@@ -1232,7 +900,6 @@ template<> const QVector<SEnumEntry> CEnum<EMethodTraceDetailLevel>::s_arEnumEnt
     /* 4 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::ArgsVerbose),  "ArgsVerbose",  "Inf",  "Arguments Verbose",  "AVER", "AVERbose"  ),
     /* 5 */ SEnumEntry( static_cast<int>(EMethodTraceDetailLevel::Undefined),    "Undefined",    "?",    "Undefined",          "UND",  "UNDefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 /*==============================================================================
@@ -1240,30 +907,6 @@ Enum ELogDetailLevel
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<ELogDetailLevel>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumTraceDetailLevelMethodCalls
-{
-public: // ctor
-    CInitEnumDimensionType() {
-    //------------------------------------------------------------------------------() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&ZS::System::<ELogDetailLevel>::s_arEnumEntries);
-        pVEnumEntries->append( /* 0 */ SEnumEntry( static_cast<int>(ELogDetailLevel::None),           "None",           "-",   "None",            "NONE", "NONE"      ),
-        pVEnumEntries->append( /* 1 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Fatal),          "Fatal",          "F",   "Fatal",           "FAT",  "FATal"     ),
-        pVEnumEntries->append( /* 2 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Error),          "Error",          "E",   "Error",           "ERR",  "ERRor"     ),
-        pVEnumEntries->append( /* 3 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Warning),        "Warning",        "W",   "Warning",         "WARN", "WARNing"   ),
-        pVEnumEntries->append( /* 4 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Notice),         "Notice",         "N",   "Notice",          "NOT",  "NOTice"    ),
-        pVEnumEntries->append( /* 5 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Info),           "Info",           "I",   "Info",            "INFO", "INFO"      ),
-        pVEnumEntries->append( /* 6 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Debug),          "Debug",          "D",   "Debug",           "DEB",  "DEBug"     ),
-        pVEnumEntries->append( /* 7 */ SEnumEntry( static_cast<int>(ELogDetailLevel::DebugDetailed),  "DebugDetailed",  "DD",  "Debug Detailed",  "DDET", "DDETailed" ),
-        pVEnumEntries->append( /* 8 */ SEnumEntry( static_cast<int>(ELogDetailLevel::DebugVerbose),   "DebugVerbose",   "DV",  "Debug Verbose",   "DVER", "DVERbose"  ),
-        pVEnumEntries->append( /* 9 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Undefined),      "Undefined",      "?",   "Undefined",       "UND",  "UNDefined" )
-    }
-};
-static CInitEnumTraceDetailLevelMethodCalls s_initEnumTraceDetailLevelMethodCalls;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<ELogDetailLevel>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -1279,7 +922,6 @@ template<> const QVector<SEnumEntry> CEnum<ELogDetailLevel>::s_arEnumEntries =
     /* 8 */ SEnumEntry( static_cast<int>(ELogDetailLevel::DebugVerbose),   "DebugVerbose",   "DV",  "Debug Verbose",   "DVER", "DVERbose"  ),
     /* 9 */ SEnumEntry( static_cast<int>(ELogDetailLevel::Undefined),      "Undefined",      "?",   "Undefined",       "UND",  "UNDefined" )
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 /*==============================================================================
@@ -1287,24 +929,6 @@ Enum EMethodTraceFilterProperty
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EMethodTraceFilterProperty>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumMethodTraceFilterProperty
-{
-public: // ctor
-    CInitEnumMethodTraceFilterProperty() {
-    //------------------------------------------------------------------------------() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&ZS::System::<EMethodTraceFilterProperty>::s_arEnumEntries);
-        pVEnumEntries->append(/* 0 */ SEnumEntry( static_cast<int>(EMethodTraceFilterProperty::Undefined),  "Undefined",  "-"),
-        pVEnumEntries->append(/* 1 */ SEnumEntry( static_cast<int>(EMethodTraceFilterProperty::ObjectName), "ObjectName", "O"),
-        pVEnumEntries->append(/* 2 */ SEnumEntry( static_cast<int>(EMethodTraceFilterProperty::MethodName), "MethodName", "M")
-        pVEnumEntries->append(/* 3 */ SEnumEntry( static_cast<int>(EMethodTraceFilterProperty::TraceData),  "TraceData",  "D"),
-    }
-};
-static CInitEnumMethodTraceFilterProperty s_initEnumMethodTraceFilterProperty;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EMethodTraceFilterProperty>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -1314,7 +938,6 @@ template<> const QVector<SEnumEntry> CEnum<EMethodTraceFilterProperty>::s_arEnum
     /* 2 */ SEnumEntry(static_cast<int>(EMethodTraceFilterProperty::MethodName), "MethodName", "M"),
     /* 3 */ SEnumEntry(static_cast<int>(EMethodTraceFilterProperty::TraceData),  "TraceData",  "D")
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */
 
 /*==============================================================================
@@ -1322,23 +945,6 @@ Enum EMethodTraceFilterExpression
 ==============================================================================*/
 
 /*! @cond */
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-//------------------------------------------------------------------------------
-const QVector<SEnumEntry> CEnum<EMethodTraceFilterExpressionType>::s_arEnumEntries;
-//------------------------------------------------------------------------------
-class CInitEnumMethodTraceFilterExpressionType
-{
-public: // ctor
-    CInitEnumMethodTraceFilterExpressionType() {
-    //------------------------------------------------------------------------------() {
-        QVector<SEnumEntry>* pVEnumEntries = const_cast<QVector<SEnumEntry>*>(&ZS::System::<EMethodTraceFilterExpressionType>::s_arEnumEntries);
-        pVEnumEntries->append(/* 0 */ SEnumEntry( static_cast<int>(EMethodTraceFilterExpressionType::Undefined), "Undefined", "-"),
-        pVEnumEntries->append(/* 1 */ SEnumEntry( static_cast<int>(EMethodTraceFilterExpressionType::Include),   "Include",   "I"),
-        pVEnumEntries->append(/* 2 */ SEnumEntry( static_cast<int>(EMethodTraceFilterExpressionType::Exclude),   "Exclude",   "E")
-    }
-};
-static CInitEnumMethodTraceFilterExpressionType s_initEnumMethodTraceFilterExpressionType;
-#else // #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
 //------------------------------------------------------------------------------
 template<> const QVector<SEnumEntry> CEnum<EMethodTraceFilterExpressionType>::s_arEnumEntries =
 //------------------------------------------------------------------------------
@@ -1347,5 +953,4 @@ template<> const QVector<SEnumEntry> CEnum<EMethodTraceFilterExpressionType>::s_
     /* 1 */ SEnumEntry(static_cast<int>(EMethodTraceFilterExpressionType::Include),   "Include",   "I"),
     /* 2 */ SEnumEntry(static_cast<int>(EMethodTraceFilterExpressionType::Exclude),   "Exclude",   "E")
 };
-#endif // #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 /*! @endcond */

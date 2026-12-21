@@ -28,22 +28,15 @@ may result in using the software modules.
 #include <windows.h>
 #endif
 
-#include <QtCore/qglobal.h>
-#include <QtCore/qmetatype.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qmainwindow.h>
-#else
-#include <QtWidgets/qapplication.h>
-#include <QtWidgets/qmainwindow.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysEnumEntry.h"
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysVersion.h"
+
+#include <QtCore/qmetatype.h>
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qmainwindow.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

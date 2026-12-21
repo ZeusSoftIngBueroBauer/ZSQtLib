@@ -24,18 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qgroupbox.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qsplitter.h>
-#else
-#include <QtWidgets/qgroupbox.h>
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qsplitter.h>
-#endif
-
 #include "WidgetCentral.h"
 #include "App.h"
 #include "Test.h"
@@ -44,6 +32,11 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysErrLogWdgt.h"
 #include "ZSSys/ZSSysErrCode.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qgroupbox.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qsplitter.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

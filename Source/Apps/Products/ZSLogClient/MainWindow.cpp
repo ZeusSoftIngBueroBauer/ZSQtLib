@@ -24,27 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-#include <QtGui/qevent.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qfiledialog.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qmenubar.h>
-#include <QtGui/qprogressbar.h>
-#include <QtGui/qstatusbar.h>
-#else
-#include <QtWidgets/qfiledialog.h>
-#include <QtWidgets/qlabel.h>
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qlineedit.h>
-#include <QtWidgets/qmenubar.h>
-#include <QtWidgets/qprogressbar.h>
-#include <QtWidgets/qstatusbar.h>
-#endif
-
 #include "MainWindow.h"
 #include "App.h"
 #include "WidgetCentral.h"
@@ -62,6 +41,16 @@ may result in using the software modules.
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysLoggerIdxTree.h"
 #include "ZSSys/ZSSysVersion.h"
+
+#include <QtCore/qsettings.h>
+#include <QtGui/qevent.h>
+#include <QtWidgets/qfiledialog.h>
+#include <QtWidgets/qlabel.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qlineedit.h>
+#include <QtWidgets/qmenubar.h>
+#include <QtWidgets/qprogressbar.h>
+#include <QtWidgets/qstatusbar.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

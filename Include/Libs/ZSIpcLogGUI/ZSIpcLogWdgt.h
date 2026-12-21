@@ -27,22 +27,16 @@ may result in using the software modules.
 #ifndef ZSIpcLogGUI_Wdgt_h
 #define ZSIpcLogGUI_Wdgt_h
 
-#include <QtCore/qabstractitemmodel.h>
-#include <QtGui/qtextdocument.h>
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qitemdelegate.h>
-#include <QtGui/qtableview.h>
-#include <QtGui/qtreeview.h>
-#else
-#include <QtWidgets/qitemdelegate.h>
-#include <QtWidgets/qtableview.h>
-#include <QtWidgets/qtreeview.h>
-#endif
-
 #include "ZSIpcLogGUI/ZSIpcLogGUIDllMain.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysDataRateCalculator.h"
 #include "ZSSys/ZSSysRequest.h"
+
+#include <QtCore/qabstractitemmodel.h>
+#include <QtGui/qtextdocument.h>
+#include <QtWidgets/qitemdelegate.h>
+#include <QtWidgets/qtableview.h>
+#include <QtWidgets/qtreeview.h>
 
 class QCheckBox;
 class QComboBox;
@@ -88,10 +82,8 @@ signals:
     void textItemAdded( const QString& i_strText );
 public: // instance methods
     QString getDefaultThreadColorsFilePath() const;
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     void loadThreadColors( const QString& i_strAbsFilePath = "" );
     void saveThreadColors( const QString& i_strAbsFilePath = "" );
-    #endif
 public: // instance methods
     ZS::System::SErrResultInfo readLogFile( const QString& i_strAbsFilePath );
     ZS::System::SErrResultInfo writeLogFile( const QString& i_strAbsFilePath );

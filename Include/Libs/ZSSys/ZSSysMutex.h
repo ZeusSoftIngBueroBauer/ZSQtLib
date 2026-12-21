@@ -33,9 +33,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysDllMain.h"
 #include "ZSSys/ZSSysCommon.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 #ifdef ZS_TRACE_MUTEXES
 class CTrcAdminObj;
@@ -52,13 +50,8 @@ class ZSSYSDLL_API CMutex : public QMutex
     static QString NameSpace() { return "ZS::System"; }
     static QString ClassName() { return "CMutex"; }
 public: // ctors and dtor
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     CMutex(const QString& i_strObjName);
     CMutex(const QString& i_strObjName, EMethodTraceDetailLevel i_eTrcMthFileDetailLevel);
-    #else
-    CMutex(const QString& i_strObjName, QMutex::RecursionMode i_mode = QMutex::NonRecursive);
-    CMutex(const QString& i_strObjName, EMethodTraceDetailLevel i_eTrcMthFileDetailLevel, QMutex::RecursionMode i_mode = QMutex::NonRecursive);
-    #endif
     virtual ~CMutex();
 public: // instance methods
     void setObjectName(const QString& i_strObjName);
@@ -85,12 +78,12 @@ private: // instance members
     #ifdef ZS_TRACE_MUTEXES
     /*<! Trace detail level used if the method trace of the client got to be output
          directly to a trace method file and not through the trace server. */
-    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel;
+    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel = EMethodTraceDetailLevel::None;
     /*<! Reference to local trace method file. Used if the Mutex belongs to
          the trace server itself and tracing through trace server cannot be used. */
-    CTrcMthFile* m_pTrcMthFile;
+    CTrcMthFile* m_pTrcMthFile = nullptr;
      /*!< Trace admin object to control the method trace if used by trace server. */
-    CTrcAdminObj* m_pTrcAdminObj;
+    CTrcAdminObj* m_pTrcAdminObj = nullptr;
     #endif
 };
 
@@ -99,7 +92,6 @@ private: // instance members
            the method class using the ZSTrcServer.
 */
 //******************************************************************************
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 class ZSSYSDLL_API CRecursiveMutex : public QRecursiveMutex
 {
     static QString NameSpace() { return "ZS::System"; }
@@ -133,15 +125,14 @@ private: // instance members
     #ifdef ZS_TRACE_MUTEXES
     /*<! Trace detail level used if the method trace of the client got to be output
          directly to a trace method file and not through the trace server. */
-    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel;
+    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel = EMethodTraceDetailLevel::None;
     /*<! Reference to local trace method file. Used if the Mutex belongs to
          the trace server itself and tracing through trace server cannot be used. */
-    CTrcMthFile* m_pTrcMthFile;
+    CTrcMthFile* m_pTrcMthFile = nullptr;
      /*!< Trace admin object to control the method trace if used by trace server. */
-    CTrcAdminObj* m_pTrcAdminObj;
+    CTrcAdminObj* m_pTrcAdminObj = nullptr;
     #endif
 };
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 
 //******************************************************************************
 /*! @brief Wrapper around the QMutexLocker class with the possibility to trace
@@ -154,9 +145,7 @@ class ZSSYSDLL_API CMutexLocker
     static QString ClassName() { return "CMutexLocker"; }
 public: // ctors and dtor
     CMutexLocker(CMutex* i_pMutex);
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     CMutexLocker(CRecursiveMutex* i_pMutex);
-    #endif
     virtual ~CMutexLocker();
 public: // instance methods
     QString objectName() const;
@@ -168,25 +157,21 @@ public: // auxiliary methods
     EMethodTraceDetailLevel getMethodTraceDetailLevel() const;
 private: // instance members
     /*!< Mutex to be locked and unlocked. */
-    CMutex* m_pMtx;
+    CMutex* m_pMtx = nullptr;
     /*!< Recursive mutex to be locked and unlocked. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
-    CRecursiveMutex* m_pRecursiveMtx;
-    #endif
+    CRecursiveMutex* m_pRecursiveMtx = nullptr;
     #ifdef ZS_TRACE_MUTEXES
     /*<! Trace detail level used if the method trace of the client got to be output
          directly to a trace method file and not through the trace server. */
-    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel;
+    EMethodTraceDetailLevel m_eTrcMthFileDetailLevel = EMethodTraceDetailLevel::None;
     /*<! Reference to local trace method file. Used if the Mutex belongs to
          the trace server itself and tracing through trace server cannot be used. */
-    CTrcMthFile* m_pTrcMthFile;
+    CTrcMthFile* m_pTrcMthFile = nullptr;
      /*!< Trace admin object to control the method trace if used by trace server. */
-    CTrcAdminObj* m_pTrcAdminObj;
+    CTrcAdminObj* m_pTrcAdminObj = nullptr;
     #endif
 };
 
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_Mutex_h

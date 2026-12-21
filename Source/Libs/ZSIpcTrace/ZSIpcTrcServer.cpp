@@ -24,15 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qmutex.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtXml/qxmlstream.h>
-#else
-#include <QtCore/qxmlstream.h>
-#endif
-
 #include "ZSIpcTrace/ZSIpcTrcServer.h"
 #include "ZSSys/ZSSysErrLog.h"
 #include "ZSSys/ZSSysException.h"
@@ -41,6 +32,10 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcMthFile.h"
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qxmlstream.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -417,11 +412,7 @@ CIpcTrcServer::CIpcTrcServer(
         /* iTrcMthFileDetailLevelMutex   */ i_eTrcDetailLevelIpcServerMutex,
         /* iTrcMthFileDetailLevelGateway */ i_eTrcDetailLevelIpcServerGateway );
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtxListTrcDataCached = new QRecursiveMutex();
-    #else
-    m_pMtxListTrcDataCached = new QMutex(QMutex::Recursive);
-    #endif
 
     // Need direct connections to signals of index tree.
     // If in another thread a trace admin object is created, removed or modified

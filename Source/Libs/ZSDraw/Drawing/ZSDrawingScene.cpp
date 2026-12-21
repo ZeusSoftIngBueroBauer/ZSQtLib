@@ -30,6 +30,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryGroup.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
@@ -40,7 +41,6 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysGUIAux.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrLog.h"
-#include "ZSSys/ZSSysIdxTree.h"
 #include "ZSSys/ZSSysMathScaleDivLines.h"
 #include "ZSSys/ZSSysRefCountGuard.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -165,12 +165,7 @@ CDrawingScene::CDrawingScene(const QString& i_strName, QObject* i_pObjParent) :
         /* strMethod    */ "ctor",
         /* strAddInfo   */ "" );
 
-    m_pGraphObjsIdxTree = new CIdxTree(
-        /* strObjName       */ "DrawingScene",
-        /* pRootTreeEntry   */ nullptr,
-        /* strNodeSeparator */ "::",
-        /* bCreateMutex     */ false,
-        /* pObjParent       */ nullptr );
+    m_pGraphObjsIdxTree = new CGraphObjsIdxTree();
 
     QObject::connect(
         &Units.Length, &CUnitsLength::screenResolutionInPxPerMMChanged,
@@ -4041,11 +4036,7 @@ void CDrawingScene::mouseReleaseEvent( QGraphicsSceneMouseEvent* i_pEv )
 
                 QPainterPath path;
                 path.addRect(rctSelectionArea);
-                #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                setSelectionArea(path, Qt::ContainsItemShape);
-                #else
                 setSelectionArea(path, Qt::ReplaceSelection, Qt::ContainsItemShape);
-                #endif
                 bEventHandled = true;
 
                 QList<QGraphicsItem*> arpGraphicsItemsSelected = selectedItems();

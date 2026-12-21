@@ -24,23 +24,16 @@ may result in using the software modules.
 
 *******************************************************************************/
 
+#include "ZSIpcTraceGUI/ZSIpcTrcSettingsWdgt.h"
+#include "ZSIpcTrace/ZSIpcTrcClient.h"
+#include "ZSSysGUI/ZSSysSepLine.h"
+#include "ZSSys/ZSSysErrResult.h"
+#include "ZSSys/ZSSysException.h"
+#include "ZSSys/ZSSysTime.h"
+
 #include <QtCore/qtimer.h>
 #include <QtGui/qpainter.h>
 #include <QtGui/qvalidator.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#include <QtGui/qcheckbox.h>
-#include <QtGui/qcombobox.h>
-#include <QtGui/qformlayout.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qlineedit.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qspinbox.h>
-#include <QtGui/qsplitter.h>
-#include <QtGui/qtextedit.h>
-#else
 #include <QtWidgets/qapplication.h>
 #include <QtWidgets/qcheckbox.h>
 #include <QtWidgets/qcombobox.h>
@@ -52,14 +45,6 @@ may result in using the software modules.
 #include <QtWidgets/qspinbox.h>
 #include <QtWidgets/qsplitter.h>
 #include <QtWidgets/qtextedit.h>
-#endif
-
-#include "ZSIpcTraceGUI/ZSIpcTrcSettingsWdgt.h"
-#include "ZSIpcTrace/ZSIpcTrcClient.h"
-#include "ZSSysGUI/ZSSysSepLine.h"
-#include "ZSSys/ZSSysErrResult.h"
-#include "ZSSys/ZSSysException.h"
-#include "ZSSys/ZSSysTime.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

@@ -37,16 +37,6 @@ may result in using the software modules.
 #include <QtCore/qsettings.h>
 #include <QtCore/qstandardpaths.h>
 #include <QtGui/qstandarditemmodel.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qfiledialog.h>
-#include <QtGui/qheaderview.h>
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qmessagebox.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qtreewidget.h>
-#else
 #include <QtWidgets/qfiledialog.h>
 #include <QtWidgets/qheaderview.h>
 #include <QtWidgets/qlabel.h>
@@ -54,7 +44,6 @@ may result in using the software modules.
 #include <QtWidgets/qmessagebox.h>
 #include <QtWidgets/qpushbutton.h>
 #include <QtWidgets/qtreewidget.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

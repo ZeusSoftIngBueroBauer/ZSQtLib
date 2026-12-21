@@ -128,11 +128,7 @@ public: // ctors and dtor
             /* strMethod          */ "ctor",
             /* strMthInArgs       */ "" );
 
-        #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
         m_pMtx = new QRecursiveMutex();
-        #else
-        m_pMtx = new QMutex(QMutex::Recursive);
-        #endif
 
         size_t iStrLen = strlen(i_szKeyInTree);
         m_szKeyInTree = new char[iStrLen+1];
@@ -225,11 +221,7 @@ public: // instance methods
         return m_iRefCount;
     }
 private: // instance members
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QRecursiveMutex* m_pMtx;
-    #else
-    QMutex* m_pMtx;
-    #endif
     char* m_szKeyInTree;
     int m_iLockCount;
     bool m_bDeleteOnUnlock;

@@ -57,7 +57,12 @@ public: // class methods
     static int ReleaseInstance();
 public: // ctors and dtor
     CIdxTreeUnits(ZS::System::CIdxTreeEntry* i_pRootTreeEntry = nullptr);
+    CIdxTreeUnits(const CIdxTreeUnits& i_other);
     ~CIdxTreeUnits();
+public: // overridables of base class CIdxTree
+    ZS::System::CIdxTree* clone() const override;
+    ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
+    ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods
     CUnitsTreeEntryGrpBase* findUnitGrp( const QString& i_strUniqueName );
     CUnitsTreeEntryGrpScienceField* findPhysScienceField( const QString& i_strUniqueName );

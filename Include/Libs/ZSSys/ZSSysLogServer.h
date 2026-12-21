@@ -35,9 +35,7 @@ may result in using the software modules.
 #include <QtCore/qstring.h>
 
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CMsg;
 class CMutex;
@@ -287,11 +285,7 @@ protected: // reference counter
     int decrementRefCount();
 protected: // class members
     /*!< Mutex to protect the class and instance members of the class for multithreaded access. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     static QRecursiveMutex s_mtx;
-    #else
-    static QMutex s_mtx;
-    #endif
     /*!< Pointer to singleton instance. */
     static CLogServer* s_pTheInst;
     /*!< Hash with registered threads (key is thread id, value is name of thread). */
@@ -316,8 +310,6 @@ protected: // instance members
 
 }; // class CLogServer
 
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_LogServer_h

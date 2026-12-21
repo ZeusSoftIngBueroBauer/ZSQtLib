@@ -91,35 +91,40 @@ public: // ctors and dtor
 
 */
 CTestStep::CTestStep(
-    CTest*          i_pTest,
-    const QString&  i_strName,
-    const QString&  i_strOperation,
+    CTest* i_pTest,
+    const QString& i_strName,
+    const QString& i_strOperation,
     CTestStepGroup* i_pTSGrpParent,
-    const char*     i_szDoTestStepSlotFct) :
+    const char* i_szDoTestStepSlotFct) :
 //------------------------------------------------------------------------------
     CAbstractTestStepIdxTreeEntry(
         i_pTest, CIdxTreeEntry::EEntryType::Leave, i_strName, i_pTSGrpParent),
     m_strOperation(i_strOperation),
-    m_strDescription(),
-    m_hshConfigValues(),
-    m_strInstruction(),
-    m_strlstExpectedValues(),
-    m_strlstResultValues(),
-    m_fTimeTestStart_s(0.0),
-    m_fTimeTestEnd_s(0.0),
-    m_bBreakpoint(false),
-    m_breakpointEnabled(EEnabled::Yes)
+    m_strDoTestStepSlotFct(i_szDoTestStepSlotFct)
 {
     ++s_iInstCount;
 
     if (!QObject::connect(
-        /* pObjSender   */ this,
-        /* szSignal     */ SIGNAL(doTestStep(ZS::Test::CTestStep*)),
-        /* pObjReceiver */ i_pTest,
-        /* szSlot       */ i_szDoTestStepSlotFct))
-    {
+            this, SIGNAL(doTestStep(ZS::Test::CTestStep*)),
+            i_pTest, i_szDoTestStepSlotFct)) {
         throw ZS::System::CException(__FILE__, __LINE__, EResultSignalSlotConnectionFailed);
     }
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Copy constructor.
+
+    @note The doTestStep slot method of the copied test step is not connected
+          to the doTestStep signal. The test step method of the original test step
+          is not executed by the copied test step. Otherwise the same test step
+          woudl be executed twice.
+*/
+CTestStep::CTestStep(const CTestStep& i_other) :
+//------------------------------------------------------------------------------
+    CAbstractTestStepIdxTreeEntry(i_other),
+    m_strOperation(m_strOperation)
+{
+    ++s_iInstCount;
 }
 
 //------------------------------------------------------------------------------
@@ -128,18 +133,18 @@ CTestStep::CTestStep(
 CTestStep::~CTestStep()
 //------------------------------------------------------------------------------
 {
-    //m_strOperation;
-    //m_strDescription;
-    //m_hshConfigValues;
-    //m_strInstruction;
-    //m_strlstExpectedValues.clear();
-    //m_strlstResultValues.clear();
-    m_fTimeTestStart_s = 0.0;
-    m_fTimeTestEnd_s = 0.0;
-    m_bBreakpoint = false;
-    m_breakpointEnabled = static_cast<EEnabled>(0);
+}
 
-} // dtor
+/*==============================================================================
+public: // overridables of base class CidxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTestStep::clone() const
+//------------------------------------------------------------------------------
+{
+    return new CTestStep(*this);
+}
 
 /*==============================================================================
 public: // instance methods

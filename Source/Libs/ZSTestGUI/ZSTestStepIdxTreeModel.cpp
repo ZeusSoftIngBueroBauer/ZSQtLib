@@ -293,17 +293,25 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
     if (i_modelIdx.isValid()) {
         pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
-    if (pTreeEntry != nullptr && !pTreeEntry->isRoot()) {
-        CAbstractTestStepIdxTreeEntry* pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+    if (pTreeEntry != nullptr) {
+        CAbstractTestStepIdxTreeEntry* pTestStepEntry = nullptr;
         CTestStepGroup* pTestStepGroup = nullptr;
         CTestStep* pTestStep = nullptr;
-        if (pTestStepEntry->isGroup()) {
-            pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTestStepEntry);
+        if (!pTreeEntry->isRoot()) {
+            pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+            if (pTestStepEntry != nullptr) {
+                if (pTestStepEntry->isGroup()) {
+                    pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTestStepEntry);
+                }
+                else if (pTestStepEntry->isLeave()) {
+                    pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
+                }
+            }
         }
-        else if (pTestStepEntry->isLeave()) {
-            pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
+        CEnumTestResult testResult = ETestResult::Undefined;
+        if (pTestStepEntry != nullptr) {
+            testResult = pTestStepEntry->getTestResult();
         }
-        CEnumTestResult testResult = pTestStepEntry->getTestResult();
         switch (i_modelIdx.column()) {
             case EColumnName: {
                 if (i_iRole == Qt::DisplayRole || i_iRole == Qt::EditRole) {

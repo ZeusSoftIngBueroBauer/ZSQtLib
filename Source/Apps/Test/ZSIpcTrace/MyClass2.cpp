@@ -331,7 +331,6 @@ void CMyClass2Thread::quit()
     return QThread::quit();
 }
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
 //------------------------------------------------------------------------------
 bool CMyClass2Thread::wait( QDeadlineTimer i_deadline )
 //------------------------------------------------------------------------------
@@ -357,7 +356,6 @@ bool CMyClass2Thread::wait( QDeadlineTimer i_deadline )
     }
     return bResult;
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
 
 //------------------------------------------------------------------------------
 bool CMyClass2Thread::wait( unsigned long i_time_ms )
@@ -466,11 +464,7 @@ CMyClass2::CMyClass2( const QString& i_strObjName, CMyClass2Thread* i_pMyClass2T
         m_pTmrMessages, &QTimer::timeout,
         this, &CMyClass2::onTmrMessagesTimeout);
 
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtxCounters = new CRecursiveMutex(ClassName() + "-" + objectName() + "-Counters");
-    #else
-    m_pMtxCounters = new CMutex(ClassName() + "-" + objectName() + "-Counters", QMutex::Recursive);
-    #endif
     m_pMtxWaitClass3ThreadRunning = new CMutex(ClassName() + "-" + objectName() + "-WaitClass3ThreadRunning");
     m_pWaitClass3ThreadRunning = new CWaitCondition(ClassName() + "-" + objectName() + "-Class3ThreadRunning");
 

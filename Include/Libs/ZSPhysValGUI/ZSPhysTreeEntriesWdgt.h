@@ -27,15 +27,9 @@ may result in using the software modules.
 #ifndef ZSPhysValGUI_PhysTreeEntriesWdgt_h
 #define ZSPhysValGUI_PhysTreeEntriesWdgt_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qwidget.h>
-#else
-#include <QtWidgets/qwidget.h>
-#endif
-
 #include "ZSPhysValGUI/ZSPhysValGUIDllMain.h"
+
+#include <QtWidgets/qwidget.h>
 
 class QLineEdit;
 class QPushButton;

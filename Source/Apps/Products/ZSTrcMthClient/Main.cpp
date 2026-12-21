@@ -50,7 +50,6 @@ int main( int argc, char* argv[] )
     int iAppResult = 0;
 
     //static const ZS::System::SEnumEntry s_arEnumStrQtLibraryLocations[] = {
-    //    #if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
     //    /*  0 */ ZS::System::SEnumEntry( QLibraryInfo::PrefixPath,              "PrefixPath"             ),
     //    /*  1 */ ZS::System::SEnumEntry( QLibraryInfo::DocumentationPath,       "DocumentationPath"      ),
     //    /*  2 */ ZS::System::SEnumEntry( QLibraryInfo::HeadersPath,             "HeadersPath"            ),
@@ -65,20 +64,6 @@ int main( int argc, char* argv[] )
     //    /* 11 */ ZS::System::SEnumEntry( QLibraryInfo::TranslationsPath,        "TranslationsPath"       ),
     //    /* 12 */ ZS::System::SEnumEntry( QLibraryInfo::ExamplesPath,            "ExamplesPath"           ),
     //    /* 13 */ ZS::System::SEnumEntry( QLibraryInfo::TestsPath,               "TestsPath"              )
-    //    #elif QT_VERSION >= 0x040000
-    //    /*  0 */ ZS::System::SEnumEntry( QLibraryInfo::PrefixPath,              "PrefixPath"             ),
-    //    /*  1 */ ZS::System::SEnumEntry( QLibraryInfo::DocumentationPath,       "DocumentationPath"      ),
-    //    /*  2 */ ZS::System::SEnumEntry( QLibraryInfo::HeadersPath,             "HeadersPath"            ),
-    //    /*  3 */ ZS::System::SEnumEntry( QLibraryInfo::LibrariesPath,           "LibrariesPath"          ),
-    //    /*  4 */ ZS::System::SEnumEntry( QLibraryInfo::BinariesPath,            "BinariesPath"           ),
-    //    /*  5 */ ZS::System::SEnumEntry( QLibraryInfo::PluginsPath,             "PluginsPath"            ),
-    //    /*  6 */ ZS::System::SEnumEntry( QLibraryInfo::DataPath,                "DataPath"               ),
-    //    /*  7 */ ZS::System::SEnumEntry( QLibraryInfo::TranslationsPath,        "TranslationsPath"       ),
-    //    /*  8 */ ZS::System::SEnumEntry( QLibraryInfo::SettingsPath,            "SettingsPath"           ),
-    //    /*  9 */ ZS::System::SEnumEntry( QLibraryInfo::DemosPath,               "DemosPath"              ),
-    //    /* 10 */ ZS::System::SEnumEntry( QLibraryInfo::ExamplesPath,            "ExamplesPath"           ),
-    //    /* 11 */ ZS::System::SEnumEntry( QLibraryInfo::ImportsPath,             "ImportsPath"            )
-    //    #endif
     //};
 
     //QHash<QString, QString> libLocs;

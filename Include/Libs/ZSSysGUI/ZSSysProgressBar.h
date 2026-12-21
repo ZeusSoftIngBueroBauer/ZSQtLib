@@ -27,15 +27,9 @@ may result in using the software modules.
 #ifndef ZSSysGUI_ProgressBar_h
 #define ZSSysGUI_ProgressBar_h
 
-#include <QtCore/qstring.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qprogressbar.h>
-#else
-#include <QtWidgets/qprogressbar.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include <QtCore/qstring.h>
+#include <QtWidgets/qprogressbar.h>
 
 class QTimer;
 

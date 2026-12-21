@@ -28,12 +28,7 @@ may result in using the software modules.
 #define ZSApps_TestSysEnums_MainWindow_h
 
 #include "ZSSys/ZSSysDllMain.h"
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qmainwindow.h>
-#else
 #include <QtWidgets/qmainwindow.h>
-#endif
 
 class QAction;
 class QFileDialog;

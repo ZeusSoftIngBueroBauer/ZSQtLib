@@ -544,12 +544,8 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
             switch (i_modelIdx.column()) {
                 case EColumnEnabled: {
                     if (pLogger != nullptr) {
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             try {
                                 CEnumEnabled enabled = static_cast<EEnabled>(i_varData.toBool());
                                 pLogger->setEnabled(enabled.enumerator());
@@ -562,11 +558,7 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
                 }
                 case EColumnLogLevel: {
                     if (pLogger != nullptr) {
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.type() == QVariant::Int) {
-                        #else
                         if (i_varData.typeId() == QMetaType::Int) {
-                        #endif
                             try {
                                 CEnumLogDetailLevel eDetailLevel(i_varData.toInt());
                                 pLogger->setLogLevel(eDetailLevel.enumerator());
@@ -574,11 +566,7 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
                             catch (CException&) {
                             }
                         }
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.type() == QVariant::String) {
-                        #else
                         if (i_varData.typeId() == QMetaType::QString) {
-                        #endif
                             try {
                                 CEnumLogDetailLevel eDetailLevel(i_varData.toString());
                                 pLogger->setLogLevel(eDetailLevel.enumerator());
@@ -591,11 +579,7 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
                 }
                 case EColumnDataFilter: {
                     if (pLogger != nullptr) {
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.type() == QVariant::String) {
-                        #else
                         if (i_varData.typeId() == QMetaType::QString) {
-                        #endif
                             pLogger->setDataFilter(i_varData.toString());
                         }
                     }
@@ -603,12 +587,8 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
                 }
                 case EColumnAddThreadName: {
                     if (pLogger != nullptr) {
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pLogger->setAddThreadName(i_varData.toBool());
                         }
                     }
@@ -616,12 +596,8 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
                 }
                 case EColumnAddDateTime: {
                     if (pLogger != nullptr) {
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pLogger->setAddDateTime(i_varData.toBool());
                         }
                     }
@@ -629,12 +605,8 @@ bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVarian
                 }
                 case EColumnAddSystemTime: {
                     if (pLogger != nullptr) {
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (i_varData.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (i_varData.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pLogger->setAddSystemTime(i_varData.toBool());
                         }
                     }

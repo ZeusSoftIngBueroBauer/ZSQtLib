@@ -34,9 +34,7 @@ may result in using the software modules.
 #include <QtQml/qqmlengine.h>
 #include <QtCore/qmutex.h>
 #include <QtCore/qthread.h>
-#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <QtCore/qregularexpression.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -369,11 +367,44 @@ CTrcAdminObj::CTrcAdminObj(
     m_strClassName(i_strClassName),
     m_strObjName(i_strObjName)
 {
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     m_pMtx = new QRecursiveMutex();
-    #else
-    m_pMtx = new QMutex(QMutex::Recursive);
-    #endif
+    QThread* pThread = QThread::currentThread();
+    if (pThread != nullptr) {
+        m_strObjThreadName = pThread->objectName();
+        if (m_strObjThreadName.isEmpty()) {
+            m_strObjThreadName = CTrcServer::GetCurrentThreadName();
+        }
+        if (m_strObjThreadName.isEmpty()) {
+            m_strObjThreadName = QString("Thread") + threadId2Str(QThread::currentThreadId());
+        }
+    }
+}
+
+//------------------------------------------------------------------------------
+CTrcAdminObj::CTrcAdminObj(const CTrcAdminObj& i_other) :
+//------------------------------------------------------------------------------
+    QObject(),
+    CIdxTreeEntry(i_other),
+    m_strNameSpace(i_other.m_strNameSpace),
+    m_strClassName(i_other.m_strClassName),
+    m_strObjName(i_other.m_strObjName),
+    m_strObjThreadName(i_other.m_strObjThreadName),
+    m_enabled(i_other.m_enabled),
+    m_eTrcDetailLevelMethodCalls(i_other.m_eTrcDetailLevelMethodCalls),
+    m_eTrcDetailLevelRuntimeInfo(i_other.m_eTrcDetailLevelRuntimeInfo),
+    m_strObjNameFilter(i_other.m_strObjNameFilter),
+    m_strlstObjNameFilterInclude(i_other.m_strlstObjNameFilterInclude),
+    m_strlstObjNameFilterExclude(i_other.m_strlstObjNameFilterExclude),
+    m_strMethodNameFilter(i_other.m_strMethodNameFilter),
+    m_strlstMethodNameFilterInclude(i_other.m_strlstMethodNameFilterInclude),
+    m_strlstMethodNameFilterExclude(i_other.m_strlstMethodNameFilterExclude),
+    m_strDataFilter(i_other.m_strDataFilter),
+    m_strlstDataFilterInclude(i_other.m_strlstDataFilterInclude),
+    m_strlstDataFilterExclude(i_other.m_strlstDataFilterExclude)
+{
+    if (i_other.m_pMtx != nullptr) {
+        m_pMtx = new QRecursiveMutex();
+    }
     QThread* pThread = QThread::currentThread();
     if (pThread != nullptr) {
         m_strObjThreadName = pThread->objectName();
@@ -449,6 +480,17 @@ CTrcAdminObj::~CTrcAdminObj()
     catch (...) {
     }
     m_pMtx = nullptr;
+}
+
+/*==============================================================================
+public: // overridable instance methods
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTrcAdminObj::clone() const
+//------------------------------------------------------------------------------
+{
+    return new CTrcAdminObj(*this);
 }
 
 /*==============================================================================
@@ -1865,16 +1907,11 @@ bool CTrcAdminObj::isObjectNameSuppressedByFilter( const QString& i_strObjName )
         bSuppressed = true;
         for (const QString& strFilter : m_strlstObjNameFilterInclude) {
             int idxMatch = -1;
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QRegExp regExp(strFilter);
-            idxMatch = regExp.indexIn(i_strObjName);
-            #else
             QRegularExpression regExp(strFilter);
             QRegularExpressionMatch regExpMatch = regExp.match(i_strObjName);
             if (regExpMatch.hasMatch()) {
                 idxMatch = regExpMatch.capturedStart();
             }
-            #endif
             if (idxMatch >= 0) {
                 bSuppressed = false;
                 break;
@@ -1884,16 +1921,11 @@ bool CTrcAdminObj::isObjectNameSuppressedByFilter( const QString& i_strObjName )
     if (!bSuppressed && !m_strlstObjNameFilterExclude.isEmpty()) {
         for (const QString& strFilter : m_strlstObjNameFilterExclude) {
             int idxMatch = -1;
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QRegExp regExp(strFilter);
-            idxMatch = regExp.indexIn(i_strObjName);
-            #else
             QRegularExpression regExp(strFilter);
             QRegularExpressionMatch regExpMatch = regExp.match(i_strObjName);
             if (regExpMatch.hasMatch()) {
                 idxMatch = regExpMatch.capturedStart();
             }
-            #endif
             if (idxMatch >= 0) {
                 bSuppressed = true;
                 break;
@@ -2011,16 +2043,11 @@ bool CTrcAdminObj::isMethodNameSuppressedByFilter( const QString& i_strMethodNam
         bSuppressed = true;
         for (const QString& strFilter : m_strlstMethodNameFilterInclude) {
             int idxMatch = -1;
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QRegExp regExp(strFilter);
-            idxMatch = regExp.indexIn(i_strMethodName);
-            #else
             QRegularExpression regExp(strFilter);
             QRegularExpressionMatch regExpMatch = regExp.match(i_strMethodName);
             if (regExpMatch.hasMatch()) {
                 idxMatch = regExpMatch.capturedStart();
             }
-            #endif
             if (idxMatch >= 0) {
                 bSuppressed = false;
                 break;
@@ -2030,16 +2057,11 @@ bool CTrcAdminObj::isMethodNameSuppressedByFilter( const QString& i_strMethodNam
     if (!bSuppressed && !m_strlstMethodNameFilterExclude.isEmpty()) {
         for (const QString& strFilter : m_strlstMethodNameFilterExclude) {
             int idxMatch = -1;
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QRegExp regExp(strFilter);
-            idxMatch = regExp.indexIn(i_strMethodName);
-            #else
             QRegularExpression regExp(strFilter);
             QRegularExpressionMatch regExpMatch = regExp.match(i_strMethodName);
             if (regExpMatch.hasMatch()) {
                 idxMatch = regExpMatch.capturedStart();
             }
-            #endif
             if (idxMatch >= 0) {
                 bSuppressed = true;
                 break;
@@ -2157,16 +2179,11 @@ bool CTrcAdminObj::isTraceDataSuppressedByFilter( const QString& i_strData ) con
         bSuppressed = true;
         for (const QString& strFilter : m_strlstDataFilterInclude) {
             int idxMatch = -1;
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QRegExp regExp(strFilter);
-            idxMatch = regExp.indexIn(i_strData);
-            #else
             QRegularExpression regExp(strFilter);
             QRegularExpressionMatch regExpMatch = regExp.match(i_strData);
             if (regExpMatch.hasMatch()) {
                 idxMatch = regExpMatch.capturedStart();
             }
-            #endif
             if (idxMatch >= 0) {
                 bSuppressed = false;
                 break;
@@ -2176,16 +2193,11 @@ bool CTrcAdminObj::isTraceDataSuppressedByFilter( const QString& i_strData ) con
     if (!bSuppressed && !m_strlstDataFilterExclude.isEmpty()) {
         for (const QString& strFilter : m_strlstDataFilterExclude) {
             int idxMatch = -1;
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            QRegExp regExp(strFilter);
-            idxMatch = regExp.indexIn(i_strData);
-            #else
             QRegularExpression regExp(strFilter);
             QRegularExpressionMatch regExpMatch = regExp.match(i_strData);
             if (regExpMatch.hasMatch()) {
                 idxMatch = regExpMatch.capturedStart();
             }
-            #endif
             if (idxMatch >= 0) {
                 bSuppressed = true;
                 break;
@@ -2264,15 +2276,10 @@ protected: // ctors and dtor
     @param i_strClassName [in] Class name of the class to be traced.
 */
 CTrcAdminObjRefAnchor::CTrcAdminObjRefAnchor(
-    const QString& i_strNameSpace,
-    const QString& i_strClassName ) :
+    const QString& i_strNameSpace, const QString& i_strClassName) :
 //------------------------------------------------------------------------------
-    m_mtx(),
     m_strNameSpace(i_strNameSpace),
-    m_strClassName(i_strClassName),
-    m_pTrcAdminObj(nullptr),
-    m_idxInTree(-1),
-    m_iRefCount(0)
+    m_strClassName(i_strClassName)
 {
 }
 
@@ -2282,12 +2289,6 @@ CTrcAdminObjRefAnchor::CTrcAdminObjRefAnchor(
 CTrcAdminObjRefAnchor::~CTrcAdminObjRefAnchor()
 //------------------------------------------------------------------------------
 {
-    //m_mtx;
-    //m_strNameSpace;
-    //m_strClassName;
-    m_pTrcAdminObj = nullptr;
-    m_idxInTree = 0;
-    m_iRefCount = 0;
 }
 
 /*==============================================================================

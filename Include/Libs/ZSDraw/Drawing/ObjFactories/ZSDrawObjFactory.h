@@ -103,8 +103,11 @@ protected: // ctor
         EGraphObjType i_eGraphObjType,
         const QString& i_strGraphObjType,
         const QPixmap& i_pxmToolIcon = QPixmap() );
+    CObjFactory(const CObjFactory& i_other);
 public: // dtor
     virtual ~CObjFactory();
+public:
+    CIdxTreeEntry* clone() const override;
 public: // interface methods
     virtual QString graphObjTypeName() const = 0;
     virtual QString graphObjNamePrefix() const = 0;

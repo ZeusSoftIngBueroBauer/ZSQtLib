@@ -187,11 +187,7 @@ protected slots:
 protected: // overridables of inherited class QObject (state machine)
     virtual bool event( QEvent* i_pEv );
 protected: // instance members
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     QRecursiveMutex* m_pMtx;
-    #else
-    QMutex* m_pMtx;
-    #endif
     bool m_bKeepReqDscrInExecTree;
     bool m_bMsgReqContinuePending;
     bool m_bInProgress;

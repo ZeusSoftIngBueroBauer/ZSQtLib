@@ -27,15 +27,8 @@ may result in using the software modules.
 #ifndef ZSSys_GUIApp_h
 #define ZSSys_GUIApp_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qapplication.h>
-#else
-#include <QtWidgets/qapplication.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include <QtWidgets/qapplication.h>
 
 namespace ZS
 {

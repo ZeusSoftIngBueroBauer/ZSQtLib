@@ -24,15 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qmutex.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtXml/qxmlstream.h>
-#else
-#include <QtCore/qxmlstream.h>
-#endif
-
 #include "ZSIpcLog/ZSIpcLogClient.h"
 #include "ZSIpc/ZSIpcSrvCltMsg.h"
 #include "ZSSys/ZSSysErrLog.h"
@@ -42,6 +33,10 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTime.h"
 #include "ZSSys/ZSSysLogger.h"
 #include "ZSSys/ZSSysLoggerIdxTree.h"
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qmutex.h>
+#include <QtCore/qxmlstream.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

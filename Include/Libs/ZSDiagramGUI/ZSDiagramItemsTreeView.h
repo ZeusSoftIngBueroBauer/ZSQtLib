@@ -29,13 +29,8 @@ may result in using the software modules.
 
 #include "ZSDiagramGUI/ZSDiagramGUIDllMain.h"
 
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qstyleditemdelegate.h>
 #include <QtWidgets/qtreeview.h>
-#endif
 
 class QLineEdit;
 

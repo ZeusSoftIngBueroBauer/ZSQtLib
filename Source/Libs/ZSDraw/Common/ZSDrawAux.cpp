@@ -309,11 +309,7 @@ QString ZS::Draw::qGraphicsItemChange2Str(int i_change, const QVariant& i_value,
             s_arEnumStrGraphicsItemChange, _ZSArrLen(s_arEnumStrGraphicsItemChange), i_change);
     }
     if (!str.isEmpty()) str += ", ";
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    str += qVariantType2Str(i_value.type());
-    #else
     str += qVariantType2Str(i_value.typeId());
-    #endif
     if (((i_change == QGraphicsItem::ItemEnabledChange) || (i_change == QGraphicsItem::ItemEnabledHasChanged))
      || ((i_change == QGraphicsItem::ItemSelectedChange) || (i_change == QGraphicsItem::ItemSelectedHasChanged))
      || ((i_change == QGraphicsItem::ItemVisibleChange) || (i_change == QGraphicsItem::ItemVisibleHasChanged))) {
@@ -341,18 +337,6 @@ QString ZS::Draw::qGraphicsItemChange2Str(int i_change, const QVariant& i_value,
             str += " {null}";
         }
     }
-#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    if (i_value.type() == QVariant::Point) {
-        str += " {" + qPoint2Str(i_value.toPoint()) + "}";
-    } else if (i_value.type() == QVariant::PointF) {
-        str += " {" + qPoint2Str(i_value.toPointF()) + "}";
-    } else if (i_value.type() == QVariant::Bool) {
-        str += " {" + bool2Str(i_value.toBool()) + "}";
-    } else if (i_value.type() == QVariant::Transform) {
-        str += " {" + qTransformation2StrList(i_value.value<QTransform>()).join(", ") + "}";
-    } else if (i_value.type() == QVariant::Cursor) {
-        str += " {Pos {" + qPoint2Str(i_value.value<QCursor>().pos()) + "}}";
-#else
     if (i_value.typeId() == QMetaType::QPoint) {
         str += " {" + qPoint2Str(i_value.toPoint()) + "}";
     } else if (i_value.typeId() == QMetaType::QPointF) {
@@ -363,7 +347,6 @@ QString ZS::Draw::qGraphicsItemChange2Str(int i_change, const QVariant& i_value,
         str += " {" + qTransformation2StrList(i_value.value<QTransform>()).join(", ") + "}";
     } else if (i_value.typeId() == QMetaType::QCursor) {
         str += " {Pos {" + qPoint2Str(i_value.value<QCursor>().pos()) + "}}";
-#endif
     } else {
         QString strVal = i_value.toString();
         str += strVal.isEmpty() ? "" : " {" + strVal + "}";
@@ -3371,11 +3354,7 @@ QColor ZS::Draw::XmlStreamParser::getColor(
     }
     else {
         QString strAttrVal = i_xmlStreamAttrs.value(i_strAttrName).toString();
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        clr.setNamedColor(strAttrVal);
-        #else
         clr = QColor::fromString(strAttrVal);
-        #endif
     }
     return clr;
 }

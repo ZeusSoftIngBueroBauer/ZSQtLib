@@ -754,12 +754,7 @@ void CTreeViewIdxTreeLoggers::onExpanded( const QModelIndex& i_modelIdx )
 //------------------------------------------------------------------------------
 {
     if (i_modelIdx.isValid()) {
-        #if QT_VERSION >= 0x040000 && QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-        //resizeColumnToContents(i_modelIdx.column());
-        #elif QT_VERSION >= QT_VERSION_CHECK(5, 0, 0) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
         // Cannot invoke resizeColumnToContents as this leads to an exception.
-        #endif
-
         CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
         if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
@@ -796,12 +791,8 @@ void CTreeViewIdxTreeLoggers::keyPressEvent( QKeyEvent* i_pEv )
                     if (pTreeEntry->isLeave()) {
                         if (modelIdxSelected.column() == CModelIdxTreeLoggers::EColumnEnabled) {
                             QVariant val = pModelAbstract->data(modelIdxSelected, Qt::DisplayRole);
-                            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                            if (val.canConvert(QVariant::Bool)) {
-                            #else
                             // static_cast to avoid deprecation warning
                             if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                            #endif
                                 pModelAbstract->setData(modelIdxSelected, !val.toBool(), Qt::EditRole);
                             }
                             bEventHandled = true;
@@ -859,12 +850,8 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                 case CModelIdxTreeLoggers::EColumnEnabled: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (val.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
@@ -874,12 +861,8 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                 case CModelIdxTreeLoggers::EColumnAddThreadName: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxAddThreadNameHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (val.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
@@ -889,12 +872,8 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                 case CModelIdxTreeLoggers::EColumnAddDateTime: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxAddDateTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (val.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;
@@ -904,12 +883,8 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                 case CModelIdxTreeLoggers::EColumnAddSystemTime: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxAddSystemTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
-                        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                        if (val.canConvert(QVariant::Bool)) {
-                        #else
                         // static_cast to avoid deprecation warning
                         if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
-                        #endif
                             pModelAbstract->setData(m_modelIdxSelectedOnMouseReleaseEvent, !val.toBool(), Qt::EditRole);
                         }
                         bEventHandled = true;

@@ -30,14 +30,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysDllMain.h"
 #include "ZSSys/ZSSysIdxTree.h"
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
 #include <QtCore/qmutex.h>
-#endif
 
-namespace ZS
+namespace ZS::System
 {
-namespace System
-{
+#if 0 // __TODO__
 //******************************************************************************
 class ZSSYSDLL_API CEnumerationIdxTree : public CIdxTree
 //******************************************************************************
@@ -46,37 +43,38 @@ public: // class methods
     static QString NameSpace() { return "ZS::System"; }
     static QString ClassName() { return "CEnumerationIdxTree"; }
 public: // class methods
-    static CEnumerationIdxTree* GetInstance( const QString& i_strName = "ZS::System::EnumerationIdxTree" );
+    static CEnumerationIdxTree* GetInstance(const QString& i_strName = "ZS::System::EnumerationIdxTree");
     static CEnumerationIdxTree* CreateInstance(
         const QString& i_strName = "ZS::System::EnumerationIdxTree",
         CIdxTreeEntry* i_pRootTreeEntry = nullptr,
         const QString& i_strNodeSeparator = "::",
-        bool           i_bCreateMutex = true,
-        QObject*       i_pObjParent = nullptr );
-    static void DestroyInstance( const QString& i_strName = "ZS::System::EnumerationIdxTree" );
-    static void DestroyInstance( CEnumerationIdxTree* i_pIdxTree );
+        bool i_bCreateMutex = true,
+        QObject* i_pObjParent = nullptr );
+    static void DestroyInstance(const QString& i_strName = "ZS::System::EnumerationIdxTree");
+    static void DestroyInstance(CEnumerationIdxTree* i_pIdxTree);
 protected: // ctors and dtor
     CEnumerationIdxTree(
         const QString& i_strName,
         CIdxTreeEntry* i_pRootTreeEntry,
         const QString& i_strNodeSeparator,
-        bool           i_bCreateMutex,
-        QObject*       i_pObjParent );
+        bool i_bCreateMutex,
+        QObject* i_pObjParent );
+    CEnumerationIdxTree(const CEnumerationIdxTree& i_other);
     virtual ~CEnumerationIdxTree();
+public: // overridables of base class CIdxTree
+    CIdxTree* clone() const override;
+    CIdxTreeEntry* createBranch(const QString& i_strName) const override;
+    CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 protected: // class members
     /*!< Mutex to protect the class and instance methods of the class for multithreaded access. */
-    #if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
     static QRecursiveMutex s_mtx;
-    #else
-    static QMutex s_mtx;
-    #endif
     /*!< Hash with all created enumeration index trees (key is name of instance). */
     static QHash<QString, CEnumerationIdxTree*> s_hshpInstances;
 
 }; // class CEnumerationIdxTree
 
-} // namespace System
+#endif // #if 0 // __TODO__
 
-} // namespace ZS
+} // namespace ZS::System
 
 #endif // #ifndef ZSSys_EnumerationIdxTree_h

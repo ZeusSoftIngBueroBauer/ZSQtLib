@@ -158,10 +158,7 @@ public: // class methods
           - with Result = ArgOutOfRange if the alias is out of range.
 */
 QString SEnumEntry::enumerator2Str(
-    const SEnumEntry* i_pEnumArr,
-    int               i_iArrLen,
-    int               i_iEnumerator,
-    int               i_idxAlias )
+    const SEnumEntry* i_pEnumArr, int i_iArrLen, int i_iEnumerator, int i_idxAlias)
 //------------------------------------------------------------------------------
 {
     QString strMth = "enumerator2Str";
@@ -236,11 +233,7 @@ QVariant SEnumEntry::enumerator2Val(
     const SEnumEntry* i_pEnumArr,
     int i_iArrLen,
     int i_iEnumerator,
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    QVariant::Type i_type,
-    #else
     QMetaType::Type i_type,
-    #endif
     bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
@@ -274,16 +267,10 @@ QVariant SEnumEntry::enumerator2Val(
     if (pEntry->m_val.isValid()) {
         val = pEntry->m_val;
 
-        #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-        if (i_type != QVariant::Invalid) {
-            bOk = val.canConvert(i_type);
-        }
-        #else
         if (i_type != QMetaType::UnknownType) {
             // use static_cast to avoid deprecation warning
             bOk = val.canConvert(static_cast<QMetaType>(i_type));
         }
-        #endif
         else {
             bOk = true;
         }
@@ -315,12 +302,12 @@ QVariant SEnumEntry::enumerator2Val(
           - with Result = ArgOutOfRange if the alias is out of range.
 */
 int SEnumEntry::str2Enumerator(
-    const SEnumEntry*   i_pEnumArr,
-    int                 i_iArrLen,
-    const QString&      i_strName,
-    int                 i_idxAlias,
+    const SEnumEntry* i_pEnumArr,
+    int i_iArrLen,
+    const QString& i_strName,
+    int i_idxAlias,
     Qt::CaseSensitivity i_caseSensitivity,
-    bool*               o_pbOk )
+    bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
     QString strMth = "str2Enumerator";
@@ -391,17 +378,13 @@ int SEnumEntry::str2Enumerator(
           - with Result = ArgOutOfRange if the alias is out of range.
 */
 QVariant SEnumEntry::str2Val(
-    const SEnumEntry*   i_pEnumArr,
-    int                 i_iArrLen,
-    const QString&      i_strName,
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    QVariant::Type i_type,
-    #else
+    const SEnumEntry* i_pEnumArr,
+    int i_iArrLen,
+    const QString& i_strName,
     QMetaType::Type i_type,
-    #endif
-    int                 i_idxAlias,
+    int i_idxAlias,
     Qt::CaseSensitivity i_caseSensitivity,
-    bool*               o_pbOk )
+    bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
     QVariant val;
@@ -412,16 +395,10 @@ QVariant SEnumEntry::str2Val(
         if (pEntry->m_val.isValid()) {
             val = pEntry->m_val;
 
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            if (i_type != QVariant::Invalid) {
-                bOk = val.canConvert(i_type);
-            }
-            #else
             if (i_type != QMetaType::UnknownType) {
                 // use static_cast to avoid deprecation warning
                 bOk = val.canConvert(static_cast<QMetaType>(i_type));
             }
-            #endif
             else
             {
                 bOk = true;
@@ -450,9 +427,9 @@ QVariant SEnumEntry::str2Val(
 */
 int SEnumEntry::val2Enumerator(
     const SEnumEntry* i_pEnumArr,
-    int               i_iArrLen,
-    const QVariant&   i_val,
-    bool*             o_pbOk )
+    int i_iArrLen,
+    const QVariant& i_val,
+    bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
     int iEnumerator = -1;
@@ -488,10 +465,10 @@ int SEnumEntry::val2Enumerator(
 */
 QString SEnumEntry::val2Str(
     const SEnumEntry* i_pEnumArr,
-    int               i_iArrLen,
-    const QVariant&   i_val,
-    int               i_idxAlias,
-    bool*             o_pbOk )
+    int i_iArrLen,
+    const QVariant& i_val,
+    int i_idxAlias,
+    bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
     QString strVal;
@@ -517,9 +494,7 @@ QString SEnumEntry::val2Str(
     @return true if the Enumerator is in the valid range, false otherwise.
 */
 bool SEnumEntry::isValidEnumerator(
-    const SEnumEntry* i_pEnumArr,
-    int               i_iArrLen,
-    int               i_iEnumerator )
+    const SEnumEntry* i_pEnumArr, int i_iArrLen, int i_iEnumerator )
 //------------------------------------------------------------------------------
 {
     bool bOk = false;
@@ -547,10 +522,10 @@ public: // class methods
                            other thread may access the string hashes as long as it is filled.
 */
 void SEnumEntry::initStr2EnumeratorMaps(
-    const SEnumEntry*             i_pEnumArr,
-    int                           i_iArrLen,
+    const SEnumEntry* i_pEnumArr,
+    int i_iArrLen,
     QVector<QHash<QString, int>>& io_arMaps,
-    QMutex*                       i_pMtxMaps )
+    QMutex* i_pMtxMaps )
 //------------------------------------------------------------------------------
 {
     QString strMth = "initStr2EnumeratorMaps";
@@ -651,10 +626,10 @@ public: // class methods
 */
 int SEnumEntry::str2Enumerator(
     const QVector<QHash<QString, int>>& i_arMaps,
-    const QString&                      i_strName,
-    int                                 i_idxAlias,
-    Qt::CaseSensitivity                 i_caseSensitivity,
-    bool*                               o_pbOk )
+    const QString& i_strName,
+    int i_idxAlias,
+    Qt::CaseSensitivity i_caseSensitivity,
+    bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
     QString strMth = "str2Enumerator";
@@ -741,17 +716,13 @@ int SEnumEntry::str2Enumerator(
 */
 QVariant SEnumEntry::str2Val(
     const QVector<QHash<QString, int>>& i_arMaps,
-    const SEnumEntry*                   i_pEnumArr,
-    int                                 i_iArrLen,
-    const QString&                      i_strName,
-    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    QVariant::Type                      i_type,
-    #else
-    QMetaType::Type                     i_type,
-    #endif
-    int                                 i_idxAlias,
-    Qt::CaseSensitivity                 i_caseSensitivity,
-    bool*                               o_pbOk )
+    const SEnumEntry* i_pEnumArr,
+    int i_iArrLen,
+    const QString& i_strName,
+    QMetaType::Type i_type,
+    int i_idxAlias,
+    Qt::CaseSensitivity i_caseSensitivity,
+    bool* o_pbOk )
 //------------------------------------------------------------------------------
 {
     QString strMth = "str2Val";
@@ -778,16 +749,10 @@ QVariant SEnumEntry::str2Val(
 
         if( val.isValid() )
         {
-            #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-            if (i_type != QVariant::Invalid) {
-                bOk = val.canConvert(i_type);
-            }
-            #else
             if (i_type != QMetaType::UnknownType) {
                 // use static_cast to avoid deprecation warning
                 bOk = val.canConvert(static_cast<QMetaType>(i_type));
             }
-            #endif
             else
             {
                 bOk = true;
@@ -834,8 +799,8 @@ SEnumEntry::SEnumEntry() :
     @param i_validity [in] Validity of the enumerator.
 */
 SEnumEntry::SEnumEntry(
-    int                i_iEnumerator,
-    const QVariant&    i_val,
+    int i_iEnumerator,
+    const QVariant& i_val,
     EEnumEntryValidity i_validity ) :
 //------------------------------------------------------------------------------
     m_iEnumerator(i_iEnumerator),
@@ -860,9 +825,9 @@ public: // ctors
     @param i_validity [in] Validity of the enumerator.
 */
 SEnumEntry::SEnumEntry(
-    int                i_iEnumerator,
-    const char*        i_strName,
-    const QVariant&    i_val,
+    int i_iEnumerator,
+    const char* i_strName,
+    const QVariant& i_val,
     EEnumEntryValidity i_validity ) :
 //------------------------------------------------------------------------------
     m_iEnumerator(i_iEnumerator),

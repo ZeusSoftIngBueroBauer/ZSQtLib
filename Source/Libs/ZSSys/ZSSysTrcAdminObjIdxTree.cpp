@@ -24,16 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qmutex.h>
-#include <QtCore/qdir.h>
-#include <QtCore/qthread.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtXml/qxmlstream.h>
-#else
-#include <QtCore/qxmlstream.h>
-#endif
-
 #include "ZSSys/ZSSysTrcAdminObjIdxTree.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -43,6 +33,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysMutex.h"
+
+#include <QtCore/qmutex.h>
+#include <QtCore/qdir.h>
+#include <QtCore/qthread.h>
+#include <QtCore/qxmlstream.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -87,6 +82,13 @@ CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(
 }
 
 //------------------------------------------------------------------------------
+CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(const CIdxTreeTrcAdminObjs& i_other) :
+//------------------------------------------------------------------------------
+    CIdxTree(i_other)
+{
+}
+
+//------------------------------------------------------------------------------
 CIdxTreeTrcAdminObjs::~CIdxTreeTrcAdminObjs()
 //------------------------------------------------------------------------------
 {
@@ -99,6 +101,34 @@ CIdxTreeTrcAdminObjs::~CIdxTreeTrcAdminObjs()
         /* strObjName         */ objectName(),
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
+}
+
+/*==============================================================================
+public: // overridables of base class CIdxTree
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTree* CIdxTreeTrcAdminObjs::clone() const
+//------------------------------------------------------------------------------
+{
+    CMutexLocker mtxLocker(m_pMtx);
+    return new CIdxTreeTrcAdminObjs(*this);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeTrcAdminObjs::createBranch(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return new CIdxTreeBranchEntry(i_strName);
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeTrcAdminObjs::createLeave(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    CTrcAdminObj* pTrcAdminObj = new CTrcAdminObj();
+    pTrcAdminObj->setName(i_strName);
+    return pTrcAdminObj;
 }
 
 /*==============================================================================

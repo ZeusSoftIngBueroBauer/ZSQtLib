@@ -24,24 +24,17 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qsettings.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qlabel.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
-#include <QtWidgets/qlabel.h>
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qpushbutton.h>
-#endif
-
 #include "ZSSysGUI/ZSSysEditIntValueDlg.h"
 #include "ZSSysGUI/ZSSysSepLine.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrResult.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qcoreapplication.h>
+#include <QtCore/qsettings.h>
+#include <QtWidgets/qlabel.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qpushbutton.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -285,7 +278,6 @@ int CDlgEditIntValue::getMaximum() const
     return m_pEdtValue->maximum();
 }
 
-#if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 //------------------------------------------------------------------------------
 void CDlgEditIntValue::setStepType( QAbstractSpinBox::StepType i_stepType )
 //------------------------------------------------------------------------------
@@ -299,7 +291,6 @@ QAbstractSpinBox::StepType CDlgEditIntValue::getStepType() const
 {
     return m_pEdtValue->stepType();
 }
-#endif // #if QT_VERSION >= QT_VERSION_CHECK(5, 12, 0)
 
 //------------------------------------------------------------------------------
 void CDlgEditIntValue::setDescription( const QString& i_strDescription )

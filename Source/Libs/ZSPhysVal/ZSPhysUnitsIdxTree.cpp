@@ -191,17 +191,34 @@ CIdxTreeUnits::CIdxTreeUnits( CIdxTreeEntry* i_pRootTreeEntry ) :
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ "" );
 
-    if( s_pTheInst != nullptr )
-    {
+    if (s_pTheInst != nullptr) {
         throw CException(
             __FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated,
             NameSpace() + "::" + ClassName() + "::ctor");
     }
     s_pTheInst = this;
-
     m_iRefCount = 1;
+}
 
-} // ctor
+//------------------------------------------------------------------------------
+CIdxTreeUnits::CIdxTreeUnits(const CIdxTreeUnits& i_other) :
+//------------------------------------------------------------------------------
+    CIdxTree(i_other)
+{
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "ctor",
+        /* strMethodInArgs    */ i_other.objectName() );
+
+    if (s_pTheInst != nullptr) {
+        throw CException(
+            __FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated,
+            NameSpace() + "::" + ClassName() + "::ctor");
+    }
+    s_pTheInst = this;
+    m_iRefCount = 1;
+}
 
 //------------------------------------------------------------------------------
 CIdxTreeUnits::~CIdxTreeUnits()
@@ -241,6 +258,31 @@ CIdxTreeUnits::~CIdxTreeUnits()
     m_iRefCount = 0;
 
 } // dtor
+
+/*==============================================================================
+public: // overridables of base class CIdxTree
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTree* CIdxTreeUnits::clone() const
+//------------------------------------------------------------------------------
+{
+    return nullptr;
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeUnits::createBranch(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return nullptr;
+}
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeUnits::createLeave(const QString& i_strName) const
+//------------------------------------------------------------------------------
+{
+    return nullptr;
+}
 
 /*==============================================================================
 public: // instance methods

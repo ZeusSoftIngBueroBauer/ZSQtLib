@@ -387,6 +387,9 @@ void CIdxTreeModel::setIdxTree(QObject* i_pIdxTree)
     //QString strObjNameNew = QString(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName());
 
     if (m_pIdxTreeOrig != i_pIdxTree) {
+
+        _beginResetModel();
+
         if (m_pIdxTreeOrig != nullptr) {
             CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
             QObject::disconnect(
@@ -423,33 +426,25 @@ void CIdxTreeModel::setIdxTree(QObject* i_pIdxTree)
 
             m_pIdxTreeOrig = nullptr;
             m_pIdxTreeUsed = nullptr;
-
-            #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-            reset();
-            #else
-            _beginResetModel();
-            _endResetModel();
-            #endif
         }
 
         m_pIdxTreeOrig = dynamic_cast<CIdxTree*>(i_pIdxTree);
 
         if (m_pIdxTreeOrig != nullptr) {
             CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
-            setObjectName(m_pIdxTreeOrig->objectName());
             if ((m_pIdxTreeOrig->thread() != this->thread()) || m_pIdxTreeOrig->isSetupForMultiThreadedAccess()) {
                 m_pIdxTreeUsed = m_pIdxTreeOrig->clone();
             }
             else {
                 m_pIdxTreeUsed = m_pIdxTreeOrig;
             }
-            if (m_pIdxTreeOrig->root() != nullptr) {
-                onIdxTreeEntryAdded(m_pIdxTreeOrig->root()->keyInTree());
-                for (int idxEntry = 0; idxEntry < m_pIdxTreeOrig->root()->size(); ++idxEntry) {
-                    CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->root()->at(idxEntry);
-                    onIdxTreeEntryAdded(pTreeEntry->keyInTree());
-                }
-            }
+            //if (m_pIdxTreeOrig->root() != nullptr) {
+            //    onIdxTreeEntryAdded(m_pIdxTreeOrig->root()->keyInTree());
+            //    for (int idxEntry = 0; idxEntry < m_pIdxTreeOrig->root()->size(); ++idxEntry) {
+            //        CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->root()->at(idxEntry);
+            //        onIdxTreeEntryAdded(pTreeEntry->keyInTree());
+            //    }
+            //}
             QObject::connect(
                 m_pIdxTreeOrig, &CIdxTree::aboutToBeDestroyed,
                 this, &CIdxTreeModel::onIdxTreeAboutToBeDestroyed);
@@ -478,6 +473,8 @@ void CIdxTreeModel::setIdxTree(QObject* i_pIdxTree)
                 m_pIdxTreeOrig, &CIdxTree::treeEntryRenamed,
                 this, &CIdxTreeModel::onIdxTreeEntryRenamed);
         }
+        _endResetModel();
+
         emit idxTreeChanged(m_pIdxTreeOrig);
     }
 
@@ -845,12 +842,8 @@ void CIdxTreeModel::onIdxTreeAboutToBeDestroyed()
         m_pIdxTreeUsed->clear();
         m_pIdxTreeOrig = nullptr;
     }
-    #if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-    reset();
-    #else
     _beginResetModel();
     _endResetModel();
-    #endif
 }
 
 /*==============================================================================
@@ -1258,11 +1251,7 @@ int CIdxTreeModel::columnWidthByColumn(
             QFontMetrics fntMetrics = QFontMetrics(fnt);
             if (!i_modelIdxParent.isValid()) {
                 QString strClmHeader = headerData(i_iClm, Qt::Horizontal).toString();
-                #if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
                 iClmWidth = fntMetrics.horizontalAdvance(strClmHeader);
-                #else
-                iClmWidth = fntMetrics.boundingRect(strClmHeader).width();
-                #endif
             }
 
             for (int iRowIdx = 0; iRowIdx < rowCount(i_modelIdxParent); ++iRowIdx) {
@@ -1272,40 +1261,24 @@ int CIdxTreeModel::columnWidthByColumn(
                 }
                 QString strType = "string";
                 QVariant varData = data(index(iRowIdx, i_iClm, i_modelIdxParent), static_cast<int>(ERole::Type));
-                #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                if (varData.canConvert(QVariant::String))
-                #else
                 // static_cast to avoid deprecation warning
                 if (varData.canConvert(static_cast<QMetaType>(QMetaType::QString)))
-                #endif
                 {
                     strType = varData.toString();
                 }
                 if (strType == "string" || strType == "int") {
                     varData = data(index(iRowIdx, i_iClm, i_modelIdxParent), Qt::DisplayRole);
-                    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                    if (varData.canConvert(QVariant::String))
-                    #else
                     // static_cast to avoid deprecation warning
                     if (varData.canConvert(static_cast<QMetaType>(QMetaType::QString)))
-                    #endif
                     {
                         QString strCellData = varData.toString();
-                        #if QT_VERSION >= QT_VERSION_CHECK(5, 11, 0)
                         iClmWidth = qMax(iClmWidth, fntMetrics.horizontalAdvance(strCellData));
-                        #else
-                        iClmWidth = qMax(iClmWidth, fntMetrics.boundingRect(strCellData).width());
-                        #endif
                     }
                 }
                 else if (strType == "imageUrl" || strType == "icon") {
                     varData = data(index(iRowIdx, i_iClm, i_modelIdxParent), Qt::DisplayRole);
-                    #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-                    if (varData.canConvert(QVariant::String))
-                    #else
                     // static_cast to avoid deprecation warning
                     if (varData.canConvert(static_cast<QMetaType>(QMetaType::QString)))
-                    #endif
                     {
                         QString strCellData = varData.toString();
                         QPixmap pixmap(strCellData);
@@ -1389,20 +1362,18 @@ int CIdxTreeModel::rowCount(const QModelIndex& i_modelIdxParent) const
 
     int iRowCount = 0;
     if (m_pIdxTreeUsed != nullptr) {
-        if (!i_modelIdxParent.isValid()) {
-            iRowCount = 1;
-        }
-        else {
-            CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
-            if (pTreeEntry == nullptr) {
+        if (i_modelIdxParent.isValid()) {
+            CIdxTreeEntry* pParentBranch = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+            if (pParentBranch == nullptr) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
-            if (!pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
-                iRowCount = pTreeEntry->size();
+            if (!pParentBranch->isRoot() && !pParentBranch->isBranch()) {
+                throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
-            else {
-                iRowCount = 0;
-            }
+            iRowCount = pParentBranch->size();
+        }
+        else {
+            iRowCount = 1;
         }
     }
     #ifdef ZS_TRACE_GUI_MODELS
@@ -1453,25 +1424,22 @@ QModelIndex CIdxTreeModel::index(int i_iRow, int i_iCol, const QModelIndex& i_mo
 
     QModelIndex modelIdx;
     if ((m_pIdxTreeUsed != nullptr) && hasIndex(i_iRow, i_iCol, i_modelIdxParent)) {
-        CIdxTreeEntry* pTreeEntry = nullptr;
-        if (!i_modelIdxParent.isValid()) {
-            pTreeEntry = m_pIdxTreeUsed->root();
-        }
-        else {
-            CIdxTreeEntry* pParentBranch = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
+        CIdxTreeEntry* pParentBranch = nullptr;
+        if (i_modelIdxParent.isValid()) {
+            pParentBranch = static_cast<CIdxTreeEntry*>(i_modelIdxParent.internalPointer());
             if (pParentBranch == nullptr) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
             if (!pParentBranch->isRoot() && !pParentBranch->isBranch()) {
                 throw CException(__FILE__, __LINE__, EResultInternalProgramError);
             }
-            CIdxTreeEntry* pTreeEntry = nullptr;
             if (i_iRow >= 0 && i_iRow < pParentBranch->size()) {
-                pTreeEntry = pParentBranch->at(i_iRow);
+                CIdxTreeEntry* pTreeEntry = pParentBranch->at(i_iRow);
+                modelIdx = _createIndex(i_iRow, i_iCol, pTreeEntry);
             }
         }
-        if (pTreeEntry != nullptr) {
-            modelIdx = _createIndex(i_iRow, i_iCol, pTreeEntry);
+        else {
+            modelIdx = _createIndex(i_iRow, i_iCol, m_pIdxTreeUsed->root());
         }
     }
     #ifdef ZS_TRACE_GUI_MODELS

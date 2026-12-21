@@ -136,11 +136,7 @@ CApplication::CApplication(
 
     parseAppArgs( i_argc, i_argv, strListArgsPar, strListArgsVal );
 
-    #if QT_VERSION >= QT_VERSION_CHECK(4, 5, 1)
     for( idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++ )
-    #else
-    for( idxArg = 0; idxArg < strListArgsPar.size() && idxArg < strListArgsVal.size(); idxArg++ )
-    #endif
     {
         strArg = strListArgsPar[idxArg];
         strVal = strListArgsVal[idxArg];

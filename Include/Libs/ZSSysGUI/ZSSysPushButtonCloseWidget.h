@@ -27,15 +27,9 @@ may result in using the software modules.
 #ifndef ZSSysGUI_PushButtonCloseWidget_h
 #define ZSSysGUI_PushButtonCloseWidget_h
 
-#include <QtCore/qstring.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qpushbutton.h>
-#else
-#include <QtWidgets/qpushbutton.h>
-#endif
-
 #include "ZSSysGUI/ZSSysGUIDllMain.h"
+#include <QtCore/qstring.h>
+#include <QtWidgets/qpushbutton.h>
 
 class QLabel;
 

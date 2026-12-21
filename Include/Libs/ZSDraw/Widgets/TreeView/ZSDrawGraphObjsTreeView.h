@@ -27,15 +27,8 @@ may result in using the software modules.
 #ifndef ZSDraw_GraphObjsTreeView_h
 #define ZSDraw_GraphObjsTreeView_h
 
-#include <QtCore/qglobal.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qstyleditemdelegate.h>
-#include <QtGui/qtreeview.h>
-#else
 #include <QtWidgets/qstyleditemdelegate.h>
 #include <QtWidgets/qtreeview.h>
-#endif
 
 #include "ZSDraw/Widgets/TreeView/ZSDrawGraphObjsTreeModel.h"
 

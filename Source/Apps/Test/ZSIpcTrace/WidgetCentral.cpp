@@ -24,22 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qsettings.h>
-#include <QtGui/qevent.h>
-#include <QtGui/qpainter.h>
-
-#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
-#include <QtGui/qgroupbox.h>
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#include <QtGui/qsplitter.h>
-#else
-#include <QtWidgets/qgroupbox.h>
-#include <QtWidgets/qlayout.h>
-#include <QtWidgets/qpushbutton.h>
-#include <QtWidgets/qsplitter.h>
-#endif
-
 #include "WidgetCentral.h"
 #include "App.h"
 #include "Test.h"
@@ -48,6 +32,14 @@ may result in using the software modules.
 #include "ZSTestGUI/ZSTestStepIdxTreeWdgt.h"
 #include "ZSIpcTraceGUI/ZSIpcTrcMthWdgt.h"
 #include "ZSSys/ZSSysException.h"
+
+#include <QtCore/qsettings.h>
+#include <QtGui/qevent.h>
+#include <QtGui/qpainter.h>
+#include <QtWidgets/qgroupbox.h>
+#include <QtWidgets/qlayout.h>
+#include <QtWidgets/qpushbutton.h>
+#include <QtWidgets/qsplitter.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
