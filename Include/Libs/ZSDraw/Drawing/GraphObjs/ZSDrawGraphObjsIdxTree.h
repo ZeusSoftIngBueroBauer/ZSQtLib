@@ -53,4 +53,4 @@ public: // overridables of base class CIdxTree
 
 } // namespace ZS::System
 
-#endif // #ifndef ZSSys_TrcAdminObjIdxTree_h
+#endif // #ifndef ZSDraw_GraphObjsIdxTree_h

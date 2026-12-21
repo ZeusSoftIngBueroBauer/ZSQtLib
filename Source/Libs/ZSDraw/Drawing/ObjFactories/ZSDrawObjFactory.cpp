@@ -25,6 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoriesIdxTree.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
 #include "ZSDraw/Common/ZSDrawAux.h"
@@ -67,7 +68,7 @@ protected: // class members
 ==============================================================================*/
 
 int CObjFactory::s_iInstCount = 0;
-CIdxTree* CObjFactory::s_pIdxTree = nullptr;
+CObjFactoriesIdxTree* CObjFactory::s_pIdxTree = nullptr;
 
 /*==============================================================================
 public: // class methods
@@ -185,10 +186,7 @@ CObjFactory::CObjFactory(
     s_iInstCount++;
 
     if (s_pIdxTree == nullptr) {
-        s_pIdxTree = new CIdxTree(
-            /* strObjName       */ "DrawObjectFactories",
-            /* pRootTreeEntry   */ nullptr,
-            /* strNodeSeparator */ "::" );
+        s_pIdxTree = new CObjFactoriesIdxTree();
     }
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(i_strTraceAdminNameSpace, i_strClassName);

@@ -29,7 +29,6 @@ may result in using the software modules.
 
 #include "ZSDraw/Common/ZSDrawCommon.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
-#include "ZSSys/ZSSysIdxTreeEntry.h"
 #include "ZSSys/ZSSysErrResult.h"
 
 #include <QtCore/qobject.h>
@@ -41,24 +40,19 @@ class QGraphicsItem;
 class QXmlStreamReader;
 class QXmlStreamWriter;
 
-namespace ZS
-{
-namespace System
-{
-class CIdxTree;
-}
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CDrawSettings;
 class CGraphObj;
 class CGraphObjGroup;
 class CGraphObjLabel;
+class CObjFactoriesIdxTree;
 class CPhysValPoint;
 
 //******************************************************************************
@@ -94,7 +88,7 @@ public: // class methods
     static CObjFactory* findObjFactory(const QString& i_strGroupName, int i_iGraphObjType);
     static CObjFactory* findObjFactory(const QString& i_strGroupName, const QString& i_strGraphObjType);
 public: // class methods
-    static ZS::System::CIdxTree* IdxTree() { return s_pIdxTree; }
+    static CObjFactoriesIdxTree* IdxTree() { return s_pIdxTree; }
 protected: // ctor
     CObjFactory(
         const QString& i_strGroupName,
@@ -156,7 +150,7 @@ protected: // class members
     /*! Counts the number of created object factories. On creating the first factory, the index tree is created.
         On destroying the factories, the counter is decremented and if the counter reaches 0 the index is destroyed. */
     static int s_iInstCount;
-    static ZS::System::CIdxTree* s_pIdxTree;
+    static CObjFactoriesIdxTree* s_pIdxTree;
 protected: // instance members
     /*!< To group the factory in index tree (e.g. "Draw::Standard Shapes", "Draw::Widgets", "Draw::Electricity") */
     QString m_strGroupName;
@@ -173,8 +167,6 @@ protected: // instance members
 
 }; // class CObjFactory
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObj_h
