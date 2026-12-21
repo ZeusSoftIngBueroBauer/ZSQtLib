@@ -36,6 +36,7 @@ may result in using the software modules.
 #include "Electricity/ZSDrawGraphObjElectricityTransistor.h"
 #include "Electricity/ZSDrawGraphObjElectricityVoltageSource.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSPhysVal/ZSPhysVal.h"
 #include "ZSTest/ZSTestStepGroup.h"
 #include "ZSTest/ZSTestStep.h"

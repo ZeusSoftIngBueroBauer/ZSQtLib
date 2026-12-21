@@ -97,10 +97,9 @@ protected: // ctor
         EGraphObjType i_eGraphObjType,
         const QString& i_strGraphObjType,
         const QPixmap& i_pxmToolIcon = QPixmap() );
-    CObjFactory(const CObjFactory& i_other);
 public: // dtor
     virtual ~CObjFactory();
-public:
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
 public: // interface methods
     virtual QString graphObjTypeName() const = 0;
@@ -155,7 +154,7 @@ protected: // instance members
     /*!< To group the factory in index tree (e.g. "Draw::Standard Shapes", "Draw::Widgets", "Draw::Electricity") */
     QString m_strGroupName;
     /*!< Type of the graphic items created by this factory. */
-    EGraphObjType m_eGraphObjType;
+    EGraphObjType m_eGraphObjType = EGraphObjTypeUndefined;
     /*!< Pixmap for icon to indicate the graphic items created by this factory in the index tree. */
     QPixmap m_pxmToolIcon;
     /*!< The file's path (which may be absolute or relative). This doesn't include the file name. */
@@ -163,7 +162,7 @@ protected: // instance members
     /*!< Name of the file, excluding the path. */
     QString m_strFileName;
     /*!< Trace admin object. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CObjFactory
 

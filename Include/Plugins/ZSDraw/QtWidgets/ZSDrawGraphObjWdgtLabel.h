@@ -59,8 +59,8 @@ public: // type definitions and constants
 public: // ctors and dtor
     CGraphObjWdgtLabel(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjWdgtLabel();
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // class members
     /*!< Needed to set an initial unique name when creating a new instance.
          Incremented by the ctor but not decremented by the dtor.

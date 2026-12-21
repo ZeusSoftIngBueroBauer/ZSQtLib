@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjPolygon.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -212,6 +213,26 @@ CGraphObjDiode::~CGraphObjDiode()
 }
 
 /*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CGraphObjDiode::clone() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ m_strName,
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+
+    CGraphObjDiode* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return pGraphObj;
+}
+
+/*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
@@ -259,25 +280,6 @@ bool CGraphObjDiode::isCutOffVoltageVisible( ESelectionPoint i_selPtPos ) const
 //------------------------------------------------------------------------------
 {
     return false; //isDescriptionLabelVisible(i_selPtPos);
-}
-
-/*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CGraphObj* CGraphObjDiode::clone()
-//------------------------------------------------------------------------------
-{
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strObjName   */ m_strName,
-        /* strMethod    */ "clone",
-        /* strAddInfo   */ "" );
-
-    CGraphObjDiode* pGraphObj = nullptr;
-    return pGraphObj;
 }
 
 /*==============================================================================

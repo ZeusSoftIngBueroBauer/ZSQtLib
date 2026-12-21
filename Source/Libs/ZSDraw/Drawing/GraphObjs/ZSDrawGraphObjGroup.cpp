@@ -25,11 +25,12 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
-#include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLabel.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
+#include "ZSDraw/Common/ZSDrawAux.h"
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjGroupPropertiesDlg.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
 #include "ZSSys/ZSSysAux.h"
@@ -326,7 +327,7 @@ public: // must overridables of base class CGraphObj
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjGroup::clone()
+CIdxTreeEntry* CGraphObjGroup::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -343,7 +344,7 @@ CGraphObj* CGraphObjGroup::clone()
     for (int idxGraphObjChild = 0; idxGraphObjChild < arpGraphicsItemsChilds.size(); idxGraphObjChild++) {
         CGraphObj* pGraphObjChild = dynamic_cast<CGraphObj*>(arpGraphicsItemsChilds[idxGraphObjChild]);
         if (pGraphObjChild != nullptr) {
-            CGraphObj* pGraphObjChildClone = pGraphObjChild->clone();
+            CGraphObj* pGraphObjChildClone = dynamic_cast<CGraphObj*>(pGraphObjChild->clone());
             if (pGraphObjChildClone != nullptr) {
                 throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
                 //pGraphObj->addGraphObj(pGraphObjChildClone);

@@ -29,11 +29,7 @@ may result in using the software modules.
 
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsEllipseItem>
-#else
 #include <QtWidgets/QGraphicsEllipseItem>
-#endif
 
 namespace ZS::Draw
 {
@@ -58,10 +54,10 @@ public: // class methods
 public: // ctors and dtor
     CGraphObjConnectionPoint(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     ~CGraphObjConnectionPoint() override;
-public: // must overridables of base class CGraphObj
-    CGraphObj* clone() override;
 public: // overridables of base class QGraphicsItem
-    virtual int type() const override;
+     int type() const override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     void appendConnectionLine(CGraphObjConnectionLine* i_pGraphObjCnctLine); // appends the specified connection line to the list of connection lines. Return false if the line is already connected with the connection point.
     void removeConnectionLine(CGraphObjConnectionLine* i_pGraphObjCnctLine);

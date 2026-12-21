@@ -69,6 +69,8 @@ public: // type definitions and constants
 public: // ctors and dtor
     CGraphObjVoltageSource(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjVoltageSource();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     double getVoltage() const { return m_fVoltage_V; }
     void setVoltage( double i_fVoltage_V );
@@ -76,8 +78,6 @@ public: // instance methods
     void showVoltage( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideVoltage();
     bool isVoltageVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

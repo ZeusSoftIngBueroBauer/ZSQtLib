@@ -88,7 +88,7 @@ class CGraphObjSelectionPoint;
 
     The following pure virtual methods must be overriden by derived classes:
 
-    - CGraphObj* clone();
+    - CIdxTreeEntry* clone();
 
     - void setWidth(const CPhysVal& i_physValWidth);
 
@@ -459,8 +459,6 @@ protected: // ctor
     CGraphObj(const CGraphObj& i_other);
 public: // dtor
     virtual ~CGraphObj();
-public: // overridable instance methods
-    CIdxTreeEntry* clone() const override;
 signals:
     /*!< This signal is emitted if the object is going to be destroyed.
          Only the top most class in the hierachy of class inheritance should emit the signal.
@@ -528,8 +526,6 @@ signals:
 protected: // instance methods (trace admin objects for method tracing)
     void createTraceAdminObjs(const QString& i_strNameSpace, const QString& i_strClassName);
     void releaseTraceAdminObjs();
-public: // must overridables
-    virtual CGraphObj* clone() = 0;
 public: // instance methods
     EGraphObjType type() const;
     QString typeAsString() const;

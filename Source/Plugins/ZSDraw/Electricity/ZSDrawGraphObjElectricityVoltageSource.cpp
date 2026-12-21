@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjEllipse.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -258,6 +259,26 @@ CGraphObjVoltageSource::~CGraphObjVoltageSource()
 }
 
 /*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CGraphObjVoltageSource::clone() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ m_strName,
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+
+    CGraphObjVoltageSource* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return pGraphObj;
+}
+
+/*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
@@ -305,25 +326,6 @@ bool CGraphObjVoltageSource::isVoltageVisible( ESelectionPoint i_selPtPos ) cons
 //------------------------------------------------------------------------------
 {
     return false; //isDescriptionLabelVisible(i_selPtPos);
-}
-
-/*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CGraphObj* CGraphObjVoltageSource::clone()
-//------------------------------------------------------------------------------
-{
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strObjName   */ m_strName,
-        /* strMethod    */ "clone",
-        /* strAddInfo   */ "" );
-
-    CGraphObjVoltageSource* pGraphObj = nullptr;
-    return pGraphObj;
 }
 
 /*==============================================================================

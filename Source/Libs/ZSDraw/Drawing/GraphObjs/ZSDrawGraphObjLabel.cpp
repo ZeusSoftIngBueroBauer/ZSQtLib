@@ -220,25 +220,6 @@ CGraphObjLabel::~CGraphObjLabel()
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CGraphObj* CGraphObjLabel::clone()
-//------------------------------------------------------------------------------
-{
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strObjName   */ path(),
-        /* strMethod    */ "clone",
-        /* strAddInfo   */ "" );
-
-    CGraphObjLabel* pGraphObj = nullptr;
-    return pGraphObj;
-}
-
-/*==============================================================================
 public: // overridables of base class QGraphicsItem
 ==============================================================================*/
 
@@ -249,6 +230,26 @@ int CGraphObjLabel::type() const
 //------------------------------------------------------------------------------
 {
     return EGraphObjTypeLabel;
+}
+
+/*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CGraphObjLabel::clone() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+
+    CGraphObjLabel* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return pGraphObj;
 }
 
 /*==============================================================================

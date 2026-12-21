@@ -262,11 +262,11 @@ int CGraphObjLine::type() const
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjLine::clone()
+CIdxTreeEntry* CGraphObjLine::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(

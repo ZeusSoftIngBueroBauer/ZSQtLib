@@ -37,17 +37,15 @@ class QSettings;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
+namespace ZS::System
 {
-namespace System
-{
-class CIdxTree;
 class CTrcAdminObj;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingView;
+class CGraphObjsIdxTree;
 class CWdgtGraphObjPropertiesAbstract;
 
 //******************************************************************************
@@ -72,18 +70,16 @@ protected: // instance methods
 protected slots: // overridables
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CDrawingView* m_pDrawingView;
-    ZS::System::CIdxTree* m_pIdxTree;
+    CDrawingView* m_pDrawingView = nullptr;
+    CGraphObjsIdxTree* m_pIdxTree = nullptr;
     QString m_strKeyInTree;
-    QVBoxLayout* m_pLyt;
-    QScrollArea* m_pScrollArea;
+    QVBoxLayout* m_pLyt = nullptr;
+    QScrollArea* m_pScrollArea = nullptr;
     /*!< Trace admin object for method tracing. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtStackGraphObjsProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjsPropertiesWdgtStack_h

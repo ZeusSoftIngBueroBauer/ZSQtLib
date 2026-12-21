@@ -27,6 +27,7 @@ may result in using the software modules.
 #include "Test/Test.h"
 
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSPhysVal/ZSPhysVal.h"
 #include "ZSTest/ZSTestStepGroup.h"

@@ -70,6 +70,8 @@ public: // type definitions and constants
 public: // ctors and dtor
     CGraphObjResistor(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjResistor();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     double getResistance() const { return m_fResistance_Ohm; }
     void setResistance( double i_fResistance_Ohm );
@@ -77,8 +79,6 @@ public: // instance methods
     void showResistance( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideResistance();
     bool isResistanceVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

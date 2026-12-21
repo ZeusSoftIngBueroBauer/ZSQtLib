@@ -63,8 +63,8 @@ public: // ctors and dtor
     ~CGraphObjSelectionPoint() override;
 public: // overridables of base class QGraphicsItem
     int type() const override;
-public: // must overridables of base class CGraphObj
-    CGraphObj* clone() override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     void setLinkedObjectSelectionPoint(const SGraphObjSelectionPoint& i_selPt);
     SGraphObjSelectionPoint selectionPointAtLinkedObject() const;

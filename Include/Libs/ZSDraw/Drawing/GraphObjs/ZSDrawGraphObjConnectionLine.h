@@ -30,11 +30,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Common/ZSDrawPhysValPolygon.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsPolygonItem>
-#else
 #include <QtWidgets/QGraphicsPolygonItem>
-#endif
 
 namespace ZS::Draw
 {
@@ -59,9 +55,9 @@ public: // ctors and dtor
     CGraphObjConnectionLine(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjConnectionLine();
 public: // overridables of base class QGraphicsItem
-    virtual int type() const override;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
+    int type() const override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // must overridables of base class CGraphObj
     void createContextMenu() override;
     void showContextMenu(QGraphicsSceneMouseEvent* i_pEv) override;

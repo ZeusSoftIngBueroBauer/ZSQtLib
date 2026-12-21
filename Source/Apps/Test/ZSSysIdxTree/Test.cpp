@@ -26,6 +26,7 @@ may result in using the software modules.
 
 #include "Test.h"
 #include "MainWindow.h"
+#include "TrcAdminObjIdxTree.h"
 
 #include "ZSTest/ZSTestStepIdxTreeEntry.h"
 #include "ZSTest/ZSTestStep.h"
@@ -65,177 +66,6 @@ namespace Test
 {
 namespace IdxTree
 {
-//******************************************************************************
-class CTrcAdmObjRoot : public ZS::System::CIdxTreeEntry
-//******************************************************************************
-{
-//=============================================================================
-public: // ctors and dtor
-//=============================================================================
-
-//-----------------------------------------------------------------------------
-CTrcAdmObjRoot() :
-//-----------------------------------------------------------------------------
-    CIdxTreeEntry(CIdxTreeEntry::EEntryType::Root, CTest::c_strTrcAdmObjIdxTreeName)
-{
-} // ctor
-
-//-----------------------------------------------------------------------------
-virtual ~CTrcAdmObjRoot()
-//-----------------------------------------------------------------------------
-{
-} // dtor
-
-}; // class CTrcAdmObjRoot
-
-
-//******************************************************************************
-class CTrcAdmObjBranch : public ZS::System::CIdxTreeEntry
-//******************************************************************************
-{
-//=============================================================================
-public: // ctors and dtor
-//=============================================================================
-
-//-----------------------------------------------------------------------------
-CTrcAdmObjBranch( const QString& i_strName ) :
-//-----------------------------------------------------------------------------
-    CIdxTreeEntry(EEntryType::Branch, i_strName)
-{
-} // ctor
-
-//-----------------------------------------------------------------------------
-virtual ~CTrcAdmObjBranch()
-//-----------------------------------------------------------------------------
-{
-} // dtor
-
-}; // class CTrcAdmObjBranch
-
-
-//******************************************************************************
-class CTrcAdmObj : public ZS::System::CIdxTreeEntry
-//******************************************************************************
-{
-//=============================================================================
-public: // ctors and dtor
-//=============================================================================
-
-//-----------------------------------------------------------------------------
-CTrcAdmObj( const QString& i_strName ) :
-//-----------------------------------------------------------------------------
-    CIdxTreeEntry(EEntryType::Leave, i_strName)
-{
-} // ctor
-
-//-----------------------------------------------------------------------------
-virtual ~CTrcAdmObj()
-//-----------------------------------------------------------------------------
-{
-} // dtor
-
-};  // class CTrcAdmObj
-
-
-//******************************************************************************
-class CTrcAdmObjIdxTree : public ZS::System::CIdxTree
-//******************************************************************************
-{
-//=============================================================================
-public: // ctors and dtor
-//=============================================================================
-
-//-----------------------------------------------------------------------------
-CTrcAdmObjIdxTree() :
-//-----------------------------------------------------------------------------
-    CIdxTree(
-        /* strObjName       */ CTest::c_strTrcAdmObjIdxTreeName,
-        /* pRootTreeEntry   */ new CTrcAdmObjRoot(),
-        /* strNodeSeparator */ "::",
-        /* bCreateMutex     */ false ,
-        /* pObjParent       */ nullptr,
-        /* strNameSpace     */ NameSpace(),
-        /* strClassName     */ ClassName())
-{
-} // ctor
-
-//-----------------------------------------------------------------------------
-virtual ~CTrcAdmObjIdxTree()
-//-----------------------------------------------------------------------------
-{
-} // dtor
-
-//=============================================================================
-protected: // overridables of base class CIdxTree
-//=============================================================================
-
-//-----------------------------------------------------------------------------
-virtual ZS::System::CIdxTreeEntry* createBranch( const QString& i_strName ) const override
-//-----------------------------------------------------------------------------
-{
-    QString strAddTrcInfo;
-
-    if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strAddTrcInfo = "Name: " + i_strName;
-    }
-
-    CMethodTracer mthTracer(
-        /* pTrcMthFile     */ m_pTrcMthFile,
-        /* eTrcDetailLevel */ m_eTrcMthFileDetailLevel,
-        /* iFilterLevel    */ EMethodTraceDetailLevel::EnterLeave,
-        /* strNameSpace    */ "ZS::Apps::Test::IdxTree",
-        /* strClassName    */ "CTrcAdmObjIdxTree",
-        /* strObjName      */ objectName(),
-        /* strMethod       */ "createBranch",
-        /* strMthInArgs    */ strAddTrcInfo );
-
-    CIdxTreeEntry* pBranch = new CTrcAdmObjBranch(i_strName);
-
-    if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        mthTracer.setMethodReturn(pBranch == nullptr ? "null" : pBranch->name());
-    }
-
-    return pBranch;
-
-} // createBranch
-
-//-----------------------------------------------------------------------------
-virtual ZS::System::CIdxTreeEntry* createLeave( const QString& i_strName ) const override
-//-----------------------------------------------------------------------------
-{
-    QString strAddTrcInfo;
-
-    if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strAddTrcInfo = "Name: " + i_strName;
-    }
-
-    CMethodTracer mthTracer(
-        /* pTrcMthFile     */ m_pTrcMthFile,
-        /* eTrcDetailLevel */ m_eTrcMthFileDetailLevel,
-        /* iFilterLevel    */ EMethodTraceDetailLevel::EnterLeave,
-        /* strNameSpace    */ "ZS::Apps::Test::IdxTree",
-        /* strClassName    */ "CTrcAdmObjIdxTree",
-        /* strObjName      */ objectName(),
-        /* strMethod       */ "createLeave",
-        /* strMthInArgs    */ strAddTrcInfo );
-
-    CIdxTreeEntry* pLeave = new ZS::Apps::Test::IdxTree::CTrcAdmObj(i_strName);
-
-    if( m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        mthTracer.setMethodReturn(pLeave == nullptr ? "null" : pLeave->name());
-    }
-
-    return pLeave;
-
-} // createLeave
-
-}; // class CTrcAdmObjIdxTree
-
-
 /*******************************************************************************
 struct STreeEntryDscr
 *******************************************************************************/
@@ -2241,7 +2071,7 @@ void CTest::doTestStepCreateTree( ZS::Test::CTestStep* i_pTestStep )
     }
     m_pIdxTree = nullptr;
 
-    m_pIdxTree = new CTrcAdmObjIdxTree();
+    m_pIdxTree = new CTrcAdminObjIdxTree();
 
     QObject::connect(
         m_pIdxTree, &QObject::destroyed,
@@ -2361,12 +2191,12 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
 
                 if( strKeyInTree.startsWith("B:") )
                 {
-                    pTreeEntry = new CTrcAdmObjBranch(strObjName);
+                    pTreeEntry = new CIdxTreeBranchEntry(strObjName);
                     m_pIdxTree->add(pTreeEntry, strPath);
                 }
                 else if( strKeyInTreeToBeAdded.startsWith("L:") )
                 {
-                    pTreeEntry = new ZS::Apps::Test::IdxTree::CTrcAdmObj(strObjName);
+                    pTreeEntry = new CIdxTreeLeaveEntry(strObjName);
                     m_pIdxTree->add(pTreeEntry, strPath);
                 }
             } // if( pTreeEntry == nullptr )
@@ -2459,7 +2289,7 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
         {
             CIdxTreeEntry* pBranch = m_pIdxTree->findBranch(strKeyInTreeToBeRemoved);
 
-            CTrcAdmObjBranch* pTrcAdminObjBranch = dynamic_cast<CTrcAdmObjBranch*>(pBranch);
+            CIdxTreeBranchEntry* pTrcAdminObjBranch = dynamic_cast<CIdxTreeBranchEntry*>(pBranch);
 
             // The tree entrie's dtor will remove itself from the index tree.
             delete pTrcAdminObjBranch;
@@ -2471,7 +2301,7 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
         {
             CIdxTreeEntry* pLeave = m_pIdxTree->findLeave(strKeyInTreeToBeRemoved);
 
-            CTrcAdmObj* pTrcAdminObj = dynamic_cast<CTrcAdmObj*>(pLeave);
+            CIdxTreeLeaveEntry* pTrcAdminObj = dynamic_cast<CIdxTreeLeaveEntry*>(pLeave);
 
             delete pTrcAdminObj;
             pTrcAdminObj = nullptr;

@@ -107,12 +107,12 @@ public: // dtor
     virtual ~CGraphObjGroup();
 public: // overridables of base class QGraphicsItem
     virtual int type() const override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 signals:
     /*! Signal emitted if the grid settings has been changed.
         @param i_settings [in] Contains the new grid settings (visibilities of lines, labels, etc.). */
     void gridSettingsChanged(const ZS::Draw::CDrawGridSettings& i_settings);
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // must overridables of base class CGraphObj
     void openFormatGraphObjsDialog() override;
 public: // instance methods

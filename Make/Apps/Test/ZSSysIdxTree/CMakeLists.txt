@@ -37,6 +37,7 @@ list(APPEND _Headers
     ${_HeadersPath}/ZSSysIdxTree/MainWindow.h
     ${_HeadersPath}/ZSSysIdxTree/WidgetCentral.h
     ${_HeadersPath}/ZSSysIdxTree/Test.h
+    ${_HeadersPath}/ZSSysIdxTree/TrcAdminObjIdxTree.h
 )
 
 list(APPEND _Sources
@@ -45,6 +46,7 @@ list(APPEND _Sources
     ${_SourcesPath}/ZSSysIdxTree/MainWindow.cpp
     ${_SourcesPath}/ZSSysIdxTree/WidgetCentral.cpp
     ${_SourcesPath}/ZSSysIdxTree/Test.cpp
+    ${_SourcesPath}/ZSSysIdxTree/TrcAdminObjIdxTree.cpp
 )
 
 list(APPEND _Resources

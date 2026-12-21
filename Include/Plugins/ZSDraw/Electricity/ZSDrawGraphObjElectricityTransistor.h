@@ -87,6 +87,8 @@ public: // ctors and dtor
         EDopingType i_dopingType = EDopingTypeNPN,
         const QString& i_strObjName = "");
     virtual ~CGraphObjTransistor();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     EDopingType getDopingType() const { return m_dopingType; }
     QString getDopingTypeAsString() const { return dopingType2Str(m_dopingType); }
@@ -95,8 +97,6 @@ public: // instance methods
     void showDopingType( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideDopingType();
     bool isDopingTypeVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone();
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

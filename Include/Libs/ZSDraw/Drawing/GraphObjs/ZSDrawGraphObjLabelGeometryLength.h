@@ -73,8 +73,8 @@ public: // class methods
     static void resetPainterRenderHints();
 public: // overridables of base class QGraphicsItem
     int type() const override;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 protected: // overridable auxiliary instance methods of base class CGraphObjLabel
     virtual void updateText() override;
     //virtual void updatePosition() override;

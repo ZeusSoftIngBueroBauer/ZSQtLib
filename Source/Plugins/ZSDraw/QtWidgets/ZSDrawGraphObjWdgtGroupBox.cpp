@@ -25,6 +25,7 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "QtWidgets/ZSDrawGraphObjWdgtGroupBox.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -113,11 +114,11 @@ CGraphObjWdgtGroupBox::~CGraphObjWdgtGroupBox()
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjWdgtGroupBox::clone()
+CIdxTreeEntry* CGraphObjWdgtGroupBox::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -128,5 +129,6 @@ CGraphObj* CGraphObjWdgtGroupBox::clone()
         /* strAddInfo   */ "" );
 
     CGraphObjWdgtGroupBox* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return pGraphObj;
 }

@@ -82,6 +82,8 @@ public: // ctors and dtor
         EState i_state = EStateOpened,
         const QString& i_strObjName = "");
     virtual ~CGraphObjSwitch();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     EState getState() const { return m_state; }
     QString getStateAsString() const { return state2Str(m_state); }
@@ -91,8 +93,6 @@ public: // instance methods
     void showState( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideState();
     bool isStateVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

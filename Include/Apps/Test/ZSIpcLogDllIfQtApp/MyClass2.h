@@ -27,6 +27,9 @@ may result in using the software modules.
 #ifndef ZSApps_TestIpcLogDllIfQtApp_MyClass2_h
 #define ZSApps_TestIpcLogDllIfQtApp_MyClass2_h
 
+#include "ZSSys/ZSSysMutex.h"
+#include "ZSSys/ZSSysWaitCondition.h"
+
 #include <QtCore/qstring.h>
 #include <QtCore/qthread.h>
 

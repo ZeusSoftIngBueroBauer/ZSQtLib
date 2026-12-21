@@ -25,10 +25,10 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "App.h"
+#include "StylesIdxTree.h"
 
 #include "ZSIpcTrace/ZSIpcTrcServer.h"
 #include "ZSSys/ZSSysErrLog.h"
-#include "ZSSys/ZSSysIdxTree.h"
 #include "ZSSysGUI/ZSSysErrLogModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
@@ -166,7 +166,7 @@ CApplication::CApplication(
     m_pQmlAppEngine->addImportPath("qrc:/");
     m_pQmlAppEngine->addImportPath(":/imports");
 
-    m_pIdxTreeStyles = new CIdxTree("ZSStyles");
+    m_pIdxTreeStyles = new CStylesIdxTree();
     m_pWindowsStyle = CWindowsStyle::CreateInstance(m_pQmlAppEngine, m_pIdxTreeStyles);
     SErrResultInfo errResultInfo = m_pWindowsStyle->recall();
     if( errResultInfo.isErrorResult() ) {

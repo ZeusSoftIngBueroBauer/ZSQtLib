@@ -176,7 +176,7 @@ public: // must overridables of base class CGraphObj
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjLabelGeometryAngle::clone()
+CIdxTreeEntry* CGraphObjLabelGeometryAngle::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -187,6 +187,7 @@ CGraphObj* CGraphObjLabelGeometryAngle::clone()
         /* strAddInfo   */ "" );
 
     CGraphObjLabelGeometryAngle* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return pGraphObj;
 }
 

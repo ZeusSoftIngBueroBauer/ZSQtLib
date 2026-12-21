@@ -174,11 +174,11 @@ int CGraphObjLabelGeometryDY::type() const
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjLabelGeometryDY::clone()
+CIdxTreeEntry* CGraphObjLabelGeometryDY::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -187,9 +187,8 @@ CGraphObj* CGraphObjLabelGeometryDY::clone()
         /* strObjName   */ path(),
         /* strMethod    */ "clone",
         /* strAddInfo   */ "" );
-
-    CGraphObjLabelGeometryDY* pGraphObj = nullptr;
-    return pGraphObj;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return nullptr;
 }
 
 /*==============================================================================

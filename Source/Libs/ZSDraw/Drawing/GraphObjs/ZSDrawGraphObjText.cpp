@@ -287,24 +287,11 @@ CGraphObjText::~CGraphObjText()
 }
 
 /*==============================================================================
-public: // overridables of base class QGraphicsItem
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-/*! @brief Overrides the type method of QGraphicsItem.
-*/
-int CGraphObjText::type() const
-//------------------------------------------------------------------------------
-{
-    return EGraphObjTypeText;
-}
-
-/*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CGraphObj* CGraphObjText::clone()
+CIdxTreeEntry* CGraphObjText::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -320,6 +307,19 @@ CGraphObj* CGraphObjText::clone()
     pGraphObj->setDrawSettings(m_drawSettings);
     pGraphObj->setPlainText(toPlainText());
     return pGraphObj;
+}
+
+/*==============================================================================
+public: // overridables of base class QGraphicsItem
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! @brief Overrides the type method of QGraphicsItem.
+*/
+int CGraphObjText::type() const
+//------------------------------------------------------------------------------
+{
+    return EGraphObjTypeText;
 }
 
 /*==============================================================================

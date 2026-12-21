@@ -53,7 +53,7 @@ public: // ctors and dtor
 public: // instance methods
     ZS::System::CIdxTreeEntry* scienceFieldsTreeEntry();
 private: // instance members
-    ZS::System::CIdxTreeEntry m_treeEntryScienceFields;
+    ZS::System::CIdxTreeBranchEntry m_treeEntryScienceFields;
 };
 
 extern ZS::Apps::Test::PhysVal::CIdxTreeUnitsPhysValTest IdxTreeUnits;

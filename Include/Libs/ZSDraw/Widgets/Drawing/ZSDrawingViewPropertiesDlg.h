@@ -34,9 +34,7 @@ class QPushButton;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawGridSettings;
 class CDrawingSize;
@@ -76,19 +74,17 @@ protected slots: // instance methods
 protected slots:
     void onWdgtDrawingViewPropertiesContentChanged();
 private: // instance members
-    CDrawingView* m_pDrawingView;
-    QVBoxLayout* m_pLyt;
-    CWdgtDrawingViewProperties* m_pWdgtDrawingViewProperties;
-    QHBoxLayout* m_pLytLineBtns;
-    QPushButton* m_pBtnOk;
-    QPushButton* m_pBtnApply;
-    QPushButton* m_pBtnReset;
-    QPushButton* m_pBtnCancel;
+    CDrawingView* m_pDrawingView = nullptr;
+    QVBoxLayout* m_pLyt = nullptr;
+    CWdgtDrawingViewProperties* m_pWdgtDrawingViewProperties = nullptr;
+    QHBoxLayout* m_pLytLineBtns = nullptr;
+    QPushButton* m_pBtnOk = nullptr;
+    QPushButton* m_pBtnApply = nullptr;
+    QPushButton* m_pBtnReset = nullptr;
+    QPushButton* m_pBtnCancel = nullptr;
 
 }; // CDlgDrawingViewProperties
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_DrawingViewPropertiesDlg_h

@@ -256,11 +256,11 @@ int CGraphObjPolygon::type() const
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjPolygon::clone()
+CIdxTreeEntry* CGraphObjPolygon::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(

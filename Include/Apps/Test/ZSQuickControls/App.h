@@ -32,28 +32,23 @@ may result in using the software modules.
 class QQmlApplicationEngine;
 class QQuickWindow;
 
-namespace ZS
+namespace ZS::System
 {
-namespace System
-{
-class CIdxTree;
 class CTrcAdminObj;
 }
-namespace QuickControls
+namespace ZS::QuickControls
 {
 class CWindowsStyle;
 }
-namespace Trace
+namespace ZS::Trace
 {
 class CIpcTrcServer;
 }
 
-namespace Apps
+namespace ZS::Apps::Test::QuickControls
 {
-namespace Test
-{
-namespace QuickControls
-{
+class CStylesIdxTree;
+
 //******************************************************************************
 class CApplication : public QGuiApplication
 //******************************************************************************
@@ -79,19 +74,13 @@ protected: // instance members
     ZS::Trace::CIpcTrcServer* m_pTrcServer;
     /*!< Index tree containing the styles and the controls implemented by the styles.
          Each control must have a corresponding qml file in sub directory StyleName(). */
-    ZS::System::CIdxTree* m_pIdxTreeStyles;
+    CStylesIdxTree* m_pIdxTreeStyles;
     /*!< Windows Style Controls. */
     ZS::QuickControls::CWindowsStyle* m_pWindowsStyle;
     ZS::System::CTrcAdminObj* m_pTrcAdminObj;
 
 }; // class CApplication
 
-} // namespace QuickControls
-
-} // namespace Test
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Test::QuickControls
 
 #endif // #ifndef ZSApps_TestQuickControls_App_h

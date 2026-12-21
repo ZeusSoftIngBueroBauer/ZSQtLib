@@ -35,11 +35,13 @@ set(_QmlPath ${CMAKE_CURRENT_SOURCE_DIR}/../../../../Qml/Apps/Test)
 list(APPEND _Headers
     ${_HeadersPath}/../../Libs/ZSSys/ZSSysVersion.h
     ${_HeadersPath}/ZSQuickControls/App.h
+    ${_HeadersPath}/ZSQuickControls/StylesIdxTree.h
 )
 
 list(APPEND _Sources
     ${_SourcesPath}/ZSQuickControls/Main.cpp
     ${_SourcesPath}/ZSQuickControls/App.cpp
+    ${_SourcesPath}/ZSQuickControls/StylesIdxTree.cpp
 )
 
 list(APPEND _Resources

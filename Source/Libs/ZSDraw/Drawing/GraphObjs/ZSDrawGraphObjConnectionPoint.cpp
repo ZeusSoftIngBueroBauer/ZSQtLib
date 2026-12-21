@@ -28,6 +28,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionLine.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjGroup.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjSelectionPoint.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjConnectionPointPropertiesDlg.h"
@@ -216,23 +217,6 @@ CGraphObjConnectionPoint::~CGraphObjConnectionPoint()
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CGraphObj* CGraphObjConnectionPoint::clone()
-//------------------------------------------------------------------------------
-{
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strObjName   */ path(),
-        /* strMethod    */ "clone",
-        /* strAddInfo   */ "" );
-    return nullptr;
-}
-
-/*==============================================================================
 public: // overridables of base class QGraphicsItem
 ==============================================================================*/
 
@@ -243,6 +227,24 @@ int CGraphObjConnectionPoint::type() const
 //------------------------------------------------------------------------------
 {
     return EGraphObjTypeConnectionPoint;
+}
+
+/*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CGraphObjConnectionPoint::clone() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return nullptr;
 }
 
 /*==============================================================================

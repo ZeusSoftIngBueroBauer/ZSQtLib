@@ -175,11 +175,11 @@ int CGraphObjLabelGeometryHeight::type() const
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjLabelGeometryHeight::clone()
+CIdxTreeEntry* CGraphObjLabelGeometryHeight::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(

@@ -70,6 +70,8 @@ public: // type definitions and constants
 public: // ctors and dtor
     CGraphObjCapacitor(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjCapacitor();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     double getCapacitance() const { return m_fCapacitance_F; }
     void setCapacitance( double i_fCapacitance_F );
@@ -77,8 +79,6 @@ public: // instance methods
     void showCapacitance( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideCapacitance();
     bool isCapacitanceVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

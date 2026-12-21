@@ -270,11 +270,11 @@ int CGraphObjPixmap::type() const
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjPixmap::clone()
+CIdxTreeEntry* CGraphObjPixmap::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(

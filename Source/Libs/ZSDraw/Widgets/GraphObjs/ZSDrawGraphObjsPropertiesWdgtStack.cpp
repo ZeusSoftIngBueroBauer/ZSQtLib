@@ -33,10 +33,11 @@ may result in using the software modules.
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjPolygonPropertiesWdgt.h"
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjRectPropertiesWdgt.h"
 #include "ZSDraw/Widgets/GraphObjs/ZSDrawGraphObjTextPropertiesWdgt.h"
-#include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingViewPropertiesWdgt.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"
+#include "ZSDraw/Drawing/ZSDrawingScene.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
@@ -66,12 +67,9 @@ CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
+    QWidget(i_pWdgtParent, i_wflags),
     m_pDrawingView(i_pDrawingView),
-    m_pIdxTree(i_pDrawingView->drawingScene()->getGraphObjsIdxTree()),
-    m_strKeyInTree(),
-    m_pLyt(nullptr),
-    m_pScrollArea(nullptr)
+    m_pIdxTree(i_pDrawingView->drawingScene()->getGraphObjsIdxTree())
 {
     setObjectName(i_pDrawingView->objectName());
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(
@@ -82,7 +80,7 @@ CWdgtStackGraphObjsProperties::CWdgtStackGraphObjsProperties(
         /* strMethod    */ "ctor",
         /* strAddInfo   */ "" );
     QObject::connect(
-        m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
+        m_pIdxTree, &CGraphObjsIdxTree::aboutToBeDestroyed,
         this, &CWdgtStackGraphObjsProperties::onIdxTreeAboutToBeDestroyed);
 
     m_pLyt = new QVBoxLayout();
@@ -108,11 +106,6 @@ CWdgtStackGraphObjsProperties::~CWdgtStackGraphObjsProperties()
 
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     m_pTrcAdminObj = nullptr;
-
-    m_pDrawingView = nullptr;
-    m_pIdxTree = nullptr;
-    m_pLyt = nullptr;
-    m_pScrollArea = nullptr;
 }
 
 /*==============================================================================

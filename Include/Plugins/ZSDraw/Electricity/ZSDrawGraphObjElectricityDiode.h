@@ -70,6 +70,8 @@ public: // type definitions and constants
 public: // ctors and dtor
     CGraphObjDiode(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjDiode();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     double getCutOffVoltage() const { return m_fCutOffVoltage_V; }
     void setCutOffVoltage( double i_fCutOffVoltage_V );
@@ -77,8 +79,6 @@ public: // instance methods
     void showCutOffVoltage( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideCutOffVoltage();
     bool isCutOffVoltageVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
     virtual void onDrawSettingsChanged(const CDrawSettings& i_drawSettingsOld) override;

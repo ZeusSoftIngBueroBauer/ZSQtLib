@@ -28,20 +28,15 @@ may result in using the software modules.
 #include "ZSDraw/Widgets/Drawing/ZSDrawingViewPropertiesWdgt.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 
 #include <QtCore/qsettings.h>
-
-#if QT_VERSION < 0x050000
-#include <QtGui/qlayout.h>
-#include <QtGui/qpushbutton.h>
-#else
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qpushbutton.h>
-#endif
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -62,8 +57,8 @@ public: // class methods
 //------------------------------------------------------------------------------
 CDlgDrawingViewProperties* CDlgDrawingViewProperties::CreateInstance(
     const QString&  i_strDlgTitle,
-    CDrawingView*   i_pDrawingView,
-    QWidget*        i_pWdgtParent,
+    CDrawingView* i_pDrawingView,
+    QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags )
 //------------------------------------------------------------------------------
 {
@@ -94,9 +89,9 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CDlgDrawingViewProperties::CDlgDrawingViewProperties(
-    const QString&  i_strDlgTitle,
-    CDrawingView*   i_pDrawingView,
-    QWidget*        i_pWdgtParent,
+    const QString& i_strDlgTitle,
+    CDrawingView* i_pDrawingView,
+    QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags ) :
 //------------------------------------------------------------------------------
     CDialog(
@@ -106,14 +101,7 @@ CDlgDrawingViewProperties::CDlgDrawingViewProperties(
         /* strObjName   */ i_pDrawingView->objectName(),
         /* pWdgtParent  */ i_pWdgtParent,
         /* wFlags       */ i_wFlags ),
-    m_pDrawingView(i_pDrawingView),
-    m_pLyt(nullptr),
-    m_pWdgtDrawingViewProperties(nullptr),
-    m_pLytLineBtns(nullptr),
-    m_pBtnOk(nullptr),
-    m_pBtnApply(nullptr),
-    m_pBtnReset(nullptr),
-    m_pBtnCancel(nullptr)
+    m_pDrawingView(i_pDrawingView)
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
@@ -203,15 +191,6 @@ CDlgDrawingViewProperties::~CDlgDrawingViewProperties()
 
     QSettings settings;
     settings.setValue(ClassName() + "/" + objectName() + "/Geometry", saveGeometry());
-
-    m_pDrawingView = nullptr;
-    m_pLyt = nullptr;
-    m_pWdgtDrawingViewProperties = nullptr;
-    m_pLytLineBtns = nullptr;
-    m_pBtnOk = nullptr;
-    m_pBtnApply = nullptr;
-    m_pBtnReset = nullptr;
-    m_pBtnCancel = nullptr;
 }
 
 /*==============================================================================

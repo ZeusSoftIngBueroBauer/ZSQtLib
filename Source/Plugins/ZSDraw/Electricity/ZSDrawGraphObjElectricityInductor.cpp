@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjConnectionPoint.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjPolygon.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjRect.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactory.h"
 #include "ZSDraw/Widgets/GraphObjFormat/ZSDrawDlgFormatGraphObjs.h"
 #include "ZSSys/ZSSysAux.h"
@@ -234,6 +235,26 @@ CGraphObjInductor::~CGraphObjInductor()
 }
 
 /*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CGraphObjInductor::clone() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ m_strName,
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+
+    CGraphObjInductor* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return pGraphObj;
+}
+
+/*==============================================================================
 public: // instance methods
 ==============================================================================*/
 
@@ -281,25 +302,6 @@ bool CGraphObjInductor::isInductanceVisible( ESelectionPoint i_selPtPos ) const
 //------------------------------------------------------------------------------
 {
     return false; //isDescriptionLabelVisible(i_selPtPos);
-}
-
-/*==============================================================================
-public: // must overridables of base class CGraphObj
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CGraphObj* CGraphObjInductor::clone()
-//------------------------------------------------------------------------------
-{
-    CMethodTracer mthTracer(
-        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
-        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strObjName   */ m_strName,
-        /* strMethod    */ "clone",
-        /* strAddInfo   */ "");
-
-    CGraphObjInductor* pGraphObj = nullptr;
-    return pGraphObj;
 }
 
 /*==============================================================================

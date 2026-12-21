@@ -42,6 +42,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryPolyline.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryRect.h"
 #include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoryText.h"
+#include "ZSDraw/Drawing/ObjFactories/ZSDrawObjFactoriesIdxTree.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingViewDrawSettingsDlg.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingViewPropertiesDlg.h"
 #include "ZSDraw/Widgets/Drawing/ZSDrawingView.h"

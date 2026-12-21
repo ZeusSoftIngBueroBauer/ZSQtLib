@@ -35,6 +35,7 @@ may result in using the software modules.
 #include "QtWidgets/ZSDrawGraphObjWdgtLineEdit.h"
 #include "QtWidgets/ZSDrawGraphObjWdgtPushButton.h"
 #include "ZSDraw/Drawing/ZSDrawingScene.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 #include "ZSPhysVal/ZSPhysVal.h"
 #include "ZSTest/ZSTestStepGroup.h"
 #include "ZSTest/ZSTestStep.h"

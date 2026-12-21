@@ -247,11 +247,11 @@ int CGraphObjConnectionLine::type() const
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjConnectionLine::clone()
+CIdxTreeEntry* CGraphObjConnectionLine::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -260,6 +260,7 @@ CGraphObj* CGraphObjConnectionLine::clone()
         /* strObjName   */ path(),
         /* strMethod    */ "clone",
         /* strAddInfo   */ "" );
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return nullptr;
 }
 

@@ -286,7 +286,7 @@ public: // must overridables of base class CGraphObj
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjRect::clone()
+CIdxTreeEntry* CGraphObjRect::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(

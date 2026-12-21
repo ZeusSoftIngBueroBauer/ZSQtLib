@@ -81,8 +81,8 @@ public: // ctors and dtor
     virtual ~CGraphObjLabelGeometryAngle();
 public: // overridables of base class QGraphicsItem
     int type() const override;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // must overridables of base class QGraphicsItem
     virtual QRectF boundingRect() const override;
     virtual void paint( QPainter* i_pPainter, const QStyleOptionGraphicsItem* i_pStyleOption, QWidget* i_pWdgt = nullptr ) override;

@@ -30,11 +30,7 @@ may result in using the software modules.
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObj.h"
 #include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphicsTextItem.h"
 
-#if QT_VERSION < 0x050000
-#include <QtGui/QGraphicsTextItem>
-#else
 #include <QtWidgets/QGraphicsTextItem>
-#endif
 
 namespace ZS::Draw
 {
@@ -67,8 +63,8 @@ signals:
     void linkHovered(CGraphObj* i_pGraphObj, const QString& i_strLink);
 public: // overridables of base class QGraphicsItem
     int type() const override;
-public: // must overridables of base class CGraphObj
-    CGraphObj* clone() override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // must overridables of base class CGraphObj
     void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

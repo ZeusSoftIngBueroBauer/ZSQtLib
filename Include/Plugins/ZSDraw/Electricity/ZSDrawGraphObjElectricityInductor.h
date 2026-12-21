@@ -70,6 +70,8 @@ public: // type definitions and constants
 public: // ctors and dtor
     CGraphObjInductor(CDrawingScene* i_pDrawingScene, const QString& i_strObjName = "");
     virtual ~CGraphObjInductor();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // instance methods
     double getInductance() const { return m_fInductance_H; }
     void setInductance( double i_fInductance_H );
@@ -77,8 +79,6 @@ public: // instance methods
     void showInductance( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter );
     void hideInductance();
     bool isInductanceVisible( ESelectionPoint i_selPtPos = ESelectionPoint::BottomCenter ) const;
-public: // must overridables of base class CGraphObj
-    virtual CGraphObj* clone() override;
 public: // overridables of base class CGraphObj
     virtual void openFormatGraphObjsDialog() override;
     virtual void onDrawSettingsChanged(const CDrawSettings& i_drawSettingsOld) override;

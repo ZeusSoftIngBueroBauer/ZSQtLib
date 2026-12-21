@@ -55,8 +55,8 @@ public: // ctors and dtor
     ~CGraphObjRect() override;
 public: // overridables of base class QGraphicsItem
     int type() const override;
-public: // must overridables of base class CGraphObj
-    CGraphObj* clone() override;
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
 public: // must overridables of base class CGraphObj
     void openFormatGraphObjsDialog() override;
 public: // overridables of base class CGraphObj

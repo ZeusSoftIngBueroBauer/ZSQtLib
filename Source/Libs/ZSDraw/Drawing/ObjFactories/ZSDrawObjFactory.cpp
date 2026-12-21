@@ -237,13 +237,23 @@ CObjFactory::~CObjFactory()
 
     mthTracer.onAdminObjAboutToBeReleased();
     CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
+}
 
-    //m_strGroupName;
-    m_eGraphObjType = static_cast<EGraphObjType>(0);
-    //m_toolIcon;
-    //m_strFileDir;
-    //m_strFileName;
-    m_pTrcAdminObj = nullptr;
+/*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CObjFactory::clone() const
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return nullptr;
 }
 
 /*==============================================================================

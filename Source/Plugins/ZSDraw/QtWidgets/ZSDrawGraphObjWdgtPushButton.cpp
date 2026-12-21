@@ -26,6 +26,7 @@ may result in using the software modules.
 
 
 #include "QtWidgets/ZSDrawGraphObjWdgtPushButton.h"
+#include "ZSDraw/Drawing/GraphObjs/ZSDrawGraphObjsIdxTree.h"
 
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -114,11 +115,11 @@ CGraphObjWdgtPushButton::~CGraphObjWdgtPushButton()
 }
 
 /*==============================================================================
-public: // must overridables of base class CGraphObj
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CGraphObj* CGraphObjWdgtPushButton::clone()
+CIdxTreeEntry* CGraphObjWdgtPushButton::clone() const
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -129,5 +130,6 @@ CGraphObj* CGraphObjWdgtPushButton::clone()
         /* strAddInfo   */ "" );
 
     CGraphObjWdgtPushButton* pGraphObj = nullptr;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return pGraphObj;
 }
