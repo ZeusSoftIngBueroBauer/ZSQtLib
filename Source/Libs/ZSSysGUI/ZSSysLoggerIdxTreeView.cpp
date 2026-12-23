@@ -250,10 +250,10 @@ void CDelegateIdxTreeLoggers::paint(
         QStyleOptionViewItem styleOption  = i_styleOption;
         switch (i_modelIdx.column())
         {
-            case CModelIdxTreeLoggers::EColumnEnabled:
-            case CModelIdxTreeLoggers::EColumnAddThreadName:
-            case CModelIdxTreeLoggers::EColumnAddDateTime:
-            case CModelIdxTreeLoggers::EColumnAddSystemTime:
+            case CLoggersIdxTreeModel::EColumnEnabled:
+            case CLoggersIdxTreeModel::EColumnAddThreadName:
+            case CLoggersIdxTreeModel::EColumnAddDateTime:
+            case CLoggersIdxTreeModel::EColumnAddSystemTime:
             {
                 if (pTreeEntry->isLeave()) {
                     bool bVal = i_modelIdx.model()->data(i_modelIdx, Qt::DisplayRole).toBool();
@@ -297,10 +297,10 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
 
         switch (i_modelIdx.column())
         {
-            case CModelIdxTreeLoggers::EColumnEnabled:
-            case CModelIdxTreeLoggers::EColumnAddThreadName:
-            case CModelIdxTreeLoggers::EColumnAddDateTime:
-            case CModelIdxTreeLoggers::EColumnAddSystemTime:
+            case CLoggersIdxTreeModel::EColumnEnabled:
+            case CLoggersIdxTreeModel::EColumnAddThreadName:
+            case CLoggersIdxTreeModel::EColumnAddDateTime:
+            case CLoggersIdxTreeModel::EColumnAddSystemTime:
             {
                 if (pTreeEntry->isLeave()) {
                     // Dont't create an editor for the enabled check box. Otherwise the user
@@ -311,7 +311,7 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
                 }
                 break;
             }
-            case CModelIdxTreeLoggers::EColumnLogLevel:
+            case CLoggersIdxTreeModel::EColumnLogLevel:
             {
                 if (pTreeEntry->isLeave()) {
                     QComboBox* pCmb = new QComboBox(i_pWdgtParent);
@@ -327,7 +327,7 @@ QWidget* CDelegateIdxTreeLoggers::createEditor(
                 }
                 break;
             }
-            case CModelIdxTreeLoggers::EColumnDataFilter:
+            case CLoggersIdxTreeModel::EColumnDataFilter:
             {
                 if (pTreeEntry->isLeave()) {
                     QLineEdit* pEdt = new QLineEdit(i_pWdgtParent);
@@ -358,10 +358,10 @@ void CDelegateIdxTreeLoggers::setEditorData(
         const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
         switch (i_modelIdx.column())
         {
-            case CModelIdxTreeLoggers::EColumnEnabled:
-            case CModelIdxTreeLoggers::EColumnAddThreadName:
-            case CModelIdxTreeLoggers::EColumnAddDateTime:
-            case CModelIdxTreeLoggers::EColumnAddSystemTime:
+            case CLoggersIdxTreeModel::EColumnEnabled:
+            case CLoggersIdxTreeModel::EColumnAddThreadName:
+            case CLoggersIdxTreeModel::EColumnAddDateTime:
+            case CLoggersIdxTreeModel::EColumnAddSystemTime:
             {
                 if (pTreeEntry->isLeave()) {
                     // No editor is used for the enabled check box. Otherwise the user
@@ -371,7 +371,7 @@ void CDelegateIdxTreeLoggers::setEditorData(
                 }
                 break;
             }
-            case CModelIdxTreeLoggers::EColumnLogLevel:
+            case CLoggersIdxTreeModel::EColumnLogLevel:
             {
                 if (pTreeEntry->isLeave()) {
                     QComboBox* pWdgtEditor = dynamic_cast<QComboBox*>(i_pWdgtEditor);
@@ -387,7 +387,7 @@ void CDelegateIdxTreeLoggers::setEditorData(
                 }
                 break;
             }
-            case CModelIdxTreeLoggers::EColumnDataFilter:
+            case CLoggersIdxTreeModel::EColumnDataFilter:
             {
                 if (pTreeEntry->isLeave()) {
                     QLineEdit* pWdgtEditor = dynamic_cast<QLineEdit*>(i_pWdgtEditor);
@@ -423,10 +423,10 @@ void CDelegateIdxTreeLoggers::setModelData(
         const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
         switch (i_modelIdx.column())
         {
-            case CModelIdxTreeLoggers::EColumnEnabled:
-            case CModelIdxTreeLoggers::EColumnAddThreadName:
-            case CModelIdxTreeLoggers::EColumnAddDateTime:
-            case CModelIdxTreeLoggers::EColumnAddSystemTime:
+            case CLoggersIdxTreeModel::EColumnEnabled:
+            case CLoggersIdxTreeModel::EColumnAddThreadName:
+            case CLoggersIdxTreeModel::EColumnAddDateTime:
+            case CLoggersIdxTreeModel::EColumnAddSystemTime:
             {
                 if (pTreeEntry->isLeave()) {
                     // No editor is used for the enabled check box. Otherwise the user
@@ -436,7 +436,7 @@ void CDelegateIdxTreeLoggers::setModelData(
                 }
                 break;
             }
-            case CModelIdxTreeLoggers::EColumnLogLevel:
+            case CLoggersIdxTreeModel::EColumnLogLevel:
             {
                 if (pTreeEntry->isLeave()) {
                     QComboBox* pWdgtEditor = dynamic_cast<QComboBox*>(i_pWdgtEditor);
@@ -447,7 +447,7 @@ void CDelegateIdxTreeLoggers::setModelData(
                 }
                 break;
             }
-            case CModelIdxTreeLoggers::EColumnDataFilter:
+            case CLoggersIdxTreeModel::EColumnDataFilter:
             {
                 if (pTreeEntry->isLeave()) {
                     QLineEdit* pWdgtEditor = dynamic_cast<QLineEdit*>(i_pWdgtEditor);
@@ -482,10 +482,10 @@ void CDelegateIdxTreeLoggers::updateEditorGeometry(
         const CIdxTreeEntry* pTreeEntry = static_cast<const CIdxTreeEntry*>(i_modelIdx.internalPointer());
         switch (i_modelIdx.column())
         {
-            case CModelIdxTreeLoggers::EColumnEnabled:
-            case CModelIdxTreeLoggers::EColumnAddThreadName:
-            case CModelIdxTreeLoggers::EColumnAddDateTime:
-            case CModelIdxTreeLoggers::EColumnAddSystemTime:
+            case CLoggersIdxTreeModel::EColumnEnabled:
+            case CLoggersIdxTreeModel::EColumnAddThreadName:
+            case CLoggersIdxTreeModel::EColumnAddDateTime:
+            case CLoggersIdxTreeModel::EColumnAddSystemTime:
             {
                 if (pTreeEntry->isLeave()) {
                     // No editor is used for the enabled check box. Otherwise the user
@@ -538,7 +538,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeLoggers::CTreeViewIdxTreeLoggers(
-    CModelIdxTreeLoggers* i_pModel, QWidget* i_pWdgtParent ) :
+    CLoggersIdxTreeModel* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent)
 {
@@ -559,13 +559,13 @@ CTreeViewIdxTreeLoggers::CTreeViewIdxTreeLoggers(
     hideColumn(CIdxTreeModel::EColumnIdxInParentBranch);
     hideColumn(CIdxTreeModel::EColumnKeyInTree);
     hideColumn(CIdxTreeModel::EColumnKeyInParentBranch);
-    //hideColumn(CModelIdxTreeLoggers::EColumnEnabled);
-    //hideColumn(CModelIdxTreeLoggers::EColumnDetailLevel);
-    //hideColumn(CModelIdxTreeLoggers::EColumnDataFilter);
-    //hideColumn(CModelIdxTreeLoggers::EColumnNameSpace);
-    //hideColumn(CModelIdxTreeLoggers::EColumnClassName);
-    //hideColumn(CModelIdxTreeLoggers::EColumnObjName);
-    hideColumn(CModelIdxTreeLoggers::EColumnObjAddress);
+    //hideColumn(CLoggersIdxTreeModel::EColumnEnabled);
+    //hideColumn(CLoggersIdxTreeModel::EColumnDetailLevel);
+    //hideColumn(CLoggersIdxTreeModel::EColumnDataFilter);
+    //hideColumn(CLoggersIdxTreeModel::EColumnNameSpace);
+    //hideColumn(CLoggersIdxTreeModel::EColumnClassName);
+    //hideColumn(CLoggersIdxTreeModel::EColumnObjName);
+    hideColumn(CLoggersIdxTreeModel::EColumnObjAddress);
 
     setItemDelegate(m_pDelegate);
 
@@ -789,7 +789,7 @@ void CTreeViewIdxTreeLoggers::keyPressEvent( QKeyEvent* i_pEv )
                 else {
                     CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
                     if (pTreeEntry->isLeave()) {
-                        if (modelIdxSelected.column() == CModelIdxTreeLoggers::EColumnEnabled) {
+                        if (modelIdxSelected.column() == CLoggersIdxTreeModel::EColumnEnabled) {
                             QVariant val = pModelAbstract->data(modelIdxSelected, Qt::DisplayRole);
                             // static_cast to avoid deprecation warning
                             if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
@@ -847,7 +847,7 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
             CDelegateIdxTreeLoggers* pDelegate = dynamic_cast<CDelegateIdxTreeLoggers*>(itemDelegate());
             QRect rectVisual = visualRect(m_modelIdxSelectedOnMouseReleaseEvent);
             switch (m_modelIdxSelectedOnMouseReleaseEvent.column()) {
-                case CModelIdxTreeLoggers::EColumnEnabled: {
+                case CLoggersIdxTreeModel::EColumnEnabled: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         // static_cast to avoid deprecation warning
@@ -858,7 +858,7 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                     }
                     break;
                 }
-                case CModelIdxTreeLoggers::EColumnAddThreadName: {
+                case CLoggersIdxTreeModel::EColumnAddThreadName: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxAddThreadNameHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         // static_cast to avoid deprecation warning
@@ -869,7 +869,7 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                     }
                     break;
                 }
-                case CModelIdxTreeLoggers::EColumnAddDateTime: {
+                case CLoggersIdxTreeModel::EColumnAddDateTime: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxAddDateTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         // static_cast to avoid deprecation warning
@@ -880,7 +880,7 @@ void CTreeViewIdxTreeLoggers::mouseReleaseEvent( QMouseEvent* i_pEv )
                     }
                     break;
                 }
-                case CModelIdxTreeLoggers::EColumnAddSystemTime: {
+                case CLoggersIdxTreeModel::EColumnAddSystemTime: {
                     if (pDelegate != nullptr && pDelegate->isCheckBoxAddSystemTimeHit(rectVisual,i_pEv->pos(),m_modelIdxSelectedOnMouseReleaseEvent)) {
                         QVariant val = pModelAbstract->data(m_modelIdxSelectedOnMouseReleaseEvent, Qt::DisplayRole);
                         // static_cast to avoid deprecation warning
@@ -932,7 +932,7 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceEnableLoggersTriggered( bool i_bC
 //------------------------------------------------------------------------------
 {
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
+        CLoggersIdxTreeModel* pModelIdxTree = dynamic_cast<CLoggersIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             pModelIdxTree->setEnabled(pTreeEntry, EEnabled::Yes);
@@ -945,7 +945,7 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceDisableLoggersTriggered( bool i_b
 //------------------------------------------------------------------------------
 {
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
+        CLoggersIdxTreeModel* pModelIdxTree = dynamic_cast<CLoggersIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             pModelIdxTree->setEnabled(pTreeEntry, EEnabled::No);
@@ -958,7 +958,7 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceSetLoggersDetailLevelTriggered( b
 //------------------------------------------------------------------------------
 {
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
+        CLoggersIdxTreeModel* pModelIdxTree = dynamic_cast<CLoggersIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgEditEnumValue* pDlg = CDlgEditEnumValue::CreateInstance(
@@ -988,7 +988,7 @@ void CTreeViewIdxTreeLoggers::onActionNameSpaceSetLoggersDataFilterTriggered( bo
 //------------------------------------------------------------------------------
 {
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeLoggers* pModelIdxTree = dynamic_cast<CModelIdxTreeLoggers*>(model());
+        CLoggersIdxTreeModel* pModelIdxTree = dynamic_cast<CLoggersIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgEditStringValue* pDlg = CDlgEditStringValue::CreateInstance(

@@ -41,14 +41,14 @@ using namespace ZS::PhysVal;
 
 
 /*******************************************************************************
-class CIdxTreeUnits : public ZS::System::CIdxTree
+class CUnitsIdxTree : public ZS::System::CIdxTree
 *******************************************************************************/
 
 /*==============================================================================
 protected: // class members
 ==============================================================================*/
 
-CIdxTreeUnits* CIdxTreeUnits::s_pTheInst = nullptr;
+CUnitsIdxTree* CUnitsIdxTree::s_pTheInst = nullptr;
 
 /*==============================================================================
 public: // class methods
@@ -65,12 +65,12 @@ public: // class methods
 
     @return Pointer to index tree instance.
 */
-CIdxTreeUnits* CIdxTreeUnits::CreateInstance()
+CUnitsIdxTree* CUnitsIdxTree::CreateInstance()
 //------------------------------------------------------------------------------
 {
-    CIdxTreeUnits* pIdxTree = CIdxTreeUnits::GetInstance();
+    CUnitsIdxTree* pIdxTree = CUnitsIdxTree::GetInstance();
     if( pIdxTree == nullptr ) {
-        pIdxTree = new CIdxTreeUnits();
+        pIdxTree = new CUnitsIdxTree();
     }
     else {
         pIdxTree->incrementRefCount();
@@ -96,7 +96,7 @@ CIdxTreeUnits* CIdxTreeUnits::CreateInstance()
 
     @return Pointer to index tree instance.
 */
-CIdxTreeUnits* CIdxTreeUnits::GetInstance()
+CUnitsIdxTree* CUnitsIdxTree::GetInstance()
 //------------------------------------------------------------------------------
 {
     return s_pTheInst;
@@ -116,10 +116,10 @@ CIdxTreeUnits* CIdxTreeUnits::GetInstance()
 
     @return Current increment counter.
 */
-int CIdxTreeUnits::ReleaseInstance()
+int CUnitsIdxTree::ReleaseInstance()
 //------------------------------------------------------------------------------
 {
-    CIdxTreeUnits* pIdxTree = GetInstance();
+    CUnitsIdxTree* pIdxTree = GetInstance();
 
     if( pIdxTree == nullptr )
     {
@@ -174,13 +174,13 @@ protected: // ctors and dtor
 
     @return Pointer to unit pool instance.
 */
-CIdxTreeUnits::CIdxTreeUnits( CIdxTreeEntry* i_pRootTreeEntry ) :
+CUnitsIdxTree::CUnitsIdxTree( CIdxTreeEntry* i_pRootTreeEntry ) :
 //------------------------------------------------------------------------------
     CIdxTree(
         /* strIdxTreeName   */ "Units",
         /* pRootTreeEntry   */ i_pRootTreeEntry,
         /* strNodeSeparator */ ".",
-        /* bCreateMutex     */ false,
+        /* concurrentAccess */ EConcurrentAccess::None,
         /* pObjParent       */ nullptr,
         /* strNameSpace     */ NameSpace(),
         /* strClassName     */ ClassName())
@@ -201,7 +201,7 @@ CIdxTreeUnits::CIdxTreeUnits( CIdxTreeEntry* i_pRootTreeEntry ) :
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeUnits::CIdxTreeUnits(const CIdxTreeUnits& i_other) :
+CUnitsIdxTree::CUnitsIdxTree(const CUnitsIdxTree& i_other) :
 //------------------------------------------------------------------------------
     CIdxTree(i_other)
 {
@@ -221,7 +221,7 @@ CIdxTreeUnits::CIdxTreeUnits(const CIdxTreeUnits& i_other) :
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeUnits::~CIdxTreeUnits()
+CUnitsIdxTree::~CUnitsIdxTree()
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -264,23 +264,26 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CIdxTreeUnits::clone() const
+CIdxTree* CUnitsIdxTree::clone(bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return nullptr;
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeEntry* CIdxTreeUnits::createBranch(const QString& i_strName) const
+CIdxTreeEntry* CUnitsIdxTree::createBranch(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return nullptr;
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeEntry* CIdxTreeUnits::createLeave(const QString& i_strName) const
+CIdxTreeEntry* CUnitsIdxTree::createLeave(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return nullptr;
 }
 
@@ -306,7 +309,7 @@ public: // instance methods
 
     @return Pointer to units group entry or nullptr, if the node has not been found.
 */
-CUnitsTreeEntryGrpBase* CIdxTreeUnits::findUnitGrp( const QString& i_strUniqueName )
+CUnitsTreeEntryGrpBase* CUnitsIdxTree::findUnitGrp( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryGrpBase*>(findBranch(i_strUniqueName));
@@ -318,7 +321,7 @@ CUnitsTreeEntryGrpBase* CIdxTreeUnits::findUnitGrp( const QString& i_strUniqueNa
     A physical science field node don't contain units but groups with physical
     unit and servers as a parent to group the physical science group nodes.
 */
-CUnitsTreeEntryGrpScienceField* CIdxTreeUnits::findPhysScienceField( const QString& i_strUniqueName )
+CUnitsTreeEntryGrpScienceField* CUnitsIdxTree::findPhysScienceField( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryGrpScienceField*>(findBranch(i_strUniqueName));
@@ -327,7 +330,7 @@ CUnitsTreeEntryGrpScienceField* CIdxTreeUnits::findPhysScienceField( const QStri
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnitGrp" but with implicit type cast.
 */
-CUnitsTreeEntryGrpPhysUnits* CIdxTreeUnits::findPhysUnitsGroup( const QString& i_strUniqueName )
+CUnitsTreeEntryGrpPhysUnits* CUnitsIdxTree::findPhysUnitsGroup( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryGrpPhysUnits*>(findBranch(i_strUniqueName));
@@ -353,7 +356,7 @@ public: // instance methods
 
     @return Pointer to unit entry or nullptr, if the node has not been found.
 */
-CUnitsTreeEntryUnitBase* CIdxTreeUnits::findUnit( const QString& i_strUniqueName )
+CUnitsTreeEntryUnitBase* CUnitsIdxTree::findUnit( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryUnitBase*>(findLeave(i_strUniqueName));
@@ -375,7 +378,7 @@ CUnitsTreeEntryUnitBase* CIdxTreeUnits::findUnit( const QString& i_strUniqueName
 
     @return Pointer to unit entry or nullptr, if the node has not been found.
 */
-CUnitsTreeEntryUnitBase* CIdxTreeUnits::findUnit(
+CUnitsTreeEntryUnitBase* CUnitsIdxTree::findUnit(
     const QString& i_strGrpPath, const QString& i_strSymbolOrName )
 //------------------------------------------------------------------------------
 {
@@ -393,7 +396,7 @@ CUnitsTreeEntryUnitBase* CIdxTreeUnits::findUnit(
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnit" but with implicit type cast.
 */
-CUnitsTreeEntryPhysUnit* CIdxTreeUnits::findPhysUnit( const QString& i_strUniqueName )
+CUnitsTreeEntryPhysUnit* CUnitsIdxTree::findPhysUnit( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryPhysUnit*>(findUnit(i_strUniqueName));
@@ -402,7 +405,7 @@ CUnitsTreeEntryPhysUnit* CIdxTreeUnits::findPhysUnit( const QString& i_strUnique
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnit" but with implicit type cast.
 */
-CUnitsTreeEntryPhysUnit* CIdxTreeUnits::findPhysUnit(
+CUnitsTreeEntryPhysUnit* CUnitsIdxTree::findPhysUnit(
     const QString& i_strGrpPath, const QString& i_strSymbolOrName )
 //------------------------------------------------------------------------------
 {
@@ -412,7 +415,7 @@ CUnitsTreeEntryPhysUnit* CIdxTreeUnits::findPhysUnit(
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnit" but with implicit type cast.
 */
-CUnitsTreeEntryUnitRatio* CIdxTreeUnits::findUnitRatio( const QString& i_strUniqueName )
+CUnitsTreeEntryUnitRatio* CUnitsIdxTree::findUnitRatio( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryUnitRatio*>(findUnit(i_strUniqueName));
@@ -421,7 +424,7 @@ CUnitsTreeEntryUnitRatio* CIdxTreeUnits::findUnitRatio( const QString& i_strUniq
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnit" but with implicit type cast.
 */
-CUnitsTreeEntryUnitRatio* CIdxTreeUnits::findUnitRatio(
+CUnitsTreeEntryUnitRatio* CUnitsIdxTree::findUnitRatio(
     const QString& i_strGrpPath, const QString& i_strSymbolOrName )
 //------------------------------------------------------------------------------
 {
@@ -431,7 +434,7 @@ CUnitsTreeEntryUnitRatio* CIdxTreeUnits::findUnitRatio(
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnit" but with implicit type cast.
 */
-CUnitsTreeEntryUnitQuantity* CIdxTreeUnits::findUnitQuantity( const QString& i_strUniqueName )
+CUnitsTreeEntryUnitQuantity* CUnitsIdxTree::findUnitQuantity( const QString& i_strUniqueName )
 //------------------------------------------------------------------------------
 {
     return dynamic_cast<CUnitsTreeEntryUnitQuantity*>(findUnit(i_strUniqueName));
@@ -440,7 +443,7 @@ CUnitsTreeEntryUnitQuantity* CIdxTreeUnits::findUnitQuantity( const QString& i_s
 //------------------------------------------------------------------------------
 /*! @brief Same as "findUnit" but with implicit type cast.
 */
-CUnitsTreeEntryUnitQuantity* CIdxTreeUnits::findUnitQuantity(
+CUnitsTreeEntryUnitQuantity* CUnitsIdxTree::findUnitQuantity(
     const QString& i_strGrpPath, const QString& i_strSymbolOrName )
 //------------------------------------------------------------------------------
 {
@@ -458,7 +461,7 @@ protected: // instance methods
     @return Number of active references.
 */
 //------------------------------------------------------------------------------
-int CIdxTreeUnits::getRefCount() const
+int CUnitsIdxTree::getRefCount() const
 {
     return m_iRefCount;
 }
@@ -469,7 +472,7 @@ int CIdxTreeUnits::getRefCount() const
     @return Number of active references after increment.
 */
 //------------------------------------------------------------------------------
-int CIdxTreeUnits::incrementRefCount()
+int CUnitsIdxTree::incrementRefCount()
 {
     return ++m_iRefCount;
 }
@@ -481,7 +484,7 @@ int CIdxTreeUnits::incrementRefCount()
     @return Number of active references after decrement.
 */
 //------------------------------------------------------------------------------
-int CIdxTreeUnits::decrementRefCount()
+int CUnitsIdxTree::decrementRefCount()
 {
     if( m_iRefCount <= 0)
     {

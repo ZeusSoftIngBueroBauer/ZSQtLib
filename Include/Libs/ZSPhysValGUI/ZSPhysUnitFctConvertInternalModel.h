@@ -33,7 +33,7 @@ namespace ZS
 {
 namespace PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 class CUnitsTreeEntryPhysUnit;
 
 namespace GUI

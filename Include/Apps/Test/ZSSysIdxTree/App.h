@@ -36,18 +36,12 @@ may result in using the software modules.
 
 class QSettings;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CErrLog;
 }
 
-namespace Apps
-{
-namespace Test
-{
-namespace IdxTree
+namespace ZS::Apps::Test::IdxTree
 {
 class CMainWindow;
 
@@ -56,6 +50,9 @@ class CApplication : public ZS::System::GUI::CGUIApp
 //******************************************************************************
 {
     Q_OBJECT
+public: // class methods
+    static QString NameSpace() { return "Apps::Test::IdxTree"; }
+    static QString ClassName() { return "CApplication"; }
 public: // class methods
     static CApplication* GetInstance();
 public: // ctors and dtor
@@ -90,12 +87,6 @@ private: // instance members
 
 }; // class CApplication
 
-} // namespace IdxTree
-
-} // namespace Test
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Test::IdxTree
 
 #endif // #ifndef ZSApps_TestIdxTree_App_h

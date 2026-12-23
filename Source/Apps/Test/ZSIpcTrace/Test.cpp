@@ -1307,7 +1307,7 @@ void CTest::doTestStepTraceClientConnect( ZS::Test::CTestStep* i_pTestStep )
         strExpectedValue += ")";
         strlstExpectedValues.append(strExpectedValue);
 
-        CIdxTreeTrcAdminObjs* pIdxTreeServer = pTrcServer->getTraceAdminObjIdxTree();
+        CTrcAdminObjsIdxTree* pIdxTreeServer = pTrcServer->getTraceAdminObjIdxTree();
 
         arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
 
@@ -1518,7 +1518,7 @@ void CTest::doTestStepTraceMethodCall( ZS::Test::CTestStep* i_pTestStep )
 
         QString strExpectedResultsAbsFilePath;
         QVariant val = i_pTestStep->getConfigValue("ExpectedResultsFileName");
-        if( val.isValid() && val.canConvert(QVariant::String) )
+        if( val.isValid() && val.canConvert<QString>() )
         {
             strExpectedResultsAbsFilePath = c_strExpectedResultsAbsDirPath + QDir::separator() + val.toString() + ".txt";
         }
@@ -2768,7 +2768,7 @@ void CTest::onRequestChanged( ZS::System::SRequestDscr i_reqDscr )
                     CIpcTrcServer* pTrcServer = CApplication::GetInstance()->getTrcServer();
                     if( pTrcServer != nullptr )
                     {
-                        CIdxTreeTrcAdminObjs* pIdxTreeServer = pTrcServer->getTraceAdminObjIdxTree();
+                        CTrcAdminObjsIdxTree* pIdxTreeServer = pTrcServer->getTraceAdminObjIdxTree();
                         arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
                     }
                     pTrcClient = CApplication::GetInstance()->getTrcClient();
@@ -2850,7 +2850,7 @@ void CTest::onZSTraceClientTraceAdminObjInserted( QObject* /*i_pTrcClient*/, con
         CIpcTrcServer* pTrcServer = CApplication::GetInstance()->getTrcServer();
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTreeServer = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTreeServer = pTrcServer->getTraceAdminObjIdxTree();
             arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
         }
 
@@ -2863,7 +2863,7 @@ void CTest::onZSTraceClientTraceAdminObjInserted( QObject* /*i_pTrcClient*/, con
                 // Actual Values
                 //---------------
 
-                CIdxTreeTrcAdminObjs* pIdxTreeClient = pTrcClient->getTraceAdminObjIdxTree();
+                CTrcAdminObjsIdxTree* pIdxTreeClient = pTrcClient->getTraceAdminObjIdxTree();
 
                 QVector<CIdxTreeEntry*> arpTreeEntriesClient = pIdxTreeClient->treeEntriesVec();
 

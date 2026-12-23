@@ -34,13 +34,13 @@ may result in using the software modules.
 
 namespace ZS::System
 {
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcAdminObj;
 }
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTreeModel;
 
 //******************************************************************************
 class ZSSYSGUIDLL_API CModelTrcAdminObjEditFilterExpressions : public QAbstractTableModel
@@ -62,7 +62,7 @@ public: // type definitions and constants
     };
     static QString column2Str(int i_clm);
 public: // ctors and dtor
-    CModelTrcAdminObjEditFilterExpressions(CModelIdxTreeTrcAdminObjs* i_pModel, QObject* i_pObjParent = nullptr);
+    CModelTrcAdminObjEditFilterExpressions(CTrcAdminObjsIdxTreeModel* i_pModel, QObject* i_pObjParent = nullptr);
     virtual ~CModelTrcAdminObjEditFilterExpressions();
 signals:
     /*! This signal is emitted if the indicated content has been changed. */
@@ -110,7 +110,7 @@ protected: // auxiliary instance methods
     QList<SFilterExpression> getFilterExpressions(CTrcAdminObj* i_pTrcAdminObj) const;
     QString toFilterExpression(const QList<SFilterExpression>& i_arFilterExpressions) const;
 protected: // instance members
-    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
+    CTrcAdminObjsIdxTreeModel* m_pModel = nullptr;
     QString m_strKeyInTree;
     CEnumMethodTraceFilterProperty m_eFilter = EMethodTraceFilterProperty::Undefined;
     QList<SFilterExpression> m_arFilterExpressions;

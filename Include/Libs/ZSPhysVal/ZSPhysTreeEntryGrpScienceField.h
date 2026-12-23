@@ -33,7 +33,7 @@ namespace ZS
 {
 namespace PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 
 //******************************************************************************
 class ZSPHYSVALDLL_API CUnitsTreeEntryGrpScienceField : public CUnitsTreeEntryGrpBase
@@ -43,7 +43,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::PhysVal"; }
     static QString ClassName() { return "CUnitsTreeEntryGrpScienceField"; }
 public: // ctors and dtor
-    CUnitsTreeEntryGrpScienceField(CIdxTreeUnits* i_pIdxTree, EPhysScienceField i_scienceField);
+    CUnitsTreeEntryGrpScienceField(CUnitsIdxTree* i_pIdxTree, EPhysScienceField i_scienceField);
     CUnitsTreeEntryGrpScienceField(ZS::System::CIdxTreeEntry* i_pParentBranch, EPhysScienceField i_scienceField);
     virtual ~CUnitsTreeEntryGrpScienceField();
 public: // overridables of base class CUnitsTreeEntryGrpBase

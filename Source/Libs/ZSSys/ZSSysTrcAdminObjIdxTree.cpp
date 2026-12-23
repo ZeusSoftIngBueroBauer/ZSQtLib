@@ -45,7 +45,7 @@ using namespace ZS::System;
 
 
 /*******************************************************************************
-class CIdxTreeTrcAdminObjs : public ZS::System::CIdxTree
+class CTrcAdminObjsIdxTree : public ZS::System::CIdxTree
 *******************************************************************************/
 
 /*==============================================================================
@@ -53,7 +53,7 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(
+CTrcAdminObjsIdxTree::CTrcAdminObjsIdxTree(
     const QString& i_strObjName,
     QObject* i_pObjParent,
     EMethodTraceDetailLevel i_eTrcDetailLevel,
@@ -63,7 +63,7 @@ CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(
         /* strIdxTreeName       */ i_strObjName,
         /* pRootTreeEntry       */ nullptr,
         /* strNodeSeparator     */ "::",
-        /* bCreateMutex         */ true,
+        /* concurrentAccess     */ EConcurrentAccess::RemovingAndMovingEntries,
         /* pObjParent           */ i_pObjParent,
         /* strNameSpace         */ NameSpace(),
         /* strClassName         */ ClassName(),
@@ -82,14 +82,14 @@ CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeTrcAdminObjs::CIdxTreeTrcAdminObjs(const CIdxTreeTrcAdminObjs& i_other) :
+CTrcAdminObjsIdxTree::CTrcAdminObjsIdxTree(const CTrcAdminObjsIdxTree& i_other) :
 //------------------------------------------------------------------------------
     CIdxTree(i_other)
 {
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeTrcAdminObjs::~CIdxTreeTrcAdminObjs()
+CTrcAdminObjsIdxTree::~CTrcAdminObjsIdxTree()
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -108,24 +108,73 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CIdxTreeTrcAdminObjs::clone() const
+CIdxTree* CTrcAdminObjsIdxTree::clone(bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
+    QString strAddTrcInfo;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strAddTrcInfo = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+    }
+    CMethodTracer mthTracer(
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ NameSpace(),
+        /* strClassName       */ ClassName(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "clone",
+        /* strMethodInArgs    */ strAddTrcInfo );
+
     CMutexLocker mtxLocker(m_pMtx);
-    return new CIdxTreeTrcAdminObjs(*this);
+    CTrcAdminObjsIdxTree* pIdxTree = nullptr;
+    if (i_bIncludeChilds) {
+        pIdxTree = new CTrcAdminObjsIdxTree(*this);
+    }
+    else {
+        pIdxTree = new CTrcAdminObjsIdxTree(objectName());
+    }
+    return pIdxTree;
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeEntry* CIdxTreeTrcAdminObjs::createBranch(const QString& i_strName) const
+CIdxTreeEntry* CTrcAdminObjsIdxTree::createBranch(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
+    QString strAddTrcInfo;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strAddTrcInfo = i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ NameSpace(),
+        /* strClassName       */ ClassName(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "createBranch",
+        /* strMethodInArgs    */ strAddTrcInfo );
+
     return new CIdxTreeBranchEntry(i_strName);
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeEntry* CIdxTreeTrcAdminObjs::createLeave(const QString& i_strName) const
+CIdxTreeEntry* CTrcAdminObjsIdxTree::createLeave(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
+    QString strAddTrcInfo;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strAddTrcInfo = i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ NameSpace(),
+        /* strClassName       */ ClassName(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "createLeave",
+        /* strMethodInArgs    */ strAddTrcInfo );
+
     CTrcAdminObj* pTrcAdminObj = new CTrcAdminObj();
     pTrcAdminObj->setName(i_strName);
     return pTrcAdminObj;
@@ -171,7 +220,7 @@ public: // instance methods to get and release admin objects
 
     @return Pointer to allocated trace admin objecct or nullptr on error.
 */
-CTrcAdminObj* CIdxTreeTrcAdminObjs::getTraceAdminObj(
+CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj(
     const QString& i_strNameSpace,
     const QString& i_strClassName,
     const QString& i_strObjName,
@@ -309,7 +358,7 @@ CTrcAdminObj* CIdxTreeTrcAdminObjs::getTraceAdminObj(
 
     @return Pointer to allocated trace admin object or nullptr on error.
 */
-CTrcAdminObj* CIdxTreeTrcAdminObjs::getTraceAdminObj( int i_idxInTree, bool i_bIncrementRefCount )
+CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj( int i_idxInTree, bool i_bIncrementRefCount )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
@@ -360,7 +409,7 @@ CTrcAdminObj* CIdxTreeTrcAdminObjs::getTraceAdminObj( int i_idxInTree, bool i_bI
         This might either be an already existing trace admin object whose
         reference counter is increased or a newly created object.
 */
-CTrcAdminObj* CIdxTreeTrcAdminObjs::renameTraceAdminObj(
+CTrcAdminObj* CTrcAdminObjsIdxTree::renameTraceAdminObj(
     CTrcAdminObj*  i_pTrcAdminObj,
     const QString& i_strNewObjName )
 //------------------------------------------------------------------------------
@@ -494,7 +543,7 @@ CTrcAdminObj* CIdxTreeTrcAdminObjs::renameTraceAdminObj(
 
     @param i_pTrcAdminObj [in] Pointer to admin object to be released.
 */
-void CIdxTreeTrcAdminObjs::releaseTraceAdminObj( CTrcAdminObj* i_pTrcAdminObj )
+void CTrcAdminObjsIdxTree::releaseTraceAdminObj( CTrcAdminObj* i_pTrcAdminObj )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
@@ -540,7 +589,7 @@ public: // instance methods to insert branch nodes and admin objects
 
     @return Pointer to allocated trace admin object or nullptr on error.
 */
-CIdxTreeEntry* CIdxTreeTrcAdminObjs::insertBranch(
+CIdxTreeEntry* CTrcAdminObjsIdxTree::insertBranch(
     int            i_iParentBranchIdxInTree,
     const QString& i_strBranchName,
     int            i_idxInTree )
@@ -634,7 +683,7 @@ CIdxTreeEntry* CIdxTreeTrcAdminObjs::insertBranch(
 
     @return Pointer to allocated trace admin object or nullptr on error.
 */
-CTrcAdminObj* CIdxTreeTrcAdminObjs::insertTraceAdminObj(
+CTrcAdminObj* CTrcAdminObjsIdxTree::insertTraceAdminObj(
     int            i_iParentBranchIdxInTree,
     const QString& i_strNameSpace,
     const QString& i_strClassName,
@@ -713,7 +762,7 @@ public: // instance methods to recursively modify admin objects via object index
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
+void CTrcAdminObjsIdxTree::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
@@ -748,7 +797,7 @@ void CIdxTreeTrcAdminObjs::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
+void CTrcAdminObjsIdxTree::setMethodCallsTraceDetailLevel(
     int i_iIdxInTree, EMethodTraceDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
@@ -784,7 +833,7 @@ void CIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
+void CTrcAdminObjsIdxTree::setRuntimeInfoTraceDetailLevel(
     int i_iIdxInTree, ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
@@ -820,7 +869,7 @@ void CIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setObjectNameFilter(
+void CTrcAdminObjsIdxTree::setObjectNameFilter(
     int i_iIdxInTree, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
@@ -855,7 +904,7 @@ void CIdxTreeTrcAdminObjs::setObjectNameFilter(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setMethodNameFilter(
+void CTrcAdminObjsIdxTree::setMethodNameFilter(
     int i_iIdxInTree, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
@@ -890,7 +939,7 @@ void CIdxTreeTrcAdminObjs::setMethodNameFilter(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setTraceDataFilter(
+void CTrcAdminObjsIdxTree::setTraceDataFilter(
     int i_iIdxInTree, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
@@ -929,7 +978,7 @@ public: // instance methods to recursively modify admin objects via namespace no
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enabled )
+void CTrcAdminObjsIdxTree::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enabled )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
@@ -969,7 +1018,7 @@ void CIdxTreeTrcAdminObjs::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enab
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
+void CTrcAdminObjsIdxTree::setMethodCallsTraceDetailLevel(
     CIdxTreeEntry* i_pBranch, EMethodTraceDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
@@ -1010,7 +1059,7 @@ void CIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
+void CTrcAdminObjsIdxTree::setRuntimeInfoTraceDetailLevel(
     CIdxTreeEntry* i_pBranch, ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
@@ -1051,7 +1100,7 @@ void CIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setObjectNameFilter(
+void CTrcAdminObjsIdxTree::setObjectNameFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
@@ -1092,7 +1141,7 @@ void CIdxTreeTrcAdminObjs::setObjectNameFilter(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setMethodNameFilter(
+void CTrcAdminObjsIdxTree::setMethodNameFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
@@ -1133,7 +1182,7 @@ void CIdxTreeTrcAdminObjs::setMethodNameFilter(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::setTraceDataFilter(
+void CTrcAdminObjsIdxTree::setTraceDataFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
@@ -1178,7 +1227,7 @@ public: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-SErrResultInfo CIdxTreeTrcAdminObjs::save( const QString& i_strAbsFilePath ) const
+SErrResultInfo CTrcAdminObjsIdxTree::save( const QString& i_strAbsFilePath ) const
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
@@ -1239,7 +1288,7 @@ SErrResultInfo CIdxTreeTrcAdminObjs::save( const QString& i_strAbsFilePath ) con
 }
 
 //------------------------------------------------------------------------------
-SErrResultInfo CIdxTreeTrcAdminObjs::recall( const QString& i_strAbsFilePath )
+SErrResultInfo CTrcAdminObjsIdxTree::recall( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
 {
     QString strAddTrcInfo;
@@ -1390,7 +1439,7 @@ protected: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIdxTreeTrcAdminObjs::save(
+void CTrcAdminObjsIdxTree::save(
     QXmlStreamWriter& i_xmlStreamWriter,
     CIdxTreeEntry*    i_pTreeEntry ) const
 //------------------------------------------------------------------------------
@@ -1433,7 +1482,7 @@ void CIdxTreeTrcAdminObjs::save(
     @param i_strBranchPath [in] Path of the branch to be checked whether it
         or its parent branches can be removed.
 */
-void CIdxTreeTrcAdminObjs::removeEmptyBranches( const QString& i_strBranchPath )
+void CTrcAdminObjsIdxTree::removeEmptyBranches( const QString& i_strBranchPath )
 //------------------------------------------------------------------------------
 {
     CIdxTreeEntry* pBranch = findBranch(i_strBranchPath);

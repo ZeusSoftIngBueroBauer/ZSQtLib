@@ -78,6 +78,10 @@ CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
 }
 
 //------------------------------------------------------------------------------
+/*! @brief
+
+    @note The copy constructor does not add the entry to the index tree of the test.
+*/
 CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
     const CAbstractTestStepIdxTreeEntry& i_other) :
 //------------------------------------------------------------------------------

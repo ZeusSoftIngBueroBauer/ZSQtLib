@@ -55,7 +55,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
-    CModeldxTreeTestSteps* i_pModel, QWidget* i_pWdgtParent ) :
+    CTestStepsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent),
     m_pDelegate(nullptr),
@@ -77,15 +77,15 @@ CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
     setAlternatingRowColors(true);
     setAllColumnsShowFocus(true);
 
-    setColumnHidden(CModeldxTreeTestSteps::EColumnName, false);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnBreakpoint, false);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnEnabled, false);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnResult, false);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnDuration, false);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnOperation, true);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnDescription, true);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnExpectedValues, false);
-    setColumnHidden(CModeldxTreeTestSteps::EColumnResultValues, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnName, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnBreakpoint, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnEnabled, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnResult, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnDuration, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnOperation, true);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnDescription, true);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnExpectedValues, false);
+    setColumnHidden(CTestStepsIdxTreeModel::EColumnResultValues, false);
 
     m_pMenuGroupContext = new QMenu("Test Group",this);
 
@@ -152,7 +152,7 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
     if (i_pEv->key() == Qt::Key_F5) {
         QAbstractItemModel* pModelAbstract = const_cast<QAbstractItemModel*>(model());
         if (pModelAbstract != nullptr) {
-            CModeldxTreeTestSteps* pModel = dynamic_cast<CModeldxTreeTestSteps*>(pModelAbstract);
+            CTestStepsIdxTreeModel* pModel = dynamic_cast<CTestStepsIdxTreeModel*>(pModelAbstract);
             if (pModel != nullptr) {
                 //pModel->reset();
             }
@@ -174,10 +174,10 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
                 }
             }
             switch (modelIdxSelected.column()) {
-                case CModeldxTreeTestSteps::EColumnName: {
+                case CTestStepsIdxTreeModel::EColumnName: {
                     break;
                 }
-                case CModeldxTreeTestSteps::EColumnBreakpoint: {
+                case CTestStepsIdxTreeModel::EColumnBreakpoint: {
                     if (pTestStep != nullptr) {
                         if (pTestStep->isBreakpointSet()) {
                             pTestStep->removeBreakpoint();
@@ -190,7 +190,7 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
                     }
                     break;
                 }
-                case CModeldxTreeTestSteps::EColumnEnabled:
+                case CTestStepsIdxTreeModel::EColumnEnabled:
                 {
                     if (pTestStepEntry->getEnabled() == EEnabled::Yes) {
                         pTestStepEntry->setEnabled(EEnabled::No);
@@ -202,12 +202,12 @@ void CTreeViewIdxTreeTestSteps::keyPressEvent(QKeyEvent* i_pEv)
                     bEventHandled = true;
                     break;
                 }
-                case CModeldxTreeTestSteps::EColumnResult:
-                case CModeldxTreeTestSteps::EColumnDuration:
-                case CModeldxTreeTestSteps::EColumnOperation:
-                case CModeldxTreeTestSteps::EColumnDescription:
-                case CModeldxTreeTestSteps::EColumnExpectedValues:
-                case CModeldxTreeTestSteps::EColumnResultValues:
+                case CTestStepsIdxTreeModel::EColumnResult:
+                case CTestStepsIdxTreeModel::EColumnDuration:
+                case CTestStepsIdxTreeModel::EColumnOperation:
+                case CTestStepsIdxTreeModel::EColumnDescription:
+                case CTestStepsIdxTreeModel::EColumnExpectedValues:
+                case CTestStepsIdxTreeModel::EColumnResultValues:
                 default: {
                     break;
                 }
@@ -241,7 +241,7 @@ void CTreeViewIdxTreeTestSteps::mousePressEvent( QMouseEvent* i_pEv )
             }
             if (pTestStepGroup != nullptr) {
                 switch (modelIdxSelected.column()) {
-                    case CModeldxTreeTestSteps::EColumnName: {
+                    case CTestStepsIdxTreeModel::EColumnName: {
                         if (m_pMenuGroupContext != nullptr) {
                             m_pActionTitle->setText( "Name Space: " + pTestStepGroup->name() );
                             m_pTreeEntryGroupContextAction = pTestStepGroup;
@@ -250,14 +250,14 @@ void CTreeViewIdxTreeTestSteps::mousePressEvent( QMouseEvent* i_pEv )
                         bEventHandled = true;
                         break;
                     }
-                    case CModeldxTreeTestSteps::EColumnBreakpoint:
-                    case CModeldxTreeTestSteps::EColumnEnabled:
-                    case CModeldxTreeTestSteps::EColumnResult:
-                    case CModeldxTreeTestSteps::EColumnDuration:
-                    case CModeldxTreeTestSteps::EColumnOperation:
-                    case CModeldxTreeTestSteps::EColumnDescription:
-                    case CModeldxTreeTestSteps::EColumnExpectedValues:
-                    case CModeldxTreeTestSteps::EColumnResultValues:
+                    case CTestStepsIdxTreeModel::EColumnBreakpoint:
+                    case CTestStepsIdxTreeModel::EColumnEnabled:
+                    case CTestStepsIdxTreeModel::EColumnResult:
+                    case CTestStepsIdxTreeModel::EColumnDuration:
+                    case CTestStepsIdxTreeModel::EColumnOperation:
+                    case CTestStepsIdxTreeModel::EColumnDescription:
+                    case CTestStepsIdxTreeModel::EColumnExpectedValues:
+                    case CTestStepsIdxTreeModel::EColumnResultValues:
                     default: {
                         break;
                     }
@@ -291,14 +291,14 @@ void CTreeViewIdxTreeTestSteps::mouseReleaseEvent( QMouseEvent* i_pEv )
             }
         }
         switch (modelIdxSelected.column()) {
-            case CModeldxTreeTestSteps::EColumnName: {
+            case CTestStepsIdxTreeModel::EColumnName: {
                 //if( pTestStepIdxTreeEntry->isSelected() )
                 //{
                 //    pTestStepIdxTreeEntry->resetStyleStateFlag(QStyle::State_Selected);
                 //}
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnBreakpoint: {
+            case CTestStepsIdxTreeModel::EColumnBreakpoint: {
                 QRect rectVisual = visualRect(modelIdxSelected);
                 if (pDelegate != nullptr && pDelegate->isCheckBoxBreakpointHit(rectVisual,i_pEv->pos(),modelIdxSelected)) {
                     if (pTestStep != nullptr) {
@@ -313,7 +313,7 @@ void CTreeViewIdxTreeTestSteps::mouseReleaseEvent( QMouseEvent* i_pEv )
                 }
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnEnabled:
+            case CTestStepsIdxTreeModel::EColumnEnabled:
             {
                 QRect rectVisual = visualRect(modelIdxSelected);
                 if (pDelegate != nullptr && pDelegate->isCheckBoxEnabledHit(rectVisual,i_pEv->pos(),modelIdxSelected)) {
@@ -328,12 +328,12 @@ void CTreeViewIdxTreeTestSteps::mouseReleaseEvent( QMouseEvent* i_pEv )
                 }
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnOperation:
-            case CModeldxTreeTestSteps::EColumnDescription:
-            case CModeldxTreeTestSteps::EColumnExpectedValues:
-            case CModeldxTreeTestSteps::EColumnResultValues:
-            case CModeldxTreeTestSteps::EColumnDuration:
-            case CModeldxTreeTestSteps::EColumnResult:
+            case CTestStepsIdxTreeModel::EColumnOperation:
+            case CTestStepsIdxTreeModel::EColumnDescription:
+            case CTestStepsIdxTreeModel::EColumnExpectedValues:
+            case CTestStepsIdxTreeModel::EColumnResultValues:
+            case CTestStepsIdxTreeModel::EColumnDuration:
+            case CTestStepsIdxTreeModel::EColumnResult:
             default: {
                 break;
             }
@@ -354,17 +354,17 @@ void CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested( const QPoint
 {
     QPoint ptGlobal = mapToGlobal(i_pt);
 
-    CModeldxTreeTestSteps* pModelIdxTree = dynamic_cast<CModeldxTreeTestSteps*>(model());
+    CTestStepsIdxTreeModel* pModelIdxTree = dynamic_cast<CTestStepsIdxTreeModel*>(model());
 
     QMenu* pMenuHeaderView = new QMenu("", this);
     QAction* pAction;
     QString strClmName;
 
-    for (int idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++) {
+    for (int idxClm = 0; idxClm < CTestStepsIdxTreeModel::EColumnCount; idxClm++) {
         bool bClmVisible = !isColumnHidden(idxClm);
-        if (idxClm != CModeldxTreeTestSteps::EColumnName)
+        if (idxClm != CTestStepsIdxTreeModel::EColumnName)
         {
-            strClmName = CModeldxTreeTestSteps::column2Str(idxClm);
+            strClmName = CTestStepsIdxTreeModel::column2Str(idxClm);
             pAction = new QAction(strClmName, this);
             pAction->setCheckable(true);
             pAction->setChecked(bClmVisible);
@@ -372,8 +372,8 @@ void CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested( const QPoint
             pMenuHeaderView->addAction(pAction);
         }
     }
-    if( !isColumnHidden(CModeldxTreeTestSteps::EColumnExpectedValues)
-     || !isColumnHidden(CModeldxTreeTestSteps::EColumnResultValues) )
+    if( !isColumnHidden(CTestStepsIdxTreeModel::EColumnExpectedValues)
+     || !isColumnHidden(CTestStepsIdxTreeModel::EColumnResultValues) )
     {
         pMenuHeaderView->addSeparator();
 
@@ -403,7 +403,7 @@ void CTreeViewIdxTreeTestSteps::onHeaderCustomContextMenuRequested( const QPoint
     if (pActSelected != nullptr)
     {
         int idxClm = pActSelected->data().toInt();
-        if (idxClm >= 0 && idxClm < CModeldxTreeTestSteps::EColumnCount) {
+        if (idxClm >= 0 && idxClm < CTestStepsIdxTreeModel::EColumnCount) {
             setColumnHidden(idxClm, !pActSelected->isChecked());
         }
         else if (idxClm == -1) {
@@ -423,7 +423,7 @@ protected slots:
 void CTreeViewIdxTreeTestSteps::onActionEnableTestGroupsTriggered( bool /*i_bChecked*/ )
 //------------------------------------------------------------------------------
 {
-    CModeldxTreeTestSteps* pModelIdxTree = dynamic_cast<CModeldxTreeTestSteps*>(model());
+    CTestStepsIdxTreeModel* pModelIdxTree = dynamic_cast<CTestStepsIdxTreeModel*>(model());
     if (m_pTreeEntryGroupContextAction != nullptr && pModelIdxTree != nullptr) {
         //m_pTestStepsModel->updateGroup(
         //    /* pTreeEntry */ m_pTreeEntryGroupContextAction,
@@ -435,7 +435,7 @@ void CTreeViewIdxTreeTestSteps::onActionEnableTestGroupsTriggered( bool /*i_bChe
 void CTreeViewIdxTreeTestSteps::onActionDisableTestGroupsTriggered( bool /*i_bChecked*/ )
 //------------------------------------------------------------------------------
 {
-    CModeldxTreeTestSteps* pModelIdxTree = dynamic_cast<CModeldxTreeTestSteps*>(model());
+    CTestStepsIdxTreeModel* pModelIdxTree = dynamic_cast<CTestStepsIdxTreeModel*>(model());
     if (m_pTreeEntryGroupContextAction != nullptr && pModelIdxTree != nullptr) {
         //m_pTestStepsModel->updateGroup(
         //    /* pTreeEntry */ m_pTreeEntryGroupContextAction,

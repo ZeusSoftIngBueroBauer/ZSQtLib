@@ -39,7 +39,7 @@ namespace ZS
 {
 namespace System
 {
-class CIdxTreeLoggers;
+class CLoggersIdxTree;
 
 namespace GUI
 {
@@ -55,7 +55,7 @@ public: // class methods
 public: // class CDlgTrcServer
     static CDlgIdxTreeLoggers* CreateInstance(
         const QString& i_strDlgTitle,
-        CIdxTreeLoggers* i_pIdxTree,
+        CLoggersIdxTree* i_pIdxTree,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags(),
         ZS::System::EMethodTraceDetailLevel i_eTrcDetailLevel = ZS::System::EMethodTraceDetailLevel::None,
@@ -64,7 +64,7 @@ public: // class CDlgTrcServer
 protected: // ctor
     CDlgIdxTreeLoggers(
         const QString& i_strDlgTitle,
-        CIdxTreeLoggers* i_pIdxTree,
+        CLoggersIdxTree* i_pIdxTree,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags(),
         ZS::System::EMethodTraceDetailLevel i_eTrcDetailLevel = ZS::System::EMethodTraceDetailLevel::None,
@@ -72,7 +72,7 @@ protected: // ctor
 public: // dtor
     virtual ~CDlgIdxTreeLoggers();
 protected: // instance members
-    CIdxTreeLoggers*     m_pIdxTree;
+    CLoggersIdxTree*     m_pIdxTree;
     QVBoxLayout*         m_pLyt;
     CWdgtIdxTreeLoggers* m_pWdgtIdxTree;
 

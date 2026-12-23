@@ -428,7 +428,7 @@ CIpcTrcServer::CIpcTrcServer(
         this, &CIpcTrcServer::onTrcAdminObjIdxTreeEntryAboutToBeRemoved,
         Qt::DirectConnection);
     QObject::connect(
-        m_pTrcAdminObjIdxTree, &CIdxTreeTrcAdminObjs::treeEntryChanged,
+        m_pTrcAdminObjIdxTree, &CTrcAdminObjsIdxTree::treeEntryChanged,
         this, &CIpcTrcServer::onTrcAdminObjIdxTreeEntryChanged,
         Qt::DirectConnection);
 
@@ -471,7 +471,7 @@ CIpcTrcServer::~CIpcTrcServer()
         m_pTrcAdminObjIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
         this, &CIpcTrcServer::onTrcAdminObjIdxTreeEntryAboutToBeRemoved);
     QObject::disconnect(
-        m_pTrcAdminObjIdxTree, &CIdxTreeTrcAdminObjs::treeEntryChanged,
+        m_pTrcAdminObjIdxTree, &CTrcAdminObjsIdxTree::treeEntryChanged,
         this, &CIpcTrcServer::onTrcAdminObjIdxTreeEntryChanged );
 
     for( int idx = 0; idx < m_iTrcDataCachedCount; idx++ )

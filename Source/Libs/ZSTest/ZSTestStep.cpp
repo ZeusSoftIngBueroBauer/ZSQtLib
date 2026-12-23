@@ -122,7 +122,16 @@ CTestStep::CTestStep(
 CTestStep::CTestStep(const CTestStep& i_other) :
 //------------------------------------------------------------------------------
     CAbstractTestStepIdxTreeEntry(i_other),
-    m_strOperation(m_strOperation)
+    m_strOperation(i_other.m_strOperation),
+    m_strDescription(i_other.m_strDescription),
+    m_hshConfigValues(i_other.m_hshConfigValues),
+    m_strInstruction(i_other.m_strInstruction),
+    m_strlstExpectedValues(i_other.m_strlstExpectedValues),
+    m_strlstResultValues(i_other.m_strlstResultValues),
+    m_fTimeTestStart_s(i_other.m_fTimeTestStart_s),
+    m_fTimeTestEnd_s(i_other.m_fTimeTestEnd_s),
+    m_bBreakpoint(i_other.m_bBreakpoint),
+    m_breakpointEnabled(i_other.m_breakpointEnabled)
 {
     ++s_iInstCount;
 }

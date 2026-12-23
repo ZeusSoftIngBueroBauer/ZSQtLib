@@ -43,6 +43,8 @@ may result in using the software modules.
 #include <QtCore/qtimer.h>
 #include <QtGui/qbitmap.h>
 #include <QtWidgets/qmessagebox.h>
+#include <QtWidgets/qstyle.h>
+#include <QtWidgets/qstylefactory.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -111,78 +113,75 @@ CApplication::CApplication(
     m_bAutoStartTest(false)
 {
     setObjectName("theApp");
-
-    if( thread()->objectName().length() == 0 )
-    {
+    if (thread()->objectName().length() == 0) {
         thread()->setObjectName("GUIMain");
     }
+
+    QIcon iconApp;
+    iconApp.addPixmap(QPixmap(":/ZS/App/ZeusSoft_32x32.png"));
+    iconApp.addPixmap(QPixmap(":/ZS/App/ZeusSoft_48x48.png"));
+    iconApp.addPixmap(QPixmap(":/ZS/App/ZeusSoft_64x64.png"));
+    QApplication::setWindowIcon(iconApp);
 
     QCoreApplication::setOrganizationName(i_strOrganizationName);
     QCoreApplication::setOrganizationDomain(i_strOrganizationDomain);
     QCoreApplication::setApplicationName(i_strAppName);
 
+    CErrLog::CreateInstance();
+
     m_trcServerSettings.m_strAdminObjFileAbsFilePath = CTrcServer::GetAdminObjFileAbsoluteFilePath();
     m_trcServerSettings.m_strLocalTrcFileAbsFilePath = CTrcServer::GetLocalTrcFileAbsoluteFilePath();
-
-    QIcon iconApp;
-
-    QPixmap pxmApp32x32(":/ZS/App/ZeusSoft_32x32.png");
-    QPixmap pxmApp48x48(":/ZS/App/ZeusSoft_48x48.png");
-    QPixmap pxmApp64x64(":/ZS/App/ZeusSoft_64x64.png");
-
-    iconApp.addPixmap(pxmApp32x32);
-    iconApp.addPixmap(pxmApp48x48);
-    iconApp.addPixmap(pxmApp64x64);
-
-    QApplication::setWindowIcon(iconApp);
 
     ZS::Ipc::SServerHostSettings  trcServerHostSettingsDefault = m_trcServerHostSettings;
     ZS::System::STrcServerSettings trcServerSettingsDefault = m_trcServerSettings;
 
-    // Parse command arguments (first part, IniFile)
-    //----------------------------------------------
+    // Parse command arguments
+    //------------------------
 
-    int         idxArg;
-    QString     strArg;
-    QString     strVal;
+    QString strDesiredStyle = "Fusion";
+
     QStringList strListArgsPar;
     QStringList strListArgsVal;
+    parseAppArgs(i_argc, i_argv, strListArgsPar, strListArgsVal);
 
-    // Range of IniFileScope: ["AppDir", "User", "System"]
-    #ifdef __linux__
-    // Using "System" on linux Mint ends up in directory "etc/xdg/<CompanyName>"
-    // where the application has not write access rights. Stupid ...
-    QString strIniFileScope = "User";
-    #else
-    QString strIniFileScope = "System"; // Default
-    #endif
-
-    parseAppArgs( i_argc, i_argv, strListArgsPar, strListArgsVal );
-
-    for( idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++ )
+    for (int idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++)
     {
-        strArg = strListArgsPar[idxArg];
-        strVal = strListArgsVal[idxArg];
+        QString strArg = strListArgsPar[idxArg];
+        QString strVal = strListArgsVal[idxArg];
 
-        if( strArg == "AutoStartTest" )
-        {
+        if (strArg == "AutoStartTest") {
             m_bAutoStartTest = true;
+        }
+        else if (strArg.compare("Style",Qt::CaseInsensitive) == 0) {
+            strDesiredStyle = strVal;
         }
     }
 
-    // Parse command arguments (second part, overwriting IniFile settings)
-    //--------------------------------------------------------------------
-
-    for( idxArg = 0; idxArg < strListArgsPar.length() && idxArg < strListArgsVal.length(); idxArg++ )
-    {
-        strArg = strListArgsPar[idxArg];
-        strVal = strListArgsVal[idxArg];
+    QStringList strlstStyles = QStyleFactory::keys();
+    QString strCurrentStyle;
+    QStyle* pStyle = style();
+    if (pStyle != nullptr) {
+        strCurrentStyle = pStyle->name();
     }
-
-    // Create error manager
-    //------------------------
-
-    CErrLog::CreateInstance();
+    if (strCurrentStyle != strDesiredStyle) {
+        if (strlstStyles.contains(strDesiredStyle, Qt::CaseInsensitive)) {
+            QApplication::setStyle(QStyleFactory::create(strDesiredStyle));
+        }
+        else {
+            QString strAddErrInfo = "Desired style '" + strDesiredStyle + "' is not available. "
+                "Current style '" + strCurrentStyle + "' is used. "
+                "Available styles are (" + strlstStyles.join(", ") + ")";
+            SErrResultInfo errResultInfo(
+                /* strNameSpace  */ NameSpace(),
+                /* strClassName  */ ClassName(),
+                /* strObjName    */ objectName(),
+                /* strMthName    */ "ctor",
+                /* result        */ EResult::EResultArgOutOfRange,
+                /* severity      */ EResultSeverityError,
+                /* strAddErrInfo */ strAddErrInfo);
+            CErrLog::GetInstance()->addEntry(errResultInfo);
+        }
+    }
 
     // Request Execution Tree
     //------------------------
@@ -196,12 +195,13 @@ CApplication::CApplication(
     // Create trace server
     //------------------------
 
-    //m_pTrcServer = ZS::Trace::CIpcTrcServer::CreateInstance();
+    m_pTrcServer = ZS::Trace::CIpcTrcServer::CreateInstance();
 
-    //m_pTrcServer->setHostSettings(m_trcServerHostSettings);
-    //m_pTrcServer->setTraceSettings(m_trcServerSettings);
-    //m_pTrcServer->recallAdminObjs();
-    //m_pTrcServer->startup();
+    m_pTrcServer->setHostSettings(m_trcServerHostSettings);
+    m_trcServerSettings.m_iLocalTrcFileSubFileLineCountMax = 10000;
+    m_pTrcServer->setTraceSettings(m_trcServerSettings);
+    m_pTrcServer->recallAdminObjs();
+    m_pTrcServer->startup();
 
     // Test
     //----------------------------
@@ -217,61 +217,41 @@ CApplication::CApplication(
     // Start test automatically if desired
     //------------------------------------
 
-    if( m_bAutoStartTest )
-    {
+    if (m_bAutoStartTest) {
         m_pTest->start();
-
         QObject::connect(
             m_pTest, &CTest::testFinished,
             this, &CApplication::onTestFinished);
     }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CApplication::~CApplication()
 //------------------------------------------------------------------------------
 {
-    if( m_pTrcServer != nullptr )
-    {
+    if (m_pTrcServer != nullptr) {
         m_pTrcServer->saveAdminObjs();
     }
 
-    try
-    {
+    try {
         delete m_pMainWindow;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    try
-    {
+    try {
         delete m_pTest;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    try
-    {
+    try {
         ZS::System::CTrcServer::ReleaseInstance();
     }
-    catch(...)
-    {
+    catch (...) {
     }
 
     CRequestExecTree::DestroyInstance();
-
     CErrLog::ReleaseInstance();
-
-    //m_trcServerHostSettings;
-    //m_trcServerSettings;
-    m_pTrcServer = nullptr;
-    m_pTest = nullptr;
-    m_pMainWindow = nullptr;
-    m_bAutoStartTest = false;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods

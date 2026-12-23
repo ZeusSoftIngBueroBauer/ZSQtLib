@@ -33,19 +33,19 @@ may result in using the software modules.
 namespace ZS::System
 {
 class CLogger;
-class CIdxTreeLoggers;
+class CLoggersIdxTree;
 }
 
 namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeLoggers : public CIdxTreeModel
+class ZSSYSGUIDLL_API CLoggersIdxTreeModel : public CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CModelIdxTreeLoggers"; }
+    static QString ClassName() { return "CLoggersIdxTreeModel"; }
 public: // type definitions and constants
     enum EColumn {
         EColumnEnabled       = CIdxTreeModel::EColumnCount + 0,
@@ -63,12 +63,14 @@ public: // type definitions and constants
 public: // class methods
     static QIcon GetIcon(const QString& i_strEntryType);
 public: // ctors and dtor
-    CModelIdxTreeLoggers(QObject* i_pObjParent = nullptr);
-    virtual ~CModelIdxTreeLoggers();
+    CLoggersIdxTreeModel(QObject* i_pObjParent = nullptr);
+    virtual ~CLoggersIdxTreeModel();
 public: // instance methods
     void setEnabled(CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled);
     void setLogLevel(CIdxTreeEntry* i_pTreeEntry, ELogDetailLevel i_detailLevel);
     void setDataFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
+protected slots: // overridables of base class CIdxTreeModel
+    void onIdxTreeEntryChanged(const QString& i_strKeyInTree) override;
 public: // overridables of base class QAbstractItemModel
     virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
     virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const;
@@ -84,7 +86,7 @@ protected: // class members (hiding class members of base class CIdxTreeModel)
     static QIcon*   s_pIconBranch;
     static QIcon*   s_pIconLeave;
 
-}; // class CModelIdxTreeLoggers
+}; // class CLoggersIdxTreeModel
 
 } // namespace ZS::System::GUI
 

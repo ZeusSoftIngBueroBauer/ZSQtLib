@@ -49,28 +49,29 @@ using namespace ZS::System::GUI;
 
 
 /*******************************************************************************
-class CModelIdxTreeTrcAdminObjs : public ZS::System::GUI::CIdxTreeModel
+class CTrcAdminObjsIdxTreeModel : public ZS::System::GUI::CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
 protected: // class members (hiding class members of base class CIdxTreeModel)
 ==============================================================================*/
 
-bool CModelIdxTreeTrcAdminObjs::s_bIconsCreated = false;
+bool CTrcAdminObjsIdxTreeModel::s_bIconsCreated = false;
 
-QPixmap* CModelIdxTreeTrcAdminObjs::s_pPxmBranchEntryNormalOff = nullptr;
-QPixmap* CModelIdxTreeTrcAdminObjs::s_pPxmBranchEntrySelectedOff = nullptr;
-QPixmap* CModelIdxTreeTrcAdminObjs::s_pPxmLeaveEntryNormalOff = nullptr;
-QPixmap* CModelIdxTreeTrcAdminObjs::s_pPxmLeaveEntrySelectedOff = nullptr;
-QIcon* CModelIdxTreeTrcAdminObjs::s_pIconBranch = nullptr;
-QIcon* CModelIdxTreeTrcAdminObjs::s_pIconLeave = nullptr;
+QPixmap* CTrcAdminObjsIdxTreeModel::s_pPxmBranchEntryNormalOff = nullptr;
+QPixmap* CTrcAdminObjsIdxTreeModel::s_pPxmBranchEntrySelectedOff = nullptr;
+QPixmap* CTrcAdminObjsIdxTreeModel::s_pPxmLeaveEntryNormalOff = nullptr;
+QPixmap* CTrcAdminObjsIdxTreeModel::s_pPxmLeaveEntrySelectedOff = nullptr;
+QIcon* CTrcAdminObjsIdxTreeModel::s_pIconRoot = nullptr;
+QIcon* CTrcAdminObjsIdxTreeModel::s_pIconBranch = nullptr;
+QIcon* CTrcAdminObjsIdxTreeModel::s_pIconLeave = nullptr;
 
 /*==============================================================================
 public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QIcon CModelIdxTreeTrcAdminObjs::GetIcon(const QString& i_strEntryType)
+QIcon CTrcAdminObjsIdxTreeModel::GetIcon(const QString& i_strEntryType)
 //------------------------------------------------------------------------------
 {
     QIcon icon;
@@ -138,9 +139,15 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeTrcAdminObjs::CModelIdxTreeTrcAdminObjs(QObject* i_pObjParent) :
+CTrcAdminObjsIdxTreeModel::CTrcAdminObjsIdxTreeModel(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CIdxTreeModel("TrcAdminObjs", i_pObjParent)
+    CIdxTreeModel(
+        /* strName              */ "TrcAdminObjs",
+        /* bNamesAreEditable    */ true,
+        /* supportedDropActions */ Qt::IgnoreAction,
+        /* pObjParent           */ i_pObjParent,
+        /* strNameSpace         */ NameSpace(),
+        /* strClassName         */ ClassName())
 {
     #ifdef ZS_TRACE_GUI_MODELS
     CMethodTracer mthTracer(
@@ -152,7 +159,7 @@ CModelIdxTreeTrcAdminObjs::CModelIdxTreeTrcAdminObjs(QObject* i_pObjParent) :
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
+CTrcAdminObjsIdxTreeModel::~CTrcAdminObjsIdxTreeModel()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -166,6 +173,8 @@ CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
     // Please note that instance counter will be decremented by the base class CIdxTreeModel.
     // If the instance counter is 1 it will be decremented to 0.
     if (s_iInstCount == 1) {
+        delete s_pIconRoot;
+        s_pIconRoot = nullptr;
         delete s_pIconBranch;
         s_pIconBranch = nullptr;
         delete s_pIconLeave;
@@ -188,20 +197,26 @@ CModelIdxTreeTrcAdminObjs::~CModelIdxTreeTrcAdminObjs()
 public: // instance methods
 ==============================================================================*/
 
-////------------------------------------------------------------------------------
-//CIdxTreeTrcAdminObjs* CModelIdxTreeTrcAdminObjs::idxTree()
-////------------------------------------------------------------------------------
-//{
-//    return dynamic_cast<CIdxTreeTrcAdminObjs*>(m_pIdxTree);
-//}
-
 //------------------------------------------------------------------------------
-void CModelIdxTreeTrcAdminObjs::setEnabled(
+void CTrcAdminObjsIdxTreeModel::setEnabled(
     CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) +
+            ", Enabled: " + CEnumEnabled(i_enabled).toString();
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "setEnabled",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     if (m_pIdxTreeOrig != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         if (pTrcAdminObj != nullptr) {
@@ -211,12 +226,25 @@ void CModelIdxTreeTrcAdminObjs::setEnabled(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
+void CTrcAdminObjsIdxTreeModel::setMethodCallsTraceDetailLevel(
     CIdxTreeEntry* i_pTreeEntry, EMethodTraceDetailLevel i_detailLevel)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) +
+            ", DetailLevel: " + CEnumMethodTraceDetailLevel(i_detailLevel).toString();
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "setMethodCallsTraceDetailLevel",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     if (m_pIdxTreeOrig != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         if (pTrcAdminObj != nullptr) {
@@ -226,12 +254,25 @@ void CModelIdxTreeTrcAdminObjs::setMethodCallsTraceDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
+void CTrcAdminObjsIdxTreeModel::setRuntimeInfoTraceDetailLevel(
     CIdxTreeEntry* i_pTreeEntry, ELogDetailLevel i_detailLevel)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) +
+            ", DetailLevel: " + CEnumLogDetailLevel(i_detailLevel).toString();
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "setRuntimeInfoTraceDetailLevel",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     if (m_pIdxTreeOrig != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         if (pTrcAdminObj != nullptr) {
@@ -241,12 +282,25 @@ void CModelIdxTreeTrcAdminObjs::setRuntimeInfoTraceDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeTrcAdminObjs::setObjectNameFilter(
+void CTrcAdminObjsIdxTreeModel::setObjectNameFilter(
     CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) +
+            ", Filter: " + i_strFilter;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "setObjectNameFilter",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     if (m_pIdxTreeOrig != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         if (pTrcAdminObj != nullptr) {
@@ -256,12 +310,25 @@ void CModelIdxTreeTrcAdminObjs::setObjectNameFilter(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeTrcAdminObjs::setMethodNameFilter(
+void CTrcAdminObjsIdxTreeModel::setMethodNameFilter(
     CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) +
+            ", Filter: " + i_strFilter;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "setMethodNameFilter",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     if (m_pIdxTreeOrig != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         if (pTrcAdminObj != nullptr) {
@@ -271,12 +338,25 @@ void CModelIdxTreeTrcAdminObjs::setMethodNameFilter(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeTrcAdminObjs::setTraceDataFilter(
+void CTrcAdminObjsIdxTreeModel::setTraceDataFilter(
     CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
 //------------------------------------------------------------------------------
 {
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) +
+            ", Filter: " + i_strFilter;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "setTraceDataFilter",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     if (m_pIdxTreeOrig != nullptr) {
-        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->findEntry(i_pTreeEntry->keyInTree());
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
         if (pTrcAdminObj != nullptr) {
@@ -286,36 +366,56 @@ void CModelIdxTreeTrcAdminObjs::setTraceDataFilter(
 }
 
 /*==============================================================================
-public: // overridables of base class QAbstractItemModel
+protected slots: // overridables of base class CIdxTreeModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeTrcAdminObjs::rowCount( const QModelIndex& i_modelIdxParent ) const
+void CTrcAdminObjsIdxTreeModel::onIdxTreeEntryChanged(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdxParent {" + modelIdx2Str(i_modelIdxParent) + "}";
+        strMthInArgs = "TreeEntry: " + i_strKeyInTree;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "columnCount",
+        /* strMethod          */ "onIdxTreeEntryChanged",
         /* strMethodInArgs    */ strMthInArgs );
     #endif
 
-    int iRowCount = CIdxTreeModel::rowCount(i_modelIdxParent);
-    #ifdef ZS_TRACE_GUI_MODELS
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(iRowCount);
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+    CIdxTreeEntry* pTreeEntryOrig = nullptr;
+    if (m_pIdxTreeOrig != nullptr) {
+        pTreeEntryOrig = m_pIdxTreeOrig->findEntry(i_strKeyInTree);
+        CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+        if ((pTreeEntryOrig != nullptr) && (pTreeEntry != nullptr)) {
+            if (pTreeEntryOrig != pTreeEntry) {
+                CTrcAdminObj* pTrcAdminObjOrig = dynamic_cast<CTrcAdminObj*>(pTreeEntryOrig);
+                CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(pTreeEntry);
+                if ((pTrcAdminObjOrig != nullptr) && (pTrcAdminObj != nullptr)) {
+                    pTrcAdminObj->setEnabled(pTrcAdminObjOrig->getEnabled());
+                    pTrcAdminObj->setMethodCallsTraceDetailLevel(pTrcAdminObjOrig->getMethodCallsTraceDetailLevel());
+                    pTrcAdminObj->setRuntimeInfoTraceDetailLevel(pTrcAdminObjOrig->getRuntimeInfoTraceDetailLevel());
+                    pTrcAdminObj->setObjectNameFilter(pTrcAdminObjOrig->getObjectNameFilter());
+                    pTrcAdminObj->setMethodNameFilter(pTrcAdminObjOrig->getMethodNameFilter());
+                    pTrcAdminObj->setTraceDataFilter(pTrcAdminObjOrig->getTraceDataFilter());
+                }
+            }
+            QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
+            QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
+            emit_dataChanged(modelIdxTL, modelIdxBR);
+        }
     }
-    #endif
-    return iRowCount;
 }
 
+/*==============================================================================
+public: // overridables of base class QAbstractItemModel
+==============================================================================*/
+
 //------------------------------------------------------------------------------
-int CModelIdxTreeTrcAdminObjs::columnCount( const QModelIndex& i_modelIdxParent ) const
+int CTrcAdminObjsIdxTreeModel::columnCount( const QModelIndex& i_modelIdxParent ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -336,7 +436,7 @@ int CModelIdxTreeTrcAdminObjs::columnCount( const QModelIndex& i_modelIdxParent 
 }
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeTrcAdminObjs::headerData(
+QVariant CTrcAdminObjsIdxTreeModel::headerData(
     int i_iSection, Qt::Orientation i_orientation, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
@@ -455,7 +555,7 @@ QVariant CModelIdxTreeTrcAdminObjs::headerData(
 }
 
 //------------------------------------------------------------------------------
-Qt::ItemFlags CModelIdxTreeTrcAdminObjs::flags(const QModelIndex& i_modelIdx) const
+Qt::ItemFlags CTrcAdminObjsIdxTreeModel::flags(const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -496,7 +596,7 @@ Qt::ItemFlags CModelIdxTreeTrcAdminObjs::flags(const QModelIndex& i_modelIdx) co
 }
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeTrcAdminObjs::data( const QModelIndex& i_modelIdx, int i_iRole ) const
+QVariant CTrcAdminObjsIdxTreeModel::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -515,7 +615,7 @@ QVariant CModelIdxTreeTrcAdminObjs::data( const QModelIndex& i_modelIdx, int i_i
     QVariant varData;
     CIdxTreeEntry* pTreeEntry = nullptr;
     if (!i_modelIdx.isValid()) {
-        pTreeEntry = m_pIdxTreeUsed->root();
+        pTreeEntry = idxTree() == nullptr ? nullptr : idxTree()->root();
     }
     else {
         pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
@@ -727,7 +827,7 @@ QVariant CModelIdxTreeTrcAdminObjs::data( const QModelIndex& i_modelIdx, int i_i
 }
 
 //------------------------------------------------------------------------------
-bool CModelIdxTreeTrcAdminObjs::setData( const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
+bool CTrcAdminObjsIdxTreeModel::setData( const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS

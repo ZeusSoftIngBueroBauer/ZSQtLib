@@ -49,7 +49,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeLoggers::CWdgtIdxTreeLoggers(
-    CIdxTreeLoggers* i_pIdxTree, QWidget* i_pWdgtParent ) :
+    CLoggersIdxTree* i_pIdxTree, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
     m_szBtns(24, 24),
@@ -122,7 +122,7 @@ CWdgtIdxTreeLoggers::CWdgtIdxTreeLoggers(
     // <TreeView> Loggers
     //===================
 
-    m_pModel = new CModelIdxTreeLoggers(nullptr);
+    m_pModel = new CLoggersIdxTreeModel(nullptr);
     m_pModel->setIdxTree(m_pIdxTree);
     m_pTreeView = new CTreeViewIdxTreeLoggers(m_pModel, nullptr);
     m_pLytMain->addWidget(m_pTreeView, 1);

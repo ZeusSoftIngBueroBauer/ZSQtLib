@@ -469,12 +469,12 @@ public: // class methods
 
     @return Pointer to index tree with trace admin objects.
 */
-CIdxTreeTrcAdminObjs* CTrcServer::GetTraceAdminObjIdxTree()
+CTrcAdminObjsIdxTree* CTrcServer::GetTraceAdminObjIdxTree()
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);
 
-    CIdxTreeTrcAdminObjs* pTrcAdminObjIdxTree = nullptr;
+    CTrcAdminObjsIdxTree* pTrcAdminObjIdxTree = nullptr;
 
     CTrcServer* pTrcServer = GetInstance();
 
@@ -787,7 +787,7 @@ CTrcServer::CTrcServer(
     // Create index tree of trace admin objects. Pass the server as the parent object.
     // If the parent object is the trace server the index tree will not create a trace
     // admin object to trace the method calls.
-    m_pTrcAdminObjIdxTree = new CIdxTreeTrcAdminObjs(
+    m_pTrcAdminObjIdxTree = new CTrcAdminObjsIdxTree(
         "ZSTrcServer", this,
         i_eTrcDetailLevelAdminObjIdxTree, i_eTrcDetailLevelAdminObjIdxTreeMutex);
 
@@ -859,7 +859,7 @@ public: // instance methods
 
     @return Pointer to index tree with trace admin objects.
 */
-CIdxTreeTrcAdminObjs* CTrcServer::getTraceAdminObjIdxTree()
+CTrcAdminObjsIdxTree* CTrcServer::getTraceAdminObjIdxTree()
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);

@@ -2039,7 +2039,7 @@ void CTest::doTestStepModifyLogServerLoggerFile( ZS::Test::CTestStep* i_pTestSte
 
     DllIf::CLogServer::SetLoggerFileAbsoluteFilePath(strAbsFilePathNew.toStdString().c_str());
 
-    CIdxTreeLoggers* pIdxTreeServer = ZS::System::CLogServer::GetInstance()->getLoggersIdxTree();
+    CLoggersIdxTree* pIdxTreeServer = ZS::System::CLogServer::GetInstance()->getLoggersIdxTree();
 
     QVector<CIdxTreeEntry*> arpTreeEntriesServerSaved = pIdxTreeServer->treeEntriesVec();
 

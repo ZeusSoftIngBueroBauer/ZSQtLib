@@ -34,7 +34,7 @@ namespace ZS
 {
 namespace PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 class CUnitsTreeEntryUnitBase;
 
 //******************************************************************************
@@ -46,7 +46,7 @@ public: // class methods
     static QString ClassName() { return "CUnitsTreeEntryGrpBase"; }
 public: // ctors and dtor
     CUnitsTreeEntryGrpBase(
-        CIdxTreeUnits* i_pIdxTree,
+        CUnitsIdxTree* i_pIdxTree,
         EUnitClassType i_classType,
         const QString& i_strName );
     CUnitsTreeEntryGrpBase(

@@ -62,7 +62,7 @@ public: // ctors and dtor
         true if X/dB = 10*log(X/X0), false if e.g. X/dB = 20*log(X/X0)
 */
 CUnitsTreeEntryGrpPhysUnits::CUnitsTreeEntryGrpPhysUnits(
-    CIdxTreeUnits* i_pIdxTree,
+    CUnitsIdxTree* i_pIdxTree,
     const QString& i_strName,
     const QString& i_strSIUnitName,
     const QString& i_strSIUnitSymbol,

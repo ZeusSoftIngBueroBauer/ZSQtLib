@@ -45,22 +45,22 @@ class CUnitsTreeEntryUnitRatio;
 class CUnitsTreeEntryUnitQuantity;
 
 //******************************************************************************
-class ZSPHYSVALDLL_API CIdxTreeUnits : public ZS::System::CIdxTree
+class ZSPHYSVALDLL_API CUnitsIdxTree : public ZS::System::CIdxTree
 //******************************************************************************
 {
 public: // class methods
     static QString NameSpace() { return "ZS::PhysVal"; }
-    static QString ClassName() { return "CIdxTreeUnits"; }
+    static QString ClassName() { return "CUnitsIdxTree"; }
 public: // class methods
-    static CIdxTreeUnits* CreateInstance();
-    static CIdxTreeUnits* GetInstance();
+    static CUnitsIdxTree* CreateInstance();
+    static CUnitsIdxTree* GetInstance();
     static int ReleaseInstance();
 public: // ctors and dtor
-    CIdxTreeUnits(ZS::System::CIdxTreeEntry* i_pRootTreeEntry = nullptr);
-    CIdxTreeUnits(const CIdxTreeUnits& i_other);
-    ~CIdxTreeUnits();
-public: // overridables of base class CIdxTree
-    ZS::System::CIdxTree* clone() const override;
+    CUnitsIdxTree(ZS::System::CIdxTreeEntry* i_pRootTreeEntry = nullptr);
+    CUnitsIdxTree(const CUnitsIdxTree& i_other);
+    ~CUnitsIdxTree();
+public: // must overridables of base class CIdxTree
+    ZS::System::CIdxTree* clone(bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods
@@ -82,12 +82,12 @@ protected: // reference counter
     int decrementRefCount();
 protected: // class members
     /*!< Singleton class. */
-    static CIdxTreeUnits* s_pTheInst;
+    static CUnitsIdxTree* s_pTheInst;
 protected: // instance members
     /*!< Reference counter for createInstance and releaseInstance. */
     int m_iRefCount = 0;
 
-}; // class CIdxTreeUnits
+}; // class CUnitsIdxTree
 
 } // namespace ZS::System
 

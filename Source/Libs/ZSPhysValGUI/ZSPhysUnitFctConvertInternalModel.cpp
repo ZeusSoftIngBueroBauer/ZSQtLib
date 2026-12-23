@@ -79,7 +79,7 @@ void CModelUnitFctConvertInternal::setKeyInTreeOfRootEntry( const QString& i_str
 
         m_pPhysUnit = nullptr;
 
-        CIdxTreeEntry* pTreeEntry = CIdxTreeUnits::GetInstance()->findEntry(i_strKeyInTree);
+        CIdxTreeEntry* pTreeEntry = CUnitsIdxTree::GetInstance()->findEntry(i_strKeyInTree);
 
         if( pTreeEntry != nullptr && pTreeEntry->isLeave() )
         {

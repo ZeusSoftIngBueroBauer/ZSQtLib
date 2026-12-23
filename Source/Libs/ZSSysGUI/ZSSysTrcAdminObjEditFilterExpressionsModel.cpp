@@ -112,7 +112,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CModelTrcAdminObjEditFilterExpressions::CModelTrcAdminObjEditFilterExpressions(
-    CModelIdxTreeTrcAdminObjs* i_pModel, QObject* i_pObjParent) :
+    CTrcAdminObjsIdxTreeModel* i_pModel, QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
     QAbstractTableModel(i_pObjParent),
     m_pModel(i_pModel)

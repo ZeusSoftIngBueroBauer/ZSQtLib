@@ -239,7 +239,7 @@ CWdgtGraphObjGridStyleProperties::CWdgtGraphObjGridStyleProperties(
     m_pChkGridLinesVisible = new QCheckBox();
     m_pLytWdgtGridStyleSettings->addWidget(m_pChkGridLinesVisible, iRow, iClm);
     QObject::connect(
-        m_pChkGridLinesVisible, &QCheckBox::stateChanged,
+        m_pChkGridLinesVisible, &QCheckBox::checkStateChanged,
         this, &CWdgtGraphObjGridStyleProperties::onChkGridLinesVisibleStateChanged);
 
     iClm = iClmLblLinesDistMin;
@@ -308,7 +308,7 @@ CWdgtGraphObjGridStyleProperties::CWdgtGraphObjGridStyleProperties(
     m_pChkGridScaleLabelsVisible = new QCheckBox();
     m_pLytWdgtGridStyleSettings->addWidget(m_pChkGridScaleLabelsVisible, iRow, iClm);
     QObject::connect(
-        m_pChkGridScaleLabelsVisible, &QCheckBox::stateChanged,
+        m_pChkGridScaleLabelsVisible, &QCheckBox::checkStateChanged,
         this, &CWdgtGraphObjGridStyleProperties::onChkGridScaleLabelsVisibleStateChanged);
 
     iClm = iClmCmbLabelsFont;

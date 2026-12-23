@@ -39,13 +39,13 @@ class QVBoxLayout;
 
 namespace ZS::System
 {
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcAdminObj;
 }
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTreeModel;
 class CTreeViewIdxTreeTrcAdminObjs;
 
 //******************************************************************************
@@ -58,7 +58,7 @@ public: // class methods
     static QString ClassName() { return "CWdgtIdxTreeTrcAdminObjs"; }
 public: // ctors and dtor
     CWdgtIdxTreeTrcAdminObjs(
-        CIdxTreeTrcAdminObjs* i_pIdxTree,
+        CTrcAdminObjsIdxTree* i_pIdxTree,
         QWidget* i_pWdgtParent = nullptr );
     virtual ~CWdgtIdxTreeTrcAdminObjs();
 protected slots:
@@ -74,8 +74,8 @@ protected: // instance members
     QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
     QPushButton* m_pBtnTreeViewExpandAll = nullptr;
     QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
-    CIdxTreeTrcAdminObjs* m_pIdxTree = nullptr;
-    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
+    CTrcAdminObjsIdxTree* m_pIdxTree = nullptr;
+    CTrcAdminObjsIdxTreeModel* m_pModel = nullptr;
     CTreeViewIdxTreeTrcAdminObjs* m_pTreeView = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;

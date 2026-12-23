@@ -52,7 +52,7 @@ public: // class methods
 //------------------------------------------------------------------------------
 CDlgIdxTreeLoggers* CDlgIdxTreeLoggers::CreateInstance(
     const QString& i_strDlgTitle,
-    CIdxTreeLoggers* i_pIdxTree,
+    CLoggersIdxTree* i_pIdxTree,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags,
     EMethodTraceDetailLevel i_eTrcDetailLevel,
@@ -90,7 +90,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CDlgIdxTreeLoggers::CDlgIdxTreeLoggers(
     const QString& i_strDlgTitle,
-    CIdxTreeLoggers* i_pIdxTree,
+    CLoggersIdxTree* i_pIdxTree,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags,
     EMethodTraceDetailLevel i_eTrcDetailLevel,

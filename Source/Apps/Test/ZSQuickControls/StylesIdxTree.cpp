@@ -26,6 +26,7 @@ may result in using the software modules.
 
 #include "StylesIdxTree.h"
 
+#include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysMutex.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -46,16 +47,16 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CStylesIdxTree::CStylesIdxTree() :
+CStylesIdxTree::CStylesIdxTree(const QString& i_strName) :
 //------------------------------------------------------------------------------
     CIdxTree(
-        /* strIdxTreeName       */ "ZSStyles",
-        /* pRootTreeEntry       */ nullptr,
-        /* strNodeSeparator     */ "::",
-        /* bCreateMutex         */ true,
-        /* pObjParent           */ nullptr,
-        /* strNameSpace         */ NameSpace(),
-        /* strClassName         */ ClassName())
+        /* strIdxTreeName   */ i_strName,
+        /* pRootTreeEntry   */ nullptr,
+        /* strNodeSeparator */ "::",
+        /* concurrentAccess */ EConcurrentAccess::None,
+        /* pObjParent       */ nullptr,
+        /* strNameSpace     */ NameSpace(),
+        /* strClassName     */ ClassName())
 {
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -95,11 +96,29 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CStylesIdxTree::clone() const
+CIdxTree* CStylesIdxTree::clone(bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
-    return new CStylesIdxTree(*this);
+
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "clone",
+        /* strMthInArgs */ strMthInArgs );
+
+    CStylesIdxTree* pIdxTree = nullptr;
+    if (i_bIncludeChilds) {
+        pIdxTree = new CStylesIdxTree(*this);
+    }
+    else {
+        pIdxTree = new CStylesIdxTree(objectName());
+    }
+    return pIdxTree;
 }
 
 //------------------------------------------------------------------------------

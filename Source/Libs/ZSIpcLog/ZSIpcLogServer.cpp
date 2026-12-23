@@ -192,7 +192,7 @@ CIpcLogServer::CIpcLogServer() :
         this, &CIpcLogServer::onLoggersIdxTreeEntryAboutToBeRemoved,
         Qt::DirectConnection);
     QObject::connect(
-        m_pLoggersIdxTree, &CIdxTreeLoggers::treeEntryChanged,
+        m_pLoggersIdxTree, &CLoggersIdxTree::treeEntryChanged,
         this, &CIpcLogServer::onLoggersIdxTreeEntryChanged,
         Qt::DirectConnection);
 
@@ -221,7 +221,7 @@ CIpcLogServer::~CIpcLogServer()
         m_pLoggersIdxTree, &CIdxTree::treeEntryAboutToBeRemoved,
         this, &CIpcLogServer::onLoggersIdxTreeEntryAboutToBeRemoved);
     QObject::disconnect(
-        m_pLoggersIdxTree, &CIdxTreeLoggers::treeEntryChanged,
+        m_pLoggersIdxTree, &CLoggersIdxTree::treeEntryChanged,
         this, &CIpcLogServer::onLoggersIdxTreeEntryChanged);
 
     for( int idx = 0; idx < m_iLogDataCachedCount; idx++ )

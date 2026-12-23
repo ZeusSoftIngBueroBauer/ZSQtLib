@@ -40,7 +40,7 @@ namespace ZS::Draw
 class CDrawingScene;
 
 //******************************************************************************
-class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CIdxTreeModel
+class ZSDRAWDLL_API CGraphObjsIdxTreeModel : public ZS::System::GUI::CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
@@ -48,10 +48,10 @@ public: // class methods
     /*! Returns the namespace the class belongs to. */
     static QString NameSpace() { return "ZS::Draw"; }
     /*! Returns the class name. */
-    static QString ClassName() { return "CModelIdxTreeGraphObjs"; }
+    static QString ClassName() { return "CGraphObjsIdxTreeModel"; }
 public: // ctors and dtor
-    CModelIdxTreeGraphObjs( CDrawingScene* i_pDrawingScene, QObject* i_pObjParent = nullptr );
-    virtual ~CModelIdxTreeGraphObjs();
+    CGraphObjsIdxTreeModel( CDrawingScene* i_pDrawingScene, QObject* i_pObjParent = nullptr );
+    virtual ~CGraphObjsIdxTreeModel();
 public:
     CDrawingScene* drawingScene() { return m_pDrawingScene; }
 public: // overridables of base class QAbstractItemModel
@@ -64,7 +64,7 @@ protected: // instance members
     QIcon m_iconBranchEntry;
     QIcon m_iconLeaveEntry;
 
-}; // class CModelIdxTreeGraphObjs
+}; // class CGraphObjsIdxTreeModel
 
 } // namespace ZS::Draw
 

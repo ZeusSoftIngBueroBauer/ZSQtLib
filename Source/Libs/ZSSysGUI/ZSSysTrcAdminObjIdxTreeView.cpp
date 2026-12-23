@@ -64,7 +64,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
-    CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent ) :
+    CTrcAdminObjsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTreeView(i_pWdgtParent)
 {
@@ -84,11 +84,11 @@ CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
     setModel(i_pModel);
 
     setItemDelegateForColumn(
-        CModelIdxTreeTrcAdminObjs::EColumnEnabled, new CCheckBoxItemDelegate(i_pModel, this));
+        CTrcAdminObjsIdxTreeModel::EColumnEnabled, new CCheckBoxItemDelegate(i_pModel, this));
     setItemDelegateForColumn(
-        CModelIdxTreeTrcAdminObjs::EColumnMethodCallsDetailLevel, new CComboBoxItemDelegate(i_pModel, this));
+        CTrcAdminObjsIdxTreeModel::EColumnMethodCallsDetailLevel, new CComboBoxItemDelegate(i_pModel, this));
     setItemDelegateForColumn(
-        CModelIdxTreeTrcAdminObjs::EColumnRuntimeInfoDetailLevel, new CComboBoxItemDelegate(i_pModel, this));
+        CTrcAdminObjsIdxTreeModel::EColumnRuntimeInfoDetailLevel, new CComboBoxItemDelegate(i_pModel, this));
 
     //setSelectionBehavior(QAbstractItemView::SelectItems);
     //setSelectionMode(QAbstractItemView::SingleSelection);
@@ -108,18 +108,18 @@ CTreeViewIdxTreeTrcAdminObjs::CTreeViewIdxTreeTrcAdminObjs(
     hideColumn(CIdxTreeModel::EColumnIdxInParentBranch);
     hideColumn(CIdxTreeModel::EColumnKeyInTree);
     hideColumn(CIdxTreeModel::EColumnKeyInParentBranch);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnRefCount);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnEnabled);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnMethodCallsDetailLevel);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnRuntimeInfoDetailLevel);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnObjNameFilter);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnMethodNameFilter);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnDataFilter);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnNameSpace);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnClassName);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnObjName);
-    //hideColumn(CModelIdxTreeTrcAdminObjs::EColumnObjThreadName);
-    hideColumn(CModelIdxTreeTrcAdminObjs::EColumnObjAddress);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnRefCount);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnEnabled);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnMethodCallsDetailLevel);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnRuntimeInfoDetailLevel);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnObjNameFilter);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnMethodNameFilter);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnDataFilter);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnNameSpace);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnClassName);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnObjName);
+    //hideColumn(CTrcAdminObjsIdxTreeModel::EColumnObjThreadName);
+    hideColumn(CTrcAdminObjsIdxTreeModel::EColumnObjAddress);
 
     // Context Popup Menu of Name Space Branches
     //------------------------------------------
@@ -254,7 +254,7 @@ void CTreeViewIdxTreeTrcAdminObjs::expandRecursive( const QModelIndex& i_modelId
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTreeTrcAdminObjs::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CTrcAdminObjsIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -283,7 +283,7 @@ void CTreeViewIdxTreeTrcAdminObjs::collapseRecursive( const QModelIndex& i_model
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTreeTrcAdminObjs::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CTrcAdminObjsIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -316,7 +316,7 @@ void CTreeViewIdxTreeTrcAdminObjs::expand( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTreeTrcAdminObjs::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CTrcAdminObjsIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -340,7 +340,7 @@ void CTreeViewIdxTreeTrcAdminObjs::collapse( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTreeTrcAdminObjs::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CTrcAdminObjsIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -368,7 +368,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onCollapsed( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTreeTrcAdminObjs::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CTrcAdminObjsIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -391,7 +391,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onExpanded( const QModelIndex& i_modelIdx )
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "ModelIdx {" + CModelIdxTreeTrcAdminObjs::modelIdx2Str(i_modelIdx) + "}";
+        strMthInArgs = "ModelIdx {" + CTrcAdminObjsIdxTreeModel::modelIdx2Str(i_modelIdx) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -444,7 +444,7 @@ void CTreeViewIdxTreeTrcAdminObjs::keyPressEvent( QKeyEvent* i_pEv )
                 else {
                     CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMousePressEvent.internalPointer());
                     if (pTreeEntry->isLeave()) {
-                        if (modelIdxSelected.column() == CModelIdxTreeTrcAdminObjs::EColumnEnabled) {
+                        if (modelIdxSelected.column() == CTrcAdminObjsIdxTreeModel::EColumnEnabled) {
                             QVariant val = pModelAbstract->data(modelIdxSelected, Qt::DisplayRole);
                             // static_cast to avoid deprecation warning
                             if (val.canConvert(static_cast<QMetaType>(QMetaType::Bool))) {
@@ -504,9 +504,9 @@ void CTreeViewIdxTreeTrcAdminObjs::mousePressEvent( QMouseEvent* i_pEv )
             }
             else if (i_pEv->buttons() & Qt::LeftButton) {
                 if (pTreeEntry->isLeave()) {
-                    if (    m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnObjNameFilter
-                        ||  m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnMethodNameFilter
-                        ||  m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnDataFilter) {
+                    if (    m_modelIdxSelectedOnMousePressEvent.column() == CTrcAdminObjsIdxTreeModel::EColumnObjNameFilter
+                        ||  m_modelIdxSelectedOnMousePressEvent.column() == CTrcAdminObjsIdxTreeModel::EColumnMethodNameFilter
+                        ||  m_modelIdxSelectedOnMousePressEvent.column() == CTrcAdminObjsIdxTreeModel::EColumnDataFilter) {
                         CDlgTrcAdminObjEditFilterExpressions* pDlg =
                             CDlgTrcAdminObjEditFilterExpressions::GetInstance("TrcAdminObjEditFilterDialog");
                         if (pDlg == nullptr) {
@@ -514,15 +514,15 @@ void CTreeViewIdxTreeTrcAdminObjs::mousePressEvent( QMouseEvent* i_pEv )
                             pDlg = CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
                                 /* strDlgTitle */ strDlgTitle,
                                 /* strObjName  */ "TrcAdminObjEditFilterDialog",
-                                /* pModel      */ dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model()),
+                                /* pModel      */ dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model()),
                                 /* pWdgtParent */ this);
-                            if (m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnObjNameFilter) {
+                            if (m_modelIdxSelectedOnMousePressEvent.column() == CTrcAdminObjsIdxTreeModel::EColumnObjNameFilter) {
                                 pDlg->setKeyEntryToEdit(pTreeEntry->keyInTree(), EMethodTraceFilterProperty::ObjectName);
                             }
-                            else if (m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnMethodNameFilter) {
+                            else if (m_modelIdxSelectedOnMousePressEvent.column() == CTrcAdminObjsIdxTreeModel::EColumnMethodNameFilter) {
                                 pDlg->setKeyEntryToEdit(pTreeEntry->keyInTree(), EMethodTraceFilterProperty::MethodName);
                             }
-                            else if (m_modelIdxSelectedOnMousePressEvent.column() == CModelIdxTreeTrcAdminObjs::EColumnDataFilter) {
+                            else if (m_modelIdxSelectedOnMousePressEvent.column() == CTrcAdminObjsIdxTreeModel::EColumnDataFilter) {
                                 pDlg->setKeyEntryToEdit(pTreeEntry->keyInTree(), EMethodTraceFilterProperty::TraceData);
                             }
                             pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -612,7 +612,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceExpandTriggered( bool i_bChe
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
         expandRecursive(m_modelIdxSelectedOnMousePressEvent);
-        for (int idxClm = 0; idxClm < CModelIdxTreeTrcAdminObjs::EColumnCount; idxClm++) {
+        for (int idxClm = 0; idxClm < CTrcAdminObjsIdxTreeModel::EColumnCount; idxClm++) {
             resizeColumnToContents(idxClm);
         }
     }
@@ -652,7 +652,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceEnableAdminObjsTriggered( bo
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             pModelIdxTree->setEnabled(pTreeEntry, EEnabled::Yes);
@@ -675,7 +675,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceDisableAdminObjsTriggered( b
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             pModelIdxTree->setEnabled(pTreeEntry, EEnabled::No);
@@ -698,7 +698,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsMethodCallsDetai
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgEditEnumValue* pDlg = CDlgEditEnumValue::CreateInstance(
@@ -738,7 +738,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsRuntimeInfoDetai
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgEditEnumValue* pDlg = CDlgEditEnumValue::CreateInstance(
@@ -778,7 +778,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsObjectNameFilter
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgTrcAdminObjEditFilterExpressions* pDlg =
@@ -788,7 +788,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsObjectNameFilter
                 pDlg = CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
                     /* strDlgTitle */ strDlgTitle,
                     /* strObjName  */ "TrcAdminObjEditFilterDialog",
-                    /* pModel      */ dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model()),
+                    /* pModel      */ dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model()),
                     /* pWdgtParent */ this );
                 pDlg->setKeyEntryToEdit(pTreeEntry->keyInTree(), EMethodTraceFilterProperty::ObjectName);
                 pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -825,7 +825,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsMethodNameFilter
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgTrcAdminObjEditFilterExpressions* pDlg =
@@ -835,7 +835,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsMethodNameFilter
                 pDlg = CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
                     /* strDlgTitle */ strDlgTitle,
                     /* strObjName  */ "TrcAdminObjEditFilterDialog",
-                    /* pModel      */ dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model()),
+                    /* pModel      */ dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model()),
                     /* pWdgtParent */ this );
                 pDlg->setKeyEntryToEdit(pTreeEntry->keyInTree(), EMethodTraceFilterProperty::MethodName);
                 pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
@@ -872,7 +872,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsTraceDataFilterT
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
-        CModelIdxTreeTrcAdminObjs* pModelIdxTree = dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model());
+        CTrcAdminObjsIdxTreeModel* pModelIdxTree = dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model());
         CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(m_modelIdxSelectedOnMouseReleaseEvent.internalPointer());
         if (pModelIdxTree != nullptr && pTreeEntry != nullptr) {
             CDlgTrcAdminObjEditFilterExpressions* pDlg =
@@ -882,7 +882,7 @@ void CTreeViewIdxTreeTrcAdminObjs::onActionNameSpaceSetAdminObjsTraceDataFilterT
                 pDlg = CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
                     /* strDlgTitle */ strDlgTitle,
                     /* strObjName  */ "TrcAdminObjEditFilterDialog",
-                    /* pModel      */ dynamic_cast<CModelIdxTreeTrcAdminObjs*>(model()),
+                    /* pModel      */ dynamic_cast<CTrcAdminObjsIdxTreeModel*>(model()),
                     /* pWdgtParent */ this );
                 pDlg->setKeyEntryToEdit(pTreeEntry->keyInTree(), EMethodTraceFilterProperty::TraceData);
                 pDlg->setAttribute(Qt::WA_DeleteOnClose, true);

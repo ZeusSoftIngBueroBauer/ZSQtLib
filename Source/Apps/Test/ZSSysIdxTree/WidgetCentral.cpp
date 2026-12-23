@@ -82,7 +82,7 @@ CWidgetCentral::CWidgetCentral(
     setLayout(m_pLyt);
 
     m_pWdgtTest = new CWdgtIdxTreeTestSteps( CApplication::GetInstance()->getTest() );
-    //m_pWdgtTest->treeView()->setColumnHidden(CModeldxTreeTestSteps::EColumnOperation, false);
+    //m_pWdgtTest->treeView()->setColumnHidden(CTestStepsIdxTreeModel::EColumnOperation, false);
     m_pLyt->addWidget(m_pWdgtTest);
 
 } // ctor

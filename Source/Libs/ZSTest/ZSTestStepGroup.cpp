@@ -70,7 +70,7 @@ public: // ctors and dtor
     @param i_pTSGrpParent [in] Parent test group or nullptr, if the entry does not have a parent.
 */
 CTestStepGroup::CTestStepGroup(
-    CTest* i_pTest, const QString& i_strName, CTestStepGroup* i_pTSGrpParent ) :
+    CTest* i_pTest, const QString& i_strName, CTestStepGroup* i_pTSGrpParent) :
 //------------------------------------------------------------------------------
     CAbstractTestStepIdxTreeEntry(
         i_pTest, CIdxTreeEntry::EEntryType::Branch, i_strName, i_pTSGrpParent)
@@ -81,36 +81,13 @@ CTestStepGroup::CTestStepGroup(
 //------------------------------------------------------------------------------
 CTestStepGroup::CTestStepGroup(const CTestStepGroup& i_other) :
 //------------------------------------------------------------------------------
-    CAbstractTestStepIdxTreeEntry(
-        i_other.m_pTest, CIdxTreeEntry::EEntryType::Branch, i_other.m_strName, i_other.getParentGroup())
+    CAbstractTestStepIdxTreeEntry(i_other)
 {
 }
 
 //------------------------------------------------------------------------------
 CTestStepGroup::~CTestStepGroup()
 //------------------------------------------------------------------------------
-{
-}
-
-/*==============================================================================
-protected: // ctor for class CTestGroupRoot
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-/*! Constructs a test step group.
-
-    The entry will be added to the index tree of the passed test instance.
-
-    @param i_pTest [in] Reference to test the entry belongs to (must not be nullptr).
-    @param i_strName [in] Name of the entry.
-    @param i_pTSGrpParent [in] Parent test group or nullptr, if the entry does not have a parent.
-*/
-CTestStepGroup::CTestStepGroup(
-    CTest* i_pTest,
-    CIdxTreeEntry::EEntryType i_entryType,
-    const QString& i_strName ) :
-//------------------------------------------------------------------------------
-    CAbstractTestStepIdxTreeEntry(i_pTest, i_entryType, i_strName, nullptr)
 {
 }
 

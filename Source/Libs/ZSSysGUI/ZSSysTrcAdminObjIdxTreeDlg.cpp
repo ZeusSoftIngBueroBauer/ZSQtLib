@@ -54,7 +54,7 @@ public: // class methods
 //------------------------------------------------------------------------------
 CDlgIdxTreeTrcAdminObjs* CDlgIdxTreeTrcAdminObjs::CreateInstance(
     const QString& i_strDlgTitle,
-    CIdxTreeTrcAdminObjs* i_pIdxTree,
+    CTrcAdminObjsIdxTree* i_pIdxTree,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags )
 //------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CDlgIdxTreeTrcAdminObjs::CDlgIdxTreeTrcAdminObjs(
     const QString& i_strDlgTitle,
-    CIdxTreeTrcAdminObjs* i_pIdxTree,
+    CTrcAdminObjsIdxTree* i_pIdxTree,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags ) :
 //------------------------------------------------------------------------------

@@ -40,7 +40,7 @@ namespace ZS::System
 class CMsg;
 class CMutex;
 class CTrcAdminObj;
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcMthFile;
 
 //******************************************************************************
@@ -152,7 +152,7 @@ public: // class methods to register thread names
     static QString GetThreadName( void* i_pvThreadHandle );
     static QString GetCurrentThreadName();
 public: // class methods
-    static CIdxTreeTrcAdminObjs* GetTraceAdminObjIdxTree();
+    static CTrcAdminObjsIdxTree* GetTraceAdminObjIdxTree();
 public: // class methods to add, remove and modify admin objects
     static CTrcAdminObj* GetTraceAdminObj( int i_idxInTree );
     static CTrcAdminObj* GetTraceAdminObj(
@@ -189,7 +189,7 @@ signals:
         @param i_pTrcServer [in] Pointer to object emitting the signal. */
     void traceSettingsChanged( QObject* i_pTrcServer );
 public: // instance methods
-    CIdxTreeTrcAdminObjs* getTraceAdminObjIdxTree();
+    CTrcAdminObjsIdxTree* getTraceAdminObjIdxTree();
 public: // instance methods to add, remove and modify admin objects
     Q_INVOKABLE virtual CTrcAdminObj* getTraceAdminObj(
         const QString& i_strNameSpace,
@@ -345,7 +345,7 @@ protected: // class members
     static QString s_strLocalTrcFileAbsFilePath;
 protected: // instance members
     /*<! Index tree containg a hierarchically ordered tree of the trace admin objects. */
-    CIdxTreeTrcAdminObjs* m_pTrcAdminObjIdxTree;
+    CTrcAdminObjsIdxTree* m_pTrcAdminObjIdxTree;
     /*<! Currently used trace settings. */
     STrcServerSettings m_trcSettings;
     /*<! Reference to local trace method file. */

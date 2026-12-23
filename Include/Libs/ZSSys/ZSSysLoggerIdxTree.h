@@ -38,19 +38,19 @@ class CLogger;
 class CLogServer;
 
 //******************************************************************************
-class ZSSYSDLL_API CIdxTreeLoggers : public CIdxTree
+class ZSSYSDLL_API CLoggersIdxTree : public CIdxTree
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System"; }
-    static QString ClassName() { return "CIdxTreeLoggers"; }
+    static QString ClassName() { return "CLoggersIdxTree"; }
 public: // ctors and dtor
-    CIdxTreeLoggers(const QString& i_strObjName, QObject* i_pObjParent = nullptr);
-    CIdxTreeLoggers(const CIdxTreeLoggers& i_other);
-    virtual ~CIdxTreeLoggers();
-public: // overridables of base class CIdxTree
-    CIdxTree* clone() const override;
+    CLoggersIdxTree(const QString& i_strObjName, QObject* i_pObjParent = nullptr);
+    CLoggersIdxTree(const CLoggersIdxTree& i_other);
+    virtual ~CLoggersIdxTree();
+public: // must overridables of base class CIdxTree
+    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
     CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods to get and release admin objects
@@ -77,7 +77,7 @@ public: // overridables
 protected: // auxiliary instance methods
     virtual void save( QXmlStreamWriter& xmlStreamWriter, CIdxTreeEntry* i_pTreeEntry ) const;
 
-}; // class CIdxTreeLoggers
+}; // class CLoggersIdxTree
 
 } // namespace ZS::System
 

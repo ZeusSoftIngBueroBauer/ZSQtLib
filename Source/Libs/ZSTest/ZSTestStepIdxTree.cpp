@@ -61,19 +61,20 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CTestStepIdxTree::CTestStepIdxTree( CTest* i_pTest ) :
+CTestStepIdxTree::CTestStepIdxTree(
+    CTest* i_pTest, const QString& i_strName, EConcurrentAccess i_concurrentAccess) :
 //------------------------------------------------------------------------------
     CIdxTree(
         /* strIdxTreeName   */ "TestSteps-" + i_pTest->objectName(),
         /* pRootTreeEntry   */ new CTestStepRoot(i_pTest, i_pTest->objectName()),
         /* strNodeSeparator */ "\\",
-        /* bCreateMutex     */ true,
+        /* concurrentAccess */ i_concurrentAccess,
         /* pObjParent       */ nullptr,
         /* strNameSpace     */ NameSpace(),
         /* strClassName     */ ClassName()),
     m_pTest(i_pTest)
 {
-    setObjectName("TestSteps-" + i_pTest->objectName());
+    setObjectName(i_strName.isEmpty() ? "TestSteps-" + i_pTest->objectName() : i_strName);
 
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -106,17 +107,43 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CTestStepIdxTree::clone() const
+CIdxTree* CTestStepIdxTree::clone(bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
-    return new CTestStepIdxTree(*this);
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "clone",
+        /* strMthInArgs */ strMthInArgs );
+
+    CTestStepIdxTree* pIdxTree = nullptr;
+    if (i_bIncludeChilds) {
+        pIdxTree = new CTestStepIdxTree(*this);
+    }
+    else {
+        pIdxTree = new CTestStepIdxTree(m_pTest, objectName());
+    }
+    return pIdxTree;
 }
 
 //------------------------------------------------------------------------------
 CIdxTreeEntry* CTestStepIdxTree::createBranch(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createBranch",
+        /* strMthInArgs */ strMthInArgs );
     return new CTestStepGroup(m_pTest, i_strName);
 }
 
@@ -124,6 +151,15 @@ CIdxTreeEntry* CTestStepIdxTree::createBranch(const QString& i_strName) const
 CIdxTreeEntry* CTestStepIdxTree::createLeave(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "createLeave",
+        /* strMthInArgs */ strMthInArgs );
     return new CTestStep(m_pTest, i_strName, "", nullptr, "");
 }
 
@@ -180,7 +216,7 @@ CTestStep* CTestStepIdxTree::findTestStep(
 }
 
 /*==============================================================================
-public: // overridables of base class CIdxTreeModel
+public: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
@@ -205,6 +241,17 @@ protected: // instance methods
 void CTestStepIdxTree::reset( CIdxTreeEntry* i_pTreeEntry )
 //------------------------------------------------------------------------------
 {
+    QMutexLocker mtxLocker(m_pMtx);
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry {" + QString(i_pTreeEntry == nullptr ? "null" : i_pTreeEntry->keyInTree()) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "reset",
+        /* strMthInArgs */ strMthInArgs );
+
     // The list of objects must be protected as adding and removing
     // objects might be called from within different thread contexts.
     // But this is a protected method called by the public reset method

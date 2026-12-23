@@ -172,7 +172,7 @@ void CDelegateIdxTreeTestSteps::paint(
             }
         }
         switch (i_modelIdx.column()) {
-            case CModeldxTreeTestSteps::EColumnName: {
+            case CTestStepsIdxTreeModel::EColumnName: {
                 //QRect   rctDecoration(styleOption.rect.left(), styleOption.rect.top(), 22, styleOption.rect.height());
                 //QRect   rctText(rctDecoration.right() + 1, styleOption.rect.top(), styleOption.rect.width() - rctDecoration.width(), styleOption.rect.height());
                 //QPixmap pxm;
@@ -192,7 +192,7 @@ void CDelegateIdxTreeTestSteps::paint(
                 //bPainted = true;
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnBreakpoint: {
+            case CTestStepsIdxTreeModel::EColumnBreakpoint: {
                 if (pTestStep != nullptr) {
                     QRect rectCheckBox = m_rectChkBoxBreakpoint;
                     Qt::CheckState checkState = Qt::Unchecked;
@@ -225,7 +225,7 @@ void CDelegateIdxTreeTestSteps::paint(
                 }
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnEnabled:
+            case CTestStepsIdxTreeModel::EColumnEnabled:
             {
                 if (pTestStepEntry != nullptr) {
                     QRect rectCheckBox = m_rectChkBoxEnabled;
@@ -256,12 +256,12 @@ void CDelegateIdxTreeTestSteps::paint(
                 }
                 break;
             }
-            case CModeldxTreeTestSteps::EColumnResult:
-            case CModeldxTreeTestSteps::EColumnDuration:
-            case CModeldxTreeTestSteps::EColumnOperation:
-            case CModeldxTreeTestSteps::EColumnDescription:
-            case CModeldxTreeTestSteps::EColumnExpectedValues:
-            case CModeldxTreeTestSteps::EColumnResultValues:
+            case CTestStepsIdxTreeModel::EColumnResult:
+            case CTestStepsIdxTreeModel::EColumnDuration:
+            case CTestStepsIdxTreeModel::EColumnOperation:
+            case CTestStepsIdxTreeModel::EColumnDescription:
+            case CTestStepsIdxTreeModel::EColumnExpectedValues:
+            case CTestStepsIdxTreeModel::EColumnResultValues:
             default: {
                 break;
             }

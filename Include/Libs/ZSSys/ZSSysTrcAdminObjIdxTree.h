@@ -38,23 +38,23 @@ class CTrcAdminObj;
 class CTrcServer;
 
 //******************************************************************************
-class ZSSYSDLL_API CIdxTreeTrcAdminObjs : public CIdxTree
+class ZSSYSDLL_API CTrcAdminObjsIdxTree : public CIdxTree
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System"; }
-    static QString ClassName() { return "CIdxTreeTrcAdminObjs"; }
+    static QString ClassName() { return "CTrcAdminObjsIdxTree"; }
 public: // ctors and dtor
-    CIdxTreeTrcAdminObjs(
+    CTrcAdminObjsIdxTree(
         const QString& i_strObjName,
-        QObject* i_pObjParent,
+        QObject* i_pObjParent = nullptr,
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelMutex = EMethodTraceDetailLevel::None );
-    CIdxTreeTrcAdminObjs(const CIdxTreeTrcAdminObjs& i_other);
-    virtual ~CIdxTreeTrcAdminObjs();
-public: // overridables of base class CIdxTree
-    CIdxTree* clone() const override;
+    CTrcAdminObjsIdxTree(const CTrcAdminObjsIdxTree& i_other);
+    virtual ~CTrcAdminObjsIdxTree();
+public: // must overridables of base class CIdxTree
+    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
     CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods to get and release admin objects
@@ -105,7 +105,7 @@ protected: // auxiliary instance methods
     virtual void save( QXmlStreamWriter& xmlStreamWriter, CIdxTreeEntry* i_pTreeEntry ) const;
     virtual void removeEmptyBranches( const QString& i_strBranchPath );
 
-}; // class CIdxTreeTrcAdminObjs
+}; // class CTrcAdminObjsIdxTree
 
 } // namespace ZS::System
 

@@ -33,19 +33,19 @@ may result in using the software modules.
 namespace ZS::System
 {
 class CTrcAdminObj;
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 }
 
 namespace ZS::System::GUI
 {
 //******************************************************************************
-class ZSSYSGUIDLL_API CModelIdxTreeTrcAdminObjs : public CIdxTreeModel
+class ZSSYSGUIDLL_API CTrcAdminObjsIdxTreeModel : public CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CModelIdxTreeTrcAdminObjs"; }
+    static QString ClassName() { return "CTrcAdminObjsIdxTreeModel"; }
 public: // type definitions and constants
     enum EColumn {
         EColumnRefCount               = CIdxTreeModel::EColumnCount +  0,
@@ -65,8 +65,8 @@ public: // type definitions and constants
 public: // class methods
     static QIcon GetIcon(const QString& i_strEntryType);
 public: // ctors and dtor
-    CModelIdxTreeTrcAdminObjs(QObject* i_pObjParent = nullptr );
-    virtual ~CModelIdxTreeTrcAdminObjs();
+    CTrcAdminObjsIdxTreeModel(QObject* i_pObjParent = nullptr );
+    virtual ~CTrcAdminObjsIdxTreeModel();
 public: // instance methods
     void setEnabled(CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled);
     void setMethodCallsTraceDetailLevel(CIdxTreeEntry* i_pTreeEntry, EMethodTraceDetailLevel i_detailLevel);
@@ -74,8 +74,9 @@ public: // instance methods
     void setObjectNameFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
     void setMethodNameFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
     void setTraceDataFilter(CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter);
+protected slots: // overridables of base class CIdxTreeModel
+    void onIdxTreeEntryChanged(const QString& i_strKeyInTree) override;
 public: // overridables of base class QAbstractItemModel
-    int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
     int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
     QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const;
     Qt::ItemFlags flags(const QModelIndex& i_modelIdx) const override;
@@ -87,10 +88,11 @@ protected: // class members (hiding class members of base class CIdxTreeModel)
     static QPixmap* s_pPxmBranchEntrySelectedOff;
     static QPixmap* s_pPxmLeaveEntryNormalOff;
     static QPixmap* s_pPxmLeaveEntrySelectedOff;
+    static QIcon*   s_pIconRoot;
     static QIcon*   s_pIconBranch;
     static QIcon*   s_pIconLeave;
 
-}; // class CModelIdxTreeTrcAdminObjs
+}; // class CTrcAdminObjsIdxTreeModel
 
 } // namespace ZS::System::GUI
 

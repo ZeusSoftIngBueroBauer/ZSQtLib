@@ -35,7 +35,7 @@ may result in using the software modules.
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeLoggers;
+class CLoggersIdxTreeModel;
 
 //******************************************************************************
 class ZSSYSGUIDLL_API CDelegateIdxTreeLoggers : public QStyledItemDelegate
@@ -98,7 +98,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTreeViewIdxTreeLoggers"; }
 public: // ctors and dtor
-    CTreeViewIdxTreeLoggers(CModelIdxTreeLoggers* i_pModel, QWidget* i_pWdgtParent = nullptr);
+    CTreeViewIdxTreeLoggers(CLoggersIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewIdxTreeLoggers();
 public: // instance methods (hiding not overridable methods with same name in QTreeView)
     virtual void expandAll();

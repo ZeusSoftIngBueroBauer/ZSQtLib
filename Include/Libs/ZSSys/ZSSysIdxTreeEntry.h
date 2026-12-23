@@ -89,13 +89,15 @@ protected: // instance methods (for ctors and dtor)
     void clearWithoutDelete();
 protected: // instance methods (for dtor)
     void clear();
+public: // instance methods (debugging and tracing)
+    QString toString(const QString& i_strFilter = "Keys|Idxs") const;
 public: // instance methods
     bool isRoot() const;
     bool isBranch() const;
     bool isLeave() const;
 public: // overridable instance methods
     QString entryTypeSymbol() const;
-    QString entryType2Str( int i_alias = EEnumEntryAliasStrName ) const;
+    QString entryType2Str(int i_alias = EEnumEntryAliasStrName) const;
 public: // instance methods
     virtual QString name() const;
     virtual QString path() const;

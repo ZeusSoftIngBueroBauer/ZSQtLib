@@ -157,10 +157,10 @@ public: // instance methods
 
     @return Reference to the loggers index tree.
 */
-CIdxTreeLoggers* CLogger::getLoggersIdxTree()
+CLoggersIdxTree* CLogger::getLoggersIdxTree()
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CIdxTreeLoggers*>(m_pIdxTree);
+    return dynamic_cast<CLoggersIdxTree*>(m_pIdxTree);
 }
 
 //------------------------------------------------------------------------------
@@ -177,7 +177,7 @@ CLogServer* CLogger::getLogServer()
 {
     CLogServer* pLogServer = nullptr;
 
-    CIdxTreeLoggers* pTree = getLoggersIdxTree();
+    CLoggersIdxTree* pTree = getLoggersIdxTree();
 
     if( pTree != nullptr )
     {

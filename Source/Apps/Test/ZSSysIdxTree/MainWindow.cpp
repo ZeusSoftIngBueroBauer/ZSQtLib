@@ -174,13 +174,16 @@ CMainWindow::CMainWindow(
     // <DockWidget> IdxTree
     //---------------------
 
+    // This dock widget contains (shows) the index tree to be tested.
+    // The central widget also contains an index tree. But that the index
+    // tree for the test groups and test steps.
     m_pDockWdgtIdxTree = new QDockWidget("IdxTree", this);
 
     m_pDockWdgtIdxTree->setObjectName("IdxTree");
     m_pDockWdgtIdxTree->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
 
-    // The index tree will be assigned to the model during runtime.
-    m_pWdgtIdxTree = new CWdgtIdxTree(nullptr);
+    // The index tree to be tested will be assigned to the model during runtime.
+    m_pWdgtIdxTree = new CWdgtIdxTree(CTest::c_strTrcAdmObjIdxTreeName);
     m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryNameDecorated);
     m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryTypeImageUrl);
     m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryTypeIcon);
@@ -331,24 +334,17 @@ protected: // overridables of base class QWidget
 void CMainWindow::closeEvent( QCloseEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
-    if( i_pEv->isAccepted() )
-    {
-        try
-        {
+    if (i_pEv->isAccepted()) {
+        try {
             delete m_pDlgFile;
         }
-        catch(...)
-        {
+        catch (...) {
         }
         m_pDlgFile = nullptr;
-
         CDialog::HideAllInstances();
-
-    } // if( i_pEv->isAccepted() )
-
+    }
     QMainWindow::closeEvent(i_pEv);
-
-} // closeEvent
+}
 
 /*==============================================================================
 protected: // overridables of base class QObject
@@ -359,23 +355,18 @@ bool CMainWindow::eventFilter( QObject* i_pObjWatched, QEvent* i_pEv )
 //------------------------------------------------------------------------------
 {
     bool bHandled = false;
-
-    if( i_pObjWatched == m_pLblErrors )
-    {
-        if( i_pEv->type() == QEvent::MouseButtonDblClick )
-        {
+    if (i_pObjWatched == m_pLblErrors) {
+        if (i_pEv->type() == QEvent::MouseButtonDblClick) {
             onActDebugErrLogTriggered();
             bHandled = true;
         }
     }
-    else
-    {
+    else {
         // pass the event on to the parent class
         bHandled = QMainWindow::eventFilter(i_pObjWatched,i_pEv);
     }
     return bHandled;
-
-} // eventFilter
+}
 
 /*==============================================================================
 protected slots:
@@ -386,17 +377,12 @@ void CMainWindow::onActFileOpenTriggered()
 //------------------------------------------------------------------------------
 {
     CTest* pTest = CApplication::GetInstance()->getTest();
-
-    if( pTest != nullptr )
-    {
+    if (pTest != nullptr) {
         QString strFile = pTest->getTestStepsAbsFilePath();
-
-        if( !strFile.isEmpty() )
-        {
+        if (!strFile.isEmpty()) {
             QFileInfo fileInfo(strFile);
             strFile = fileInfo.absoluteFilePath();
         }
-
         strFile = QFileDialog::getOpenFileName(
             /* parent             */ this,
             /* strCaption         */ windowTitle() + ": Recall test step settings",
@@ -404,49 +390,37 @@ void CMainWindow::onActFileOpenTriggered()
             /* filter             */ "Test step setting files (*.xml)",
             /* pstrSelectedFilter */ nullptr,
             /* options            */ QFileDialog::Options() );
-
-        if( !strFile.isEmpty() )
-        {
+        if (!strFile.isEmpty()) {
             SErrResultInfo errResultInfo = pTest->recallTestSteps(strFile);
-
-            if( errResultInfo.isErrorResult() )
-            {
-                QString strText = "Reading test step config from file " + strFile + " failed.";
-                strText += "\n\nErrorCode: " + QString::number(errResultInfo.getResult()) + " (" + errResultInfo.getResultStr() + ")";
-
-                if( !errResultInfo.getAddErrInfoDscr().isEmpty() )
-                {
+            if (errResultInfo.isErrorResult()) {
+                QString strText = "Reading test step config from file " + strFile + " failed." +
+                    "\n\nErrorCode: " + QString::number(errResultInfo.getResult()) +
+                    " (" + errResultInfo.getResultStr() + ")";
+                if (!errResultInfo.getAddErrInfoDscr().isEmpty()) {
                     strText += "\n\n" + errResultInfo.getAddErrInfoDscr();
                 }
-
                 QMessageBox::critical(
                     /* pWdgtParent */ this,
                     /* strTitle    */ windowTitle() + ": Error Message",
                     /* strText     */ strText,
                     /* buttons     */ QMessageBox::Ok );
             }
-        } // if( strFile.isEmpty() )
-    } // if( pTest != nullptr )
-
-} // onActFileOpenTriggered
+        }
+    }
+}
 
 //------------------------------------------------------------------------------
 void CMainWindow::onActFileSaveTriggered()
 //------------------------------------------------------------------------------
 {
     CTest* pTest = CApplication::GetInstance()->getTest();
-
-    if( pTest != nullptr )
-    {
+    if (pTest != nullptr) {
         QString strFile = pTest->getTestStepsAbsFilePath();
         QString strDir;
-
-        if( !strFile.isEmpty() )
-        {
+        if (!strFile.isEmpty()) {
             QFileInfo fileInfo(strFile);
             strFile = fileInfo.absoluteFilePath();
         }
-
         strFile = QFileDialog::getSaveFileName(
             /* parent             */ this,
             /* strCaption         */ windowTitle() + ": Save test step settings",
@@ -454,31 +428,24 @@ void CMainWindow::onActFileSaveTriggered()
             /* filter             */ "Test step setting files (*.xml)",
             /* pstrSelectedFilter */ nullptr,
             /* options            */ QFileDialog::Options() );
-
-        if( !strFile.isEmpty() )
-        {
+        if (!strFile.isEmpty()) {
             SErrResultInfo errResultInfo = pTest->saveTestSteps(strFile);
-
-            if( errResultInfo.isErrorResult() )
-            {
-                QString strText = "Saving test step config in file " + strFile + " failed.";
-                strText += "\n\nErrorCode: " + QString::number(errResultInfo.getResult()) + " (" + errResultInfo.getResultStr() + ")";
-
-                if( !errResultInfo.getAddErrInfoDscr().isEmpty() )
-                {
+            if (errResultInfo.isErrorResult()) {
+                QString strText = "Saving test step config in file " + strFile + " failed." +
+                    "\n\nErrorCode: " + QString::number(errResultInfo.getResult()) +
+                    " (" + errResultInfo.getResultStr() + ")";
+                if (!errResultInfo.getAddErrInfoDscr().isEmpty()) {
                     strText += "\n\n" + errResultInfo.getAddErrInfoDscr();
                 }
-
                 QMessageBox::critical(
                     /* pWdgtParent */ this,
                     /* strTitle    */ windowTitle() + ": Error Message",
                     /* strText     */ strText,
                     /* buttons     */ QMessageBox::Ok );
             }
-        } // if( strFile.isEmpty() )
-    } // if( pIdxTree != nullptr )
-
-} // onActFileSaveTriggered
+        }
+    }
+}
 
 /*==============================================================================
 protected slots:
@@ -489,104 +456,87 @@ void CMainWindow::onActDebugErrLogTriggered()
 //------------------------------------------------------------------------------
 {
     QString strDlgTitle = QCoreApplication::applicationName() + ": Error Log";
-
     CDlgErrLog* pDlg = dynamic_cast<CDlgErrLog*>(CDlgErrLog::GetInstance());
-
-    if( pDlg == nullptr )
-    {
+    if (pDlg == nullptr) {
         pDlg = CDlgErrLog::CreateInstance(strDlgTitle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
         pDlg->adjustSize();
         pDlg->show();
     }
-    else
-    {
-        if( pDlg->isHidden() )
-        {
+    else {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
         pDlg->activateWindow();
     }
-} // onActDebugErrLogTriggered
+}
 
 //------------------------------------------------------------------------------
 void CMainWindow::onActDebugTrcServerTriggered()
 //------------------------------------------------------------------------------
 {
     CDlgTrcServer* pDlg = dynamic_cast<CDlgTrcServer*>(CDlgTrcServer::GetInstance());
-
-    if( pDlg == nullptr )
-    {
+    if (pDlg == nullptr) {
         QString strDlgTitle = QCoreApplication::applicationName() + ": Method Trace Server";
         pDlg = CDlgTrcServer::CreateInstance(strDlgTitle);
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
         pDlg->adjustSize();
         pDlg->show();
     }
-    else
-    {
-        if( pDlg->isHidden() )
-        {
+    else {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
         pDlg->activateWindow();
     }
-} // onActDebugTrcServerTriggered
+}
 
 //------------------------------------------------------------------------------
 void CMainWindow::onActDebugTrcAdminObjIdxTreeTriggered()
 //------------------------------------------------------------------------------
 {
     QString strDlgTitle = QCoreApplication::applicationName() + ": Method Trace Admin Objects";
-
     CDlgIdxTreeTrcAdminObjs* pDlg = CDlgIdxTreeTrcAdminObjs::GetInstance(CTrcServer::GetTraceAdminObjIdxTree()->objectName());
-
-    if( pDlg == nullptr )
-    {
+    if (pDlg == nullptr) {
         pDlg = CDlgIdxTreeTrcAdminObjs::CreateInstance(strDlgTitle, CTrcServer::GetTraceAdminObjIdxTree());
         pDlg->setAttribute(Qt::WA_DeleteOnClose, true);
         pDlg->adjustSize();
         pDlg->show();
     }
-    else
-    {
-        if( pDlg->isHidden() )
-        {
+    else {
+        if (pDlg->isHidden()) {
             pDlg->show();
         }
         pDlg->raise();
         pDlg->activateWindow();
     }
-} // onActDebugTrcAdminObjIdxTreeTriggered
+}
 
 /*==============================================================================
 protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CMainWindow::onTestIdxTreeAdded( ZS::System::CIdxTree* i_pIdxTree )
+void CMainWindow::onTestIdxTreeAdded(ZS::System::CIdxTree* i_pIdxTree)
 //------------------------------------------------------------------------------
 {
-    if( m_pWdgtIdxTree != nullptr )
-    {
+    if (m_pWdgtIdxTree != nullptr) {
         // Test both variants:
         // 1. Assigning idx tree during runtime to the model.
         m_pWdgtIdxTree->setIdxTree(i_pIdxTree);
     }
-
     QObject::connect(
         i_pIdxTree, &QObject::destroyed,
         this, &CMainWindow::onTestIdxTreeDestroyed);
-
-} // onTestIdxTreeAdded
+}
 
 //------------------------------------------------------------------------------
 void CMainWindow::onTestIdxTreeDestroyed( QObject* /*i_pIdxTree*/ )
 //------------------------------------------------------------------------------
 {
-} // onTestIdxTreeDestroyed
+}
 
 /*==============================================================================
 protected slots:
@@ -621,34 +571,23 @@ protected: // instance methods
 void CMainWindow::updateErrorsStatus()
 //------------------------------------------------------------------------------
 {
-    CErrLog* pErrLog = CErrLog::GetInstance();
-
     EResultSeverity severityMax = EResultSeveritySuccess;
-    QString         strToolTip;
-    SErrLogEntry*   pErrLogEntry = nullptr;
-    EResultSeverity severity;
-    int             iRowIdx;
+    QString strToolTip;
 
-    int ariErrorsCount[EResultSeverityCount];
-    int iErrorsCount = 0;
-
-    memset( ariErrorsCount, 0x00, sizeof(ariErrorsCount) );
-
-    if( pErrLog != nullptr )
-    {
+    CErrLog* pErrLog = CErrLog::GetInstance();
+    if (pErrLog != nullptr) {
+        int ariErrorsCount[EResultSeverityCount];
+        int iErrorsCount = 0;
+        memset(ariErrorsCount, 0x00, sizeof(ariErrorsCount));
         pErrLog->lock();
-
-        for( iRowIdx = 0; iRowIdx < pErrLog->getEntryCount(); iRowIdx++ )
-        {
-            pErrLogEntry = pErrLog->getEntry(iRowIdx);
-
-            if( pErrLogEntry != nullptr )
-            {
-                if( pErrLogEntry->m_errResultInfo.getSeverity() > severityMax )
-                {
+        for (int iRowIdx = 0; iRowIdx < pErrLog->getEntryCount(); iRowIdx++) {
+            SErrLogEntry* pErrLogEntry = pErrLog->getEntry(iRowIdx);
+            if (pErrLogEntry != nullptr) {
+                if (pErrLogEntry->m_errResultInfo.getSeverity() > severityMax) {
                     severityMax = pErrLogEntry->m_errResultInfo.getSeverity();
                 }
-                if( pErrLogEntry->m_errResultInfo.getSeverity() >= EResultSeverityInfo && pErrLogEntry->m_errResultInfo.getSeverity() < EResultSeverityCount )
+                if (    (pErrLogEntry->m_errResultInfo.getSeverity() >= EResultSeverityInfo)
+                    &&  (pErrLogEntry->m_errResultInfo.getSeverity() < EResultSeverityCount) )
                 {
                     ariErrorsCount[pErrLogEntry->m_errResultInfo.getSeverity()]++;
                     iErrorsCount++;
@@ -656,45 +595,32 @@ void CMainWindow::updateErrorsStatus()
             }
         }
         pErrLog->unlock();
-
-        if( iErrorsCount == 0 )
-        {
+        if (iErrorsCount == 0) {
             strToolTip = "There is no Info, no Warning, no Error and no Critical Error message pending";
             m_pLblErrors->hide();
         }
-        else if( iErrorsCount > 0 )
-        {
+        else if (iErrorsCount > 0) {
             int iErrorsCountTmp = 0;
-            int iRowIdxTmp;
-
-            if( iErrorsCount == 1 )
-            {
+            if (iErrorsCount == 1) {
                 strToolTip = "There is ";
             }
-            else
-            {
+            else {
                 strToolTip = "There are ";
             }
-
-            for( iRowIdx = EResultSeverityInfo; iRowIdx < EResultSeverityCount; iRowIdx++ )
-            {
-                severity = static_cast<EResultSeverity>(iRowIdx);
-
-                if( ariErrorsCount[iRowIdx] > 0 )
-                {
+            for (int iRowIdx = EResultSeverityInfo; iRowIdx < EResultSeverityCount; iRowIdx++) {
+                EResultSeverity severity = static_cast<EResultSeverity>(iRowIdx);
+                if (ariErrorsCount[iRowIdx] > 0) {
                     strToolTip += QString::number(ariErrorsCount[iRowIdx]) + " " + resultSeverity2Str(severity);
-
-                    if( severity == EResultSeverityInfo || severity == EResultSeverityWarning || severity == EResultSeverityError )
+                    if (    (severity == EResultSeverityInfo)
+                        ||  (severity == EResultSeverityWarning)
+                        ||  (severity == EResultSeverityError))
                     {
-                        if( ariErrorsCount[iRowIdx] > 1 )
-                        {
+                        if (ariErrorsCount[iRowIdx] > 1) {
                             strToolTip += "s";
                         }
                     }
-                    else if( severity == EResultSeverityCritical )
-                    {
-                        if( ariErrorsCount[iRowIdx] == 1 )
-                        {
+                    else if (severity == EResultSeverityCritical) {
+                        if (ariErrorsCount[iRowIdx] == 1) {
                             strToolTip += " Error";
                         }
                         else
@@ -702,43 +628,29 @@ void CMainWindow::updateErrorsStatus()
                             strToolTip += " Errors";
                         }
                     }
-
                     iErrorsCountTmp += ariErrorsCount[iRowIdx];
-
-                    if( iErrorsCountTmp < iErrorsCount )
-                    {
+                    if (iErrorsCountTmp < iErrorsCount) {
                         int iSeveritiesWithErrorsFollow = 0;
-
-                        for( iRowIdxTmp = iRowIdx+1; iRowIdxTmp < EResultSeverityCount; iRowIdxTmp++ )
-                        {
-                            if( ariErrorsCount[iRowIdxTmp] > 0 )
-                            {
+                        for (int iRowIdxTmp = iRowIdx+1; iRowIdxTmp < EResultSeverityCount; iRowIdxTmp++) {
+                            if (ariErrorsCount[iRowIdxTmp] > 0) {
                                 iSeveritiesWithErrorsFollow++;
                             }
                         }
-                        if( iSeveritiesWithErrorsFollow >= 2 )
-                        {
+                        if (iSeveritiesWithErrorsFollow >= 2) {
                             strToolTip += ", ";
                         }
-                        else if( iSeveritiesWithErrorsFollow >= 1 )
-                        {
+                        else if (iSeveritiesWithErrorsFollow >= 1) {
                             strToolTip += " and ";
                         }
                     }
                 }
             }
             m_pLblErrors->show();
-
-        } // if( iErrorsCount > 0 )
-
+        }
         strToolTip += ".";
-
-    } // if( pErrLog != nullptr )
-
-    if( m_pLblErrors != nullptr )
-    {
-        m_pLblErrors->setPixmap( getErrPixmap(severityMax) );
+    }
+    if (m_pLblErrors != nullptr) {
+        m_pLblErrors->setPixmap(getErrPixmap(severityMax));
         m_pLblErrors->setToolTip(strToolTip);
     }
-
-} // updateErrorsStatus
+}

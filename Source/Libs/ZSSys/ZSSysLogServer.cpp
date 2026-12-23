@@ -761,12 +761,12 @@ public: // class methods
 
     @return Pointer to index tree with logger objects.
 */
-CIdxTreeLoggers* CLogServer::GetLoggersIdxTree()
+CLoggersIdxTree* CLogServer::GetLoggersIdxTree()
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);
 
-    CIdxTreeLoggers* pLoggerIdxTree = nullptr;
+    CLoggersIdxTree* pLoggerIdxTree = nullptr;
 
     CLogServer* pLogServer = GetInstance();
 
@@ -977,7 +977,7 @@ CLogServer::CLogServer() :
 
     m_pLogFile = CLogFile::Alloc(m_logSettings.m_strLocalLogFileAbsFilePath);
 
-    m_pLoggersIdxTree = new CIdxTreeLoggers("ZSLogServer", this);
+    m_pLoggersIdxTree = new CLoggersIdxTree("ZSLogServer", this);
 
     // See comment in "CreateInstance" above.
     s_pTheInst = this;
@@ -1082,7 +1082,7 @@ public: // instance methods
 
     @return Pointer to index tree with loggers.
 */
-CIdxTreeLoggers* CLogServer::getLoggersIdxTree()
+CLoggersIdxTree* CLogServer::getLoggersIdxTree()
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);

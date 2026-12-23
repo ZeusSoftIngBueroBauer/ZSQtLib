@@ -32,7 +32,7 @@ may result in using the software modules.
 
 namespace ZS::PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 }
 
 namespace ZS::PhysVal::GUI
@@ -56,7 +56,7 @@ public: // overridables
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTreeUnits* m_pIdxTree = nullptr;
+    CUnitsIdxTree* m_pIdxTree = nullptr;
     QString m_strKeyInTreeOfRootEntry;
     int m_cxLblWidth = 140;
     int m_cxEdtWidth = 200;

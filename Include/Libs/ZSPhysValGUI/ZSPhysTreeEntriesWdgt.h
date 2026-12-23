@@ -41,7 +41,7 @@ namespace ZS
 {
 namespace PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 
 namespace GUI
 {
@@ -75,7 +75,7 @@ public: // overridables
 protected slots: // overridables
     virtual void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTreeUnits* m_pIdxTree;
+    CUnitsIdxTree* m_pIdxTree;
     QString m_strKeyInTreeOfRootEntry;
     QVBoxLayout* m_pLytMain;
     QHBoxLayout* m_pLytHeadLine;

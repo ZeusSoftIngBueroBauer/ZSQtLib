@@ -46,28 +46,28 @@ using namespace ZS::System::GUI;
 
 
 /*******************************************************************************
-class CModelIdxTreeLoggers : public CThreadSafeIdxTreeModel
+class CLoggersIdxTreeModel : public CThreadSafeIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
 protected: // class members (hiding class members of base class CThreadSafeIdxTreeModel)
 ==============================================================================*/
 
-bool CModelIdxTreeLoggers::s_bIconsCreated = false;
+bool CLoggersIdxTreeModel::s_bIconsCreated = false;
 
-QPixmap* CModelIdxTreeLoggers::s_pPxmBranchEntryNormalOff = nullptr;
-QPixmap* CModelIdxTreeLoggers::s_pPxmBranchEntrySelectedOff = nullptr;
-QPixmap* CModelIdxTreeLoggers::s_pPxmLeaveEntryNormalOff = nullptr;
-QPixmap* CModelIdxTreeLoggers::s_pPxmLeaveEntrySelectedOff = nullptr;
-QIcon* CModelIdxTreeLoggers::s_pIconBranch = nullptr;
-QIcon* CModelIdxTreeLoggers::s_pIconLeave = nullptr;
+QPixmap* CLoggersIdxTreeModel::s_pPxmBranchEntryNormalOff = nullptr;
+QPixmap* CLoggersIdxTreeModel::s_pPxmBranchEntrySelectedOff = nullptr;
+QPixmap* CLoggersIdxTreeModel::s_pPxmLeaveEntryNormalOff = nullptr;
+QPixmap* CLoggersIdxTreeModel::s_pPxmLeaveEntrySelectedOff = nullptr;
+QIcon* CLoggersIdxTreeModel::s_pIconBranch = nullptr;
+QIcon* CLoggersIdxTreeModel::s_pIconLeave = nullptr;
 
 /*==============================================================================
 public: // class methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QIcon CModelIdxTreeLoggers::GetIcon(const QString& i_strEntryType)
+QIcon CLoggersIdxTreeModel::GetIcon(const QString& i_strEntryType)
 //------------------------------------------------------------------------------
 {
     QIcon icon;
@@ -107,7 +107,7 @@ QIcon CModelIdxTreeLoggers::GetIcon(const QString& i_strEntryType)
 
     if (i_strEntryType.startsWith("R")) {
         if (s_pIconRoot != nullptr) {
-            icon = *s_pIconBranch;
+            icon = *s_pIconRoot;
         }
     }
     else if (i_strEntryType.startsWith("B")) {
@@ -128,14 +128,20 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeLoggers::CModelIdxTreeLoggers(QObject* i_pObjParent) :
+CLoggersIdxTreeModel::CLoggersIdxTreeModel(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CIdxTreeModel("Loggers", i_pObjParent)
+    CIdxTreeModel(
+        /* strName              */ "Loggers",
+        /* bNamesAreEditable    */ true,
+        /* supportedDropActions */ Qt::IgnoreAction,
+        /* pObjParent           */ i_pObjParent,
+        /* strNameSpace         */ NameSpace(),
+        /* strClassName         */ ClassName())
 {
 }
 
 //------------------------------------------------------------------------------
-CModelIdxTreeLoggers::~CModelIdxTreeLoggers()
+CLoggersIdxTreeModel::~CLoggersIdxTreeModel()
 //------------------------------------------------------------------------------
 {
     // Please note that instance counter will be decremented by the base class CThreadSafeIdxTreeModel.
@@ -164,15 +170,8 @@ CModelIdxTreeLoggers::~CModelIdxTreeLoggers()
 public: // instance methods
 ==============================================================================*/
 
-////------------------------------------------------------------------------------
-//CIdxTreeLoggers* CModelIdxTreeLoggers::idxTree()
-////------------------------------------------------------------------------------
-//{
-//    return dynamic_cast<CIdxTreeLoggers*>(m_pIdxTreeOrig);
-//}
-
 //------------------------------------------------------------------------------
-void CModelIdxTreeLoggers::setEnabled(
+void CLoggersIdxTreeModel::setEnabled(
     CIdxTreeEntry* i_pTreeEntry, EEnabled i_enabled)
 //------------------------------------------------------------------------------
 {
@@ -187,7 +186,7 @@ void CModelIdxTreeLoggers::setEnabled(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeLoggers::setLogLevel(
+void CLoggersIdxTreeModel::setLogLevel(
     CIdxTreeEntry* i_pTreeEntry, ELogDetailLevel i_detailLevel)
 //------------------------------------------------------------------------------
 {
@@ -202,7 +201,7 @@ void CModelIdxTreeLoggers::setLogLevel(
 }
 
 //------------------------------------------------------------------------------
-void CModelIdxTreeLoggers::setDataFilter(
+void CLoggersIdxTreeModel::setDataFilter(
     CIdxTreeEntry* i_pTreeEntry, const QString& i_strFilter)
 //------------------------------------------------------------------------------
 {
@@ -217,11 +216,47 @@ void CModelIdxTreeLoggers::setDataFilter(
 }
 
 /*==============================================================================
+protected slots: // overridables of base class CIdxTreeModel
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CLoggersIdxTreeModel::onIdxTreeEntryChanged(const QString& i_strKeyInTree)
+//------------------------------------------------------------------------------
+{
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+    CIdxTreeEntry* pTreeEntryOrig = nullptr;
+    if (m_pIdxTreeOrig != nullptr) {
+        pTreeEntryOrig = m_pIdxTreeOrig->findEntry(i_strKeyInTree);
+        CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+        if ((pTreeEntryOrig != nullptr) && (pTreeEntry != nullptr)) {
+            if (pTreeEntryOrig != pTreeEntry) {
+                CLogger* pLoggerOrig = dynamic_cast<CLogger*>(pTreeEntryOrig);
+                CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
+                if ((pLoggerOrig != nullptr) && (pLogger != nullptr)) {
+                    pLogger->setEnabled(pLoggerOrig->getEnabled());
+                    pLogger->setLogLevel(pLoggerOrig->getLogLevel());
+                    pLogger->setDataFilter(pLoggerOrig->getDataFilter());
+                    pLogger->setAddThreadName(pLoggerOrig->addThreadName());
+                    pLogger->setAddDateTime(pLoggerOrig->addDateTime());
+                    pLogger->setAddSystemTime(pLoggerOrig->addSystemTime());
+                    pLogger->setNameSpace(pLoggerOrig->getNameSpace());
+                    pLogger->setClassName(pLoggerOrig->getClassName());
+                    pLogger->setObjectName(pLoggerOrig->getObjectName());
+                }
+            }
+            QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
+            QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
+            emit_dataChanged(modelIdxTL, modelIdxBR);
+        }
+    }
+}
+
+/*==============================================================================
 public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CModelIdxTreeLoggers::columnCount( const QModelIndex& i_modelIdxParent ) const
+int CLoggersIdxTreeModel::columnCount( const QModelIndex& i_modelIdxParent ) const
 //------------------------------------------------------------------------------
 {
     return EColumnCount;
@@ -232,7 +267,7 @@ public: // overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeLoggers::headerData(
+QVariant CLoggersIdxTreeModel::headerData(
     int i_iSection, Qt::Orientation i_orientation, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
@@ -326,7 +361,7 @@ QVariant CModelIdxTreeLoggers::headerData(
 }
 
 //------------------------------------------------------------------------------
-Qt::ItemFlags CModelIdxTreeLoggers::flags(const QModelIndex& i_modelIdx) const
+Qt::ItemFlags CLoggersIdxTreeModel::flags(const QModelIndex& i_modelIdx) const
 //------------------------------------------------------------------------------
 {
     Qt::ItemFlags uFlags = QAbstractItemModel::flags(i_modelIdx);
@@ -353,7 +388,7 @@ Qt::ItemFlags CModelIdxTreeLoggers::flags(const QModelIndex& i_modelIdx) const
 }
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeLoggers::data(const QModelIndex& i_modelIdx, int i_iRole) const
+QVariant CLoggersIdxTreeModel::data(const QModelIndex& i_modelIdx, int i_iRole) const
 //------------------------------------------------------------------------------
 {
     QVariant varData;
@@ -522,7 +557,7 @@ QVariant CModelIdxTreeLoggers::data(const QModelIndex& i_modelIdx, int i_iRole) 
 }
 
 //------------------------------------------------------------------------------
-bool CModelIdxTreeLoggers::setData( const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
+bool CLoggersIdxTreeModel::setData( const QModelIndex& i_modelIdx, const QVariant& i_varData, int i_iRole )
 //------------------------------------------------------------------------------
 {
     bool bOk = false;

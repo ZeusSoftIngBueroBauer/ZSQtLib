@@ -41,7 +41,7 @@ class CMsg;
 class CMutex;
 class CLogFile;
 class CLogger;
-class CIdxTreeLoggers;
+class CLoggersIdxTree;
 
 //******************************************************************************
 /*! struct SLogServerSettings
@@ -191,7 +191,7 @@ public: // class methods to register thread names
     static QString GetThreadName( void* i_pvThreadHandle );
     static QString GetCurrentThreadName();
 public: // class methods to add, remove and modify loggers
-    static CIdxTreeLoggers* GetLoggersIdxTree();
+    static CLoggersIdxTree* GetLoggersIdxTree();
     static CLogger* GetLogger();
     static CLogger* GetLogger( int i_idxInTree );
     static CLogger* GetLogger(
@@ -219,7 +219,7 @@ public: // instance methods
     virtual bool isEnabled() const;
     virtual bool isActive() const;
 public: // instance methods
-    CIdxTreeLoggers* getLoggersIdxTree();
+    CLoggersIdxTree* getLoggersIdxTree();
 public: // instance methods to add, remove and modify loggers
     virtual CLogger* getLogger();
     virtual CLogger* getLogger( int i_idxInTree );
@@ -298,7 +298,7 @@ protected: // class members
     static QString s_strLocalLogFileAbsFilePath;
 protected: // instance members
     /*<! Index tree containg a hierarchically ordered tree of the logger objects. */
-    CIdxTreeLoggers* m_pLoggersIdxTree;
+    CLoggersIdxTree* m_pLoggersIdxTree;
     /*<! Default logger. */
     CLogger* m_pLogger;
     /*<! Currently used log settings. */

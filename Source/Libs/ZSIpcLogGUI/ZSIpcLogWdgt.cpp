@@ -1133,7 +1133,7 @@ void CWdgtLog::onLogDataReceived( QObject* /*i_pObjSender*/, const QString& i_st
         double  fVal;
         bool    bOk;
 
-        CIdxTreeLoggers* pIdxTree = m_pLogClient->getLoggersIdxTree();
+        CLoggersIdxTree* pIdxTree = m_pLogClient->getLoggersIdxTree();
 
         CLogger* pLogger = nullptr;
         QString  strThreadName;

@@ -52,7 +52,7 @@ public: // class methods
 CDlgTrcAdminObjEditFilterExpressions* CDlgTrcAdminObjEditFilterExpressions::CreateInstance(
     const QString& i_strDlgTitle,
     const QString& i_strObjName,
-    CModelIdxTreeTrcAdminObjs* i_pModel,
+    CTrcAdminObjsIdxTreeModel* i_pModel,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags )
 //------------------------------------------------------------------------------
@@ -84,7 +84,7 @@ protected: // ctor
 CDlgTrcAdminObjEditFilterExpressions::CDlgTrcAdminObjEditFilterExpressions(
     const QString& i_strDlgTitle,
     const QString& i_strObjName,
-    CModelIdxTreeTrcAdminObjs* i_pModel,
+    CTrcAdminObjsIdxTreeModel* i_pModel,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wFlags ) :
 //------------------------------------------------------------------------------

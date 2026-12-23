@@ -88,19 +88,17 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTree::CWdgtIdxTree(
-    CIdxTree* i_pIdxTree,
-    QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    const QString& i_strName, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
     m_szBtns(24, 24)
 {
-    setObjectName(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName());
+    setObjectName(i_strName);
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        strMthInArgs = "Name: " + i_strName;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -148,7 +146,7 @@ CWdgtIdxTree::CWdgtIdxTree(
     // <TreeView>
     //-----------
 
-    m_pWdgtTreeView = new CWdgtIdxTreeView(nullptr, nullptr);
+    m_pWdgtTreeView = new CWdgtIdxTreeView(i_strName, nullptr);
     m_pWdgtTreeView->setExcludeLeaves(m_viewMode != EViewMode::NavPanelOnly);
     m_pWdgtTreeView->setMinimumWidth(50);
     m_pSplitter->addWidget(m_pWdgtTreeView);
@@ -163,9 +161,6 @@ CWdgtIdxTree::CWdgtIdxTree(
     if (m_viewMode == EViewMode::NavPanelAndBranchContent) {
         m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(nullptr, nullptr);
         m_pSplitter->addWidget(m_pWdgtTableViewBranchContent);
-    }
-    if (i_pIdxTree != nullptr) {
-        setIdxTree(i_pIdxTree);
     }
 }
 
@@ -212,7 +207,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CWdgtIdxTree::setIdxTree( CIdxTree* i_pIdxTree )
+void CWdgtIdxTree::setIdxTree(CIdxTree* i_pIdxTree)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;

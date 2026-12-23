@@ -65,7 +65,7 @@ CWdgtTreeEntries::CWdgtTreeEntries(
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
-    m_pIdxTree(CIdxTreeUnits::GetInstance()),
+    m_pIdxTree(CUnitsIdxTree::GetInstance()),
     m_strKeyInTreeOfRootEntry(),
     m_pLytMain(nullptr),
     m_pLytHeadLine(nullptr),
@@ -76,7 +76,7 @@ CWdgtTreeEntries::CWdgtTreeEntries(
     setObjectName(m_pIdxTree->objectName());
 
     QObject::connect(
-        m_pIdxTree, &CIdxTreeUnits::aboutToBeDestroyed,
+        m_pIdxTree, &CUnitsIdxTree::aboutToBeDestroyed,
         this, &CWdgtTreeEntries::onIdxTreeAboutToBeDestroyed);
 
     m_pLytMain = new QVBoxLayout();

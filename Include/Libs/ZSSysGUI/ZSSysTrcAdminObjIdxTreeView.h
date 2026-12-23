@@ -40,7 +40,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTreeModel;
 
 //******************************************************************************
 class ZSSYSGUIDLL_API CTreeViewIdxTreeTrcAdminObjs : public QTreeView
@@ -51,7 +51,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTreeViewIdxTreeTrcAdminObjs"; }
 public: // ctors and dtor
-    CTreeViewIdxTreeTrcAdminObjs(CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent = nullptr );
+    CTreeViewIdxTreeTrcAdminObjs(CTrcAdminObjsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr );
     virtual ~CTreeViewIdxTreeTrcAdminObjs();
 public: // instance methods (hiding not overridable methods with same name in QTreeView)
     virtual void expandAll();

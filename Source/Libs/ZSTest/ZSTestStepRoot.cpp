@@ -25,13 +25,6 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "ZSTest/ZSTestStepRoot.h"
-//#include "ZSTest/ZSTest.h"
-//#include "ZSTest/ZSTestStep.h"
-//#include "ZSTest/ZSTestStepIdxTree.h"
-//
-//#include "ZSSys/ZSSysErrResult.h"
-//#include "ZSSys/ZSSysException.h"
-//#include "ZSSys/ZSSysMath.h"
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -56,14 +49,108 @@ public: // ctors and dtor
     @param i_pTest [in] Reference to test the entry belongs to (must not be nullptr).
     @param i_strName [in] Name of the entry.
 */
-CTestStepRoot::CTestStepRoot( CTest* i_pTest, const QString& i_strName ) :
+CTestStepRoot::CTestStepRoot(CTest* i_pTest, const QString& i_strName) :
 //------------------------------------------------------------------------------
-    CTestStepGroup(i_pTest, CIdxTreeEntry::EEntryType::Root, i_strName)
+    CAbstractTestStepIdxTreeEntry(
+        i_pTest, CIdxTreeEntry::EEntryType::Root, i_strName, nullptr)
 {
-} // ctor
+}
+
+//------------------------------------------------------------------------------
+CTestStepRoot::CTestStepRoot(const CTestStepRoot& i_other) :
+//------------------------------------------------------------------------------
+    CAbstractTestStepIdxTreeEntry(i_other)
+{
+}
 
 //------------------------------------------------------------------------------
 CTestStepRoot::~CTestStepRoot()
 //------------------------------------------------------------------------------
 {
-} // dtor
+}
+
+/*==============================================================================
+public: // overridables of base class CidxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTestStepRoot::clone() const
+//------------------------------------------------------------------------------
+{
+    return new CTestStepRoot(*this);
+}
+
+/*==============================================================================
+public: // instance methods
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CTestStepRoot::onTestStepResultChanged(
+    CAbstractTestStepIdxTreeEntry* i_pTreeEntry,
+    const CEnumTestResult& i_testResult )
+//------------------------------------------------------------------------------
+{
+    // Don't invoke "i_pTreeEntry->getTestResult" here as that would recursively
+    // go through all child of the tree entry to calculate the resulting test result
+    // if "i_pTreeEntry" is a group.
+
+    // Determine the resulting test result for the group entry.
+    CEnumTestResult testResult = i_testResult == ETestResult::TestFailed ? i_testResult : m_testResult;
+    // If the passed test result is Passed or Undefined, the result of all children
+    // must be queried to get the groups resulting test result.
+    if (testResult != ETestResult::TestFailed) {
+        testResult = getTestResult();
+    }
+    if (m_testResult != testResult) {
+        m_testResult = testResult;
+        emit_changed();
+    }
+}
+
+/*==============================================================================
+public: // must overridables of base class CAbstractTestStepIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CEnumTestResult CTestStepRoot::getTestResult() const
+//------------------------------------------------------------------------------
+{
+    CEnumTestResult testResult =
+        m_arpTreeEntries.isEmpty() ? ETestResult::TestPassed : ETestResult::Undefined;
+    for (const CIdxTreeEntry* pIdxTreeEntry : m_arpTreeEntries) {
+        testResult = ETestResult::TestPassed;
+        const CAbstractTestStepIdxTreeEntry* pTestStepEntry =
+            dynamic_cast<const CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
+        if (pTestStepEntry != nullptr) {
+            CEnumTestResult testResultTmp = pTestStepEntry->getTestResult();
+            if (testResultTmp == ETestResult::TestFailed) {
+                testResult = ETestResult::TestFailed;
+                break;
+            }
+            else if (testResultTmp == ETestResult::Undefined) {
+                testResult = ETestResult::Undefined;
+            }
+        }
+    }
+    return testResult;
+}
+
+//------------------------------------------------------------------------------
+/*! Returns the overall sum of the test duration in seconds for this group by
+    recursively summing up the test duration of all children.
+
+    @return Test duration of the group in seconds.
+*/
+double CTestStepRoot::getTestDurationInSec() const
+//------------------------------------------------------------------------------
+{
+    double fDuration_s = 0.0;
+    for (const CIdxTreeEntry* pIdxTreeEntry : m_arpTreeEntries) {
+        const CAbstractTestStepIdxTreeEntry* pTestStepEntry =
+            dynamic_cast<const CAbstractTestStepIdxTreeEntry*>(pIdxTreeEntry);
+        if (pTestStepEntry != nullptr) {
+            fDuration_s += pTestStepEntry->getTestDurationInSec();
+        }
+    }
+    return fDuration_s;
+}

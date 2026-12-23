@@ -34,18 +34,16 @@ may result in using the software modules.
 
 class QSettings;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CErrLog;
 class CRequestExecTree;
 }
-namespace Trace
+
+namespace ZS::Trace
 {
 class CIpcTrcClient;
 }
-} // ZS
 
 namespace ZS::Apps::Products::MethodTraceClient
 {

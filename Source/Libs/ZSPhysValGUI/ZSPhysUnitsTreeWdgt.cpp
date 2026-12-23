@@ -55,7 +55,7 @@ CWdgtUnitsTree::CWdgtUnitsTree(QWidget* i_pWdgtParent) :
     QWidget(i_pWdgtParent),
     m_szBtns(24, 24)
 {
-    setObjectName( CIdxTreeUnits::GetInstance()->objectName() );
+    setObjectName( CUnitsIdxTree::GetInstance()->objectName() );
 
     m_pLytMain = new QVBoxLayout();
     m_pLytMain->setContentsMargins(0,0,0,0);
@@ -123,7 +123,7 @@ CWdgtUnitsTree::CWdgtUnitsTree(QWidget* i_pWdgtParent) :
     //===============================
 
     CIdxTreeModel* pModel = new CIdxTreeModel("Units", false, Qt::IgnoreAction);
-    pModel->setIdxTree(CIdxTreeUnits::GetInstance());
+    pModel->setIdxTree(CUnitsIdxTree::GetInstance());
     m_pTreeView = new CTreeViewUnits(pModel);
     m_pLytMain->addWidget(m_pTreeView, 1);
 

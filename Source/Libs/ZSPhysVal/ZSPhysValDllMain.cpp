@@ -1558,10 +1558,10 @@ TFormatResult ZS::PhysVal::parseValStr(
             unitVal.setUnitName(arSubStr[ESubStrValUnit]);
         }
         // If the group name of the unit was specified within the input string ...
-        else if( CIdxTreeUnits::GetInstance() != nullptr )
+        else if( CUnitsIdxTree::GetInstance() != nullptr )
         {
             // .. we need to find both, the unit group and the unit by their names.
-            unitVal = CIdxTreeUnits::GetInstance()->findUnit(
+            unitVal = CUnitsIdxTree::GetInstance()->findUnit(
                 arSubStr[ESubStrValUnitGrp], arSubStr[ESubStrValUnit]);
         }
         if( !unitVal.isValid() )
@@ -1656,10 +1656,10 @@ TFormatResult ZS::PhysVal::parseValStr(
                 unitRes.setUnitName(arSubStr[ESubStrResUnit]);
             }
             // If the group name of the unit was specified within the input string ...
-            else if( CIdxTreeUnits::GetInstance() != nullptr )
+            else if( CUnitsIdxTree::GetInstance() != nullptr )
             {
                 // .. we need to find both, the unit group and the unit by their names.
-                unitRes = CIdxTreeUnits::GetInstance()->findUnit(
+                unitRes = CUnitsIdxTree::GetInstance()->findUnit(
                     arSubStr[ESubStrResUnitGrp], arSubStr[ESubStrResUnit]);
             }
             if( !unitRes.isValid() )
@@ -1701,7 +1701,7 @@ TFormatResult ZS::PhysVal::getSubStrings(
     // "(1.234 +/- 0.56) Kinematics.Time.s" | "1.234"  | "Kinematics.Time"  | "s"   | "0.56" |          |       |
     // "1.234 Geometry.km +/- 56 m"         | "1.234"  | "Geometry"         | "km"  | "56"   | "Length" | "m"   |
 
-    CIdxTreeUnits* pIdxTree = CIdxTreeUnits::GetInstance();
+    CUnitsIdxTree* pIdxTree = CUnitsIdxTree::GetInstance();
 
     TFormatResult formatResult = FormatResult::Ok;
     int           iSubStr = ESubStrVal;

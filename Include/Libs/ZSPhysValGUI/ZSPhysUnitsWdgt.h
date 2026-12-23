@@ -39,7 +39,7 @@ class QVBoxLayout;
 
 namespace ZS::PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 }
 
 namespace ZS::PhysVal::GUI

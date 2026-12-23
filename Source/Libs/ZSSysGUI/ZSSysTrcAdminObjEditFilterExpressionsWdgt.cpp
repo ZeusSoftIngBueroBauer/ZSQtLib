@@ -56,7 +56,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtTrcAdminObjEditFilterExpressions::CWdgtTrcAdminObjEditFilterExpressions(
-    CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent) :
+    CTrcAdminObjsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
     m_pModel(i_pModel)

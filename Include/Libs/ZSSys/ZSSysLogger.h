@@ -35,7 +35,7 @@ may result in using the software modules.
 
 namespace ZS::System
 {
-class CIdxTreeLoggers;
+class CLoggersIdxTree;
 class CLogServer;
 
 //******************************************************************************
@@ -45,7 +45,7 @@ class CLogServer;
 class ZSSYSDLL_API CLogger : public QObject, public CIdxTreeEntry
 //******************************************************************************
 {
-friend class CIdxTreeLoggers;
+friend class CLoggersIdxTree;
     Q_OBJECT
 public: // class methods
     /*! Returns the name space of the class. */
@@ -64,7 +64,7 @@ signals:
     /*! @brief Emitted if the object is going to be destroyed. */
     void aboutToBeDestroyed( QObject* i_pLogger );
 public: // instance methods
-    CIdxTreeLoggers* getLoggersIdxTree();
+    CLoggersIdxTree* getLoggersIdxTree();
     CLogServer* getLogServer();
 public: // instance methods
     void log( ELogDetailLevel i_eFilterDetailLevel, const QString& i_strLogEntry );

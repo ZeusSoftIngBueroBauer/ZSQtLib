@@ -54,7 +54,7 @@ public: // class methods
 CDlgPhysUnits* CDlgPhysUnits::GetInstance()
 //------------------------------------------------------------------------------
 {
-    QString strObjName = CIdxTreeUnits::GetInstance()->objectName();
+    QString strObjName = CUnitsIdxTree::GetInstance()->objectName();
     return dynamic_cast<CDlgPhysUnits*>(CDialog::GetInstance(NameSpace(), ClassName(), strObjName));
 }
 
@@ -67,7 +67,7 @@ CDlgPhysUnits* CDlgPhysUnits::CreateInstance(
 {
     if( GetInstance() != nullptr )
     {
-        QString strObjName = CIdxTreeUnits::GetInstance()->objectName();
+        QString strObjName = CUnitsIdxTree::GetInstance()->objectName();
         QString strKey = buildPathStr("::", NameSpace(), ClassName(), strObjName);
         throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKey);
     }
@@ -90,7 +90,7 @@ CDlgPhysUnits::CDlgPhysUnits(
         /* strDlgTitle  */ i_strDlgTitle,
         /* strNameSpace */ NameSpace(),
         /* strClassName */ ClassName(),
-        /* strObjName   */ CIdxTreeUnits::GetInstance()->objectName(),
+        /* strObjName   */ CUnitsIdxTree::GetInstance()->objectName(),
         /* pWdgtParent  */ i_pWdgtParent,
         /* wFlags       */ i_wFlags ),
     m_pLyt(nullptr),

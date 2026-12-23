@@ -339,7 +339,7 @@ CWdgtIdxTreeTestSteps::CWdgtIdxTreeTestSteps(
 
     m_pLytMain->addSpacing(5);
 
-    m_pTestStepsModel = new CModeldxTreeTestSteps( m_pTest->getTestStepIdxTree() );
+    m_pTestStepsModel = new CTestStepsIdxTreeModel( m_pTest->getTestStepIdxTree() );
 
     m_pTreeViewTestSteps = new CTreeViewIdxTreeTestSteps(m_pTestStepsModel, this);
     m_pLytMain->addWidget(m_pTreeViewTestSteps);
@@ -371,7 +371,7 @@ CWdgtIdxTreeTestSteps::CWdgtIdxTreeTestSteps(
     //------------------
 
     if (m_pTreeViewTestSteps != nullptr) {
-        m_pTreeViewTestSteps->resizeColumnToContents(CModeldxTreeTestSteps::EColumnName);
+        m_pTreeViewTestSteps->resizeColumnToContents(CTestStepsIdxTreeModel::EColumnName);
     }
 }
 
@@ -406,9 +406,9 @@ void CWdgtIdxTreeTestSteps::setViewMode( EViewMode i_viewMode )
                 }
             }
             m_pTreeViewTestSteps->setColumnHidden(
-                CModeldxTreeTestSteps::EColumnExpectedValues, false);
+                CTestStepsIdxTreeModel::EColumnExpectedValues, false);
             m_pTreeViewTestSteps->setColumnHidden(
-                CModeldxTreeTestSteps::EColumnResultValues, false);
+                CTestStepsIdxTreeModel::EColumnResultValues, false);
             if (m_pSplitter != nullptr) {
                 // Reparent tree view. This will remove the tree view
                 // from the splitter but does not destroy the tree view.
@@ -422,9 +422,9 @@ void CWdgtIdxTreeTestSteps::setViewMode( EViewMode i_viewMode )
         }
         else if (m_viewMode == EViewMode::NavPanelAndLeaveContent) {
             m_pTreeViewTestSteps->setColumnHidden(
-                CModeldxTreeTestSteps::EColumnExpectedValues, true);
+                CTestStepsIdxTreeModel::EColumnExpectedValues, true);
             m_pTreeViewTestSteps->setColumnHidden(
-                CModeldxTreeTestSteps::EColumnResultValues, true);
+                CTestStepsIdxTreeModel::EColumnResultValues, true);
             if (m_pSplitter == nullptr) {
                 m_pSplitter = new QSplitter(Qt::Horizontal);
                 m_pLytMain->addWidget(m_pSplitter, 1);
@@ -511,7 +511,7 @@ void CWdgtIdxTreeTestSteps::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( 
 //------------------------------------------------------------------------------
 {
     if (m_pTreeViewTestSteps != nullptr) {
-        for (int idxClm = 0; idxClm < CModeldxTreeTestSteps::EColumnCount; idxClm++) {
+        for (int idxClm = 0; idxClm < CTestStepsIdxTreeModel::EColumnCount; idxClm++) {
             m_pTreeViewTestSteps->resizeColumnToContents(idxClm);
         }
     }

@@ -57,19 +57,17 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeView::CWdgtIdxTreeView(
-    CIdxTree* i_pIdxTree,
-    QWidget* i_pWdgtParent,
-    Qt::WindowFlags i_wflags ) :
+    const QString& i_strName, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
     m_szBtns(24, 24)
 {
-    setObjectName( i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName() );
+    setObjectName(i_strName);
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        strMthInArgs = "Name: " + i_strName;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -155,7 +153,7 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
     // <TreeView>
     //===========
 
-    m_pTreeView = new CTreeViewIdxTree(nullptr, nullptr);
+    m_pTreeView = new CTreeViewIdxTree(objectName(), nullptr);
     m_pTreeView->setAlternatingRowColors(true);
     m_pLytMain->addWidget(m_pTreeView, 1);
 
@@ -167,10 +165,6 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
         this, &CWdgtIdxTreeView::onTreeViewCurrentRowChanged );
 
     m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
-
-    if (i_pIdxTree != nullptr) {
-        setIdxTree(i_pIdxTree);
-    }
 }
 
 //------------------------------------------------------------------------------

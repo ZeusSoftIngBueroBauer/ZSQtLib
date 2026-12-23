@@ -38,6 +38,7 @@ namespace ZS::Test
 {
 class CTest;
 class CTestStepGroup;
+class CTestStepIdxTree;
 
 //******************************************************************************
 class ZSTESTDLL_API CAbstractTestStepIdxTreeEntry : public QObject, public ZS::System::CIdxTreeEntry

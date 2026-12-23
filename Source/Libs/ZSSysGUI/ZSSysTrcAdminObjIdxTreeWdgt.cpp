@@ -51,7 +51,7 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTrcAdminObjs::CWdgtIdxTreeTrcAdminObjs(
-    CIdxTreeTrcAdminObjs* i_pIdxTree, QWidget* i_pWdgtParent) :
+    CTrcAdminObjsIdxTree* i_pIdxTree, QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
     m_pIdxTree(i_pIdxTree),
@@ -136,9 +136,9 @@ CWdgtIdxTreeTrcAdminObjs::CWdgtIdxTreeTrcAdminObjs(
     // <TreeView> Trace Admin Objects
     //===============================
 
-    m_pModel = new CModelIdxTreeTrcAdminObjs(nullptr);
+    m_pModel = new CTrcAdminObjsIdxTreeModel();
     m_pModel->setIdxTree(m_pIdxTree);
-    m_pTreeView = new CTreeViewIdxTreeTrcAdminObjs(m_pModel, nullptr);
+    m_pTreeView = new CTreeViewIdxTreeTrcAdminObjs(m_pModel);
     m_pLytMain->addWidget(m_pTreeView, 1);
 
     QObject::connect(
@@ -157,6 +157,13 @@ CWdgtIdxTreeTrcAdminObjs::~CWdgtIdxTreeTrcAdminObjs()
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
+
+    try {
+        delete m_pModel;
+    }
+    catch (...) {
+    }
+    m_pModel = nullptr;
 
     if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
@@ -212,7 +219,7 @@ void CWdgtIdxTreeTrcAdminObjs::onBtnTreeViewResizeRowsAndColumnsToContentsClicke
 
     if( m_pTreeView != nullptr )
     {
-        for( int idxClm = 0; idxClm < CModelIdxTreeTrcAdminObjs::EColumnCount; idxClm++ )
+        for( int idxClm = 0; idxClm < CTrcAdminObjsIdxTreeModel::EColumnCount; idxClm++ )
         {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
@@ -245,7 +252,7 @@ void CWdgtIdxTreeTrcAdminObjs::onBtnTreeViewExpandAllClicked( bool i_bChecked )
 
         m_pTreeView->expandAll();
 
-        for( int idxClm = 0; idxClm < CModelIdxTreeTrcAdminObjs::EColumnCount; idxClm++ )
+        for( int idxClm = 0; idxClm < CTrcAdminObjsIdxTreeModel::EColumnCount; idxClm++ )
         {
             m_pTreeView->resizeColumnToContents(idxClm);
         }

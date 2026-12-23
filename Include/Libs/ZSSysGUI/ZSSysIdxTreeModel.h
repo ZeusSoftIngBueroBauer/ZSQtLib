@@ -34,6 +34,7 @@ may result in using the software modules.
 namespace ZS::System
 {
 #ifdef ZS_TRACE_GUI_MODELS
+class CMethodTracer;
 class CTrcAdminObj;
 #endif
 }
@@ -45,6 +46,18 @@ Type definitions and constants
 *******************************************************************************/
 
 //******************************************************************************
+/*! @brief Class used to provide the content of index trees to views.
+
+    If the index tree to be shown lives in a different thread or is modified
+    in concurrent mode by different threads, the original index tree cannot
+    be directly indicated in the views.
+
+    If in concurrent mode another thread than the GUI thread would e.g. delete
+    a node, signals like "aboutToBeDeleted" and "deleted" must be queued via
+    Qt's event loop. Otherwise it may happen that, on receiving the deleted signal,
+    the node has already been deleted and the model cannot find the corresponding
+    model index anymore.
+*/
 class ZSSYSGUIDLL_API CIdxTreeModel : public QAbstractItemModel
 //******************************************************************************
 {
@@ -97,17 +110,12 @@ public: // ctors and dtor
         const QString& i_strNameSpaceOfDerivedClass = "",
         const QString& i_strNameOfDerivedClass = "");
     virtual ~CIdxTreeModel();
-protected: // ctor
-    //CIdxTreeModel(
-    //    QObject* i_pObjParent = nullptr,
-    //    const QString& i_strNameSpaceOfDerivedClass = "",
-    //    const QString& i_strNameOfDerivedClass = "");
 signals:
-    void idxTreeChanged(QObject* i_pIdxTree);
+    void idxTreeChanged(CIdxTree* i_pIdxTree);
 public: // instance methods
-    Q_PROPERTY(QObject* idxTree READ idxTree WRITE setIdxTree NOTIFY idxTreeChanged)
-    void setIdxTree(QObject* i_pIdxTree);
-    QObject* idxTree();
+    Q_PROPERTY(CIdxTree* idxTree READ idxTree WRITE setIdxTree NOTIFY idxTreeChanged)
+    void setIdxTree(CIdxTree* i_pIdxTree);
+    CIdxTree* idxTree() const;
 public: // instance methods
     Q_PROPERTY(QString nodeSeparator READ nodeSeparator CONSTANT)
     QString nodeSeparator() const;
@@ -143,6 +151,8 @@ protected: // instance methods
     void clear(CIdxTreeEntry* i_pBranch = nullptr, bool i_bDestroyTreeEntries = true);
     void collectEntriesRecursive(CIdxTreeEntry* i_pBranch, QVector<CIdxTreeEntry*>& io_arEntries);
     void remove(CIdxTreeEntry* i_pTreeEntry);
+    void connectWithIdxTreeSignals(CIdxTree* i_pIdxTree);
+    void disconnectFromIdxTreeSignals(CIdxTree* i_pIdxTree);
 public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
@@ -187,6 +197,13 @@ protected: // reimplemented to trace emitting signals for debugging purposes
     void _endResetModel();
 protected: // auxiliary instance methods
     void fillRoleNames();
+#ifdef ZS_TRACE_GUI_MODELS
+    void traceInternalStates(
+        CMethodTracer& i_mthTracer,
+        EMethodDir i_mthDir = ZS::System::EMethodDir::Undefined,
+        const QString& i_strFilter = "",
+        ELogDetailLevel i_detailLevel = ELogDetailLevel::Debug) const;
+#endif
 protected: // class members
     static int s_iInstCount;
     static bool s_bIconsCreated;
@@ -203,12 +220,11 @@ protected: // class members
 protected: // instance members
     /*!< Pointer to the original index tree which should be indicated by the tree view using the model. */
     CIdxTree* m_pIdxTreeOrig = nullptr;
-    /*!< Pointer to the used index tree. If the original index tree does not live in the GUI thread
-         or if the index tree may be modified by different threads, the original index tree must be
-         cloned for thread safe access In this case, the cloned index true is used by the model.
-         If the original tree may be directly accesses (as it lives in the GUI thread or is not
-         modified by different threads), the original index tree is used. */
-    CIdxTree* m_pIdxTreeUsed = nullptr;
+    /*!< Pointer to the cloned index tree or nullptr, if cloning is not necessary.
+         If the original index tree does not live in the GUI thread or is modified from different threads,
+         the original index tree cannot be directly indicated in the GUI and must be cloned for thread safe access.
+         In this case, the cloned index true is indicated by the views via the model. */
+    CIdxTree* m_pIdxTreeClone = nullptr;
     /*!< Flag to indicate whether the names of the tree entries may be changed
          by the delegate assigned to the tree view.
          Default: true */
@@ -239,6 +255,8 @@ protected: // instance members
          This trace admin object is used by very often called methods like "data".
          The object will not be created if the index tree's belongs to the trace server. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObjNoisyMethods = nullptr;
+    /*!< Counter to suppress tracing internal states. */
+    int m_iTraceInternalStatesBlockedCounter = 0;
     #endif
 
 }; // class CIdxTreeModel

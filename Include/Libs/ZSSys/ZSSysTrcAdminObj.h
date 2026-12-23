@@ -37,7 +37,7 @@ class QMutex;
 
 namespace ZS::System
 {
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcAdminObj;
 class CTrcServer;
 
@@ -101,7 +101,7 @@ limited screen.
 class ZSSYSDLL_API CTrcAdminObj : public QObject, public CIdxTreeEntry
 //******************************************************************************
 {
-friend class CIdxTreeTrcAdminObjs; // Needs access to protected ctor
+friend class CTrcAdminObjsIdxTree; // Needs access to protected ctor
     Q_OBJECT
     Q_PROPERTY(QString nameSpace READ getNameSpace WRITE setNameSpace NOTIFY nameSpaceChanged)
     Q_PROPERTY(QString className READ getClassName WRITE setClassName NOTIFY classNameChanged)
@@ -154,7 +154,7 @@ signals:
     /*! @brief Emitted if the object is going to be destroyed. */
     void aboutToBeDestroyed( QObject* i_pTrcAdminObj );
 public: // instance methods
-    CIdxTreeTrcAdminObjs* getTraceAdminObjIdxTree();
+    CTrcAdminObjsIdxTree* getTraceAdminObjIdxTree();
     CTrcServer* getTraceServer();
 public: // instance methods
     QString getNameSpace() const;
@@ -363,8 +363,9 @@ protected: // instance members
 /*! @brief Instances of this class are used in combination with class
            CTrcAdminObjRefGuard to ensure that static class trace admin objects
            are freed and released if needed.
-*******************************************************************************/
+*/
 class ZSSYSDLL_API CTrcAdminObjRefAnchor : public QObject
+/******************************************************************************/
 {
     Q_OBJECT
 public: // ctors and dtor
@@ -405,8 +406,9 @@ private: // instance members
 /*! @brief Instances of this class are used in combination with class
            CTrcAdminObjRefGuard to ensure that static class trace admin objects
            are freed and released if needed.
-*******************************************************************************/
+*/
 class ZSSYSDLL_API CTrcAdminObjRefGuard
+//******************************************************************************
 {
 public: // ctors and dtor
     CTrcAdminObjRefGuard(CTrcAdminObjRefAnchor* i_pRefAnchor);

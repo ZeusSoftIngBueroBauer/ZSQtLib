@@ -261,6 +261,49 @@ void CIdxTreeEntry::clear()
 }
 
 /*=============================================================================
+public: // instance methods (debugging and tracing)
+=============================================================================*/
+
+//-----------------------------------------------------------------------------
+QString CIdxTreeEntry::toString(const QString& i_strFilter) const
+//-----------------------------------------------------------------------------
+{
+    QString str;
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Name")) {
+        str += "Name: " + m_strName;
+    }
+    if (i_strFilter.isEmpty() || i_strFilter.contains("IdxTree")) {
+        if (!str.isEmpty()) str += ", ";
+        str += "IdxTree: " + QString(m_pIdxTree == nullptr ? "null" : m_pIdxTree->objectName());
+    }
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Keys")) {
+        if (!str.isEmpty()) str += ", ";
+        str += "Keys {InTree: " + m_strKeyInTree + ", InBranch" + m_strKeyInParentBranch + "}";
+    }
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Idxs")) {
+        if (!str.isEmpty()) str += ", ";
+        str += "Idxs {InTree: " + QString::number(m_idxInTree) + ", InBranch: " + QString::number(m_idxInParentBranch) + "}";
+    }
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Parent")) {
+        if (!str.isEmpty()) str += ", ";
+        str += "Parent: " + QString(m_pParentBranch == nullptr ? "null" : m_pParentBranch->path());
+    }
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Childs")) {
+        if (!str.isEmpty()) str += ", ";
+        str += "Childs [" + QString::number(m_arpTreeEntries.size()) + "]";
+        if (!m_arpTreeEntries.isEmpty()) {
+            str += "(";
+            for (const CIdxTreeEntry* pTreeEntryChild : m_arpTreeEntries) {
+                if (!str.endsWith("(")) str += ", ";
+                str += QString(pTreeEntryChild == nullptr ? "null" : pTreeEntryChild->name());
+            }
+            str += ")";
+        }
+    }
+    return str;
+}
+
+/*=============================================================================
 public: // instance methods
 =============================================================================*/
 

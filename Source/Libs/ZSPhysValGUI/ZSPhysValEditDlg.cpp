@@ -105,7 +105,7 @@ CDlgEditPhysVal::CDlgEditPhysVal(
     // Unit Combo
     //-----------
 
-    CUnitsTreeEntryGrpPhysUnits* pPhysSize = CIdxTreeUnits::GetInstance()->findPhysUnitsGroup(m_unit.groupPath());
+    CUnitsTreeEntryGrpPhysUnits* pPhysSize = CUnitsIdxTree::GetInstance()->findPhysUnitsGroup(m_unit.groupPath());
 
     if( pPhysSize != nullptr && pPhysSize->count() > 0 )
     {

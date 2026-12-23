@@ -447,7 +447,7 @@ CUnitsAngle::~CUnitsAngle()
 
 
 /*******************************************************************************
-class CUnits : public CIdxTreeUnits
+class CUnits : public CUnitsIdxTree
 *******************************************************************************/
 
 #ifdef ZSSys_MemLeakDump_h
@@ -465,7 +465,7 @@ public: // ctors and dtor
 */
 CUnits::CUnits() :
 //------------------------------------------------------------------------------
-    CIdxTreeUnits(new CIdxTreeRootEntry("Units")),
+    CUnitsIdxTree(new CIdxTreeRootEntry("Units")),
     Length(root()),
     Angle(root())
 {

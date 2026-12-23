@@ -41,11 +41,11 @@ public: // class methods
     static QString NameSpace() { return "ZS::Draw"; }
     static QString ClassName() { return "CObjFactoriesIdxTree"; }
 public: // ctors and dtor
-    CObjFactoriesIdxTree();
+    CObjFactoriesIdxTree(const QString& i_strName = "DrawObjectFactories");
     CObjFactoriesIdxTree(const CObjFactoriesIdxTree& i_other);
     virtual ~CObjFactoriesIdxTree();
-public: // overridables of base class CIdxTree
-    CIdxTree* clone() const override;
+public: // must overridables of base class CIdxTree
+    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 

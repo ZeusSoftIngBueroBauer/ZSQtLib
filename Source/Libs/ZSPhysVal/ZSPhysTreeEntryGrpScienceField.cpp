@@ -53,7 +53,7 @@ public: // ctors and dtor
         e.g. Kinematics, Electricity, Geometry, ...
 */
 CUnitsTreeEntryGrpScienceField::CUnitsTreeEntryGrpScienceField(
-    CIdxTreeUnits* i_pIdxTree, EPhysScienceField i_scienceField ) :
+    CUnitsIdxTree* i_pIdxTree, EPhysScienceField i_scienceField ) :
 //------------------------------------------------------------------------------
     CUnitsTreeEntryGrpBase(
         i_pIdxTree, EUnitClassType::PhysSize,

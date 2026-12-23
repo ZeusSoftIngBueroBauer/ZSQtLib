@@ -108,7 +108,7 @@ CIpcTrcClient::CIpcTrcClient(
 
     m_watchDogTimerSettings.m_bEnabled = false;
 
-    m_pTrcAdminObjIdxTree = new CIdxTreeTrcAdminObjs("TrcAdminObjs-" + i_strName, this);
+    m_pTrcAdminObjIdxTree = new CTrcAdminObjsIdxTree("TrcAdminObjs-" + i_strName, this);
 
     // Set default ports depending on trace types
     //-------------------------------------------
@@ -133,7 +133,7 @@ CIpcTrcClient::CIpcTrcClient(
     //-------------------------------------------------------
 
     QObject::connect(
-        m_pTrcAdminObjIdxTree, &CIdxTreeTrcAdminObjs::treeEntryChanged,
+        m_pTrcAdminObjIdxTree, &CTrcAdminObjsIdxTree::treeEntryChanged,
         this, &CIpcTrcClient::onTrcAdminObjIdxTreeEntryChanged );
 
 } // ctor
@@ -158,7 +158,7 @@ CIpcTrcClient::~CIpcTrcClient()
         /* strMthInArgs       */ "" );
 
         QObject::disconnect(
-            m_pTrcAdminObjIdxTree, &CIdxTreeTrcAdminObjs::treeEntryChanged,
+            m_pTrcAdminObjIdxTree, &CTrcAdminObjsIdxTree::treeEntryChanged,
             this, &CIpcTrcClient::onTrcAdminObjIdxTreeEntryChanged );
 
         abortAllRequests(); // Deletes or at least invalidates the current request in progress.

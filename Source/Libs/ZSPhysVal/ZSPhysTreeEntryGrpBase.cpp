@@ -57,7 +57,7 @@ public: // ctors and dtor
         e.g. "Time", "Power", "Voltage", "Current", ...
 */
 CUnitsTreeEntryGrpBase::CUnitsTreeEntryGrpBase(
-    CIdxTreeUnits* i_pIdxTree,
+    CUnitsIdxTree* i_pIdxTree,
     EUnitClassType i_classType,
     const QString& i_strName ) :
 //------------------------------------------------------------------------------

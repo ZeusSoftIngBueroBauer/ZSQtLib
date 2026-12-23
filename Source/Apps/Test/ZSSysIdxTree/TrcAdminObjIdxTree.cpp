@@ -25,8 +25,8 @@ may result in using the software modules.
 *******************************************************************************/
 
 #include "TrcAdminObjIdxTree.h"
-#include "Test.h"
 
+#include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysMutex.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
@@ -47,16 +47,16 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CTrcAdminObjIdxTree::CTrcAdminObjIdxTree() :
+CTrcAdminObjIdxTree::CTrcAdminObjIdxTree(const QString& i_strName) :
 //------------------------------------------------------------------------------
     CIdxTree(
-        /* strIdxTreeName       */ CTest::c_strTrcAdmObjIdxTreeName,
-        /* pRootTreeEntry       */ nullptr,
-        /* strNodeSeparator     */ "::",
-        /* bCreateMutex         */ true,
-        /* pObjParent           */ nullptr,
-        /* strNameSpace         */ NameSpace(),
-        /* strClassName         */ ClassName())
+        /* strIdxTreeName   */ i_strName,
+        /* pRootTreeEntry   */ nullptr,
+        /* strNodeSeparator */ "::",
+        /* concurrentAccess */ EConcurrentAccess::RemovingAndMovingEntries,
+        /* pObjParent       */ nullptr,
+        /* strNameSpace     */ NameSpace(),
+        /* strClassName     */ ClassName())
 {
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -96,11 +96,28 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CTrcAdminObjIdxTree::clone() const
+CIdxTree* CTrcAdminObjIdxTree::clone(bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
-    return new CTrcAdminObjIdxTree(*this);
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iFilterLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "clone",
+        /* strMthInArgs */ strMthInArgs );
+
+    CTrcAdminObjIdxTree* pIdxTree = nullptr;
+    if (i_bIncludeChilds) {
+        pIdxTree = new CTrcAdminObjIdxTree(*this);
+    }
+    else {
+        pIdxTree = new CTrcAdminObjIdxTree(objectName());
+    }
+    return pIdxTree;
 }
 
 //------------------------------------------------------------------------------

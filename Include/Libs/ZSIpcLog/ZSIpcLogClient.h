@@ -37,7 +37,7 @@ namespace ZS
 {
 namespace System
 {
-class CIdxTreeLoggers;
+class CLoggersIdxTree;
 class CLogger;
 }
 namespace Ipc
@@ -61,7 +61,7 @@ signals: // on receiving log data
     void loggerInserted( QObject* i_pTrcClient, const QString& i_strKeyInTree );
     void loggerChanged( QObject* i_pTrcClient, const QString& i_strKeyInTree );
 public: // instance methods
-    ZS::System::CIdxTreeLoggers* getLoggersIdxTree() { return m_pLoggersIdxTree; }
+    ZS::System::CLoggersIdxTree* getLoggersIdxTree() { return m_pLoggersIdxTree; }
 public: // overridables of the remote connection
     virtual ZS::System::CRequest* connect_( int i_iTimeout_ms = 0, bool i_bWait = false, qint64 i_iReqIdParent = -1 ) override;
 public: // instance methods to read remote application settings
@@ -100,7 +100,7 @@ protected: // instance members
          sent from the server to the client. */
     ZS::System::SLogServerSettings m_logServerSettings;
     /*!< The received loggers are inserted into this index tree. */
-    ZS::System::CIdxTreeLoggers* m_pLoggersIdxTree;
+    ZS::System::CLoggersIdxTree* m_pLoggersIdxTree;
     /*!< This flag is set to true if the client receives data and onReceivedData is in progress updating
          the clients data with the settings read from the remote application. If the settings are updated
          the signal logSettingsReceived is not emitted before all settings have been applied. If this

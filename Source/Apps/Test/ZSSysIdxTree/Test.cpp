@@ -58,13 +58,7 @@ using namespace ZS::System::GUI;
 using namespace ZS::Apps::Test::IdxTree;
 
 
-namespace ZS
-{
-namespace Apps
-{
-namespace Test
-{
-namespace IdxTree
+namespace ZS::Apps::Test::IdxTree
 {
 /*******************************************************************************
 struct STreeEntryDscr
@@ -75,46 +69,27 @@ public: // ctors and dtor
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-STreeEntryDscr::STreeEntryDscr() :
+STreeEntryDscr::STreeEntryDscr() = default;
 //-----------------------------------------------------------------------------
-    m_strEntryType(),
-    m_strEntryTypeSymbol(),
-    m_strName(),
-    m_strKeyInTree(),
-    m_idxInTree(-1),
-    m_strParentBranchPath(),
-    m_strKeyInParentBranch(),
-    m_idxInParentBranch(-1)
-{
-} // ctor
 
 //-----------------------------------------------------------------------------
-STreeEntryDscr::STreeEntryDscr( const CIdxTreeEntry* i_pTreeEntry ) :
+STreeEntryDscr::STreeEntryDscr(const CIdxTreeEntry* i_pTreeEntry)
 //-----------------------------------------------------------------------------
-    m_strEntryType(),
-    m_strEntryTypeSymbol(),
-    m_strName(),
-    m_strKeyInTree(),
-    m_idxInTree(-1),
-    m_strParentBranchPath(),
-    m_strKeyInParentBranch(),
-    m_idxInParentBranch(-1)
 {
-    if( i_pTreeEntry != nullptr )
-    {
-        m_strEntryType         = i_pTreeEntry->entryType2Str();
-        m_strEntryTypeSymbol   = i_pTreeEntry->entryTypeSymbol();
-        m_strName              = i_pTreeEntry->name();
-        m_strKeyInTree         = i_pTreeEntry->keyInTree();
-        m_idxInTree            = i_pTreeEntry->indexInTree();
-        m_strParentBranchPath  = i_pTreeEntry->parentBranchPath();
+    if (i_pTreeEntry != nullptr) {
+        m_strEntryType = i_pTreeEntry->entryType2Str();
+        m_strEntryTypeSymbol = i_pTreeEntry->entryTypeSymbol();
+        m_strName = i_pTreeEntry->name();
+        m_strKeyInTree = i_pTreeEntry->keyInTree();
+        m_idxInTree = i_pTreeEntry->indexInTree();
+        m_strParentBranchPath = i_pTreeEntry->parentBranchPath();
         m_strKeyInParentBranch = i_pTreeEntry->keyInParentBranch();
-        m_idxInParentBranch    = i_pTreeEntry->indexInParentBranch();
+        m_idxInParentBranch = i_pTreeEntry->indexInParentBranch();
     }
-} // ctor
+}
 
 //-----------------------------------------------------------------------------
-STreeEntryDscr::STreeEntryDscr( const STreeEntryDscr& i_other ) :
+STreeEntryDscr::STreeEntryDscr(const STreeEntryDscr& i_other) :
 //-----------------------------------------------------------------------------
     m_strEntryType(i_other.m_strEntryType),
     m_strEntryTypeSymbol(i_other.m_strEntryTypeSymbol),
@@ -125,7 +100,7 @@ STreeEntryDscr::STreeEntryDscr( const STreeEntryDscr& i_other ) :
     m_strKeyInParentBranch(i_other.m_strKeyInParentBranch),
     m_idxInParentBranch(i_other.m_idxInParentBranch)
 {
-} // copy ctor
+}
 
 /*=============================================================================
 public: // operators
@@ -136,76 +111,55 @@ bool STreeEntryDscr::operator == (const STreeEntryDscr& i_other) const
 //-----------------------------------------------------------------------------
 {
     bool bEqual = true;
-
-    if (m_strEntryType != i_other.m_strEntryType)
-    {
+    if (m_strEntryType != i_other.m_strEntryType) {
         bEqual = false;
     }
-    else if (m_strEntryTypeSymbol != i_other.m_strEntryTypeSymbol)
-    {
+    else if (m_strEntryTypeSymbol != i_other.m_strEntryTypeSymbol) {
         bEqual = false;
     }
     // The index in the tree may be compared as entries will not be moved
     // within the tree and the index must remain the same.
-    else if (m_idxInTree != i_other.m_idxInTree)
-    {
+    else if (m_idxInTree != i_other.m_idxInTree) {
         bEqual = false;
     }
-    else if (m_strName != i_other.m_strName)
-    {
+    else if (m_strName != i_other.m_strName) {
         bEqual = false;
     }
-    else if (m_strKeyInTree != i_other.m_strKeyInTree)
-    {
+    else if (m_strKeyInTree != i_other.m_strKeyInTree) {
         bEqual = false;
     }
-    else if (m_strParentBranchPath != i_other.m_strParentBranchPath)
-    {
+    else if (m_strParentBranchPath != i_other.m_strParentBranchPath) {
         bEqual = false;
     }
-    else if (m_strKeyInParentBranch != i_other.m_strKeyInParentBranch)
-    {
+    else if (m_strKeyInParentBranch != i_other.m_strKeyInParentBranch) {
         bEqual = false;
     }
     // The index in the parent branch may not be compared as on removing
     // entries the index of following siblings will be corrected.
-    //else if( m_idxInParentBranch != i_other.m_idxInParentBranch )
-    //{
+    //else if( m_idxInParentBranch != i_other.m_idxInParentBranch ) {
     //}
-
     return bEqual;
-
-} // operator ==
+}
 
 /*=============================================================================
 public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
-QString STreeEntryDscr::toString( bool i_bWithKeyInTree, bool i_bWithIdxInParentBranch, bool i_bWithKeyInParentBranch ) const
+QString STreeEntryDscr::toString(
+    bool i_bWithKeyInTree, bool i_bWithIdxInParentBranch, bool i_bWithKeyInParentBranch) const
 //-----------------------------------------------------------------------------
 {
-    QString str;
+    return m_strEntryType +
+        QString(i_bWithKeyInTree ? "" : ", " + m_strKeyInTree) +
+        ", " + QString::number(m_idxInTree);
+        ", " + m_strParentBranchPath;
+        ", " + m_strName +
+        QString(i_bWithIdxInParentBranch ? "" : ", " + QString::number(m_idxInParentBranch)) +
+        QString(i_bWithKeyInParentBranch ? "" : ", " + m_strKeyInParentBranch);
+}
 
-    str = m_strEntryType;
-    if( i_bWithKeyInTree ) str += ", " + m_strKeyInTree;
-    str += ", " + QString::number(m_idxInTree);
-    str += ", " + m_strParentBranchPath;
-    str += ", " + m_strName;
-    if( i_bWithIdxInParentBranch ) str += ", " + QString::number(m_idxInParentBranch);;
-    if( i_bWithKeyInParentBranch ) str += ", " + m_strKeyInParentBranch;
-
-    return str;
-
-} // toString
-
-} // namespace IdxTree
-
-} // namespace Test
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Test::IdxTree
 
 
 /*******************************************************************************
@@ -216,7 +170,7 @@ class CTest
 public: // type definitions and constants
 ==============================================================================*/
 
-const QString CTest::c_strTrcAdmObjIdxTreeName = "TrcAdmObjs";
+const QString CTest::c_strTrcAdmObjIdxTreeName = "Test-TrcAdmObjs";
 
 /*==============================================================================
 public: // ctors and dtor
@@ -237,8 +191,6 @@ CTest::CTest() :
         /* pTest           */ this,
         /* strName         */ "Group " + QString::number(++idxSubGroup) + " CreateIdxTree TrcAdmObjs",
         /* pTSGrpParent    */ nullptr );
-
-#if 0
 
     int idxStep = 0;
 
@@ -265,6 +217,8 @@ CTest::CTest() :
         /* strOperation    */ "IdxTree.add(B:A0)",
         /* pTSGrpParent    */ pGrpModifyIdxTree,
         /* szDoTestStepFct */ SLOT(doTestStepAddEntry(ZS::Test::CTestStep*)) );
+
+#if 0
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,

@@ -48,7 +48,7 @@ public: // class methods
     static QString ClassName() { return "CUnitsTreeEntryGrpPhysUnits"; }
 public: // ctors and dtor
     CUnitsTreeEntryGrpPhysUnits(
-        CIdxTreeUnits* i_pIdxTree,
+        CUnitsIdxTree* i_pIdxTree,
         const QString& i_strName,
         const QString& i_strSIUnitName,
         const QString& i_strSIUnitSymbol,

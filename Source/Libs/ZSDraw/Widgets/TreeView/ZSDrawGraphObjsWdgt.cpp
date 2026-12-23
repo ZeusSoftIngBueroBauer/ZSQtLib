@@ -200,8 +200,8 @@ void CWdgtGraphObjs::onWdgtTreeViewCurrentRowChanged(
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Curr {" + CModelIdxTreeGraphObjs::modelIdx2Str(i_modelIdxCurr) + "}" +
-            ", Prev {" + CModelIdxTreeGraphObjs::modelIdx2Str(i_modelIdxPrev) + "}";
+        strMthInArgs = "Curr {" + CGraphObjsIdxTreeModel::modelIdx2Str(i_modelIdxCurr) + "}" +
+            ", Prev {" + CGraphObjsIdxTreeModel::modelIdx2Str(i_modelIdxPrev) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,

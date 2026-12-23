@@ -43,24 +43,17 @@ public: // class methods
 public: // ctors and dtor
     CTestStepGroup(
         CTest* i_pTest,
-        const QString&  i_strName,
-        CTestStepGroup* i_pTSGrpParent = nullptr );
+        const QString& i_strName,
+        CTestStepGroup* i_pTSGrpParent = nullptr);
     CTestStepGroup(const CTestStepGroup& i_other);
     virtual ~CTestStepGroup();
-protected: // ctor for class CTestGroupRoot
-    CTestStepGroup(
-        CTest* i_pTest,
-        ZS::System::CIdxTreeEntry::EEntryType i_entryType,
-        const QString& i_strName );
 public: // overridables of base class CidxTreeEntry
     CIdxTreeEntry* clone() const override;
 public: // instance methods
-    void onTestStepResultChanged( CAbstractTestStepIdxTreeEntry* i_pTreeEntry, const CEnumTestResult& i_testResult );
+    void onTestStepResultChanged(CAbstractTestStepIdxTreeEntry* i_pTreeEntry, const CEnumTestResult& i_testResult);
 public: // must overridables of base class CAbstractTestStepIdxTreeEntry
-    virtual CEnumTestResult getTestResult() const override;
-    virtual double getTestDurationInSec() const override;
-private: // default ctor not allowed
-    CTestStepGroup();
+    CEnumTestResult getTestResult() const override;
+    double getTestDurationInSec() const override;
 private: // class members
     /*!< Counter for number of created instances. */
     static int s_iInstCount;

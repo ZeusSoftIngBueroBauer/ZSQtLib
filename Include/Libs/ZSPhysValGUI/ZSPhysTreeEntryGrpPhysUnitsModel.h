@@ -34,7 +34,7 @@ may result in using the software modules.
 
 namespace ZS::PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 class CUnitsTreeEntryGrpPhysUnits;
 }
 

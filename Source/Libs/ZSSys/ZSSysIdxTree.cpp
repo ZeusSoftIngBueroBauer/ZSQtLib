@@ -230,7 +230,11 @@ public: // ctors and dtor
     @param i_bCreateMutex [in] (default: false)
         If the tree can be changed at runtime of the application and several threads access
         the tree at the same time, the methods of the index tree must be protected by a mutex.
-        This flag can be queried during runtime by calling "isSetupForMultiThreadedAccess".
+        If create mutex is not set but the flag i_bEntriesMayBeCuncurrentlyRemovedOrMoved is set,
+        the creat mutex is ignored and the mutex is created anyway.
+    @param i_bEntriesMayBeCuncurrentlyRemovedOrMoved [in] (default: false)
+        Indicates whether entries may be removed or moved within the tree by concurrent threads.
+        If set, the parameter i_bCreateMutex is ignored and the mutex is created anyway.
     @param i_pObjParent [in]
         Parent object of the index tree. If a parent object is specified, the index
         tree is destroyed along with its parent object.
@@ -248,7 +252,7 @@ CIdxTree::CIdxTree(
     const QString& i_strObjName,
     CIdxTreeEntry* i_pRootTreeEntry,
     const QString& i_strNodeSeparator,
-    bool i_bCreateMutex,
+    EConcurrentAccess i_concurrentAccess,
     QObject* i_pObjParent,
     const QString& i_strNameSpaceOfDerivedClass,
     const QString& i_strNameOfDerivedClass,
@@ -259,6 +263,7 @@ CIdxTree::CIdxTree(
     m_strNameSpaceOfDerivedClass(i_strNameSpaceOfDerivedClass),
     m_strNameOfDerivedClass(i_strNameOfDerivedClass),
     m_strNodeSeparator(i_strNodeSeparator),
+    m_concurrentAccess(i_concurrentAccess),
     m_pRoot(i_pRootTreeEntry),
     m_eTrcMthFileDetailLevel(i_eTrcDetailLevel)
 {
@@ -299,7 +304,7 @@ CIdxTree::CIdxTree(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs);
 
-    if (i_bCreateMutex) {
+    if (m_concurrentAccess != EConcurrentAccess::None) {
         m_pMtx = new CRecursiveMutex("CIdxTree-" + i_strObjName, i_eTrcDetailLevelMutex);
     }
     if (m_pRoot == nullptr) {
@@ -315,6 +320,7 @@ CIdxTree::CIdxTree(const CIdxTree& i_other) :
     m_strNameSpaceOfDerivedClass(i_other.m_strNameSpaceOfDerivedClass),
     m_strNameOfDerivedClass(i_other.m_strNameOfDerivedClass),
     m_strNodeSeparator(i_other.m_strNodeSeparator),
+    m_concurrentAccess(i_other.m_concurrentAccess),
     m_eTrcMthFileDetailLevel(i_other.m_eTrcMthFileDetailLevel)
 {
     setObjectName(i_other.objectName());
@@ -354,7 +360,7 @@ CIdxTree::CIdxTree(const CIdxTree& i_other) :
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs);
 
-    if (i_other.m_pMtx != nullptr) {
+    if (m_concurrentAccess != EConcurrentAccess::None) {
         m_pMtx = new CRecursiveMutex("CIdxTree-" + objectName(), i_other.m_pMtx->getMethodTraceDetailLevel());
     }
     if (i_other.m_pRoot != nullptr) {
@@ -364,6 +370,12 @@ CIdxTree::CIdxTree(const CIdxTree& i_other) :
         m_pRoot = new CIdxTreeRootEntry(objectName());
     }
     m_pRoot->setTree(this);
+
+    if (i_other.m_pRoot != nullptr) {
+        for (CIdxTreeEntry* pTreeEntryOther : i_other.m_pRoot->childs()) {
+            clone(pTreeEntryOther);
+        }
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -461,26 +473,6 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-//CIdxTree* CIdxTree::clone() const
-////------------------------------------------------------------------------------
-//{
-//    CIdxTreeEntry* pRootEntry = m_pRoot->clone();
-//    CIdxTree* pIdxTree = new CIdxTree(
-//        /* strObjName       */ objectName() + "-Clone",
-//        /* pRootEentry      */ pRootEntry,
-//        /* strNodeSeparator */ m_strNodeSeparator,
-//        /* bCreateMutex     */ false,
-//        /* pObjParent       */ parent(),
-//        /* strNameSpace     */ m_strNameSpaceOfDerivedClass,
-//        /* strClassName     */ m_strNameOfDerivedClass,
-//        /* eTrcDetailLevel  */ m_eTrcMthFileDetailLevel);
-//    for (CIdxTreeEntry* pTreeEntry : m_pRoot->childs()) {
-//        pIdxTree->copy(pTreeEntry, pRootEntry);
-//    }
-//    return pIdxTree;
-//}
-
-//------------------------------------------------------------------------------
 /*! Clears the tree by deleting and removing all entries but keeping only the
     root entry.
 */
@@ -508,35 +500,26 @@ public: // instance methods
 //------------------------------------------------------------------------------
 /*! Returns true if the index tree is setup for multi thread access.
 
-    When creating the index tree instance the flag "CreateMutex" defines whether
-    access to the internal data of the index tree instance is protected by a mutex.
-    If a mutex is created, the index tree instance is setup for multi threaded
-    access. This is important as e.g. models and views in the GUI thread may not
-    directly access the index tree, its nodes and the properties of the nodes.
+    If setup for multi threaded access the tree layout may be modified by
+    concurrent threads. Nodes may be added, removed or moved within the tree
+    by different threads.
 
-    Models or views may only access the index tree instance if the index tree
-    lives also in the GUI thread and if the index tree cannot be changed by
-    other threads.
+    If consumers of the tree are receiving signals that a node has been removed
+    or moved within the tree and this change has been trigger by another thread
+    than the consumer's thread, the node may no longer exist if the signal
+    consumer tries to access the node.
 
-    To decide whether a thread safe model must be used which creates a clone
-    of the index tree the thread of the index tree and this method has to be
-    called.
+    To avoid those concurrent problems, the tree must be cloned by the consumer
+    if entries may be removed or moved within the tree.
 
-    The thread safe model has to be used if one of the two conditions is met.
-
-    @example
-
-        if (pIdxTree->thread() != this->thread() || pIdxTree->isSetupForMultiThreadedAccess()) {
-            m_pModel = new CThreadSafeIdxTreeModel(pIdxTree);
-        }
-        else {
-            m_pModel = new CIdxTreeModel(pIdxTree);
-        }
+    The flag "entriesMayBeCuncurrentlyRemovedOrMoved" indicates that the nodes
+    may be removed or moved by different threads and if set, consumers must
+    clone the index tree before trying to access tree entries.
 */
-bool CIdxTree::isSetupForMultiThreadedAccess() const
+CIdxTree::EConcurrentAccess CIdxTree::concurrentAccess() const
 //------------------------------------------------------------------------------
 {
-    return (m_pMtx != nullptr);
+    return m_concurrentAccess;
 }
 
 //------------------------------------------------------------------------------
@@ -983,6 +966,9 @@ CIdxTreeEntry* CIdxTree::getEntry(int i_idxInTree) const
         // The entry may be nullptr.
         pTreeEntry = m_arpTreeEntries[i_idxInTree];
     }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree());
+    }
     return pTreeEntry;
 }
 
@@ -1377,6 +1363,9 @@ CIdxTreeEntry* CIdxTree::findEntry(const QString& i_strKeyInTree) const
             strPath = i_strKeyInTree.mid(strEntryType.length() + 1);
         }
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree());
     }
     return pTreeEntry;
 }
@@ -3965,6 +3954,43 @@ void CIdxTree::updateKeyInTree(CIdxTreeEntry* i_pTreeEntry)
 }
 
 //------------------------------------------------------------------------------
+/*! Auxiliary method to clone the given entry and all its childs into this tree.
+
+    @param i_pTreeEntryOther [in] Pointer to entry to be cloned.
+*/
+void CIdxTree::clone(CIdxTreeEntry* i_pTreeEntryOther)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "Entry: " + QString(i_pTreeEntryOther == nullptr ? "nullptr" : i_pTreeEntryOther->keyInTree());
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ nameSpace(),
+        /* strClassName       */ className(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "clone",
+        /* strMethodInArgs    */ strMthInArgs);
+
+    if (i_pTreeEntryOther == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultInternalProgramError);
+    }
+
+    QString strKeyEntryParent = i_pTreeEntryOther->parentBranchKeyInTree();
+    CIdxTreeEntry* pTreeEntryThisParent = findEntry(strKeyEntryParent);
+    CIdxTreeEntry* pTreeEntryThis = i_pTreeEntryOther->clone();
+    add(pTreeEntryThis, pTreeEntryThisParent);
+
+    for (CIdxTreeEntry* pTreeEntryOther : i_pTreeEntryOther->childs()) {
+        clone(pTreeEntryOther);
+    }
+}
+
+//------------------------------------------------------------------------------
 /*! Auxiliary method to delete all childs of the given branch.
 
     The given branch will neither be removed from the tree nor deleted.
@@ -4371,5 +4397,46 @@ void CIdxTree::onTrcAdminObjChanged(QObject* i_pTrcAdminObj)
     CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(i_pTrcAdminObj);
     if (pTrcAdminObj != nullptr && m_pTrcAdminObj == pTrcAdminObj) {
         m_eTrcMthFileDetailLevel = pTrcAdminObj->getMethodCallsTraceDetailLevel();
+    }
+}
+
+/*==============================================================================
+protected: // overridables
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CIdxTree::traceInternalStates(
+    CMethodTracer& i_mthTracer, EMethodDir i_mthDir,
+    const QString& i_strFilter, ELogDetailLevel i_detailLevel) const
+//------------------------------------------------------------------------------
+{
+    QString strRuntimeInfo;
+    if (i_strFilter.isEmpty() || i_strFilter.contains("Map")) {
+        if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
+        else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
+        else strRuntimeInfo = " . ";
+        strRuntimeInfo += "Map [" + QString::number(m_mappTreeEntries.size()) + "]";
+        i_mthTracer.trace(strRuntimeInfo);
+        CIdxTree* pVThis = const_cast<CIdxTree*>(this);
+        CIdxTree::iterator itIdxTree = pVThis->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+        while (itIdxTree != pVThis->end()) {
+            if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
+            else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
+            else strRuntimeInfo = " . ";
+            CIdxTreeEntry* pTreeEntry = *itIdxTree;
+            if (pTreeEntry == nullptr) {
+                strRuntimeInfo += ". {null}";
+            }
+            else {
+                strRuntimeInfo += ". {" + pTreeEntry->toString() + "}";
+            }
+            i_mthTracer.trace(strRuntimeInfo);
+            ++itIdxTree;
+        }
+        if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
+        else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
+        else strRuntimeInfo = " . ";
+        strRuntimeInfo += "}";
+        i_mthTracer.trace(strRuntimeInfo);
     }
 }

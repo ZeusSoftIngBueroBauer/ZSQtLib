@@ -52,7 +52,7 @@ class CTestStep;
 
 namespace ZS::Test::GUI
 {
-class CModeldxTreeTestSteps;
+class CTestStepsIdxTreeModel;
 class CWdgtTestStep;
 
 //******************************************************************************
@@ -121,7 +121,7 @@ protected: // instance members
     QLineEdit* m_pEdtTestStepIntervalInMs = nullptr;
     QLabel* m_pLblTestStepCurr = nullptr;
     QLineEdit* m_pEdtTestStepCurr = nullptr;
-    CModeldxTreeTestSteps* m_pTestStepsModel = nullptr;
+    CTestStepsIdxTreeModel* m_pTestStepsModel = nullptr;
     QSplitter* m_pSplitter = nullptr;
     QTreeView* m_pTreeViewTestSteps = nullptr;
     QGroupBox* m_pGrpWdgtTestStep = nullptr;

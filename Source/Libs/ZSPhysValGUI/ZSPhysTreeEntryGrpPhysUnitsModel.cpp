@@ -204,7 +204,7 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CModelPhysUnitsGrp::CModelPhysUnitsGrp(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CIdxTreeBranchContentModel(CIdxTreeUnits::GetInstance(), i_pObjParent)
+    CIdxTreeBranchContentModel(CUnitsIdxTree::GetInstance(), i_pObjParent)
 {
     fillRoleNames();
 

@@ -29,29 +29,30 @@ may result in using the software modules.
 
 #include "ZSTest/ZSTestStepGroup.h"
 
-namespace ZS
-{
-namespace Test
+namespace ZS::Test
 {
 //******************************************************************************
-class ZSTESTDLL_API CTestStepRoot : public CTestStepGroup
+class ZSTESTDLL_API CTestStepRoot : public CAbstractTestStepIdxTreeEntry
 //******************************************************************************
 {
 public: // class methods
     static QString NameSpace() { return "ZS::Test"; }
     static QString ClassName() { return "CTestStepRoot"; }
 public: // ctors and dtor
-    CTestStepRoot( CTest* i_pTest, const QString&  i_strName );
+    CTestStepRoot(CTest* i_pTest, const QString& i_strName);
+    CTestStepRoot(CTest* i_pTest, CTestStepIdxTree* i_pIdxTree, const QString& i_strName);
+    CTestStepRoot(const CTestStepRoot& i_other);
     virtual ~CTestStepRoot();
-private: // default ctor not allowed
-    CTestStepRoot();
-private: // copy ctor not allowed
-    CTestStepRoot( const CTestStepRoot& );
+public: // overridables of base class CidxTreeEntry
+    CIdxTreeEntry* clone() const override;
+public: // instance methods
+    void onTestStepResultChanged(CAbstractTestStepIdxTreeEntry* i_pTreeEntry, const CEnumTestResult& i_testResult);
+public: // must overridables of base class CAbstractTestStepIdxTreeEntry
+    CEnumTestResult getTestResult() const override;
+    double getTestDurationInSec() const override;
 
 }; // class CTestStepRoot
 
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test
 
 #endif // #ifndef ZSTest_TestStepRoot_h

@@ -57,7 +57,13 @@ public: // ctors and dtor
 CObjFactoriesModel::CObjFactoriesModel(
     CIdxTree* i_pIdxTree, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    ZS::System::GUI::CIdxTreeModel("ObjFactories", i_pObjParent)
+    ZS::System::GUI::CIdxTreeModel(
+        /* strName        */ "ObjFactories",
+        /* bNamesEditable */ false,
+        /* dropActions    */ Qt::IgnoreAction,
+        /* pObjParent     */ i_pObjParent,
+        /* strNameSpace   */ NameSpace(),
+        /* strClassName   */ ClassName())
 {
     setIdxTree(i_pIdxTree);
 }

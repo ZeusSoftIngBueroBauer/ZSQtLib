@@ -504,10 +504,10 @@ public: // instance methods
 
     @return Reference to the admin objects index tree.
 */
-CIdxTreeTrcAdminObjs* CTrcAdminObj::getTraceAdminObjIdxTree()
+CTrcAdminObjsIdxTree* CTrcAdminObj::getTraceAdminObjIdxTree()
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CIdxTreeTrcAdminObjs*>(m_pIdxTree);
+    return dynamic_cast<CTrcAdminObjsIdxTree*>(m_pIdxTree);
 }
 
 //------------------------------------------------------------------------------
@@ -523,7 +523,7 @@ CTrcServer* CTrcAdminObj::getTraceServer()
 //------------------------------------------------------------------------------
 {
     CTrcServer* pTrcServer = nullptr;
-    CIdxTreeTrcAdminObjs* pTree = getTraceAdminObjIdxTree();
+    CTrcAdminObjsIdxTree* pTree = getTraceAdminObjIdxTree();
     if (pTree != nullptr) {
         QObject* pObjParent = pTree->parent();
         if (pObjParent != nullptr) {

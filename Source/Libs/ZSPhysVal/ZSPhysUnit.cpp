@@ -437,7 +437,7 @@ CUnit::CUnit(const QString& i_strUniqueName) :
     m_strGrpPath(),
     m_strSymbol()
 {
-    m_pTreeEntry = CIdxTreeUnits::GetInstance()->findEntry(i_strUniqueName);
+    m_pTreeEntry = CUnitsIdxTree::GetInstance()->findEntry(i_strUniqueName);
 
     if( m_pTreeEntry != nullptr ) {
         if( m_pTreeEntry->isRoot() || m_pTreeEntry->isBranch() ) {
@@ -483,7 +483,7 @@ CUnit::CUnit(const QString& i_strPath, const QString& i_strNameOrSymbol) :
     m_strGrpPath(),
     m_strSymbol()
 {
-    m_pTreeEntry = CIdxTreeUnits::GetInstance()->findUnit(i_strPath, i_strNameOrSymbol);
+    m_pTreeEntry = CUnitsIdxTree::GetInstance()->findUnit(i_strPath, i_strNameOrSymbol);
 
     if( m_pTreeEntry != nullptr ) {
         if( m_pTreeEntry->isLeave() ) {
@@ -552,7 +552,7 @@ void CUnit::setGroupPath(const QString& i_strPath)
 
         if( m_strUnitName.isEmpty() && m_strSymbol.isEmpty() )
         {
-            pTreeEntry = CIdxTreeUnits::GetInstance()->findUnitGrp(m_strGrpPath);
+            pTreeEntry = CUnitsIdxTree::GetInstance()->findUnitGrp(m_strGrpPath);
             if( pTreeEntry->isRoot() || pTreeEntry->isBranch() ) {
                 CUnitsTreeEntryGrpBase* pGrpEntry = dynamic_cast<CUnitsTreeEntryGrpBase*>(pTreeEntry);
                 if( pGrpEntry != nullptr ) {
@@ -572,7 +572,7 @@ void CUnit::setGroupPath(const QString& i_strPath)
         }
         else if( !m_strUnitName.isEmpty() )
         {
-            pTreeEntry = CIdxTreeUnits::GetInstance()->findUnit(m_strGrpPath, m_strUnitName);
+            pTreeEntry = CUnitsIdxTree::GetInstance()->findUnit(m_strGrpPath, m_strUnitName);
             if( pTreeEntry != nullptr ) {
                 if( pTreeEntry->isLeave() ) {
                     CUnitsTreeEntryUnitBase* pUnitEntry = dynamic_cast<CUnitsTreeEntryUnitBase*>(pTreeEntry);
@@ -589,7 +589,7 @@ void CUnit::setGroupPath(const QString& i_strPath)
         }
         else if( !m_strSymbol.isEmpty() )
         {
-            pTreeEntry = CIdxTreeUnits::GetInstance()->findUnit(m_strGrpPath, m_strSymbol);
+            pTreeEntry = CUnitsIdxTree::GetInstance()->findUnit(m_strGrpPath, m_strSymbol);
             if( pTreeEntry != nullptr ) {
                 if( pTreeEntry->isLeave() ) {
                     CUnitsTreeEntryUnitBase* pUnitEntry = dynamic_cast<CUnitsTreeEntryUnitBase*>(pTreeEntry);
@@ -626,7 +626,7 @@ void CUnit::setUnitName(const QString& i_strName)
         CIdxTreeEntry* pTreeEntry = nullptr;
 
         if( !m_strUnitName.isEmpty() && !m_strGrpPath.isEmpty() ) {
-            pTreeEntry = CIdxTreeUnits::GetInstance()->findUnit(m_strGrpPath, m_strUnitName);
+            pTreeEntry = CUnitsIdxTree::GetInstance()->findUnit(m_strGrpPath, m_strUnitName);
             if( pTreeEntry != nullptr && pTreeEntry->isLeave() ) {
                 CUnitsTreeEntryUnitBase* pUnitEntry = dynamic_cast<CUnitsTreeEntryUnitBase*>(pTreeEntry);
                 if( pUnitEntry != nullptr ) {
@@ -677,7 +677,7 @@ void CUnit::setSymbol(const QString& i_strSymbol)
         CIdxTreeEntry* pTreeEntry = nullptr;
 
         if( !m_strSymbol.isEmpty() && !m_strGrpPath.isEmpty() ) {
-            pTreeEntry = CIdxTreeUnits::GetInstance()->findUnit(m_strGrpPath, m_strSymbol);
+            pTreeEntry = CUnitsIdxTree::GetInstance()->findUnit(m_strGrpPath, m_strSymbol);
             if( pTreeEntry != nullptr && pTreeEntry->isLeave() ) {
                 CUnitsTreeEntryUnitBase* pUnitEntry = dynamic_cast<CUnitsTreeEntryUnitBase*>(pTreeEntry);
                 if( pUnitEntry != nullptr ) {
@@ -902,7 +902,7 @@ QVector<CUnit> CUnit::getAllUnitsOfGroup() const
 {
     QVector<CUnit> arUnits;
     if( m_pTreeEntry != nullptr ) {
-        CUnitsTreeEntryGrpBase* pUnitGrp = CIdxTreeUnits::GetInstance()->findUnitGrp(m_strGrpPath);
+        CUnitsTreeEntryGrpBase* pUnitGrp = CUnitsIdxTree::GetInstance()->findUnitGrp(m_strGrpPath);
         if (pUnitGrp != nullptr) {
             for (int idxUnit = 0; idxUnit < pUnitGrp->count(); ++idxUnit) {
                 CUnitsTreeEntryUnitBase* pUnitEntry =

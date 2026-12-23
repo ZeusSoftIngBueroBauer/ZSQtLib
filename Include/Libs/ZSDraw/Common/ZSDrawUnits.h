@@ -197,7 +197,7 @@ public: // instance members
 }; // CUnitsAngle
 
 //******************************************************************************
-class ZSDRAWDLL_API CUnits : public ZS::PhysVal::CIdxTreeUnits
+class ZSDRAWDLL_API CUnits : public ZS::PhysVal::CUnitsIdxTree
 //******************************************************************************
 {
 public: // ctors and dtor

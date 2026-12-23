@@ -1138,7 +1138,7 @@ void CWdgtTrcMthList::onTraceDataReceived( QObject* /*i_pObjSender*/, const QStr
 
     // If use Ipc Server has been set to false. Ignore following data.
     if (trcServerSettings.m_bUseIpcServer) {
-        CIdxTreeTrcAdminObjs* pIdxTree = m_pTrcClient->getTraceAdminObjIdxTree();
+        CTrcAdminObjsIdxTree* pIdxTree = m_pTrcClient->getTraceAdminObjIdxTree();
 
         CTrcAdminObj* pTrcAdminObj = nullptr;
         QString strElemName;

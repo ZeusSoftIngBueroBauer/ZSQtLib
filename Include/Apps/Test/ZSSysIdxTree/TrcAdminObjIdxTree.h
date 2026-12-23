@@ -27,6 +27,7 @@ may result in using the software modules.
 #ifndef ZSApps_TestIdxTree_TrcAdminObjIdxTree_h
 #define ZSApps_TestIdxTree_TrcAdminObjIdxTree_h
 
+#include "Test.h"
 #include "ZSSys/ZSSysIdxTree.h"
 
 namespace ZS::Apps::Test::IdxTree
@@ -40,11 +41,11 @@ public: // class methods
     static QString NameSpace() { return "ZS::Apps::Test::IdxTree"; }
     static QString ClassName() { return "CTrcAdminObjIdxTree"; }
 public: // ctors and dtor
-    CTrcAdminObjIdxTree();
+    CTrcAdminObjIdxTree(const QString& i_strName = CTest::c_strTrcAdmObjIdxTreeName);
     CTrcAdminObjIdxTree(const CTrcAdminObjIdxTree& i_other);
     virtual ~CTrcAdminObjIdxTree();
-public: // overridables of base class CIdxTree
-    CIdxTree* clone() const override;
+public: // must overridables of base class CIdxTree
+    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 

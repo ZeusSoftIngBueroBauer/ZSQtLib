@@ -173,7 +173,7 @@ CApplication::CApplication(
     // Physical Sizes
     //----------------
 
-    //m_pIdxTreePhysSizes = CIdxTreeUnits::CreateInstance();
+    //m_pIdxTreePhysSizes = CUnitsIdxTree::CreateInstance();
     //Kinematics = new CPhysScienceFieldKinematics(m_pIdxTreePhysSizes);
 
     //Kinematics = std::move(kinematics);
@@ -229,7 +229,7 @@ CApplication::~CApplication()
     // the dtor of the global physical sizes will invoke the dtor of its instance members (physical units).
     // The dtors will remove themselves from the index tree and afterward the index tree can be deleted.
     if( m_pIdxTreePhysSizes != nullptr ) {
-        CIdxTreeUnits::ReleaseInstance();
+        CUnitsIdxTree::ReleaseInstance();
         m_pIdxTreePhysSizes = nullptr;
     }
 

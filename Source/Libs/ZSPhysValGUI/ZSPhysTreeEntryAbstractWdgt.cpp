@@ -47,12 +47,12 @@ public: // ctors and dtor
 CWdgtAbstractTreeEntry::CWdgtAbstractTreeEntry(QWidget* i_pWdgtParent) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent),
-    m_pIdxTree(CIdxTreeUnits::GetInstance())
+    m_pIdxTree(CUnitsIdxTree::GetInstance())
 {
     setObjectName(m_pIdxTree->objectName());
 
     QObject::connect(
-        m_pIdxTree, &CIdxTreeUnits::aboutToBeDestroyed,
+        m_pIdxTree, &CUnitsIdxTree::aboutToBeDestroyed,
         this, &CWdgtAbstractTreeEntry::onIdxTreeAboutToBeDestroyed);
 
 } // ctor

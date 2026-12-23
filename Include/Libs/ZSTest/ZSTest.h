@@ -32,15 +32,13 @@ may result in using the software modules.
 
 #include "ZSTest/ZSTestDllMain.h"
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTreeEntry;
 class CTrcAdminObj;
 }
 
-namespace Test
+namespace ZS::Test
 {
 class CTestStep;
 class CTestStepGroup;
@@ -130,30 +128,28 @@ protected: // overridables of inherited class QObject (state machine)
     virtual bool event( QEvent* i_pMsg );
 protected: // instance members
     /*!< Index tree containing the test steps. */
-    CTestStepIdxTree* m_pIdxTree;
+    CTestStepIdxTree* m_pIdxTree = nullptr;
     /*!< Absolute path of the file from which the settings of the test steps are saved and recalled. */
     QString m_strTestStepsAbsFilePath;
     /*!< Absolute path of the file in which the test step results are saved.*/
     QString m_strTestResultsAbsFilePath;
     /*!< Pointer to current test step to be executed. */
-    CTestStep* m_pTestStepCurr;
+    CTestStep* m_pTestStepCurr = nullptr;
     /*!< Time interval between two test steps. */
-    int m_iTestStepInterval_ms;
+    int m_iTestStepInterval_ms = 0;
     /*!< Number of times the test is executed. */
-    int m_iNumberOfTestRuns;
+    int m_iNumberOfTestRuns = 0;
     /*!< Current state of the test. */
-    CEnumTestState m_state;
+    CEnumTestState m_state = ETestState::Idle;
     /*!< Run mode the test is executed with. */
-    ZS::System::CEnumRunMode m_runMode;
+    ZS::System::CEnumRunMode m_runMode = ZS::System::ERunMode::Continuous;
     /*!< true if a test step is started. */
-    bool m_bDoTestStepPending;
+    bool m_bDoTestStepPending = false;
     /*!< Pointer to trace admin object. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CTest
 
-} // namespace Test
-
-} // namespace ZS
+} // namespace ZS::Test
 
 #endif // #ifndef ZSTest_Test_h

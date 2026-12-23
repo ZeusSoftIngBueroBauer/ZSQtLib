@@ -268,7 +268,7 @@ CTreeViewIdxTree::CTreeViewIdxTree(const QString& i_strName, QWidget* i_pWdgtPar
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pModel = new CIdxTreeModel(i_strName, true);
+    m_pModel = new CIdxTreeModel(i_strName, true, Qt::IgnoreAction);
     m_pProxyModel = new CSortFilterProxyIdxTreeModel(i_strName);
     m_pProxyModel->setSourceModel(m_pModel);
     setModel(m_pProxyModel);
@@ -430,10 +430,18 @@ CTreeViewIdxTree::~CTreeViewIdxTree()
         /* strMethodInArgs    */ "" );
 
     try {
+        delete m_pProxyModel;
+    }
+    catch (...) {
+    }
+    m_pProxyModel = nullptr;
+
+    try {
         delete m_pModel;
     }
     catch (...) {
     }
+    m_pModel = nullptr;
 
     if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();

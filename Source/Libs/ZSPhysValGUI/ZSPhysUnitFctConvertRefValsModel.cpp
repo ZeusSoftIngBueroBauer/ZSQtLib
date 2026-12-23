@@ -79,7 +79,7 @@ void CModelUnitFctConvertRefVals::setKeyInTreeOfRootEntry( const QString& i_strK
 
         m_pUnitsGrp = nullptr;
 
-        CIdxTreeEntry* pTreeEntry = CIdxTreeUnits::GetInstance()->findEntry(i_strKeyInTree);
+        CIdxTreeEntry* pTreeEntry = CUnitsIdxTree::GetInstance()->findEntry(i_strKeyInTree);
 
         if( pTreeEntry != nullptr && pTreeEntry->isBranch() )
         {

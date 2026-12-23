@@ -255,7 +255,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getNameSpace( const DllIf::CTrcAdminO
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -291,7 +291,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getClassName( const DllIf::CTrcAdminO
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -327,7 +327,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getObjectName( const DllIf::CTrcAdmin
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -383,7 +383,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setObjectThreadName(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -414,7 +414,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getObjectThreadName( const DllIf::CTr
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -465,7 +465,7 @@ ZSIPCTRACEDLL_EXTERN_API int TrcAdminObj_lock( DllIf::CTrcAdminObj* i_pTrcAdminO
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -518,7 +518,7 @@ ZSIPCTRACEDLL_EXTERN_API int TrcAdminObj_unlock( DllIf::CTrcAdminObj* i_pTrcAdmi
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -571,7 +571,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_isLocked( DllIf::CTrcAdminObj* i_pTrcA
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -624,7 +624,7 @@ ZSIPCTRACEDLL_EXTERN_API int TrcAdminObj_getLockCount( DllIf::CTrcAdminObj* i_pT
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -682,7 +682,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setDeleteOnUnlock(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -735,7 +735,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_deleteOnUnlock(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -793,7 +793,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setEnabled(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -824,7 +824,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_isEnabled( const DllIf::CTrcAdminObj* 
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -877,7 +877,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setMethodCallsTraceDetailLevel(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -908,7 +908,7 @@ ZSIPCTRACEDLL_EXTERN_API DllIf::EMethodTraceDetailLevel TrcAdminObj_getMethodCal
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -943,7 +943,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_areMethodCallsActive(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -996,7 +996,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setRuntimeInfoTraceDetailLevel(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1027,7 +1027,7 @@ ZSIPCTRACEDLL_EXTERN_API DllIf::ELogDetailLevel TrcAdminObj_getRuntimeInfoTraceD
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1062,7 +1062,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_isRuntimeInfoActive(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1115,7 +1115,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setObjectNameFilter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1146,7 +1146,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getObjectNameFilter( const DllIf::CTr
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1184,7 +1184,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_isObjectNameSuppressedByFilter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1237,7 +1237,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setMethodNameFilter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1268,7 +1268,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getMethodNameFilter( const DllIf::CTr
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1306,7 +1306,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_isMethodNameSuppressedByFilter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1359,7 +1359,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_setTraceDataFilter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1390,7 +1390,7 @@ ZSIPCTRACEDLL_EXTERN_API char* TrcAdminObj_getTraceDataFilter( const DllIf::CTrc
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1428,7 +1428,7 @@ ZSIPCTRACEDLL_EXTERN_API bool TrcAdminObj_isTraceDataSuppressedByFilter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1485,7 +1485,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_traceMethodEnter(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1546,7 +1546,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_traceMethodLeave(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1606,7 +1606,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcAdminObj_traceMethod(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 
@@ -1762,7 +1762,7 @@ ZSIPCTRACEDLL_EXTERN_API DllIf::CTrcAdminObj* TrcServer_RenameTraceAdminObj(
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strOldKeyInTree);
 
@@ -1853,7 +1853,7 @@ ZSIPCTRACEDLL_EXTERN_API void TrcServer_ReleaseTraceAdminObj( DllIf::CTrcAdminOb
 
         if( pTrcServer != nullptr )
         {
-            CIdxTreeTrcAdminObjs* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
+            CTrcAdminObjsIdxTree* pIdxTree = pTrcServer->getTraceAdminObjIdxTree();
 
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
 

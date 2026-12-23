@@ -136,7 +136,7 @@ CSortFilterProxyIdxTreeModel::CSortFilterProxyIdxTreeModel(
 
     #ifdef ZS_TRACE_GUI_MODELS
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(
-        NameSpace(), ClassName());
+        NameSpace(), ClassName(), objectName());
     m_pTrcAdminObjNoisyMethods = CTrcServer::GetTraceAdminObj(
         NameSpace(), ClassName() +  "::NoisyMethods", objectName());
     QString strMthInArgs;
@@ -161,6 +161,14 @@ CSortFilterProxyIdxTreeModel::~CSortFilterProxyIdxTreeModel()
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "dtor",
         /* strMethodInArgs    */ "" );
+    if (m_pTrcAdminObj != nullptr) {
+        mthTracer.onAdminObjAboutToBeReleased();
+        CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
+    }
+    if (m_pTrcAdminObjNoisyMethods != nullptr) {
+        CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObjNoisyMethods);
+    }
+    m_pTrcAdminObj = nullptr;
+    m_pTrcAdminObjNoisyMethods = nullptr;
     #endif
-
 }

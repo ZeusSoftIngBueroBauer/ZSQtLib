@@ -69,7 +69,7 @@ CIpcLogClient::CIpcLogClient(const QString& i_strName) :
 {
     m_watchDogTimerSettings.m_bEnabled = false;
 
-    m_pLoggersIdxTree = new CIdxTreeLoggers(i_strName, this);
+    m_pLoggersIdxTree = new CLoggersIdxTree(i_strName, this);
 
     m_hostSettings.m_uRemotePort = 24762;
 
@@ -90,7 +90,7 @@ CIpcLogClient::CIpcLogClient(const QString& i_strName) :
     //-----------------------------------------
 
     QObject::connect(
-        m_pLoggersIdxTree, &CIdxTreeLoggers::treeEntryChanged,
+        m_pLoggersIdxTree, &CLoggersIdxTree::treeEntryChanged,
         this, &CIpcLogClient::onLoggersIdxTreeEntryChanged );
 
 } // ctor
@@ -100,7 +100,7 @@ CIpcLogClient::~CIpcLogClient()
 //------------------------------------------------------------------------------
 {
     QObject::disconnect(
-        m_pLoggersIdxTree, &CIdxTreeLoggers::treeEntryChanged,
+        m_pLoggersIdxTree, &CLoggersIdxTree::treeEntryChanged,
         this, &CIpcLogClient::onLoggersIdxTreeEntryChanged );
 
     abortAllRequests(); // Deletes or at least invalidates the current request in progress.

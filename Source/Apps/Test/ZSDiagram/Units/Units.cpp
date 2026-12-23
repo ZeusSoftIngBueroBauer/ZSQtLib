@@ -48,7 +48,7 @@ CPhysSizePower ZS::Apps::Test::Diagram::Power(IdxTreeUnits.root());
 
 
 /*******************************************************************************
-class CIdxTreeUnitsPhysValTest : public CIdxTreeUnits
+class CIdxTreeUnitsPhysValTest : public CUnitsIdxTree
 *******************************************************************************/
 
 /*==============================================================================
@@ -61,7 +61,7 @@ public: // ctors and dtor
 */
 CIdxTreeUnitsPhysValTest::CIdxTreeUnitsPhysValTest() :
 //------------------------------------------------------------------------------
-    CIdxTreeUnits(new CIdxTreeRootEntry("Units"))
+    CUnitsIdxTree(new CIdxTreeRootEntry("Units"))
 {
 }
 

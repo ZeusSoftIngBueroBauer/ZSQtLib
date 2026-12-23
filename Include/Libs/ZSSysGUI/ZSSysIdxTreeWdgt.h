@@ -38,14 +38,13 @@ class QSplitter;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 class CTrcAdminObj;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CTreeViewIdxTree;
 class CTableViewIdxTreeBranchContent;
@@ -71,7 +70,7 @@ public: // class methods
     static QString ClassName() { return "CWdgtIdxTree"; }
 public: // ctors and dtor
     CWdgtIdxTree(
-        CIdxTree* i_pIdxTree,
+        const QString& i_strName,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags() );
     virtual ~CWdgtIdxTree();
@@ -106,10 +105,6 @@ protected: // instance members
 
 }; // class CWdgtIdxTree
 
-} // namespace GUI
-
-} // namespace System
-
-} // namespace ZS
+} // namespace ZS::System::GUI
 
 #endif // #ifndef ZSSysGUI_IdxTreeWdgt_h

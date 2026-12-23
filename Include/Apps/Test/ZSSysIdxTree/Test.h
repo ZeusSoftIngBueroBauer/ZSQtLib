@@ -34,23 +34,18 @@ may result in using the software modules.
 
 class QTimer;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CIdxTree;
 class CIdxTreeEntry;
+}
 
-namespace GUI
+namespace ZS::System::GUI
 {
 class CIdxTreeModel;
 }
-}
-namespace Apps
-{
-namespace Test
-{
-namespace IdxTree
+
+namespace ZS::Apps::Test::IdxTree
 {
 //******************************************************************************
 struct STreeEntryDscr
@@ -58,21 +53,25 @@ struct STreeEntryDscr
 {
 public: // ctors and dtor
     STreeEntryDscr();
-    STreeEntryDscr( const ZS::System::CIdxTreeEntry* i_pTreeEntry );
-    STreeEntryDscr( const STreeEntryDscr& i_other );
+    STreeEntryDscr(const ZS::System::CIdxTreeEntry* i_pTreeEntry);
+    STreeEntryDscr(const STreeEntryDscr& i_other);
 public: // operators
     bool operator == (const STreeEntryDscr& i_other) const;
 public: // instance methods
-    QString toString( bool i_bWithKeyInTree = false, bool i_bWithIdxInParentBranch = false, bool i_bWithKeyInParentBranch = false ) const;
+    QString toString(bool i_bWithKeyInTree = false, bool i_bWithIdxInParentBranch = false, bool i_bWithKeyInParentBranch = false) const;
 public: // instance members
-    QString  m_strEntryType;
-    QString  m_strEntryTypeSymbol;
-    QString  m_strName;
-    QString  m_strKeyInTree;           // Key is: <EntryTypeSymbol>:<ParentPath>/<Name> (e.g. "L:ZS::Data::CDataTable::FDAC::RF1In")
-    int      m_idxInTree;              // Index of this entry in the tree's vector of entries ("global tree index").
-    QString  m_strParentBranchPath;
-    QString  m_strKeyInParentBranch;   // Key is: <EntryTypeSymbol>:<Name> (e.g. "L:RF1In")
-    int      m_idxInParentBranch;      // Index of this entry in this parent branch's vector of child entries ("local branch index").
+    QString m_strEntryType;
+    QString m_strEntryTypeSymbol;
+    QString m_strName;
+    // Key is: <EntryTypeSymbol>:<ParentPath>/<Name> (e.g. "L:ZS::Data::CDataTable::FDAC::RF1In")
+    QString m_strKeyInTree;
+    // Index of this entry in the tree's vector of entries ("global tree index").
+    int m_idxInTree = -1;
+    QString m_strParentBranchPath;
+    // Key is: <EntryTypeSymbol>:<Name> (e.g. "L:RF1In")
+    QString m_strKeyInParentBranch;
+    // Index of this entry in this parent branch's vector of child entries ("local branch index").
+    int m_idxInParentBranch = -1;
 };
 
 //******************************************************************************
@@ -111,86 +110,75 @@ public: // auxiliary methods
     STreeEntryDscr toTreeEntryDscr( const ZS::System::CIdxTreeEntry* i_pTreeEntry ) const;
     QList<STreeEntryDscr> toTreeEntryDscrs( const QVector<ZS::System::CIdxTreeEntry*>& i_arpTreeEntries ) const;
 public: // auxiliary methods
-    int indexOf(
-        const QString&               i_strKeyInTree,
-        const QList<STreeEntryDscr>& i_arTreeEntries ) const;
-    void swap(
-        int                      i_idxInTree1,
-        int                      i_idxInTree2,
-        QList<STreeEntryDscr>&   i_arTreeEntries ) const;
+    int indexOf(const QString& i_strKeyInTree, const QList<STreeEntryDscr>& i_arTreeEntries) const;
+    void swap(int i_idxInTree1, int i_idxInTree2, QList<STreeEntryDscr>& i_arTreeEntries) const;
     int addEntry(
         const ZS::System::CIdxTree& i_idxTree,
-        const QString&              i_strKeyInTree,
-        const QString&              i_strNameSpace,
-        const QString&              i_strClassName,
-        const QString&              i_strObjName,
-        QList<STreeEntryDscr>&      i_arTreeEntries,
-        QMap<int, int>&             i_mapFreeIdxs ) const;
+        const QString& i_strKeyInTree,
+        const QString& i_strNameSpace,
+        const QString& i_strClassName,
+        const QString& i_strObjName,
+        QList<STreeEntryDscr>& i_arTreeEntries,
+        QMap<int, int>& i_mapFreeIdxs) const;
     void removeEntry(
         const ZS::System::CIdxTree& i_idxTree,
-        const STreeEntryDscr&       i_treeEntry,
-        QList<STreeEntryDscr>&      i_arTreeEntries,
-        QMap<int, int>&             i_mapFreeIdxs ) const;
+        const STreeEntryDscr& i_treeEntry,
+        QList<STreeEntryDscr>& i_arTreeEntries,
+        QMap<int, int>& i_mapFreeIdxs ) const;
     void renameEntry(
         const ZS::System::CIdxTree& i_idxTree,
-        const QString&              i_strNameNew,
-        STreeEntryDscr&             i_treeEntry,
-        QList<STreeEntryDscr>&      i_arTreeEntries ) const;
+        const QString& i_strNameNew,
+        STreeEntryDscr& i_treeEntry,
+        QList<STreeEntryDscr>& i_arTreeEntries ) const;
     void moveEntry(
         const ZS::System::CIdxTree& i_idxTree,
-        const STreeEntryDscr&       i_treeEntryTrg,
-        STreeEntryDscr&             i_treeEntrySrc,
-        QList<STreeEntryDscr>&      i_arTreeEntries ) const;
+        const STreeEntryDscr& i_treeEntryTrg,
+        STreeEntryDscr& i_treeEntrySrc,
+        QList<STreeEntryDscr>& i_arTreeEntries ) const;
     void copyEntry(
         const ZS::System::CIdxTree& i_idxTree,
-        const STreeEntryDscr&       i_treeEntryTrg,
-        STreeEntryDscr&             i_treeEntrySrc,
-        QList<STreeEntryDscr>&      i_arTreeEntries,
-        QMap<int, int>&             i_mapFreeIdxs ) const;
+        const STreeEntryDscr& i_treeEntryTrg,
+        STreeEntryDscr& i_treeEntrySrc,
+        QList<STreeEntryDscr>& i_arTreeEntries,
+        QMap<int, int>& i_mapFreeIdxs ) const;
     void onParentBranchRenamed(
         const ZS::System::CIdxTree& i_idxTree,
-        const QString&              i_strParentBranchPathNew,
-        const QString&              i_strParentBranchPathPrev,
-        STreeEntryDscr&             i_treeEntry,
-        QList<STreeEntryDscr>&      i_arTreeEntries ) const;
+        const QString& i_strParentBranchPathNew,
+        const QString& i_strParentBranchPathPrev,
+        STreeEntryDscr& i_treeEntry,
+        QList<STreeEntryDscr>& i_arTreeEntries ) const;
 public: // auxiliary methods
     void splitKey(
         const ZS::System::CIdxTree& i_idxTree,
-        const QString&              i_strKey,
-        QString&                    o_strNameSpace,
-        QString&                    o_strClassName,
-        QString&                    o_strObjName ) const;
+        const QString& i_strKey,
+        QString& o_strNameSpace,
+        QString& o_strClassName,
+        QString& o_strObjName ) const;
     void splitKey(
         const ZS::System::CIdxTree& i_idxTree,
-        const QString&              i_strKey,
-        QStringList&                o_strlstPathNodes,
-        QStringList&                o_strlstKeysDefined,
-        QStringList&                o_strlstNameSpacesDefined,
-        QStringList&                o_strlstClassNamesDefined,
-        QStringList&                o_strlstObjNamesDefined ) const;
+        const QString& i_strKey,
+        QStringList& o_strlstPathNodes,
+        QStringList& o_strlstKeysDefined,
+        QStringList& o_strlstNameSpacesDefined,
+        QStringList& o_strlstClassNamesDefined,
+        QStringList& o_strlstObjNamesDefined ) const;
     void compare(
-        QList<STreeEntryDscr>&       i_arTreeEntriesDesired,
+        QList<STreeEntryDscr>& i_arTreeEntriesDesired,
         const QList<STreeEntryDscr>& i_arTreeEntriesActual,
-        QStringList&                 io_strlstDesiredValues,          // Compare results will be added
-        QStringList&                 io_strlstActualValues ) const;   // Compare results will be added
+        QStringList& io_strlstDesiredValues,          // Compare results will be added
+        QStringList& io_strlstActualValues ) const;   // Compare results will be added
     void compare(
         const QMap<int, int>& i_mapFreeIdxsDesired,
         const QMap<int, int>& i_mapFreeIdxsActual,
-        QStringList&          io_strlstDesiredValues,           // Compare results will be added
-        QStringList&          io_strlstActualValues ) const;    // Compare results will be added
+        QStringList& io_strlstDesiredValues,           // Compare results will be added
+        QStringList& io_strlstActualValues ) const;    // Compare results will be added
 public: // auxiliary methods
     QString checkPreOrderIterators(ZS::System::CIdxTree* i_pIdxTree, ZS::System::GUI::CIdxTreeModel* i_pModelIdxTree) const;
 protected: // instance members
-    ZS::System::CIdxTree* m_pIdxTree;
+    ZS::System::CIdxTree* m_pIdxTree = nullptr;
 
 }; // class CTest
 
-} // namespace IdxTree
-
-} // namespace Test
-
-} // namespace Apps
-
-} // namespace ZS
+} // namespace ZS::Apps::Test::IdxTree
 
 #endif // #ifndef ZSApps_TestIdxTree_Test_h

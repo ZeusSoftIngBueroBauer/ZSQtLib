@@ -43,7 +43,7 @@ using namespace ZS::System;
 
 
 /*******************************************************************************
-class CIdxTreeLoggers : public ZS::System::CIdxTree
+class CLoggersIdxTree : public ZS::System::CIdxTree
 *******************************************************************************/
 
 /*==============================================================================
@@ -51,13 +51,13 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTreeLoggers::CIdxTreeLoggers( const QString& i_strObjName, QObject* i_pObjParent ) :
+CLoggersIdxTree::CLoggersIdxTree( const QString& i_strObjName, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
     CIdxTree(
         /* strIdxTreeName   */ i_strObjName,
         /* pRootTreeEntry   */ nullptr,
         /* strNodeSeparator */ "::",
-        /* bCreateMutex     */ true,
+        /* concurrentAccess */ EConcurrentAccess::RemovingAndMovingEntries,
         /* pObjParent       */ i_pObjParent,
         /* strNameSpace     */ NameSpace(),
         /* strClassName     */ ClassName())
@@ -65,14 +65,14 @@ CIdxTreeLoggers::CIdxTreeLoggers( const QString& i_strObjName, QObject* i_pObjPa
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeLoggers::CIdxTreeLoggers(const CIdxTreeLoggers& i_other) :
+CLoggersIdxTree::CLoggersIdxTree(const CLoggersIdxTree& i_other) :
 //------------------------------------------------------------------------------
     CIdxTree(i_other)
 {
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeLoggers::~CIdxTreeLoggers()
+CLoggersIdxTree::~CLoggersIdxTree()
 //------------------------------------------------------------------------------
 {
 }
@@ -82,22 +82,29 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CIdxTreeLoggers::clone() const
+CIdxTree* CLoggersIdxTree::clone(bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
-    return new CIdxTreeLoggers(*this);
+    CLoggersIdxTree* pIdxTree = nullptr;
+    if (i_bIncludeChilds) {
+        pIdxTree = new CLoggersIdxTree(*this);
+    }
+    else {
+        pIdxTree = new CLoggersIdxTree(objectName());
+    }
+    return pIdxTree;
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeEntry* CIdxTreeLoggers::createBranch(const QString& i_strName) const
+CIdxTreeEntry* CLoggersIdxTree::createBranch(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
     return new CIdxTreeBranchEntry(i_strName);
 }
 
 //------------------------------------------------------------------------------
-CIdxTreeEntry* CIdxTreeLoggers::createLeave(const QString& i_strName) const
+CIdxTreeEntry* CLoggersIdxTree::createLeave(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
     return new CLogger(i_strName);
@@ -130,7 +137,7 @@ public: // instance methods to get and release admin objects
 
     @return Pointer to allocated logger or nullptr on error.
 */
-CLogger* CIdxTreeLoggers::getLogger(
+CLogger* CLoggersIdxTree::getLogger(
     const QString&  i_strName,
     EEnabled        i_bEnabledAsDefault,
     ELogDetailLevel i_eDefaultDetailLevel,
@@ -230,7 +237,7 @@ CLogger* CIdxTreeLoggers::getLogger(
 
     @return Pointer to allocated logger or nullptr on error.
 */
-CLogger* CIdxTreeLoggers::getLogger( int i_idxInTree )
+CLogger* CLoggersIdxTree::getLogger( int i_idxInTree )
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
@@ -253,7 +260,7 @@ public: // instance methods to insert branch nodes and logger leaves
 
     @return Pointer to allocated logger or nullptr on error.
 */
-CIdxTreeEntry* CIdxTreeLoggers::insertBranch(
+CIdxTreeEntry* CLoggersIdxTree::insertBranch(
     int            i_iParentBranchIdxInTree,
     const QString& i_strBranchName,
     int            i_idxInTree )
@@ -337,7 +344,7 @@ CIdxTreeEntry* CIdxTreeLoggers::insertBranch(
 
     @return Pointer to allocated logger or nullptr on error.
 */
-CLogger* CIdxTreeLoggers::insertLogger(
+CLogger* CLoggersIdxTree::insertLogger(
     int            i_iParentBranchIdxInTree,
     const QString& i_strLeaveName,
     int            i_idxInTree )
@@ -404,7 +411,7 @@ public: // instance methods to recursively modify loggers via index of node entr
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
+void CLoggersIdxTree::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
@@ -430,7 +437,7 @@ void CIdxTreeLoggers::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::setDetailLevel(
+void CLoggersIdxTree::setDetailLevel(
     int i_iIdxInTree, ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
@@ -457,7 +464,7 @@ void CIdxTreeLoggers::setDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::setDataFilter(
+void CLoggersIdxTree::setDataFilter(
     int i_iIdxInTree, const QString& i_strDataFilter )
 //------------------------------------------------------------------------------
 {
@@ -488,7 +495,7 @@ public: // instance methods to recursively modify loggers via namespace node ent
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enabled )
+void CLoggersIdxTree::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enabled )
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
@@ -527,7 +534,7 @@ void CIdxTreeLoggers::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enabled )
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::setDetailLevel(
+void CLoggersIdxTree::setDetailLevel(
     CIdxTreeEntry* i_pBranch, ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
@@ -567,7 +574,7 @@ void CIdxTreeLoggers::setDetailLevel(
 }
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::setDataFilter(
+void CLoggersIdxTree::setDataFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strDataFilter )
 //------------------------------------------------------------------------------
 {
@@ -611,7 +618,7 @@ public: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-SErrResultInfo CIdxTreeLoggers::save( const QString& i_strAbsFilePath ) const
+SErrResultInfo CLoggersIdxTree::save( const QString& i_strAbsFilePath ) const
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
@@ -673,7 +680,7 @@ SErrResultInfo CIdxTreeLoggers::save( const QString& i_strAbsFilePath ) const
 }
 
 //------------------------------------------------------------------------------
-SErrResultInfo CIdxTreeLoggers::recall( const QString& i_strAbsFilePath )
+SErrResultInfo CLoggersIdxTree::recall( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
@@ -893,7 +900,7 @@ protected: // auxiliary instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIdxTreeLoggers::save(
+void CLoggersIdxTree::save(
     QXmlStreamWriter& i_xmlStreamWriter,
     CIdxTreeEntry*    i_pTreeEntry ) const
 //------------------------------------------------------------------------------

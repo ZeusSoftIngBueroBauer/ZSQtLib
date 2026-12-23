@@ -38,7 +38,7 @@ class CIdxTreeModel;
 
 namespace ZS::PhysVal
 {
-class CIdxTreeUnits;
+class CUnitsIdxTree;
 }
 
 namespace ZS::PhysVal::GUI

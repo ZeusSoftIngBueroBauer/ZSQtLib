@@ -43,7 +43,7 @@ class CTrcAdminObj;
 namespace Draw
 {
 class CGraphObj;
-class CModelIdxTreeGraphObjs;
+class CGraphObjsIdxTreeModel;
 
 //******************************************************************************
 class ZSDRAWDLL_API CDelegateGraphObjsTreeView : public QStyledItemDelegate
@@ -138,7 +138,7 @@ protected slots:
 protected: // instance members
     CDrawingScene* m_pDrawingScene = nullptr;
     CDelegateGraphObjsTreeView* m_pDelegate = nullptr;
-    ZS::Draw::CModelIdxTreeGraphObjs* m_pModelIdxTreeGraphObjs = nullptr;
+    ZS::Draw::CGraphObjsIdxTreeModel* m_pModelIdxTreeGraphObjs = nullptr;
     QMenu* m_pMenuGraphObjContext = nullptr;
     QAction* m_pActionGraphObjTitle = nullptr;
     QAction* m_pActionGraphObjExpand = nullptr;

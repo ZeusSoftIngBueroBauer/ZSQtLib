@@ -38,14 +38,14 @@ class QVBoxLayout;
 
 namespace ZS::System
 {
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcAdminObj;
 }
 
 namespace ZS::System::GUI
 {
 class CModelTrcAdminObjEditFilterExpressions;
-class CModelIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTreeModel;
 class CSepLine;
 class CTableView;
 
@@ -60,7 +60,7 @@ public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CWdgtTrcAdminObjEditFilterExpressions"; }
 public: // ctors and dtor
-    CWdgtTrcAdminObjEditFilterExpressions(CModelIdxTreeTrcAdminObjs* i_pModel, QWidget* i_pWdgtParent = nullptr);
+    CWdgtTrcAdminObjEditFilterExpressions(CTrcAdminObjsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CWdgtTrcAdminObjEditFilterExpressions();
 signals:
     /*! This signal is emitted if the indicated content has been changed. */
@@ -81,7 +81,7 @@ protected slots:
 private: // auxiliary instance methods
     void setHeadlineText();
 private: // instance members
-    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
+    CTrcAdminObjsIdxTreeModel* m_pModel = nullptr;
     QString m_strKeyInTree;
     CEnumMethodTraceFilterProperty m_eFilter = EMethodTraceFilterProperty::Undefined;
     QVBoxLayout* m_pLyt = nullptr;

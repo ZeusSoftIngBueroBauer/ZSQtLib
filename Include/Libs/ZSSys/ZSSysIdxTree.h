@@ -34,6 +34,7 @@ may result in using the software modules.
 
 namespace ZS::System
 {
+class CMethodTracer;
 class CRecursiveMutex;
 class CTrcAdminObj;
 class CTrcMthFile;
@@ -84,6 +85,21 @@ class CTrcMthFile;
     If the tree is accessed from multiple threads, but it is a tree that is only set up once
     at runtime, after which it is no longer changed but only accessed for reading, access
     don't has to be protected via a mutex and there is no need to create the mutex.
+
+    If setup for multi threaded access the tree layout may be modified by concurrent threads.
+    Nodes may be added, removed or moved within the tree by different threads.
+
+    If consumers of the tree are receiving signals that a node has been removed
+    or moved within the tree and this change has been trigger by another thread
+    than the consumer's thread, the node may no longer exist if the signal
+    consumer tries to access the node.
+
+    To avoid those concurrent problems, the tree must be cloned by the consumer
+    if entries may be removed or moved within the tree.
+
+    The flag "entriesMayBeCuncurrentlyRemovedOrMoved" indicates that the nodes
+    may be removed or moved by different threads and if set, consumers must
+    clone the index tree before trying to access tree entries.
 */
 class ZSSYSDLL_API CIdxTree : public QObject
 //******************************************************************************
@@ -95,6 +111,17 @@ public: // class methods
     /*! Returns the class name. */
     static QString ClassName() { return "CIdxTree"; }
 public: // type definitions and constants
+    /*! Different concurrent access modes to the index tree. */
+    enum class EConcurrentAccess {
+        /*! Only one thread may access the tree. */
+        None,
+        /*! The nodes content may be changed by different threads but nodes may
+            not be removed or moved within the tree. */
+        IncreasedOnly,
+        /*! The complete layout may be changed by different threads meaing that nodes
+            may be removed or moved within the tree triggered by different threads. */
+        RemovingAndMovingEntries
+    };
     /*! @brief Iterator for iterating through the tree entries.
         The iterator may be used either to iterate through the trees vector of entries by index or
         through the tree in preorder.
@@ -144,7 +171,7 @@ public: // ctors and dtor
         const QString& i_strObjName,
         CIdxTreeEntry* i_pRootTreeEntry = nullptr,
         const QString& i_strNodeSeparator = "/",
-        bool i_bCreateMutex = false,
+        EConcurrentAccess i_concurrentAccess = EConcurrentAccess::None,
         QObject* i_pObjParent = nullptr,
         const QString& i_strNameSpaceOfDerivedClass = "",
         const QString& i_strNameOfDerivedClass = "",
@@ -157,8 +184,9 @@ public:
 public:
     QString nameSpace() const;
     QString className() const;
+public: // must overridables
+    virtual CIdxTree* clone(bool i_bIncludeChilds = false) const = 0;
 public: // instance methods
-    virtual CIdxTree* clone() const = 0;
     void clear(); // keeps the root entry
 signals:
     /*! Signal which will be emitted if the index tree is about to be destroyed. */
@@ -211,7 +239,7 @@ signals:
         @note The index of the entry in the index tree remains the same. */
     void treeEntryRenamed();
 public: // instance methods
-    bool isSetupForMultiThreadedAccess() const;
+    EConcurrentAccess concurrentAccess() const;
     /*! Returns a pointer to the mutex used to protect the index tree if access by different threads. */
     CRecursiveMutex* mutex() { return m_pMtx; }
     Q_INVOKABLE void lock();
@@ -290,8 +318,9 @@ public: // instance methods
     SErrResultInfo removeShortcut(const QString& i_strUniqueName);
 protected: // instance methods
     void updateKeyInTree(CIdxTreeEntry* i_pTreeEntry);
-protected: // instance methods
-    void clear(CIdxTreeEntry* i_pBranch);
+protected: // overrridables
+    virtual void clone(CIdxTreeEntry* i_pTreeEntryOther);
+    virtual void clear(CIdxTreeEntry* i_pBranch);
 public: // instance methods for testing
     /*! Returns the map with pointers to all tree entries.
         When using this method and accessing the individual elements in the map,
@@ -324,13 +353,21 @@ protected: // instance methods (tracing of signals)
     void emit_treeEntryRenamed();
 protected slots:
     void onTrcAdminObjChanged( QObject* i_pTrcAdminObj );
+protected: // overridables
+    void traceInternalStates(
+        CMethodTracer& i_mthTracer,
+        EMethodDir i_mthDir = ZS::System::EMethodDir::Undefined,
+        const QString& i_strFilter = "",
+        ELogDetailLevel i_detailLevel = ELogDetailLevel::Debug) const;
 protected: // instance members
     QString m_strNameSpaceOfDerivedClass;
     QString m_strNameOfDerivedClass;
     /*!< String used to seperate the node names with an entries path. */
     QString m_strNodeSeparator;
-    /*!< Mutex to protect the instance if accessed by different threads. */
+    /*!< Mutex to protect the instance if concurrently modified by different threads. */
     mutable CRecursiveMutex* m_pMtx = nullptr;
+    /*!< Flag to indicate whether entries may be concurrently modified, removed or moved within the tree. */
+    EConcurrentAccess m_concurrentAccess = EConcurrentAccess::None;
     /*!< Map with pointers to all tree entries. */
     QMap<QString, CIdxTreeEntry*> m_mappTreeEntries;
     /*!< Vector with pointers to all tree entries. */

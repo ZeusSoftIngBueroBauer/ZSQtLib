@@ -44,8 +44,6 @@ may result in using the software modules.
 #include <QtWidgets/qstyle.h>
 #include <QtWidgets/qstylefactory.h>
 #include <QtWidgets/qmessagebox.h>
-#include <QtWidgets/qstyle.h>
-#include <QtWidgets/qstylefactory.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 

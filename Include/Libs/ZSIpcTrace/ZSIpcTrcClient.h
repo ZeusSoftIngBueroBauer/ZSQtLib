@@ -37,7 +37,7 @@ namespace ZS
 {
 namespace System
 {
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcAdminObj;
 class CTrcMthFile;
 }
@@ -65,7 +65,7 @@ signals: // on receiving trace data
     void traceDataReceived( QObject* i_pTrcClient, const QString& i_str );
     void traceAdminObjInserted( QObject* i_pTrcClient, const QString& i_strKeyInTree );
 public: // instance methods
-    ZS::System::CIdxTreeTrcAdminObjs* getTraceAdminObjIdxTree() { return m_pTrcAdminObjIdxTree; }
+    ZS::System::CTrcAdminObjsIdxTree* getTraceAdminObjIdxTree() { return m_pTrcAdminObjIdxTree; }
 public: // overridables of the remote connection
     virtual ZS::System::CRequest* connect_( int i_iTimeout_ms = 0, bool i_bWait = false, qint64 i_iReqIdParent = -1 ) override;
 public: // instance methods to read remote application settings
@@ -109,7 +109,7 @@ protected: // instance members
          to the client. */
     ZS::System::STrcServerSettings m_trcServerSettings;
     /*!< The received trace admin objects are inserted into this index tree. */
-    ZS::System::CIdxTreeTrcAdminObjs* m_pTrcAdminObjIdxTree;
+    ZS::System::CTrcAdminObjsIdxTree* m_pTrcAdminObjIdxTree;
     /*!< This flag is set to true if the client receives data and onReceivedData is in progress updating
          the clients data with the settings read from the remote application. If the settings are updated
          the signal traceSettingsReceived is not emitted before all settings have been applied. If this

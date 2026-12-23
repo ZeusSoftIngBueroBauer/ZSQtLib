@@ -44,7 +44,7 @@ namespace Test
 namespace PhysVal
 {
 //******************************************************************************
-class CIdxTreeUnitsPhysValTest : public ZS::PhysVal::CIdxTreeUnits
+class CIdxTreeUnitsPhysValTest : public ZS::PhysVal::CUnitsIdxTree
 //******************************************************************************
 {
 public: // ctors and dtor

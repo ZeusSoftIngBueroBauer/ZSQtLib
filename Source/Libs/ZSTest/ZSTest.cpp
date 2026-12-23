@@ -24,11 +24,6 @@ may result in using the software modules.
 
 *******************************************************************************/
 
-#include <QtCore/qdir.h>
-#include <QtCore/qfile.h>
-#include <QtCore/qfileinfo.h>
-#include <QtCore/qtimer.h>
-
 #include "ZSTest/ZSTest.h"
 #include "ZSTest/ZSTestStepIdxTree.h"
 #include "ZSTest/ZSTestStep.h"
@@ -42,6 +37,11 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcAdminObj.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
+
+#include <QtCore/qdir.h>
+#include <QtCore/qfile.h>
+#include <QtCore/qfileinfo.h>
+#include <QtCore/qtimer.h>
 
 #include "ZSSys/ZSSysMemLeakDump.h"
 
@@ -91,16 +91,9 @@ CTest::CTest(
     const QString& i_strTestResultsAbsFilePath ) :
 //------------------------------------------------------------------------------
     QObject(),
-    m_pIdxTree(nullptr),
     m_strTestStepsAbsFilePath(i_strTestStepsAbsFilePath),
     m_strTestResultsAbsFilePath(i_strTestResultsAbsFilePath),
-    m_pTestStepCurr(nullptr),
-    m_iTestStepInterval_ms(i_iTestStepInterval_ms),
-    m_iNumberOfTestRuns(0),
-    m_state(ETestState::Idle),
-    m_runMode(ERunMode::Continuous),
-    m_bDoTestStepPending(false),
-    m_pTrcAdminObj(nullptr)
+    m_iTestStepInterval_ms(i_iTestStepInterval_ms)
 {
     setObjectName(i_strObjName);
 
@@ -965,7 +958,13 @@ void CTest::onCurrentTestStepFinished( CTestStep* i_pTestStep )
             }
         }
         else if (m_runMode == ERunMode::SingleStep) {
-            pause();
+            CTestStep* pTestStepNext = getNextTestStep(m_pTestStepCurr);
+            if (pTestStepNext != nullptr) {
+                pause();
+            }
+            else {
+                triggerNextTestStep();
+            }
         }
     }
 }

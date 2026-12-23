@@ -1402,7 +1402,7 @@ void CTest::doTestStepLogClientConnect( ZS::Test::CTestStep* i_pTestStep )
         strExpectedValue += ")";
         strlstExpectedValues.append(strExpectedValue);
 
-        CIdxTreeLoggers* pIdxTreeServer = pLogServer->getLoggersIdxTree();
+        CLoggersIdxTree* pIdxTreeServer = pLogServer->getLoggersIdxTree();
 
         arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
 
@@ -1577,7 +1577,7 @@ void CTest::doTestStepLogServerGetLogger( ZS::Test::CTestStep* i_pTestStep )
 
     if( pLoggerServer != nullptr && pLogClient != nullptr && i_pTestStep->getExpectedValues().isEmpty() )
     {
-        CIdxTreeLoggers* pIdxTreeClient = pLogClient->getLoggersIdxTree();
+        CLoggersIdxTree* pIdxTreeClient = pLogClient->getLoggersIdxTree();
 
         QString     strExpectedValue;
         QStringList strlstExpectedValues;
@@ -1791,7 +1791,7 @@ void CTest::doTestStepModifyLogger( ZS::Test::CTestStep* i_pTestStep )
 
     if( pLogServer != nullptr && i_pTestStep->getExpectedValues().isEmpty() )
     {
-        CIdxTreeLoggers* pIdxTreeServer = pLogServer->GetLoggersIdxTree();
+        CLoggersIdxTree* pIdxTreeServer = pLogServer->GetLoggersIdxTree();
         QVector<CIdxTreeEntry*> arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
 
         QString     strExpectedValue;
@@ -1982,7 +1982,7 @@ void CTest::doTestStepModifyLogServerLoggerFile( ZS::Test::CTestStep* i_pTestSte
 
     CLogServer::SetLoggerFileAbsoluteFilePath(strAbsFilePathNew);
 
-    CIdxTreeLoggers* pIdxTreeServer = pLogServer->getLoggersIdxTree();
+    CLoggersIdxTree* pIdxTreeServer = pLogServer->getLoggersIdxTree();
 
     QVector<CIdxTreeEntry*> arpTreeEntriesServerSaved = pIdxTreeServer->treeEntriesVec();
 
@@ -2470,7 +2470,7 @@ void CTest::onRequestChanged( ZS::System::SRequestDscr i_reqDscr )
                     CIpcLogServer* pLogServer = CApplication::GetInstance()->getLogServer();
                     if( pLogServer != nullptr )
                     {
-                        CIdxTreeLoggers* pIdxTreeServer = pLogServer->getLoggersIdxTree();
+                        CLoggersIdxTree* pIdxTreeServer = pLogServer->getLoggersIdxTree();
                         arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
                     }
                     pLogClient = CApplication::GetInstance()->getLogClient();
@@ -2551,7 +2551,7 @@ void CTest::onLogClientLoggerInserted( QObject* /*i_pLogClient*/, const QString&
         CIpcLogServer* pLogServer = CApplication::GetInstance()->getLogServer();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTreeServer = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTreeServer = pLogServer->getLoggersIdxTree();
             arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
         }
 
@@ -2564,7 +2564,7 @@ void CTest::onLogClientLoggerInserted( QObject* /*i_pLogClient*/, const QString&
                 // Actual Values
                 //---------------
 
-                CIdxTreeLoggers* pIdxTreeClient = pLogClient->getLoggersIdxTree();
+                CLoggersIdxTree* pIdxTreeClient = pLogClient->getLoggersIdxTree();
 
                 QVector<CIdxTreeEntry*> arpTreeEntriesClient = pIdxTreeClient->treeEntriesVec();
 
@@ -2652,7 +2652,7 @@ void CTest::onLogClientLoggerInserted( QObject* /*i_pLogClient*/, const QString&
                 // Actual Values
                 //---------------
 
-                CIdxTreeLoggers* pIdxTreeClient = pLogClient->getLoggersIdxTree();
+                CLoggersIdxTree* pIdxTreeClient = pLogClient->getLoggersIdxTree();
 
                 CIdxTreeEntry* pTreeEntryClient = pIdxTreeClient->findEntry(i_strKeyInTree);
 
@@ -2699,7 +2699,7 @@ void CTest::onLogClientLoggerChanged( QObject* /*i_pLogClient*/, const QString& 
         QVector<CIdxTreeEntry*> arpTreeEntriesClient;
         if( pLogClient != nullptr )
         {
-            CIdxTreeLoggers* pIdxTreeClient = pLogClient->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTreeClient = pLogClient->getLoggersIdxTree();
             arpTreeEntriesClient = pIdxTreeClient->treeEntriesVec();
         }
 
@@ -2707,7 +2707,7 @@ void CTest::onLogClientLoggerChanged( QObject* /*i_pLogClient*/, const QString& 
         QVector<CIdxTreeEntry*> arpTreeEntriesServer;
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTreeServer = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTreeServer = pLogServer->getLoggersIdxTree();
             arpTreeEntriesServer = pIdxTreeServer->treeEntriesVec();
         }
 

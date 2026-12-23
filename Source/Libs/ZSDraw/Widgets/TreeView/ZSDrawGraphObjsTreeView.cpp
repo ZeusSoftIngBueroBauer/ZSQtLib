@@ -295,7 +295,7 @@ CTreeViewGraphObjs::CTreeViewGraphObjs(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pModelIdxTreeGraphObjs = new CModelIdxTreeGraphObjs(m_pDrawingScene);
+    m_pModelIdxTreeGraphObjs = new CGraphObjsIdxTreeModel(m_pDrawingScene);
     setModel(m_pModelIdxTreeGraphObjs);
 
     //m_pDelegate = new CDelegateGraphObjsTreeView(this);
@@ -307,8 +307,8 @@ CTreeViewGraphObjs::CTreeViewGraphObjs(
     //setAlternatingRowColors(true);
     setAllColumnsShowFocus(true);
 
-    for( int idxClm = 0; idxClm < CModelIdxTreeGraphObjs::EColumnCount; ++idxClm ) {
-        if (idxClm != CModelIdxTreeGraphObjs::EColumnTreeEntryName ) {
+    for( int idxClm = 0; idxClm < CGraphObjsIdxTreeModel::EColumnCount; ++idxClm ) {
+        if (idxClm != CGraphObjsIdxTreeModel::EColumnTreeEntryName ) {
             hideColumn(idxClm);
         }
     }
@@ -429,7 +429,7 @@ public: // instance methods
 //        throw CException(__FILE__, __LINE__, EResultArgOutOfRange, strAddErrInfo);
 //    }
 //
-//    CModelIdxTreeGraphObjs* pModel = dynamic_cast<CModelIdxTreeGraphObjs*>(model());
+//    CGraphObjsIdxTreeModel* pModel = dynamic_cast<CGraphObjsIdxTreeModel*>(model());
 //
 //    // On changing the sort order the model will be changed.
 //    // The childs of the branches will be removed and inserted again
@@ -761,7 +761,7 @@ void CTreeViewGraphObjs::onDrawingSceneSelectionChanged()
     }
     if (pGraphObjSelected != nullptr) {
         QModelIndex modelIdx =
-            dynamic_cast<CModelIdxTreeGraphObjs*>(model())->index(pGraphObjSelected->keyInTree(), 0);
+            dynamic_cast<CGraphObjsIdxTreeModel*>(model())->index(pGraphObjSelected->keyInTree(), 0);
         if (modelIdx.isValid()) {
             setCurrentIndex(modelIdx);
             scrollTo(modelIdx);

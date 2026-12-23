@@ -39,7 +39,7 @@ namespace ZS
 {
 namespace System
 {
-class CIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTree;
 class CTrcAdminObj;
 
 namespace GUI
@@ -56,20 +56,20 @@ public: // class methods
 public: // class CDlgTrcServer
     static CDlgIdxTreeTrcAdminObjs* CreateInstance(
         const QString& i_strDlgTitle,
-        CIdxTreeTrcAdminObjs* i_pIdxTree,
+        CTrcAdminObjsIdxTree* i_pIdxTree,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags() );
     static CDlgIdxTreeTrcAdminObjs* GetInstance( const QString& i_strObjName );
 protected: // ctor
     CDlgIdxTreeTrcAdminObjs(
         const QString& i_strDlgTitle,
-        CIdxTreeTrcAdminObjs* i_pIdxTree,
+        CTrcAdminObjsIdxTree* i_pIdxTree,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags() );
 public: // dtor
     virtual ~CDlgIdxTreeTrcAdminObjs();
 protected: // instance members
-    CIdxTreeTrcAdminObjs* m_pIdxTree;
+    CTrcAdminObjsIdxTree* m_pIdxTree;
     QVBoxLayout* m_pLyt;
     CWdgtIdxTreeTrcAdminObjs* m_pWdgtIdxTree;
     /*!< Trace admin object to control trace outputs of the class.

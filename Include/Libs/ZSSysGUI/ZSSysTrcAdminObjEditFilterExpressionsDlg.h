@@ -36,7 +36,7 @@ class QPushButton;
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeTrcAdminObjs;
+class CTrcAdminObjsIdxTreeModel;
 class CWdgtTrcAdminObjEditFilterExpressions;
 
 //******************************************************************************
@@ -51,7 +51,7 @@ public: // class methods
     static CDlgTrcAdminObjEditFilterExpressions* CreateInstance(
         const QString& i_strDlgTitle,
         const QString& i_strObjName,
-        CModelIdxTreeTrcAdminObjs* i_pModel,
+        CTrcAdminObjsIdxTreeModel* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags() );
     static CDlgTrcAdminObjEditFilterExpressions* GetInstance( const QString& i_strObjName );
@@ -59,7 +59,7 @@ protected: // ctor
     CDlgTrcAdminObjEditFilterExpressions(
         const QString& i_strDlgTitle,
         const QString& i_strObjName,
-        CModelIdxTreeTrcAdminObjs* i_pModel,
+        CTrcAdminObjsIdxTreeModel* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wFlags = Qt::WindowFlags());
 public: // dtor
@@ -74,7 +74,7 @@ protected slots:
 protected slots:
     void onWdgtEditFilterExpressionsContentChanged();
 protected: // instance members
-    CModelIdxTreeTrcAdminObjs* m_pModel = nullptr;
+    CTrcAdminObjsIdxTreeModel* m_pModel = nullptr;
     QString m_strKeyInTree;
     CEnumMethodTraceFilterProperty m_eFilter = EMethodTraceFilterProperty::Undefined;
     QVBoxLayout* m_pLyt = nullptr;

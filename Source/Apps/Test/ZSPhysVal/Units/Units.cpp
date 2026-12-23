@@ -51,7 +51,7 @@ CPhysScienceFieldKinematics ZS::Apps::Test::PhysVal::Kinematics(IdxTreeUnits.sci
 
 
 /*******************************************************************************
-class CIdxTreeUnitsPhysValTest : public CIdxTreeUnits
+class CIdxTreeUnitsPhysValTest : public CUnitsIdxTree
 *******************************************************************************/
 
 /*==============================================================================
@@ -64,7 +64,7 @@ public: // ctors and dtor
 */
 CIdxTreeUnitsPhysValTest::CIdxTreeUnitsPhysValTest() :
 //------------------------------------------------------------------------------
-    CIdxTreeUnits(new CIdxTreeRootEntry("Units")),
+    CUnitsIdxTree(new CIdxTreeRootEntry("Units")),
     m_treeEntryScienceFields("Science Fields")
 {
     add(&m_treeEntryScienceFields);

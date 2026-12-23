@@ -35,7 +35,7 @@ using namespace ZS::Draw;
 
 
 /*******************************************************************************
-class ZSDRAWDLL_API CModelIdxTreeGraphObjs : public ZS::System::GUI::CIdxTreeModel
+class ZSDRAWDLL_API CGraphObjsIdxTreeModel : public ZS::System::GUI::CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
@@ -43,7 +43,7 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
+CGraphObjsIdxTreeModel::CGraphObjsIdxTreeModel(
     CDrawingScene* i_pDrawingScene, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
     CIdxTreeModel(
@@ -104,7 +104,7 @@ CModelIdxTreeGraphObjs::CModelIdxTreeGraphObjs(
 } // ctor
 
 //------------------------------------------------------------------------------
-CModelIdxTreeGraphObjs::~CModelIdxTreeGraphObjs()
+CGraphObjsIdxTreeModel::~CGraphObjsIdxTreeModel()
 //------------------------------------------------------------------------------
 {
     CMethodTracer mthTracer(
@@ -119,7 +119,7 @@ public: // must overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QVariant CModelIdxTreeGraphObjs::data( const QModelIndex& i_modelIdx, int i_iRole ) const
+QVariant CGraphObjsIdxTreeModel::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;

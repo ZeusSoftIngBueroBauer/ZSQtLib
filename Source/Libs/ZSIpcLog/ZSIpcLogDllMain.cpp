@@ -158,7 +158,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_log(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -182,7 +182,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setEnabled(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -205,7 +205,7 @@ ZSIPCLOGDLL_EXTERN_API bool Logger_isEnabled( const DllIf::CLogger* i_pLogger )
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -230,7 +230,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setLogLevel(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -253,7 +253,7 @@ ZSIPCLOGDLL_EXTERN_API DllIf::ELogDetailLevel Logger_getLogLevel( const DllIf::C
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -279,7 +279,7 @@ ZSIPCLOGDLL_EXTERN_API bool Logger_isActive(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -304,7 +304,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setDataFilter(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -327,7 +327,7 @@ ZSIPCLOGDLL_EXTERN_API char* Logger_getDataFilter( const DllIf::CLogger* i_pLogg
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -356,7 +356,7 @@ ZSIPCLOGDLL_EXTERN_API bool Logger_isSuppressedByDataFilter(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -379,7 +379,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setAddThreadName( const DllIf::CLogger* i_pLo
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -402,7 +402,7 @@ ZSIPCLOGDLL_EXTERN_API bool Logger_addThreadName( const DllIf::CLogger* i_pLogge
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -425,7 +425,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setAddDateTime( const DllIf::CLogger* i_pLogg
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -448,7 +448,7 @@ ZSIPCLOGDLL_EXTERN_API bool Logger_addDateTime( const DllIf::CLogger* i_pLogger 
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -471,7 +471,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setAddSystemTime( const DllIf::CLogger* i_pLo
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -494,7 +494,7 @@ ZSIPCLOGDLL_EXTERN_API bool Logger_addSystemTime( const DllIf::CLogger* i_pLogge
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -519,7 +519,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setNameSpace(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -542,7 +542,7 @@ ZSIPCLOGDLL_EXTERN_API char* Logger_getNameSpace( const DllIf::CLogger* i_pLogge
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -570,7 +570,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setClassName(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -593,7 +593,7 @@ ZSIPCLOGDLL_EXTERN_API char* Logger_getClassName( const DllIf::CLogger* i_pLogge
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -621,7 +621,7 @@ ZSIPCLOGDLL_EXTERN_API void Logger_setObjectName(
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -644,7 +644,7 @@ ZSIPCLOGDLL_EXTERN_API char* Logger_getObjectName( const DllIf::CLogger* i_pLogg
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -671,7 +671,7 @@ ZSIPCLOGDLL_EXTERN_API char* Logger_name( const DllIf::CLogger* i_pLogger )
         CLogServer* pLogServer = CLogServer::GetInstance();
         if( pLogServer != nullptr )
         {
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             CLogger* pLogger = dynamic_cast<CLogger*>(pTreeEntry);
             if( pLogger != nullptr )
@@ -927,7 +927,7 @@ ZSIPCLOGDLL_EXTERN_API void LogServer_log(
         if( i_pLogger != nullptr )
         {
             QString strKeyInTree = i_pLogger->keyInTree();
-            CIdxTreeLoggers* pIdxTree = pLogServer->getLoggersIdxTree();
+            CLoggersIdxTree* pIdxTree = pLogServer->getLoggersIdxTree();
             CIdxTreeEntry* pTreeEntry = pIdxTree->findEntry(strKeyInTree);
             pLogger = dynamic_cast<CLogger*>(pTreeEntry);
         }

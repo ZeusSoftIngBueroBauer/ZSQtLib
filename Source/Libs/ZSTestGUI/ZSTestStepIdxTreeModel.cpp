@@ -62,7 +62,7 @@ using namespace ZS::Test::GUI;
 
 
 /*******************************************************************************
-class CModeldxTreeTestSteps : public CIdxTreeModel
+class CTestStepsIdxTreeModel : ZS::System::GUI::CIdxTreeModel
 *******************************************************************************/
 
 /*==============================================================================
@@ -71,19 +71,19 @@ public: // type definitions and constants
 
 static const SEnumEntry s_arEnumStrTestStepColumns[] =
 {                                                                   // IdxName,          Symbol, Text
-    /*  0 */ SEnumEntry( CModeldxTreeTestSteps::EColumnName,           "Name",           "Name", "Name"         ),
-    /*  1 */ SEnumEntry( CModeldxTreeTestSteps::EColumnBreakpoint,     "Breakpoint",     "Bp",   "Breakpoint"   ),
-    /*  2 */ SEnumEntry( CModeldxTreeTestSteps::EColumnEnabled,        "Enabled",        "En",   "Enabled"      ),
-    /*  3 */ SEnumEntry( CModeldxTreeTestSteps::EColumnResult,         "Result",         "Res",  "Result"       ),
-    /*  4 */ SEnumEntry( CModeldxTreeTestSteps::EColumnDuration,       "Duration",       "Dur",  "Duration"     ),
-    /*  5 */ SEnumEntry( CModeldxTreeTestSteps::EColumnOperation,      "Operation",      "Op",   "Operation"    ),
-    /*  6 */ SEnumEntry( CModeldxTreeTestSteps::EColumnDescription,    "Description",    "Dscr", "Description"  ),
-    /*  7 */ SEnumEntry( CModeldxTreeTestSteps::EColumnExpectedValues, "ExpectedValues", "Exp",  "ExpectedValues"),
-    /*  8 */ SEnumEntry( CModeldxTreeTestSteps::EColumnResultValues,   "ResultValues",   "Act",  "ResultValues" )
+    /*  0 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnName,           "Name",           "Name", "Name"         ),
+    /*  1 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnBreakpoint,     "Breakpoint",     "Bp",   "Breakpoint"   ),
+    /*  2 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnEnabled,        "Enabled",        "En",   "Enabled"      ),
+    /*  3 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnResult,         "Result",         "Res",  "Result"       ),
+    /*  4 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnDuration,       "Duration",       "Dur",  "Duration"     ),
+    /*  5 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnOperation,      "Operation",      "Op",   "Operation"    ),
+    /*  6 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnDescription,    "Description",    "Dscr", "Description"  ),
+    /*  7 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnExpectedValues, "ExpectedValues", "Exp",  "ExpectedValues"),
+    /*  8 */ SEnumEntry( CTestStepsIdxTreeModel::EColumnResultValues,   "ResultValues",   "Act",  "ResultValues" )
 };
 
 //------------------------------------------------------------------------------
-QString CModeldxTreeTestSteps::column2Str( int i_iClm, EEnumEntryAliasStr i_alias )
+QString CTestStepsIdxTreeModel::column2Str( int i_iClm, EEnumEntryAliasStr i_alias )
 //------------------------------------------------------------------------------
 {
     return SEnumEntry::enumerator2Str(s_arEnumStrTestStepColumns, _ZSArrLen(s_arEnumStrTestStepColumns), i_iClm, i_alias);
@@ -94,10 +94,16 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CModeldxTreeTestSteps::CModeldxTreeTestSteps(
+CTestStepsIdxTreeModel::CTestStepsIdxTreeModel(
     CTestStepIdxTree* i_pTestStepIdxTree, QObject* i_pObjParent ) :
 //------------------------------------------------------------------------------
-    CIdxTreeModel("TestSteps", i_pObjParent),
+    CIdxTreeModel(
+        /* strName        */ "TestSteps",
+        /* bNamesEditable */ false,
+        /* dropActions    */ Qt::IgnoreAction,
+        /* pObjParent     */ i_pObjParent,
+        /* strNameSpace   */ NameSpace(),
+        /* strClassName   */ ClassName()),
     m_pTest(i_pTestStepIdxTree->getTest())
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -116,11 +122,11 @@ CModeldxTreeTestSteps::CModeldxTreeTestSteps(
 
     QObject::connect(
         m_pTest, &CTest::currentTestStepChanged,
-        this, &CModeldxTreeTestSteps::onTestCurrentTestStepChanged);
+        this, &CTestStepsIdxTreeModel::onTestCurrentTestStepChanged);
 }
 
 //------------------------------------------------------------------------------
-CModeldxTreeTestSteps::~CModeldxTreeTestSteps()
+CTestStepsIdxTreeModel::~CTestStepsIdxTreeModel()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -138,10 +144,10 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CTestStepIdxTree* CModeldxTreeTestSteps::idxTree()
+CTestStepIdxTree* CTestStepsIdxTreeModel::idxTree()
 //------------------------------------------------------------------------------
 {
-    return dynamic_cast<CTestStepIdxTree*>(m_pIdxTreeOrig);
+    return dynamic_cast<CTestStepIdxTree*>(CIdxTreeModel::idxTree());
 }
 
 /*==============================================================================
@@ -149,7 +155,7 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModeldxTreeTestSteps::setShowExpectedAndResultValuesOnlyIfTestStepFailed( bool i_bSet )
+void CTestStepsIdxTreeModel::setShowExpectedAndResultValuesOnlyIfTestStepFailed( bool i_bSet )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -172,11 +178,72 @@ void CModeldxTreeTestSteps::setShowExpectedAndResultValuesOnlyIfTestStepFailed( 
 }
 
 /*==============================================================================
+protected slots: // overridables of base class CIdxTreeModel
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CTestStepsIdxTreeModel::onIdxTreeEntryChanged(const QString& i_strKeyInTree)
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "TreeEntry: " + i_strKeyInTree;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "onIdxTreeEntryChanged",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
+    CIdxTreeEntry* pTreeEntryOrig = nullptr;
+    if (m_pIdxTreeOrig != nullptr) {
+        pTreeEntryOrig = m_pIdxTreeOrig->findEntry(i_strKeyInTree);
+        CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+        if ((pTreeEntryOrig != nullptr) && (pTreeEntry != nullptr)) {
+            if (pTreeEntryOrig != pTreeEntry) {
+                CAbstractTestStepIdxTreeEntry* pTestStepEntryOrig =
+                    dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntryOrig);
+                CAbstractTestStepIdxTreeEntry* pTestStepEntry =
+                    dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+                if ((pTestStepEntryOrig != nullptr) && (pTestStepEntry != nullptr)) {
+                    pTestStepEntry->setEnabled(pTestStepEntryOrig->getEnabled());
+                    pTestStepEntry->setToolTip(pTestStepEntryOrig->getToolTip());
+                    pTestStepEntry->setTestResult(pTestStepEntryOrig->getTestResult());
+                    CTestStep* pTestStepOrig = dynamic_cast<CTestStep*>(pTestStepEntryOrig);
+                    CTestStep* pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
+                    if ((pTestStepOrig != nullptr) && (pTestStep != nullptr)) {
+                        pTestStep->setOperation(pTestStepOrig->getOperation());
+                        pTestStep->setDescription(pTestStepOrig->getDescription());
+                        pTestStep->setInstruction(pTestStepOrig->getInstruction());
+                        pTestStep->setExpectedValues(pTestStepOrig->getExpectedValues());
+                        pTestStep->setResultValues(pTestStepOrig->getResultValues());
+                        pTestStep->setBreakpointEnabled(pTestStepOrig->getBreakpointEnabled());
+                        if (pTestStepOrig->isBreakpointSet()) {
+                            pTestStep->setBreakpoint();
+                        }
+                        else {
+                            pTestStep->removeBreakpoint();
+                        }
+                        pTestStep->setTestResult(pTestStepOrig->getTestResult());
+                    }
+                }
+            }
+            QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
+            QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
+            emit_dataChanged(modelIdxTL, modelIdxBR);
+        }
+    }
+}
+
+/*==============================================================================
 protected slots: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CModeldxTreeTestSteps::onTestCurrentTestStepChanged( ZS::Test::CTestStep* i_pTestStep )
+void CTestStepsIdxTreeModel::onTestCurrentTestStepChanged( ZS::Test::CTestStep* i_pTestStep )
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -211,7 +278,7 @@ public: // must overridables of base class QAbstractItemModel
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-int CModeldxTreeTestSteps::columnCount( const QModelIndex& i_modelIdxParent ) const
+int CTestStepsIdxTreeModel::columnCount( const QModelIndex& i_modelIdxParent ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -232,7 +299,7 @@ int CModeldxTreeTestSteps::columnCount( const QModelIndex& i_modelIdxParent ) co
 }
 
 //------------------------------------------------------------------------------
-QVariant CModeldxTreeTestSteps::headerData(
+QVariant CTestStepsIdxTreeModel::headerData(
     int i_iSection,
     Qt::Orientation i_orientation,
     int i_iRole ) const
@@ -272,7 +339,7 @@ QVariant CModeldxTreeTestSteps::headerData(
 }
 
 //------------------------------------------------------------------------------
-QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole ) const
+QVariant CTestStepsIdxTreeModel::data( const QModelIndex& i_modelIdx, int i_iRole ) const
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
@@ -294,18 +361,19 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
         pTreeEntry = static_cast<CIdxTreeEntry*>(i_modelIdx.internalPointer());
     }
     if (pTreeEntry != nullptr) {
-        CAbstractTestStepIdxTreeEntry* pTestStepEntry = nullptr;
+        CAbstractTestStepIdxTreeEntry* pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
+        CTestStepRoot* pTestStepRoot = nullptr;
         CTestStepGroup* pTestStepGroup = nullptr;
         CTestStep* pTestStep = nullptr;
-        if (!pTreeEntry->isRoot()) {
-            pTestStepEntry = dynamic_cast<CAbstractTestStepIdxTreeEntry*>(pTreeEntry);
-            if (pTestStepEntry != nullptr) {
-                if (pTestStepEntry->isGroup()) {
-                    pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTestStepEntry);
-                }
-                else if (pTestStepEntry->isLeave()) {
-                    pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
-                }
+        if (pTestStepEntry != nullptr) {
+            if (pTestStepEntry->isRoot()) {
+                pTestStepRoot = dynamic_cast<CTestStepRoot*>(pTestStepEntry);
+            }
+            else if (pTestStepEntry->isGroup()) {
+                pTestStepGroup = dynamic_cast<CTestStepGroup*>(pTestStepEntry);
+            }
+            else if (pTestStepEntry->isLeave()) {
+                pTestStep = dynamic_cast<CTestStep*>(pTestStepEntry);
             }
         }
         CEnumTestResult testResult = ETestResult::Undefined;
@@ -318,7 +386,7 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
                     varData = pTreeEntry->name();
                 }
                 else if (i_iRole == Qt::DecorationRole) {
-                    varData = CModeldxTreeTestSteps::getIcon(pTreeEntry->entryTypeSymbol());
+                    varData = CTestStepsIdxTreeModel::getIcon(pTreeEntry->entryTypeSymbol());
                 }
                 else if (i_iRole == Qt::FontRole) {
                     QFont fnt;
@@ -480,4 +548,4 @@ QVariant CModeldxTreeTestSteps::data( const QModelIndex& i_modelIdx, int i_iRole
     }
     #endif
     return varData;
-} // data
+}

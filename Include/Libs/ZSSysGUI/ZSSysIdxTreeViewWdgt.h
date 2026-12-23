@@ -58,7 +58,7 @@ public: // class methods
     static QString ClassName() { return "CWdgtIdxTreeView"; }
 public: // ctors and dtor
     CWdgtIdxTreeView(
-        CIdxTree* i_pIdxTree,
+        const QString& i_strName,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags() );
     virtual ~CWdgtIdxTreeView();

@@ -42,13 +42,13 @@ class CTestStepIdxTree;
 namespace ZS::Test::GUI
 {
 //******************************************************************************
-class ZSTESTGUIDLL_API CModeldxTreeTestSteps : public ZS::System::GUI::CIdxTreeModel
+class ZSTESTGUIDLL_API CTestStepsIdxTreeModel : public ZS::System::GUI::CIdxTreeModel
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::Test::GUI"; }
-    static QString ClassName() { return "CModeldxTreeTestSteps"; }
+    static QString ClassName() { return "CTestStepsIdxTreeModel"; }
 public: // type definitions and constants
     enum EColumn {
         EColumnName           = 0,
@@ -62,31 +62,33 @@ public: // type definitions and constants
         EColumnResultValues   = 8,
         EColumnCount
     };
-    static QString column2Str( int i_iClm, ZS::System::EEnumEntryAliasStr i_alias = ZS::System::EEnumEntryAliasStrName );
+    static QString column2Str(int i_iClm, ZS::System::EEnumEntryAliasStr i_alias = ZS::System::EEnumEntryAliasStrName);
 public: // ctors and dtor
-    CModeldxTreeTestSteps( CTestStepIdxTree* i_pIdxTree, QObject* i_pObjParent = nullptr );
-    virtual ~CModeldxTreeTestSteps();
+    CTestStepsIdxTreeModel( CTestStepIdxTree* i_pIdxTree, QObject* i_pObjParent = nullptr );
+    virtual ~CTestStepsIdxTreeModel();
 public: // instance methods
     CTestStepIdxTree* idxTree();
 public: // instance methods
     bool isSetShowExpectedAndResultValuesOnlyIfTestStepFailed() const { return m_bShowExpectedAndResultValuesOnlyIfTestStepFailed; }
     void setShowExpectedAndResultValuesOnlyIfTestStepFailed(bool i_bSet);
 protected slots: // overridables
-    virtual void onTestCurrentTestStepChanged( ZS::Test::CTestStep* i_pTestStep);
+    virtual void onTestCurrentTestStepChanged(ZS::Test::CTestStep* i_pTestStep);
+protected slots: // overridables of base class CIdxTreeModel
+    void onIdxTreeEntryChanged(const QString& i_strKeyInTree) override;
 public: // overridables of base class QAbstractItemModel
     virtual int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
     virtual QVariant headerData(int i_iSection, Qt::Orientation i_orientation, int i_iRole = Qt::DisplayRole) const override;
     virtual QVariant data(const QModelIndex& i_modelIdx, int i_iRole = Qt::DisplayRole) const override;
 private: // copy ctor not allowed
-    CModeldxTreeTestSteps(const CModeldxTreeTestSteps&);
+    CTestStepsIdxTreeModel(const CTestStepsIdxTreeModel&);
 private: // assignment operator not allowed
-    CModeldxTreeTestSteps& operator = (const CModeldxTreeTestSteps&);
+    CTestStepsIdxTreeModel& operator = (const CTestStepsIdxTreeModel&);
 protected: // instance members
     CTest* m_pTest = nullptr;
     CTestStep* m_pTestStepCurr = nullptr;
     bool m_bShowExpectedAndResultValuesOnlyIfTestStepFailed = true;
 
-}; // class CModeldxTreeTestSteps
+}; // class CTestStepsIdxTreeModel
 
 } // namespace ZS::Test::GUI
 

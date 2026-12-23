@@ -57,7 +57,7 @@ CWdgtUnits::CWdgtUnits(
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent, i_wflags)
 {
-    setObjectName( CIdxTreeUnits::GetInstance()->objectName() );
+    setObjectName( CUnitsIdxTree::GetInstance()->objectName() );
 
     m_pLytMain = new QVBoxLayout();
     setLayout(m_pLytMain);

@@ -39,12 +39,12 @@ class QVBoxLayout;
 
 namespace ZS::System
 {
-class CIdxTreeLoggers;
+class CLoggersIdxTree;
 }
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeLoggers;
+class CLoggersIdxTreeModel;
 class CTreeViewIdxTreeLoggers;
 
 //******************************************************************************
@@ -56,7 +56,7 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CWdgtIdxTreeLoggers"; }
 public: // ctors and dtor
-    CWdgtIdxTreeLoggers(CIdxTreeLoggers* i_pIdxTree, QWidget* i_pWdgtParent = nullptr);
+    CWdgtIdxTreeLoggers(CLoggersIdxTree* i_pIdxTree, QWidget* i_pWdgtParent = nullptr);
     virtual ~CWdgtIdxTreeLoggers();
 protected slots:
     void onTreeViewExpanded( const QModelIndex& i_modelIdx );
@@ -71,8 +71,8 @@ protected: // instance members
     QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
     QPushButton* m_pBtnTreeViewExpandAll = nullptr;
     QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
-    CIdxTreeLoggers* m_pIdxTree = nullptr;
-    CModelIdxTreeLoggers* m_pModel = nullptr;
+    CLoggersIdxTree* m_pIdxTree = nullptr;
+    CLoggersIdxTreeModel* m_pModel = nullptr;
     CTreeViewIdxTreeLoggers* m_pTreeView = nullptr;
 
 }; // class CWdgtIdxTreeLoggers

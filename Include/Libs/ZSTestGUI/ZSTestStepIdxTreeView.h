@@ -39,7 +39,7 @@ class CIdxTreeEntry;
 
 namespace ZS::Test::GUI
 {
-class CModeldxTreeTestSteps;
+class CTestStepsIdxTreeModel;
 
 //******************************************************************************
 class ZSTESTGUIDLL_API CTreeViewIdxTreeTestSteps : public QTreeView
@@ -47,7 +47,7 @@ class ZSTESTGUIDLL_API CTreeViewIdxTreeTestSteps : public QTreeView
 {
     Q_OBJECT
 public: // ctors and dtor
-    CTreeViewIdxTreeTestSteps(CModeldxTreeTestSteps* i_pModel, QWidget* i_pWdgtParent = nullptr);
+    CTreeViewIdxTreeTestSteps(CTestStepsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewIdxTreeTestSteps();
 protected: // overridables of base class QTreeView
     virtual void keyPressEvent(QKeyEvent* i_pEv);
