@@ -498,28 +498,30 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+/*! Sets the concurrent access mode of the index tree.
+*/
+void CIdxTree::setConcurrentAccess(EConcurrentAccess i_concurrentAccess)
+//------------------------------------------------------------------------------
+{
+    m_concurrentAccess = i_concurrentAccess;
+}
+
+//------------------------------------------------------------------------------
 /*! Returns true if the index tree is setup for multi thread access.
-
-    If setup for multi threaded access the tree layout may be modified by
-    concurrent threads. Nodes may be added, removed or moved within the tree
-    by different threads.
-
-    If consumers of the tree are receiving signals that a node has been removed
-    or moved within the tree and this change has been trigger by another thread
-    than the consumer's thread, the node may no longer exist if the signal
-    consumer tries to access the node.
-
-    To avoid those concurrent problems, the tree must be cloned by the consumer
-    if entries may be removed or moved within the tree.
-
-    The flag "entriesMayBeCuncurrentlyRemovedOrMoved" indicates that the nodes
-    may be removed or moved by different threads and if set, consumers must
-    clone the index tree before trying to access tree entries.
 */
 CIdxTree::EConcurrentAccess CIdxTree::concurrentAccess() const
 //------------------------------------------------------------------------------
 {
     return m_concurrentAccess;
+}
+
+//------------------------------------------------------------------------------
+/*! Returns a pointer to the mutex used to protect the index tree if access by different threads.
+*/
+CRecursiveMutex* CIdxTree::mutex()
+//------------------------------------------------------------------------------
+{
+    return m_pMtx;
 }
 
 //------------------------------------------------------------------------------
@@ -569,6 +571,24 @@ void CIdxTree::unlock()
 
     if (m_pMtx != nullptr) {
         m_pMtx->unlock();
+    }
+}
+
+//------------------------------------------------------------------------------
+/*! Checks wheter an index tree, from which entries may be removed or moved
+    concurrently by different threads, has been correctly locked before
+    trying to access entries and throws an exceptionn, if the index trees mutex
+    has not been correctly locked.
+*/
+void CIdxTree::checkCorrectLockIfConcurrentAccess() const
+//------------------------------------------------------------------------------
+{
+    if (m_concurrentAccess == EConcurrentAccess::RemovingAndMovingEntries) {
+        if ((m_pMtx != nullptr) && !m_pMtx->isLocked()) {
+            throw CException(
+                __FILE__, __LINE__, EResultInternalProgramError,
+                "IdxTree must be locked before modifications are possible");
+        }
     }
 }
 
@@ -924,7 +944,8 @@ int CIdxTree::treeEntriesVectorSize() const
         /* strMethod          */ "treeEntriesVectorSize",
         /* strMethodInArgs    */ "");
 
-    CMutexLocker mtxLocker(m_pMtx);
+    checkCorrectLockIfConcurrentAccess();
+
     return m_arpTreeEntries.size();
 }
 
@@ -960,8 +981,11 @@ CIdxTreeEntry* CIdxTree::getEntry(int i_idxInTree) const
         /* strMethod          */ "getEntry",
         /* strMethodInArgs    */ strMthInArgs);
 
-    CIdxTreeEntry* pTreeEntry = nullptr;
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
+    CIdxTreeEntry* pTreeEntry = nullptr;
     if (i_idxInTree >= 0 && i_idxInTree < m_arpTreeEntries.size()) {
         // The entry may be nullptr.
         pTreeEntry = m_arpTreeEntries[i_idxInTree];
@@ -1005,6 +1029,10 @@ CIdxTreeEntry* CIdxTree::findBranch(const QString& i_strPath) const
         /* strMethod          */ "findBranch",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strEntryType = CIdxTreeEntry::entryType2Str(
         CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strPath;
@@ -1018,7 +1046,6 @@ CIdxTreeEntry* CIdxTree::findBranch(const QString& i_strPath) const
         strPath = i_strPath;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = nullptr;
     if (m_mappShortcutTreeEntries.contains(strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
@@ -1086,6 +1113,10 @@ CIdxTreeEntry* CIdxTree::findBranch(const QString& i_strParentPath, const QStrin
         /* strMethod          */ "findBranch",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strEntryType = CIdxTreeEntry::entryType2Str(
         CIdxTreeEntry::EEntryType::Branch, EEnumEntryAliasStrSymbol);
     QString strPath;
@@ -1103,7 +1134,6 @@ CIdxTreeEntry* CIdxTree::findBranch(const QString& i_strParentPath, const QStrin
         strKeyInTree = strEntryType + ":" + strPath;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = nullptr;
     if (m_mappShortcutTreeEntries.contains(strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
@@ -1170,6 +1200,10 @@ CIdxTreeEntry* CIdxTree::findLeave(const QString& i_strPath) const
         /* strMethod          */ "findLeave",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strEntryType = CIdxTreeEntry::entryType2Str(
         CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
     QString strPath;
@@ -1184,7 +1218,6 @@ CIdxTreeEntry* CIdxTree::findLeave(const QString& i_strPath) const
         strPath = i_strPath;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = nullptr;
     if (m_mappShortcutTreeEntries.contains(i_strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(i_strPath, nullptr);
@@ -1252,6 +1285,10 @@ CIdxTreeEntry* CIdxTree::findLeave(const QString& i_strParentPath, const QString
         /* strMethod          */ "findLeave",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strEntryType = CIdxTreeEntry::entryType2Str(
         CIdxTreeEntry::EEntryType::Leave, EEnumEntryAliasStrSymbol);
     QString strPath;
@@ -1270,7 +1307,6 @@ CIdxTreeEntry* CIdxTree::findLeave(const QString& i_strParentPath, const QString
         strKeyInTree = strEntryType + ":" + strPath;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = nullptr;
     if (m_mappShortcutTreeEntries.contains(strPath)) {
         pTreeEntry = m_mappShortcutTreeEntries.value(strPath, nullptr);
@@ -1339,7 +1375,10 @@ CIdxTreeEntry* CIdxTree::findEntry(const QString& i_strKeyInTree) const
         /* strMethod          */ "findEntry",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTreeEntry = m_mappTreeEntries.value(i_strKeyInTree, nullptr);
     if (pTreeEntry == nullptr) {
         if (m_pRoot != nullptr && m_pRoot->keyInTree() == i_strKeyInTree) {
@@ -1411,9 +1450,12 @@ SErrResultInfo CIdxTree::canAdd(CIdxTreeEntry* i_pTreeEntry, const QString& i_st
         /* strMethod          */ "canAdd",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "add";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTargetBranch = m_pRoot;
     if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
@@ -1472,9 +1514,12 @@ SErrResultInfo CIdxTree::canAdd(CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pT
         /* strMethod          */ "canAdd",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "add";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-    CMutexLocker mtxLocker(m_pMtx);
     if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
@@ -1569,7 +1614,10 @@ int CIdxTree::add(CIdxTreeEntry* i_pTreeEntry, const QString& i_strTargetPath)
         /* strMethod          */ "add",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTargetBranch = m_pRoot;
     if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
@@ -1640,7 +1688,10 @@ int CIdxTree::add(CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch)
         /* strMethod          */ "add",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
@@ -1746,9 +1797,12 @@ SErrResultInfo CIdxTree::canInsert(
         /* strMethod          */ "canInsert",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "insert";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-    CMutexLocker mtxLocker(m_pMtx);
     if (i_pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
@@ -1831,6 +1885,11 @@ SErrResultInfo CIdxTree::canInsert(
         /* strMethod          */ "canInsert",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
+
     QString strMth = "insert";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_pTreeEntry == nullptr) {
@@ -1845,7 +1904,6 @@ SErrResultInfo CIdxTree::canInsert(
         pTargetBranch = m_pRoot;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
         QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
             "is out of range [0.." + QString::number(pTargetBranch->count()) + "]";
@@ -1960,7 +2018,10 @@ int CIdxTree::insert(
         /* strMethod          */ "insert",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTargetBranch = m_pRoot;
     if (!i_strTargetPath.isEmpty()) {
         pTargetBranch = findBranch(i_strTargetPath);
@@ -2045,7 +2106,10 @@ int CIdxTree::insert(
         /* strMethod          */ "insert",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
@@ -2167,9 +2231,12 @@ SErrResultInfo CIdxTree::canRemove(CIdxTreeEntry* i_pTreeEntry) const
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "remove";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-    CMutexLocker mtxLocker(m_pMtx);
     QString strKeyInTree = i_pTreeEntry->keyInTree();
     if (i_pTreeEntry == m_pRoot) {
         errResultInfo.setSeverity(EResultSeverityError);
@@ -2221,9 +2288,12 @@ SErrResultInfo CIdxTree::canRemove(const QString& i_strKeyInTree) const
         /* strMethod          */ "canRemove",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "remove";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
     if (pTreeEntry == nullptr) {
         errResultInfo.setSeverity(EResultSeverityError);
@@ -2300,11 +2370,14 @@ void CIdxTree::remove(CIdxTreeEntry* i_pTreeEntry)
         /* strMethod          */ "remove",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     emit_treeEntryAboutToBeRemoved(i_pTreeEntry->keyInTree(), i_pTreeEntry->indexInTree());
 
     QString strKeyInTree = i_pTreeEntry->keyInTree();
@@ -2416,7 +2489,10 @@ void CIdxTree::remove(const QString& i_strKeyInTree)
         /* strMethod          */ "remove",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
     if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strKeyInTree);
@@ -2475,7 +2551,10 @@ SErrResultInfo CIdxTree::canMove(
         /* strMethod          */ "canMove",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "move";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
@@ -2567,7 +2646,10 @@ SErrResultInfo CIdxTree::canMove(
         /* strMethod          */ "canMove",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "move";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_pTreeEntry == nullptr) {
@@ -2657,6 +2739,10 @@ SErrResultInfo CIdxTree::canMove(
         /* strMethod          */ "canMove",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "move";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_pTreeEntry == nullptr) {
@@ -2671,7 +2757,6 @@ SErrResultInfo CIdxTree::canMove(
         pTargetBranch = m_pRoot;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = i_pTreeEntry;
     if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
         QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
@@ -2757,7 +2842,10 @@ int CIdxTree::move(
         /* strMethod          */ "move",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
     if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strSourcePath);
@@ -2823,7 +2911,10 @@ int CIdxTree::move(
         /* strMethod          */ "move",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
     if (pTargetBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strTargetPath);
@@ -2885,10 +2976,14 @@ int CIdxTree::move(
         /* strMethod          */ "move",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-    CMutexLocker mtxLocker(m_pMtx);
+
     QString strKeyInTreeOld = i_pTreeEntry->keyInTree();
     int idxInSourceBranch = i_pTreeEntry->indexInParentBranch();
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
@@ -2985,7 +3080,10 @@ SErrResultInfo CIdxTree::canCopy(
         /* strMethod          */ "canCopy",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "copy";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
@@ -3093,7 +3191,10 @@ SErrResultInfo CIdxTree::canCopy(
         /* strMethod          */ "canCopy",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "copy";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_pTreeEntry == nullptr) {
@@ -3201,6 +3302,10 @@ SErrResultInfo CIdxTree::canCopy(
         /* strMethod          */ "canCopy",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "copy";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_pTreeEntry == nullptr) {
@@ -3215,7 +3320,6 @@ SErrResultInfo CIdxTree::canCopy(
         pTargetBranch = m_pRoot;
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = i_pTreeEntry;
     if (i_idxInTargetBranch >= 0 && i_idxInTargetBranch > pTargetBranch->count()) {
         QString strAddErrInfo = "IdxInTargetBranch (=" + QString::number(i_idxInTargetBranch) + ") " +
@@ -3304,7 +3408,10 @@ int CIdxTree::copy(
         /* strMethod          */ "copy",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
     if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strSourcePath);
@@ -3367,7 +3474,10 @@ int CIdxTree::copy(
         /* strMethod          */ "copy",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTargetBranch = findBranch(i_strTargetPath);
     if (pTargetBranch == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strTargetPath);
@@ -3432,10 +3542,13 @@ int CIdxTree::copy(
         /* strMethod          */ "copy",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
-    CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTargetBranch = i_pTargetBranch;
     if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
@@ -3514,7 +3627,10 @@ SErrResultInfo CIdxTree::canRename(const QString& i_strSourcePath, const QString
         /* strMethod          */ "canRename",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "rename";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
@@ -3571,11 +3687,14 @@ SErrResultInfo CIdxTree::canRename(CIdxTreeEntry* i_pTreeEntry, const QString& i
         /* strMethod          */ "canRename",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     QString strMth = "rename";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     CIdxTreeEntry* pParentBranch = i_pTreeEntry->parentBranch();
@@ -3637,7 +3756,10 @@ void CIdxTree::rename(const QString& i_strSourcePath, const QString& i_strNameNe
         /* strMethod          */ "rename",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTreeEntry* pTreeEntry = findEntry(i_strSourcePath);
     if (pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultObjNotInList, i_strSourcePath);
@@ -3686,11 +3808,14 @@ void CIdxTree::rename(CIdxTreeEntry* i_pTreeEntry, const QString& i_strNameNew)
         /* strMethod          */ "rename",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     if (i_pTreeEntry == nullptr) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError);
     }
 
-    CMutexLocker mtxLocker(m_pMtx);
     QString strKeyInTreeOld = i_pTreeEntry->keyInTree();
     QString strNamePrev = i_pTreeEntry->name();
     QString strKeyInTreeNew = buildKeyInTreeStr(
@@ -3739,9 +3864,12 @@ SErrResultInfo CIdxTree::canAddShortcut(const QString& i_strUniqueName) const
         /* strMethod          */ "canAddShortcut",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "addShortcut";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
-    CMutexLocker mtxLocker(m_pMtx);
     if (i_strUniqueName.isEmpty()) {
         errResultInfo.setSeverity(EResultSeverityError);
         errResultInfo.setResult(EResultArgOutOfRange);
@@ -3795,7 +3923,10 @@ void CIdxTree::addShortcut(CIdxTreeEntry* i_pTreeEntry, const QString& i_strUniq
         /* strMethod          */ "addShortcut",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "addShortcut";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_strUniqueName.isEmpty()) {
@@ -3856,7 +3987,10 @@ SErrResultInfo CIdxTree::removeShortcut(const QString& i_strUniqueName)
         /* strMethod          */ "removeShortcut",
         /* strMethodInArgs    */ strMthInArgs);
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     QString strMth = "removeShortcut";
     SErrResultInfo errResultInfo(nameSpace(), className(), objectName(), strMth);
     if (i_strUniqueName.isEmpty()) {
@@ -4034,6 +4168,49 @@ void CIdxTree::clear(CIdxTreeEntry* i_pBranch)
 }
 
 /*==============================================================================
+public: // instance methods for testing
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Returns the map with pointers to all tree entries.
+    When using this method and accessing the individual elements in the map,
+    special caution is required in multithreaded applications and you may need
+    to lock the index tree before accessing the elements and unlock the tree afterwards.
+*/
+QMap<QString, CIdxTreeEntry*>& CIdxTree::treeEntriesMap()
+//------------------------------------------------------------------------------
+{
+    checkCorrectLockIfConcurrentAccess();
+    return m_mappTreeEntries;
+}
+
+//------------------------------------------------------------------------------
+/*! Returns the vector with pointers to all tree entries.
+    When using this method and accessing the individual elements in the map,
+    special caution is required in multithreaded applications and you may need
+    to lock the index tree before accessing the elements and unlock the tree afterwards.
+ */
+QVector<CIdxTreeEntry*>& CIdxTree::treeEntriesVec()
+//------------------------------------------------------------------------------
+{
+    checkCorrectLockIfConcurrentAccess();
+    return m_arpTreeEntries;
+}
+
+//------------------------------------------------------------------------------
+/*! Returns the map with free indices in the vector of entries.
+    When using this method and accessing the individual elements in the map,
+    special caution is required in multithreaded applications and you may need
+    to lock the index tree before accessing the elements and unlock the tree afterwards.
+*/
+QMap<int, int>& CIdxTree::freeIdxsMap()
+//------------------------------------------------------------------------------
+{
+    checkCorrectLockIfConcurrentAccess();
+    return m_mapFreeIdxs;
+}
+
+/*==============================================================================
 public: // iterator methods
 ==============================================================================*/
 
@@ -4061,7 +4238,10 @@ CIdxTree::iterator CIdxTree::begin(iterator::ETraversalOrder i_traversalOrder)
         /* strMethod          */ "begin",
         /* strMethodInArgs    */ "");
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTree::iterator itIdxTree(this, i_traversalOrder);
     if (i_traversalOrder == iterator::ETraversalOrder::Index) {
         for (int idxInTree = 0; idxInTree < m_arpTreeEntries.size(); ++idxInTree) {
@@ -4099,7 +4279,10 @@ CIdxTree::iterator CIdxTree::end()
         /* strMethod          */ "end",
         /* strMethodInArgs    */ "");
 
+    checkCorrectLockIfConcurrentAccess();
+
     CMutexLocker mtxLocker(m_pMtx);
+
     CIdxTree::iterator itIdxTree(this, iterator::ETraversalOrder::Undefined);
     itIdxTree.m_pTreeEntryCurr = nullptr;
     return itIdxTree;
@@ -4136,6 +4319,8 @@ void CIdxTree::onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry)
         /* strObjName         */ objectName(),
         /* strMethod          */ "onTreeEntryChanged",
         /* strMethodInArgs    */ strMthInArgs);
+
+    checkCorrectLockIfConcurrentAccess();
 
     if (i_pTreeEntry != nullptr) {
         if ((m_pRoot != i_pTreeEntry) && !m_mappTreeEntries.contains(i_pTreeEntry->keyInTree())) {

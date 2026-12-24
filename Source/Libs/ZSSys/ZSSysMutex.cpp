@@ -128,13 +128,11 @@ CMutex::~CMutex()
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "dtor",
         /* strMthInArgs       */ "" );
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-    if( m_pTrcMthFile != nullptr )
-    {
+    if (m_pTrcMthFile != nullptr) {
         m_pTrcMthFile->close();
         CTrcMthFile::Free(m_pTrcMthFile);
     }
@@ -150,13 +148,12 @@ public: // instance methods
 
     @param i_strObjName [in] New object name.
 */
-//------------------------------------------------------------------------------
 void CMutex::setObjectName(const QString& i_strObjName)
+//------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_strObjName;
     }
     CMethodTracer mthTracer(
@@ -172,10 +169,8 @@ void CMutex::setObjectName(const QString& i_strObjName)
     #endif
 
     m_strObjName = i_strObjName;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         m_pTrcAdminObj = CTrcServer::RenameTraceAdminObj(m_pTrcAdminObj, objectName());
     }
     #endif
@@ -186,8 +181,8 @@ void CMutex::setObjectName(const QString& i_strObjName)
 
     @return Name of the object.
 */
-//------------------------------------------------------------------------------
 QString CMutex::objectName() const
+//------------------------------------------------------------------------------
 {
     return m_strObjName;
 }
@@ -253,6 +248,7 @@ void CMutex::lock()
     #endif
 
     QMutex::lock();
+    m_iLockCount++;
 }
 
 //------------------------------------------------------------------------------
@@ -265,8 +261,7 @@ bool CMutex::tryLock(int i_timeout_ms)
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if( isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal) )
-    {
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString::number(i_timeout_ms) + " ms";
     }
     CMethodTracer mthTracer(
@@ -281,16 +276,14 @@ bool CMutex::tryLock(int i_timeout_ms)
         /* strMthInArgs       */ strMthInArgs );
     #endif
 
-    bool bOk = QMutex::tryLock(i_timeout_ms);
-
+    bool bLocked = QMutex::tryLock(i_timeout_ms);
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -314,16 +307,14 @@ bool CMutex::try_lock()
         /* strAddInfo         */ "" );
     #endif
 
-    bool bOk = QMutex::try_lock();
-
+    bool bLocked = QMutex::try_lock();
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -337,8 +328,7 @@ bool CMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration)
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if( isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal) )
-    {
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString::number(i_duration.count());
     }
     CMethodTracer mthTracer(
@@ -353,16 +343,14 @@ bool CMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration)
         /* strAddInfo         */ "" );
     #endif
 
-    bool bOk = QMutex::try_lock_for(i_duration);
-
+    bool bLocked = QMutex::try_lock_for(i_duration);
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -376,8 +364,7 @@ bool CMutex::try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if( isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal) )
-    {
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString::number(i_timePoint.time_since_epoch());
     }
     CMethodTracer mthTracer(
@@ -392,16 +379,14 @@ bool CMutex::try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint
         /* strAddInfo         */ strMthInArgs );
     #endif
 
-    bool bOk = QMutex::try_lock_until(i_timePoint);
-
+    bool bLocked = QMutex::try_lock_until(i_timePoint);
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -425,7 +410,17 @@ void CMutex::unlock()
         /* strAddInfo         */ "" );
     #endif
 
-    return QMutex::unlock();
+    QMutex::unlock();
+    m_iLockCount--;
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Returns true if the mutex is locked, false otherwise.
+*/
+bool CMutex::isLocked() const
+//------------------------------------------------------------------------------
+{
+    return (m_iLockCount > 0);
 }
 
 /*==============================================================================
@@ -445,18 +440,14 @@ bool CMutex::isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDetailLevel )
 //------------------------------------------------------------------------------
 {
     bool bIsActive = false;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(i_eFilterDetailLevel) )
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, i_eFilterDetailLevel)) {
         bIsActive = true;
     }
-    else if( m_pTrcMthFile != nullptr && m_eTrcMthFileDetailLevel >= i_eFilterDetailLevel )
-    {
+    else if ((m_pTrcMthFile != nullptr) && (m_eTrcMthFileDetailLevel >= i_eFilterDetailLevel)) {
         bIsActive = true;
     }
     #endif
-
     return bIsActive;
 }
 
@@ -469,18 +460,14 @@ EMethodTraceDetailLevel CMutex::getMethodTraceDetailLevel() const
 //------------------------------------------------------------------------------
 {
     EMethodTraceDetailLevel eDetailLevel = EMethodTraceDetailLevel::None;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         eDetailLevel = m_pTrcAdminObj->getMethodCallsTraceDetailLevel();
     }
-    else if( m_pTrcMthFile != nullptr )
-    {
+    else if (m_pTrcMthFile != nullptr) {
         eDetailLevel = m_eTrcMthFileDetailLevel;
     }
     #endif
-
     return eDetailLevel;
 }
 
@@ -599,8 +586,8 @@ public: // instance methods
 
     @param i_strObjName [in] New object name.
 */
-//------------------------------------------------------------------------------
 void CRecursiveMutex::setObjectName(const QString& i_strObjName)
+//------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
@@ -621,10 +608,8 @@ void CRecursiveMutex::setObjectName(const QString& i_strObjName)
     #endif
 
     m_strObjName = i_strObjName;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         m_pTrcAdminObj = CTrcServer::RenameTraceAdminObj(m_pTrcAdminObj, objectName());
     }
     #endif
@@ -635,8 +620,8 @@ void CRecursiveMutex::setObjectName(const QString& i_strObjName)
 
     @return Name of the object.
 */
-//------------------------------------------------------------------------------
 QString CRecursiveMutex::objectName() const
+//------------------------------------------------------------------------------
 {
     return m_strObjName;
 }
@@ -702,6 +687,7 @@ void CRecursiveMutex::lock()
     #endif
 
     QRecursiveMutex::lock();
+    m_iLockCount++;
 }
 
 //------------------------------------------------------------------------------
@@ -714,8 +700,7 @@ bool CRecursiveMutex::tryLock(int i_timeout_ms)
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if( isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal) )
-    {
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString::number(i_timeout_ms) + " ms";
     }
     CMethodTracer mthTracer(
@@ -730,16 +715,14 @@ bool CRecursiveMutex::tryLock(int i_timeout_ms)
         /* strMthInArgs       */ strMthInArgs );
     #endif
 
-    bool bOk = QRecursiveMutex::tryLock(i_timeout_ms);
-
+    bool bLocked = QRecursiveMutex::tryLock(i_timeout_ms);
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -763,16 +746,14 @@ bool CRecursiveMutex::try_lock()
         /* strMthInArgs       */ "" );
     #endif
 
-    bool bOk = QRecursiveMutex::try_lock();
-
+    bool bLocked = QRecursiveMutex::try_lock();
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -786,8 +767,7 @@ bool CRecursiveMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if( isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal) )
-    {
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString::number(i_duration.count());
     }
     CMethodTracer mthTracer(
@@ -802,16 +782,14 @@ bool CRecursiveMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration
         /* strMthInArgs       */ strMthInArgs );
     #endif
 
-    bool bOk = QRecursiveMutex::try_lock_for(i_duration);
-
+    bool bLocked = QRecursiveMutex::try_lock_for(i_duration);
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -825,8 +803,7 @@ bool CRecursiveMutex::try_lock_until(std::chrono::time_point<Clock, Duration> i_
 {
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
-    if( isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal) )
-    {
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString::number(i_timePoint.time_since_epoch());
     }
     CMethodTracer mthTracer(
@@ -841,16 +818,14 @@ bool CRecursiveMutex::try_lock_until(std::chrono::time_point<Clock, Duration> i_
         /* strMthInArgs       */ strMthInArgs );
     #endif
 
-    bool bOk = QRecursiveMutex::try_lock_until(i_timePoint);
-
+    bool bLocked = QRecursiveMutex::try_lock_until(i_timePoint);
+    if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
-    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal))
-    {
-        mthTracer.setMethodReturn(bOk);
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn(bLocked);
     }
     #endif
-
-    return bOk;
+    return bLocked;
 }
 
 //------------------------------------------------------------------------------
@@ -874,7 +849,17 @@ void CRecursiveMutex::unlock()
         /* strMthInArgs       */ "" );
     #endif
 
-    return QRecursiveMutex::unlock();
+    QRecursiveMutex::unlock();
+    m_iLockCount--;
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Returns true if the mutex is locked, false otherwise.
+*/
+bool CRecursiveMutex::isLocked() const
+//------------------------------------------------------------------------------
+{
+    return (m_iLockCount > 0);
 }
 
 /*==============================================================================
@@ -894,18 +879,14 @@ bool CRecursiveMutex::isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDeta
 //------------------------------------------------------------------------------
 {
     bool bIsActive = false;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(i_eFilterDetailLevel) )
-    {
+    if (m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(i_eFilterDetailLevel)) {
         bIsActive = true;
     }
-    else if( m_pTrcMthFile != nullptr && m_eTrcMthFileDetailLevel >= i_eFilterDetailLevel )
-    {
+    else if (m_pTrcMthFile != nullptr && m_eTrcMthFileDetailLevel >= i_eFilterDetailLevel) {
         bIsActive = true;
     }
     #endif
-
     return bIsActive;
 }
 
@@ -918,18 +899,14 @@ EMethodTraceDetailLevel CRecursiveMutex::getMethodTraceDetailLevel() const
 //------------------------------------------------------------------------------
 {
     EMethodTraceDetailLevel eDetailLevel = EMethodTraceDetailLevel::None;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         eDetailLevel = m_pTrcAdminObj->getMethodCallsTraceDetailLevel();
     }
-    else if( m_pTrcMthFile != nullptr )
-    {
+    else if (m_pTrcMthFile != nullptr) {
         eDetailLevel = m_eTrcMthFileDetailLevel;
     }
     #endif
-
     return eDetailLevel;
 }
 
@@ -959,13 +936,11 @@ CMutexLocker::CMutexLocker(CMutex* i_pMutex) :
 //------------------------------------------------------------------------------
     m_pMtx(i_pMutex)
 {
-    if( m_pMtx != nullptr )
-    {
+    if (m_pMtx != nullptr) {
         #ifdef ZS_TRACE_MUTEXES
         m_eTrcMthFileDetailLevel = m_pMtx->traceMethodFileDetailLevel();
         m_pTrcMthFile = m_pMtx->traceMethodFile();
-        if( m_pTrcMthFile == nullptr )
-        {
+        if (m_pTrcMthFile == nullptr) {
             m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
         }
         CMethodTracer mthTracer(
@@ -979,7 +954,6 @@ CMutexLocker::CMutexLocker(CMutex* i_pMutex) :
             /* strMethod          */ "ctor",
             /* strMthInArgs       */ "" );
         #endif
-
         m_pMtx->lock();
     }
 }
@@ -1001,13 +975,11 @@ CMutexLocker::CMutexLocker(CRecursiveMutex* i_pMutex) :
 //------------------------------------------------------------------------------
     m_pRecursiveMtx(i_pMutex)
 {
-    if( m_pRecursiveMtx != nullptr )
-    {
+    if (m_pRecursiveMtx != nullptr) {
         #ifdef ZS_TRACE_MUTEXES
         m_eTrcMthFileDetailLevel = m_pRecursiveMtx->traceMethodFileDetailLevel();
         m_pTrcMthFile = m_pRecursiveMtx->traceMethodFile();
-        if( m_pTrcMthFile == nullptr )
-        {
+        if (m_pTrcMthFile == nullptr) {
             m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
         }
         CMethodTracer mthTracer(
@@ -1021,7 +993,6 @@ CMutexLocker::CMutexLocker(CRecursiveMutex* i_pMutex) :
             /* strMethod          */ "ctor",
             /* strMthInArgs       */ "" );
         #endif
-
         m_pRecursiveMtx->lock();
     }
 }
@@ -1034,8 +1005,7 @@ CMutexLocker::CMutexLocker(CRecursiveMutex* i_pMutex) :
 CMutexLocker::~CMutexLocker()
 //------------------------------------------------------------------------------
 {
-    if( m_pMtx != nullptr || m_pRecursiveMtx != nullptr )
-    {
+    if ((m_pMtx != nullptr) || (m_pRecursiveMtx != nullptr)) {
         #ifdef ZS_TRACE_MUTEXES
         CMethodTracer mthTracer(
             /* pAdminObj          */ m_pTrcAdminObj,
@@ -1049,29 +1019,21 @@ CMutexLocker::~CMutexLocker()
             /* strMthInArgs       */ "" );
         #endif
 
-        if( m_pMtx != nullptr )
-        {
+        if (m_pMtx != nullptr) {
             m_pMtx->unlock();
         }
-        else if( m_pRecursiveMtx != nullptr )
-        {
+        else if (m_pRecursiveMtx != nullptr) {
             m_pRecursiveMtx->unlock();
         }
-
         #ifdef ZS_TRACE_MUTEXES
-        if( m_pTrcAdminObj != nullptr )
-        {
+        if (m_pTrcAdminObj != nullptr) {
             mthTracer.onAdminObjAboutToBeReleased();
             CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
         }
-        m_eTrcMthFileDetailLevel = static_cast<EMethodTraceDetailLevel>(0);
         m_pTrcMthFile = nullptr;
         m_pTrcAdminObj = nullptr;
         #endif
     }
-
-    m_pMtx = nullptr;
-    m_pRecursiveMtx = nullptr;
 }
 
 /*==============================================================================
@@ -1083,17 +1045,14 @@ public: // instance methods
 
     @return Name of the object.
 */
-//------------------------------------------------------------------------------
 QString CMutexLocker::objectName() const
+//------------------------------------------------------------------------------
 {
     QString strObjName;
-
-    if( m_pMtx != nullptr )
-    {
+    if (m_pMtx != nullptr) {
         strObjName = m_pMtx->objectName();
     }
-    else if( m_pRecursiveMtx != nullptr )
-    {
+    else if (m_pRecursiveMtx != nullptr) {
         strObjName = m_pRecursiveMtx->objectName();
     }
     return strObjName;
@@ -1124,12 +1083,10 @@ void CMutexLocker::relock()
         /* strMthInArgs       */ "" );
     #endif
 
-    if( m_pMtx != nullptr )
-    {
+    if (m_pMtx != nullptr) {
         m_pMtx->lock();
     }
-    else if( m_pRecursiveMtx != nullptr )
-    {
+    else if (m_pRecursiveMtx != nullptr) {
         m_pRecursiveMtx->lock();
     }
 }
@@ -1155,12 +1112,10 @@ void CMutexLocker::unlock()
         /* strMthInArgs       */ "" );
     #endif
 
-    if( m_pMtx != nullptr )
-    {
+    if (m_pMtx != nullptr) {
         m_pMtx->unlock();
     }
-    else if( m_pRecursiveMtx != nullptr )
-    {
+    else if (m_pRecursiveMtx != nullptr) {
         m_pRecursiveMtx->unlock();
     }
 }
@@ -1182,18 +1137,14 @@ bool CMutexLocker::isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDetailL
 //------------------------------------------------------------------------------
 {
     bool bIsActive = false;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr && m_pTrcAdminObj->areMethodCallsActive(i_eFilterDetailLevel) )
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, i_eFilterDetailLevel)) {
         bIsActive = true;
     }
-    else if( m_pTrcMthFile != nullptr && m_eTrcMthFileDetailLevel >= i_eFilterDetailLevel )
-    {
+    else if (m_pTrcMthFile != nullptr && m_eTrcMthFileDetailLevel >= i_eFilterDetailLevel) {
         bIsActive = true;
     }
     #endif
-
     return bIsActive;
 }
 
@@ -1206,18 +1157,14 @@ EMethodTraceDetailLevel CMutexLocker::getMethodTraceDetailLevel() const
 //------------------------------------------------------------------------------
 {
     EMethodTraceDetailLevel eDetailLevel = EMethodTraceDetailLevel::None;
-
     #ifdef ZS_TRACE_MUTEXES
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         eDetailLevel = m_pTrcAdminObj->getMethodCallsTraceDetailLevel();
     }
-    else if( m_pTrcMthFile != nullptr )
-    {
+    else if (m_pTrcMthFile != nullptr) {
         eDetailLevel = m_eTrcMthFileDetailLevel;
     }
     #endif
-
     return eDetailLevel;
 }
 

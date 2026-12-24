@@ -2074,6 +2074,8 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
 
     if( strOperation.startsWith("IdxTree.add",Qt::CaseInsensitive) )
     {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+
         QString strKeyInTreeToBeAdded;
 
         strKeyInTreeToBeAdded = strOperation;
@@ -2213,6 +2215,8 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
 
     if( strOperation.startsWith("delete",Qt::CaseInsensitive) )
     {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+
         QString strKeyInTreeToBeRemoved;
 
         strKeyInTreeToBeRemoved = strOperation;
@@ -2319,6 +2323,8 @@ void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
 
     if( strOperation.startsWith("IdxTree.move",Qt::CaseInsensitive) )
     {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+
         QString strArgs;
 
         strArgs = strOperation;
@@ -2432,6 +2438,8 @@ void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
 
     if( strOperation.startsWith("IdxTree.copy",Qt::CaseInsensitive) )
     {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+
         QString strArgs;
 
         strArgs = strOperation;
@@ -2548,6 +2556,8 @@ void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
 
     if( strOperation.startsWith("IdxTree.rename",Qt::CaseInsensitive) )
     {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+
         QString strArgs;
 
         strArgs = strOperation;

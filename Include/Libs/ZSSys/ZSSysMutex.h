@@ -69,12 +69,15 @@ public: // instance methods
     template <typename Clock, typename Duration>
     bool try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint);
     void unlock();
+    bool isLocked() const;
 public: // auxiliary methods
     bool isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDetailLevel ) const;
     EMethodTraceDetailLevel getMethodTraceDetailLevel() const;
 private: // instance members
     /*!< Descriptive name of the mutex. */
     QString m_strObjName;
+    /*! Flag indicated whether the mutex is locked. */
+    int m_iLockCount = 0;
     #ifdef ZS_TRACE_MUTEXES
     /*<! Trace detail level used if the method trace of the client got to be output
          directly to a trace method file and not through the trace server. */
@@ -116,12 +119,15 @@ public: // instance methods
     template <typename Clock, typename Duration>
     bool try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint);
     void unlock();
+    bool isLocked() const;
 public: // auxiliary methods
     bool isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDetailLevel ) const;
     EMethodTraceDetailLevel getMethodTraceDetailLevel() const;
 private: // instance members
-    /*!< Descriptive name of the mutex. */
+    /*! Descriptive name of the mutex. */
     QString m_strObjName;
+    /*! Flag indicated whether the mutex is locked. */
+    int m_iLockCount = 0;
     #ifdef ZS_TRACE_MUTEXES
     /*<! Trace detail level used if the method trace of the client got to be output
          directly to a trace method file and not through the trace server. */

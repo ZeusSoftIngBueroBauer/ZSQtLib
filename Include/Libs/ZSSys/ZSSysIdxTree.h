@@ -239,11 +239,12 @@ signals:
         @note The index of the entry in the index tree remains the same. */
     void treeEntryRenamed();
 public: // instance methods
+    void setConcurrentAccess(EConcurrentAccess i_concurrentAccess);
     EConcurrentAccess concurrentAccess() const;
-    /*! Returns a pointer to the mutex used to protect the index tree if access by different threads. */
-    CRecursiveMutex* mutex() { return m_pMtx; }
+    CRecursiveMutex* mutex();
     Q_INVOKABLE void lock();
     Q_INVOKABLE void unlock();
+    void checkCorrectLockIfConcurrentAccess() const;
 public: // instance methods
     /*! Returns the string used to separate the nodes within the entries path. */
     QString nodeSeparator() const { return m_strNodeSeparator; }
@@ -322,26 +323,14 @@ protected: // overrridables
     virtual void clone(CIdxTreeEntry* i_pTreeEntryOther);
     virtual void clear(CIdxTreeEntry* i_pBranch);
 public: // instance methods for testing
-    /*! Returns the map with pointers to all tree entries.
-        When using this method and accessing the individual elements in the map,
-        special caution is required in multithreaded applications and you may need
-        to lock the index tree before accessing the elements and unlock the tree afterwards. */
-    QMap<QString, CIdxTreeEntry*>& treeEntriesMap() { return m_mappTreeEntries; }
-    /*! Returns the vector with pointers to all tree entries.
-        When using this method and accessing the individual elements in the map,
-        special caution is required in multithreaded applications and you may need
-        to lock the index tree before accessing the elements and unlock the tree afterwards. */
-    QVector<CIdxTreeEntry*>& treeEntriesVec() { return m_arpTreeEntries; }
-    /*! Returns the map with free indices in the vector of entries.
-        When using this method and accessing the individual elements in the map,
-        special caution is required in multithreaded applications and you may need
-        to lock the index tree before accessing the elements and unlock the tree afterwards. */
-    QMap<int, int>& freeIdxsMap() { return m_mapFreeIdxs; }
+    QMap<QString, CIdxTreeEntry*>& treeEntriesMap();
+    QVector<CIdxTreeEntry*>& treeEntriesVec();
+    QMap<int, int>& freeIdxsMap();
 public: // iterator methods
     iterator begin( iterator::ETraversalOrder i_traversalOrder = iterator::ETraversalOrder::Index );
     iterator end();
-public: // overridable instance methods (used by friend class CIdxTreeEntry and its derivates to avoid that the tree entry base classes must inherit QObject to emit signals)
-    virtual void onTreeEntryChanged( CIdxTreeEntry* i_pTreeEntry );
+public: // overridable instance methods
+    virtual void onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry);
 protected: // instance methods (tracing of signals)
     void emit_treeEntryAdded(const QString& i_strKeyInTree);
     void emit_treeEntryChanged(const QString& i_strKeyInTree);

@@ -407,6 +407,8 @@ void CIdxTreeModel::setIdxTree(CIdxTree* i_pIdxTree)
                 ||  (m_pIdxTreeOrig->concurrentAccess() != CIdxTree::EConcurrentAccess::None))
             {
                 m_pIdxTreeClone = m_pIdxTreeOrig->clone();
+                // The cloned index tree is only access by the model:
+                m_pIdxTreeClone->setConcurrentAccess(CIdxTree::EConcurrentAccess::None);
             }
             // Inform the model about the added tree nodes.
             // Start with the root entry:
