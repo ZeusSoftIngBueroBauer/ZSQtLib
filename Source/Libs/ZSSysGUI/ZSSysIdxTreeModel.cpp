@@ -357,6 +357,7 @@ void CIdxTreeModel::setIdxTree(CIdxTree* i_pIdxTree)
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
         if (i_pIdxTree != nullptr) {
+            CIdxTreeLocker idxTreeLocker(i_pIdxTree);
             int iNumberOfEntries = i_pIdxTree->treeEntriesMap().size();
             strMthInArgs += " [" + QString::number(iNumberOfEntries) + "]";
         }
@@ -406,8 +407,8 @@ void CIdxTreeModel::setIdxTree(CIdxTree* i_pIdxTree)
             if (    (m_pIdxTreeOrig->thread() != this->thread())
                 ||  (m_pIdxTreeOrig->concurrentAccess() != CIdxTree::EConcurrentAccess::None))
             {
-                m_pIdxTreeClone = m_pIdxTreeOrig->clone();
-                // The cloned index tree is only access by the model:
+                m_pIdxTreeClone = m_pIdxTreeOrig->clone(m_pIdxTreeOrig->objectName() + "-Clone");
+                // The cloned index tree is only accessed by the model:
                 m_pIdxTreeClone->setConcurrentAccess(CIdxTree::EConcurrentAccess::None);
             }
             // Inform the model about the added tree nodes.
@@ -858,6 +859,12 @@ void CIdxTreeModel::onIdxTreeEntryChanged(const QString& i_strKeyInTree)
     // method has to be implemented by derived classes.
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
     if (pTreeEntry != nullptr) {
+        if (m_pIdxTreeClone != nullptr) {
+            CIdxTreeEntry* pTreeEntryOrig = m_pIdxTreeOrig->findEntry(i_strKeyInTree);
+            if (pTreeEntryOrig != nullptr) {
+                pTreeEntry->assign(*pTreeEntryOrig);
+            }
+        }
         QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
         QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
         emit_dataChanged(modelIdxTL, modelIdxBR);
@@ -951,23 +958,25 @@ void CIdxTreeModel::onIdxTreeEntryAboutToBeMoved(
 
     CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTreeOld);
-    //CIdxTreeEntry* pSourceParentBranch = pTreeEntry->parentBranch();
-    //int indexInParentOfSourceParentBranch = pSourceParentBranch->isRoot() ? 0 : pSourceParentBranch->indexInParentBranch();
-    QModelIndex modelIdxSourceParentBranch = index(i_strKeyInTreeOld, 0);
-
+    CIdxTreeEntry* pSourceParentBranch = pTreeEntry->parentBranch();
     CIdxTreeEntry* pTargetParentBranch = findBranch(i_strTargetBranchPath);
-    int indexInParentOfTargetParentBranch = pTargetParentBranch->isRoot() ? 0 : pTargetParentBranch->indexInParentBranch();
-    QModelIndex modelIdxTargetParentBranch = _createIndex(indexInParentOfTargetParentBranch, 0, pTargetParentBranch);
-
-    m_bEndMoveRowsPending = _beginMoveRows(
-        modelIdxSourceParentBranch, i_idxInSourceBranch, i_idxInSourceBranch,
-        modelIdxTargetParentBranch, i_idxInTargetBranch);
-
-    if (!m_bEndMoveRowsPending) {
-        QString strAddErrInfo = "Could not move row " + i_strKeyInTreeOld +
-            " from index " + QString::number(i_idxInSourceBranch) +
-            " to " + i_strTargetBranchPath + " with index " + QString::number(i_idxInTargetBranch);
-        throw CException(__FILE__, __LINE__, EResultInvalidMethodCall, strAddErrInfo);
+    if ((pTreeEntry != nullptr) && (pSourceParentBranch != nullptr) && (pTargetParentBranch != nullptr)) {
+        int indexInParentOfSourceParentBranch = pSourceParentBranch->isRoot() ? 0 : pSourceParentBranch->indexInParentBranch();
+        QModelIndex modelIdxSourceParentBranch = _createIndex(indexInParentOfSourceParentBranch, 0, pSourceParentBranch);
+        int indexInParentOfTargetParentBranch = pTargetParentBranch->isRoot() ? 0 : pTargetParentBranch->indexInParentBranch();
+        QModelIndex modelIdxTargetParentBranch = _createIndex(indexInParentOfTargetParentBranch, 0, pTargetParentBranch);
+        m_bEndMoveRowsPending = _beginMoveRows(
+            modelIdxSourceParentBranch, i_idxInSourceBranch, i_idxInSourceBranch,
+            modelIdxTargetParentBranch, i_idxInTargetBranch);
+        if (m_pIdxTreeClone != nullptr) {
+            m_pIdxTreeClone->move(pTreeEntry, pTargetParentBranch, i_idxInTargetBranch);
+        }
+        if (!m_bEndMoveRowsPending) {
+            QString strAddErrInfo = "Could not move row " + i_strKeyInTreeOld +
+                " from index " + QString::number(i_idxInSourceBranch) +
+                " to " + i_strTargetBranchPath + " with index " + QString::number(i_idxInTargetBranch);
+            throw CException(__FILE__, __LINE__, EResultInvalidMethodCall, strAddErrInfo);
+        }
     }
 }
 
@@ -1014,8 +1023,11 @@ void CIdxTreeModel::onIdxTreeEntryAboutToBeRenamed(
     CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
     if (pTreeEntry != nullptr) {
-        QModelIndex modelIdxTL = index(i_strKeyInTree, 0);
-        QModelIndex modelIdxBR = index(i_strKeyInTree, columnCount()-1);
+        if (m_pIdxTreeClone != nullptr) {
+            m_pIdxTreeClone->rename(pTreeEntry, i_strNameNew);
+        }
+        QModelIndex modelIdxTL = _createIndex(pTreeEntry->indexInParentBranch(), 0, pTreeEntry);
+        QModelIndex modelIdxBR = _createIndex(pTreeEntry->indexInParentBranch(), columnCount()-1, pTreeEntry);
         emit_dataChanged(modelIdxTL, modelIdxBR);
         m_bEndRenameRowsPending = true;
     }
@@ -2820,6 +2832,7 @@ void CIdxTreeModel::traceInternalStates(
     }
     QString strRuntimeInfo;
     if (i_strFilter.isEmpty() || i_strFilter.contains("IdxTree")) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
         if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
         else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
         else strRuntimeInfo = " . ";

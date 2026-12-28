@@ -54,7 +54,6 @@ protected: // ctor
         ZS::System::CIdxTreeEntry::EEntryType i_entryType,
         const QString& i_strName,
         CTestStepGroup* i_pTSGrpParent );
-    CAbstractTestStepIdxTreeEntry(const CAbstractTestStepIdxTreeEntry& i_other);
 public: // dtor
     virtual ~CAbstractTestStepIdxTreeEntry();
 signals:

@@ -183,7 +183,8 @@ CMainWindow::CMainWindow(
     m_pDockWdgtIdxTree->setAllowedAreas(Qt::LeftDockWidgetArea|Qt::RightDockWidgetArea);
 
     // The index tree to be tested will be assigned to the model during runtime.
-    m_pWdgtIdxTree = new CWdgtIdxTree(CTest::c_strTrcAdmObjIdxTreeName);
+    CIdxTreeModel* pModel = new CIdxTreeModel(CTest::c_strTrcAdmObjIdxTreeName, true);
+    m_pWdgtIdxTree = new CWdgtIdxTree(pModel);
     m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryNameDecorated);
     m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryTypeImageUrl);
     m_pWdgtIdxTree->treeView()->hideColumn(CIdxTreeModel::EColumnTreeEntryTypeIcon);

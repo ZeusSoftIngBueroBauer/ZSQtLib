@@ -71,10 +71,10 @@ public: // class methods
 public: // ctors and dtor
     CEnumeration(const QString& i_strNameSpace, const QString& i_strEnumName);
     CEnumeration(const QString& i_strNameSpace, const QString& i_strEnumName, const SEnumEntry* i_pEnumArr, int i_iArrLen);
-    CEnumeration(const CEnumeration& i_other);
     ~CEnumeration();
-public: // overridables of base class CidxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 public: // operators
     //CEnumeration& operator = ( const CEnumeration& i_other );
 public: // operators

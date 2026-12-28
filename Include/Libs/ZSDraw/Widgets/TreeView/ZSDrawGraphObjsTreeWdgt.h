@@ -38,13 +38,11 @@ class QSettings;
 class QHBoxLayout;
 class QVBoxLayout;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 }
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingView;
 class CTreeViewGraphObjs;
@@ -97,24 +95,22 @@ protected slots:
 private: // auxiliary methods (tracing)
     void emit_currentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
 protected: // instance members
-    CDrawingView* m_pDrawingView;
+    CDrawingView* m_pDrawingView = nullptr;
     QSize m_szBtns;
-    EViewMode m_viewMode;
-    QVBoxLayout* m_pLytMain;
-    QHBoxLayout* m_pLytHeadLine;
-    QPushButton* m_pBtnViewMode;
-    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents;
-    QPushButton* m_pBtnTreeViewExpandAll;
-    QPushButton* m_pBtnTreeViewCollapseAll;
-    QPushButton* m_pBtnSortOrder;
-    CTreeViewGraphObjs* m_pTreeView;
+    EViewMode m_viewMode = EViewMode::NavPanelOnly;
+    QVBoxLayout* m_pLytMain = nullptr;
+    QHBoxLayout* m_pLytHeadLine = nullptr;
+    QPushButton* m_pBtnViewMode = nullptr;
+    QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
+    QPushButton* m_pBtnTreeViewExpandAll = nullptr;
+    QPushButton* m_pBtnTreeViewCollapseAll = nullptr;
+    QPushButton* m_pBtnSortOrder = nullptr;
+    CTreeViewGraphObjs* m_pTreeView = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj;
+    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
 
 }; // class CWdgtGraphObjsTree
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObjsTreeWdgt_h

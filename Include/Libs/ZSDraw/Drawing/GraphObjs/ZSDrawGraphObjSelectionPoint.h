@@ -65,6 +65,7 @@ public: // overridables of base class QGraphicsItem
     int type() const override;
 public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 public: // instance methods
     void setLinkedObjectSelectionPoint(const SGraphObjSelectionPoint& i_selPt);
     SGraphObjSelectionPoint selectionPointAtLinkedObject() const;

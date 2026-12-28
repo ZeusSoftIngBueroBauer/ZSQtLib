@@ -112,31 +112,6 @@ CTestStep::CTestStep(
 }
 
 //------------------------------------------------------------------------------
-/*! @brief Copy constructor.
-
-    @note The doTestStep slot method of the copied test step is not connected
-          to the doTestStep signal. The test step method of the original test step
-          is not executed by the copied test step. Otherwise the same test step
-          woudl be executed twice.
-*/
-CTestStep::CTestStep(const CTestStep& i_other) :
-//------------------------------------------------------------------------------
-    CAbstractTestStepIdxTreeEntry(i_other),
-    m_strOperation(i_other.m_strOperation),
-    m_strDescription(i_other.m_strDescription),
-    m_hshConfigValues(i_other.m_hshConfigValues),
-    m_strInstruction(i_other.m_strInstruction),
-    m_strlstExpectedValues(i_other.m_strlstExpectedValues),
-    m_strlstResultValues(i_other.m_strlstResultValues),
-    m_fTimeTestStart_s(i_other.m_fTimeTestStart_s),
-    m_fTimeTestEnd_s(i_other.m_fTimeTestEnd_s),
-    m_bBreakpoint(i_other.m_bBreakpoint),
-    m_breakpointEnabled(i_other.m_breakpointEnabled)
-{
-    ++s_iInstCount;
-}
-
-//------------------------------------------------------------------------------
 /*! @brief Destroys the test step instance.
 */
 CTestStep::~CTestStep()
@@ -152,7 +127,32 @@ public: // overridables of base class CidxTreeEntry
 CIdxTreeEntry* CTestStep::clone() const
 //------------------------------------------------------------------------------
 {
-    return new CTestStep(*this);
+    CTestStep* pStep = new CTestStep(m_pTest, m_strName, m_strOperation, nullptr, "");
+    pStep->assign(*this);
+    return pStep;
+}
+
+//------------------------------------------------------------------------------
+void CTestStep::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CTestStep& other = dynamic_cast<const CTestStep&>(i_other);
+    m_strName = other.m_strName;
+    m_pTest = other.m_pTest;
+    m_enabled = other.m_enabled;
+    m_strToolTip = other.m_strToolTip;
+    m_testResult = other.m_testResult;
+    m_arDataRows = other.m_arDataRows;
+    m_strOperation = other.m_strOperation;
+    m_strDescription = other.m_strDescription;
+    m_hshConfigValues = other.m_hshConfigValues;
+    m_strInstruction = other.m_strInstruction;
+    m_strlstExpectedValues = other.m_strlstExpectedValues;
+    m_strlstResultValues = other.m_strlstResultValues;
+    m_fTimeTestStart_s = other.m_fTimeTestStart_s;
+    m_fTimeTestEnd_s = other.m_fTimeTestEnd_s;
+    m_bBreakpoint = other.m_bBreakpoint;
+    m_breakpointEnabled = other.m_breakpointEnabled;
 }
 
 /*==============================================================================

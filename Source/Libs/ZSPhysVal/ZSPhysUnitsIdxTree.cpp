@@ -201,26 +201,6 @@ CUnitsIdxTree::CUnitsIdxTree( CIdxTreeEntry* i_pRootTreeEntry ) :
 }
 
 //------------------------------------------------------------------------------
-CUnitsIdxTree::CUnitsIdxTree(const CUnitsIdxTree& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTree(i_other)
-{
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "ctor",
-        /* strMethodInArgs    */ i_other.objectName() );
-
-    if (s_pTheInst != nullptr) {
-        throw CException(
-            __FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated,
-            NameSpace() + "::" + ClassName() + "::ctor");
-    }
-    s_pTheInst = this;
-    m_iRefCount = 1;
-}
-
-//------------------------------------------------------------------------------
 CUnitsIdxTree::~CUnitsIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -264,7 +244,7 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CUnitsIdxTree::clone(bool i_bIncludeChilds) const
+CIdxTree* CUnitsIdxTree::clone(const QString& i_strObjName, bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
     throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);

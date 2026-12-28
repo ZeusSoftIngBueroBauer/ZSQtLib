@@ -57,10 +57,9 @@ public: // class methods
     static int ReleaseInstance();
 public: // ctors and dtor
     CUnitsIdxTree(ZS::System::CIdxTreeEntry* i_pRootTreeEntry = nullptr);
-    CUnitsIdxTree(const CUnitsIdxTree& i_other);
     ~CUnitsIdxTree();
 public: // must overridables of base class CIdxTree
-    ZS::System::CIdxTree* clone(bool i_bIncludeChilds = false) const override;
+    ZS::System::CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods

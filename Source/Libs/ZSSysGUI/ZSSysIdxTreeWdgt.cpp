@@ -27,7 +27,7 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysIdxTreeWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeViewWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContentWdgt.h"
-//#include "ZSSysGUI/ZSSysIdxTreeModelEntry.h"
+#include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
 #include "ZSSysGUI/ZSSysIdxTreeModel.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysEnumEntry.h"
@@ -88,17 +88,17 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTree::CWdgtIdxTree(
-    const QString& i_strName, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags ) :
+    CIdxTreeModel* i_pModel, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
+    QWidget(i_pWdgtParent, i_wflags),
     m_szBtns(24, 24)
 {
-    setObjectName(i_strName);
+    setObjectName(i_pModel == nullptr ? "TestSteps" : i_pModel->objectName());
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Name: " + i_strName;
+        strMthInArgs = "Model: " + QString(i_pModel == nullptr ? "null" : i_pModel->objectName());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -146,7 +146,7 @@ CWdgtIdxTree::CWdgtIdxTree(
     // <TreeView>
     //-----------
 
-    m_pWdgtTreeView = new CWdgtIdxTreeView(i_strName, nullptr);
+    m_pWdgtTreeView = new CWdgtIdxTreeView(i_pModel, nullptr);
     m_pWdgtTreeView->setExcludeLeaves(m_viewMode != EViewMode::NavPanelOnly);
     m_pWdgtTreeView->setMinimumWidth(50);
     m_pSplitter->addWidget(m_pWdgtTreeView);
@@ -220,23 +220,19 @@ void CWdgtIdxTree::setIdxTree(CIdxTree* i_pIdxTree)
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_pIdxTree != i_pIdxTree) {
-        if (m_pIdxTree != nullptr) {
-            QObject::disconnect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CWdgtIdxTree::onIdxTreeAboutToBeDestroyed);
-        }
-        m_pIdxTree = i_pIdxTree;
-        if (m_pIdxTree != nullptr) {
-            QObject::connect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CWdgtIdxTree::onIdxTreeAboutToBeDestroyed);
-        }
+    if (m_pWdgtTreeView != nullptr) {
         m_pWdgtTreeView->setIdxTree(i_pIdxTree);
-        if (m_pWdgtTableViewBranchContent != nullptr) {
-            m_pWdgtTableViewBranchContent->setIdxTree(i_pIdxTree);
-        }
     }
+    if (m_pWdgtTableViewBranchContent != nullptr) {
+        m_pWdgtTableViewBranchContent->setIdxTree(i_pIdxTree);
+    }
+}
+
+//------------------------------------------------------------------------------
+CIdxTree* CWdgtIdxTree::idxTree()
+//------------------------------------------------------------------------------
+{
+    return m_pWdgtTreeView == nullptr ? nullptr : m_pWdgtTreeView->idxTree();
 }
 
 /*==============================================================================
@@ -261,7 +257,8 @@ void CWdgtIdxTree::setViewMode( EViewMode i_viewMode )
         m_viewMode = i_viewMode;
         m_pWdgtTreeView->setExcludeLeaves(m_viewMode != EViewMode::NavPanelOnly);
         if (m_viewMode == EViewMode::NavPanelAndBranchContent) {
-            m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(m_pIdxTree);
+            CIdxTreeBranchContentModel* pModel = new CIdxTreeBranchContentModel(objectName());
+            pModel->setIdxTree(idxTree());
             m_pSplitter->addWidget(m_pWdgtTableViewBranchContent);
         }
         else {
@@ -341,23 +338,4 @@ void CWdgtIdxTree::onTreeViewCurrentRowChanged(
             }
         }
     }
-}
-
-/*==============================================================================
-protected slots:
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CWdgtIdxTree::onIdxTreeAboutToBeDestroyed()
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeAboutToBeDestroyed",
-        /* strMethodInArgs    */ "" );
-    #endif
-
-    m_pIdxTree = nullptr;
 }

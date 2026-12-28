@@ -74,71 +74,63 @@ CEnumeration::CEnumeration(
 }
 
 //------------------------------------------------------------------------------
-CEnumeration::CEnumeration(const CEnumeration& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTreeEntry(i_other),
-    m_bMaxEnumEntryIndexDirty(i_other.m_bMaxEnumEntryIndexDirty),
-    m_iMaxEnumEntryIndex(i_other.m_iMaxEnumEntryIndex),
-    m_bMaxEnumEntryStrAliasCountDirty(i_other.m_bMaxEnumEntryStrAliasCountDirty),
-    m_iMaxEnumEntryStrAliasCount(i_other.m_iMaxEnumEntryStrAliasCount)
-{
-    for (int idx = 0; idx < i_other.m_arpEntries.size(); idx++) {
-        const SEnumEntry* pEntry = i_other.m_arpEntries[idx];
-        if (pEntry != nullptr) {
-            setEntry(*pEntry);
-        }
-    }
-}
-
-//------------------------------------------------------------------------------
 CEnumeration::~CEnumeration()
 //------------------------------------------------------------------------------
 {
-    if( m_arpEntries.size() > 0 )
-    {
-        SEnumEntry* pEntry;
-        int         idx;
-
-        for( idx = m_arpEntries.size()-1; idx >= 0; idx-- )
-        {
-            pEntry = m_arpEntries[idx];
-
-            try
-            {
+    if (m_arpEntries.size() > 0) {
+        for (int idx = m_arpEntries.size()-1; idx >= 0; idx--) {
+            SEnumEntry* pEntry = m_arpEntries[idx];
+            try {
                 delete pEntry;
             }
-            catch(...)
-            {
+            catch (...) {
             }
             pEntry = nullptr;
             m_arpEntries[idx] = nullptr;
         }
     }
-
-    //m_strNameSpace;
-    //m_arpEntries;
-    m_bMaxEnumEntryIndexDirty = false;
-    m_iMaxEnumEntryIndex = 0;
-    m_bMaxEnumEntryStrAliasCountDirty = false;
-    m_iMaxEnumEntryStrAliasCount = 0;
-
-} // dtor
+}
 
 /*==============================================================================
-public: // operators
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
-////------------------------------------------------------------------------------
-//CEnumeration& CEnumeration::operator = ( const CEnumeration& i_other )
-////------------------------------------------------------------------------------
-//{
-//    m_strNameSpace = i_other.m_strNameSpace;
-//
-//    throw CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-//
-//    return *this;
-//
-//} // operator =
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CEnumeration::clone() const
+//------------------------------------------------------------------------------
+{
+    CEnumeration* pEnum = new CEnumeration("", m_strName);
+    pEnum->assign(*this);
+    return pEnum;
+}
+
+//------------------------------------------------------------------------------
+void CEnumeration::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CEnumeration& other = dynamic_cast<const CEnumeration&>(i_other);
+    m_strName = other.name();
+    m_bMaxEnumEntryIndexDirty = other.m_bMaxEnumEntryIndexDirty;
+    m_iMaxEnumEntryIndex = other.m_iMaxEnumEntryIndex;
+    m_bMaxEnumEntryStrAliasCountDirty = other.m_bMaxEnumEntryStrAliasCountDirty;
+    m_iMaxEnumEntryStrAliasCount = other.m_iMaxEnumEntryStrAliasCount;
+
+    m_arpEntries.resize(other.m_arpEntries.size());
+    for (int idx = 0; idx < other.m_arpEntries.size(); idx++) {
+        const SEnumEntry* pEntry = const_cast<const SEnumEntry*>(other.m_arpEntries[idx]);
+        setEntry(
+            /* idx            */ pEntry->m_iEnumerator,
+            /* strlstValNames */ pEntry->m_strlstNames,
+            /* val            */ pEntry->m_val,
+            /* validity       */ pEntry->m_validity );
+        if (pEntry->m_iEnumerator > m_iMaxEnumEntryIndex) {
+            m_iMaxEnumEntryIndex = pEntry->m_iEnumerator;
+        }
+        if (pEntry->m_strlstNames.size() > m_iMaxEnumEntryStrAliasCount) {
+            m_iMaxEnumEntryStrAliasCount = pEntry->m_strlstNames.size();
+        }
+    }
+}
 
 /*==============================================================================
 public: // operators
@@ -168,18 +160,6 @@ bool CEnumeration::operator != ( const CEnumeration& i_other ) const
 //------------------------------------------------------------------------------
 {
     return !(*this == i_other);
-}
-
-/*==============================================================================
-public: // instance methods
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-CIdxTreeEntry* CEnumeration::clone() const
-//------------------------------------------------------------------------------
-{
-    // The clone will also have the same object identifier.
-    return new CEnumeration(*this);
 }
 
 /*==============================================================================

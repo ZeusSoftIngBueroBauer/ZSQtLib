@@ -160,15 +160,8 @@ public: // ctors and dtor
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTreeBranchContentModel::CIdxTreeBranchContentModel( QObject* i_pObjParent ) :
-//------------------------------------------------------------------------------
-    CIdxTreeBranchContentModel(nullptr, i_pObjParent)
-{
-}
-
-//------------------------------------------------------------------------------
 CIdxTreeBranchContentModel::CIdxTreeBranchContentModel(
-    CIdxTree* i_pIdxTree,
+    const QString& i_strName,
     QObject* i_pObjParent,
     EMethodTraceDetailLevel i_eTrcDetailLevel,
     EMethodTraceDetailLevel i_eTrcDetailLevelNoisyMethods ) :
@@ -178,7 +171,7 @@ CIdxTreeBranchContentModel::CIdxTreeBranchContentModel(
 {
     fillRoleNames();
 
-    setObjectName( QString(i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName()) );
+    setObjectName(i_strName);
 
     #ifdef ZS_TRACE_GUI_MODELS
     // If the tree's parent is the trace server the detail level of trace outputs
@@ -189,7 +182,7 @@ CIdxTreeBranchContentModel::CIdxTreeBranchContentModel(
         NameSpace(), ClassName() + "::NoisyMethods", objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        strMthInArgs = "Name: " + i_strName;
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -197,10 +190,6 @@ CIdxTreeBranchContentModel::CIdxTreeBranchContentModel(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
     #endif
-
-    if (i_pIdxTree != nullptr) {
-        setIdxTree(i_pIdxTree);
-    }
 }
 
 //------------------------------------------------------------------------------
@@ -239,15 +228,17 @@ public: // instance methods
         Pointer to index tree to be used by model.
         The argument is of type QObject so that it can also be invoked by QML.
 */
-void CIdxTreeBranchContentModel::setIdxTree( QObject* i_pIdxTree )
+void CIdxTreeBranchContentModel::setIdxTree(CIdxTree* i_pIdxTree)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
-        if (m_pIdxTree != nullptr ) {
-            strMthInArgs += ", Orig: " + m_pIdxTree->objectName();
+        if (i_pIdxTree != nullptr) {
+            CIdxTreeLocker idxTreeLocker(i_pIdxTree);
+            int iNumberOfEntries = i_pIdxTree->treeEntriesMap().size();
+            strMthInArgs += " [" + QString::number(iNumberOfEntries) + "]";
         }
     }
     CMethodTracer mthTracer(
@@ -355,7 +346,7 @@ void CIdxTreeBranchContentModel::setIdxTree( QObject* i_pIdxTree )
     @note If you access the index tree and its entries and the index tree is
           modified by different threads you must lock and unlock the index tree.
 */
-QObject* CIdxTreeBranchContentModel::idxTree()
+CIdxTree* CIdxTreeBranchContentModel::idxTree()
 //------------------------------------------------------------------------------
 {
     return m_pIdxTree;

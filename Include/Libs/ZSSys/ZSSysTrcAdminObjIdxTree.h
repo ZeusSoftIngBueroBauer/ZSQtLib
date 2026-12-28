@@ -51,10 +51,9 @@ public: // ctors and dtor
         QObject* i_pObjParent = nullptr,
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelMutex = EMethodTraceDetailLevel::None );
-    CTrcAdminObjsIdxTree(const CTrcAdminObjsIdxTree& i_other);
     virtual ~CTrcAdminObjsIdxTree();
 public: // must overridables of base class CIdxTree
-    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
+    CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods to get and release admin objects

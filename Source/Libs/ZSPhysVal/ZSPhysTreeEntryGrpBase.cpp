@@ -132,6 +132,13 @@ CIdxTreeEntry* CUnitsTreeEntryGrpBase::clone() const
     return nullptr;
 }
 
+//------------------------------------------------------------------------------
+void CUnitsTreeEntryGrpBase::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+}
+
 /*==============================================================================
 public: // operators
 ==============================================================================*/

@@ -49,10 +49,10 @@ public: // ctors and dtor
         const QString& i_strOperation,
         CTestStepGroup* i_pTSGrpParent,
         const char* i_szDoTestStepSlotFct );
-    CTestStep(const CTestStep& i_other);
     virtual ~CTestStep();
-public: // overridables of base class CIdxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 signals:
     /*! @brief This signal is emitted to trigger the next step. */
     void doTestStep( ZS::Test::CTestStep* i_pTestStep );

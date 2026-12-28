@@ -46,6 +46,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
+class CIdxTreeModel;
 class CTreeViewIdxTree;
 
 //******************************************************************************
@@ -58,7 +59,7 @@ public: // class methods
     static QString ClassName() { return "CWdgtIdxTreeView"; }
 public: // ctors and dtor
     CWdgtIdxTreeView(
-        const QString& i_strName,
+        CIdxTreeModel* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags() );
     virtual ~CWdgtIdxTreeView();
@@ -68,7 +69,7 @@ public: // instance methods
     CTreeViewIdxTree* treeView() { return m_pTreeView; }
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
-    CIdxTree* idxTree() { return m_pIdxTree; }
+    CIdxTree* idxTree();
 public: // instance methods
     void setExcludeLeaves(bool i_bExcludeLeaves);
     bool areLeavesExcluded() const;
@@ -80,12 +81,9 @@ protected slots:
 protected slots:
     void onTreeViewSortOrderChanged(EIdxTreeSortOrder i_sortOrder);
     void onTreeViewCurrentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
 private: // auxiliary methods (tracing)
     void emit_currentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
 protected: // instance members
-    CIdxTree* m_pIdxTree = nullptr;
     QSize m_szBtns;
     QVBoxLayout* m_pLytMain = nullptr;
     QHBoxLayout* m_pLytHeadLine = nullptr;

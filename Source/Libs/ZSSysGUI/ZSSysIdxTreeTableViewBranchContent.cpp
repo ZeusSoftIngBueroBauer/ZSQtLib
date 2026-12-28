@@ -27,6 +27,7 @@ may result in using the software modules.
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
 #include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
 #include "ZSSysGUI/ZSSysGUIAux.h"
+#include "ZSSys/ZSSysIdxTree.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTrcAdminObj.h"
@@ -52,16 +53,16 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
-    const QString& i_strName, QWidget* i_pWdgtParent ) :
+    CIdxTreeBranchContentModel* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
     QTableView(i_pWdgtParent)
 {
-    setObjectName(i_strName);
+    setObjectName(i_pModel == nullptr ? "IdxTreeBranchContent" : i_pModel->objectName());
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Name: " + i_strName;
+        strMthInArgs = "Name: " + QString(i_pModel == nullptr ? "IdxTreeBranchContent" : i_pModel->objectName());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -69,12 +70,12 @@ CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-    //m_pModel = new CModelIdxTreeBranchContent(nullptr, nullptr);
+    //m_pModel = new CIdxTreeBranchContentModel(nullptr, nullptr);
 
     //setModel(m_pModel);
 
     //QObject::connect(
-    //    m_pModel, static_cast<void (CModelIdxTreeBranchContent::*)(EIdxTreeSortOrder)>(&CModelIdxTreeBranchContent::sortOrderChanged),
+    //    m_pModel, static_cast<void (CIdxTreeBranchContentModel::*)(EIdxTreeSortOrder)>(&CModelIdxTreeBranchContent::sortOrderChanged),
     //    this, &CTableViewIdxTreeBranchContent::onModelSortOrderChanged );
 
     setSelectionBehavior(QAbstractItemView::SelectItems);
@@ -221,20 +222,16 @@ void CTableViewIdxTreeBranchContent::setIdxTree( CIdxTree* i_pIdxTree )
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_pIdxTree != i_pIdxTree) {
-        if (m_pIdxTree != nullptr) {
-            QObject::disconnect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CTableViewIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
-        }
-        m_pIdxTree = i_pIdxTree;
-        if (m_pIdxTree != nullptr) {
-            QObject::connect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CTableViewIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed);
-        }
-        //m_pModel->setIdxTree(i_pIdxTree);
+    if (m_pModel != nullptr) {
+        m_pModel->setIdxTree(i_pIdxTree);
     }
+}
+
+//------------------------------------------------------------------------------
+CIdxTree* CTableViewIdxTreeBranchContent::idxTree()
+//------------------------------------------------------------------------------
+{
+    return m_pModel == nullptr ? nullptr : m_pModel->idxTree();
 }
 
 /*==============================================================================
@@ -607,23 +604,4 @@ void CTableViewIdxTreeBranchContent::onActionLeavePasteTriggered( bool i_bChecke
 
     if (m_modelIdxSelectedOnMousePressEvent.isValid()) {
     }
-}
-
-/*==============================================================================
-protected slots:
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CTableViewIdxTreeBranchContent::onIdxTreeAboutToBeDestroyed()
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeAboutToBeDestroyed",
-        /* strMethodInArgs    */ "" );
-    #endif
-
-    m_pIdxTree = nullptr;
 }

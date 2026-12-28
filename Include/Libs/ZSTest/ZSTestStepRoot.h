@@ -40,11 +40,10 @@ public: // class methods
     static QString ClassName() { return "CTestStepRoot"; }
 public: // ctors and dtor
     CTestStepRoot(CTest* i_pTest, const QString& i_strName);
-    CTestStepRoot(CTest* i_pTest, CTestStepIdxTree* i_pIdxTree, const QString& i_strName);
-    CTestStepRoot(const CTestStepRoot& i_other);
     virtual ~CTestStepRoot();
 public: // overridables of base class CidxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 public: // instance methods
     void onTestStepResultChanged(CAbstractTestStepIdxTreeEntry* i_pTreeEntry, const CEnumTestResult& i_testResult);
 public: // must overridables of base class CAbstractTestStepIdxTreeEntry

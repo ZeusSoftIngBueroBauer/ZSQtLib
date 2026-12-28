@@ -272,9 +272,26 @@ CIdxTreeEntry* CGraphObjPolygon::clone() const
 
     const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
     CGraphObjPolygon* pGraphObj = new CGraphObjPolygon(m_pDrawingScene, m_type, m_strName);
-    pGraphObj->setPolygon(getPolygon(drawingSize.unit()));
-    pGraphObj->setDrawSettings(m_drawSettings);
+    pGraphObj->assign(*this);
     return pGraphObj;
+}
+
+//------------------------------------------------------------------------------
+void CGraphObjPolygon::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "clone",
+        /* strAddInfo   */ "" );
+
+    const CGraphObjPolygon& other = dynamic_cast<const CGraphObjPolygon&>(i_other);
+    CGraphObj::assign(other);
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    setPolygon(other.getPolygon(drawingSize.unit()));
+    setDrawSettings(other.m_drawSettings);
 }
 
 /*==============================================================================

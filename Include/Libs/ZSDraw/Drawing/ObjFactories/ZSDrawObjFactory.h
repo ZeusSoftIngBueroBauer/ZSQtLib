@@ -101,6 +101,7 @@ public: // dtor
     virtual ~CObjFactory();
 public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 public: // interface methods
     virtual QString graphObjTypeName() const = 0;
     virtual QString graphObjNamePrefix() const = 0;

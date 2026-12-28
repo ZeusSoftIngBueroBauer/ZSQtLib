@@ -79,11 +79,14 @@ public: // type definitions and constants
     static EEntryType str2EntryType(const QString& i_strEntryType, int i_alias = EEnumEntryAliasStrUndefined);
 protected: // ctors and dtor
     CIdxTreeEntry(EEntryType i_entryType, const QString& i_strName);
-    CIdxTreeEntry(const CIdxTreeEntry& i_other);
+    CIdxTreeEntry(const CIdxTreeEntry& i_other) = delete;
 public:
     virtual ~CIdxTreeEntry();
-public: // overridable instance methods
+public: // operators
+    CIdxTreeEntry& operator=(const CIdxTreeEntry& i_other) = delete;
+public: // must overridables
     virtual CIdxTreeEntry* clone() const = 0;
+    virtual void assign(const CIdxTreeEntry& i_other) = 0;
 protected: // instance methods (for ctors and dtor)
     void setTree(CIdxTree* i_pIdxTree);
     void clearWithoutDelete();
@@ -217,10 +220,10 @@ class ZSSYSDLL_API CIdxTreeRootEntry : public CIdxTreeEntry
 {
 public: // ctors and dtor
     CIdxTreeRootEntry(const QString& i_strName);
-    CIdxTreeRootEntry(const CIdxTreeRootEntry& i_other);
     virtual ~CIdxTreeRootEntry();
 public: // overridable instance methods
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 };
 
 //******************************************************************************
@@ -229,10 +232,10 @@ class ZSSYSDLL_API CIdxTreeBranchEntry : public CIdxTreeEntry
 {
 public: // ctors and dtor
     CIdxTreeBranchEntry(const QString& i_strName);
-    CIdxTreeBranchEntry(const CIdxTreeBranchEntry& i_other);
     virtual ~CIdxTreeBranchEntry();
 public: // overridable instance methods
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 };
 
 //******************************************************************************
@@ -241,10 +244,10 @@ class ZSSYSDLL_API CIdxTreeLeaveEntry : public CIdxTreeEntry
 {
 public: // ctors and dtor
     CIdxTreeLeaveEntry(const QString& i_strName);
-    CIdxTreeLeaveEntry(const CIdxTreeLeaveEntry& i_other);
     virtual ~CIdxTreeLeaveEntry();
 public: // overridable instance methods
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 };
 
 } // namespace ZS::System

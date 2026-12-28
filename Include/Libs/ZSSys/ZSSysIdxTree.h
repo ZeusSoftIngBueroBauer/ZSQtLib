@@ -177,15 +177,13 @@ public: // ctors and dtor
         const QString& i_strNameOfDerivedClass = "",
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelMutex = EMethodTraceDetailLevel::None );
-protected:
-    CIdxTree(const CIdxTree& i_other);
 public:
     virtual ~CIdxTree();
 public:
     QString nameSpace() const;
     QString className() const;
 public: // must overridables
-    virtual CIdxTree* clone(bool i_bIncludeChilds = false) const = 0;
+    virtual CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const = 0;
 public: // instance methods
     void clear(); // keeps the root entry
 signals:
@@ -320,7 +318,7 @@ public: // instance methods
 protected: // instance methods
     void updateKeyInTree(CIdxTreeEntry* i_pTreeEntry);
 protected: // overrridables
-    virtual void clone(CIdxTreeEntry* i_pTreeEntryOther);
+    virtual void cloneTreeEntry(const CIdxTreeEntry* i_pTreeEntryOther);
     virtual void clear(CIdxTreeEntry* i_pBranch);
 public: // instance methods for testing
     QMap<QString, CIdxTreeEntry*>& treeEntriesMap();

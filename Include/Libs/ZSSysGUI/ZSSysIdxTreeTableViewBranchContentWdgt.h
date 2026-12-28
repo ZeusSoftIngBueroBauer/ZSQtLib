@@ -44,6 +44,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
+class CIdxTreeBranchContentModel;
 class CTableViewIdxTreeBranchContent;
 
 //******************************************************************************
@@ -56,7 +57,7 @@ public: // class methods
     static QString ClassName() { return "CWdgtIdxTreeTableViewBranchContent"; }
 public: // ctors and dtor
     CWdgtIdxTreeTableViewBranchContent(
-        CIdxTree* i_pIdxTree,
+        CIdxTreeBranchContentModel* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags() );
     virtual ~CWdgtIdxTreeTableViewBranchContent();
@@ -64,7 +65,7 @@ public: // instance methods
     CTableViewIdxTreeBranchContent* tableView() { return m_pTableViewBranchContent; }
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
-    CIdxTree* idxTree() { return m_pIdxTree; }
+    CIdxTree* idxTree();
 public: // overridables
     virtual void setKeyInTreeOfRootEntry( const QString& i_strKeyInTree );
     QString getKeyInTreeOfRootEntry() const;
@@ -73,10 +74,7 @@ protected slots:
     void onBtnSortOrderClicked( bool i_bChecked );
 protected slots:
     void onTableViewSortOrderChanged(EIdxTreeSortOrder i_sortOrder);
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree = nullptr;
     QSize m_szBtns;
     QVBoxLayout* m_pLytMain = nullptr;
     QHBoxLayout* m_pLytHeadLine = nullptr;

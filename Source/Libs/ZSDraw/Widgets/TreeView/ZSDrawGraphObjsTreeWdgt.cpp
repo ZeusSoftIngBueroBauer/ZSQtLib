@@ -107,19 +107,9 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
-    QWidget(i_pWdgtParent,i_wflags),
+    QWidget(i_pWdgtParent, i_wflags),
     m_pDrawingView(i_pDrawingView),
-    m_szBtns(24, 24),
-    m_viewMode(EViewMode::NavPanelOnly),
-    m_pLytMain(nullptr),
-    m_pLytHeadLine(nullptr),
-    m_pBtnViewMode(nullptr),
-    m_pBtnTreeViewResizeRowsAndColumnsToContents(nullptr),
-    m_pBtnTreeViewExpandAll(nullptr),
-    m_pBtnTreeViewCollapseAll(nullptr),
-    m_pBtnSortOrder(nullptr),
-    m_pTreeView(nullptr),
-    m_pTrcAdminObj(nullptr)
+    m_szBtns(24, 24)
 {
     setObjectName(i_pDrawingView->objectName());
 
@@ -127,12 +117,9 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
         NameSpace() + "::Widgets::TreeView", ClassName(), objectName());
 
     QString strMthInArgs;
-
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = i_pDrawingView->objectName();
     }
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
@@ -244,8 +231,7 @@ CWdgtGraphObjsTree::CWdgtGraphObjsTree(
         this, &CWdgtGraphObjsTree::onTreeViewCurrentRowChanged );
 
     m_pTreeView->resizeColumnToContents(CIdxTreeModel::EColumnTreeEntryName);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CWdgtGraphObjsTree::~CWdgtGraphObjsTree()
@@ -272,26 +258,11 @@ CWdgtGraphObjsTree::~CWdgtGraphObjsTree()
         m_pTreeView->selectionModel(), &QItemSelectionModel::currentRowChanged,
         this, &CWdgtGraphObjsTree::onTreeViewCurrentRowChanged );
 
-    if( m_pTrcAdminObj != nullptr )
-    {
+    if (m_pTrcAdminObj != nullptr) {
         mthTracer.onAdminObjAboutToBeReleased();
         CTrcServer::ReleaseTraceAdminObj(m_pTrcAdminObj);
     }
-
-    m_pDrawingView = nullptr;
-    m_szBtns = QSize(0, 0);
-    m_viewMode = static_cast<EViewMode>(0);
-    m_pLytMain = nullptr;
-    m_pLytHeadLine = nullptr;
-    m_pBtnViewMode = nullptr;
-    m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    m_pBtnTreeViewExpandAll = nullptr;
-    m_pBtnTreeViewCollapseAll = nullptr;
-    m_pBtnSortOrder = nullptr;
-    m_pTreeView = nullptr;
-    m_pTrcAdminObj = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 public: // instance methods
@@ -385,8 +356,7 @@ void CWdgtGraphObjsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( boo
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal))
-    {
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
         strMthInArgs = "Checked: " + bool2Str(i_bChecked);
     }
     CMethodTracer mthTracer(
@@ -396,7 +366,7 @@ void CWdgtGraphObjsTree::onBtnTreeViewResizeRowsAndColumnsToContentsClicked( boo
         /* strMethodInArgs    */ strMthInArgs );
 
     if( m_pTreeView != nullptr ) {
-        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ ) {
+        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
             m_pTreeView->resizeColumnToContents(idxClm);
         }
     }

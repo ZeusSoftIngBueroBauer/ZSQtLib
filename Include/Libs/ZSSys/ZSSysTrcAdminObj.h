@@ -126,10 +126,10 @@ protected: // ctors and dtor
         const QString& i_strClassName,
         const QString& i_strObjName,
         const QString& i_strTreeEntryName );
-    CTrcAdminObj(const CTrcAdminObj& i_other);
     virtual ~CTrcAdminObj();
-public: // overridables of base class CidxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 signals:
     /*! @brief Emitted if the name space has been changed. */
     void nameSpaceChanged( const QString& i_strNameSpace );

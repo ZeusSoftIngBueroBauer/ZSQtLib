@@ -52,10 +52,9 @@ public: // ctors and dtor
         CTest* i_pTest,
         const QString& i_strName = "",
         EConcurrentAccess i_concurrentAccess = EConcurrentAccess::None);
-    CTestStepIdxTree(const CTestStepIdxTree& i_other);
     virtual ~CTestStepIdxTree();
 public: // must overridables of base class CIdxTree
-    ZS::System::CIdxTree* clone(bool i_bIncludeChilds = false) const override;
+    CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods

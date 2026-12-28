@@ -285,11 +285,31 @@ CIdxTreeEntry* CGraphObjPixmap::clone() const
         /* strAddInfo   */ "" );
 
     CGraphObjPixmap* pGraphObj = new CGraphObjPixmap(m_pDrawingScene, m_strName);
-    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
-    pGraphObj->setRect(getRect(drawingSize.unit()));
-    pGraphObj->setDrawSettings(m_drawSettings);
-    pGraphObj->setImageFilePath(m_strImgFilePath);
+    pGraphObj->assign(*this);
     return pGraphObj;
+}
+
+//------------------------------------------------------------------------------
+void CGraphObjPixmap::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Other: " + i_other.keyInTree();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "assign",
+        /* strAddInfo   */ strMthInArgs );
+
+    const CGraphObjPixmap& other = dynamic_cast<const CGraphObjPixmap&>(i_other);
+    CGraphObj::assign(other);
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    setRect(other.getRect(drawingSize.unit()));
+    setDrawSettings(other.m_drawSettings);
+    setImageFilePath(other.m_strImgFilePath);
 }
 
 /*==============================================================================

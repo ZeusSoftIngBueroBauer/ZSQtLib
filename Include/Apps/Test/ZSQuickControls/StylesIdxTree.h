@@ -41,10 +41,9 @@ public: // class methods
     static QString ClassName() { return "CStylesIdxTree"; }
 public: // ctors and dtor
     CStylesIdxTree(const QString& i_strName = "ZSStyles");
-    CStylesIdxTree(const CStylesIdxTree& i_other);
     virtual ~CStylesIdxTree();
 public: // must overridables of base class CIdxTree
-    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
+    CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 

@@ -26,7 +26,7 @@ may result in using the software modules.
 
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContentWdgt.h"
 #include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
+#include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysEnumEntry.h"
 #include "ZSSys/ZSSysException.h"
@@ -57,19 +57,19 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeTableViewBranchContent::CWdgtIdxTreeTableViewBranchContent(
-    CIdxTree* i_pIdxTree,
+    CIdxTreeBranchContentModel* i_pModel,
     QWidget* i_pWdgtParent,
     Qt::WindowFlags i_wflags ) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent, i_wflags),
     m_szBtns(24, 24)
 {
-    setObjectName( i_pIdxTree == nullptr ? "IdxTree" : i_pIdxTree->objectName() );
+    setObjectName(i_pModel == nullptr ? "IdxTreeBranchContent" : i_pModel->objectName());
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IdxTree: " + QString(i_pIdxTree == nullptr ? "nullptr" : i_pIdxTree->objectName());
+        strMthInArgs = "Model: " + QString(i_pModel == nullptr ? "null" : i_pModel->objectName());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -124,16 +124,12 @@ CWdgtIdxTreeTableViewBranchContent::CWdgtIdxTreeTableViewBranchContent(
     // <TableView>
     //============
 
-    m_pTableViewBranchContent = new CTableViewIdxTreeBranchContent(nullptr, nullptr);
+    m_pTableViewBranchContent = new CTableViewIdxTreeBranchContent(i_pModel, nullptr);
     m_pLytMain->addWidget(m_pTableViewBranchContent, 1);
 
     QObject::connect(
         m_pTableViewBranchContent, static_cast<void (CTableViewIdxTreeBranchContent::*)(EIdxTreeSortOrder)>(&CTableViewIdxTreeBranchContent::sortOrderChanged),
         this, &CWdgtIdxTreeTableViewBranchContent::onTableViewSortOrderChanged );
-
-    if (i_pIdxTree != nullptr) {
-        setIdxTree(i_pIdxTree);
-    }
 }
 
 //------------------------------------------------------------------------------
@@ -170,20 +166,16 @@ void CWdgtIdxTreeTableViewBranchContent::setIdxTree( CIdxTree* i_pIdxTree )
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_pIdxTree != i_pIdxTree) {
-        if (m_pIdxTree != nullptr) {
-            QObject::disconnect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CWdgtIdxTreeTableViewBranchContent::onIdxTreeAboutToBeDestroyed);
-        }
-        m_pIdxTree = i_pIdxTree;
-        if (m_pIdxTree != nullptr) {
-            QObject::connect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CWdgtIdxTreeTableViewBranchContent::onIdxTreeAboutToBeDestroyed);
-        }
+    if (m_pTableViewBranchContent != nullptr) {
         m_pTableViewBranchContent->setIdxTree(i_pIdxTree);
     }
+}
+
+//------------------------------------------------------------------------------
+CIdxTree* CWdgtIdxTreeTableViewBranchContent::idxTree()
+//------------------------------------------------------------------------------
+{
+    return m_pTableViewBranchContent == nullptr ? nullptr : m_pTableViewBranchContent->idxTree();
 }
 
 /*==============================================================================
@@ -233,9 +225,7 @@ void CWdgtIdxTreeTableViewBranchContent::onBtnTreeViewResizeRowsAndColumnsToCont
         /* strMethodInArgs    */ strMthInArgs );
 
     if (m_pTableViewBranchContent != nullptr) {
-        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
-            m_pTableViewBranchContent->resizeColumnToContents(idxClm);
-        }
+        m_pTableViewBranchContent->resizeColumnsToContents();
     }
 }
 
@@ -289,23 +279,4 @@ void CWdgtIdxTreeTableViewBranchContent::onTableViewSortOrderChanged( EIdxTreeSo
     m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(i_sortOrder));
     QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(i_sortOrder, m_szBtns);
     m_pBtnSortOrder->setIcon(pxmSortOrder);
-}
-
-/*==============================================================================
-protected slots:
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CWdgtIdxTreeTableViewBranchContent::onIdxTreeAboutToBeDestroyed()
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeAboutToBeDestroyed",
-        /* strMethodInArgs    */ "" );
-    #endif
-
-    m_pIdxTree = nullptr;
 }

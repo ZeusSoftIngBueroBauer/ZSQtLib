@@ -57,13 +57,6 @@ CTestStepRoot::CTestStepRoot(CTest* i_pTest, const QString& i_strName) :
 }
 
 //------------------------------------------------------------------------------
-CTestStepRoot::CTestStepRoot(const CTestStepRoot& i_other) :
-//------------------------------------------------------------------------------
-    CAbstractTestStepIdxTreeEntry(i_other)
-{
-}
-
-//------------------------------------------------------------------------------
 CTestStepRoot::~CTestStepRoot()
 //------------------------------------------------------------------------------
 {
@@ -77,7 +70,22 @@ public: // overridables of base class CidxTreeEntry
 CIdxTreeEntry* CTestStepRoot::clone() const
 //------------------------------------------------------------------------------
 {
-    return new CTestStepRoot(*this);
+    CTestStepRoot* pRoot = new CTestStepRoot(m_pTest, m_strName);
+    pRoot->assign(*this);
+    return pRoot;
+}
+
+//------------------------------------------------------------------------------
+void CTestStepRoot::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CTestStepRoot& other = dynamic_cast<const CTestStepRoot&>(i_other);
+    m_strName = other.m_strName;
+    m_pTest = other.m_pTest;
+    m_enabled = other.m_enabled;
+    m_strToolTip = other.m_strToolTip;
+    m_testResult = other.m_testResult;
+    m_arDataRows = other.m_arDataRows;
 }
 
 /*==============================================================================

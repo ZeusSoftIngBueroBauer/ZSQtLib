@@ -57,15 +57,9 @@ public: // ctors and dtor
 CTreeViewIdxTreeTestSteps::CTreeViewIdxTreeTestSteps(
     CTestStepsIdxTreeModel* i_pModel, QWidget* i_pWdgtParent ) :
 //------------------------------------------------------------------------------
-    QTreeView(i_pWdgtParent),
-    m_pDelegate(nullptr),
-    m_pMenuGroupContext(nullptr),
-    m_pActionTitle(nullptr),
-    m_pActionEnableTestGroups(nullptr),
-    m_pActionDisableTestGroups(nullptr),
-    m_pTreeEntryGroupContextAction(nullptr)
+    QTreeView(i_pWdgtParent)
 {
-    setObjectName("TestSteps");
+    setObjectName(i_pModel == nullptr ? "TestSteps" : i_pModel->objectName());
 
     setModel(i_pModel);
 

@@ -55,8 +55,9 @@ public: // ctors and dtor
         const QString& i_strSymbol,
         const QString& i_strFactorPrefix );
     virtual ~CUnitsTreeEntryUnitBase();
-public: // overridables of base class CIdxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other);
 public: // operators
     bool operator == ( const CUnitsTreeEntryUnitBase& i_other ) const;
     bool operator != ( const CUnitsTreeEntryUnitBase& i_other ) const;

@@ -188,8 +188,26 @@ CIdxTreeEntry* CGraphObjLabelGeometryDX::clone() const
         /* strMethod    */ "clone",
         /* strAddInfo   */ "" );
 
-    CGraphObjLabelGeometryDX* pGraphObj = nullptr;
-    return pGraphObj;
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+    return nullptr;
+}
+
+//------------------------------------------------------------------------------
+void CGraphObjLabelGeometryDX::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Other: " + i_other.keyInTree();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "assign",
+        /* strAddInfo   */ strMthInArgs );
+
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
 }
 
 /*==============================================================================

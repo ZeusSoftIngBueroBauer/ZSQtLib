@@ -65,13 +65,6 @@ CLoggersIdxTree::CLoggersIdxTree( const QString& i_strObjName, QObject* i_pObjPa
 }
 
 //------------------------------------------------------------------------------
-CLoggersIdxTree::CLoggersIdxTree(const CLoggersIdxTree& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTree(i_other)
-{
-}
-
-//------------------------------------------------------------------------------
 CLoggersIdxTree::~CLoggersIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -82,16 +75,16 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CLoggersIdxTree::clone(bool i_bIncludeChilds) const
+CIdxTree* CLoggersIdxTree::clone(const QString& i_strObjName, bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
     CMutexLocker mtxLocker(m_pMtx);
-    CLoggersIdxTree* pIdxTree = nullptr;
-    if (i_bIncludeChilds) {
-        pIdxTree = new CLoggersIdxTree(*this);
-    }
-    else {
-        pIdxTree = new CLoggersIdxTree(objectName());
+    const QString strObjName = i_strObjName.isEmpty() ? objectName() : i_strObjName;
+    CLoggersIdxTree* pIdxTree = new CLoggersIdxTree(strObjName);
+    if (i_bIncludeChilds && (m_pRoot != nullptr)) {
+        for (const CIdxTreeEntry* pTreeEntryOther : m_pRoot->childs()) {
+            pIdxTree->cloneTreeEntry(pTreeEntryOther);
+        }
     }
     return pIdxTree;
 }

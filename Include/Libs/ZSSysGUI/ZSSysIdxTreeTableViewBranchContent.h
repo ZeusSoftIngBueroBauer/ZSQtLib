@@ -38,7 +38,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
-class CModelIdxTreeBranchContent;
+class CIdxTreeBranchContentModel;
 
 //******************************************************************************
 class ZSSYSGUIDLL_API CTableViewIdxTreeBranchContent : public QTableView
@@ -49,14 +49,14 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTableViewIdxTreeBranchContent"; }
 public: // ctors and dtor
-    CTableViewIdxTreeBranchContent(const QString& i_strName, QWidget* i_pWdgtParent = nullptr );
+    CTableViewIdxTreeBranchContent(CIdxTreeBranchContentModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTableViewIdxTreeBranchContent();
 signals:
     void sortOrderChanged(const QString& i_strSortOrder);
     void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
-    CIdxTree* idxTree() { return m_pIdxTree; }
+    CIdxTree* idxTree();
 public: // overridables
     virtual void setKeyInTreeOfRootEntry( const QString& i_strKeyInTree );
     QString getKeyInTreeOfRootEntry() const;
@@ -81,11 +81,8 @@ protected slots:
     void onActionLeaveCutTriggered( bool i_bChecked );
     void onActionLeaveCopyTriggered( bool i_bChecked );
     void onActionLeavePasteTriggered( bool i_bChecked );
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree = nullptr;
-    CModelIdxTreeBranchContent* m_pModel = nullptr;
+    CIdxTreeBranchContentModel* m_pModel = nullptr;
     QMenu* m_pMenuBranchContext = nullptr;
     QAction* m_pActionBranchTitle = nullptr;
     QAction* m_pActionBranchCreateNewBranch = nullptr;

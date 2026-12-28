@@ -109,6 +109,7 @@ public: // overridables of base class QGraphicsItem
     virtual int type() const override;
 public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 signals:
     /*! Signal emitted if the grid settings has been changed.
         @param i_settings [in] Contains the new grid settings (visibilities of lines, labels, etc.). */

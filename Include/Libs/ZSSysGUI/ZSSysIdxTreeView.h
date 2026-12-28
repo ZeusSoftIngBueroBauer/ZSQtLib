@@ -28,7 +28,6 @@ may result in using the software modules.
 #define ZSSysGUI_IdxTreeView_h
 
 #include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
-#include <QtWidgets/qstyleditemdelegate.h>
 #include <QtWidgets/qtreeview.h>
 
 class QLineEdit;
@@ -36,58 +35,12 @@ class QLineEdit;
 namespace ZS::System
 {
 class CIdxTree;
-class CTrcAdminObj;
 }
 
 namespace ZS::System::GUI
 {
+class CDelegateIdxTree;
 class CIdxTreeModel;
-
-//******************************************************************************
-class ZSSYSGUIDLL_API CDelegateIdxTree : public QStyledItemDelegate
-//******************************************************************************
-{
-    Q_OBJECT
-public: // class methods
-    static QString NameSpace() { return "ZS::System::GUI"; }
-    static QString ClassName() { return "CDelegateIdxTree"; }
-public: // ctors and dtor
-    CDelegateIdxTree(QObject* i_pObjParent = nullptr);
-    virtual ~CDelegateIdxTree();
-public: // instance methods
-    QLineEdit* nameColumnEditor();
-public: // overridables of base class QStyledItemDelegate
-    QWidget* createEditor(
-        QWidget* i_pWdgtParent,
-        const QStyleOptionViewItem& i_option,
-        const QModelIndex& i_modelIdx ) const override;
-    void setEditorData(
-        QWidget* i_pWdgtEditor,
-        const QModelIndex& i_modelIdx ) const override;
-    void setModelData(
-        QWidget* i_pWdgtEditor,
-        QAbstractItemModel* i_pModel,
-        const QModelIndex& i_modelIdx ) const override;
-    void updateEditorGeometry(
-        QWidget* i_pWdgtEditor,
-        const QStyleOptionViewItem& i_option,
-        const QModelIndex& i_modelIdx ) const override;
-protected slots:
-    void onEdtNameDestroyed( QObject* i_pWdgtEditor );
-private: // copy ctor not implemented
-    CDelegateIdxTree( const CDelegateIdxTree& );
-private: // assignment operator not implemented
-    CDelegateIdxTree& operator = ( const CDelegateIdxTree& );
-private: // instance members
-    /*!< Line edit to edit the name of the tree entry. */
-    QLineEdit* m_pEdtName = nullptr;
-    /*!< true if the destroyed signal of the line editor is connected to the onEdtNameDestroyed slot. */
-    bool m_bEdtNameDestroyedSignalConnected = false;
-    /*!< Trace admin object to control trace outputs of the class. */
-    ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;
-
-}; // class CDelegateIdxTree
-
 
 //******************************************************************************
 class ZSSYSGUIDLL_API CTreeViewIdxTree : public QTreeView
@@ -105,14 +58,14 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CTreeViewIdxTree"; }
 public: // ctors and dtor
-    CTreeViewIdxTree(const QString& i_strName, QWidget* i_pWdgtParent = nullptr);
+    CTreeViewIdxTree(CIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewIdxTree();
 signals:
     void sortOrderChanged(const QString& i_strSortOrder);
     void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
-    CIdxTree* idxTree() { return m_pIdxTree; }
+    CIdxTree* idxTree();
 public: // instance methods
     void setExcludeLeaves(bool i_bExcludeLeaves);
     bool areLeavesExcluded() const;
@@ -171,10 +124,7 @@ protected slots:
     void onActionLeaveCutTriggered( bool i_bChecked );
     void onActionLeaveCopyTriggered( bool i_bChecked );
     void onActionLeavePasteTriggered( bool i_bChecked );
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree = nullptr;
     CDelegateIdxTree* m_pDelegate = nullptr;
     CIdxTreeModel* m_pModel = nullptr;
     CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;

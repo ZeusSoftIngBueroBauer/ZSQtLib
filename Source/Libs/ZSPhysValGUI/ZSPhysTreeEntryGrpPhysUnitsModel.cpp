@@ -204,8 +204,10 @@ public: // ctors and dtor
 //------------------------------------------------------------------------------
 CModelPhysUnitsGrp::CModelPhysUnitsGrp(QObject* i_pObjParent) :
 //------------------------------------------------------------------------------
-    CIdxTreeBranchContentModel(CUnitsIdxTree::GetInstance(), i_pObjParent)
+    CIdxTreeBranchContentModel(CUnitsIdxTree::GetInstance()->objectName(), i_pObjParent)
 {
+    setIdxTree(CUnitsIdxTree::GetInstance());
+
     fillRoleNames();
 
     #ifdef ZS_TRACE_GUI_MODELS

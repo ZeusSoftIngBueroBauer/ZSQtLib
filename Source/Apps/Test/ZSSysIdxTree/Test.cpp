@@ -31,17 +31,18 @@ may result in using the software modules.
 #include "ZSTest/ZSTestStepIdxTreeEntry.h"
 #include "ZSTest/ZSTestStep.h"
 #include "ZSTest/ZSTestStepGroup.h"
+#include "ZSSysGUI/ZSSysGUIAux.h"
+#include "ZSSysGUI/ZSSysIdxTreeModel.h"
+#include "ZSSysGUI/ZSSysIdxTreeView.h"
+#include "ZSSysGUI/ZSSysIdxTreeViewDelegate.h"
+#include "ZSSysGUI/ZSSysIdxTreeWdgt.h"
+#include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
+#include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
 #include "ZSSys/ZSSysAux.h"
 #include "ZSSys/ZSSysErrLog.h"
 #include "ZSSys/ZSSysException.h"
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
-#include "ZSSysGUI/ZSSysGUIAux.h"
-#include "ZSSysGUI/ZSSysIdxTreeModel.h"
-#include "ZSSysGUI/ZSSysIdxTreeView.h"
-#include "ZSSysGUI/ZSSysIdxTreeWdgt.h"
-#include "ZSSysGUI/ZSSysIdxTreeModelBranchContent.h"
-#include "ZSSysGUI/ZSSysIdxTreeTableViewBranchContent.h"
 
 #include <QtCore/qtimer.h>
 #include <QtCore/qfileinfo.h>
@@ -217,8 +218,6 @@ CTest::CTest() :
         /* strOperation    */ "IdxTree.add(B:A0)",
         /* pTSGrpParent    */ pGrpModifyIdxTree,
         /* szDoTestStepFct */ SLOT(doTestStepAddEntry(ZS::Test::CTestStep*)) );
-
-#if 0
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
@@ -1250,7 +1249,7 @@ CTest::CTest() :
 
     idxStep = 0;
 
-    for( int idxNewLeave = 0; idxNewLeave < 2; ++idxNewLeave )
+    for (int idxNewLeave = 0; idxNewLeave < 2; ++idxNewLeave)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1272,7 +1271,7 @@ CTest::CTest() :
             /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusCreateLeavesBA0B2C3NewBranchNewLeaves,
             /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
-        for( int idxKeyDown = 0; idxKeyDown < 5; ++idxKeyDown )
+        for (int idxKeyDown = 0; idxKeyDown < 5; ++idxKeyDown)
         {
             new ZS::Test::CTestStep(
                 /* pTest           */ this,
@@ -1300,8 +1299,7 @@ CTest::CTest() :
             /* strOperation    */ "TreeViewIdxTree.keyEvent(Release Enter)",
             /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusCreateLeavesBA0B2C3NewBranchNewLeaves,
             /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
-
-        } // for( int idxNewLeave = 0; idxNewLeave < 2; ++idxNewLeave )
+    }
 
     // Expand Branch "B:A0::B2::C3::New Branch"
     new ZS::Test::CTestStep(
@@ -1324,7 +1322,7 @@ CTest::CTest() :
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusCreateLeavesBA0B2C3NewBranchNewLeaves,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
-    for( int idxKeyDown = 0; idxKeyDown < 2; ++idxKeyDown )
+    for (int idxKeyDown = 0; idxKeyDown < 2; ++idxKeyDown)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1404,7 +1402,7 @@ CTest::CTest() :
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusDeleteBA0B2C3NewBranch,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
-    for( int idxKeyDown = 0; idxKeyDown < 6; ++idxKeyDown )
+    for (int idxKeyDown = 0; idxKeyDown < 6; ++idxKeyDown)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1471,7 +1469,7 @@ CTest::CTest() :
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusCopyBA0B2C3toBA0B2C3Copy,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
-    for( int idxKeyDown = 0; idxKeyDown < 8; ++idxKeyDown )
+    for (int idxKeyDown = 0; idxKeyDown < 8; ++idxKeyDown)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1651,7 +1649,7 @@ CTest::CTest() :
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusMoveBA0B2C3CopytoBA0B2C3C3Copy,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
-    for( int idxKeyDown = 0; idxKeyDown < 3; ++idxKeyDown )
+    for (int idxKeyDown = 0; idxKeyDown < 3; ++idxKeyDown)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1788,7 +1786,7 @@ CTest::CTest() :
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusDeleteBA0B2C3C3Copy,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
-    for( int idxKeyDown = 0; idxKeyDown < 6; ++idxKeyDown )
+    for (int idxKeyDown = 0; idxKeyDown < 6; ++idxKeyDown)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1899,7 +1897,7 @@ CTest::CTest() :
 
     int iMouseMoveCount = 5;
 
-    for( int idxMouseMove = 0; idxMouseMove < iMouseMoveCount; ++idxMouseMove )
+    for (int idxMouseMove = 0; idxMouseMove < iMouseMoveCount; ++idxMouseMove)
     {
         new ZS::Test::CTestStep(
             /* pTest           */ this,
@@ -1951,36 +1949,24 @@ CTest::CTest() :
     //--------------------------
 
     recallTestSteps();
-
-#endif // #if 0
-
-} // default ctor
+}
 
 //------------------------------------------------------------------------------
 CTest::~CTest()
 //------------------------------------------------------------------------------
 {
     SErrResultInfo errResultInfo = saveTestSteps();
-
-    if(errResultInfo.isErrorResult())
-    {
-        if(CErrLog::GetInstance() != nullptr)
-        {
+    if (errResultInfo.isErrorResult()) {
+        if (CErrLog::GetInstance() != nullptr) {
             CErrLog::GetInstance()->addEntry(errResultInfo);
         }
     }
-
-    try
-    {
+    try {
         delete m_pIdxTree;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    m_pIdxTree = nullptr;
-
-} // dtor
+}
 
 /*==============================================================================
 protected slots:
@@ -1990,12 +1976,10 @@ protected slots:
 void CTest::onIdxTreeDestroyed( QObject* i_pIdxTree )
 //------------------------------------------------------------------------------
 {
-    if( m_pIdxTree == i_pIdxTree )
-    {
+    if (m_pIdxTree == i_pIdxTree) {
         m_pIdxTree = nullptr;
     }
-
-} // onIdxTreeDestroyed
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepCreateTree( ZS::Test::CTestStep* i_pTestStep )
@@ -2016,21 +2000,16 @@ void CTest::doTestStepCreateTree( ZS::Test::CTestStep* i_pTestStep )
     //----------
 
     // If stopped somewhere in the middle the index tree may not have been destroyed yet.
-    try
-    {
+    try {
         delete m_pIdxTree;  // slot "onIdxTreeDestroyed(m_pIdxTree)" is called
     }
-    catch(...)
-    {
+    catch (...) {
     }
     m_pIdxTree = nullptr;
-
     m_pIdxTree = new CTrcAdminObjIdxTree();
-
     QObject::connect(
         m_pIdxTree, &QObject::destroyed,
         this, &CTest::onIdxTreeDestroyed);
-
     emit idxTreeAdded(m_pIdxTree);
 
     // Result Values
@@ -2039,21 +2018,17 @@ void CTest::doTestStepCreateTree( ZS::Test::CTestStep* i_pTestStep )
     CIdxTreeEntry* pRoot = m_pIdxTree->root();
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( pRoot == nullptr )
-    {
+    if (pRoot == nullptr) {
         strResultValue = "IdxTree.root() == nullptr";
         strlstResultValues.append(strResultValue);
     }
-    else
-    {
+    else {
         strResultValue = "IdxTree.root() != nullptr";
         strlstResultValues.append(strResultValue);
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-
-} // doTestStepCreateTree
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
@@ -2072,131 +2047,84 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
     // - "IdxTree.add(B:A0:B3)"
     // - "IdxTree.add(L:A0:B3:C4:o1)"
 
-    if( strOperation.startsWith("IdxTree.add",Qt::CaseInsensitive) )
-    {
+    if (strOperation.startsWith("IdxTree.add",Qt::CaseInsensitive)) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
-        QString strKeyInTreeToBeAdded;
-
-        strKeyInTreeToBeAdded = strOperation;
+        QString strKeyInTreeToBeAdded = strOperation;
         strKeyInTreeToBeAdded.remove("IdxTree.add");
         strKeyInTreeToBeAdded.remove("(");
         strKeyInTreeToBeAdded.remove(")");
-
         strOperation = "IdxTree.add";
-
         QStringList strlstPathNodes;
         QStringList strlstKeysDefined;
         QStringList strlstNameSpacesDefined;
         QStringList strlstClassNamesDefined;
         QStringList strlstObjNamesDefined;
-
-        splitKey(*m_pIdxTree, strKeyInTreeToBeAdded, strlstPathNodes, strlstKeysDefined, strlstNameSpacesDefined, strlstClassNamesDefined, strlstObjNamesDefined);
+        splitKey(*m_pIdxTree, strKeyInTreeToBeAdded, strlstPathNodes, strlstKeysDefined,
+                 strlstNameSpacesDefined, strlstClassNamesDefined, strlstObjNamesDefined);
 
         // Get current list of tree entries and map of free indices
-        //---------------------------------------------------------
-
         QList<STreeEntryDscr> arTreeEntryDscrsExpected = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
         QMap<int, int> mapFreeIdxsExpected = m_pIdxTree->freeIdxsMap();
 
         // Expected (desired) behaviour
-        //-----------------------------
-
-        QString strKeyInTree;
-        QString strNameSpace;
-        QString strClassName;
-        QString strObjName;
-
-        for( int idxPathNode = 0; idxPathNode < strlstKeysDefined.size(); ++idxPathNode )
-        {
-            strKeyInTree = strlstKeysDefined[idxPathNode];
-
+        for (int idxPathNode = 0; idxPathNode < strlstKeysDefined.size(); ++idxPathNode) {
+            QString strKeyInTree = strlstKeysDefined[idxPathNode];
             // To create an admin object the NameSpace, ClassName and ObjName must be passed to the ctor.
-            strNameSpace = strlstNameSpacesDefined[idxPathNode];
-            strClassName = strlstClassNamesDefined[idxPathNode];
-            strObjName   = strlstObjNamesDefined[idxPathNode];
-
+            QString strNameSpace = strlstNameSpacesDefined[idxPathNode];
+            QString strClassName = strlstClassNamesDefined[idxPathNode];
+            QString strObjName   = strlstObjNamesDefined[idxPathNode];
             // Adds the node only if the key in tree is not yet contained in the "arTreeEntryDscrsExpected".
             addEntry(*m_pIdxTree, strKeyInTree, strNameSpace, strClassName, strObjName, arTreeEntryDscrsExpected, mapFreeIdxsExpected);
-
-        } // for( int idxPathNode = 0; idxPathNode < strlstKeysDefined.size(); ++idxPathNode )
+        }
 
         // Add entries (if not yet added)
-        //-------------------------------
-
-        CIdxTreeEntry* pTreeEntry;
-
-        QString strPath;
-
-        for( int idxPathNode = 0; idxPathNode < strlstKeysDefined.size(); ++idxPathNode )
-        {
-            strKeyInTree = strlstKeysDefined[idxPathNode];
-
-            pTreeEntry = m_pIdxTree->findEntry(strKeyInTree);
-
-            if( pTreeEntry == nullptr )
-            {
+        for (int idxPathNode = 0; idxPathNode < strlstKeysDefined.size(); ++idxPathNode) {
+            QString strKeyInTree = strlstKeysDefined[idxPathNode];
+            CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(strKeyInTree);
+            if (pTreeEntry == nullptr) {
                 // To create an admin object the NameSpace, ClassName and ObjName must be passed to the ctor.
-                strNameSpace = strlstNameSpacesDefined[idxPathNode];
-                strClassName = strlstClassNamesDefined[idxPathNode];
-                strObjName   = strlstObjNamesDefined[idxPathNode];
-
+                QString strNameSpace = strlstNameSpacesDefined[idxPathNode];
+                QString strClassName = strlstClassNamesDefined[idxPathNode];
+                QString strObjName   = strlstObjNamesDefined[idxPathNode];
                 // To add a branch or an AdminObj instance to the index tree the parent path must be known.
-                strPath = m_pIdxTree->buildPathStr(strNameSpace, strClassName);
-
-                if( strKeyInTree.startsWith("B:") )
-                {
+                QString strPath = m_pIdxTree->buildPathStr(strNameSpace, strClassName);
+                if (strKeyInTree.startsWith("B:")) {
                     pTreeEntry = new CIdxTreeBranchEntry(strObjName);
                     m_pIdxTree->add(pTreeEntry, strPath);
                 }
-                else if( strKeyInTreeToBeAdded.startsWith("L:") )
-                {
-                    pTreeEntry = new CIdxTreeLeaveEntry(strObjName);
+                else if (strKeyInTreeToBeAdded.startsWith("L:")) {
+                    pTreeEntry = new CTestTrcAdminObj(strObjName);
                     m_pIdxTree->add(pTreeEntry, strPath);
                 }
-            } // if( pTreeEntry == nullptr )
-        } // for( int idxPathNode = 0; idxPathNode < strlstKeysDefined.size(); ++idxPathNode )
+            }
+        }
 
         // Get new list of tree entries and map of free indices and compare with desired list and map
-        //--------------------------------------------------------------------------------------------
-
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
-
+        CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
         QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
         QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
-
         compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
-
         compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-
-        strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
-        if ( !strResultValue.isEmpty() )
-        {
+        strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+        if (!strResultValue.isEmpty()) {
             strlstResultValues << strResultValue;
         }
-    } // if( strOperation.startsWith("IdxTree.add",Qt::CaseInsensitive) )
-
-    else // if( strOperation.startsWith("?") )
-    {
+    }
+    else {
         strResultValue = "Unsupported Operation " + strOperation;
         strlstResultValues.append(strResultValue);
     }
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( strlstResultValues.size() == 0 )
-    {
+    if (strlstResultValues.size() == 0) {
         strlstResultValues << "";
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-
-} // doTestStepAddEntry
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
@@ -2213,106 +2141,70 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
     // - "delete B:ZS"
     // - "delete L:ZS::Data::DT::FDAC::RF1In"
 
-    if( strOperation.startsWith("delete",Qt::CaseInsensitive) )
-    {
+    if (strOperation.startsWith("delete",Qt::CaseInsensitive)) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
-        QString strKeyInTreeToBeRemoved;
-
-        strKeyInTreeToBeRemoved = strOperation;
+        QString strKeyInTreeToBeRemoved = strOperation;
         strKeyInTreeToBeRemoved.remove("delete ");
-
         strOperation = "delete";
 
         // Get current list of tree entries and map of free indices
-        //---------------------------------------------------------
-
         QList<STreeEntryDscr> arTreeEntryDscrsExpected = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
         QMap<int, int> mapFreeIdxsExpected = m_pIdxTree->freeIdxsMap();
 
         // Expected (desired) behaviour
-        //-----------------------------
-
         CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(strKeyInTreeToBeRemoved);
-
         STreeEntryDscr treeEntryDscr(pTreeEntry);
-
         removeEntry(*m_pIdxTree, treeEntryDscr, arTreeEntryDscrsExpected, mapFreeIdxsExpected);
 
         // Remove the tree entry from the index tree using two different kind of methods
-        //------------------------------------------------------------------------------
-
-        if( strKeyInTreeToBeRemoved.startsWith("B:") )
-        {
+        if (strKeyInTreeToBeRemoved.startsWith("B:")) {
             CIdxTreeEntry* pBranch = m_pIdxTree->findBranch(strKeyInTreeToBeRemoved);
-
             CIdxTreeBranchEntry* pTrcAdminObjBranch = dynamic_cast<CIdxTreeBranchEntry*>(pBranch);
-
             // The tree entrie's dtor will remove itself from the index tree.
             delete pTrcAdminObjBranch;
             pTrcAdminObjBranch = nullptr;
-
-        } // if( strKeyInTreeToBeRemoved.startsWith("B:") )
-
-        else if( strKeyInTreeToBeRemoved.startsWith("L:") )
-        {
+        }
+        else if (strKeyInTreeToBeRemoved.startsWith("L:")) {
             CIdxTreeEntry* pLeave = m_pIdxTree->findLeave(strKeyInTreeToBeRemoved);
-
             CIdxTreeLeaveEntry* pTrcAdminObj = dynamic_cast<CIdxTreeLeaveEntry*>(pLeave);
-
             delete pTrcAdminObj;
             pTrcAdminObj = nullptr;
-
-        } // if( strKeyInTreeToBeRemoved.startsWith("L:") )
+        }
 
         // Get new list of tree entries and map of free indices and compare with desired list and map
-        //--------------------------------------------------------------------------------------------
-
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
-
+        CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
         QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
         QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
-
         compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
-
         compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-
-        strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
-        if ( !strResultValue.isEmpty() )
-        {
+        strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+        if (!strResultValue.isEmpty()) {
             strlstResultValues << strResultValue;
         }
-    } // if( strOperation.startsWith("delete",Qt::CaseInsensitive) )
-
-    else // if( strOperation.startsWith("?") )
-    {
+    }
+    else {
         strResultValue = "Unsupported Operation " + strOperation;
         strlstResultValues.append(strResultValue);
     }
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( strlstResultValues.size() == 0 )
-    {
+    if (strlstResultValues.size() == 0) {
         strlstResultValues << "";
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-
-} // doTestStepRemoveEntry
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
 //------------------------------------------------------------------------------
 {
-    QString     strExpectedValue;
+    QString strExpectedValue;
     QStringList strlstExpectedValues;
-    QString     strResultValue;
+    QString strResultValue;
     QStringList strlstResultValues;
 
     QString strOperation = i_pTestStep->getOperation();
@@ -2321,105 +2213,69 @@ void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
     // - "IdxTree.move(L:A0::B2::C4::o2, B:A0::B2::C3)"
     // - "IdxTree.move(B:A0::B2::C4, B:A4::B1)"
 
-    if( strOperation.startsWith("IdxTree.move",Qt::CaseInsensitive) )
-    {
+    if (strOperation.startsWith("IdxTree.move",Qt::CaseInsensitive)) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
-        QString strArgs;
-
-        strArgs = strOperation;
+        QString strArgs = strOperation;
         strArgs.remove("IdxTree.move");
         strArgs.remove("(");
         strArgs.remove(")");
-
         strOperation = "IdxTree.move";
-
         QStringList strlstArgs = strArgs.split(",", Qt::SkipEmptyParts);
-
-        if( strlstArgs.size() == 2 )
-        {
+        if (strlstArgs.size() == 2) {
             QString strKeyInTreeSrc = strlstArgs[0].trimmed();
-            QString strKeyInTreeTrg = strlstArgs[1].trimmed();
-
             QString strBranchPathSrc;
             QString strObjNameSrc;
+            m_pIdxTree->splitPathStr(strKeyInTreeSrc, &strBranchPathSrc, &strObjNameSrc);
+            QString strKeyInTreeTrg = strlstArgs[1].trimmed();
             QString strBranchPathTrg;
             QString strObjNameTrg;
-
-            m_pIdxTree->splitPathStr(strKeyInTreeSrc, &strBranchPathSrc, &strObjNameSrc);
             m_pIdxTree->splitPathStr(strKeyInTreeTrg, &strBranchPathTrg, &strObjNameTrg);
-
             strBranchPathTrg = m_pIdxTree->buildPathStr(strBranchPathTrg, strObjNameTrg);
 
             // Get current list of tree entries and map of free indices
-            //---------------------------------------------------------
-
             QList<STreeEntryDscr> arTreeEntryDscrsExpected = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
             QMap<int, int> mapFreeIdxsExpected = m_pIdxTree->freeIdxsMap();
 
             // Expected (desired) behaviour
-            //-----------------------------
-
             CIdxTreeEntry* pTreeEntrySrc = m_pIdxTree->findEntry(strKeyInTreeSrc);
             CIdxTreeEntry* pTreeEntryTrg = m_pIdxTree->findEntry(strKeyInTreeTrg);
-
             STreeEntryDscr treeEntryDscrSrc(pTreeEntrySrc);
             STreeEntryDscr treeEntryDscrTrg(pTreeEntryTrg);
-
             moveEntry(*m_pIdxTree, treeEntryDscrTrg, treeEntryDscrSrc, arTreeEntryDscrsExpected);
 
             // Move Entry
-            //-----------
-
             m_pIdxTree->move(strKeyInTreeSrc, strBranchPathTrg);
-
             // Get new list of tree entries and map of free indices and compare with desired list and map
-            //--------------------------------------------------------------------------------------------
-
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
-
+            CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
-
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
-
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
-            if ( !strResultValue.isEmpty() )
-            {
+            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+            if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
-        } // if( strlstArgs.size() == 2 )
-
-        else // if( strlstArgs.size() != 2 )
-        {
+        }
+        else {
             strResultValue = "Number of arguments out of range for " + strOperation;
             strlstResultValues.append(strResultValue);
         }
-    } // if( strOperation.startsWith("IdxTree.move",Qt::CaseInsensitive) )
-
-    else // if( strOperation.startsWith("?") )
-    {
+    }
+    else {
         strResultValue = "Unsupported Operation " + strOperation;
         strlstResultValues.append(strResultValue);
     }
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( strlstResultValues.size() == 0 )
-    {
+    if (strlstResultValues.size() == 0) {
         strlstResultValues << "";
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-
-} // doTestStepMoveEntry
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
@@ -2436,108 +2292,72 @@ void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
     // - "IdxTree.copy(L:A0::B2::C4::o2, B:A0::B2::C3)"
     // - "IdxTree.copy(B:A0::B2::C3, B:A0::B2)"
 
-    if( strOperation.startsWith("IdxTree.copy",Qt::CaseInsensitive) )
-    {
+    if (strOperation.startsWith("IdxTree.copy",Qt::CaseInsensitive)) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
-        QString strArgs;
-
-        strArgs = strOperation;
+        QString strArgs = strOperation;
         strArgs.remove("IdxTree.copy");
         strArgs.remove("(");
         strArgs.remove(")");
-
         strOperation = "IdxTree.copy";
-
         QStringList strlstArgs = strArgs.split(",", Qt::SkipEmptyParts);
-
-        if( strlstArgs.size() == 2 )
-        {
+        if (strlstArgs.size() == 2) {
             QString strKeyInTreeSrc = strlstArgs[0].trimmed();
             QString strKeyInTreeTrg = strlstArgs[1].trimmed();
-
             QString strBranchPathSrc;
             QString strObjNameSrc;
+            m_pIdxTree->splitPathStr(strKeyInTreeSrc, &strBranchPathSrc, &strObjNameSrc);
             QString strBranchPathTrg;
             QString strObjNameTrg;
-
-            m_pIdxTree->splitPathStr(strKeyInTreeSrc, &strBranchPathSrc, &strObjNameSrc);
             m_pIdxTree->splitPathStr(strKeyInTreeTrg, &strBranchPathTrg, &strObjNameTrg);
-
             strBranchPathTrg = m_pIdxTree->buildPathStr(strBranchPathTrg, strObjNameTrg);
 
             // Get current list of tree entries and map of free indices
-            //---------------------------------------------------------
-
             QList<STreeEntryDscr> arTreeEntryDscrsExpected = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
             QMap<int, int> mapFreeIdxsExpected = m_pIdxTree->freeIdxsMap();
 
             // Expected (desired) behaviour
-            //-----------------------------
-
             int idxInTreeSrc = indexOf(strKeyInTreeSrc, arTreeEntryDscrsExpected);
             int idxInTreeTrg = indexOf(strKeyInTreeTrg, arTreeEntryDscrsExpected);
-
-            if( idxInTreeSrc >= 0 && idxInTreeTrg >= 0 )
-            {
+            if (idxInTreeSrc >= 0 && idxInTreeTrg >= 0) {
                 STreeEntryDscr& treeEntryDscrSrc = arTreeEntryDscrsExpected[idxInTreeSrc];
                 STreeEntryDscr& treeEntryDscrTrg = arTreeEntryDscrsExpected[idxInTreeTrg];
-
                 copyEntry(*m_pIdxTree, treeEntryDscrTrg, treeEntryDscrSrc, arTreeEntryDscrsExpected, mapFreeIdxsExpected);
             }
 
             // Copy Entry
-            //-----------
-
             m_pIdxTree->copy(strKeyInTreeSrc, strBranchPathTrg);
 
             // Get new list of tree entries and map of free indices and compare with desired list and map
-            //--------------------------------------------------------------------------------------------
-
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
-
+            CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
-
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
-
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
-            if ( !strResultValue.isEmpty() )
-            {
+            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+            if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
-        } // if( strlstArgs.size() == 2 )
-
-        else // if( strlstArgs.size() != 2 )
-        {
+        }
+        else {
             strResultValue = "Number of arguments out of range for " + strOperation;
             strlstResultValues.append(strResultValue);
         }
-    } // if( strOperation.startsWith("IdxTree.copy",Qt::CaseInsensitive) )
-
-    else // if( strOperation.startsWith("?") )
-    {
+    }
+    else {
         strResultValue = "Unsupported Operation " + strOperation;
         strlstResultValues.append(strResultValue);
     }
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( strlstResultValues.size() == 0 )
-    {
+    if (strlstResultValues.size() == 0) {
         strlstResultValues << "";
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-
-} // doTestStepCopyEntry
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
@@ -2554,97 +2374,63 @@ void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
     // - "IdxTree.rename(L:A0::B1::C4::o2, o9)",
     // - "IdxTree.rename(B:A0::B1, B9)",
 
-    if( strOperation.startsWith("IdxTree.rename",Qt::CaseInsensitive) )
-    {
+    if (strOperation.startsWith("IdxTree.rename",Qt::CaseInsensitive)) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-
-        QString strArgs;
-
-        strArgs = strOperation;
+        QString strArgs = strOperation;
         strArgs.remove("IdxTree.rename");
         strArgs.remove("(");
         strArgs.remove(")");
-
         strOperation = "IdxTree.rename";
-
         QStringList strlstArgs = strArgs.split(",", Qt::SkipEmptyParts);
-
-        if( strlstArgs.size() == 2 )
-        {
+        if (strlstArgs.size() == 2) {
             // Get current list of tree entries and map of free indices
-            //---------------------------------------------------------
-
             QList<STreeEntryDscr> arTreeEntryDscrsExpected = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
             QMap<int, int> mapFreeIdxsExpected = m_pIdxTree->freeIdxsMap();
 
             // Expected (desired) behaviour
-            //-----------------------------
-
             QString strKeyInTreeSrc = strlstArgs[0].trimmed();
             QString strObjNameTrg   = strlstArgs[1].trimmed();
-
             CIdxTreeEntry* pTreeEntry = m_pIdxTree->findEntry(strKeyInTreeSrc);
-
             // If the tree entry exists ...
-            if( pTreeEntry != nullptr )
-            {
+            if (pTreeEntry != nullptr) {
                 STreeEntryDscr treeEntryDscr(pTreeEntry);
-
                 renameEntry(*m_pIdxTree, strObjNameTrg, treeEntryDscr, arTreeEntryDscrsExpected);
             }
 
             // Rename entry
-            //-------------
-
             m_pIdxTree->rename(strKeyInTreeSrc, strObjNameTrg);
 
             // Get new list of tree entries and map of free indices and compare with desired list and map
-            //--------------------------------------------------------------------------------------------
-
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
-
+            CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
-
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
-
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
-
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
-            if ( !strResultValue.isEmpty() )
-            {
+            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+            if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
-        } // if( strlstArgs.size() == 2 )
-
-        else // if( strlstArgs.size() != 2 )
-        {
+        }
+        else {
             strResultValue = "Number of arguments out of range for " + strOperation;
             strlstResultValues.append(strResultValue);
         }
-    } // if( strOperation.startsWith("IdxTree.rename",Qt::CaseInsensitive) )
-
-    else // if( strOperation.startsWith("?") )
-    {
+    }
+    else {
         strResultValue = "Unsupported Operation " + strOperation;
         strlstResultValues.append(strResultValue);
     }
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( strlstResultValues.size() == 0 )
-    {
+    if (strlstResultValues.size() == 0) {
         strlstResultValues << "";
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-
-} // doTestStepRenameEntry
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
@@ -2712,9 +2498,9 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow* pMainWindow = CMainWindow::GetInstance();
     CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+    CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
     CTableViewIdxTreeBranchContent* pTableViewIdxTreeBranchContent = pWdgtIdxTree->tableView();
-    CModelIdxTreeBranchContent* pModelIdxTreeBranchContent = nullptr;
+    CIdxTreeBranchContentModel* pIdxTreeBranchContentModel = nullptr;
 
     if (strOperation == "WidgetIdxTree.expandAll") {
         pTreeViewIdxTree->expandAll();
@@ -2723,7 +2509,7 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         pTreeViewIdxTree->collapseAll();
     }
     else if (strOperation == "WidgetIdxTree.resizeColumnsToContents") {
-        for (int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++) {
+        for (int idxClm = 0; idxClm < pIdxTreeModel->columnCount(); idxClm++) {
             pTreeViewIdxTree->resizeColumnToContents(idxClm);
         }
     }
@@ -2737,7 +2523,7 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         pWdgtIdxTree->setViewMode(viewMode);
     }
     else if (strOperation == "TreeViewIdxTree.select") {
-        QModelIndex modelIdx = pModelIdxTree->index(strKeyInTreeToBeSelected, 0);
+        QModelIndex modelIdx = pIdxTreeModel->index(strKeyInTreeToBeSelected, 0);
         pTreeViewIdxTree->setCurrentIndex(modelIdx);
         pTreeEntrySelected = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
     }
@@ -2764,72 +2550,66 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         pTreeEntrySelected = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
     }
 
-#if 0
     // Please note: At the following test conditions:
     // If a node is not at the expected position the iteration will be
     // stopped and the path of the node is added to the actual values whereupon
     // actual and desired values are not the same and the test step failed.
-    CIdxTree::iterator itIdxTree;
-    CIdxTree::iterator itModelIdxTree;
-    CIdxTreeEntry* pTreeEntry;
-    CIdxTreeEntry* pTreeEntry;
-    CIdxTreeEntry* pBranchParent;
-    CIdxTreeEntry* pTreeEntryPrev;
-    CIdxTreeEntry* pTreeEntryNext;
-    int idxInParentBranch;
-    int idxItStep;
+    //CIdxTree::iterator itIdxTree;
+    //CIdxTree::iterator itModelIdxTree;
+    //CIdxTreeEntry* pTreeEntry;
+    //CIdxTreeEntry* pTreeEntry;
+    //CIdxTreeEntry* pBranchParent;
+    //CIdxTreeEntry* pTreeEntryPrev;
+    //CIdxTreeEntry* pTreeEntryNext;
+    //int idxInParentBranch;
+    //int idxItStep;
 
     if (viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly) {
-        // Check content of tree view
-        //---------------------------
-
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+        // Check content of tree view:
         // The tree view must contain each entry of the index tree.
-        itIdxTree = m_pIdxTree->begin();
+        CIdxTree::iterator itIdxTree = m_pIdxTree->begin();
         while (itIdxTree != m_pIdxTree->end()) {
-            pTreeEntry = *itIdxTree;
-            pTreeEntry = pModelIdxTree->findEntry(pTreeEntry->keyInTree());
+            CIdxTreeEntry* pTreeEntry = *itIdxTree;
+            pTreeEntry = pIdxTreeModel->findEntry(pTreeEntry->keyInTree());
             if (pTreeEntry == nullptr) {
                 strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
                     ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
                     ", Iterator.TraversalOrder: Index" +
-                    "  pModelIdxTree->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
+                    "  pIdxTreeModel->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
                 strlstResultValues << strResultValue;
                 break;
             }
             ++itIdxTree;
         }
 
-        // Check Index iterator
-        //---------------------
+        //// Check Index iterator:
+        //// When iterating through the tree model using the Index Iterator
+        //// the index tree iterator and the model tree iterator must point to the
+        //// same index tree entry. No matter which sort order is used.
+        //itIdxTree = m_pIdxTree->begin();
+        //itModelIdxTree = pIdxTreeModel->begin();
+        //idxItStep = 0;
+        //while (itIdxTree != m_pIdxTree->end() && itModelIdxTree != pIdxTreeModel->end()) {
+        //    CIdxTreeEntry* pTreeEntry = *itIdxTree;
+        //    pTreeEntry = *itModelIdxTree;
+        //    if (pTreeEntry->keyInTree() != pTreeEntry->keyInTree()) {
+        //        strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
+        //            ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
+        //            ", Iterator.TraversalOrder: Index" +
+        //            ", IteratorStep: " + QString::number(idxItStep) + ":\n" +
+        //            "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != ItModelIdxTree (" + pTreeEntry->keyInTree() + ")";
+        //        strlstResultValues << strResultValue;
+        //        break;
+        //    }
+        //    ++itIdxTree;
+        //    ++itModelIdxTree;
+        //    ++idxItStep;
+        //}
 
-        // When iterating through the tree model using the Index Iterator
-        // the index tree iterator and the model tree iterator must point to the
-        // same index tree entry. No matter which sort order is used.
-        itIdxTree = m_pIdxTree->begin();
-        itModelIdxTree = pModelIdxTree->begin();
-        idxItStep = 0;
-        while (itIdxTree != m_pIdxTree->end() && itModelIdxTree != pModelIdxTree->end()) {
-            pTreeEntry = *itIdxTree;
-            pTreeEntry = *itModelIdxTree;
-            if (pTreeEntry->keyInTree() != pTreeEntry->keyInTree()) {
-                strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
-                    ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
-                    ", Iterator.TraversalOrder: Index" +
-                    ", IteratorStep: " + QString::number(idxItStep) + ":\n" +
-                    "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != ItModelIdxTree (" + pTreeEntry->keyInTree() + ")";
-                strlstResultValues << strResultValue;
-                break;
-            }
-            ++itIdxTree;
-            ++itModelIdxTree;
-            ++idxItStep;
-        }
-
-        // Check PreOrder iterator
-        //------------------------
-
+        // Check PreOrder iterator:
         if (sortOrder == EIdxTreeSortOrder::ConfigAscending) {
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pModelIdxTree);
+            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strResultValue.insert(0, ", SortOrder: " + idxTreeSortOrder2Str(sortOrder));
                 strResultValue.insert(0, "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode));
@@ -2838,25 +2618,20 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         }
     }
     else if (viewMode == CWdgtIdxTree::EViewMode::NavPanelAndBranchContent) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
         pTableViewIdxTreeBranchContent = pWdgtIdxTree->tableView();
-        pModelIdxTreeBranchContent = dynamic_cast<CModelIdxTreeBranchContent*>(pTableViewIdxTreeBranchContent->model());
-
-        // Check content of views
-        //-----------------------
-
+        pIdxTreeBranchContentModel = dynamic_cast<CIdxTreeBranchContentModel*>(pTableViewIdxTreeBranchContent->model());
+        // Check content of views:
         // The tree view must contain each branch of the index tree.
-        itIdxTree = m_pIdxTree->begin();
-        while( itIdxTree != m_pIdxTree->end() )
-        {
-            pTreeEntry = *itIdxTree;
-            if( pTreeEntry->isRoot() || pTreeEntry->isBranch() )
-            {
-                pTreeEntry = pModelIdxTree->findEntry(pTreeEntry->keyInTree());
-                if( pTreeEntry == nullptr )
-                {
+        CIdxTree::iterator itIdxTree = m_pIdxTree->begin();
+        while (itIdxTree != m_pIdxTree->end()) {
+            CIdxTreeEntry* pTreeEntry = *itIdxTree;
+            if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
+                pTreeEntry = pIdxTreeModel->findEntry(pTreeEntry->keyInTree());
+                if (pTreeEntry == nullptr) {
                     strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                     strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ":\n";
-                    strResultValue += "  pModelIdxTree->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
+                    strResultValue += "  pIdxTreeModel->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
                     strlstResultValues << strResultValue;
                     break;
                 }
@@ -2865,67 +2640,56 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         }
 
         // The tree view (navigation panel) may only contain branch nodes.
-        itModelIdxTree = pModelIdxTree->begin();
-        while( itModelIdxTree != pModelIdxTree->end() )
-        {
-            pTreeEntry = *itModelIdxTree;
-            if( !pTreeEntry->isRoot() && !pTreeEntry->isBranch() )
-            {
-                strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
-                strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ":\n";
-                strResultValue += "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != Branch";
-                strlstResultValues << strResultValue;
-                break;
-            }
-            ++itModelIdxTree;
-        } // itModelIdxTree != pModelIdxTree->end() )
+        //itModelIdxTree = pIdxTreeModel->begin();
+        //while (itModelIdxTree != pIdxTreeModel->end()) {
+        //    pTreeEntry = *itModelIdxTree;
+        //    if (!pTreeEntry->isRoot() && !pTreeEntry->isBranch()) {
+        //        strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
+        //        strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ":\n";
+        //        strResultValue += "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != Branch";
+        //        strlstResultValues << strResultValue;
+        //        break;
+        //    }
+        //    ++itModelIdxTree;
+        //}
 
         // On selecting a branch the branch content table view must contain all childs of the selected branch.
-        if( !strKeyInTreeToBeSelected.isEmpty() && pTreeEntrySelected == nullptr )
-        {
+        if (!strKeyInTreeToBeSelected.isEmpty() && pTreeEntrySelected == nullptr) {
             strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
             strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ":\n";
-            strResultValue += "  pModelIdxTree->currentIndex() != " + strKeyInTreeToBeSelected;
+            strResultValue += "  pIdxTreeModel->currentIndex() != " + strKeyInTreeToBeSelected;
             strlstResultValues << strResultValue;
         }
-        else if( pTreeEntrySelected != nullptr )
-        {
+#if 0
+        else if (pTreeEntrySelected != nullptr) {
             // Please note that the model branch entry as the root of the branch content model is a clone
             // of the model branch of idx tree model. The branch node of the index tree model may not contain
             // leaves whereas the root branch (the clone) of the content model may.
-            CIdxTreeEntry* pBranchSelected = pModelIdxTreeBranchContent->modelRootEntry();
-
-            if( pModelBranchSelected == nullptr )
-            {
+            CIdxTreeEntry* pBranchSelected = pIdxTreeBranchContentModel->modelRootEntry();
+            if (pModelBranchSelected == nullptr) {
                 strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                 strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                 strResultValue += ", BranchSelected: nullptr:\n";
-                strResultValue += "  pModelIdxTree->currentIndex() != " + strKeyInTreeToBeSelected;
+                strResultValue += "  pIdxTreeModel->currentIndex() != " + strKeyInTreeToBeSelected;
                 strlstResultValues << strResultValue;
             }
-            else if( pModelBranchSelected != pModelIdxTreeBranchContent->modelRootEntry() )
-            {
+            else if (pModelBranchSelected != pIdxTreeBranchContentModel->modelRootEntry()) {
                 strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                 strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ":\n";
                 strResultValue += ", BranchSelected: " + strKeyInTreeToBeSelected + ":\n";
                 strlstResultValues << strResultValue;
             }
-            else // if( pModelBranchSelected != nullptr )
-            {
-                if( pModelBranchSelected->keyInTree() != strKeyInTreeToBeSelected )
-                {
+            else {
+                if (pModelBranchSelected->keyInTree() != strKeyInTreeToBeSelected) {
                     strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                     strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ":\n";
                     strResultValue += ", BranchSelected: " + strKeyInTreeToBeSelected + ":\n";
-                    strResultValue += "  pModelIdxTree->currentIndex() != " + strKeyInTreeToBeSelected;
+                    strResultValue += "  pIdxTreeModel->currentIndex() != " + strKeyInTreeToBeSelected;
                     strlstResultValues << strResultValue;
                 }
-                else // if( pModelBranchSelected->keyInTree() == strKeyInTreeToBeSelected )
-                {
+                else {
                     CIdxTreeEntry* pBranchSelected = pModelBranchSelected->getIdxTreeEntry();
-
-                    if( pBranchSelected->count() != pModelBranchSelected->count() )
-                    {
+                    if (pBranchSelected->count() != pModelBranchSelected->count()) {
                         strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                         strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                         strResultValue += ", BranchSelected: " + strKeyInTreeToBeSelected + ":\n";
@@ -2933,55 +2697,50 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
                         strResultValue += "!= ModelBranchSelected->count(" + QString::number(pModelBranchSelected->count()) + ")";
                         strlstResultValues << strResultValue;
                     }
-                    else // if( pBranchSelected->count() == pModelBranchSelected->count() )
-                    {
-                        for( int idxTreeEntry = 0; idxTreeEntry < pBranchSelected->count(); ++idxTreeEntry )
-                        {
+                    else {
+                        for (int idxTreeEntry = 0; idxTreeEntry < pBranchSelected->count(); ++idxTreeEntry) {
                             pTreeEntry = pBranchSelected->at(idxTreeEntry);
-                            pTreeEntry = pModelIdxTreeBranchContent->findEntry(pTreeEntry->keyInTree());
-                            if( pTreeEntry == nullptr )
-                            {
+                            pTreeEntry = pIdxTreeBranchContentModel->findEntry(pTreeEntry->keyInTree());
+                            if (pTreeEntry == nullptr) {
                                 strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                                 strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                                 strResultValue += ", BranchSelected: " + strKeyInTreeToBeSelected + ":\n";
-                                strResultValue += "  pModelIdxTreeBranchContent->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
+                                strResultValue += "  pIdxTreeBranchContentModel->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
                                 strlstResultValues << strResultValue;
                                 break;
                             }
                         }
-                    } // if( pBranchSelected->count() == pModelBranchSelected->count() )
-                } // if( pModelBranchSelected->keyInTree() == strKeyInTreeToBeSelected )
-            } // if( pModelBranchSelected != nullptr )
-        } // if( pTreeEntrySelected != nullptr )
-    } // if( viewMode == CWdgtIdxTree::EViewMode::NavPanelAndBranchContent )
+                    }
+                }
+            }
+        }
+#endif
+    }
 
     // Sort order Ascending
     //---------------------
 
+#if 0
     if (sortOrder == EIdxTreeSortOrder::NameAscending) {
+        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
         // If sort order is Ascending the entries in the index tree model must be in aplphabetical order.
-        itModelIdxTree = pModelIdxTree->begin(CIdxTreeModel::iterator::ETraversalOrder::PreOrder);
+        itModelIdxTree = pIdxTreeModel->begin(CIdxTreeModel::iterator::ETraversalOrder::PreOrder);
         idxItStep = 0;
-        while (itModelIdxTree != pModelIdxTree->end()) {
+        while (itModelIdxTree != pIdxTreeModel->end()) {
             pTreeEntry = *itModelIdxTree;
             idxInParentBranch = pTreeEntry->indexInParentBranch();
             pModelBranchParent = pTreeEntry->parentBranch();
             pTreeEntryPrev = nullptr;
             pTreeEntryNext = nullptr;
-            if( pModelBranchParent != nullptr )
-            {
-                if( idxInParentBranch > 0 )
-                {
+            if (pModelBranchParent != nullptr) {
+                if (idxInParentBranch > 0) {
                     pTreeEntryPrev = pModelBranchParent->at(idxInParentBranch-1);
                 }
-                if( idxInParentBranch < (pModelBranchParent->count()-1) )
-                {
+                if (idxInParentBranch < (pModelBranchParent->count()-1)) {
                     pTreeEntryNext = pModelBranchParent->at(idxInParentBranch+1);
                 }
-                if( pTreeEntryPrev != nullptr && pTreeEntryNext != nullptr )
-                {
-                    if( pTreeEntry->keyInParentBranch() < pTreeEntryPrev->keyInParentBranch() )
-                    {
+                if (pTreeEntryPrev != nullptr && pTreeEntryNext != nullptr) {
+                    if (pTreeEntry->keyInParentBranch() < pTreeEntryPrev->keyInParentBranch()) {
                         strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                         strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                         strResultValue += ", Iterator.TraversalOrder: PreOrder";
@@ -2989,8 +2748,7 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
                         strResultValue += "  ItIdxTree (" + pTreeEntry->keyInParentBranch() + ") < ItIdxTreePrev (" + pTreeEntryPrev->keyInParentBranch() + ")";
                         strlstResultValues << strResultValue;
                     }
-                    if( pTreeEntry->keyInParentBranch() > pTreeEntryNext->keyInParentBranch() )
-                    {
+                    if (pTreeEntry->keyInParentBranch() > pTreeEntryNext->keyInParentBranch()) {
                         strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                         strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                         strResultValue += ", Iterator.TraversalOrder: PreOrder";
@@ -2998,46 +2756,37 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
                         strResultValue += "  ItIdxTree (" + pTreeEntry->keyInParentBranch() + ") > ItIdxTreeNext (" + pTreeEntryPrev->keyInParentBranch() + ")";
                         strlstResultValues << strResultValue;
                     }
-                    if( strlstResultValues.size() > 0 )
-                    {
+                    if (strlstResultValues.size() > 0) {
                         break;
                     }
                 }
-            } // if( pModelBranchParent != nullptr )
+            }
             ++itModelIdxTree;
             ++idxItStep;
-        } // while( itModelIdxTree != pModelIdxTree->end() )
+        }
 
         // If sort order is Ascending the entries in the branch content model must be in aplphabetical order.
-        if( pModelIdxTreeBranchContent != nullptr )
-        {
+        if (pIdxTreeBranchContentModel != nullptr) {
             // Please note that the model branch entry as the root of the branch content model is a clone
             // of the model branch of idx tree model. The branch node of the index tree model may not contain
             // leaves whereas the root branch (the clone) of the content model may.
-            CIdxTreeEntry* pBranchSelected = pModelIdxTreeBranchContent->modelRootEntry();
+            CIdxTreeEntry* pBranchSelected = pIdxTreeBranchContentModel->modelRootEntry();
 
             // If a branch has been assigned to the table view ...
-            if( pModelBranchSelected != nullptr )
-            {
-                for( int idxTreeEntry = 0; idxTreeEntry < pModelBranchSelected->count(); ++idxTreeEntry )
-                {
-                    pTreeEntry     = pModelBranchSelected->at(idxTreeEntry);
-                    idxInParentBranch   = pTreeEntry->indexInParentBranch();
+            if (pModelBranchSelected != nullptr) {
+                for (int idxTreeEntry = 0; idxTreeEntry < pModelBranchSelected->count(); ++idxTreeEntry) {
+                    pTreeEntry = pModelBranchSelected->at(idxTreeEntry);
+                    idxInParentBranch = pTreeEntry->indexInParentBranch();
                     pTreeEntryPrev = nullptr;
                     pTreeEntryNext = nullptr;
-
-                    if( idxInParentBranch > 0 )
-                    {
+                    if (idxInParentBranch > 0) {
                         pTreeEntryPrev = pModelBranchSelected->at(idxInParentBranch-1);
                     }
-                    if( idxInParentBranch < (pModelBranchSelected->count()-1) )
-                    {
+                    if (idxInParentBranch < (pModelBranchSelected->count()-1)) {
                         pTreeEntryNext = pModelBranchSelected->at(idxInParentBranch+1);
                     }
-                    if( pTreeEntryPrev != nullptr )
-                    {
-                        if( pTreeEntry->keyInParentBranch() < pTreeEntryPrev->keyInParentBranch() )
-                        {
+                    if (pTreeEntryPrev != nullptr) {
+                        if (pTreeEntry->keyInParentBranch() < pTreeEntryPrev->keyInParentBranch()) {
                             strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                             strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                             strResultValue += ", Iterator.TraversalOrder: PreOrder";
@@ -3045,36 +2794,31 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
                             strlstResultValues << strResultValue;
                         }
                     }
-                    if( pTreeEntryNext != nullptr )
-                    {
-                        if( pTreeEntry->keyInParentBranch() > pTreeEntryNext->keyInParentBranch() )
-                        {
+                    if (pTreeEntryNext != nullptr) {
+                        if (pTreeEntry->keyInParentBranch() > pTreeEntryNext->keyInParentBranch()) {
                             strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode);
                             strResultValue += ", SortOrder: " + idxTreeSortOrder2Str(sortOrder);
                             strResultValue += ", IteratorStep: " + QString::number(idxTreeEntry) + ":\n";
                             strResultValue += "  ItModelBranch (" + pTreeEntry->keyInParentBranch() + ") > ItModelBranchNext (" + pTreeEntryNext->keyInParentBranch() + ")";
                             strlstResultValues << strResultValue;
                         }
-                        if( strlstResultValues.size() > 0 )
-                        {
+                        if (strlstResultValues.size() > 0) {
                             break;
                         }
                     }
-                } // for( int idxTreeEntry = 0; idxTreeEntry < pModelBranchSelected->count(); ++idxTreeEntry )
-            } // if( pModelBranchSelected != nullptr )
-        } // if( pModelIdxTreeBranchContent != nullptr )
-    } // if( sortOrder == EIdxTreeSortOrder::Ascending )
+                }
+            }
+        }
+    }
+#endif
 
     // Please note that to finish a test step the list of result values may not be empty.
-    if( strlstResultValues.size() == 0 )
-    {
+    if (strlstResultValues.size() == 0) {
         strlstResultValues << "";
     }
-
     i_pTestStep->setExpectedValues(strlstExpectedValues);
     i_pTestStep->setResultValues(strlstResultValues);
-#endif
-} // doTestStepChangeViews
+}
 
 //------------------------------------------------------------------------------
 void CTest::doTestStepKeyboardInputs( ZS::Test::CTestStep* i_pTestStep )
@@ -3154,11 +2898,11 @@ void CTest::doTestStepKeyboardInputs( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow*      pMainWindow      = CMainWindow::GetInstance();
     CWdgtIdxTree*     pWdgtIdxTree     = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CIdxTreeModel*    pModelIdxTree    = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+    CIdxTreeModel*    pIdxTreeModel    = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
     if( strOperation == "TreeViewIdxTree.select" )
     {
-        QModelIndex modelIdx = pModelIdxTree->index(strKeyInTreeToBeSelected, 0);
+        QModelIndex modelIdx = pIdxTreeModel->index(strKeyInTreeToBeSelected, 0);
         pTreeViewIdxTree->setCurrentIndex(modelIdx);
     }
     else if( strOperation == "TreeViewIdxTree.keyEvent" )
@@ -3405,7 +3149,7 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow* pMainWindow = CMainWindow::GetInstance();
     CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+    CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
     CIdxTreeEntry* pTreeEntry  = nullptr;
     CIdxTreeEntry* pBranch = nullptr;
@@ -3413,7 +3157,7 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
 
     if( strOperation == "TreeViewIdxTree.select" )
     {
-        QModelIndex modelIdx = pModelIdxTree->index(strKeyInTreeToBeSelected, 0);
+        QModelIndex modelIdx = pIdxTreeModel->index(strKeyInTreeToBeSelected, 0);
         pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
         pTreeViewIdxTree->setCurrentIndex(modelIdx);
     }
@@ -3461,13 +3205,10 @@ void CTest::doTestStepTreeViewContextMenus( ZS::Test::CTestStep* i_pTestStep )
                 // delete pKeyEvent; Deleted by Qt
                 pKeyEvent = nullptr;
             }
-        } // if( pWdgtReceiver != nullptr && keyEvent != QEvent::None )
-    } // if( strOperation == "TreeViewIdxTree.keyEvent" )
-
-    else if( strOperation == "WidgetIdxTree.resizeColumnsToContents" )
-    {
-        for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
-        {
+        }
+    }
+    else if (strOperation == "WidgetIdxTree.resizeColumnsToContents") {
+        for (int idxClm = 0; idxClm < pIdxTreeModel->columnCount(); idxClm++) {
             pTreeViewIdxTree->resizeColumnToContents(idxClm);
         }
     }
@@ -3650,7 +3391,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CIdxTreeModel* pModelIdxTree = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+        CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
 
         if( strStepOperation.startsWith("WidgetIdxTree.expandAll") )
         {
@@ -3666,8 +3407,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
         }
         else if( strStepOperation.startsWith("WidgetIdxTree.resizeColumnsToContents") )
         {
-            for( int idxClm = 0; idxClm < CIdxTreeModel::EColumnCount; idxClm++ )
-            {
+            for (int idxClm = 0; idxClm < pIdxTreeModel->columnCount(); idxClm++) {
                 pTreeViewIdxTree->resizeColumnToContents(idxClm);
             }
             strlstExpectedValues << strExpectedValue;
@@ -3680,7 +3420,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
             // (start and end position) got to be determined.
             // "select" must be performed before any mouse operation.
 
-            QModelIndex modelIdxSrc = pModelIdxTree->index(strKeyInTreeSrc, 0);
+            QModelIndex modelIdxSrc = pIdxTreeModel->index(strKeyInTreeSrc, 0);
             QRect rctSrc = pTreeViewIdxTree->visualRect(modelIdxSrc);
 
             s_ptLocalPosMouseMoveStart.setX(rctSrc.center().x());
@@ -3689,7 +3429,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
             s_ptLocalPosMouseMoveCurr.setX(rctSrc.center().x());
             s_ptLocalPosMouseMoveCurr.setY(rctSrc.center().y());
 
-            QModelIndex modelIdxTrg = pModelIdxTree->index(strKeyInTreeTrg, 0);
+            QModelIndex modelIdxTrg = pIdxTreeModel->index(strKeyInTreeTrg, 0);
             QRect rctTrg = pTreeViewIdxTree->visualRect(modelIdxTrg);
 
             s_ptLocalPosMouseMoveEnd.setX(rctTrg.center().x());
@@ -3725,7 +3465,7 @@ void CTest::doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop( ZS::Test::CTestSt
 
             QModelIndexList indexes = pTreeViewIdxTree->selectedIndexes();
 
-            s_pMimeData = pModelIdxTree->mimeData(indexes);
+            s_pMimeData = pIdxTreeModel->mimeData(indexes);
 
             QDragEnterEvent* pDragEvent = new QDragEnterEvent(
                 /* pos       */ s_ptLocalPosMouseMoveCurr,
@@ -4007,9 +3747,7 @@ QList<STreeEntryDscr> CTest::toTreeEntryDscrs( const QVector<CIdxTreeEntry*>& i_
 //------------------------------------------------------------------------------
 {
     QList<STreeEntryDscr> arDscrs;
-
-    for( auto& pTreeEntry : i_arpTreeEntries )
-    {
+    for (auto& pTreeEntry : i_arpTreeEntries) {
         arDscrs.append( toTreeEntryDscr(pTreeEntry) );
     }
     return arDscrs;
@@ -4026,59 +3764,45 @@ int CTest::indexOf(
 //------------------------------------------------------------------------------
 {
     int idxInTree = -1;
-
-    for( int idx = 0; idx < i_arTreeEntries.size(); ++idx )
-    {
+    for (int idx = 0; idx < i_arTreeEntries.size(); ++idx) {
         // Child of the tree entry to be removed ...
-        if( i_arTreeEntries[idx].m_strKeyInTree == i_strKeyInTree )
-        {
+        if (i_arTreeEntries[idx].m_strKeyInTree == i_strKeyInTree) {
             idxInTree = idx;
             break;
         }
     }
     return idxInTree;
-
-} // indexOf
+}
 
 //------------------------------------------------------------------------------
 void CTest::swap(
-    int                    i_idxInTree1,
-    int                    i_idxInTree2,
-    QList<STreeEntryDscr>& i_arTreeEntries ) const
+    int i_idxInTree1, int i_idxInTree2, QList<STreeEntryDscr>& i_arTreeEntries ) const
 //------------------------------------------------------------------------------
 {
     STreeEntryDscr treeEntryDscr1(i_arTreeEntries[i_idxInTree1]);
     STreeEntryDscr treeEntryDscr2(i_arTreeEntries[i_idxInTree2]);
-
     treeEntryDscr1.m_idxInTree = i_idxInTree2;
     treeEntryDscr2.m_idxInTree = i_idxInTree1;
-
     i_arTreeEntries[i_idxInTree1] = treeEntryDscr2;
     i_arTreeEntries[i_idxInTree2] = treeEntryDscr1;
-
-} // swap
+}
 
 //------------------------------------------------------------------------------
 int CTest::addEntry(
-    const CIdxTree&        i_idxTree,
-    const QString&         i_strKeyInTree,
-    const QString&         i_strNameSpace,
-    const QString&         i_strClassName,
-    const QString&         i_strObjName,
+    const CIdxTree& i_idxTree,
+    const QString& i_strKeyInTree,
+    const QString& i_strNameSpace,
+    const QString& i_strClassName,
+    const QString& i_strObjName,
     QList<STreeEntryDscr>& i_arTreeEntries,
-    QMap<int, int>&        i_mapFreeIdxs ) const
+    QMap<int, int>& i_mapFreeIdxs ) const
 //------------------------------------------------------------------------------
 {
     int idxInTree = -1;
-
-    if( indexOf(i_strKeyInTree, i_arTreeEntries) < 0 )
-    {
+    if (indexOf(i_strKeyInTree, i_arTreeEntries) < 0) {
         QString strEntryTypeSrc = i_idxTree.splitPathStr(i_strKeyInTree, nullptr, nullptr);
-
         STreeEntryDscr treeEntryDscr;
-
         CIdxTreeEntry::EEntryType entryType = CIdxTreeEntry::str2EntryType(strEntryTypeSrc);
-
         treeEntryDscr.m_strEntryType         = CIdxTreeEntry::entryType2Str(entryType, EEnumEntryAliasStrName);
         treeEntryDscr.m_strEntryTypeSymbol   = strEntryTypeSrc;
         treeEntryDscr.m_strName              = i_strObjName;
@@ -4088,92 +3812,71 @@ int CTest::addEntry(
         treeEntryDscr.m_strKeyInParentBranch = i_idxTree.buildKeyInTreeStr(strEntryTypeSrc, i_strObjName);
         treeEntryDscr.m_idxInParentBranch    = -1;
 
-        if( !i_strKeyInTree.isEmpty() )
-        {
+        if (!i_strKeyInTree.isEmpty()) {
             // To add a branch or an AdminObj instance to the index tree the parent path must be known.
             QString strPath = i_idxTree.buildPathStr(i_strNameSpace, i_strClassName);
 
             // The current number of childs in the target branch must be determined.
             int idxInParentBranch = 0;
-            for( auto& treeEntryDscrTmp : i_arTreeEntries )
-            {
+            for (auto& treeEntryDscrTmp : i_arTreeEntries) {
                 // If the tree entry will become a sibling of the tree entry to be moved ...
-                if( treeEntryDscrTmp.m_strParentBranchPath == treeEntryDscr.m_strParentBranchPath )
-                {
+                if (treeEntryDscrTmp.m_strParentBranchPath == treeEntryDscr.m_strParentBranchPath) {
                     idxInParentBranch++;
                 }
             }
             treeEntryDscr.m_idxInParentBranch = idxInParentBranch;
 
             // Expected behaviour is to use free entries or to append the new entry at the end.
-            if( i_mapFreeIdxs.size() > 0 )
-            {
+            if (i_mapFreeIdxs.size() > 0) {
                 idxInTree = i_mapFreeIdxs.firstKey();
                 i_mapFreeIdxs.remove(idxInTree);
-
                 treeEntryDscr.m_idxInTree = idxInTree;
-
-                if( idxInTree >= 0 && idxInTree < i_arTreeEntries.size() && i_arTreeEntries[idxInTree].m_strEntryTypeSymbol.isEmpty() )
-                {
+                if (idxInTree >= 0 && idxInTree < i_arTreeEntries.size() && i_arTreeEntries[idxInTree].m_strEntryTypeSymbol.isEmpty()) {
                     i_arTreeEntries[idxInTree] = treeEntryDscr;
                 }
             }
-            else
-            {
+            else {
                 idxInTree = i_arTreeEntries.size();
                 treeEntryDscr.m_idxInTree = idxInTree;
                 i_arTreeEntries.append(treeEntryDscr);
             }
-        } // if( !i_strKeyInTree.isEmpty() )
-    } // if( indexOf(i_strKeyInTree, i_arTreeEntries) < 0 )
-
+        }
+    }
     return idxInTree;
-
-} // addEntry
+}
 
 //------------------------------------------------------------------------------
 void CTest::removeEntry(
-    const CIdxTree&        i_idxTree,
-    const STreeEntryDscr&  i_treeEntry,
+    const CIdxTree& i_idxTree,
+    const STreeEntryDscr& i_treeEntry,
     QList<STreeEntryDscr>& i_arTreeEntries,
-    QMap<int, int>&        i_mapFreeIdxs ) const
+    QMap<int, int>& i_mapFreeIdxs ) const
 //------------------------------------------------------------------------------
 {
-    int idxInTree;
-
-    if( i_treeEntry.m_strEntryTypeSymbol == "B" )
-    {
+    if (i_treeEntry.m_strEntryTypeSymbol == "B") {
         QString strParentPath = i_idxTree.buildPathStr(i_treeEntry.m_strParentBranchPath, i_treeEntry.m_strName);
-
         // First remove all child entries.
         QList<STreeEntryDscr> arEntriesToBeRemoved;
-        for( auto& treeEntryDscrTmp : i_arTreeEntries )
-        {
+        for (auto& treeEntryDscrTmp : i_arTreeEntries) {
             // Child of the tree entry to be removed ...
-            if( treeEntryDscrTmp.m_strParentBranchPath == strParentPath )
-            {
+            if (treeEntryDscrTmp.m_strParentBranchPath == strParentPath) {
                 arEntriesToBeRemoved.append(treeEntryDscrTmp);
             }
         }
-        for( auto& treeEntryDscrTmp : arEntriesToBeRemoved )
-        {
+        for (auto& treeEntryDscrTmp : arEntriesToBeRemoved) {
             // Child of the tree entry to be removed ...
-            if( treeEntryDscrTmp.m_strParentBranchPath == strParentPath )
-            {
+            if (treeEntryDscrTmp.m_strParentBranchPath == strParentPath) {
                 removeEntry(i_idxTree, treeEntryDscrTmp, i_arTreeEntries, i_mapFreeIdxs);
             }
         }
     }
 
     // The "indexOf" function requires the value type to have an implementation of operator==()
-    idxInTree = i_arTreeEntries.indexOf(i_treeEntry);
-
-    if( idxInTree < 0 || idxInTree >= i_arTreeEntries.size() )
-    {
+    int idxInTree = i_arTreeEntries.indexOf(i_treeEntry);
+    if (idxInTree < 0 || idxInTree >= i_arTreeEntries.size()) {
         throw CException(__FILE__, __LINE__, EResultInternalProgramError, "Tree entry dscr " + i_treeEntry.toString() + " not in list");
     }
-    else // if( idxInTree >= 0 && idxInTree < arTreeEntryDscrsExpected.size() )
-    {
+    else {
         // Expected behaviour is that the entry is removed from the index tree
         // and its parent branch. The index in the tree got to be added to the
         // map of free indices if it was not the last list entry.
@@ -4182,48 +3885,37 @@ void CTest::removeEntry(
 
         // The index in the parent branch of all following child entries got to
         // be corrected (decremented).
-        for( auto& treeEntryDscrTmp : i_arTreeEntries )
-        {
+        for (auto& treeEntryDscrTmp : i_arTreeEntries) {
             // Sibling of the tree entry to be removed ...
-            if( treeEntryDscrTmp.m_strParentBranchPath == i_treeEntry.m_strParentBranchPath )
-            {
-                if( treeEntryDscrTmp.m_idxInParentBranch > i_treeEntry.m_idxInParentBranch )
-                {
+            if (treeEntryDscrTmp.m_strParentBranchPath == i_treeEntry.m_strParentBranchPath) {
+                if (treeEntryDscrTmp.m_idxInParentBranch > i_treeEntry.m_idxInParentBranch) {
                     --treeEntryDscrTmp.m_idxInParentBranch;
                 }
             }
         }
 
         // If the last entry in the index tree will be removed ..
-        if( idxInTree == (i_arTreeEntries.size()-1) )
-        {
+        if (idxInTree == (i_arTreeEntries.size()-1)) {
             // .. the list will be resized and no entry will be added to the map of free indices.
             // Instead all free indices referencing penumltimate entries will also be removed from
             // the map of free indices (kind of garbage collection).
             i_arTreeEntries.removeLast();
-
-            if( i_arTreeEntries.size() > 0 )
-            {
-                for( idxInTree = i_arTreeEntries.size()-1; idxInTree >= 0; --idxInTree )
-                {
-                    if( i_arTreeEntries[idxInTree].m_strEntryTypeSymbol.isEmpty() )
-                    {
-                        if( i_mapFreeIdxs.contains(idxInTree) )
-                        {
+            if (i_arTreeEntries.size() > 0) {
+                for (idxInTree = i_arTreeEntries.size()-1; idxInTree >= 0; --idxInTree) {
+                    if (i_arTreeEntries[idxInTree].m_strEntryTypeSymbol.isEmpty()) {
+                        if (i_mapFreeIdxs.contains(idxInTree)) {
                             i_mapFreeIdxs.remove(idxInTree);
                         }
                         i_arTreeEntries.removeLast();
                     }
-                    else
-                    {
+                    else {
                         break;
                     }
                 }
             }
         }
         // If it is not the last entry in the index tree that will be removed ..
-        else
-        {
+        else {
             // .. the entry in the index tree will be set to null and the index
             // will be added to the map of free entries.
             // !! Attention !! The passed tree entry descriptor might be a reference to the
@@ -4233,9 +3925,8 @@ void CTest::removeEntry(
             i_arTreeEntries[idxInTree] = STreeEntryDscr();
             i_mapFreeIdxs.insert(idxInTree, idxInTree);
         }
-    } // if( idxInTree >= 0 && idxInTree < arTreeEntryDscrsExpected.size() )
-
-} // removeEntry
+    }
+}
 
 //------------------------------------------------------------------------------
 void CTest::renameEntry(

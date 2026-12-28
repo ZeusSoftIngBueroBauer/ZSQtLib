@@ -47,10 +47,9 @@ public: // class methods
     static QString ClassName() { return "CLoggersIdxTree"; }
 public: // ctors and dtor
     CLoggersIdxTree(const QString& i_strObjName, QObject* i_pObjParent = nullptr);
-    CLoggersIdxTree(const CLoggersIdxTree& i_other);
     virtual ~CLoggersIdxTree();
 public: // must overridables of base class CIdxTree
-    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
+    CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 public: // instance methods to get and release admin objects

@@ -38,15 +38,13 @@ may result in using the software modules.
 class QAction;
 class QMenu;
 
-namespace ZS
-{
-namespace System
+namespace ZS::System
 {
 class CTrcAdminObj;
 class CMethodTracer;
 }
 
-namespace Draw
+namespace ZS::Draw
 {
 class CDrawingScene;
 class CDrawingSize;
@@ -459,6 +457,8 @@ protected: // ctor
     CGraphObj(const CGraphObj& i_other);
 public: // dtor
     virtual ~CGraphObj();
+protected: // must overridables of base class CIdxTreeEntry
+    void assign(const CIdxTreeEntry& i_other) override;
 signals:
     /*!< This signal is emitted if the object is going to be destroyed.
          Only the top most class in the hierachy of class inheritance should emit the signal.
@@ -1135,8 +1135,6 @@ protected: // instance members (method tracing)
 
 }; // class CGraphObj
 
-} // namespace Draw
-
-} // namespace ZS
+} // namespace ZS::Draw
 
 #endif // #ifndef ZSDraw_GraphObj_h

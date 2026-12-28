@@ -205,40 +205,6 @@ CGraphObj::CGraphObj(
         this, &CGraphObj::onDrawingSizeChanged);
 }
 
-//------------------------------------------------------------------------------
-CGraphObj::CGraphObj(const CGraphObj& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTreeEntry(i_other),
-    m_pDrawingScene(i_other.m_pDrawingScene),
-    m_strFactoryGroupName(i_other.m_strFactoryGroupName),
-    m_type(i_other.m_type),
-    m_strType(i_other.m_strType),
-    m_drawSettings(i_other.m_drawSettings),
-    m_physValSizeMinimum(i_other.m_physValSizeMinimum),
-    m_physValSizeMaximum(i_other.m_physValSizeMaximum),
-    m_physValSizeFixed(i_other.m_physValSizeFixed),
-    //m_arfZValues(i_other.m_arfZValues),
-    m_physValRotationAngle(i_other.m_physValRotationAngle),
-    m_physValRectParentGroupOrig(i_other.m_physValRectParentGroupOrig),
-    m_fParentGroupScaleX(i_other.m_fParentGroupScaleX),
-    m_fParentGroupScaleY(i_other.m_fParentGroupScaleY),
-    m_strlstPredefinedTextLabelNames(i_other.m_strlstPredefinedTextLabelNames),
-    m_hshTextLabelDscrs(i_other.m_hshTextLabelDscrs),
-    //m_hshpTextLabels(i_other.m_hshpTextLabels),
-    m_strlstGeometryLabelNames(i_other.m_strlstGeometryLabelNames),
-    m_hshGeometryLabelDscrs(i_other.m_hshGeometryLabelDscrs),
-    //m_hshpGeometryLabels(i_other.m_hshpGeometryLabels),
-    //m_hshpConnectionPoints(i_other.m_hshpConnectionPoints),
-    m_strToolTip(i_other.m_strToolTip),
-    m_strEditInfo(i_other.m_strEditInfo),
-    m_bPaintBoundingRect(i_other.m_bPaintBoundingRect),
-    m_bPaintShapePath(i_other.m_bPaintShapePath)
-{
-    QObject::connect(
-        m_pDrawingScene, &CDrawingScene::drawingSizeChanged,
-        this, &CGraphObj::onDrawingSizeChanged);
-}
-
 /*==============================================================================
 public: // dtor
 ==============================================================================*/
@@ -403,6 +369,41 @@ CGraphObj::~CGraphObj()
     mthTracer.onAdminObjAboutToBeReleased();
 
     releaseTraceAdminObjs();
+}
+
+/*==============================================================================
+protected: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CGraphObj::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CGraphObj& other = dynamic_cast<const CGraphObj&>(i_other);
+    m_pDrawingScene = other.m_pDrawingScene;
+    m_strFactoryGroupName = other.m_strFactoryGroupName;
+    m_type = other.m_type;
+    m_strType = other.m_strType;
+    m_drawSettings = other.m_drawSettings;
+    m_physValSizeMinimum = other.m_physValSizeMinimum;
+    m_physValSizeMaximum = other.m_physValSizeMaximum;
+    m_physValSizeFixed = other.m_physValSizeFixed;
+    //m_arfZValues = other.m_arfZValues;
+    m_physValRotationAngle = other.m_physValRotationAngle;
+    m_physValRectParentGroupOrig = other.m_physValRectParentGroupOrig;
+    m_fParentGroupScaleX = other.m_fParentGroupScaleX;
+    m_fParentGroupScaleY = other.m_fParentGroupScaleY;
+    m_strlstPredefinedTextLabelNames = other.m_strlstPredefinedTextLabelNames;
+    m_hshTextLabelDscrs = other.m_hshTextLabelDscrs;
+    //m_hshpTextLabels = other.m_hshpTextLabels;
+    m_strlstGeometryLabelNames = other.m_strlstGeometryLabelNames;
+    m_hshGeometryLabelDscrs = other.m_hshGeometryLabelDscrs;
+    //m_hshpGeometryLabels = other.m_hshpGeometryLabels;
+    //m_hshpConnectionPoints = other.m_hshpConnectionPoints;
+    m_strToolTip = other.m_strToolTip;
+    m_strEditInfo = other.m_strEditInfo;
+    m_bPaintBoundingRect = other.m_bPaintBoundingRect;
+    m_bPaintShapePath = other.m_bPaintShapePath;
 }
 
 /*==============================================================================

@@ -82,7 +82,7 @@ public: // ctors and dtor
 public: // instance methods
     void setViewMode( EViewMode i_viewMode );
     EViewMode getViewMode() const;
-public: // overridables of base class CModelIdxTreeBranchContent
+public: // overridables of base class CIdxTreeBranchContentModel
     virtual void setKeyInTreeOfRootEntry( const QString& i_strKeyInTree ) override;
 public: // overridables of base class QAbstractItemModel
     virtual QHash<int, QByteArray> roleNames() const override;

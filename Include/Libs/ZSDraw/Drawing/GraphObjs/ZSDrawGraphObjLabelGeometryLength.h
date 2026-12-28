@@ -75,6 +75,7 @@ public: // overridables of base class QGraphicsItem
     int type() const override;
 public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 protected: // overridable auxiliary instance methods of base class CGraphObjLabel
     virtual void updateText() override;
     //virtual void updatePosition() override;

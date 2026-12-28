@@ -51,70 +51,54 @@ struct ZS::Trace::SMthTrcData
 //==============================================================================
 public: // struct members
 //==============================================================================
-
-/*!< Name of the thread in which context the method was called from. */
-QString m_strMthThreadName;
-/*!< Current date time of the method call. */
-QDateTime m_dt;
-/*!< Time in seconds since start of the program the method was called. */
-double m_fSysTime_s;
-/*!< Methods may be entered and left. */
-ZS::System::EMethodDir m_mthDir;
-/*!< Index of trace admin object in index tree. */
-int m_iTrcAdminObjId;
-/*!< Name space of the methods class. */
-QString m_strNameSpace;
-/*!< Name of the class the method belongs to. */
-QString m_strClassName;
-/*!< Name of the object for which the method was applied. */
-QString m_strObjName;
-/*!< Name of the method to be traced. */
-QString m_strMthName;
-/*!< Only valid if mthDir == Enter */
-QString m_strMthInArgs;
-/*!< Only valid if mthDir == Leave */
-QString m_strMthOutArgs;
-/*!< Only valid if mthDir == Leave */
-QString m_strMthRet;
-/*!< Only valid if mthDir == None */
-QString m_strMthAddInfo;
+    /*!< Name of the thread in which context the method was called from. */
+    QString m_strMthThreadName;
+    /*!< Current date time of the method call. */
+    QDateTime m_dt;
+    /*!< Time in seconds since start of the program the method was called. */
+    double m_fSysTime_s = 0.0;
+    /*!< Methods may be entered and left. */
+    ZS::System::EMethodDir m_mthDir = EMethodDir::None;
+    /*!< Index of trace admin object in index tree. */
+    int m_iTrcAdminObjId = -1;
+    /*!< Name space of the methods class. */
+    QString m_strNameSpace;
+    /*!< Name of the class the method belongs to. */
+    QString m_strClassName;
+    /*!< Name of the object for which the method was applied. */
+    QString m_strObjName;
+    /*!< Name of the method to be traced. */
+    QString m_strMthName;
+    /*!< Only valid if mthDir == Enter */
+    QString m_strMthInArgs;
+    /*!< Only valid if mthDir == Leave */
+    QString m_strMthOutArgs;
+    /*!< Only valid if mthDir == Leave */
+    QString m_strMthRet;
+    /*!< Only valid if mthDir == None */
+    QString m_strMthAddInfo;
 
 //==============================================================================
 public: // ctors and dtor
 //==============================================================================
 
 //------------------------------------------------------------------------------
-SMthTrcData() :
+SMthTrcData() = default;
 //------------------------------------------------------------------------------
-    m_strMthThreadName(),
-    m_dt(),
-    m_fSysTime_s(0.0),
-    m_mthDir(EMethodDir::None),
-    m_iTrcAdminObjId(-1),
-    m_strNameSpace(),
-    m_strClassName(),
-    m_strObjName(),
-    m_strMthName(),
-    m_strMthInArgs(),
-    m_strMthOutArgs(),
-    m_strMthRet(),
-    m_strMthAddInfo()
-{
-} // ctor
 
 //------------------------------------------------------------------------------
 SMthTrcData(
-    const QString&         i_strMthThreadName,
-    const QDateTime&       i_dt,
-    double                 i_fSysTimeInSec,
+    const QString& i_strMthThreadName,
+    const QDateTime& i_dt,
+    double i_fSysTimeInSec,
     ZS::System::EMethodDir i_mthDir,
-    int                    i_iTrcAdminObjId,
-    const QString&         i_strNameSpace,
-    const QString&         i_strClassName,
-    const QString&         i_strObjName,
-    const QString&         i_strMthName,
-    const QString&         i_strAddInfo,
-    const QString&         i_strMethodOutArgs = "" ) :
+    int i_iTrcAdminObjId,
+    const QString& i_strNameSpace,
+    const QString& i_strClassName,
+    const QString& i_strObjName,
+    const QString& i_strMthName,
+    const QString& i_strAddInfo,
+    const QString& i_strMethodOutArgs = "" ) :
 //------------------------------------------------------------------------------
     m_strMthThreadName(i_strMthThreadName),
     m_dt(i_dt),
@@ -130,40 +114,23 @@ SMthTrcData(
     m_strMthRet(),
     m_strMthAddInfo()
 {
-    if( i_mthDir == EMethodDir::Enter )
-    {
+    if (i_mthDir == EMethodDir::Enter) {
         m_strMthInArgs = i_strAddInfo;
     }
-    else if( i_mthDir == EMethodDir::Leave )
-    {
+    else if (i_mthDir == EMethodDir::Leave) {
         m_strMthOutArgs = i_strMethodOutArgs;
         m_strMthRet = i_strAddInfo;
     }
-    else if( i_mthDir == EMethodDir::None )
-    {
+    else if (i_mthDir == EMethodDir::None) {
         m_strMthAddInfo = i_strAddInfo;
     }
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 ~SMthTrcData()
 //------------------------------------------------------------------------------
 {
-    //m_strMthThreadName;
-    //m_dt;
-    //m_fSysTime_s;
-    m_mthDir = static_cast<EMethodDir>(0);
-    m_iTrcAdminObjId = 0;
-    //m_strNameSpace;
-    //m_strClassName;
-    //m_strObjName;
-    //m_strMthName;
-    //m_strMthInArgs;
-    //m_strMthOutArgs;
-    //m_strMthRet;
-    //m_strMthAddInfo;
-
-} // dtor
+}
 
 //==============================================================================
 public: // struct methods
@@ -206,8 +173,7 @@ QString toXmlString() const
     /* = 207 ... estimated value */
 
     return str;
-
-} // toXmlString
+}
 
 }; // struct SMthTrcData
 
@@ -238,18 +204,13 @@ CIpcTrcServer* CIpcTrcServer::GetInstance()
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);
-
     CIpcTrcServer* pIpcTrcServer = nullptr;
-
     CTrcServer* pTrcServer = CTrcServer::GetInstance();
-
-    if( pTrcServer != nullptr )
-    {
+    if (pTrcServer != nullptr) {
         pIpcTrcServer = dynamic_cast<CIpcTrcServer*>(pTrcServer);
     }
     return pIpcTrcServer;
-
-} // GetInstance
+}
 
 //------------------------------------------------------------------------------
 /*! Creates the trace server if the trace server is not already existing.
@@ -285,33 +246,23 @@ CIpcTrcServer* CIpcTrcServer::CreateInstance(
 //------------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(&s_mtx);
-
     CTrcServer* pTrcServer = s_pTheInst;
-
     CIpcTrcServer* pIpcTrcServer = nullptr;
-
-    if( pTrcServer == nullptr )
-    {
+    if (pTrcServer == nullptr) {
         pIpcTrcServer = new CIpcTrcServer(
             i_eTrcDetailLevel, i_eTrcDetailLevelMutex,
             i_eTrcDetailLevelIpcServer, i_eTrcDetailLevelIpcServerMutex,
             i_eTrcDetailLevelIpcServerGateway);
     }
-    else
-    {
+    else {
         pIpcTrcServer = dynamic_cast<CIpcTrcServer*>(pTrcServer);
-
-        if( pIpcTrcServer == nullptr )
-        {
+        if (pIpcTrcServer == nullptr) {
             throw CException(__FILE__, __LINE__, EResultSingletonClassAlreadyInstantiated, "ZS::Trace::CTrcServer");
         }
     }
-
-    if( pIpcTrcServer != nullptr )
-    {
+    if (pIpcTrcServer != nullptr) {
         pIpcTrcServer->incrementRefCount();
     }
-
     // The ctor adds the reference to the instance to the hash.
     // If the ctor itself calls methods of other classes which again recursively
     // call "GetInstance" this way "GetInstance" does not return null but the
@@ -319,10 +270,8 @@ CIpcTrcServer* CIpcTrcServer::CreateInstance(
     // But of course this requires special caution as within the ctor it must
     // be assured that recursively accessed instance members are already valid.
     //s_hshpInstances[i_strName] = pIpcTrcServer;
-
     return pIpcTrcServer;
-
-} // CreateInstance
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Releases the trace server.
@@ -441,8 +390,7 @@ CIpcTrcServer::CIpcTrcServer(
     QObject::connect(
         m_pIpcServer, &CServer::receivedData,
         this, &CIpcTrcServer::onIpcServerReceivedData);
-
-} // ctor
+}
 
 //------------------------------------------------------------------------------
 CIpcTrcServer::~CIpcTrcServer()
@@ -474,44 +422,25 @@ CIpcTrcServer::~CIpcTrcServer()
         m_pTrcAdminObjIdxTree, &CTrcAdminObjsIdxTree::treeEntryChanged,
         this, &CIpcTrcServer::onTrcAdminObjIdxTreeEntryChanged );
 
-    for( int idx = 0; idx < m_iTrcDataCachedCount; idx++ )
-    {
-        try
-        {
+    for (int idx = 0; idx < m_iTrcDataCachedCount; idx++) {
+        try {
             delete m_arpTrcDataCached[idx];
         }
-        catch(...)
-        {
+        catch (...) {
         }
         m_arpTrcDataCached[idx] = nullptr;
     }
-
-    try
-    {
+    try {
         delete m_pIpcServer;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    try
-    {
+    try {
         delete m_pMtxListTrcDataCached;
     }
-    catch(...)
-    {
+    catch (...) {
     }
-
-    // I am the parent of the IpcServer. The IpcServer will be destroyed by Qt.
-    m_pIpcServer = nullptr;
-    m_bIsBeingDestroyed = false;
-    //m_ariSocketIdsConnectedTrcClients.clear();
-    m_bOnReceivedDataUpdateInProcess = false;
-    m_pMtxListTrcDataCached = nullptr;
-    m_iTrcDataCachedCount = 0;
-    m_arpTrcDataCached.clear();
-
-} // dtor
+}
 
 /*==============================================================================
 public: // overridables of base class CTrcServer
@@ -547,12 +476,9 @@ void CIpcTrcServer::setEnabled( bool i_bEnabled )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = bool2Str(i_bEnabled);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -564,36 +490,25 @@ void CIpcTrcServer::setEnabled( bool i_bEnabled )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( i_bEnabled != m_trcSettings.m_bEnabled )
-    {
+    if (i_bEnabled != m_trcSettings.m_bEnabled) {
         CTrcServer::setEnabled(i_bEnabled);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings Enabled=\"" + bool2Str(m_trcSettings.m_bEnabled) + "\"/>";
-
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings Enabled=\"" + bool2Str(m_trcSettings.m_bEnabled) + "\"/>";
             sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setEnabled
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setNewTrcAdminObjsEnabledAsDefault( bool i_bEnabled )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = bool2Str(i_bEnabled);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -605,36 +520,25 @@ void CIpcTrcServer::setNewTrcAdminObjsEnabledAsDefault( bool i_bEnabled )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault != i_bEnabled )
-    {
+    if (m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault != i_bEnabled) {
         CTrcServer::setNewTrcAdminObjsEnabledAsDefault(i_bEnabled);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings NewTrcAdminObjsEnabledAsDefault=\"" + bool2Str(m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings NewTrcAdminObjsEnabledAsDefault=\"" + bool2Str(m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setNewTrcAdminObjsEnabledAsDefault
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setNewTrcAdminObjsMethodCallsDefaultDetailLevel( EMethodTraceDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = CEnumMethodTraceDetailLevel(i_eDetailLevel).toString();
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -646,37 +550,26 @@ void CIpcTrcServer::setNewTrcAdminObjsMethodCallsDefaultDetailLevel( EMethodTrac
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel != i_eDetailLevel )
-    {
+    if (m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel != i_eDetailLevel) {
         CTrcServer::setNewTrcAdminObjsMethodCallsDefaultDetailLevel(i_eDetailLevel);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings NewTrcAdminObjsMethodCallsDefaultDetailLevel=\""
-                   + CEnumMethodTraceDetailLevel(m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel).toString() + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings NewTrcAdminObjsMethodCallsDefaultDetailLevel=\"" +
+                    CEnumMethodTraceDetailLevel(m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel).toString() + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setNewTrcAdminObjsMethodCallsDefaultDetailLevel
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setNewTrcAdminObjsRuntimeInfoDefaultDetailLevel( ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = CEnumLogDetailLevel(i_eDetailLevel).toString();
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -688,25 +581,17 @@ void CIpcTrcServer::setNewTrcAdminObjsRuntimeInfoDefaultDetailLevel( ELogDetailL
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel != i_eDetailLevel )
-    {
+    if (m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel != i_eDetailLevel) {
         CTrcServer::setNewTrcAdminObjsRuntimeInfoDefaultDetailLevel(i_eDetailLevel);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings NewTrcAdminObjsRuntimeInfoDefaultDetailLevel=\""
-                   + CEnumLogDetailLevel(m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel).toString() + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings NewTrcAdminObjsRuntimeInfoDefaultDetailLevel=\"" +
+                   CEnumLogDetailLevel(m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel).toString() + "\"/>";
+            sendData (ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setNewTrcAdminObjsRuntimeInfoDefaultDetailLevel
+}
 
 /*==============================================================================
 public: // overridables of base class CTrcServer
@@ -717,12 +602,9 @@ void CIpcTrcServer::setAdminObjFileAbsoluteFilePath( const QString& i_strAbsFile
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = i_strAbsFilePath;
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -734,24 +616,16 @@ void CIpcTrcServer::setAdminObjFileAbsoluteFilePath( const QString& i_strAbsFile
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_strAdminObjFileAbsFilePath != i_strAbsFilePath )
-    {
+    if (m_trcSettings.m_strAdminObjFileAbsFilePath != i_strAbsFilePath) {
         CTrcServer::setAdminObjFileAbsoluteFilePath(i_strAbsFilePath);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings AdminObjFileAbsFilePath=\"" + m_trcSettings.m_strAdminObjFileAbsFilePath + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                    "<ServerSettings AdminObjFileAbsFilePath=\"" + m_trcSettings.m_strAdminObjFileAbsFilePath + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setAdminObjFileAbsoluteFilePath
+}
 
 /*==============================================================================
 public: // overridables of base class CTrcServer
@@ -762,12 +636,9 @@ void CIpcTrcServer::setUseLocalTrcFile( bool i_bUse )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = bool2Str(i_bUse);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -779,36 +650,25 @@ void CIpcTrcServer::setUseLocalTrcFile( bool i_bUse )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_bUseLocalTrcFile != i_bUse )
-    {
+    if (m_trcSettings.m_bUseLocalTrcFile != i_bUse) {
         CTrcServer::setUseLocalTrcFile(i_bUse);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings UseLocalTrcFile=\"" + bool2Str(m_trcSettings.m_bUseLocalTrcFile) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings UseLocalTrcFile=\"" + bool2Str(m_trcSettings.m_bUseLocalTrcFile) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setUseLocalTrcFile
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setLocalTrcFileAbsoluteFilePath( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = i_strAbsFilePath;
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -820,37 +680,27 @@ void CIpcTrcServer::setLocalTrcFileAbsoluteFilePath( const QString& i_strAbsFile
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( (m_trcSettings.m_strLocalTrcFileAbsFilePath != i_strAbsFilePath)
-     || (m_pTrcMthFile == nullptr && !m_trcSettings.m_strLocalTrcFileAbsFilePath.isEmpty()) )
+    if (    (m_trcSettings.m_strLocalTrcFileAbsFilePath != i_strAbsFilePath)
+        ||  (m_pTrcMthFile == nullptr && !m_trcSettings.m_strLocalTrcFileAbsFilePath.isEmpty()))
     {
         CTrcServer::setLocalTrcFileAbsoluteFilePath(i_strAbsFilePath);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings LocalTrcFileAbsFilePath=\"" + m_trcSettings.m_strLocalTrcFileAbsFilePath + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings LocalTrcFileAbsFilePath=\"" + m_trcSettings.m_strLocalTrcFileAbsFilePath + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setLocalTrcFileAbsFilePath
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setLocalTrcFileAutoSaveIntervalInMs( int i_iAutoSaveInterval_ms )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = QString::number(i_iAutoSaveInterval_ms);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -862,36 +712,25 @@ void CIpcTrcServer::setLocalTrcFileAutoSaveIntervalInMs( int i_iAutoSaveInterval
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms != i_iAutoSaveInterval_ms )
-    {
+    if (m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms != i_iAutoSaveInterval_ms) {
         CTrcServer::setLocalTrcFileAutoSaveIntervalInMs(i_iAutoSaveInterval_ms);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings LocalTrcFileAutoSaveInterval_ms=\"" + QString::number(m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings LocalTrcFileAutoSaveInterval_ms=\"" + QString::number(m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setLocalTrcFileAutoSaveIntervalInMs
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setLocalTrcFileSubFileCountMax( int i_iCountMax )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = QString::number(i_iCountMax);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -903,36 +742,26 @@ void CIpcTrcServer::setLocalTrcFileSubFileCountMax( int i_iCountMax )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_iLocalTrcFileSubFileCountMax != i_iCountMax )
-    {
+    if (m_trcSettings.m_iLocalTrcFileSubFileCountMax != i_iCountMax) {
         CTrcServer::setLocalTrcFileSubFileCountMax(i_iCountMax);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings LocalTrcFileSubFileCountMax=\"" + QString::number(m_trcSettings.m_iLocalTrcFileSubFileCountMax) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings LocalTrcFileSubFileCountMax=\"" +
+                    QString::number(m_trcSettings.m_iLocalTrcFileSubFileCountMax) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setLocalTrcFileSubFileCountMax
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setLocalTrcFileSubFileLineCountMax( int i_iCountMax )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = QString::number(i_iCountMax);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -944,24 +773,18 @@ void CIpcTrcServer::setLocalTrcFileSubFileLineCountMax( int i_iCountMax )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_iLocalTrcFileSubFileLineCountMax != i_iCountMax )
-    {
+    if (m_trcSettings.m_iLocalTrcFileSubFileLineCountMax != i_iCountMax) {
         CTrcServer::setLocalTrcFileSubFileLineCountMax(i_iCountMax);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected() )
         {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings LocalTrcFileSubFileLineCountMax=\"" + QString::number(m_trcSettings.m_iLocalTrcFileSubFileLineCountMax) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings LocalTrcFileSubFileLineCountMax=\"" +
+                    QString::number(m_trcSettings.m_iLocalTrcFileSubFileLineCountMax) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setLocalTrcFileSubFileLineCountMax
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setLocalTrcFileCloseFileAfterEachWrite( bool i_bCloseFile )
@@ -988,9 +811,8 @@ void CIpcTrcServer::setLocalTrcFileCloseFileAfterEachWrite( bool i_bCloseFile )
             QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
                 command2Str(MsgProtocol::ECommandUpdate) + " " +
                 "<ServerSettings LocalTrcFileCloseAfterEachWrite=\"" +
-                    bool2Str(m_trcSettings.m_bLocalTrcFileCloseFileAfterEachWrite) +
-                "\"/>";
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+                    bool2Str(m_trcSettings.m_bLocalTrcFileCloseFileAfterEachWrite) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
 }
@@ -1004,12 +826,9 @@ void CIpcTrcServer::setUseIpcServer( bool i_bUse )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = bool2Str(i_bUse);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1021,24 +840,16 @@ void CIpcTrcServer::setUseIpcServer( bool i_bUse )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_bUseIpcServer != i_bUse )
-    {
+    if (m_trcSettings.m_bUseIpcServer != i_bUse) {
         CTrcServer::setUseIpcServer(i_bUse);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings UseIpcServer=\"" + bool2Str(m_trcSettings.m_bUseIpcServer) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings UseIpcServer=\"" + bool2Str(m_trcSettings.m_bUseIpcServer) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setUseIpcServer
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setCacheTrcDataIfNotConnected( bool i_bCacheData )
@@ -1059,36 +870,26 @@ void CIpcTrcServer::setCacheTrcDataIfNotConnected( bool i_bCacheData )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_bCacheDataIfNotConnected != i_bCacheData )
-    {
+    if (m_trcSettings.m_bCacheDataIfNotConnected != i_bCacheData) {
         CTrcServer::setCacheTrcDataIfNotConnected(i_bCacheData);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings CacheDataIfNotConnected=\"" + bool2Str(m_trcSettings.m_bCacheDataIfNotConnected) + "\"/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings CacheDataIfNotConnected=\"" +
+                    bool2Str(m_trcSettings.m_bCacheDataIfNotConnected) + "\"/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setCacheTrcDataIfNotConnected
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::setCacheTrcDataMaxArrLen( int i_iMaxArrLen )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = QString::number(i_iMaxArrLen);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1100,24 +901,16 @@ void CIpcTrcServer::setCacheTrcDataMaxArrLen( int i_iMaxArrLen )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings.m_iCacheDataMaxArrLen != i_iMaxArrLen )
-    {
+    if (m_trcSettings.m_iCacheDataMaxArrLen != i_iMaxArrLen) {
         CTrcServer::setCacheTrcDataMaxArrLen(i_iMaxArrLen);
-
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings CacheDataMaxArrLen=" + QString::number(m_trcSettings.m_iCacheDataMaxArrLen) + "/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings CacheDataMaxArrLen=" + QString::number(m_trcSettings.m_iCacheDataMaxArrLen) + "/>";
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
     }
-
-} // setCacheTrcDataIfNotConnected
+}
 
 /*==============================================================================
 public: // instance methods to enable and disable the client and server
@@ -1128,11 +921,8 @@ void CIpcTrcServer::setTraceSettings( const STrcServerSettings& i_settings )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1144,85 +934,62 @@ void CIpcTrcServer::setTraceSettings( const STrcServerSettings& i_settings )
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_trcSettings != i_settings )
-    {
+    if (m_trcSettings != i_settings) {
         // If not called on receiving trace settings from the server and if the client is connected ..
-        if( !m_bOnReceivedDataUpdateInProcess && isConnected() )
-        {
-            QString strMsg;
-
-            strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-            strMsg += command2Str(MsgProtocol::ECommandUpdate) + " ";
-            strMsg += "<ServerSettings";
-
-            if( m_trcSettings.m_bEnabled != i_settings.m_bEnabled )
-            {
+        if (!m_bOnReceivedDataUpdateInProcess && isConnected()) {
+            QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+                command2Str(MsgProtocol::ECommandUpdate) + " " +
+                "<ServerSettings";
+            if (m_trcSettings.m_bEnabled != i_settings.m_bEnabled) {
                 strMsg += " Enabled=\"" + bool2Str(i_settings.m_bEnabled) + "\"";
             }
-            if( m_trcSettings.m_strAdminObjFileAbsFilePath != i_settings.m_strAdminObjFileAbsFilePath )
-            {
+            if (m_trcSettings.m_strAdminObjFileAbsFilePath != i_settings.m_strAdminObjFileAbsFilePath) {
                 strMsg += " AdminObjFileAbsFilePath=\"" + i_settings.m_strAdminObjFileAbsFilePath + "\"";
             }
-            if( m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault != i_settings.m_bNewTrcAdminObjsEnabledAsDefault )
-            {
+            if (m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault != i_settings.m_bNewTrcAdminObjsEnabledAsDefault) {
                 strMsg += " NewTrcAdminObjsEnabledAsDefault=\"" + bool2Str(i_settings.m_bNewTrcAdminObjsEnabledAsDefault) + "\"";
             }
-            if( m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel != i_settings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel )
-            {
+            if (m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel != i_settings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel) {
                 strMsg += " NewTrcAdminObjsMethodCallsDefaultDetailLevel=\""
                        + CEnumMethodTraceDetailLevel(i_settings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel).toString() + "\"";
             }
-            if( m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel != i_settings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel )
-            {
+            if (m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel != i_settings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel) {
                 strMsg += " NewTrcAdminObjsRuntimeInfoDefaultDetailLevel=\""
                        + CEnumLogDetailLevel(i_settings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel).toString() + "\"";
             }
-            if( m_trcSettings.m_bUseIpcServer != i_settings.m_bUseIpcServer )
-            {
+            if (m_trcSettings.m_bUseIpcServer != i_settings.m_bUseIpcServer) {
                 strMsg += " UseIpcServer=\"" + bool2Str(i_settings.m_bUseIpcServer) + "\"";
             }
-            if( m_trcSettings.m_bCacheDataIfNotConnected != i_settings.m_bCacheDataIfNotConnected )
-            {
+            if (m_trcSettings.m_bCacheDataIfNotConnected != i_settings.m_bCacheDataIfNotConnected) {
                 strMsg += " CacheDataIfNotConnected=\"" + bool2Str(i_settings.m_bCacheDataIfNotConnected) + "\"";
             }
-            if( m_trcSettings.m_iCacheDataMaxArrLen != i_settings.m_iCacheDataMaxArrLen )
-            {
+            if (m_trcSettings.m_iCacheDataMaxArrLen != i_settings.m_iCacheDataMaxArrLen) {
                 strMsg += " CacheDataMaxArrLen =\"" + QString::number(i_settings.m_iCacheDataMaxArrLen) + "\"";
             }
-            if( m_trcSettings.m_bUseLocalTrcFile != i_settings.m_bUseLocalTrcFile )
-            {
+            if (m_trcSettings.m_bUseLocalTrcFile != i_settings.m_bUseLocalTrcFile) {
                 strMsg += " UseLocalTrcFile=\"" + bool2Str(i_settings.m_bUseLocalTrcFile) + "\"";
             }
-            if( m_trcSettings.m_strLocalTrcFileAbsFilePath != i_settings.m_strLocalTrcFileAbsFilePath )
-            {
+            if (m_trcSettings.m_strLocalTrcFileAbsFilePath != i_settings.m_strLocalTrcFileAbsFilePath) {
                 strMsg += " LocalTrcFileAbsFilePath=\"" + i_settings.m_strLocalTrcFileAbsFilePath + "\"";
             }
-            if( m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms != i_settings.m_iLocalTrcFileAutoSaveInterval_ms )
-            {
+            if (m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms != i_settings.m_iLocalTrcFileAutoSaveInterval_ms) {
                 strMsg += " LocalTrcFileAutoSaveInterval_ms=\"" + QString::number(i_settings.m_iLocalTrcFileAutoSaveInterval_ms) + "\"";
             }
-            if( m_trcSettings.m_iLocalTrcFileSubFileCountMax != i_settings.m_iLocalTrcFileSubFileCountMax )
-            {
+            if (m_trcSettings.m_iLocalTrcFileSubFileCountMax != i_settings.m_iLocalTrcFileSubFileCountMax) {
                 strMsg += " LocalTrcFileSubFileCountMax=\"" + QString::number(i_settings.m_iLocalTrcFileSubFileCountMax) + "\"";
             }
-            if( m_trcSettings.m_iLocalTrcFileSubFileLineCountMax != i_settings.m_iLocalTrcFileSubFileLineCountMax )
-            {
+            if (m_trcSettings.m_iLocalTrcFileSubFileLineCountMax != i_settings.m_iLocalTrcFileSubFileLineCountMax) {
                 strMsg += " LocalTrcFileSubFileLineCountMax=\"" + QString::number(i_settings.m_iLocalTrcFileSubFileLineCountMax) + "\"";
             }
-            if( m_trcSettings.m_bLocalTrcFileCloseFileAfterEachWrite != i_settings.m_bLocalTrcFileCloseFileAfterEachWrite )
-            {
+            if (m_trcSettings.m_bLocalTrcFileCloseFileAfterEachWrite != i_settings.m_bLocalTrcFileCloseFileAfterEachWrite) {
                 strMsg += " LocalTrcFileCloseAfterEachWrite=\"" + bool2Str(i_settings.m_bLocalTrcFileCloseFileAfterEachWrite) + "\"";
             }
             strMsg += "/>";
-
-            sendData( ESocketIdAllSockets, str2ByteArr(strMsg) );
+            sendData(ESocketIdAllSockets, str2ByteArr(strMsg));
         }
-
         CTrcServer::setTraceSettings(i_settings);
     }
-
-} // setTraceSettings
+}
 
 /*==============================================================================
 public: // overridables of base class CTrcServer
@@ -1477,24 +1244,21 @@ protected: // auxiliary methods
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::addEntry(
-    const QString&         i_strThreadName,
-    const QDateTime&       i_dt,
-    double                 i_fSysTimeInSec,
+    const QString& i_strThreadName,
+    const QDateTime& i_dt,
+    double i_fSysTimeInSec,
     ZS::System::EMethodDir i_mthDir,
-    const CTrcAdminObj*    i_pTrcAdminObj,
-    const QString&         i_strObjName,
-    const QString&         i_strMethod,
-    const QString&         i_strAddInfo,
-    const QString&         i_strMethodOutArgs )
+    const CTrcAdminObj* i_pTrcAdminObj,
+    const QString& i_strObjName,
+    const QString& i_strMethod,
+    const QString& i_strAddInfo,
+    const QString& i_strMethodOutArgs )
 //------------------------------------------------------------------------------
 {
-    if( m_bIsBeingDestroyed )
-    {
+    if (m_bIsBeingDestroyed) {
         return;
     }
-
-    if( m_trcSettings.m_bUseLocalTrcFile && m_pTrcMthFile != nullptr )
-    {
+    if (m_trcSettings.m_bUseLocalTrcFile && m_pTrcMthFile != nullptr) {
         CTrcServer::addEntry(
             /* strThreadName */ i_strThreadName,
             /* dt            */ i_dt,
@@ -1509,62 +1273,44 @@ void CIpcTrcServer::addEntry(
     }
 
     bool bAdd2Cache = false;
-
-    if( m_trcSettings.m_bCacheDataIfNotConnected && m_trcSettings.m_iCacheDataMaxArrLen > 0 )
-    {
+    if (m_trcSettings.m_bCacheDataIfNotConnected && m_trcSettings.m_iCacheDataMaxArrLen > 0) {
         // Please note that only the first connected client will receive the cached data.
-
         // If no client is connected ..
-        if( m_ariSocketIdsConnectedTrcClients.length() == 0 )
-        {
+        if (m_ariSocketIdsConnectedTrcClients.length() == 0) {
             // .. the trace data will be cached.
             bAdd2Cache = true;
         }
     }
-
-    if( bAdd2Cache )
-    {
+    if (bAdd2Cache) {
         // ... temporarily store the trace message until a client connects to the trace server.
         QMutexLocker mutexLocker(m_pMtxListTrcDataCached);
-
-        int idx;
-
-        if( m_iTrcDataCachedCount == m_arpTrcDataCached.size() )
-        {
+        if (m_iTrcDataCachedCount == m_arpTrcDataCached.size()) {
             const int ciMaxArrLen   = m_trcSettings.m_iCacheDataMaxArrLen;
             const int ciRemoveCount = (ciMaxArrLen / 5) + 1; // 20 % (but at least one)
-
             // To save memory not more than MaxArrLen entries will be temporarily stored:
-            if( m_iTrcDataCachedCount < ciMaxArrLen )
-            {
+            if (m_iTrcDataCachedCount < ciMaxArrLen) {
                 m_arpTrcDataCached.resize(ciMaxArrLen);
-
-                for( idx = m_iTrcDataCachedCount; idx < m_arpTrcDataCached.size(); idx++ )
-                {
+                for (int idx = m_iTrcDataCachedCount; idx < m_arpTrcDataCached.size(); idx++) {
                     m_arpTrcDataCached[idx] = nullptr;
                 }
             }
             // If MaxArrLen or more entries have already been stored ...
-            else
-            {
+            else {
                 // .. the oldest entries will be removed.
-                for( idx = 0; idx < ciRemoveCount; idx++ )
-                {
+                for (int idx = 0; idx < ciRemoveCount; idx++) {
                     delete m_arpTrcDataCached[idx];
                     m_arpTrcDataCached[idx] = nullptr;
                 }
-                for( idx = 0; idx < m_iTrcDataCachedCount-ciRemoveCount; idx++ )
-                {
+                int idx = 0;
+                for ( ; idx < m_iTrcDataCachedCount-ciRemoveCount; idx++) {
                     m_arpTrcDataCached[idx] = m_arpTrcDataCached[idx+ciRemoveCount];
                 }
-                for( ; idx < m_arpTrcDataCached.size(); idx++ )
-                {
+                for ( ; idx < m_arpTrcDataCached.size(); idx++) {
                     m_arpTrcDataCached[idx] = nullptr;
                 }
                 m_iTrcDataCachedCount -= ciRemoveCount;
             }
         }
-
         // Add the entry to the list:
         SMthTrcData* pTrcData = new SMthTrcData(
             /* strMthThreadName */ i_strThreadName,
@@ -1580,19 +1326,12 @@ void CIpcTrcServer::addEntry(
             /* strMethodOutArgs */ i_strMethodOutArgs );
         m_arpTrcDataCached[m_iTrcDataCachedCount] = pTrcData;
         m_iTrcDataCachedCount++;
-
-    } // if( bAdd2Cache )
-
-    else if( m_ariSocketIdsConnectedTrcClients.length() > 0 && isIpcServerUsed() )
-    {
+    }
+    else if (m_ariSocketIdsConnectedTrcClients.length() > 0 && isIpcServerUsed()) {
         // Please note that the cached data should have already been sent to the first
         // conencted client and cleared afterwards. So the cache must be empty here.
-
-        QString strMsg;
-
-        strMsg += systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " ";
-        strMsg += command2Str(MsgProtocol::ECommandInsert) + " ";
-
+        QString strMsg = systemMsgType2Str(MsgProtocol::ESystemMsgTypeInd) + " " +
+            command2Str(MsgProtocol::ECommandInsert) + " ";
         SMthTrcData trcData(
             /* strMthThreadName */ i_strThreadName,
             /* dt               */ i_dt,
@@ -1606,16 +1345,12 @@ void CIpcTrcServer::addEntry(
             /* strAddInfo       */ i_strAddInfo,
             /* strMethodOutArgs */ i_strMethodOutArgs );
         strMsg += trcData.toXmlString();
-
         QByteArray byteArrMsg = str2ByteArr(strMsg);
-
-        for( auto& iSocketId : m_ariSocketIdsConnectedTrcClients )
-        {
+        for (auto& iSocketId : m_ariSocketIdsConnectedTrcClients) {
             sendData(iSocketId, byteArrMsg);
         }
     }
-
-} // addEntry
+}
 
 /*==============================================================================
 public: // overridables of the remote connection
@@ -1626,14 +1361,10 @@ CRequest* CIpcTrcServer::startup( int i_iTimeout_ms, bool i_bWait, qint64 i_iReq
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs  = "Timeout: " + QString::number(i_iTimeout_ms) + " ms";
-        strMthInArgs += ", Wait: " + bool2Str(i_bWait);
-        strMthInArgs += ", ReqIdParent: " + QString::number(i_iReqIdParent);
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "Timeout: " + QString::number(i_iTimeout_ms) + " ms" +
+            ", Wait: " + bool2Str(i_bWait) + ", ReqIdParent: " + QString::number(i_iReqIdParent);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1645,22 +1376,17 @@ CRequest* CIpcTrcServer::startup( int i_iTimeout_ms, bool i_bWait, qint64 i_iReq
         /* strMthInArgs       */ strMthInArgs );
 
     return m_pIpcServer->startup(i_iTimeout_ms, i_bWait, i_iReqIdParent);
-
-} // startup
+}
 
 //------------------------------------------------------------------------------
 CRequest* CIpcTrcServer::shutdown( int i_iTimeout_ms, bool i_bWait, qint64 i_iReqIdParent )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs  = "Timeout: " + QString::number(i_iTimeout_ms) + " ms";
-        strMthInArgs += ", Wait: " + bool2Str(i_bWait);
-        strMthInArgs += ", ReqIdParent: " + QString::number(i_iReqIdParent);
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "Timeout: " + QString::number(i_iTimeout_ms) + " ms" +
+            ", Wait: " + bool2Str(i_bWait) + ", ReqIdParent: " + QString::number(i_iReqIdParent);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1672,8 +1398,7 @@ CRequest* CIpcTrcServer::shutdown( int i_iTimeout_ms, bool i_bWait, qint64 i_iRe
         /* strMthInArgs       */ strMthInArgs );
 
     return m_pIpcServer->shutdown(i_iTimeout_ms, i_bWait, i_iReqIdParent);
-
-} // shutdown
+}
 
 /*==============================================================================
 public: // overridables of the remote connection
@@ -1784,13 +1509,11 @@ bool CIpcTrcServer::isConnected( int /*i_iSocketId*/ ) const
 //------------------------------------------------------------------------------
 {
     bool bConnected = false;
-    if( m_ariSocketIdsConnectedTrcClients.length() > 0 )
-    {
+    if (m_ariSocketIdsConnectedTrcClients.length() > 0) {
         bConnected = true;
     }
     return bConnected;
-
-} // isConnected
+}
 
 /*==============================================================================
 public: // instance methods (state machine)
@@ -1833,12 +1556,9 @@ void CIpcTrcServer::abortRequest( qint64 i_iRequestId )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = "ReqId: " + QString::number(i_iRequestId);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1850,19 +1570,12 @@ void CIpcTrcServer::abortRequest( qint64 i_iRequestId )
         /* strMthInArgs       */ strMthInArgs );
 
     m_pIpcServer->abortRequest(i_iRequestId);
-
-} // abortRequest
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::abortRequestInProgress()
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1871,22 +1584,15 @@ void CIpcTrcServer::abortRequestInProgress()
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "abortRequestInProgress",
-        /* strMthInArgs       */ strMthInArgs );
+        /* strMthInArgs       */ "" );
 
     m_pIpcServer->abortRequestInProgress();
-
-} // abortRequestInProgress
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::abortAllRequests()
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-    }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1895,11 +1601,10 @@ void CIpcTrcServer::abortAllRequests()
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "abortAllRequests",
-        /* strMthInArgs       */ strMthInArgs );
+        /* strMthInArgs       */ "");
 
     m_pIpcServer->abortAllRequests();
-
-} // abortAllRequests
+}
 
 /*==============================================================================
 protected: // instance methods to recursively send index tree entries to the connected clients
@@ -1914,15 +1619,12 @@ void CIpcTrcServer::sendBranch(
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = "SocketId: " + QString::number(i_iSocketId) +
             ", MsgType: " + systemMsgType2Str(i_systemMsgType) +
             ", Cmd: " + command2Str(i_cmd) +
             ", Branch: " + QString(i_pBranch == nullptr ? "null" : i_pBranch->keyInTree());
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -1933,52 +1635,27 @@ void CIpcTrcServer::sendBranch(
         /* strMethod          */ "sendBranch",
         /* strMthInArgs       */ strMthInArgs );
 
-    if( isConnected() && i_pBranch != nullptr )
-    {
-        if( !i_pBranch->isRoot() )
-        {
-            QString strMsg;
-            QString strBranchName = i_pBranch->name();
-
-            strBranchName = encodeForXml(strBranchName);
-
-            strMsg += systemMsgType2Str(i_systemMsgType) + " ";
-            strMsg += command2Str(i_cmd) + " ";
-
-            strMsg += "<Branch ";
-
-            if( i_pBranch->parentBranch() != nullptr )
-            {
+    if (isConnected() && i_pBranch != nullptr) {
+        if (!i_pBranch->isRoot()) {
+            QString strBranchName = encodeForXml(i_pBranch->name());
+            QString strMsg = systemMsgType2Str(i_systemMsgType) + " " + command2Str(i_cmd) + " " + "<Branch ";
+            if (i_pBranch->parentBranch() != nullptr) {
                 strMsg += " ParentBranchIdxInTree=\"" + QString::number(i_pBranch->parentBranch()->indexInTree()) + "\"";
             }
-            strMsg += " Name=\"" + strBranchName + "\"";
-            strMsg += " IdxInTree=\"" + QString::number(i_pBranch->indexInTree()) + "\"";
-
-            strMsg += "/>";
-
+            strMsg += " Name=\"" + strBranchName + "\"" + " IdxInTree=\"" + QString::number(i_pBranch->indexInTree()) + "\"" +"/>";
             sendData( i_iSocketId, str2ByteArr(strMsg) );
-
-        } // if( !i_pBranch->isRoot() )
-
-        CIdxTreeEntry* pTreeEntry;
-        int            idxEntry;
-
-        for( idxEntry = 0; idxEntry < i_pBranch->count(); ++idxEntry )
-        {
-            pTreeEntry = i_pBranch->at(idxEntry);
-
-            if( pTreeEntry != nullptr )
-            {
-                if( pTreeEntry->isRoot() || pTreeEntry->isBranch() )
-                {
+        }
+        for (int idxEntry = 0; idxEntry < i_pBranch->count(); ++idxEntry) {
+            CIdxTreeEntry* pTreeEntry = i_pBranch->at(idxEntry);
+            if (pTreeEntry != nullptr) {
+                if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
                     sendBranch(
                         /* iSocketId     */ i_iSocketId,
                         /* systemMsgType */ i_systemMsgType,
                         /* cmd           */ i_cmd,
                         /* pBranch       */ pTreeEntry );
                 }
-                else if( pTreeEntry->isLeave() )
-                {
+                else if (pTreeEntry->isLeave()) {
                     sendAdminObj(
                         /* iSocketId     */ i_iSocketId,
                         /* systemMsgType */ i_systemMsgType,
@@ -1987,10 +1664,9 @@ void CIpcTrcServer::sendBranch(
                         /* idxInTree     */ pTreeEntry->indexInTree() );
                 }
             }
-        } // for( idxEntry = 0; idxEntry < i_pBranch->count(); ++idxEntry )
-    } // if( isConnected() && i_pBranch != nullptr )
-
-} // sendBranch
+        }
+    }
+}
 
 /*==============================================================================
 protected: // instance methods to send admin objects to the connected clients
@@ -2006,16 +1682,13 @@ void CIpcTrcServer::sendAdminObj(
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = "SocketId: " + QString::number(i_iSocketId) +
             ", MsgType: " + systemMsgType2Str(i_systemMsgType) +
             ", Cmd: " + command2Str(i_cmd) +
             ", TrcAdminObj: " + i_strKeyInTree +
             ", IdxInTree: " + QString::number(i_idxInTree);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2026,49 +1699,31 @@ void CIpcTrcServer::sendAdminObj(
         /* strMethod          */ "sendAdminObj",
         /* strMthInArgs       */ strMthInArgs );
 
-    if( isConnected() )
-    {
-        QString strMsg;
-
-        strMsg += systemMsgType2Str(i_systemMsgType) + " ";
-        strMsg += command2Str(i_cmd) + " ";
-        strMsg += "<TrcAdminObj";
-        strMsg += " IdxInTree=\"" + QString::number(i_idxInTree) + "\"";
-
+    if (isConnected()) {
+        QString strMsg = systemMsgType2Str(i_systemMsgType) + " " + command2Str(i_cmd) + " " +
+            "<TrcAdminObj IdxInTree=\"" + QString::number(i_idxInTree) + "\"";
         CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(m_pTrcAdminObjIdxTree->findLeave(i_strKeyInTree));
-
         // If removed the command is deleted. It is sufficient to send the IdxInTree which was deleted.
-        if( pTrcAdminObj != nullptr && !pTrcAdminObj->isAboutToBeDestroyed() )
-        {
-            QString strNameSpace = encodeForXml(pTrcAdminObj->getNameSpace());
-            QString strClassName = encodeForXml(pTrcAdminObj->getClassName());
-            QString strObjName = encodeForXml(pTrcAdminObj->getObjectName());
-            QString strThreadName = encodeForXml(pTrcAdminObj->getObjectThreadName());
-
-            strMsg += " NameSpace=\"" + strNameSpace + "\"";
-            strMsg += " ClassName=\"" + strClassName + "\"";
-            strMsg += " ObjName=\"" + strObjName + "\"";
-            strMsg += " Thread=\"" + strThreadName + "\"";
-
-            if( pTrcAdminObj->parentBranch() != nullptr )
-            {
+        if (pTrcAdminObj != nullptr && !pTrcAdminObj->isAboutToBeDestroyed()) {
+            strMsg += " NameSpace=\"" + encodeForXml(pTrcAdminObj->getNameSpace()) + "\"" +
+                " ClassName=\"" + encodeForXml(pTrcAdminObj->getClassName()) + "\"" +
+                " ObjName=\"" + encodeForXml(pTrcAdminObj->getObjectName()) + "\"" +
+                " Thread=\"" + encodeForXml(pTrcAdminObj->getObjectThreadName()) + "\"";
+            if (pTrcAdminObj->parentBranch() != nullptr) {
                 strMsg += " ParentBranchIdxInTree=\"" + QString::number(pTrcAdminObj->parentBranch()->indexInTree()) + "\"";
             }
-            strMsg += " Enabled=\"" + CEnumEnabled::toString(pTrcAdminObj->getEnabled()) + "\"";
-            strMsg += " MethodCallsDetailLevel=\"" + CEnumMethodTraceDetailLevel(pTrcAdminObj->getMethodCallsTraceDetailLevel()).toString() + "\"";
-            strMsg += " RuntimeInfoDetailLevel=\"" + CEnumLogDetailLevel(pTrcAdminObj->getRuntimeInfoTraceDetailLevel()).toString() + "\"";
-            strMsg += " ObjectNameFilter=\"" + pTrcAdminObj->getObjectNameFilter() + "\"";
-            strMsg += " MethodNameFilter=\"" + pTrcAdminObj->getMethodNameFilter() + "\"";
-            strMsg += " DataFilter=\"" + pTrcAdminObj->getTraceDataFilter() + "\"";
-            strMsg += " RefCount=\"" + QString::number(pTrcAdminObj->getRefCount()) + "\"";
+            strMsg += " Enabled=\"" + CEnumEnabled::toString(pTrcAdminObj->getEnabled()) + "\"" +
+                " MethodCallsDetailLevel=\"" + CEnumMethodTraceDetailLevel(pTrcAdminObj->getMethodCallsTraceDetailLevel()).toString() + "\"" +
+                " RuntimeInfoDetailLevel=\"" + CEnumLogDetailLevel(pTrcAdminObj->getRuntimeInfoTraceDetailLevel()).toString() + "\"" +
+                " ObjectNameFilter=\"" + pTrcAdminObj->getObjectNameFilter() + "\"" +
+                " MethodNameFilter=\"" + pTrcAdminObj->getMethodNameFilter() + "\"" +
+                " DataFilter=\"" + pTrcAdminObj->getTraceDataFilter() + "\"" +
+                " RefCount=\"" + QString::number(pTrcAdminObj->getRefCount()) + "\"";
         }
         strMsg += "/>";
-
         sendData( i_iSocketId, str2ByteArr(strMsg) );
-
-    } // if( isConnected() )
-
-} // sendAdminObj
+    }
+}
 
 /*==============================================================================
 protected: // auxiliary methods
@@ -2084,11 +1739,9 @@ void CIpcTrcServer::sendServerSettings(int i_iSocketId)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = socketId2Str(i_iSocketId);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2099,33 +1752,30 @@ void CIpcTrcServer::sendServerSettings(int i_iSocketId)
         /* strMethod          */ "sendServerSettings",
         /* strMthInArgs       */ strMthInArgs );
 
-    QString strDataSnd;
-    strDataSnd  = systemMsgType2Str(MsgProtocol::ESystemMsgTypeCon) + " ";
-    strDataSnd += command2Str(MsgProtocol::ECommandSelect) + " ";
-    strDataSnd += "<ServerSettings";
-    strDataSnd += " ApplicationName=\"" + QCoreApplication::applicationName() + "\"";
-    strDataSnd += " ServerName=\"" + objectName() + "\"";
-    strDataSnd += " Enabled=\"" + bool2Str(m_trcSettings.m_bEnabled) + "\"";
-    strDataSnd += " AdminObjFileAbsFilePath=\"" + m_trcSettings.m_strAdminObjFileAbsFilePath + "\"";
-    strDataSnd += " NewTrcAdminObjsEnabledAsDefault=\"" + bool2Str(m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault) + "\"";
-    strDataSnd += " NewTrcAdminObjsMethodCallsDefaultDetailLevel=\""
-               + CEnumMethodTraceDetailLevel(m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel).toString() + "\"";
-    strDataSnd += " NewTrcAdminObjsRuntimeInfoDefaultDetailLevel=\""
-               + CEnumLogDetailLevel(m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel).toString() + "\"";
-    strDataSnd += " UseIpcServer=\"" + bool2Str(m_trcSettings.m_bUseIpcServer) + "\"";
-    strDataSnd += " CacheDataIfNotConnected=\"" + bool2Str(m_trcSettings.m_bCacheDataIfNotConnected) + "\"";
-    strDataSnd += " CacheDataMaxArrLen=\"" + QString::number(m_trcSettings.m_iCacheDataMaxArrLen) + "\"";
-    strDataSnd += " UseLocalTrcFile=\"" + bool2Str(m_trcSettings.m_bUseLocalTrcFile) + "\"";
-    strDataSnd += " LocalTrcFileAbsFilePath=\"" + m_trcSettings.m_strLocalTrcFileAbsFilePath + "\"";
-    strDataSnd += " LocalTrcFileAutoSaveInterval_ms=\"" + QString::number(m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms) + "\"";
-    strDataSnd += " LocalTrcFileSubFileCountMax=\"" + QString::number(m_trcSettings.m_iLocalTrcFileSubFileCountMax) + "\"";
-    strDataSnd += " LocalTrcFileSubFileLineCountMax=\"" + QString::number(m_trcSettings.m_iLocalTrcFileSubFileLineCountMax) + "\"";
-    strDataSnd += " LocalTrcFileCloseAfterEachWrite=\"" + bool2Str(m_trcSettings.m_bLocalTrcFileCloseFileAfterEachWrite) + "\"";
-    strDataSnd += "/>";
-
+    QString strDataSnd = systemMsgType2Str(MsgProtocol::ESystemMsgTypeCon) + " " +
+        command2Str(MsgProtocol::ECommandSelect) + " " +
+        "<ServerSettings" +
+        " ApplicationName=\"" + QCoreApplication::applicationName() + "\"" +
+        " ServerName=\"" + objectName() + "\"" +
+        " Enabled=\"" + bool2Str(m_trcSettings.m_bEnabled) + "\"" +
+        " AdminObjFileAbsFilePath=\"" + m_trcSettings.m_strAdminObjFileAbsFilePath + "\"" +
+        " NewTrcAdminObjsEnabledAsDefault=\"" + bool2Str(m_trcSettings.m_bNewTrcAdminObjsEnabledAsDefault) + "\"" +
+        " NewTrcAdminObjsMethodCallsDefaultDetailLevel=\""
+           + CEnumMethodTraceDetailLevel(m_trcSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel).toString() + "\"" +
+        " NewTrcAdminObjsRuntimeInfoDefaultDetailLevel=\""
+           + CEnumLogDetailLevel(m_trcSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel).toString() + "\"" +
+        " UseIpcServer=\"" + bool2Str(m_trcSettings.m_bUseIpcServer) + "\"" +
+        " CacheDataIfNotConnected=\"" + bool2Str(m_trcSettings.m_bCacheDataIfNotConnected) + "\"" +
+        " CacheDataMaxArrLen=\"" + QString::number(m_trcSettings.m_iCacheDataMaxArrLen) + "\"" +
+        " UseLocalTrcFile=\"" + bool2Str(m_trcSettings.m_bUseLocalTrcFile) + "\"" +
+        " LocalTrcFileAbsFilePath=\"" + m_trcSettings.m_strLocalTrcFileAbsFilePath + "\"" +
+        " LocalTrcFileAutoSaveInterval_ms=\"" + QString::number(m_trcSettings.m_iLocalTrcFileAutoSaveInterval_ms) + "\"" +
+        " LocalTrcFileSubFileCountMax=\"" + QString::number(m_trcSettings.m_iLocalTrcFileSubFileCountMax) + "\"" +
+        " LocalTrcFileSubFileLineCountMax=\"" + QString::number(m_trcSettings.m_iLocalTrcFileSubFileLineCountMax) + "\"" +
+        " LocalTrcFileCloseAfterEachWrite=\"" + bool2Str(m_trcSettings.m_bLocalTrcFileCloseFileAfterEachWrite) + "\"" +
+        "/>";
     sendData(i_iSocketId, str2ByteArr(strDataSnd));
-
-} // sendServerSettings
+}
 
 //------------------------------------------------------------------------------
 /*! @brief Sends the cached trace data to the connected client.
@@ -2136,11 +1786,9 @@ void CIpcTrcServer::sendCachedTrcData(int i_iSocketId)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = socketId2Str(i_iSocketId);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2152,26 +1800,15 @@ void CIpcTrcServer::sendCachedTrcData(int i_iSocketId)
         /* strMthInArgs       */ strMthInArgs );
 
     // If traced data has been temporarily stored ...
-    if( m_iTrcDataCachedCount > 0 )
-    {
-        QString      strDataSnd;
-        SMthTrcData* pTrcData;
-        int          idx;
-
+    if (m_iTrcDataCachedCount > 0) {
         QMutexLocker mutexLocker(m_pMtxListTrcDataCached);
-
-        for( idx = 0; idx < m_iTrcDataCachedCount; idx++ )
-        {
-            pTrcData = m_arpTrcDataCached[idx];
-
-            if( pTrcData != nullptr )
-            {
-                strDataSnd  = systemMsgType2Str(MsgProtocol::ESystemMsgTypeCon) + " ";
-                strDataSnd += command2Str(MsgProtocol::ECommandInsert) + " ";
-                strDataSnd += pTrcData->toXmlString();
-
+        for (int idx = 0; idx < m_iTrcDataCachedCount; idx++) {
+            SMthTrcData* pTrcData = m_arpTrcDataCached[idx];
+            if (pTrcData != nullptr) {
+                QString strDataSnd = systemMsgType2Str(MsgProtocol::ESystemMsgTypeCon) + " " +
+                    command2Str(MsgProtocol::ECommandInsert) + " " +
+                    pTrcData->toXmlString();
                 sendData(i_iSocketId, str2ByteArr(strDataSnd));
-
                 delete pTrcData;
                 pTrcData = nullptr;
             }
@@ -2180,8 +1817,7 @@ void CIpcTrcServer::sendCachedTrcData(int i_iSocketId)
         m_arpTrcDataCached.clear();
         m_iTrcDataCachedCount = 0;
     }
-
-} // sendCachedTrcData
+}
 
 /*==============================================================================
 protected: // instance methods of the remote connection
@@ -2192,18 +1828,15 @@ CRequest* CIpcTrcServer::sendData( int i_iSocketId, const QByteArray& i_byteArr,
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs  = "SocketId: " + QString::number(i_iSocketId);
-        strMthInArgs += ", ByteArr[" + QString::number(i_byteArr.size()) + "]";
-        if( m_eTrcDetailLevel < EMethodTraceDetailLevel::ArgsVerbose ) {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "SocketId: " + QString::number(i_iSocketId) +
+            ", ByteArr[" + QString::number(i_byteArr.size()) + "]";
+        if (m_eTrcDetailLevel < EMethodTraceDetailLevel::ArgsVerbose) {
             strMthInArgs += "(" + truncateStringWithEllipsisInTheMiddle(byteArr2Str(i_byteArr), 30) + ")";
         } else {
             strMthInArgs += "(" + truncateStringWithEllipsisInTheMiddle(byteArr2Str(i_byteArr), 100) + ")";
         }
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2221,24 +1854,20 @@ CRequest* CIpcTrcServer::sendData( int i_iSocketId, const QByteArray& i_byteArr,
         /* iTimeout_ms  */ 0,
         /* bWait        */ false,
         /* iReqIdParent */ i_iReqIdParent );
-
-} // sendData
+}
 
 /*==============================================================================
 protected slots: // connected to the signals of the Ipc Server
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIpcTrcServer::onIpcServerConnected( QObject* /*i_pServer*/, const SSocketDscr& i_socketDscr )
+void CIpcTrcServer::onIpcServerConnected(QObject* /*i_pServer*/, const SSocketDscr& i_socketDscr)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = "{" + i_socketDscr.getConnectionString() + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2250,45 +1879,35 @@ void CIpcTrcServer::onIpcServerConnected( QObject* /*i_pServer*/, const SSocketD
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( !m_ariSocketIdsConnectedTrcClients.contains(i_socketDscr.m_iSocketId) )
-    {
+    if (!m_ariSocketIdsConnectedTrcClients.contains(i_socketDscr.m_iSocketId)) {
         m_ariSocketIdsConnectedTrcClients.append(i_socketDscr.m_iSocketId);
-
         sendServerSettings(i_socketDscr.m_iSocketId);
-
+        CIdxTreeLocker idxTreeLocker(m_pTrcAdminObjIdxTree);
         // Send the whole admin object tree to the client ...
         sendBranch(
             /* iSocketId     */ i_socketDscr.m_iSocketId,
             /* systemMsgType */ MsgProtocol::ESystemMsgTypeCon,
             /* cmd           */ MsgProtocol::ECommandSelect,
             /* pBranch       */ m_pTrcAdminObjIdxTree->root() );
-
         // If traced data has been temporarily stored ...
-        if( m_iTrcDataCachedCount > 0 )
-        {
+        if (m_iTrcDataCachedCount > 0) {
             sendCachedTrcData(i_socketDscr.m_iSocketId);
         }
     }
-    else
-    {
+    else {
         QString strAddErrInfo = "Received connected signal for already connected socket " + i_socketDscr.getConnectionString();
         SErrResultInfo errResultInfo = ErrResultInfoError("onIpcServerConnected", EResultSocketIdOutOfRange, strAddErrInfo);
     }
-
-} // onIpcServerConnected
+}
 
 //------------------------------------------------------------------------------
-void CIpcTrcServer::onIpcServerDisconnected( QObject* /*i_pServer*/, const SSocketDscr& i_socketDscr )
+void CIpcTrcServer::onIpcServerDisconnected(QObject* /*i_pServer*/, const SSocketDscr& i_socketDscr)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = "{" + i_socketDscr.getConnectionString() + "}";
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2300,38 +1919,30 @@ void CIpcTrcServer::onIpcServerDisconnected( QObject* /*i_pServer*/, const SSock
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_ariSocketIdsConnectedTrcClients.contains(i_socketDscr.m_iSocketId) )
-    {
+    if (m_ariSocketIdsConnectedTrcClients.contains(i_socketDscr.m_iSocketId)) {
         m_ariSocketIdsConnectedTrcClients.removeOne(i_socketDscr.m_iSocketId);
     }
-    else
-    {
+    else {
         QString strAddErrInfo = "Received disconnected signal for not connected socket " + i_socketDscr.getConnectionString();
         SErrResultInfo errResultInfo = ErrResultInfoError("onIpcServerDisconnected", EResultSocketIdOutOfRange, strAddErrInfo);
     }
-} // onIpcServerDisconnected
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::onIpcServerReceivedData(
-    QObject*          /*i_pServer*/,
-    int               i_iSocketId,
-    const QByteArray& i_byteArr )
+    QObject* /*i_pServer*/, int i_iSocketId, const QByteArray& i_byteArr)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs  = "SocketId: " + QString::number(i_iSocketId);
-        strMthInArgs += ", ByteArr[" + QString::number(i_byteArr.size()) + "]";
-        if( m_eTrcDetailLevel < EMethodTraceDetailLevel::ArgsVerbose ) {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "SocketId: " + QString::number(i_iSocketId) +
+            ", ByteArr[" + QString::number(i_byteArr.size()) + "]";
+        if (m_eTrcDetailLevel < EMethodTraceDetailLevel::ArgsVerbose) {
             strMthInArgs += "(" + truncateStringWithEllipsisInTheMiddle(byteArr2Str(i_byteArr), 30) + ")";
         } else {
             strMthInArgs += "(" + truncateStringWithEllipsisInTheMiddle(byteArr2Str(i_byteArr), 100) + ")";
         }
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2344,55 +1955,41 @@ void CIpcTrcServer::onIpcServerReceivedData(
 
     QMutexLocker mtxLocker(&s_mtx);
 
-    QString                     str = byteArr2Str(i_byteArr);
-    const QChar*                pcData = str.data();
-    int                         iDataLen = str.size();
-    int                         iSection = 0;
-    QString                     strSystemMsgTypeOfData;
-    MsgProtocol::TSystemMsgType systemMsgTypeOfData;
-    QString                     strCmd;
-    MsgProtocol::TCommand       cmd;
+    QString str = byteArr2Str(i_byteArr);
+    const QChar* pcData = str.data();
+    int iDataLen = str.size();
+    int iSection = 0;
 
-    strSystemMsgTypeOfData = str.section(" ",iSection,iSection);
-    systemMsgTypeOfData = str2SystemMsgType(strSystemMsgTypeOfData);
-    if( systemMsgTypeOfData != MsgProtocol::ESystemMsgTypeUndefined )
-    {
-        pcData   += (strSystemMsgTypeOfData.length() + 1);
+    QString strSystemMsgTypeOfData = str.section(" ",iSection,iSection);
+    MsgProtocol::TSystemMsgType systemMsgTypeOfData = str2SystemMsgType(strSystemMsgTypeOfData);
+    if (systemMsgTypeOfData != MsgProtocol::ESystemMsgTypeUndefined) {
+        pcData += (strSystemMsgTypeOfData.length() + 1);
         iDataLen -= (strSystemMsgTypeOfData.length() + 1);
         iSection++;
     }
 
-    strCmd = str.section(" ",iSection,iSection);
-    cmd = str2Command(strCmd);
-    if( cmd != MsgProtocol::ECommandUndefined )
-    {
-        pcData   += (strCmd.length() + 1);
+    QString strCmd = str.section(" ",iSection,iSection);
+    MsgProtocol::TCommand cmd = str2Command(strCmd);
+    if (cmd != MsgProtocol::ECommandUndefined) {
+        pcData += (strCmd.length() + 1);
         iDataLen -= (strCmd.length() + 1);
         iSection++;
     }
-
     QString strData(pcData, iDataLen);
-
-    switch( systemMsgTypeOfData )
-    {
-        case MsgProtocol::ESystemMsgTypeReq:
-        {
-            switch( cmd )
-            {
-                case MsgProtocol::ECommandSelect:
-                {
+    switch (systemMsgTypeOfData) {
+        case MsgProtocol::ESystemMsgTypeReq: {
+            switch (cmd) {
+                case MsgProtocol::ECommandSelect: {
                     onIpcServerReceivedReqSelect(i_iSocketId, strData);
                     break;
                 }
-                case MsgProtocol::ECommandUpdate:
-                {
+                case MsgProtocol::ECommandUpdate: {
                     onIpcServerReceivedReqUpdate(i_iSocketId, strData);
                     break;
                 }
                 case MsgProtocol::ECommandInsert:
                 case MsgProtocol::ECommandDelete:
-                default:
-                {
+                default: {
                     break;
                 }
             }
@@ -2401,30 +1998,25 @@ void CIpcTrcServer::onIpcServerReceivedData(
         case MsgProtocol::ESystemMsgTypeCon:
         case MsgProtocol::ESystemMsgTypeInd:
         case MsgProtocol::ESystemMsgTypeAck:
-        default:
-        {
+        default: {
             break;
         }
-    } // switch( systemMsgTypeOfData )
-
-} // onIpcServerReceivedData
+    }
+}
 
 /*==============================================================================
 protected: // overridables to parse and execute the incoming data stream
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-void CIpcTrcServer::onIpcServerReceivedReqSelect( int i_iSocketId, const QString& i_strData )
+void CIpcTrcServer::onIpcServerReceivedReqSelect(int i_iSocketId, const QString& i_strData)
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs  = "SocketId: " + QString::number(i_iSocketId);
-        strMthInArgs += ", Data: " + i_strData.left(20);
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "SocketId: " + QString::number(i_iSocketId) +
+            ", Data: " + i_strData.left(20);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2435,98 +2027,61 @@ void CIpcTrcServer::onIpcServerReceivedReqSelect( int i_iSocketId, const QString
         /* strMethod          */ "onIpcServerReceivedReqSelect",
         /* strMthInArgs       */ strMthInArgs );
 
-    // Already locked by onIpcServerReceivedData
-    //QMutexLocker mtxLocker(&s_mtx);
-
-    // The trace admin object index tree will be locked so it will not be changed
-    // when sending the whole content of the index tree to the client.
-    QMutexLocker mutexLocker(m_pTrcAdminObjIdxTree->mutex());
-
+    //QMutexLocker mtxLocker(&s_mtx); Already locked by onIpcServerReceivedData
     QString strMth = "onIpcServerReceivedReqSelect";
-
     QXmlStreamReader xmlStreamReader(i_strData);
-
-    QXmlStreamReader::TokenType xmlStreamTokenType;
-    QString                     strElemName;
-    QString                     strDataSnd;
-
-    xmlStreamTokenType = xmlStreamReader.readNext();
-
-    if( xmlStreamTokenType != QXmlStreamReader::StartDocument )
-    {
+    QXmlStreamReader::TokenType xmlStreamTokenType = xmlStreamReader.readNext();
+    if (xmlStreamTokenType != QXmlStreamReader::StartDocument) {
         xmlStreamReader.raiseError("Invalid XML command");
     }
-    else // if( xmlStreamTokenType == QXmlStreamReader::StartDocument )
-    {
-        while( xmlStreamTokenType != QXmlStreamReader::EndElement && xmlStreamTokenType != QXmlStreamReader::Invalid )
-        {
+    else {
+        while (xmlStreamTokenType != QXmlStreamReader::EndElement && xmlStreamTokenType != QXmlStreamReader::Invalid) {
             xmlStreamTokenType = xmlStreamReader.readNext();
-
-            if( xmlStreamReader.isStartElement() )
-            {
-                strElemName = xmlStreamReader.name().toString();
-
-                if( strElemName == "ServerSettings" )
-                {
+            if (xmlStreamReader.isStartElement()) {
+                QString strElemName = xmlStreamReader.name().toString();
+                if (strElemName == "ServerSettings") {
                     sendServerSettings(i_iSocketId);
                 }
-                else if( strElemName == "TrcAdminObjs" )
-                {
+                else if (strElemName == "TrcAdminObjs") {
                     // Send the whole admin object tree to the client ...
+                    CIdxTreeLocker idxTreeLocker(m_pTrcAdminObjIdxTree);
                     sendBranch(
                         /* iSocketId     */ i_iSocketId,
                         /* systemMsgType */ MsgProtocol::ESystemMsgTypeCon,
                         /* cmd           */ MsgProtocol::ECommandSelect,
                         /* pBranch       */ m_pTrcAdminObjIdxTree->root() );
                 }
-                else if( strElemName == "TrcData" )
-                {
+                else if (strElemName == "TrcData") {
                     // If traced data has been temporarily stored ...
-                    if( m_iTrcDataCachedCount > 0 )
-                    {
+                    if (m_iTrcDataCachedCount > 0) {
                         sendCachedTrcData(i_iSocketId);
                     }
-                } // if( strElemName == "TrcData" )
-
-                else
-                {
+                }
+                else {
                     xmlStreamReader.raiseError("Invalid element \"" + strElemName + "\" in select request");
                 }
-            } // if( xmlStreamTokenType == QXmlStreamReader::StartElement )
-        } // while( xmlStreamTokenType != QXmlStreamReader::EndElement && xmlStreamTokenType != QXmlStreamReader::Invalid )
-    } // if( xmlStreamTokenType == QXmlStreamReader::StartDocument )
-
-    if( xmlStreamReader.hasError() )
-    {
-        if( CErrLog::GetInstance() != nullptr )
-        {
+            }
+        }
+    }
+    if (xmlStreamReader.hasError()) {
+        if (CErrLog::GetInstance() != nullptr) {
             SErrResultInfo errResultInfo(NameSpace(), ClassName(), objectName(), strMth);
-
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultFileReadContent);
             errResultInfo.setAddErrInfoDscr(xmlStreamReader.errorString());
-
             CErrLog::GetInstance()->addEntry(errResultInfo);
         }
     }
-} // onIpcServerReceivedReqSelect
+}
 
 //------------------------------------------------------------------------------
-void CIpcTrcServer::onIpcServerReceivedReqUpdate( int i_iSocketId, const QString& i_strData )
+void CIpcTrcServer::onIpcServerReceivedReqUpdate(int i_iSocketId, const QString& i_strData)
 //------------------------------------------------------------------------------
 {
-    // The trace admin object index tree will be locked so it will not be changed
-    // when sending the whole content of the index tree to the client.
-    QMutexLocker mutexLocker(m_pTrcAdminObjIdxTree->mutex());
-
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs  = "SocketId: " + QString::number(i_iSocketId);
-        strMthInArgs += ", Data: " + i_strData.left(20);
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "SocketId: " + QString::number(i_iSocketId) + ", Data: " + i_strData.left(20);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2537,166 +2092,134 @@ void CIpcTrcServer::onIpcServerReceivedReqUpdate( int i_iSocketId, const QString
         /* strMethod          */ "onIpcServerReceivedReqUpdate",
         /* strMthInArgs       */ strMthInArgs );
 
-    // Already locked by onIpcServerReceivedData
-    //QMutexLocker mtxLocker(&s_mtx);
-
+    //QMutexLocker mtxLocker(&s_mtx); Already locked by onIpcServerReceivedData
     QString strMth = "onIpcServerReceivedReqUpdate";
-
     m_bOnReceivedDataUpdateInProcess = true;
-
     QXmlStreamReader xmlStreamReader(i_strData);
-
-    QXmlStreamReader::TokenType xmlStreamTokenType;
-
-    QString  strElemName;
-    QString  strAttr;
-    bool     bVal;
-    int      iVal;
-    int      iObjId;
-    EEnabled enabled;
-    bool     bSetObjNameFilter;
-    QString  strObjNameFilter;
-    bool     bSetMethodNameFilter;
-    QString  strMethodNameFilter;
-    bool     bSetDataFilter;
-    QString  strDataFilter;
-    bool     bOk;
-
-    EMethodTraceDetailLevel eDetailLevelMethodCalls;
-    ELogDetailLevel eDetailLevelRuntimeInfo;
-
-    xmlStreamTokenType = xmlStreamReader.readNext();
-
-    if( xmlStreamTokenType != QXmlStreamReader::StartDocument )
-    {
+    QXmlStreamReader::TokenType xmlStreamTokenType = xmlStreamReader.readNext();
+    if (xmlStreamTokenType != QXmlStreamReader::StartDocument) {
         xmlStreamReader.raiseError("Invalid XML command");
     }
-    else // if( xmlStreamTokenType == QXmlStreamReader::StartDocument )
-    {
-        while( xmlStreamTokenType != QXmlStreamReader::EndElement && xmlStreamTokenType != QXmlStreamReader::Invalid )
-        {
+    else {
+        CIdxTreeLocker idxTreeLocker(m_pTrcAdminObjIdxTree);
+        QString strElemName;
+        QString strAttr;
+        bool bOk;
+        bool bVal;
+        int iVal;
+        int iObjId;
+        EEnabled enabled;
+        bool bSetObjNameFilter;
+        QString strObjNameFilter;
+        bool bSetMethodNameFilter;
+        QString strMethodNameFilter;
+        bool bSetDataFilter;
+        QString strDataFilter;
+        EMethodTraceDetailLevel eDetailLevelMethodCalls;
+        ELogDetailLevel eDetailLevelRuntimeInfo;
+        while (xmlStreamTokenType != QXmlStreamReader::EndElement && xmlStreamTokenType != QXmlStreamReader::Invalid) {
             xmlStreamTokenType = xmlStreamReader.readNext();
-
-            if( xmlStreamReader.isStartElement() )
-            {
+            if (xmlStreamReader.isStartElement()) {
                 strElemName = xmlStreamReader.name().toString();
-
                 // For best performance start with the most frequently used element names ..
-
-                if( strElemName == "ServerSettings" )
-                {
+                if (strElemName == "ServerSettings") {
                     STrcServerSettings trcServerSettings = m_trcSettings;
-
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("Enabled") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("Enabled")) {
                         strAttr = xmlStreamReader.attributes().value("Enabled").toString();
                         bVal = str2Bool(strAttr, &bOk);
-                        if( bOk ) trcServerSettings.m_bEnabled = bVal;
+                        if (bOk) trcServerSettings.m_bEnabled = bVal;
                         else xmlStreamReader.raiseError("Attribute \"Enabled\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("AdminObjFileAbsFilePath") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("AdminObjFileAbsFilePath")) {
                         strAttr = xmlStreamReader.attributes().value("AdminObjFileAbsFilePath").toString();
                         trcServerSettings.m_strAdminObjFileAbsFilePath = strAttr;
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("NewTrcAdminObjsEnabledAsDefault") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("NewTrcAdminObjsEnabledAsDefault")) {
                         strAttr = xmlStreamReader.attributes().value("NewTrcAdminObjsEnabledAsDefault").toString();
                         bVal = str2Bool(strAttr, &bOk);
-                        if( bOk ) trcServerSettings.m_bNewTrcAdminObjsEnabledAsDefault = bVal;
+                        if (bOk) trcServerSettings.m_bNewTrcAdminObjsEnabledAsDefault = bVal;
                         else xmlStreamReader.raiseError("Attribute \"NewTrcAdminObjsEnabledAsDefault\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("NewTrcAdminObjsMethodCallsDefaultDetailLevel") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("NewTrcAdminObjsMethodCallsDefaultDetailLevel")) {
                         strAttr = xmlStreamReader.attributes().value("NewTrcAdminObjsMethodCallsDefaultDetailLevel").toString();
                         CEnumMethodTraceDetailLevel eDetailLevel = CEnumMethodTraceDetailLevel::fromString(strAttr);
-                        if( eDetailLevel != EMethodTraceDetailLevel::Undefined ) trcServerSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel = eDetailLevel.enumerator();
+                        if (eDetailLevel != EMethodTraceDetailLevel::Undefined) {
+                            trcServerSettings.m_eNewTrcAdminObjsMethodCallsDefaultDetailLevel = eDetailLevel.enumerator();
+                        }
                         else xmlStreamReader.raiseError("Attribute \"NewTrcAdminObjsMethodCallsDefaultDetailLevel\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("NewTrcAdminObjsRuntimeInfoDefaultDetailLevel") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("NewTrcAdminObjsRuntimeInfoDefaultDetailLevel")) {
                         strAttr = xmlStreamReader.attributes().value("NewTrcAdminObjsRuntimeInfoDefaultDetailLevel").toString();
                         CEnumLogDetailLevel eDetailLevel = CEnumLogDetailLevel::fromString(strAttr);
-                        if( eDetailLevel != ELogDetailLevel::Undefined ) trcServerSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel = eDetailLevel.enumerator();
+                        if (eDetailLevel != ELogDetailLevel::Undefined) {
+                            trcServerSettings.m_eNewTrcAdminObjsRuntimeInfoDefaultDetailLevel = eDetailLevel.enumerator();
+                        }
                         else xmlStreamReader.raiseError("Attribute \"NewTrcAdminObjsRuntimeInfoDefaultDetailLevel\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("UseIpcServer") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("UseIpcServer")) {
                         strAttr = xmlStreamReader.attributes().value("UseIpcServer").toString();
                         bVal = str2Bool(strAttr, &bOk);
-                        if( bOk ) trcServerSettings.m_bUseIpcServer = bVal;
+                        if (bOk) trcServerSettings.m_bUseIpcServer = bVal;
                         else xmlStreamReader.raiseError("Attribute \"UseIpcServer\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("CacheDataIfNotConnected") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("CacheDataIfNotConnected")) {
                         strAttr = xmlStreamReader.attributes().value("CacheDataIfNotConnected").toString();
                         bVal = str2Bool(strAttr, &bOk);
-                        if( bOk ) trcServerSettings.m_bCacheDataIfNotConnected = bVal;
+                        if (bOk) trcServerSettings.m_bCacheDataIfNotConnected = bVal;
                         else xmlStreamReader.raiseError("Attribute \"CacheDataIfNotConnected\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("CacheDataMaxArrLen") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("CacheDataMaxArrLen")) {
                         strAttr = xmlStreamReader.attributes().value("CacheDataMaxArrLen").toString();
                         iVal = strAttr.toInt(&bOk);
-                        if( bOk ) trcServerSettings.m_iCacheDataMaxArrLen = iVal;
+                        if (bOk) trcServerSettings.m_iCacheDataMaxArrLen = iVal;
                         else xmlStreamReader.raiseError("Attribute \"CacheDataMaxArrLen\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("UseLocalTrcFile") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("UseLocalTrcFile")) {
                         strAttr = xmlStreamReader.attributes().value("UseLocalTrcFile").toString();
                         bVal = str2Bool(strAttr, &bOk);
-                        if( bOk ) trcServerSettings.m_bUseLocalTrcFile = bVal;
+                        if (bOk) trcServerSettings.m_bUseLocalTrcFile = bVal;
                         else xmlStreamReader.raiseError("Attribute \"UseLocalTrcFile\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileAbsFilePath") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileAbsFilePath")) {
                         strAttr = xmlStreamReader.attributes().value("LocalTrcFileAbsFilePath").toString();
                         trcServerSettings.m_strLocalTrcFileAbsFilePath = strAttr;
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileAutoSaveInterval_ms") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileAutoSaveInterval_ms")) {
                         strAttr = xmlStreamReader.attributes().value("LocalTrcFileAutoSaveInterval_ms").toString();
                         iVal = strAttr.toInt(&bOk);
-                        if( bOk ) trcServerSettings.m_iLocalTrcFileAutoSaveInterval_ms = iVal;
+                        if (bOk) trcServerSettings.m_iLocalTrcFileAutoSaveInterval_ms = iVal;
                         else xmlStreamReader.raiseError("Attribute \"LocalTrcFileAutoSaveInterval_ms\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileSubFileCountMax") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileSubFileCountMax")) {
                         strAttr = xmlStreamReader.attributes().value("LocalTrcFileSubFileCountMax").toString();
                         iVal = strAttr.toInt(&bOk);
-                        if( bOk ) trcServerSettings.m_iLocalTrcFileSubFileCountMax = iVal;
+                        if (bOk) trcServerSettings.m_iLocalTrcFileSubFileCountMax = iVal;
                         else xmlStreamReader.raiseError("Attribute \"LocalTrcFileSubFileCountMax\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileSubFileLineCountMax") )
-                    {
+                    if(!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileSubFileLineCountMax")) {
                         strAttr = xmlStreamReader.attributes().value("LocalTrcFileSubFileLineCountMax").toString();
                         iVal = strAttr.toInt(&bOk);
-                        if( bOk ) trcServerSettings.m_iLocalTrcFileSubFileLineCountMax = iVal;
+                        if (bOk) trcServerSettings.m_iLocalTrcFileSubFileLineCountMax = iVal;
                         else xmlStreamReader.raiseError("Attribute \"LocalTrcFileSubFileLineCountMax\" (" + strAttr + ") is out of range");
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileCloseAfterEachWrite") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("LocalTrcFileCloseAfterEachWrite")) {
                         strAttr = xmlStreamReader.attributes().value("LocalTrcFileCloseAfterEachWrite").toString();
                         bVal = str2Bool(strAttr, &bOk);
-                        if( bOk ) trcServerSettings.m_bLocalTrcFileCloseFileAfterEachWrite = bVal;
+                        if (bOk) trcServerSettings.m_bLocalTrcFileCloseFileAfterEachWrite = bVal;
                         else xmlStreamReader.raiseError("Attribute \"LocalTrcFileCloseAfterEachWrite\" (" + strAttr + ") is out of range");
                     }
-
                     // While receiving the trace settings emitting the traceSettingsChanged signal is blocked
                     // by setting the flag m_bOnReceivedDataUpdateInProcess to true to accumulate all changes
                     // and emit the signal just once. setTraceSettings will check if the settings have been
                     // changed before taken them over. But setTraceSettings will not emit the settings changed
                     // signal as the flag m_bOnReceivedDataUpdateInProcess is set. So we need to do this check
                     // here also and emit the signal.
-                    if( trcServerSettings != m_trcSettings )
-                    {
+                    if (trcServerSettings != m_trcSettings) {
                         setTraceSettings(trcServerSettings);
                         emit traceSettingsChanged(this);
                     }
-                } // if( strElemName == "ServerSettings" )
-
-                else if( strElemName == "TrcAdminObj" )
-                {
+                }
+                else if (strElemName == "TrcAdminObj") {
                     iObjId = -1;
                     enabled = EEnabled::Undefined;
                     bSetObjNameFilter = false;
@@ -2707,91 +2230,71 @@ void CIpcTrcServer::onIpcServerReceivedReqUpdate( int i_iSocketId, const QString
                     strDataFilter = "";
                     eDetailLevelMethodCalls = EMethodTraceDetailLevel::None;
                     eDetailLevelRuntimeInfo = ELogDetailLevel::None;
-
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjId") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjId")) {
                         strAttr = xmlStreamReader.attributes().value("ObjId").toString();
                         iObjId = strAttr.toInt(&bOk);
-                        if( !bOk )
-                        {
+                        if (!bOk) {
                             xmlStreamReader.raiseError("Attribute \"ObjId\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("Enabled") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("Enabled")) {
                         strAttr = xmlStreamReader.attributes().value("Enabled").toString();
                         enabled = CEnumEnabled::toEnumerator(strAttr);
-                        if( enabled == EEnabled::Undefined )
-                        {
+                        if (enabled == EEnabled::Undefined) {
                             xmlStreamReader.raiseError("Attribute \"Enabled\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodCallsDetailLevel") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodCallsDetailLevel")) {
                         strAttr = xmlStreamReader.attributes().value("MethodCallsDetailLevel").toString();
                         eDetailLevelMethodCalls = CEnumMethodTraceDetailLevel::toEnumerator(strAttr);
-                        if( eDetailLevelMethodCalls == EMethodTraceDetailLevel::Undefined )
-                        {
+                        if (eDetailLevelMethodCalls == EMethodTraceDetailLevel::Undefined) {
                             xmlStreamReader.raiseError("Attribute \"MethodCallsDetailLevel\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("RuntimeInfoDetailLevel") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("RuntimeInfoDetailLevel")) {
                         strAttr = xmlStreamReader.attributes().value("RuntimeInfoDetailLevel").toString();
                         eDetailLevelRuntimeInfo = CEnumLogDetailLevel::toEnumerator(strAttr);
-                        if( eDetailLevelRuntimeInfo == ELogDetailLevel::Undefined )
-                        {
+                        if (eDetailLevelRuntimeInfo == ELogDetailLevel::Undefined) {
                             xmlStreamReader.raiseError("Attribute \"RuntimeInfoDetailLevel\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjectNameFilter") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjectNameFilter")) {
                         strObjNameFilter = xmlStreamReader.attributes().value("ObjectNameFilter").toString();
                         bSetObjNameFilter = true;
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodNameFilter") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodNameFilter")) {
                         strMethodNameFilter = xmlStreamReader.attributes().value("MethodNameFilter").toString();
                         bSetMethodNameFilter = true;
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("DataFilter") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("DataFilter")) {
                         strDataFilter = xmlStreamReader.attributes().value("DataFilter").toString();
                         bSetDataFilter = true;
                     }
-
-                    if( iObjId < 0 || iObjId >= m_pTrcAdminObjIdxTree->treeEntriesVectorSize() )
-                    {
+                    if (iObjId < 0 || iObjId >= m_pTrcAdminObjIdxTree->treeEntriesVectorSize()) {
                         xmlStreamReader.raiseError("ObjectId " + QString::number(iObjId) + " for \"" + strElemName + "\" is out of range");
                     }
-                    else // if( iObjId >= 0 && iObjId < m_pTrcAdminObjIdxTree->treeEntriesVectorSize() )
-                    {
+                    else {
                         CTrcAdminObj* pTrcAdminObj = m_pTrcAdminObjIdxTree->getTraceAdminObj(iObjId, false);
-
-                        if( pTrcAdminObj == nullptr )
-                        {
+                        if (pTrcAdminObj == nullptr) {
                             xmlStreamReader.raiseError("An Object with Id " + QString::number(iObjId) + " for \"" + strElemName + "\" is not existing");
                         }
-                        else
-                        {
+                        else {
                             pTrcAdminObj->setEnabled(enabled);
                             pTrcAdminObj->setMethodCallsTraceDetailLevel(eDetailLevelMethodCalls);
                             pTrcAdminObj->setRuntimeInfoTraceDetailLevel(eDetailLevelRuntimeInfo);
-                            if( bSetObjNameFilter ) {
+                            if (bSetObjNameFilter) {
                                 pTrcAdminObj->setObjectNameFilter(strObjNameFilter);
                             }
-                            if( bSetMethodNameFilter ) {
+                            if (bSetMethodNameFilter) {
                                 pTrcAdminObj->setMethodNameFilter(strMethodNameFilter);
                             }
-                            if( bSetDataFilter ) {
+                            if (bSetDataFilter) {
                                 pTrcAdminObj->setTraceDataFilter(strDataFilter);
                             }
                         }
-                    } // if( iObjId >= 0 && iObjId < m_pTrcAdminObjIdxTree->treeEntriesVectorSize() )
-                } // if( strElemName == "TrcAdminObj" )
-
-                else if( strElemName == "NameSpace" )
-                {
+                    }
+                }
+                else if (strElemName == "NameSpace") {
                     iObjId = -1;
                     enabled = EEnabled::Undefined;
                     bSetObjNameFilter = false;
@@ -2802,118 +2305,90 @@ void CIpcTrcServer::onIpcServerReceivedReqUpdate( int i_iSocketId, const QString
                     strDataFilter = "";
                     eDetailLevelMethodCalls = EMethodTraceDetailLevel::None;
                     eDetailLevelRuntimeInfo = ELogDetailLevel::None;
-
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjId") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjId")) {
                         strAttr = xmlStreamReader.attributes().value("ObjId").toString();
                         iObjId = strAttr.toInt(&bOk);
-                        if( !bOk )
-                        {
+                        if (!bOk) {
                             xmlStreamReader.raiseError("Attribute \"ObjId\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("Enabled") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("Enabled")) {
                         strAttr = xmlStreamReader.attributes().value("Enabled").toString();
                         enabled = CEnumEnabled::toEnumerator(strAttr);
-                        if( enabled == EEnabled::Undefined )
-                        {
+                        if (enabled == EEnabled::Undefined) {
                             xmlStreamReader.raiseError("Attribute \"Enabled\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodCallsDetailLevel") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodCallsDetailLevel")) {
                         strAttr = xmlStreamReader.attributes().value("MethodCallsDetailLevel").toString();
                         eDetailLevelMethodCalls = CEnumMethodTraceDetailLevel::toEnumerator(strAttr);
-                        if( eDetailLevelMethodCalls == EMethodTraceDetailLevel::Undefined )
-                        {
+                        if (eDetailLevelMethodCalls == EMethodTraceDetailLevel::Undefined) {
                             xmlStreamReader.raiseError("Attribute \"MethodCallsDetailLevel\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("RuntimeInfoDetailLevel") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("RuntimeInfoDetailLevel")) {
                         strAttr = xmlStreamReader.attributes().value("RuntimeInfoDetailLevel").toString();
                         eDetailLevelRuntimeInfo = CEnumLogDetailLevel::toEnumerator(strAttr);
-                        if( eDetailLevelRuntimeInfo == ELogDetailLevel::Undefined )
-                        {
+                        if (eDetailLevelRuntimeInfo == ELogDetailLevel::Undefined) {
                             xmlStreamReader.raiseError("Attribute \"RuntimeInfoDetailLevel\" (" + strAttr + ") for \"" + strElemName + "\" is out of range");
                         }
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjectNameFilter") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("ObjectNameFilter")) {
                         strObjNameFilter = xmlStreamReader.attributes().value("ObjectNameFilter").toString();
                         bSetObjNameFilter = true;
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodNameFilter") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("MethodNameFilter")) {
                         strMethodNameFilter = xmlStreamReader.attributes().value("MethodNameFilter").toString();
                         bSetMethodNameFilter = true;
                     }
-                    if( !xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("DataFilter") )
-                    {
+                    if (!xmlStreamReader.hasError() && xmlStreamReader.attributes().hasAttribute("DataFilter")) {
                         strDataFilter = xmlStreamReader.attributes().value("DataFilter").toString();
                         bSetDataFilter = true;
                     }
-
-                    if( iObjId < 0 || iObjId >= m_pTrcAdminObjIdxTree->treeEntriesVectorSize() )
-                    {
+                    if (iObjId < 0 || iObjId >= m_pTrcAdminObjIdxTree->treeEntriesVectorSize()) {
                         xmlStreamReader.raiseError("ObjectId " + QString::number(iObjId) + " for \"" + strElemName + "\" is out of range");
                     }
-                    else // if( iObjId >= 0 && iObjId < m_pTrcAdminObjIdxTree->treeEntriesVectorSize() )
-                    {
+                    else {
                         CIdxTreeEntry* pTreeEntry = m_pTrcAdminObjIdxTree->getEntry(iObjId);
-
-                        if( pTreeEntry == nullptr )
-                        {
+                        if (pTreeEntry == nullptr) {
                             xmlStreamReader.raiseError("An Object with Id " + QString::number(iObjId) + " for \"" + strElemName + "\" is not existing");
                         }
-                        else if( !pTreeEntry->isRoot() && !pTreeEntry->isBranch() )
-                        {
+                        else if (!pTreeEntry->isRoot() && !pTreeEntry->isBranch()) {
                             xmlStreamReader.raiseError("The Object with Id " + QString::number(iObjId) + " for \"" + strElemName + "\" is not a name space node");
                         }
-                        else // if( pTreeEntry->entryType() == EIdxTreeEntryType::Root || Branch )
-                        {
+                        else {
                             m_pTrcAdminObjIdxTree->setEnabled(iObjId, enabled);
                             m_pTrcAdminObjIdxTree->setMethodCallsTraceDetailLevel(iObjId, eDetailLevelMethodCalls);
                             m_pTrcAdminObjIdxTree->setRuntimeInfoTraceDetailLevel(iObjId, eDetailLevelRuntimeInfo);
-                            if( bSetObjNameFilter ) {
+                            if (bSetObjNameFilter) {
                                 m_pTrcAdminObjIdxTree->setObjectNameFilter(iObjId, strObjNameFilter);
                             }
-                            if( bSetMethodNameFilter ) {
+                            if (bSetMethodNameFilter) {
                                 m_pTrcAdminObjIdxTree->setMethodNameFilter(iObjId, strMethodNameFilter);
                             }
-                            if( bSetDataFilter ) {
+                            if (bSetDataFilter) {
                                 m_pTrcAdminObjIdxTree->setTraceDataFilter(iObjId, strDataFilter);
                             }
                         }
-                    } // if( iObjId >= 0 && iObjId < m_pTrcAdminObjIdxTree->treeEntriesVectorSize() )
-                } // if( strElemName == "NameSpace" )
-            } // if( xmlStreamReader.isStartElement() )
-        } // while( xmlStreamTokenType != QXmlStreamReader::EndElement && xmlStreamTokenType != QXmlStreamReader::Invalid )
-    } // if( xmlStreamTokenType == QXmlStreamReader::StartDocument )
-
-    if( xmlStreamReader.hasError() )
-    {
-        if( CErrLog::GetInstance() != nullptr )
-        {
+                    }
+                }
+            }
+        }
+    }
+    if (xmlStreamReader.hasError()) {
+        if (CErrLog::GetInstance() != nullptr) {
             SErrResultInfo errResultInfo(NameSpace(), ClassName(), objectName(), strMth);
-
             errResultInfo.setSeverity(EResultSeverityError);
             errResultInfo.setResult(EResultFileReadContent);
             errResultInfo.setAddErrInfoDscr(xmlStreamReader.errorString());
-
             CErrLog::GetInstance()->addEntry(errResultInfo);
         }
     }
-
-    if( !m_trcSettings.m_strAdminObjFileAbsFilePath.isEmpty() )
-    {
+    if (!m_trcSettings.m_strAdminObjFileAbsFilePath.isEmpty()) {
         saveAdminObjs();
     }
-
     m_bOnReceivedDataUpdateInProcess = false;
-
-} // onIpcServerReceivedReqUpdate
+}
 
 /*==============================================================================
 protected slots:
@@ -2923,17 +2398,10 @@ protected slots:
 void CIpcTrcServer::onTrcAdminObjIdxTreeEntryAdded( const QString& i_strKeyInTree )
 //------------------------------------------------------------------------------
 {
-    // The trace admin object index tree will be locked so it will not be changed
-    // when accessing it here.
-    CMutexLocker mutexLocker(m_pTrcAdminObjIdxTree->mutex());
-
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = i_strKeyInTree;
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -2945,28 +2413,20 @@ void CIpcTrcServer::onTrcAdminObjIdxTreeEntryAdded( const QString& i_strKeyInTre
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_bOnReceivedDataUpdateInProcess )
-    {
+    if (m_bOnReceivedDataUpdateInProcess) {
         return;
     }
-
     CIdxTreeLocker idxTreeLocker(m_pTrcAdminObjIdxTree);
-
     CIdxTreeEntry* pTreeEntry = m_pTrcAdminObjIdxTree->findEntry(i_strKeyInTree);
-
-    if( pTreeEntry != nullptr && isConnected() )
-    {
-        if( pTreeEntry->isBranch() )
-        {
+    if (pTreeEntry != nullptr && isConnected()) {
+        if (pTreeEntry->isBranch()) {
             sendBranch(
                 /* iSocketId     */ ESocketIdAllSockets,
                 /* systemMsgType */ MsgProtocol::ESystemMsgTypeInd,
                 /* cmd           */ MsgProtocol::ECommandInsert,
                 /* pBranch       */ pTreeEntry );
         }
-        else if( pTreeEntry->isLeave() )
-        {
+        else if (pTreeEntry->isLeave()) {
             sendAdminObj(
                 /* iSocketId     */ ESocketIdAllSockets,
                 /* systemMsgType */ MsgProtocol::ESystemMsgTypeInd,
@@ -2975,25 +2435,17 @@ void CIpcTrcServer::onTrcAdminObjIdxTreeEntryAdded( const QString& i_strKeyInTre
                 /* idxInTree     */ pTreeEntry->indexInTree() );
         }
     }
-} // onTrcAdminObjIdxTreeEntryAdded
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::onTrcAdminObjIdxTreeEntryAboutToBeRemoved(
     const QString& i_strKeyInTree, int i_idxInTree )
 //------------------------------------------------------------------------------
 {
-    // The trace admin object index tree will be locked so it will not be changed
-    // when accessing it here.
-    CMutexLocker mutexLocker(m_pTrcAdminObjIdxTree->mutex());
-
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
-        strMthInArgs = "Key: " + i_strKeyInTree;
-        strMthInArgs += ", Idx: " + QString::number(i_idxInTree);
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "Key: " + i_strKeyInTree + ", Idx: " + QString::number(i_idxInTree);
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -3005,29 +2457,22 @@ void CIpcTrcServer::onTrcAdminObjIdxTreeEntryAboutToBeRemoved(
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    if( m_bOnReceivedDataUpdateInProcess )
-    {
+    if (m_bOnReceivedDataUpdateInProcess) {
         return;
     }
-
-    if( isConnected() )
-    {
+    if (isConnected()) {
+        CIdxTreeLocker idxTreeLocker(m_pTrcAdminObjIdxTree);
         // Could have already been removed and may no longer exist.
         CIdxTreeEntry* pTreeEntry = m_pTrcAdminObjIdxTree->findEntry(i_strKeyInTree);
-
-        if( pTreeEntry != nullptr )
-        {
-            if( pTreeEntry->isBranch() )
-            {
+        if (pTreeEntry != nullptr) {
+            if (pTreeEntry->isBranch()) {
                 sendBranch(
                     /* iSocketId     */ ESocketIdAllSockets,
                     /* systemMsgType */ MsgProtocol::ESystemMsgTypeInd,
                     /* cmd           */ MsgProtocol::ECommandDelete,
                     /* pBranch       */ pTreeEntry );
             }
-            else if( pTreeEntry->isLeave() )
-            {
+            else if (pTreeEntry->isLeave()){
                 sendAdminObj(
                     /* iSocketId     */ ESocketIdAllSockets,
                     /* systemMsgType */ MsgProtocol::ESystemMsgTypeInd,
@@ -3037,19 +2482,16 @@ void CIpcTrcServer::onTrcAdminObjIdxTreeEntryAboutToBeRemoved(
             }
         }
     }
-} // onTrcAdminObjIdxTreeEntryAboutToBeRemoved
+}
 
 //------------------------------------------------------------------------------
 void CIpcTrcServer::onTrcAdminObjIdxTreeEntryChanged( const QString& i_strKeyInTree )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
-
-    if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-    {
+    if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         strMthInArgs = i_strKeyInTree;
     }
-
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
         /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -3061,32 +2503,20 @@ void CIpcTrcServer::onTrcAdminObjIdxTreeEntryChanged( const QString& i_strKeyInT
         /* strMthInArgs       */ strMthInArgs );
 
     QMutexLocker mtxLocker(&s_mtx);
-
-    // The trace admin object index tree will be locked so it will not be changed
-    // when accessing it here.
-    CMutexLocker mutexLocker(m_pTrcAdminObjIdxTree->mutex());
-
-    if( m_bOnReceivedDataUpdateInProcess )
-    {
+    if (m_bOnReceivedDataUpdateInProcess) {
         return;
     }
-
     CIdxTreeLocker idxTreeLocker(m_pTrcAdminObjIdxTree);
-
     CIdxTreeEntry* pTreeEntry = m_pTrcAdminObjIdxTree->findEntry(i_strKeyInTree);
-
-    if( pTreeEntry != nullptr && isConnected() )
-    {
-        if( pTreeEntry->isRoot() || pTreeEntry->isBranch() )
-        {
+    if (pTreeEntry != nullptr && isConnected()) {
+        if (pTreeEntry->isRoot() || pTreeEntry->isBranch()) {
             sendBranch(
                 /* iSocketId     */ ESocketIdAllSockets,
                 /* systemMsgType */ MsgProtocol::ESystemMsgTypeInd,
                 /* cmd           */ MsgProtocol::ECommandInsert,
                 /* pBranch       */ pTreeEntry );
         }
-        else if( pTreeEntry->isLeave() )
-        {
+        else if (pTreeEntry->isLeave()) {
             sendAdminObj(
                 /* iSocketId     */ ESocketIdAllSockets,
                 /* systemMsgType */ MsgProtocol::ESystemMsgTypeInd,
@@ -3095,7 +2525,7 @@ void CIpcTrcServer::onTrcAdminObjIdxTreeEntryChanged( const QString& i_strKeyInT
                 /* idxInTree     */ pTreeEntry->indexInTree() );
         }
     }
-} // onTrcAdminObjIdxTreeEntryChanged
+}
 
 /*==============================================================================
 protected: // overridables of inherited class QObject (state machine)
@@ -3106,32 +2536,22 @@ bool CIpcTrcServer::event( QEvent* i_pMsg )
 //------------------------------------------------------------------------------
 {
     bool bEventHandled = false;
-
-    if( i_pMsg->type() >= QEvent::User )
-    {
+    if (i_pMsg->type() >= QEvent::User) {
         QString strAddTrcInfo;
         QString strAddErrInfo;
-
         CMsg* pMsg = nullptr;
-
-        try
-        {
+        try {
             pMsg = dynamic_cast<CMsg*>(i_pMsg);
         }
-        catch(...)
-        {
+        catch (...) {
             pMsg = nullptr;
         }
-
-        if( m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal )
-        {
+        if (m_pTrcMthFile != nullptr && m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
             int iAddTrcInfoDetailLevel = 0;
-            if( m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose ) iAddTrcInfoDetailLevel = 2;
-            else if( m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed ) iAddTrcInfoDetailLevel = 1;
-
+            if (m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsVerbose) iAddTrcInfoDetailLevel = 2;
+            else if (m_eTrcDetailLevel >= EMethodTraceDetailLevel::ArgsDetailed) iAddTrcInfoDetailLevel = 1;
             strAddTrcInfo = "Msg {" + QString( pMsg == nullptr ? "nullptr" : pMsg->getAddTrcInfoStr(iAddTrcInfoDetailLevel) ) + "}";
         }
-
         CMethodTracer mthTracer(
             /* pTrcMthFile        */ m_pTrcMthFile,
             /* eTrcDetailLevel    */ m_eTrcDetailLevel,
@@ -3141,120 +2561,87 @@ bool CIpcTrcServer::event( QEvent* i_pMsg )
             /* strObjName         */ objectName(),
             /* strMethod          */ "event",
             /* strAddInfo         */ strAddTrcInfo );
-
-        if( pMsg != nullptr )
-        {
+        if (pMsg != nullptr) {
             QMutexLocker mtxLocker(&s_mtx);
-
             bEventHandled = true;
-
-            if( pMsg->getSystemMsgType() == MsgProtocol::ESystemMsgTypeReq )
-            {
+            if (pMsg->getSystemMsgType() == MsgProtocol::ESystemMsgTypeReq) {
                 //--------------------------------------------------------------
                 // Sending request messages to the server by proxies is not yet supported.
                 // For this setting request and confirmation messages at the request instance
                 // must be revised as for blocking requests the gateway also sets the
                 // confirmation message to indicate the result of the executed request.
                 //--------------------------------------------------------------
-
                 CMsgReq* pMsgReq = dynamic_cast<CMsgReq*>(pMsg);
-                if( pMsgReq == nullptr )
-                {
+                if (pMsgReq == nullptr) {
                     throw CException(__FILE__, __LINE__, EResultMessageTypeMismatch);
                 }
-
-                //qint64   iReqIdParent = pMsgReq->getRequestId();
+                //qint64 iReqIdParent = pMsgReq->getRequestId();
                 //CMsgCon* pMsgCon = nullptr;
-
-                //if( isAsynchronousRequest(pReq) )
-                //{
+                //if (isAsynchronousRequest(pReq)) {
                 //    pReq->setConfirmationMessage(pMsgCon);
                 //    pMsgCon = nullptr;
                 //}
-                //else // if( !isAsynchronousRequest(pReq) )
-                //{
+                //else {
                 //    bool bIsWaiting = false;
-
-                //    if( iReqIdParent >= 0 )
-                //    {
+                //    if (iReqIdParent >= 0) {
                 //        bIsWaiting = CRequestExecTree::GetInstance()->isWaiting(iReqIdParent);
                 //    }
-
-                //    if( bIsWaiting != 0 )
-                //    {
+                //    if (bIsWaiting != 0) {
                 //        CRequestExecTree::GetInstance()->wake(iReqIdParent);
                 //    }
-                //    else if( pMsgCon != nullptr )
-                //    {
-                //        if( pReq != nullptr )
-                //        {
+                //    else if (pMsgCon != nullptr) {
+                //        if (pReq != nullptr) {
                 //            errResultInfo = pReq->getErrResultInfo();
                 //        }
-                //        else if( errResultInfo.getResult() == EResultUndefined )
-                //        {
+                //        else if (errResultInfo.getResult() == EResultUndefined) {
                 //            errResultInfo.setResult(EResultSuccess);
                 //        }
                 //        pMsgCon->setErrResultInfo(errResultInfo);
                 //        pMsgCon->setProgress(100);
-
                 //        POST_OR_DELETE_MESSAGE(pMsgCon, &mthTracer, ELogDetailLevel);
                 //        pMsgCon = nullptr;
                 //    }
-                //} // if( !isAsynchronousRequest(pReq) )
-
+                //}
                 //delete pMsgCon;
                 //pMsgCon = nullptr;
 
-                switch( static_cast<int>(pMsgReq->type()) )
-                {
-                    case EMsgTypeReqStartup:
-                    {
+                switch (static_cast<int>(pMsgReq->type())) {
+                    case EMsgTypeReqStartup: {
                         CMsgReqStartup* pMsgReq = dynamic_cast<CMsgReqStartup*>(pMsg);
-                        if( pMsgReq == nullptr )
-                        {
+                        if (pMsgReq == nullptr) {
                             throw ZS::System::CException(__FILE__, __LINE__, EResultMessageTypeMismatch, "MsgReqStartup == nullptr! " + strAddTrcInfo);
                         }
                         setHostSettings(pMsgReq->getHostSettings());
                         setBlkType(pMsgReq->getBlkType(true)); // The trace server takes ownership of the block.
                         startup(10000, true);
                         break;
-                    } // case EMsgTypeReqStartup
-
-                    case EMsgTypeReqShutdown:
-                    {
+                    }
+                    case EMsgTypeReqShutdown: {
                         CMsgReqShutdown* pMsgReq = dynamic_cast<CMsgReqShutdown*>(pMsg);
-                        if( pMsgReq == nullptr )
-                        {
+                        if (pMsgReq == nullptr) {
                             throw ZS::System::CException(__FILE__, __LINE__, EResultMessageTypeMismatch, "MsgReqShutdown == nullptr! " + strAddTrcInfo);
                         }
                         shutdown(10000, true);
                         break;
                     }
-
-                    case EMsgTypeReqChangeSettings:
-                    {
+                    case EMsgTypeReqChangeSettings: {
                         CMsgReqChangeSettings* pMsgReq = dynamic_cast<CMsgReqChangeSettings*>(pMsg);
-                        if( pMsgReq == nullptr )
-                        {
+                        if (pMsgReq == nullptr) {
                             throw ZS::System::CException(__FILE__, __LINE__, EResultMessageTypeMismatch, "MsgReqChangeSettings == nullptr! " + strAddTrcInfo);
                         }
                         setHostSettings(pMsgReq->getServerHostSettings());
                         changeSettings(10000, true);
                         break;
                     }
-                    default:
-                    {
+                    default: {
                         break;
                     }
-                } // switch( static_cast<int>(pMsg->type()) )
-            } // if( pMsg->getSystemMsgType() == MsgProtocol::ESystemMsgTypeReq )
-        } // if( pMsg != nullptr )
-    } // if( pMsg->type() >= QEvent::User )
-
-    if( !bEventHandled )
-    {
+                }
+            }
+        }
+    }
+    if (!bEventHandled) {
         bEventHandled = QObject::event(i_pMsg);
     }
     return bEventHandled;
-
-} // event
+}

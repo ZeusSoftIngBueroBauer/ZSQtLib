@@ -54,10 +54,10 @@ public: // class methods
     static QString ClassName() { return "CLogger"; }
 protected: // ctors and dtor
     CLogger(const QString& i_strLeaveName);
-    CLogger(const CLogger& i_other);
     virtual ~CLogger();
-public: // overridables of base class CIdxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 signals:
     /*! @brief Emitted if ObjState, Enabled, StateOnOff or DetailLevel has been changed. */
     void changed( QObject* i_pLogger );

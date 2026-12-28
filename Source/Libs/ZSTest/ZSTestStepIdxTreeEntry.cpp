@@ -78,20 +78,6 @@ CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
 }
 
 //------------------------------------------------------------------------------
-/*! @brief
-
-    @note The copy constructor does not add the entry to the index tree of the test.
-*/
-CAbstractTestStepIdxTreeEntry::CAbstractTestStepIdxTreeEntry(
-    const CAbstractTestStepIdxTreeEntry& i_other) :
-//------------------------------------------------------------------------------
-    QObject(),
-    CIdxTreeEntry(i_other),
-    m_pTest(i_other.m_pTest)
-{
-}
-
-//------------------------------------------------------------------------------
 CAbstractTestStepIdxTreeEntry::~CAbstractTestStepIdxTreeEntry()
 //------------------------------------------------------------------------------
 {
@@ -102,7 +88,7 @@ CAbstractTestStepIdxTreeEntry::~CAbstractTestStepIdxTreeEntry()
 }
 
 /*==============================================================================
-public: // must overridables of base class CAbstractTestStepIdxTreeEntry
+public: // overridables
 ==============================================================================*/
 
 //------------------------------------------------------------------------------

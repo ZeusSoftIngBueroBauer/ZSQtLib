@@ -46,6 +46,7 @@ class CTrcAdminObj;
 
 namespace ZS::System::GUI
 {
+class CIdxTreeModel;
 class CTreeViewIdxTree;
 class CTableViewIdxTreeBranchContent;
 class CWdgtIdxTreeView;
@@ -70,7 +71,7 @@ public: // class methods
     static QString ClassName() { return "CWdgtIdxTree"; }
 public: // ctors and dtor
     CWdgtIdxTree(
-        const QString& i_strName,
+        CIdxTreeModel* i_pModel,
         QWidget* i_pWdgtParent = nullptr,
         Qt::WindowFlags i_wflags = Qt::WindowFlags() );
     virtual ~CWdgtIdxTree();
@@ -79,7 +80,7 @@ public: // instance methods
     CTableViewIdxTreeBranchContent* tableView();
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
-    CIdxTree* idxTree() { return m_pIdxTree; }
+    CIdxTree* idxTree();
 public: // instance methods
     void setViewMode( EViewMode i_viewMode );
     EViewMode viewMode() const { return m_viewMode; }
@@ -87,10 +88,7 @@ protected slots:
     void onBtnViewModeClicked( bool i_bChecked );
 protected slots:
     void onTreeViewCurrentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
 protected: // instance members
-    CIdxTree* m_pIdxTree = nullptr;
     QSize m_szBtns;
     EViewMode m_viewMode = EViewMode::NavPanelOnly;
     QVBoxLayout* m_pLytMain = nullptr;

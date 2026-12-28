@@ -76,10 +76,9 @@ public: // class methods
     static int column2Role(EColumn i_clm);
     Q_INVOKABLE static QString modelIdx2Str( const QModelIndex& i_modelIdx, int i_iRole = -1, bool i_bIncludeId = false );
 public: // ctors and dtor
-    CIdxTreeBranchContentModel( QObject* i_pObjParent = nullptr );
     CIdxTreeBranchContentModel(
-        CIdxTree* i_pIdxTree,
-        QObject*  i_pObjParent = nullptr,
+        const QString& i_strName,
+        QObject* i_pObjParent = nullptr,
         EMethodTraceDetailLevel i_eTrcDetailLevel = EMethodTraceDetailLevel::None,
         EMethodTraceDetailLevel i_eTrcDetailLevelNoisyMethods = EMethodTraceDetailLevel::None );
     virtual ~CIdxTreeBranchContentModel();
@@ -98,9 +97,9 @@ signals:
         @param i_sortOrder New applied sort order as enum value. */
     void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 public: // instance methods
-    Q_PROPERTY(QObject* idxTree READ idxTree WRITE setIdxTree NOTIFY idxTreeChanged)
-    virtual void setIdxTree( QObject* i_pIdxTree );
-    QObject* idxTree();
+    Q_PROPERTY(CIdxTree* idxTree READ idxTree WRITE setIdxTree NOTIFY idxTreeChanged)
+    virtual void setIdxTree(CIdxTree* i_pIdxTree);
+    CIdxTree* idxTree();
 public: // instance methods
     Q_PROPERTY(QString keyInTreeOfRootEntry READ getKeyInTreeOfRootEntry WRITE setKeyInTreeOfRootEntry NOTIFY keyInTreeOfRootEntryChanged)
     virtual void setKeyInTreeOfRootEntry(const QString& i_strKeyInTree);

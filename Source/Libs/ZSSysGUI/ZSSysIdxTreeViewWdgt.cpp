@@ -57,17 +57,17 @@ public: // ctors and dtor
 
 //------------------------------------------------------------------------------
 CWdgtIdxTreeView::CWdgtIdxTreeView(
-    const QString& i_strName, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags ) :
+    CIdxTreeModel* i_pModel, QWidget* i_pWdgtParent, Qt::WindowFlags i_wflags) :
 //------------------------------------------------------------------------------
     QWidget(i_pWdgtParent,i_wflags),
     m_szBtns(24, 24)
 {
-    setObjectName(i_strName);
+    setObjectName(i_pModel == nullptr ? "IdxTreeView" : i_pModel->objectName());
 
     m_pTrcAdminObj = CTrcServer::GetTraceAdminObj(NameSpace(), ClassName(), objectName());
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Name: " + i_strName;
+        strMthInArgs = "Model: " + QString(i_pModel == nullptr ? "null" : i_pModel->objectName());
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -153,7 +153,7 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
     // <TreeView>
     //===========
 
-    m_pTreeView = new CTreeViewIdxTree(objectName(), nullptr);
+    m_pTreeView = new CTreeViewIdxTree(i_pModel, nullptr);
     m_pTreeView->setAlternatingRowColors(true);
     m_pLytMain->addWidget(m_pTreeView, 1);
 
@@ -216,20 +216,16 @@ void CWdgtIdxTreeView::setIdxTree( CIdxTree* i_pIdxTree )
         /* strMethod          */ "setIdxTree",
         /* strMethodInArgs    */ strMthInArgs );
 
-    if (m_pIdxTree != i_pIdxTree) {
-        if (m_pIdxTree != nullptr) {
-            QObject::disconnect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CWdgtIdxTreeView::onIdxTreeAboutToBeDestroyed);
-        }
-        m_pIdxTree = i_pIdxTree;
-        if (m_pIdxTree != nullptr) {
-            QObject::connect(
-                m_pIdxTree, &CIdxTree::aboutToBeDestroyed,
-                this, &CWdgtIdxTreeView::onIdxTreeAboutToBeDestroyed);
-        }
+    if (m_pTreeView != nullptr) {
         m_pTreeView->setIdxTree(i_pIdxTree);
     }
+}
+
+//------------------------------------------------------------------------------
+CIdxTree* CWdgtIdxTreeView::idxTree()
+//------------------------------------------------------------------------------
+{
+    return m_pTreeView == nullptr ? nullptr : m_pTreeView->idxTree();
 }
 
 /*==============================================================================
@@ -392,25 +388,6 @@ void CWdgtIdxTreeView::onTreeViewCurrentRowChanged(
         /* strMethodInArgs    */ strMthInArgs );
 
     emit_currentRowChanged(i_modelIdxCurr, i_modelIdxPrev);
-}
-
-/*==============================================================================
-protected slots:
-==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CWdgtIdxTreeView::onIdxTreeAboutToBeDestroyed()
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onIdxTreeAboutToBeDestroyed",
-        /* strMethodInArgs    */ "" );
-    #endif
-
-    m_pIdxTree = nullptr;
 }
 
 /*==============================================================================

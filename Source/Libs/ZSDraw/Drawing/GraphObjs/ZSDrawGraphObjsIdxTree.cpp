@@ -69,13 +69,6 @@ CGraphObjsIdxTree::CGraphObjsIdxTree(const QString& i_strName) :
 }
 
 //------------------------------------------------------------------------------
-CGraphObjsIdxTree::CGraphObjsIdxTree(const CGraphObjsIdxTree& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTree(i_other)
-{
-}
-
-//------------------------------------------------------------------------------
 CGraphObjsIdxTree::~CGraphObjsIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -95,13 +88,12 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CGraphObjsIdxTree::clone(bool i_bIncludeChilds) const
+CIdxTree* CGraphObjsIdxTree::clone(const QString& i_strObjName, bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
-    CMutexLocker mtxLocker(m_pMtx);
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+        strMthInArgs = "ObjName: " + i_strObjName + ", IncludeChilds: " + bool2Str(i_bIncludeChilds);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -109,12 +101,15 @@ CIdxTree* CGraphObjsIdxTree::clone(bool i_bIncludeChilds) const
         /* strMethod    */ "clone",
         /* strMthInArgs */ strMthInArgs );
 
-    CGraphObjsIdxTree* pIdxTree = nullptr;
-    if (i_bIncludeChilds) {
-        pIdxTree = new CGraphObjsIdxTree(*this);
-    }
-    else {
-        pIdxTree = new CGraphObjsIdxTree(objectName());
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
+
+    CMutexLocker mtxLocker(m_pMtx);
+    const QString strObjName = i_strObjName.isEmpty() ? objectName() : i_strObjName;
+    CGraphObjsIdxTree* pIdxTree = new CGraphObjsIdxTree(strObjName);
+    if (i_bIncludeChilds && (m_pRoot != nullptr)) {
+        for (const CIdxTreeEntry* pTreeEntryOther : m_pRoot->childs()) {
+            pIdxTree->cloneTreeEntry(pTreeEntryOther);
+        }
     }
     return pIdxTree;
 }

@@ -82,13 +82,6 @@ CTrcAdminObjsIdxTree::CTrcAdminObjsIdxTree(
 }
 
 //------------------------------------------------------------------------------
-CTrcAdminObjsIdxTree::CTrcAdminObjsIdxTree(const CTrcAdminObjsIdxTree& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTree(i_other)
-{
-}
-
-//------------------------------------------------------------------------------
 CTrcAdminObjsIdxTree::~CTrcAdminObjsIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -108,12 +101,12 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CTrcAdminObjsIdxTree::clone(bool i_bIncludeChilds) const
+CIdxTree* CTrcAdminObjsIdxTree::clone(const QString& i_strObjName, bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+        strMthInArgs = "ObjName: " + i_strObjName + ", IncludeChilds: " + bool2Str(i_bIncludeChilds);
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -123,15 +116,15 @@ CIdxTree* CTrcAdminObjsIdxTree::clone(bool i_bIncludeChilds) const
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "clone",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
-    CTrcAdminObjsIdxTree* pIdxTree = nullptr;
-    if (i_bIncludeChilds) {
-        pIdxTree = new CTrcAdminObjsIdxTree(*this);
-    }
-    else {
-        pIdxTree = new CTrcAdminObjsIdxTree(objectName());
+    const QString strObjName = i_strObjName.isEmpty() ? objectName() : i_strObjName;
+    CTrcAdminObjsIdxTree* pIdxTree = new CTrcAdminObjsIdxTree(strObjName);
+    if (i_bIncludeChilds && (m_pRoot != nullptr)) {
+        for (const CIdxTreeEntry* pTreeEntryOther : m_pRoot->childs()) {
+            pIdxTree->cloneTreeEntry(pTreeEntryOther);
+        }
     }
     return pIdxTree;
 }
@@ -140,9 +133,9 @@ CIdxTree* CTrcAdminObjsIdxTree::clone(bool i_bIncludeChilds) const
 CIdxTreeEntry* CTrcAdminObjsIdxTree::createBranch(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = i_strName;
+        strMthInArgs = i_strName;
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -152,7 +145,7 @@ CIdxTreeEntry* CTrcAdminObjsIdxTree::createBranch(const QString& i_strName) cons
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "createBranch",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     return new CIdxTreeBranchEntry(i_strName);
 }
@@ -161,9 +154,9 @@ CIdxTreeEntry* CTrcAdminObjsIdxTree::createBranch(const QString& i_strName) cons
 CIdxTreeEntry* CTrcAdminObjsIdxTree::createLeave(const QString& i_strName) const
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = i_strName;
+        strMthInArgs = i_strName;
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -173,7 +166,7 @@ CIdxTreeEntry* CTrcAdminObjsIdxTree::createLeave(const QString& i_strName) const
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "createLeave",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CTrcAdminObj* pTrcAdminObj = new CTrcAdminObj();
     pTrcAdminObj->setName(i_strName);
@@ -233,9 +226,9 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj(
     bool i_bIncrementRefCount )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "NameSpace: " + i_strNameSpace +
+        strMthInArgs  = "NameSpace: " + i_strNameSpace +
             ", ClassName: " + i_strClassName +
             ", ObjName: " + i_strObjName +
             ", EnabledAsDefault: " + CEnumEnabled::toString(i_bEnabledAsDefault) +
@@ -252,7 +245,7 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "getTraceAdminObj",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -361,9 +354,9 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj(
 CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj( int i_idxInTree, bool i_bIncrementRefCount )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "IdxInTree: " + QString::number(i_idxInTree);
+        strMthInArgs = "IdxInTree: " + QString::number(i_idxInTree);
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -373,7 +366,7 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::getTraceAdminObj( int i_idxInTree, bool i_bI
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "getTraceAdminObj",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     CTrcAdminObj* pTrcAdminObj = dynamic_cast<CTrcAdminObj*>(getEntry(i_idxInTree));
@@ -414,9 +407,9 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::renameTraceAdminObj(
     const QString& i_strNewObjName )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = QString(i_pTrcAdminObj == nullptr ? "nullptr" : (i_pTrcAdminObj)->keyInTree()) +
+        strMthInArgs = QString(i_pTrcAdminObj == nullptr ? "nullptr" : (i_pTrcAdminObj)->keyInTree()) +
             ", NewObjName: " + i_strNewObjName;
     }
     CMethodTracer mthTracer(
@@ -427,7 +420,7 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::renameTraceAdminObj(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "renameTraceAdminObj",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     CTrcAdminObj* pTrcAdminObj = i_pTrcAdminObj;
@@ -546,9 +539,9 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::renameTraceAdminObj(
 void CTrcAdminObjsIdxTree::releaseTraceAdminObj( CTrcAdminObj* i_pTrcAdminObj )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "TrcAdminObj: " + QString(i_pTrcAdminObj == nullptr ? "nullptr" : i_pTrcAdminObj->path());
+        strMthInArgs = "TrcAdminObj: " + QString(i_pTrcAdminObj == nullptr ? "nullptr" : i_pTrcAdminObj->path());
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -558,7 +551,7 @@ void CTrcAdminObjsIdxTree::releaseTraceAdminObj( CTrcAdminObj* i_pTrcAdminObj )
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "releaseTraceAdminObj",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pTrcAdminObj != nullptr) {
@@ -595,9 +588,9 @@ CIdxTreeEntry* CTrcAdminObjsIdxTree::insertBranch(
     int            i_idxInTree )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "ParentBranchIdxInTree: " + QString::number(i_iParentBranchIdxInTree) +
+        strMthInArgs  = "ParentBranchIdxInTree: " + QString::number(i_iParentBranchIdxInTree) +
             ", Name: " + i_strBranchName + ", IdxInTree: " + QString::number(i_idxInTree);
     }
     CMethodTracer mthTracer(
@@ -608,7 +601,7 @@ CIdxTreeEntry* CTrcAdminObjsIdxTree::insertBranch(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "insertBranch",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -691,9 +684,9 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::insertTraceAdminObj(
     int            i_idxInTree )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "ParentBranchIdxInTree: " + QString::number(i_iParentBranchIdxInTree) +
+        strMthInArgs  = "ParentBranchIdxInTree: " + QString::number(i_iParentBranchIdxInTree) +
             ", NameSpace: " + i_strNameSpace + ", ClassName: " + i_strClassName +
             ", ObjName: " + i_strObjName + ", IdxInTree: " + QString::number(i_idxInTree);
     }
@@ -705,7 +698,7 @@ CTrcAdminObj* CTrcAdminObjsIdxTree::insertTraceAdminObj(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "insertTraceAdminObj",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -765,9 +758,9 @@ public: // instance methods to recursively modify admin objects via object index
 void CTrcAdminObjsIdxTree::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "IdxInTree: " + QString::number(i_iIdxInTree) +
+        strMthInArgs  = "IdxInTree: " + QString::number(i_iIdxInTree) +
             ", Enabled: " + CEnumEnabled::toString(i_enabled);
     }
     CMethodTracer mthTracer(
@@ -778,7 +771,7 @@ void CTrcAdminObjsIdxTree::setEnabled( int i_iIdxInTree, EEnabled i_enabled )
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setEnabled",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -801,9 +794,9 @@ void CTrcAdminObjsIdxTree::setMethodCallsTraceDetailLevel(
     int i_iIdxInTree, EMethodTraceDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "IdxInTree: " + QString::number(i_iIdxInTree) +
+        strMthInArgs  = "IdxInTree: " + QString::number(i_iIdxInTree) +
             ", DetailLevel: " + CEnumMethodTraceDetailLevel(i_eDetailLevel).toString();
     }
     CMethodTracer mthTracer(
@@ -814,7 +807,7 @@ void CTrcAdminObjsIdxTree::setMethodCallsTraceDetailLevel(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setMethodCallsTraceDetailLevel",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -837,9 +830,9 @@ void CTrcAdminObjsIdxTree::setRuntimeInfoTraceDetailLevel(
     int i_iIdxInTree, ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "IdxInTree: " + QString::number(i_iIdxInTree) +
+        strMthInArgs  = "IdxInTree: " + QString::number(i_iIdxInTree) +
             ", DetailLevel: " + CEnumLogDetailLevel(i_eDetailLevel).toString();
     }
     CMethodTracer mthTracer(
@@ -850,7 +843,7 @@ void CTrcAdminObjsIdxTree::setRuntimeInfoTraceDetailLevel(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setRuntimeInfoTraceDetailLevel",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -873,9 +866,9 @@ void CTrcAdminObjsIdxTree::setObjectNameFilter(
     int i_iIdxInTree, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "IdxInTree: " + QString::number(i_iIdxInTree) +
+        strMthInArgs = "IdxInTree: " + QString::number(i_iIdxInTree) +
             ", Filter: " + i_strFilter;
     }
     CMethodTracer mthTracer(
@@ -886,7 +879,7 @@ void CTrcAdminObjsIdxTree::setObjectNameFilter(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setObjectNameFilter",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = getEntry(i_iIdxInTree);
@@ -908,9 +901,9 @@ void CTrcAdminObjsIdxTree::setMethodNameFilter(
     int i_iIdxInTree, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "IdxInTree: " + QString::number(i_iIdxInTree) +
+        strMthInArgs = "IdxInTree: " + QString::number(i_iIdxInTree) +
             ", Filter: " + i_strFilter;
     }
     CMethodTracer mthTracer(
@@ -921,7 +914,7 @@ void CTrcAdminObjsIdxTree::setMethodNameFilter(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setMethodNameFilter",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = getEntry(i_iIdxInTree);
@@ -943,9 +936,9 @@ void CTrcAdminObjsIdxTree::setTraceDataFilter(
     int i_iIdxInTree, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "IdxInTree: " + QString::number(i_iIdxInTree) +
+        strMthInArgs = "IdxInTree: " + QString::number(i_iIdxInTree) +
             ", Filter: " + i_strFilter;
     }
     CMethodTracer mthTracer(
@@ -956,7 +949,7 @@ void CTrcAdminObjsIdxTree::setTraceDataFilter(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setTraceDataFilter",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     CIdxTreeEntry* pTreeEntry = getEntry(i_iIdxInTree);
@@ -981,9 +974,9 @@ public: // instance methods to recursively modify admin objects via namespace no
 void CTrcAdminObjsIdxTree::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enabled )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
+        strMthInArgs  = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
             ", Enabled: " + CEnumEnabled::toString(i_enabled);
     }
     CMethodTracer mthTracer(
@@ -994,7 +987,7 @@ void CTrcAdminObjsIdxTree::setEnabled( CIdxTreeEntry* i_pBranch, EEnabled i_enab
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setEnabled",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pBranch != nullptr) {
@@ -1022,9 +1015,9 @@ void CTrcAdminObjsIdxTree::setMethodCallsTraceDetailLevel(
     CIdxTreeEntry* i_pBranch, EMethodTraceDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
+        strMthInArgs  = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
             ", DetailLevel: " + CEnumMethodTraceDetailLevel(i_eDetailLevel).toString();
     }
     CMethodTracer mthTracer(
@@ -1035,7 +1028,7 @@ void CTrcAdminObjsIdxTree::setMethodCallsTraceDetailLevel(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setMethodCallsTraceDetailLevel",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pBranch != nullptr) {
@@ -1063,9 +1056,9 @@ void CTrcAdminObjsIdxTree::setRuntimeInfoTraceDetailLevel(
     CIdxTreeEntry* i_pBranch, ELogDetailLevel i_eDetailLevel )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo  = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
+        strMthInArgs  = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
             ", DetailLevel: " + CEnumLogDetailLevel(i_eDetailLevel).toString();
     }
     CMethodTracer mthTracer(
@@ -1076,7 +1069,7 @@ void CTrcAdminObjsIdxTree::setRuntimeInfoTraceDetailLevel(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setRuntimeInfoTraceDetailLevel",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pBranch != nullptr) {
@@ -1104,9 +1097,9 @@ void CTrcAdminObjsIdxTree::setObjectNameFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
+        strMthInArgs = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
             ", Filter: " + i_strFilter;
     }
     CMethodTracer mthTracer(
@@ -1117,7 +1110,7 @@ void CTrcAdminObjsIdxTree::setObjectNameFilter(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setObjectNameFilter",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pBranch != nullptr) {
@@ -1145,9 +1138,9 @@ void CTrcAdminObjsIdxTree::setMethodNameFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
+        strMthInArgs = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
             ", Filter: " + i_strFilter;
     }
     CMethodTracer mthTracer(
@@ -1158,7 +1151,7 @@ void CTrcAdminObjsIdxTree::setMethodNameFilter(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setMethodNameFilter",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pBranch != nullptr) {
@@ -1186,9 +1179,9 @@ void CTrcAdminObjsIdxTree::setTraceDataFilter(
     CIdxTreeEntry* i_pBranch, const QString& i_strFilter )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
+        strMthInArgs = "Branch: " + QString(i_pBranch == nullptr ? "nullptr" : i_pBranch->path()) +
             ", Filter: " + i_strFilter;
     }
     CMethodTracer mthTracer(
@@ -1199,7 +1192,7 @@ void CTrcAdminObjsIdxTree::setTraceDataFilter(
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "setTraceDataFilter",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
     if (i_pBranch != nullptr) {
@@ -1230,9 +1223,9 @@ public: // overridables
 SErrResultInfo CTrcAdminObjsIdxTree::save( const QString& i_strAbsFilePath ) const
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = i_strAbsFilePath;
+        strMthInArgs = i_strAbsFilePath;
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -1242,7 +1235,7 @@ SErrResultInfo CTrcAdminObjsIdxTree::save( const QString& i_strAbsFilePath ) con
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "save",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 
@@ -1291,9 +1284,9 @@ SErrResultInfo CTrcAdminObjsIdxTree::save( const QString& i_strAbsFilePath ) con
 SErrResultInfo CTrcAdminObjsIdxTree::recall( const QString& i_strAbsFilePath )
 //------------------------------------------------------------------------------
 {
-    QString strAddTrcInfo;
+    QString strMthInArgs;
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        strAddTrcInfo = i_strAbsFilePath;
+        strMthInArgs = i_strAbsFilePath;
     }
     CMethodTracer mthTracer(
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -1303,7 +1296,7 @@ SErrResultInfo CTrcAdminObjsIdxTree::recall( const QString& i_strAbsFilePath )
         /* strClassName       */ ClassName(),
         /* strObjName         */ objectName(),
         /* strMethod          */ "recall",
-        /* strMethodInArgs    */ strAddTrcInfo );
+        /* strMethodInArgs    */ strMthInArgs );
 
     CMutexLocker mtxLocker(m_pMtx);
 

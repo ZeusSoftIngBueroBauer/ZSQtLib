@@ -381,43 +381,6 @@ CTrcAdminObj::CTrcAdminObj(
 }
 
 //------------------------------------------------------------------------------
-CTrcAdminObj::CTrcAdminObj(const CTrcAdminObj& i_other) :
-//------------------------------------------------------------------------------
-    QObject(),
-    CIdxTreeEntry(i_other),
-    m_strNameSpace(i_other.m_strNameSpace),
-    m_strClassName(i_other.m_strClassName),
-    m_strObjName(i_other.m_strObjName),
-    m_strObjThreadName(i_other.m_strObjThreadName),
-    m_enabled(i_other.m_enabled),
-    m_eTrcDetailLevelMethodCalls(i_other.m_eTrcDetailLevelMethodCalls),
-    m_eTrcDetailLevelRuntimeInfo(i_other.m_eTrcDetailLevelRuntimeInfo),
-    m_strObjNameFilter(i_other.m_strObjNameFilter),
-    m_strlstObjNameFilterInclude(i_other.m_strlstObjNameFilterInclude),
-    m_strlstObjNameFilterExclude(i_other.m_strlstObjNameFilterExclude),
-    m_strMethodNameFilter(i_other.m_strMethodNameFilter),
-    m_strlstMethodNameFilterInclude(i_other.m_strlstMethodNameFilterInclude),
-    m_strlstMethodNameFilterExclude(i_other.m_strlstMethodNameFilterExclude),
-    m_strDataFilter(i_other.m_strDataFilter),
-    m_strlstDataFilterInclude(i_other.m_strlstDataFilterInclude),
-    m_strlstDataFilterExclude(i_other.m_strlstDataFilterExclude)
-{
-    if (i_other.m_pMtx != nullptr) {
-        m_pMtx = new QRecursiveMutex();
-    }
-    QThread* pThread = QThread::currentThread();
-    if (pThread != nullptr) {
-        m_strObjThreadName = pThread->objectName();
-        if (m_strObjThreadName.isEmpty()) {
-            m_strObjThreadName = CTrcServer::GetCurrentThreadName();
-        }
-        if (m_strObjThreadName.isEmpty()) {
-            m_strObjThreadName = QString("Thread") + threadId2Str(QThread::currentThreadId());
-        }
-    }
-}
-
-//------------------------------------------------------------------------------
 /*! @brief Destroys the trace admin object instance removing itself from the index tree.
 
     Usually trace admin object instances will not be deleted directly but only
@@ -483,14 +446,53 @@ CTrcAdminObj::~CTrcAdminObj()
 }
 
 /*==============================================================================
-public: // overridable instance methods
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
 CIdxTreeEntry* CTrcAdminObj::clone() const
 //------------------------------------------------------------------------------
 {
-    return new CTrcAdminObj(*this);
+    CTrcAdminObj* pTrcAdminObj = new CTrcAdminObj();
+    pTrcAdminObj->assign(*this);
+    return pTrcAdminObj;
+}
+
+//------------------------------------------------------------------------------
+void CTrcAdminObj::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CTrcAdminObj& other = dynamic_cast<const CTrcAdminObj&>(i_other);
+    m_strNameSpace = other.m_strNameSpace;
+    m_strClassName = other.m_strClassName;
+    m_strObjName = other.m_strObjName;
+    m_strObjThreadName = other.m_strObjThreadName;
+    m_enabled = other.m_enabled;
+    m_eTrcDetailLevelMethodCalls = other.m_eTrcDetailLevelMethodCalls;
+    m_eTrcDetailLevelRuntimeInfo = other.m_eTrcDetailLevelRuntimeInfo;
+    m_strObjNameFilter = other.m_strObjNameFilter;
+    m_strlstObjNameFilterInclude = other.m_strlstObjNameFilterInclude;
+    m_strlstObjNameFilterExclude = other.m_strlstObjNameFilterExclude;
+    m_strMethodNameFilter = other.m_strMethodNameFilter;
+    m_strlstMethodNameFilterInclude = other.m_strlstMethodNameFilterInclude;
+    m_strlstMethodNameFilterExclude = other.m_strlstMethodNameFilterExclude;
+    m_strDataFilter = other.m_strDataFilter;
+    m_strlstDataFilterInclude = other.m_strlstDataFilterInclude;
+    m_strlstDataFilterExclude = other.m_strlstDataFilterExclude;
+
+    if (other.m_pMtx != nullptr) {
+        m_pMtx = new QRecursiveMutex();
+    }
+    QThread* pThread = QThread::currentThread();
+    if (pThread != nullptr) {
+        m_strObjThreadName = pThread->objectName();
+        if (m_strObjThreadName.isEmpty()) {
+            m_strObjThreadName = CTrcServer::GetCurrentThreadName();
+        }
+        if (m_strObjThreadName.isEmpty()) {
+            m_strObjThreadName = QString("Thread") + threadId2Str(QThread::currentThreadId());
+        }
+    }
 }
 
 /*==============================================================================

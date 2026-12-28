@@ -33,6 +33,20 @@ may result in using the software modules.
 namespace ZS::Apps::Test::IdxTree
 {
 //******************************************************************************
+class CTestTrcAdminObj : public ZS::System::CIdxTreeLeaveEntry
+//******************************************************************************
+{
+public: // ctors and dtor
+    CTestTrcAdminObj(const QString& i_strTreeEntryName);
+    virtual ~CTestTrcAdminObj();
+public: // must overridables of base class CIdxTreeEntry
+    CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
+
+}; // class CTestTrcAdminObj
+
+
+//******************************************************************************
 class CTrcAdminObjIdxTree : public ZS::System::CIdxTree
 //******************************************************************************
 {
@@ -42,10 +56,9 @@ public: // class methods
     static QString ClassName() { return "CTrcAdminObjIdxTree"; }
 public: // ctors and dtor
     CTrcAdminObjIdxTree(const QString& i_strName = CTest::c_strTrcAdmObjIdxTreeName);
-    CTrcAdminObjIdxTree(const CTrcAdminObjIdxTree& i_other);
     virtual ~CTrcAdminObjIdxTree();
 public: // must overridables of base class CIdxTree
-    CIdxTree* clone(bool i_bIncludeChilds = false) const override;
+    CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
 

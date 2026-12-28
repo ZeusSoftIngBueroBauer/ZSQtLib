@@ -70,13 +70,6 @@ CStylesIdxTree::CStylesIdxTree(const QString& i_strName) :
 }
 
 //------------------------------------------------------------------------------
-CStylesIdxTree::CStylesIdxTree(const CStylesIdxTree& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTree(i_other)
-{
-}
-
-//------------------------------------------------------------------------------
 CStylesIdxTree::~CStylesIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -96,14 +89,12 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CStylesIdxTree::clone(bool i_bIncludeChilds) const
+CIdxTree* CStylesIdxTree::clone(const QString& i_strObjName, bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
-    CMutexLocker mtxLocker(m_pMtx);
-
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+        strMthInArgs = "ObjName: " + i_strObjName + ", IncludeChilds: " + bool2Str(i_bIncludeChilds);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -111,12 +102,13 @@ CIdxTree* CStylesIdxTree::clone(bool i_bIncludeChilds) const
         /* strMethod    */ "clone",
         /* strMthInArgs */ strMthInArgs );
 
-    CStylesIdxTree* pIdxTree = nullptr;
-    if (i_bIncludeChilds) {
-        pIdxTree = new CStylesIdxTree(*this);
-    }
-    else {
-        pIdxTree = new CStylesIdxTree(objectName());
+    CMutexLocker mtxLocker(m_pMtx);
+    const QString strObjName = i_strObjName.isEmpty() ? objectName() : i_strObjName;
+    CStylesIdxTree* pIdxTree = new CStylesIdxTree(strObjName);
+    if (i_bIncludeChilds && (m_pRoot != nullptr)) {
+        for (const CIdxTreeEntry* pTreeEntryOther : m_pRoot->childs()) {
+            pIdxTree->cloneTreeEntry(pTreeEntryOther);
+        }
     }
     return pIdxTree;
 }

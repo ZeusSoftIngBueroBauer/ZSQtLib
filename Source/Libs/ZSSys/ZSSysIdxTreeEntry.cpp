@@ -127,22 +127,22 @@ CIdxTreeEntry::CIdxTreeEntry(EEntryType i_entryType, const QString& i_strName) :
 {
 }
 
-//-----------------------------------------------------------------------------
-/*! Constructs a copy of i_other.
-
-    After creation the entry has to be added to the index tree stating the
-    desired target parent entry.
-
-    @param i_other [in] Tree entry to be copied.
-
-    @note The childs of i_other will not be copied.
-*/
-CIdxTreeEntry::CIdxTreeEntry(const CIdxTreeEntry& i_other) :
-//-----------------------------------------------------------------------------
-    m_entryType(i_other.m_entryType),
-    m_strName(i_other.m_strName)
-{
-}
+////-----------------------------------------------------------------------------
+///*! Constructs a copy of i_other.
+//
+//    After creation the entry has to be added to the index tree stating the
+//    desired target parent entry.
+//
+//    @param i_other [in] Tree entry to be copied.
+//
+//    @note The childs of i_other will not be copied.
+//*/
+//CIdxTreeEntry::CIdxTreeEntry(const CIdxTreeEntry& i_other) :
+////-----------------------------------------------------------------------------
+//    m_entryType(i_other.m_entryType),
+//    m_strName(i_other.m_strName)
+//{
+//}
 
 //-----------------------------------------------------------------------------
 /*! Destroys the index tree entry.
@@ -1501,13 +1501,6 @@ CIdxTreeRootEntry::CIdxTreeRootEntry(const QString& i_strName) :
 }
 
 //-----------------------------------------------------------------------------
-CIdxTreeRootEntry::CIdxTreeRootEntry(const CIdxTreeRootEntry& i_other) :
-//-----------------------------------------------------------------------------
-    CIdxTreeEntry(i_other)
-{
-}
-
-//-----------------------------------------------------------------------------
 CIdxTreeRootEntry::~CIdxTreeRootEntry()
 //-----------------------------------------------------------------------------
 {
@@ -1521,9 +1514,15 @@ public: // overridable instance methods
 CIdxTreeEntry* CIdxTreeRootEntry::clone() const
 //-----------------------------------------------------------------------------
 {
-    return new CIdxTreeRootEntry(*this);
+    return new CIdxTreeRootEntry(m_strName);
 }
 
+//-----------------------------------------------------------------------------
+void CIdxTreeRootEntry::assign(const CIdxTreeEntry& i_other)
+//-----------------------------------------------------------------------------
+{
+    m_strName = i_other.name();
+}
 
 /*******************************************************************************
 class CIdxTreeBranchEntry : public CIdxTreeEntry
@@ -1541,13 +1540,6 @@ CIdxTreeBranchEntry::CIdxTreeBranchEntry(const QString& i_strName) :
 }
 
 //-----------------------------------------------------------------------------
-CIdxTreeBranchEntry::CIdxTreeBranchEntry(const CIdxTreeBranchEntry& i_other) :
-//-----------------------------------------------------------------------------
-    CIdxTreeEntry(i_other)
-{
-}
-
-//-----------------------------------------------------------------------------
 CIdxTreeBranchEntry::~CIdxTreeBranchEntry()
 //-----------------------------------------------------------------------------
 {
@@ -1561,12 +1553,18 @@ public: // overridable instance methods
 CIdxTreeEntry* CIdxTreeBranchEntry::clone() const
 //-----------------------------------------------------------------------------
 {
-    return new CIdxTreeBranchEntry(*this);
+    return new CIdxTreeBranchEntry(m_strName);
 }
 
+//-----------------------------------------------------------------------------
+void CIdxTreeBranchEntry::assign(const CIdxTreeEntry& i_other)
+//-----------------------------------------------------------------------------
+{
+    m_strName = i_other.name();
+}
 
 /*******************************************************************************
-class CIdxTreeBranchEntry : public CIdxTreeEntry
+class CIdxTreeLeaveEntry : public CIdxTreeEntry
 *******************************************************************************/
 
 /*=============================================================================
@@ -1577,13 +1575,6 @@ public: // ctors and dtor
 CIdxTreeLeaveEntry::CIdxTreeLeaveEntry(const QString& i_strName) :
 //-----------------------------------------------------------------------------
     CIdxTreeEntry(EEntryType::Leave, i_strName)
-{
-}
-
-//-----------------------------------------------------------------------------
-CIdxTreeLeaveEntry::CIdxTreeLeaveEntry(const CIdxTreeLeaveEntry& i_other) :
-//-----------------------------------------------------------------------------
-    CIdxTreeEntry(i_other)
 {
 }
 
@@ -1601,5 +1592,14 @@ public: // overridable instance methods
 CIdxTreeEntry* CIdxTreeLeaveEntry::clone() const
 //-----------------------------------------------------------------------------
 {
-    return new CIdxTreeLeaveEntry(*this);
+    CIdxTreeLeaveEntry* pLeave = new CIdxTreeLeaveEntry(m_strName);
+    pLeave->assign(*this);
+    return pLeave;
+}
+
+//-----------------------------------------------------------------------------
+void CIdxTreeLeaveEntry::assign(const CIdxTreeEntry& i_other)
+//-----------------------------------------------------------------------------
+{
+    m_strName = i_other.name();
 }

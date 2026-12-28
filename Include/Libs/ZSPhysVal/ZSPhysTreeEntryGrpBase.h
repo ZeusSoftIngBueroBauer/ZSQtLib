@@ -54,8 +54,9 @@ public: // ctors and dtor
         EUnitClassType i_classType,
         const QString& i_strName );
     virtual ~CUnitsTreeEntryGrpBase();
-public: // overridables of base class CIdxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 public: // operators
     bool operator == ( const CUnitsTreeEntryGrpBase& i_other ) const;
     bool operator != ( const CUnitsTreeEntryGrpBase& i_other ) const;

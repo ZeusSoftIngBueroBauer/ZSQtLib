@@ -84,25 +84,6 @@ CLogger::CLogger(const QString& i_strLeaveName) :
 }
 
 //------------------------------------------------------------------------------
-CLogger::CLogger(const CLogger& i_other) :
-//------------------------------------------------------------------------------
-    QObject(),
-    CIdxTreeEntry(i_other),
-    m_bAddThreadName(i_other.m_bAddThreadName),
-    m_bAddDateTime(i_other.m_bAddDateTime),
-    m_bAddSystemTime(i_other.m_bAddSystemTime),
-    m_strNameSpace(i_other.m_strNameSpace),
-    m_strClassName(i_other.m_strClassName),
-    m_strObjName(i_other.m_strObjName),
-    m_enabled(i_other.m_enabled),
-    m_eDetailLevel(i_other.m_eDetailLevel),
-    m_strDataFilter(i_other.m_strDataFilter),
-    m_strlstDataFilterInclude(i_other.m_strlstDataFilterInclude),
-    m_strlstDataFilterExclude(i_other.m_strlstDataFilterExclude)
-{
-}
-
-//------------------------------------------------------------------------------
 /*! @brief Destroys the logger instance removing itself from the index tree.
 
     Usually logger instances will not be deleted directly but only by the index
@@ -136,14 +117,35 @@ CLogger::~CLogger()
 }
 
 /*==============================================================================
-public: // overridable instance methods
+public: // must overridables of base class CIdxTreeEntry
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
 CIdxTreeEntry* CLogger::clone() const
 //------------------------------------------------------------------------------
 {
-    return new CLogger(*this);
+    CLogger* pLogger = new CLogger(m_strName);
+    pLogger->assign(*this);
+    return pLogger;
+}
+
+//------------------------------------------------------------------------------
+void CLogger::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CLogger& other = dynamic_cast<const CLogger&>(i_other);
+    m_strName = other.name();
+    m_bAddThreadName = other.m_bAddThreadName;
+    m_bAddDateTime = other.m_bAddDateTime;
+    m_bAddSystemTime = other.m_bAddSystemTime;
+    m_strNameSpace = other.m_strNameSpace;
+    m_strClassName = other.m_strClassName;
+    m_strObjName = other.m_strObjName;
+    m_enabled = other.m_enabled;
+    m_eDetailLevel = other.m_eDetailLevel;
+    m_strDataFilter = other.m_strDataFilter;
+    m_strlstDataFilterInclude = other.m_strlstDataFilterInclude;
+    m_strlstDataFilterExclude = other.m_strlstDataFilterExclude;
 }
 
 /*==============================================================================

@@ -39,6 +39,48 @@ using namespace ZS::System;
 
 
 /*******************************************************************************
+class CTestTrcAdminObj : public CIdxTreeEntry
+*******************************************************************************/
+
+/*==============================================================================
+public: // ctors and dtor
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CTestTrcAdminObj::CTestTrcAdminObj(const QString& i_strTreeEntryName) :
+//------------------------------------------------------------------------------
+    CIdxTreeLeaveEntry(i_strTreeEntryName)
+{
+}
+
+//------------------------------------------------------------------------------
+CTestTrcAdminObj::~CTestTrcAdminObj()
+//------------------------------------------------------------------------------
+{
+}
+
+/*==============================================================================
+public: // must overridables of base class CIdxTreeEntry
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+CIdxTreeEntry* CTestTrcAdminObj::clone() const
+//------------------------------------------------------------------------------
+{
+    CTestTrcAdminObj* pTrcAdminObj = new CTestTrcAdminObj(m_strName);
+    pTrcAdminObj->assign(*this);
+    return pTrcAdminObj;
+}
+
+//------------------------------------------------------------------------------
+void CTestTrcAdminObj::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    const CTestTrcAdminObj& other = dynamic_cast<const CTestTrcAdminObj&>(i_other);
+    m_strName = other.m_strName;
+}
+
+/*******************************************************************************
 class CTrcAdminObjIdxTree : public ZS::System::CIdxTree
 *******************************************************************************/
 
@@ -70,13 +112,6 @@ CTrcAdminObjIdxTree::CTrcAdminObjIdxTree(const QString& i_strName) :
 }
 
 //------------------------------------------------------------------------------
-CTrcAdminObjIdxTree::CTrcAdminObjIdxTree(const CTrcAdminObjIdxTree& i_other) :
-//------------------------------------------------------------------------------
-    CIdxTree(i_other)
-{
-}
-
-//------------------------------------------------------------------------------
 CTrcAdminObjIdxTree::~CTrcAdminObjIdxTree()
 //------------------------------------------------------------------------------
 {
@@ -96,13 +131,12 @@ public: // overridables of base class CIdxTree
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-CIdxTree* CTrcAdminObjIdxTree::clone(bool i_bIncludeChilds) const
+CIdxTree* CTrcAdminObjIdxTree::clone(const QString& i_strObjName, bool i_bIncludeChilds) const
 //------------------------------------------------------------------------------
 {
-    CMutexLocker mtxLocker(m_pMtx);
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "IncludeChilds: " + bool2Str(i_bIncludeChilds);
+        strMthInArgs = "ObjName: " + i_strObjName + ", IncludeChilds: " + bool2Str(i_bIncludeChilds);
     }
     CMethodTracer mthTracer(
         /* pAdminObj    */ m_pTrcAdminObj,
@@ -110,12 +144,13 @@ CIdxTree* CTrcAdminObjIdxTree::clone(bool i_bIncludeChilds) const
         /* strMethod    */ "clone",
         /* strMthInArgs */ strMthInArgs );
 
-    CTrcAdminObjIdxTree* pIdxTree = nullptr;
-    if (i_bIncludeChilds) {
-        pIdxTree = new CTrcAdminObjIdxTree(*this);
-    }
-    else {
-        pIdxTree = new CTrcAdminObjIdxTree(objectName());
+    CMutexLocker mtxLocker(m_pMtx);
+    const QString strObjName = i_strObjName.isEmpty() ? objectName() : i_strObjName;
+    CTrcAdminObjIdxTree* pIdxTree = new CTrcAdminObjIdxTree(strObjName);
+    if (i_bIncludeChilds && (m_pRoot != nullptr)) {
+        for (const CIdxTreeEntry* pTreeEntryOther : m_pRoot->childs()) {
+            pIdxTree->cloneTreeEntry(pTreeEntryOther);
+        }
     }
     return pIdxTree;
 }
@@ -163,9 +198,9 @@ CIdxTreeEntry* CTrcAdminObjIdxTree::createLeave(const QString& i_strName) const
         /* strMethod       */ "createLeave",
         /* strMthInArgs    */ strAddTrcInfo );
 
-    CIdxTreeEntry* pLeave = new CIdxTreeLeaveEntry(i_strName);
+    CTestTrcAdminObj* pTrcAdminObj = new CTestTrcAdminObj(i_strName);
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
-        mthTracer.setMethodReturn(pLeave == nullptr ? "null" : pLeave->name());
+        mthTracer.setMethodReturn(pTrcAdminObj == nullptr ? "null" : pTrcAdminObj->name());
     }
-    return pLeave;
+    return pTrcAdminObj;
 }

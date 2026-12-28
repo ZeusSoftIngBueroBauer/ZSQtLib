@@ -70,6 +70,7 @@ public: // instance methods
     bool try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint);
     void unlock();
     bool isLocked() const;
+    int lockCount() const;
 public: // auxiliary methods
     bool isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDetailLevel ) const;
     EMethodTraceDetailLevel getMethodTraceDetailLevel() const;
@@ -120,6 +121,7 @@ public: // instance methods
     bool try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint);
     void unlock();
     bool isLocked() const;
+    int lockCount() const;
 public: // auxiliary methods
     bool isMethodTraceActive( EMethodTraceDetailLevel i_eFilterDetailLevel ) const;
     EMethodTraceDetailLevel getMethodTraceDetailLevel() const;

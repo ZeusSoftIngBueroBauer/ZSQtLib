@@ -252,8 +252,22 @@ CIdxTreeEntry* CObjFactory::clone() const
         /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod    */ "clone",
         /* strAddInfo   */ "" );
+
     throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
     return nullptr;
+}
+
+//------------------------------------------------------------------------------
+void CObjFactory::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObj,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod    */ "assign",
+        /* strAddInfo   */ "" );
+
+    throw CException(__FILE__, __LINE__, EResultInvalidMethodCall);
 }
 
 /*==============================================================================

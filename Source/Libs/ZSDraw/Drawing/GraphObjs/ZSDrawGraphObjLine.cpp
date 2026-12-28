@@ -277,10 +277,30 @@ CIdxTreeEntry* CGraphObjLine::clone() const
         /* strAddInfo   */ "" );
 
     CGraphObjLine* pGraphObj = new CGraphObjLine(m_pDrawingScene, m_strName);
-    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
-    pGraphObj->setLine(getLine(drawingSize.unit()));
-    pGraphObj->setDrawSettings(m_drawSettings);
+    pGraphObj->assign(*this);
     return pGraphObj;
+}
+
+//------------------------------------------------------------------------------
+void CGraphObjLine::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Other: " + i_other.keyInTree();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "assign",
+        /* strAddInfo   */ strMthInArgs );
+
+    const CGraphObjLine& other = dynamic_cast<const CGraphObjLine&>(i_other);
+    CGraphObj::assign(other);
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    setLine(other.getLine(drawingSize.unit()));
+    setDrawSettings(other.m_drawSettings);
 }
 
 /*==============================================================================

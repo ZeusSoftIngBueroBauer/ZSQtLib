@@ -235,6 +235,10 @@ void CMutex::lock()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
+    QString strMthInArgs;
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Locks {New: " + QString::number(m_iLockCount+1) + "}";
+    }
     CMethodTracer mthTracer(
         /* pAdminObj          */ m_pTrcAdminObj,
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -244,7 +248,7 @@ void CMutex::lock()
         /* strClassName       */ ClassName(),
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "lock",
-        /* strMthInArgs       */ "" );
+        /* strMthInArgs       */ strMthInArgs );
     #endif
 
     QMutex::lock();
@@ -280,7 +284,8 @@ bool CMutex::tryLock(int i_timeout_ms)
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -311,7 +316,8 @@ bool CMutex::try_lock()
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -340,14 +346,15 @@ bool CMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration)
         /* strClassName       */ ClassName(),
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "try_lock_for",
-        /* strAddInfo         */ "" );
+        /* strAddInfo         */ strMthInArgs );
     #endif
 
     bool bLocked = QMutex::try_lock_for(i_duration);
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -383,7 +390,8 @@ bool CMutex::try_lock_until(std::chrono::time_point<Clock, Duration> i_timePoint
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -398,6 +406,10 @@ void CMutex::unlock()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
+    QString strMthInArgs;
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Locks {New: " + QString::number(m_iLockCount-1) + "}";
+    }
     CMethodTracer mthTracer(
         /* pAdminObj          */ m_pTrcAdminObj,
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -407,7 +419,7 @@ void CMutex::unlock()
         /* strClassName       */ ClassName(),
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "unlock",
-        /* strAddInfo         */ "" );
+        /* strAddInfo         */ strMthInArgs );
     #endif
 
     QMutex::unlock();
@@ -421,6 +433,15 @@ bool CMutex::isLocked() const
 //------------------------------------------------------------------------------
 {
     return (m_iLockCount > 0);
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Returns the number of current active locks.
+*/
+int CMutex::lockCount() const
+//------------------------------------------------------------------------------
+{
+    return m_iLockCount;
 }
 
 /*==============================================================================
@@ -674,6 +695,10 @@ void CRecursiveMutex::lock()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
+    QString strMthInArgs;
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Locks {New: " + QString::number(m_iLockCount+1) + "}";
+    }
     CMethodTracer mthTracer(
         /* pAdminObj          */ m_pTrcAdminObj,
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -683,7 +708,7 @@ void CRecursiveMutex::lock()
         /* strClassName       */ ClassName(),
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "lock",
-        /* strMthInArgs       */ "" );
+        /* strMthInArgs       */ strMthInArgs );
     #endif
 
     QRecursiveMutex::lock();
@@ -719,7 +744,8 @@ bool CRecursiveMutex::tryLock(int i_timeout_ms)
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -734,6 +760,10 @@ bool CRecursiveMutex::try_lock()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
+    QString strMthInArgs;
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Locks {New: " + QString::number(m_iLockCount-1) + "}";
+    }
     CMethodTracer mthTracer(
         /* pAdminObj          */ m_pTrcAdminObj,
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -743,14 +773,15 @@ bool CRecursiveMutex::try_lock()
         /* strClassName       */ ClassName(),
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "try_lock",
-        /* strMthInArgs       */ "" );
+        /* strMthInArgs       */ strMthInArgs );
     #endif
 
     bool bLocked = QRecursiveMutex::try_lock();
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -768,7 +799,8 @@ bool CRecursiveMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration
     #ifdef ZS_TRACE_MUTEXES
     QString strMthInArgs;
     if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = QString::number(i_duration.count());
+        strMthInArgs = "Duration: " + QString::number(i_duration.count()) +
+            ", Locks {New: " + QString::number(m_iLockCount-1) + "}";
     }
     CMethodTracer mthTracer(
         /* pAdminObj          */ m_pTrcAdminObj,
@@ -786,7 +818,8 @@ bool CRecursiveMutex::try_lock_for(std::chrono::duration<Rep, Period> i_duration
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -822,7 +855,8 @@ bool CRecursiveMutex::try_lock_until(std::chrono::time_point<Clock, Duration> i_
     if (bLocked) m_iLockCount++;
     #ifdef ZS_TRACE_MUTEXES
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
-        mthTracer.setMethodReturn(bLocked);
+        QString strMthRet = bool2Str(bLocked) + " (LockCountNew: " + QString::number(m_iLockCount) + ")";
+        mthTracer.setMethodReturn(strMthRet);
     }
     #endif
     return bLocked;
@@ -837,6 +871,10 @@ void CRecursiveMutex::unlock()
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_MUTEXES
+    QString strMthInArgs;
+    if (isMethodTraceActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Locks {New: " + QString::number(m_iLockCount-1) + "}";
+    }
     CMethodTracer mthTracer(
         /* pAdminObj          */ m_pTrcAdminObj,
         /* pTrcMthFile        */ m_pTrcMthFile,
@@ -846,7 +884,7 @@ void CRecursiveMutex::unlock()
         /* strClassName       */ ClassName(),
         /* strObjName         */ m_strObjName,
         /* strMethod          */ "unlock",
-        /* strMthInArgs       */ "" );
+        /* strMthInArgs       */ strMthInArgs );
     #endif
 
     QRecursiveMutex::unlock();
@@ -860,6 +898,15 @@ bool CRecursiveMutex::isLocked() const
 //------------------------------------------------------------------------------
 {
     return (m_iLockCount > 0);
+}
+
+//------------------------------------------------------------------------------
+/*! @brief Returns the number of current active locks.
+*/
+int CRecursiveMutex::lockCount() const
+//------------------------------------------------------------------------------
+{
+    return m_iLockCount;
 }
 
 /*==============================================================================

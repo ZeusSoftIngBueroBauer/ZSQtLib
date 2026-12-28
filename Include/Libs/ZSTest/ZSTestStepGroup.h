@@ -45,10 +45,10 @@ public: // ctors and dtor
         CTest* i_pTest,
         const QString& i_strName,
         CTestStepGroup* i_pTSGrpParent = nullptr);
-    CTestStepGroup(const CTestStepGroup& i_other);
     virtual ~CTestStepGroup();
-public: // overridables of base class CidxTreeEntry
+public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
+    void assign(const CIdxTreeEntry& i_other) override;
 public: // instance methods
     void onTestStepResultChanged(CAbstractTestStepIdxTreeEntry* i_pTreeEntry, const CEnumTestResult& i_testResult);
 public: // must overridables of base class CAbstractTestStepIdxTreeEntry

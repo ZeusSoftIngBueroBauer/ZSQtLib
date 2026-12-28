@@ -55,6 +55,7 @@ list(APPEND _Headers
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContent.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContentWdgt.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeView.h
+    ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeViewDelegate.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeViewWdgt.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysIdxTreeWdgt.h
     ${_HeadersPath}/${PROJECT_NAME}/ZSSysLastUsedFileDlg.h
@@ -106,6 +107,7 @@ list(APPEND _Sources
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContent.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeTableViewBranchContentWdgt.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeView.cpp
+    ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeViewDelegate.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeViewWdgt.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysIdxTreeWdgt.cpp
     ${_SourcesPath}/${PROJECT_NAME}/ZSSysLastUsedFileTreeWdgtItem.cpp

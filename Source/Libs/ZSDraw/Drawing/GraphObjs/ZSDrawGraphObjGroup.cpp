@@ -338,23 +338,41 @@ CIdxTreeEntry* CGraphObjGroup::clone() const
         /* strAddInfo   */ "" );
 
     CGraphObjGroup* pGraphObj = new CGraphObjGroup(m_pDrawingScene, m_strName);
-    pGraphObj->setDrawSettings(m_drawSettings);
+    pGraphObj->assign(*this);
+    return pGraphObj;
+}
 
-    QList<QGraphicsItem*> arpGraphicsItemsChilds = childItems();
+//------------------------------------------------------------------------------
+void CGraphObjGroup::assign(const CIdxTreeEntry& i_other)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObjCtorsAndDtor, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "Other: " + i_other.keyInTree();
+    }
+    CMethodTracer mthTracer(
+        /* pAdminObj    */ m_pTrcAdminObjCtorsAndDtor,
+        /* iDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strObjName   */ path(),
+        /* strMethod    */ "assign",
+        /* strAddInfo   */ strMthInArgs );
+
+    const CGraphObjGroup& other = dynamic_cast<const CGraphObjGroup&>(i_other);
+    CGraphObj::assign(other);
+    const CDrawingSize& drawingSize = m_pDrawingScene->drawingSize();
+    setDrawSettings(other.m_drawSettings);
+
+    QList<QGraphicsItem*> arpGraphicsItemsChilds = other.childItems();
     for (int idxGraphObjChild = 0; idxGraphObjChild < arpGraphicsItemsChilds.size(); idxGraphObjChild++) {
         CGraphObj* pGraphObjChild = dynamic_cast<CGraphObj*>(arpGraphicsItemsChilds[idxGraphObjChild]);
         if (pGraphObjChild != nullptr) {
             CGraphObj* pGraphObjChildClone = dynamic_cast<CGraphObj*>(pGraphObjChild->clone());
             if (pGraphObjChildClone != nullptr) {
                 throw ZS::System::CException(__FILE__, __LINE__, EResultMethodNotYetImplemented);
-                //pGraphObj->addGraphObj(pGraphObjChildClone);
             }
         }
     }
-
-    QPointF ptPos = pos();
-    pGraphObj->setPos(ptPos);
-    return pGraphObj;
+    setPos(other.pos());
 }
 
 /*==============================================================================
