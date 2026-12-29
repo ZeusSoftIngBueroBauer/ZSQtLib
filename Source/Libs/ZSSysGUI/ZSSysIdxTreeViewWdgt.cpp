@@ -140,7 +140,8 @@ CWdgtIdxTreeView::CWdgtIdxTreeView(
 
     m_pCmbSortOrder = new QComboBox();
     for (int sortOrder = 0; sortOrder < static_cast<int>(EIdxTreeSortOrder::Count); ++sortOrder) {
-        m_pCmbSortOrder->addItem(idxTreeSortOrder2Str(sortOrder));
+        QPixmap pxm = idxTreeSortOrder2Pixmap(sortOrder);
+        m_pCmbSortOrder->addItem(pxm, idxTreeSortOrder2Str(sortOrder));
     }
     m_pLytHeadLine->addWidget(m_pCmbSortOrder);
     m_pCmbSortOrder->setCurrentIndex(0);
@@ -357,7 +358,7 @@ void CWdgtIdxTreeView::onTreeViewSortOrderChanged( EIdxTreeSortOrder i_sortOrder
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onTableViewSortOrderChanged",
+        /* strMethod          */ "onTreeViewSortOrderChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
     QObject::disconnect(

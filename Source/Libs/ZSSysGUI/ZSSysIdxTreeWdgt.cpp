@@ -159,7 +159,8 @@ CWdgtIdxTree::CWdgtIdxTree(
     //------------
 
     if (m_viewMode == EViewMode::NavPanelAndBranchContent) {
-        m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(nullptr, nullptr);
+        CIdxTreeBranchContentModel* pModel = new CIdxTreeBranchContentModel(objectName());
+        m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(pModel, nullptr);
         m_pSplitter->addWidget(m_pWdgtTableViewBranchContent);
     }
 }
@@ -258,7 +259,10 @@ void CWdgtIdxTree::setViewMode( EViewMode i_viewMode )
         m_pWdgtTreeView->setExcludeLeaves(m_viewMode != EViewMode::NavPanelOnly);
         if (m_viewMode == EViewMode::NavPanelAndBranchContent) {
             CIdxTreeBranchContentModel* pModel = new CIdxTreeBranchContentModel(objectName());
-            pModel->setIdxTree(idxTree());
+            if (idxTree() != nullptr) {
+                pModel->setIdxTree(idxTree());
+            }
+            m_pWdgtTableViewBranchContent = new CWdgtIdxTreeTableViewBranchContent(pModel, nullptr);
             m_pSplitter->addWidget(m_pWdgtTableViewBranchContent);
         }
         else {

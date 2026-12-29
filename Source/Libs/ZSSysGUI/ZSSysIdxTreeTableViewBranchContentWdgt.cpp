@@ -35,6 +35,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysTrcMethod.h"
 #include "ZSSys/ZSSysTrcServer.h"
 
+#include <QtWidgets/qcombobox.h>
 #include <QtWidgets/qlayout.h>
 #include <QtWidgets/qlineedit.h>
 #include <QtWidgets/qpushbutton.h>
@@ -108,16 +109,16 @@ CWdgtIdxTreeTableViewBranchContent::CWdgtIdxTreeTableViewBranchContent(
 
     QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(EIdxTreeSortOrder::ConfigAscending, m_szBtns);
 
-    m_pBtnSortOrder = new QPushButton();
-    m_pBtnSortOrder->setFixedSize(m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
-    m_pBtnSortOrder->setProperty("SortOrderCurr", QVariant(static_cast<int>(EIdxTreeSortOrder::ConfigAscending)));
-    m_pBtnSortOrder->setToolTip("Press to toggle the sort order between \"As Configured\" and \"Alphabetically Sorted\"");
-    m_pLytHeadLine->addWidget(m_pBtnSortOrder);
-
+    m_pCmbSortOrder = new QComboBox();
+    for (int sortOrder = 0; sortOrder < static_cast<int>(EIdxTreeSortOrder::Count); ++sortOrder) {
+        QPixmap pxm = idxTreeSortOrder2Pixmap(sortOrder);
+        m_pCmbSortOrder->addItem(pxm, idxTreeSortOrder2Str(sortOrder));
+    }
+    m_pLytHeadLine->addWidget(m_pCmbSortOrder);
+    m_pCmbSortOrder->setCurrentIndex(0);
     QObject::connect(
-        m_pBtnSortOrder, &QPushButton::clicked,
-        this, &CWdgtIdxTreeTableViewBranchContent::onBtnSortOrderClicked );
+        m_pCmbSortOrder, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+        this, &CWdgtIdxTreeTableViewBranchContent::onCmbSortOrderCurrentIndexChanged );
 
     m_pLytHeadLine->addStretch();
 
@@ -230,32 +231,23 @@ void CWdgtIdxTreeTableViewBranchContent::onBtnTreeViewResizeRowsAndColumnsToCont
 }
 
 //------------------------------------------------------------------------------
-void CWdgtIdxTreeTableViewBranchContent::onBtnSortOrderClicked( bool i_bChecked )
+void CWdgtIdxTreeTableViewBranchContent::onCmbSortOrderCurrentIndexChanged( int i_idx )
 //------------------------------------------------------------------------------
 {
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Checked: " + bool2Str(i_bChecked);
+        strMthInArgs = "Idx: " + idxTreeSortOrder2Str(i_idx);
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "onBtnSortOrderClicked",
+        /* strMethod          */ "onCmbSortOrderCurrentIndexChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
-    EIdxTreeSortOrder sortOrderCurr = static_cast<EIdxTreeSortOrder>(m_pBtnSortOrder->property("SortOrderCurr").toInt());
-    EIdxTreeSortOrder sortOrderNew = EIdxTreeSortOrder::ConfigAscending;
-    if (sortOrderCurr == EIdxTreeSortOrder::ConfigAscending) {
-        sortOrderNew = EIdxTreeSortOrder::NameAscending;
-    } else if (sortOrderCurr == EIdxTreeSortOrder::NameAscending ) {
-        sortOrderNew = EIdxTreeSortOrder::NameDescending;
-    }
+    EIdxTreeSortOrder sortOrder = static_cast<EIdxTreeSortOrder>(i_idx);
     if (m_pTableViewBranchContent != nullptr) {
-        m_pTableViewBranchContent->setSortOrder(sortOrderNew);
+        m_pTableViewBranchContent->setSortOrder(sortOrder);
     }
-    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(sortOrderNew));
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(sortOrderNew, m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
 }
 
 /*==============================================================================
@@ -276,7 +268,13 @@ void CWdgtIdxTreeTableViewBranchContent::onTableViewSortOrderChanged( EIdxTreeSo
         /* strMethod          */ "onTableViewSortOrderChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
-    m_pBtnSortOrder->setProperty("SortOrderCurr", static_cast<int>(i_sortOrder));
-    QPixmap pxmSortOrder = idxTreeSortOrder2Pixmap(i_sortOrder, m_szBtns);
-    m_pBtnSortOrder->setIcon(pxmSortOrder);
+    QObject::disconnect(
+        m_pCmbSortOrder, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+        this, &CWdgtIdxTreeTableViewBranchContent::onCmbSortOrderCurrentIndexChanged );
+
+    m_pCmbSortOrder->setCurrentIndex(static_cast<int>(i_sortOrder));
+
+    QObject::connect(
+        m_pCmbSortOrder, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged),
+        this, &CWdgtIdxTreeTableViewBranchContent::onCmbSortOrderCurrentIndexChanged );
 }

@@ -64,7 +64,7 @@ public: // ctors and dtor
         Qt::WindowFlags i_wflags = Qt::WindowFlags() );
     virtual ~CWdgtIdxTreeView();
 signals:
-    void currentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
+    void currentRowChanged(const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev);
 public: // instance methods
     CTreeViewIdxTree* treeView() { return m_pTreeView; }
 public: // instance methods
@@ -74,15 +74,15 @@ public: // instance methods
     void setExcludeLeaves(bool i_bExcludeLeaves);
     bool areLeavesExcluded() const;
 protected slots:
-    void onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_bChecked );
-    void onBtnTreeViewExpandAllClicked( bool i_bChecked );
-    void onBtnTreeViewCollapseAllClicked( bool i_bChecked );
-    void onCmbSortOrderCurrentIndexChanged( int i_idx );
+    void onBtnTreeViewResizeRowsAndColumnsToContentsClicked(bool i_bChecked);
+    void onBtnTreeViewExpandAllClicked(bool i_bChecked);
+    void onBtnTreeViewCollapseAllClicked(bool i_bChecked);
+    void onCmbSortOrderCurrentIndexChanged(int i_idx);
 protected slots:
     void onTreeViewSortOrderChanged(EIdxTreeSortOrder i_sortOrder);
-    void onTreeViewCurrentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
+    void onTreeViewCurrentRowChanged(const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev);
 private: // auxiliary methods (tracing)
-    void emit_currentRowChanged( const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev );
+    void emit_currentRowChanged(const QModelIndex& i_modelIdxCurr, const QModelIndex& i_modelIdxPrev);
 protected: // instance members
     QSize m_szBtns;
     QVBoxLayout* m_pLytMain = nullptr;

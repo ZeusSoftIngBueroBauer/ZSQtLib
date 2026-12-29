@@ -1656,40 +1656,40 @@ int CIdxTree::add(CIdxTreeEntry* i_pTreeEntry, CIdxTreeEntry* i_pTargetBranch)
     if (pTargetBranch == nullptr) {
         pTargetBranch = m_pRoot;
     }
-    int idxInTree = -1;
-    int idxInTargetBranch = pTargetBranch->addChild(i_pTreeEntry);
-    if (idxInTargetBranch >= 0) {
-        QString strEntryType = i_pTreeEntry->entryTypeSymbol();
-        QString strKeyInTree = strEntryType + ":";
-        QString strTargetPath;
-        if (pTargetBranch != m_pRoot) {
-            strTargetPath = pTargetBranch->path();
-        }
-        if (!strTargetPath.isEmpty()) {
-            strKeyInTree += strTargetPath;
-            if (!strKeyInTree.endsWith(m_strNodeSeparator)) {
-                strKeyInTree += m_strNodeSeparator;
-            }
-        }
-        strKeyInTree += i_pTreeEntry->name();
-        if (m_mappTreeEntries.contains(strKeyInTree)) {
-            throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTree);
-        }
-        m_mappTreeEntries.insert(strKeyInTree, i_pTreeEntry);
-        if (m_mapFreeIdxs.size() > 0) {
-            idxInTree = m_mapFreeIdxs.firstKey();
-            m_mapFreeIdxs.remove(idxInTree);
-            m_arpTreeEntries[idxInTree] = i_pTreeEntry;
-        }
-        else {
-            idxInTree = m_arpTreeEntries.size();
-            m_arpTreeEntries.append(i_pTreeEntry);
-        }
-        i_pTreeEntry->setTree(this);
-        i_pTreeEntry->setKeyInTree(strKeyInTree);
-        i_pTreeEntry->setIndexInTree(idxInTree);
-        emit_treeEntryAdded(strKeyInTree);
+    QString strTargetPath;
+    if (pTargetBranch != m_pRoot) {
+        strTargetPath = pTargetBranch->path();
     }
+    int idxInTree = -1;
+    emit_treeEntryAboutToBeAdded(strTargetPath, pTargetBranch->count(), i_pTreeEntry->name());
+    int idxInTargetBranch = pTargetBranch->addChild(i_pTreeEntry);
+    QString strEntryType = i_pTreeEntry->entryTypeSymbol();
+    QString strKeyInTree = strEntryType + ":";
+    if (!strTargetPath.isEmpty()) {
+        strKeyInTree += strTargetPath;
+        if (!strKeyInTree.endsWith(m_strNodeSeparator)) {
+            strKeyInTree += m_strNodeSeparator;
+        }
+    }
+    strKeyInTree += i_pTreeEntry->name();
+    if (m_mappTreeEntries.contains(strKeyInTree)) {
+        throw CException(__FILE__, __LINE__, EResultObjAlreadyInList, strKeyInTree);
+    }
+    m_mappTreeEntries.insert(strKeyInTree, i_pTreeEntry);
+    if (m_mapFreeIdxs.size() > 0) {
+        idxInTree = m_mapFreeIdxs.firstKey();
+        m_mapFreeIdxs.remove(idxInTree);
+        m_arpTreeEntries[idxInTree] = i_pTreeEntry;
+    }
+    else {
+        idxInTree = m_arpTreeEntries.size();
+        m_arpTreeEntries.append(i_pTreeEntry);
+    }
+    i_pTreeEntry->setTree(this);
+    i_pTreeEntry->setKeyInTree(strKeyInTree);
+    i_pTreeEntry->setIndexInTree(idxInTree);
+    emit_treeEntryAdded(strKeyInTree);
+
     if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
         mthTracer.setMethodReturn(QString::number(idxInTree));
     }
@@ -4287,6 +4287,35 @@ void CIdxTree::onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry)
 /*==============================================================================
 protected: // instance methods (tracing of signals)
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Auxiliary method which has been invented to created method trace outputs
+    whenever the index tree emits the "treeEntryAdded" signal.
+
+    @param i_strKeyInTree [in] Key in index tree of tree entry which has been added.
+*/
+void CIdxTree::emit_treeEntryAboutToBeAdded(
+    const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName)
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (m_eTrcMthFileDetailLevel >= EMethodTraceDetailLevel::ArgsNormal) {
+        strMthInArgs = "TargetBranch {" + i_strTargetBranchPath +
+            ", Idx: " + QString::number(i_idxInTargetBranch) + "}, Name: " + i_strName;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ m_eTrcMthFileDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ nameSpace(),
+        /* strClassName       */ className(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "emit_treeEntryAboutToBeAdded",
+        /* strMethodInArgs    */ strMthInArgs);
+
+    emit treeEntryAboutToBeAdded(i_strTargetBranchPath, i_idxInTargetBranch, i_strName);
+}
 
 //------------------------------------------------------------------------------
 /*! Auxiliary method which has been invented to created method trace outputs

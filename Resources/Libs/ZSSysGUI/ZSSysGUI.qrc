@@ -79,9 +79,10 @@
         <file alias="TreeViewCollapseAll.png">Images/TreeViewCollapseAll.png</file>
         <file alias="TreeViewExpandAll.png">Images/TreeViewExpandAll.png</file>
         <file alias="TreeViewResizeToContents.png">Images/TreeViewResizeToContents.png</file>
-        <file alias="TreeViewSortOrderConfig.png">Images/TreeViewSortOrderConfig.png</file>
-        <file alias="TreeViewSortOrderAscending.png">Images/TreeViewSortOrderAscending.png</file>
-        <file alias="TreeViewSortOrderDescending.png">Images/TreeViewSortOrderDescending.png</file>
+        <file alias="TreeViewSortOrderConfigAscending.png">Images/TreeViewSortOrderConfigAscending.png</file>
+        <file alias="TreeViewSortOrderConfigDescending.png">Images/TreeViewSortOrderConfigDescending.png</file>
+        <file alias="TreeViewSortOrderNameAscending.png">Images/TreeViewSortOrderNameAscending.png</file>
+        <file alias="TreeViewSortOrderNameDescending.png">Images/TreeViewSortOrderNameDescending.png</file>
         <file alias="TreeViewViewModeNavPanelOnly.png">Images/TreeViewViewModeNavPanelOnly.png</file>
         <file alias="TreeViewViewModeNavPanelAndLeaveContent.png">Images/TreeViewViewModeNavPanelAndLeaveContent.png</file>
         <file alias="TreeViewViewModeNavPanelAndBranchContent.png">Images/TreeViewViewModeNavPanelAndBranchContent.png</file>

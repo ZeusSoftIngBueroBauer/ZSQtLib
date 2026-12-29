@@ -226,9 +226,10 @@ list(APPEND _TreeViewImages
     ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewCollapseAll.png
     ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewExpandAll.png
     ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewResizeToContents.png
-    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderConfig.png
-    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderAscending.png
-    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderDescending.png
+    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderConfigAscending.png
+    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderConfigDescending.png
+    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderNameAscending.png
+    ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewSortOrderNameDescending.png
     ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewViewModeNavPanelOnly.png
     ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewViewModeNavPanelAndLeaveContent.png
     ${_ResourcesPath}/${PROJECT_NAME}/Images/TreeViewViewModeNavPanelAndBranchContent.png

@@ -31,6 +31,7 @@ may result in using the software modules.
 #include "ZSSys/ZSSysCommon.h"
 #include <QtWidgets/qwidget.h>
 
+class QComboBox;
 class QModelIndex;
 class QPushButton;
 class QHBoxLayout;
@@ -67,11 +68,11 @@ public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
     CIdxTree* idxTree();
 public: // overridables
-    virtual void setKeyInTreeOfRootEntry( const QString& i_strKeyInTree );
+    virtual void setKeyInTreeOfRootEntry(const QString& i_strKeyInTree);
     QString getKeyInTreeOfRootEntry() const;
 protected slots:
-    void onBtnTreeViewResizeRowsAndColumnsToContentsClicked( bool i_bChecked );
-    void onBtnSortOrderClicked( bool i_bChecked );
+    void onBtnTreeViewResizeRowsAndColumnsToContentsClicked(bool i_bChecked);
+    void onCmbSortOrderCurrentIndexChanged(int i_idx);
 protected slots:
     void onTableViewSortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 protected: // instance members
@@ -79,7 +80,7 @@ protected: // instance members
     QVBoxLayout* m_pLytMain = nullptr;
     QHBoxLayout* m_pLytHeadLine = nullptr;
     QPushButton* m_pBtnTreeViewResizeRowsAndColumnsToContents = nullptr;
-    QPushButton* m_pBtnSortOrder = nullptr;
+    QComboBox* m_pCmbSortOrder = nullptr;
     CTableViewIdxTreeBranchContent* m_pTableViewBranchContent = nullptr;
     /*!< Trace admin object to control trace outputs of the class. */
     ZS::System::CTrcAdminObj* m_pTrcAdminObj = nullptr;

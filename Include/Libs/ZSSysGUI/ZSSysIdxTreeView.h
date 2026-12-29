@@ -66,14 +66,17 @@ signals:
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
     CIdxTree* idxTree();
+    CIdxTreeModel* idxTreeModel();
+public: // instance methods
+    QModelIndexList collectAllModelIndexes(const QModelIndex& i_modelIdxParent = QModelIndex()) const;
 public: // instance methods
     void setExcludeLeaves(bool i_bExcludeLeaves);
     bool areLeavesExcluded() const;
 public: // instance methods
-    void setSortOrder( EIdxTreeSortOrder i_sortOrder );
+    void setSortOrder(EIdxTreeSortOrder i_sortOrder);
     EIdxTreeSortOrder sortOrder() const;
 public: // instance methods
-    void setSilentlyExecuteDeleteRequests( bool i_bExecuteSilently );
+    void setSilentlyExecuteDeleteRequests(bool i_bExecuteSilently);
     bool silentlyExecuteDeleteRequests() const { return m_bSilentlyExecuteDeleteRequests; }
 public: // instance methods
     void setSilentlyIgnoreInvalidCopyRequests( bool i_bExecuteSilently );
@@ -82,52 +85,57 @@ public: // instance methods (hiding not overridable methods with same name in QT
     virtual void expandAll();
     virtual void collapseAll();
 public: // overridables
+    virtual void resizeColumnsToContents();
     virtual void expandRecursive(const QModelIndex& i_modelIdx);
     virtual void collapseRecursive(const QModelIndex& i_modelIdx);
 public: // slots (hiding not overridable slots with same name in QTreeView)
-    virtual void expand( const QModelIndex& i_modelIdx );
-    virtual void collapse( const QModelIndex& i_modelIdx );
+    virtual void expand(const QModelIndex& i_modelIdx);
+    virtual void collapse(const QModelIndex& i_modelIdx);
 public: // overridables of base class QTreeView (access from protect to public for test)
     QModelIndexList selectedIndexes() const override { return QTreeView::selectedIndexes(); }
 protected slots:
-    void onCollapsed( const QModelIndex& i_modelIdx );
-    void onExpanded( const QModelIndex& i_modelIdx );
+    void onCollapsed(const QModelIndex& i_modelIdx);
+    void onExpanded(const QModelIndex& i_modelIdx);
 protected: // overridables of base class QTreeView
-    virtual bool event( QEvent* i_pEv ) override;
+    virtual bool event(QEvent* i_pEv) override;
 protected: // overridables of base class QTreeView
-    virtual void keyPressEvent( QKeyEvent* i_pEv ) override;
+    virtual void keyPressEvent(QKeyEvent* i_pEv) override;
 public: // overridables of base class QTreeView (public to pass mouse events from test steps)
-    virtual void mousePressEvent( QMouseEvent* i_pEv ) override;
-    virtual void mouseReleaseEvent( QMouseEvent* i_pEv ) override;
-    virtual void mouseDoubleClickEvent( QMouseEvent* i_pEv ) override;
-    virtual void mouseMoveEvent( QMouseEvent* i_pEv ) override;
+    virtual void mousePressEvent(QMouseEvent* i_pEv) override;
+    virtual void mouseReleaseEvent(QMouseEvent* i_pEv) override;
+    virtual void mouseDoubleClickEvent(QMouseEvent* i_pEv) override;
+    virtual void mouseMoveEvent(QMouseEvent* i_pEv) override;
 protected: // overridables of base class QTreeView
-    virtual void startDrag( Qt::DropActions i_supportedActions );
-    virtual void dragEnterEvent( QDragEnterEvent* i_pEv ) override;
-    virtual void dragLeaveEvent( QDragLeaveEvent* i_pEv ) override;
-    virtual void dragMoveEvent( QDragMoveEvent* i_pEv ) override;
-    virtual void dropEvent( QDropEvent* i_pEv ) override;
+    virtual void startDrag(Qt::DropActions i_supportedActions);
+    virtual void dragEnterEvent(QDragEnterEvent* i_pEv) override;
+    virtual void dragLeaveEvent(QDragLeaveEvent* i_pEv) override;
+    virtual void dragMoveEvent(QDragMoveEvent* i_pEv) override;
+    virtual void dropEvent(QDropEvent* i_pEv) override;
 protected slots:
     void onModelSortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 protected slots:
-    void onActionBranchExpandTriggered( bool i_bChecked );
-    void onActionBranchCollapseTriggered( bool i_bChecked );
+    void onActionBranchExpandTriggered(bool i_bChecked);
+    void onActionBranchCollapseTriggered(bool i_bChecked);
 protected slots:
-    void onActionBranchCreateNewBranchTriggered( bool i_bChecked );
-    void onActionBranchCreateNewLeaveTriggered( bool i_bChecked );
-    void onActionBranchDeleteTriggered( bool i_bChecked );
-    void onActionBranchCutTriggered( bool i_bChecked );
-    void onActionBranchCopyTriggered( bool i_bChecked );
-    void onActionBranchPasteTriggered( bool i_bChecked );
+    void onActionBranchCreateNewBranchTriggered(bool i_bChecked);
+    void onActionBranchCreateNewLeaveTriggered(bool i_bChecked);
+    void onActionBranchDeleteTriggered(bool i_bChecked);
+    void onActionBranchCutTriggered(bool i_bChecked);
+    void onActionBranchCopyTriggered(bool i_bChecked);
+    void onActionBranchPasteTriggered(bool i_bChecked);
 protected slots:
-    void onActionLeaveDeleteTriggered( bool i_bChecked );
-    void onActionLeaveCutTriggered( bool i_bChecked );
-    void onActionLeaveCopyTriggered( bool i_bChecked );
-    void onActionLeavePasteTriggered( bool i_bChecked );
+    void onActionLeaveDeleteTriggered(bool i_bChecked);
+    void onActionLeaveCutTriggered(bool i_bChecked);
+    void onActionLeaveCopyTriggered(bool i_bChecked);
+    void onActionLeavePasteTriggered(bool i_bChecked);
+protected: // to trace emitting signals for debugging purposes
+    void emit_sortOrderChanged(const QString& i_strSortOrder);
+    void emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 protected: // instance members
     CDelegateIdxTree* m_pDelegate = nullptr;
     CIdxTreeModel* m_pModel = nullptr;
-    CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;
+    //CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;
+    QSortFilterProxyModel* m_pProxyModel = nullptr;
     QMenu* m_pMenuBranchContext = nullptr;
     QAction* m_pActionBranchTitle = nullptr;
     QAction* m_pActionBranchExpand = nullptr;

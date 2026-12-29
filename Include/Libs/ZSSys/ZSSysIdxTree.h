@@ -189,6 +189,12 @@ public: // instance methods
 signals:
     /*! Signal which will be emitted if the index tree is about to be destroyed. */
     void aboutToBeDestroyed();
+    /*! Signal which will be emitted if a tree entry is going to be added to the index tree.
+        If this signal is emitted the entry does not yet belong to the index tree.
+        @param i_strTargetBranchPath [in] Path of the branch the entry will be added as a child.
+        @param i_idxInTargetBranch [in] Index of the entry within the parent.
+        @param i_strName [in] Name of the entry. */
+    void treeEntryAboutToBeAdded(const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName);
     /*! Signal which will be emitted if a tree entry has been added to the index tree.
         @param i_strKeyInTree [in] Key in index tree of tree entry which has been added. */
     void treeEntryAdded(const QString& i_strKeyInTree);
@@ -330,6 +336,7 @@ public: // iterator methods
 public: // overridable instance methods
     virtual void onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry);
 protected: // instance methods (tracing of signals)
+    void emit_treeEntryAboutToBeAdded(const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName);
     void emit_treeEntryAdded(const QString& i_strKeyInTree);
     void emit_treeEntryChanged(const QString& i_strKeyInTree);
     void emit_treeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);

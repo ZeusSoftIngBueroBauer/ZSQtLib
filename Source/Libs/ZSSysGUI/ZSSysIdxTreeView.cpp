@@ -73,15 +73,18 @@ CTreeViewIdxTree::CTreeViewIdxTree(CIdxTreeModel* i_pModel, QWidget* i_pWdgtPare
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-    //m_pProxyModel = new CSortFilterProxyIdxTreeModel(objectName());
-    //m_pProxyModel->setSourceModel(m_pModel);
-    //setModel(m_pProxyModel);
-    setModel(m_pModel);
+#if 1
+    m_pProxyModel = new CSortFilterProxyIdxTreeModel(objectName());
+    //m_pProxyModel = new QSortFilterProxyModel();
+    m_pProxyModel->setSourceModel(m_pModel);
+    setModel(m_pProxyModel);
 
     //QObject::connect(
     //    m_pProxyModel, static_cast<void (CSortFilterProxyIdxTreeModel::*)(EIdxTreeSortOrder)>(&CSortFilterProxyIdxTreeModel::sortOrderChanged),
     //    this, &CTreeViewIdxTree::onModelSortOrderChanged );
-
+#else
+    setModel(m_pModel);
+#endif
     m_pDelegate = new CDelegateIdxTree(this);
     setItemDelegate(m_pDelegate);
 
@@ -284,6 +287,70 @@ CIdxTree* CTreeViewIdxTree::idxTree()
     return m_pModel == nullptr ? nullptr : m_pModel->idxTree();
 }
 
+//------------------------------------------------------------------------------
+CIdxTreeModel* CTreeViewIdxTree::idxTreeModel()
+//------------------------------------------------------------------------------
+{
+    return m_pModel;
+}
+
+/*==============================================================================
+public: // instance methods
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Returns a list of all source model indexes of the tree view's model
+    (recursively collecting also indexes of child items).
+
+    @note As the tree view uses a sort filter proxy model to sort and filter
+          the entries of the underlying index tree model, only those model
+          indexes are returned which are not filtered out by the proxy model.
+          If you need access to all entries of the index tree regardless of
+          any filtering use the iterator of the index tree itself
+          (see ZS::System::CIdxTree::iterator).
+
+    @param i_modelIdxParent [in] (default: invalid QModelIndex)
+        Parent model index to start iterating from. Passing an invalid
+        model index (the default) will start iterating from the root
+        of the tree view's model.
+
+    @return List of all model indexes found below (and including) i_modelIdxParent.
+*/
+QModelIndexList CTreeViewIdxTree::collectAllModelIndexes(const QModelIndex& i_modelIdxParent) const
+//------------------------------------------------------------------------------
+{
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = "ModelIdxParent {" + m_pModel->modelIdx2Str(i_modelIdxParent) + "}";
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "collectAllModelIndexes",
+        /* strMethodInArgs    */ strMthInArgs );
+
+    QModelIndexList arSourceModelIdxs;
+    QSortFilterProxyModel* pProxyModel = dynamic_cast<QSortFilterProxyModel*>(model());
+    if (pProxyModel != nullptr) {
+        int iRowCount = pProxyModel->rowCount(i_modelIdxParent);
+        for (int iRow = 0; iRow < iRowCount; ++iRow) {
+            QModelIndex modelIdx = pProxyModel->index(iRow, 0, i_modelIdxParent);
+            if (modelIdx.isValid()) {
+                QModelIndex modelIdxSource = pProxyModel->mapToSource(modelIdx);
+                arSourceModelIdxs.append(modelIdxSource);
+            }
+            // Recurse into children using column 0 of the current row.
+            if (pProxyModel->hasChildren(modelIdx)) {
+                arSourceModelIdxs.append(collectAllModelIndexes(modelIdx));
+            }
+        }
+    }
+    if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal)) {
+        mthTracer.setMethodReturn("ModelIdxs [" + QString::number(arSourceModelIdxs.size()) + "]");
+    }
+    return arSourceModelIdxs;
+}
+
 /*==============================================================================
 public: // instance methods
 ==============================================================================*/
@@ -335,6 +402,8 @@ void CTreeViewIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
         throw CException(__FILE__, __LINE__, EResultArgOutOfRange, strAddErrInfo);
     }
 
+    //m_pProxyModel->setSortOrder(i_sortOrder);
+
     // On changing the sort order the model will be changed.
     // The childs of the branches will be removed and inserted again
     // wherupon the tree view nodes will be collapsed.
@@ -365,7 +434,7 @@ void CTreeViewIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
 EIdxTreeSortOrder CTreeViewIdxTree::sortOrder() const
 //------------------------------------------------------------------------------
 {
-    return EIdxTreeSortOrder::ConfigAscending; //m_pModel->sortOrder();
+    return EIdxTreeSortOrder::ConfigAscending; //m_pProxyModel->sortOrder();
 }
 
 /*==============================================================================
@@ -414,13 +483,11 @@ public: // overridable slots of base class QTreeView
 void CTreeViewIdxTree::expandAll()
 //------------------------------------------------------------------------------
 {
-    QString strMthInArgs;
-
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
         /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
         /* strMethod          */ "expandAll",
-        /* strMethodInArgs    */ strMthInArgs );
+        /* strMethodInArgs    */ "" );
 
     QTreeView::expandAll();
     QModelIndex modelIdxRoot = m_pModel->index(0, 0, QModelIndex());
@@ -445,6 +512,25 @@ void CTreeViewIdxTree::collapseAll()
 /*==============================================================================
 public: // overridables
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Resizes all columns of the the tree view.
+*/
+void CTreeViewIdxTree::resizeColumnsToContents()
+//------------------------------------------------------------------------------
+{
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "resizeColumnsToContents",
+        /* strMethodInArgs    */ "" );
+
+    if (model() != nullptr) {
+        for (int idxClm = 0; idxClm < model()->columnCount(); idxClm++) {
+            QTreeView::resizeColumnToContents(idxClm);
+        }
+    }
+}
 
 //------------------------------------------------------------------------------
 /*! Replaces the method "expand" of class QTreeView.
@@ -1103,8 +1189,8 @@ void CTreeViewIdxTree::onModelSortOrderChanged(EIdxTreeSortOrder i_sortOrder)
         /* strMethod          */ "onModelSortOrderChanged",
         /* strMethodInArgs    */ strMthInArgs );
 
-    emit sortOrderChanged(i_sortOrder);
-    emit sortOrderChanged(idxTreeSortOrder2Str(i_sortOrder));
+    emit_sortOrderChanged(i_sortOrder);
+    emit_sortOrderChanged(idxTreeSortOrder2Str(i_sortOrder));
 }
 
 /*==============================================================================
@@ -1485,4 +1571,46 @@ void CTreeViewIdxTree::onActionLeavePasteTriggered( bool i_bChecked )
             }
         }
     }
+}
+
+/*==============================================================================
+protected: // to trace emitting signals for debugging purposes
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CTreeViewIdxTree::emit_sortOrderChanged(const QString& i_strSortOrder)
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = i_strSortOrder;
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "emit_sortOrderChanged",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    emit sortOrderChanged(i_strSortOrder);
+}
+
+//------------------------------------------------------------------------------
+void CTreeViewIdxTree::emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder)
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = idxTreeSortOrder2Str(i_sortOrder);
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "emit_sortOrderChanged",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    emit sortOrderChanged(i_sortOrder);
 }

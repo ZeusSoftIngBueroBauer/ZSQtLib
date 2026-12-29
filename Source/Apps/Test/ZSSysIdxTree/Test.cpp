@@ -469,92 +469,92 @@ CTest::CTest() :
 
     ZS::Test::CTestStepGroup* pGrpChangeViews = new ZS::Test::CTestStepGroup(
         /* pTest           */ this,
-        /* strName         */ "Group " + QString::number(++idxSubGroup) + " ChangeViews TrcAdmObjs",
+        /* strName         */ "Group " + QString::number(++idxSubGroup) + " ChangeViews",
         /* pTSGrpParent    */ nullptr );
 
     idxStep = 0;
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree expandAll",
-        /* strOperation    */ "WidgetIdxTree.expandAll",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.expandAll",
+        /* strOperation    */ "TreeViewIdxTree.expandAll",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree resizeColumnsToContents",
-        /* strOperation    */ "WidgetIdxTree.resizeColumnsToContents",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.resizeColumnsToContents",
+        /* strOperation    */ "TreeViewIdxTree.resizeColumnsToContents",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigDescending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigDescending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.setSortOrder(ConfigDescending)",
+        /* strOperation    */ "TreeViewIdxTree.setSortOrder(ConfigDescending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameAscending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameAscending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.setSortOrder(NameAscending)",
+        /* strOperation    */ "TreeViewIdxTree.setSortOrder(NameAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameDescending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameDescending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.setSortOrder(NameDescending)",
+        /* strOperation    */ "TreeViewIdxTree.setSortOrder(NameDescending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigAscending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigAscending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.setSortOrder(ConfigAscending)",
+        /* strOperation    */ "TreeViewIdxTree.setSortOrder(ConfigAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " ViewMode NavPanelAndBranchContent",
+        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree.setViewMode(NavPanelAndBranchContent)",
         /* strOperation    */ "WidgetIdxTree.setViewMode(NavPanelAndBranchContent)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " Select B:A0::B2",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree.select(B:A0::B2)",
         /* strOperation    */ "TreeViewIdxTree.select(B:A0::B2)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigDescending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigDescending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetBranchContent.setSortOrder(ConfigDescending)",
+        /* strOperation    */ "WidgetBranchContent.setSortOrder(ConfigDescending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameAscending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameAscending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetBranchContent.setSortOrder(NameAscending)",
+        /* strOperation    */ "WidgetBranchContent.setSortOrder(NameAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder NameDescending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(NameDescending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetBranchContent.setSortOrder(NameDescending)",
+        /* strOperation    */ "WidgetBranchContent.setSortOrder(NameDescending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " SortOrder ConfigAscending",
-        /* strOperation    */ "WidgetIdxTree.setSortOrder(ConfigAscending)",
+        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetBranchContent.setSortOrder(ConfigAscending)",
+        /* strOperation    */ "WidgetBranchContent.setSortOrder(ConfigAscending)",
         /* pTSGrpParent    */ pGrpChangeViews,
         /* szDoTestStepFct */ SLOT(doTestStepChangeViews(ZS::Test::CTestStep*)) );
 
@@ -1234,8 +1234,8 @@ CTest::CTest() :
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree resizeColumnsToContents",
-        /* strOperation    */ "WidgetIdxTree.resizeColumnsToContents",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree resizeColumnsToContents",
+        /* strOperation    */ "TreeViewIdxTree.resizeColumnsToContents",
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusCreateBranchBA0B2C3NewBranch,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
@@ -1353,8 +1353,8 @@ CTest::CTest() :
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree resizeColumnsToContents",
-        /* strOperation    */ "WidgetIdxTree.resizeColumnsToContents",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree resizeColumnsToContents",
+        /* strOperation    */ "TreeViewIdxTree.resizeColumnsToContents",
         /* pTSGrpParent    */ pGrpTreeViewBranchContextMenusCreateLeavesBA0B2C3NewBranchNewLeaves,
         /* szDoTestStepFct */ SLOT(doTestStepTreeViewContextMenus(ZS::Test::CTestStep*)) );
 
@@ -1869,15 +1869,15 @@ CTest::CTest() :
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree expandAll",
-        /* strOperation    */ "WidgetIdxTree.expandAll",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree expandAll",
+        /* strOperation    */ "TreeViewIdxTree.expandAll",
         /* pTSGrpParent    */ pGrpTreeViewDragAndDropMoveLA4B9C4D5o5toBA4B9C4,
         /* szDoTestStepFct */ SLOT(doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop(ZS::Test::CTestStep*)) );
 
     new ZS::Test::CTestStep(
         /* pTest           */ this,
-        /* strName         */ "Step " + QString::number(++idxStep) + " WidgetIdxTree resizeColumnsToContents",
-        /* strOperation    */ "WidgetIdxTree.resizeColumnsToContents",
+        /* strName         */ "Step " + QString::number(++idxStep) + " TreeViewIdxTree resizeColumnsToContents",
+        /* strOperation    */ "TreeViewIdxTree.resizeColumnsToContents",
         /* pTSGrpParent    */ pGrpTreeViewDragAndDropMoveLA4B9C4D5o5toBA4B9C4,
         /* szDoTestStepFct */ SLOT(doTestStepGrpTrcAdmObjTreeStepTreeViewDragAndDrop(ZS::Test::CTestStep*)) );
 
@@ -2447,8 +2447,8 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     QString strOperation = i_pTestStep->getOperation();
 
     // Examples for strOperation:
-    // - "WidgetIdxTree.setSortOrder(Config)",
-    // - "WidgetIdxTree.setSortOrder(Ascending)",
+    // - "TreeViewIdxTree.setSortOrder(ConfigAscending)",
+    // - "TreeViewIdxTree.setSortOrder(NameAscending)",
     // - "WidgetIdxTree.setViewMode(NavPanelAndBranchContent)"
     // - "TreeViewIdxTree.select(B:A0::B2::C3)"
     // - "WidgetIdxTree.setViewMode(NavPanelOnly)"
@@ -2457,8 +2457,31 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     EIdxTreeSortOrder sortOrder = EIdxTreeSortOrder::Undefined;
     CIdxTreeEntry* pTreeEntrySelected = nullptr;
     QString strKeyInTreeToBeSelected;
+    QString strWidget;
 
-    if (strOperation.contains("WidgetIdxTree.setSortOrder")) {
+    if (strOperation.contains("WidgetIdxTree.")) {
+        strWidget = "WidgetIdxTree";
+        strOperation.remove("WidgetIdxTree.");
+    }
+    else if (strOperation.contains("TreeViewIdxTree.")) {
+        strWidget = "TreeViewIdxTree";
+        strOperation.remove("TreeViewIdxTree.");
+    }
+    else if (strOperation.contains("WidgetBranchContent.")) {
+        strWidget = "WidgetBranchContent";
+        strOperation.remove("WidgetBranchContent.");
+    }
+
+    if (strOperation.contains("expandAll")) {
+        strOperation = "expandAll";
+    }
+    else if (strOperation.contains("collapseAll")) {
+        strOperation = "collapseAll";
+    }
+    else if (strOperation.contains("resizeColumnsToContents")) {
+        strOperation = "resizeColumnsToContents";
+    }
+    else if (strOperation.contains("setSortOrder")) {
         if (strOperation.contains("ConfigAscending",Qt::CaseInsensitive)) {
             sortOrder = EIdxTreeSortOrder::ConfigAscending;
         }
@@ -2471,23 +2494,23 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         else if (strOperation.contains("NameDescending",Qt::CaseInsensitive)) {
             sortOrder = EIdxTreeSortOrder::NameDescending;
         }
-        strOperation = "WidgetIdxTree.setSortOrder";
+        strOperation = "setSortOrder";
     }
-    else if (strOperation.contains("WidgetIdxTree.setViewMode")) {
+    else if (strOperation.contains("setViewMode")) {
         if (strOperation.contains("NavPanelOnly",Qt::CaseInsensitive)) {
             viewMode = CWdgtIdxTree::EViewMode::NavPanelOnly;
         }
         else if (strOperation.contains("NavPanelAndBranchContent",Qt::CaseInsensitive)) {
             viewMode = CWdgtIdxTree::EViewMode::NavPanelAndBranchContent;
         }
-        strOperation = "WidgetIdxTree.setViewMode";
+        strOperation = "setViewMode";
     }
-    else if (strOperation.contains("TreeViewIdxTree.select")) {
+    else if (strOperation.contains("select")) {
         strKeyInTreeToBeSelected = strOperation;
         strKeyInTreeToBeSelected.remove("TreeViewIdxTree.select");
         strKeyInTreeToBeSelected.remove("(");
         strKeyInTreeToBeSelected.remove(")");
-        strOperation = "TreeViewIdxTree.select";
+        strOperation = "select";
     }
 
     strlstExpectedValues << strExpectedValue;
@@ -2498,34 +2521,67 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     CMainWindow* pMainWindow = CMainWindow::GetInstance();
     CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
     CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-    CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+    QAbstractItemModel* pTreeViewModel = pTreeViewIdxTree->model();
+    CIdxTreeModel* pIdxTreeModel = pTreeViewIdxTree->idxTreeModel();
     CTableViewIdxTreeBranchContent* pTableViewIdxTreeBranchContent = pWdgtIdxTree->tableView();
     CIdxTreeBranchContentModel* pIdxTreeBranchContentModel = nullptr;
 
-    if (strOperation == "WidgetIdxTree.expandAll") {
-        pTreeViewIdxTree->expandAll();
-    }
-    else if (strOperation == "WidgetIdxTree.collapseAll") {
-        pTreeViewIdxTree->collapseAll();
-    }
-    else if (strOperation == "WidgetIdxTree.resizeColumnsToContents") {
-        for (int idxClm = 0; idxClm < pIdxTreeModel->columnCount(); idxClm++) {
-            pTreeViewIdxTree->resizeColumnToContents(idxClm);
+    if (strWidget == "WidgetIdxTree") {
+        if (strOperation == "expandAll") {
+            pTreeViewIdxTree->expandAll();
+        }
+        else if (strOperation == "collapseAll") {
+            pTreeViewIdxTree->collapseAll();
+        }
+        else if (strOperation == "resizeColumnsToContents") {
+            pTreeViewIdxTree->resizeColumnsToContents();
+            if (pTableViewIdxTreeBranchContent != nullptr) {
+                pTableViewIdxTreeBranchContent->resizeColumnsToContents();
+            }
+        }
+        else if (strOperation == "setSortOrder") {
+            pTreeViewIdxTree->setSortOrder(sortOrder);
+            if (pTableViewIdxTreeBranchContent != nullptr) {
+                pTableViewIdxTreeBranchContent->setSortOrder(sortOrder);
+            }
+        }
+        else if (strOperation == "setViewMode") {
+            pWdgtIdxTree->setViewMode(viewMode);
         }
     }
-    else if (strOperation == "WidgetIdxTree.setSortOrder") {
-        pTreeViewIdxTree->setSortOrder(sortOrder);
-        if (pTableViewIdxTreeBranchContent != nullptr) {
-            pTableViewIdxTreeBranchContent->setSortOrder(sortOrder);
+    else if (strWidget == "TreeViewIdxTree") {
+        if (strOperation == "expandAll") {
+            pTreeViewIdxTree->expandAll();
+        }
+        else if (strOperation == "collapseAll") {
+            pTreeViewIdxTree->collapseAll();
+        }
+        else if (strOperation == "resizeColumnsToContents") {
+            pTreeViewIdxTree->resizeColumnsToContents();
+            if (pTableViewIdxTreeBranchContent != nullptr) {
+                pTableViewIdxTreeBranchContent->resizeColumnsToContents();
+            }
+        }
+        else if (strOperation == "setSortOrder") {
+            pTreeViewIdxTree->setSortOrder(sortOrder);
+        }
+        else if (strOperation == "select") {
+            //QModelIndex modelIdx = pIdxTreeModel->index(strKeyInTreeToBeSelected, 0);
+            //pTreeViewIdxTree->setCurrentIndex(modelIdx);
+            //pTreeEntrySelected = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
         }
     }
-    else if (strOperation == "WidgetIdxTree.setViewMode") {
-        pWdgtIdxTree->setViewMode(viewMode);
-    }
-    else if (strOperation == "TreeViewIdxTree.select") {
-        QModelIndex modelIdx = pIdxTreeModel->index(strKeyInTreeToBeSelected, 0);
-        pTreeViewIdxTree->setCurrentIndex(modelIdx);
-        pTreeEntrySelected = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+    else if (strWidget == "WidgetBranchContent") {
+        if (strOperation == "resizeColumnsToContents") {
+            if (pTableViewIdxTreeBranchContent != nullptr) {
+                pTableViewIdxTreeBranchContent->resizeColumnsToContents();
+            }
+        }
+        else if (strOperation == "setSortOrder") {
+            if (pTableViewIdxTreeBranchContent != nullptr) {
+                pTableViewIdxTreeBranchContent->setSortOrder(sortOrder);
+            }
+        }
     }
 
     // Result Values
@@ -2565,22 +2621,46 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     //int idxItStep;
 
     if (viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly) {
+        QStringList strlstTreeEntryKeysTreeView;
+        QModelIndexList modelIndexesTreeView = pTreeViewIdxTree->collectAllModelIndexes();
+        for (const QModelIndex& modelIdx : modelIndexesTreeView) {
+            CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+            strlstTreeEntryKeysTreeView.append(QString(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree()));
+        }
+        QStringList strlstTreeEntryKeysTree;
+        QModelIndexList modelIndexesTree;
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        // Check content of tree view:
         // The tree view must contain each entry of the index tree.
+        strlstTreeEntryKeysTree.append(m_pIdxTree->root()->keyInTree());
         CIdxTree::iterator itIdxTree = m_pIdxTree->begin();
         while (itIdxTree != m_pIdxTree->end()) {
             CIdxTreeEntry* pTreeEntry = *itIdxTree;
-            pTreeEntry = pIdxTreeModel->findEntry(pTreeEntry->keyInTree());
-            if (pTreeEntry == nullptr) {
-                strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
-                    ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
-                    ", Iterator.TraversalOrder: Index" +
-                    "  pIdxTreeModel->findModelEntry(" + pTreeEntry->keyInTree() + ") == nullptr";
-                strlstResultValues << strResultValue;
-                break;
+            if (pTreeEntry != nullptr) {
+                modelIndexesTree.append(pIdxTreeModel->index(pTreeEntry->keyInTree(), 0));
+                strlstTreeEntryKeysTree.append(pTreeEntry->keyInTree());
             }
             ++itIdxTree;
+        }
+        if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
+            strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
+                ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
+                ": not all entries are shown in the tree view";
+            strlstResultValues << strResultValue;
+        }
+        else {
+            for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
+                const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
+                const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
+                QString strNameInTreeView = modelIdxTreeView.data().toString();
+                QString strNameInTree = modelIdxTree.data().toString();
+                if (strNameInTreeView != strNameInTree) {
+                    strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
+                        ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
+                        ": " + strNameInTree + " is not part of tree view model";
+                    strlstResultValues << strResultValue;
+                    break;
+                }
+            }
         }
 
         //// Check Index iterator:

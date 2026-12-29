@@ -136,23 +136,6 @@ public: // instance methods
     CIdxTreeEntry* findEntry(const QString& i_strKeyInTree) const;
 public: // instance methods
     QModelIndex index(const QString& i_strKeyInTree, int i_iClm) const;
-protected slots:
-    void onIdxTreeAboutToBeDestroyed();
-protected slots: // overridables
-    virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
-    virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
-    virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
-    virtual void onIdxTreeEntryRemoved();
-    virtual void onIdxTreeEntryAboutToBeMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
-    virtual void onIdxTreeEntryMoved();
-    virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
-    virtual void onIdxTreeEntryRenamed();
-protected: // instance methods
-    void clear(CIdxTreeEntry* i_pBranch = nullptr, bool i_bDestroyTreeEntries = true);
-    void collectEntriesRecursive(CIdxTreeEntry* i_pBranch, QVector<CIdxTreeEntry*>& io_arEntries);
-    void remove(CIdxTreeEntry* i_pTreeEntry);
-    void connectWithIdxTreeSignals(CIdxTree* i_pIdxTree);
-    void disconnectFromIdxTreeSignals(CIdxTree* i_pIdxTree);
 public: // instance methods
     Q_INVOKABLE int columnWidthByColumn(int i_iClm, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
     Q_INVOKABLE int columnWidthByRole(const QByteArray& i_byteArrRole, int i_iFontPixelSize = 0, const QModelIndex& i_modelIdxParent = QModelIndex());
@@ -175,6 +158,24 @@ public: // overridables of base class QAbstractItemModel
     bool dropMimeData(const QMimeData* i_pMimeData, Qt::DropAction i_dropAction, int i_iRow, int i_iClm, const QModelIndex& i_modelIdxParent) override;
 public: // instance methods for editing data
     SErrResultInfo canSetData(const QModelIndex& i_modelIdx, const QVariant& i_value, int i_iRole = Qt::EditRole) const;
+protected slots:
+    void onIdxTreeAboutToBeDestroyed();
+protected slots: // overridables
+    virtual void onIdxTreeEntryAboutToBeAdded(const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName);
+    virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
+    virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
+    virtual void onIdxTreeEntryRemoved();
+    virtual void onIdxTreeEntryAboutToBeMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryMoved();
+    virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
+    virtual void onIdxTreeEntryRenamed();
+protected: // instance methods
+    void clear(CIdxTreeEntry* i_pBranch = nullptr, bool i_bDestroyTreeEntries = true);
+    void collectEntriesRecursive(CIdxTreeEntry* i_pBranch, QVector<CIdxTreeEntry*>& io_arEntries);
+    void remove(CIdxTreeEntry* i_pTreeEntry);
+    void connectWithIdxTreeSignals(CIdxTree* i_pIdxTree);
+    void disconnectFromIdxTreeSignals(CIdxTree* i_pIdxTree);
 protected: // to trace emitting signals for debugging purposes
     void emit_dataChanged(const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles = QVector<int>());
     void emit_headerDataChanged(Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection);
@@ -237,15 +238,21 @@ protected: // instance members
     /*!< Flag to indicate that the model is being destroyed to optimize (speed up)
          clearing the tree by suppressing emitting signals (begin/endRemoveRows). */
     bool m_bIsAboutToBeDestroyed = false;
-    /*!< Flag indicating that the signal rowAboutToBeRemoved has been called whereupon
-         the signal rowRemoved is expected and the method endRemoveRows must be called. */
+    /*!< Flag indicating that beginResetModel has been called as the whole index tree
+         is about to be changed and the method endResetModel must be called. */
+    bool m_bEndResetModelPending = false;
+    /*!< Flag indicating that the signal treeEntryAboutToBeAdded has been called whereupon
+         the signal treeEntryAdded is expected and the method endInsertRows must be called. */
+    bool m_bEndInsertRowsPending = false;
+    /*!< Flag indicating that the signal treeEntryAboutToBeRemoved has been called whereupon
+         the signal treeEntryRemoved is expected and the method endRemoveRows must be called. */
     bool m_bEndRemoveRowsPending = false;
-    /*!< Flag indicating that the signal rowAboutToBeMoved has been called whereupon
-         the signal rowMoved is expected and the method endMoveRows must be called. */
+    /*!< Flag indicating that the signal treeEntryAboutToBeMoved has been called whereupon
+         the signal treeEntryMoved is expected and the method endMoveRows must be called. */
     bool m_bEndMoveRowsPending = false;
-    /*!< Flag indicating that the signal rowAboutToBeRenamed has been called whereupon
-         the signal rowRenamed is expected. As there is not endRenameRows call but only
-         the dataChanged signal is emitted, this flag is just reset if rowRenamed is called. */
+    /*!< Flag indicating that the signal treeEntryAboutToBeRenamed has been called whereupon the
+         signal treeEntryRenamed is expected. As the method endRenameRows is not existing, the
+         dataChanged signal is emitte and this flag is just reset after treeEntryRenamed has been called. */
     bool m_bEndRenameRowsPending = false;
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.

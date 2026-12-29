@@ -1041,7 +1041,6 @@ int CIdxTreeEntry::addChild( CIdxTreeEntry* i_pChildTreeEntry )
 //-----------------------------------------------------------------------------
 {
     QMutexLocker mtxLocker(m_pMtx);
-    int idxInParentBranch = -1;
     QString strEntryType = i_pChildTreeEntry->entryType2Str(EEnumEntryAliasStrSymbol);
     QString strKeyInParentBranch = strEntryType + ":" + i_pChildTreeEntry->name();
     if (i_pChildTreeEntry->parentBranch() != nullptr) {
@@ -1058,7 +1057,7 @@ int CIdxTreeEntry::addChild( CIdxTreeEntry* i_pChildTreeEntry )
             EResultObjAlreadyInList, ZS::System::EResultSeverityCritical, strKeyInParentBranch);
         throw CException(__FILE__, __LINE__, errResultInfo);
     }
-    idxInParentBranch = m_arpTreeEntries.size();
+    int idxInParentBranch = m_arpTreeEntries.size();
     m_arpTreeEntries.append(i_pChildTreeEntry);
     m_mappTreeEntries.insert(strKeyInParentBranch, i_pChildTreeEntry);
     i_pChildTreeEntry->setParentBranch(this);

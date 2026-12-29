@@ -463,6 +463,7 @@ void CTrcAdminObj::assign(const CIdxTreeEntry& i_other)
 //------------------------------------------------------------------------------
 {
     const CTrcAdminObj& other = dynamic_cast<const CTrcAdminObj&>(i_other);
+    m_strName = i_other.name();
     m_strNameSpace = other.m_strNameSpace;
     m_strClassName = other.m_strClassName;
     m_strObjName = other.m_strObjName;
