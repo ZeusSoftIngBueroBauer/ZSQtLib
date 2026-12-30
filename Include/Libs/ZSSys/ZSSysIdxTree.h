@@ -133,8 +133,8 @@ public: // type definitions and constants
     public:
         /*! Enumeration to define how to iterate through the tree. */
         enum ETraversalOrder {
-            Index,      /*!< Iterate through the vector (index based). */
-            PreOrder,   /*!< Iterate through the tree using preorder (top to bottom, first to last child index of branches). */
+            Index,      /*!< Iterate through the vector (following "treeEntry.indexInTree"). */
+            PreOrder,   /*!< Iterate through the tree using preorder (top to bottom, following "treeEntry.indexInParentBranch"). */
             Count,      /*!< Number of different iteration methods. */
             Undefined   /*!< To indicate that the iteration method is not defined. */
         };
@@ -191,10 +191,13 @@ signals:
     void aboutToBeDestroyed();
     /*! Signal which will be emitted if a tree entry is going to be added to the index tree.
         If this signal is emitted the entry does not yet belong to the index tree.
+        @param i_type [in] Type of the entry.
+        @param i_strName [in] Name of the entry.
         @param i_strTargetBranchPath [in] Path of the branch the entry will be added as a child.
-        @param i_idxInTargetBranch [in] Index of the entry within the parent.
-        @param i_strName [in] Name of the entry. */
-    void treeEntryAboutToBeAdded(const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName);
+        @param i_idxInTargetBranch [in] Index of the entry within the parent. */
+    void treeEntryAboutToBeAdded(
+        CIdxTreeEntry::EEntryType i_type, const QString& i_strName,
+        const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
     /*! Signal which will be emitted if a tree entry has been added to the index tree.
         @param i_strKeyInTree [in] Key in index tree of tree entry which has been added. */
     void treeEntryAdded(const QString& i_strKeyInTree);
@@ -331,19 +334,24 @@ public: // instance methods for testing
     QVector<CIdxTreeEntry*>& treeEntriesVec();
     QMap<int, int>& freeIdxsMap();
 public: // iterator methods
-    iterator begin( iterator::ETraversalOrder i_traversalOrder = iterator::ETraversalOrder::Index );
+    iterator begin(iterator::ETraversalOrder i_traversalOrder = iterator::ETraversalOrder::Index);
     iterator end();
 public: // overridable instance methods
     virtual void onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry);
 protected: // instance methods (tracing of signals)
-    void emit_treeEntryAboutToBeAdded(const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName);
+    void emit_treeEntryAboutToBeAdded(
+        CIdxTreeEntry::EEntryType i_type, const QString& i_strName,
+        const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
     void emit_treeEntryAdded(const QString& i_strKeyInTree);
     void emit_treeEntryChanged(const QString& i_strKeyInTree);
     void emit_treeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
     void emit_treeEntryRemoved();
-    void emit_treeEntryAboutToBeMoved(const QString& i_strKeyInTree, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    void emit_treeEntryAboutToBeMoved(
+        const QString& i_strKeyInTree, int i_idxInSourceBranch,
+        const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
     void emit_treeEntryMoved();
-    void emit_treeEntryAboutToBeRenamed(const QString& i_strKeyInTree, const QString& i_strNameOld, const QString& i_strNameNew);
+    void emit_treeEntryAboutToBeRenamed(
+        const QString& i_strKeyInTree, const QString& i_strNameOld, const QString& i_strNameNew);
     void emit_treeEntryRenamed();
 protected slots:
     void onTrcAdminObjChanged( QObject* i_pTrcAdminObj );

@@ -95,6 +95,7 @@ protected: // instance methods (for dtor)
 public: // instance methods (debugging and tracing)
     QString toString(const QString& i_strFilter = "Keys|Idxs") const;
 public: // instance methods
+    EEntryType type() const;
     bool isRoot() const;
     bool isBranch() const;
     bool isLeave() const;

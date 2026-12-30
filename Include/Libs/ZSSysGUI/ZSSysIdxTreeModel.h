@@ -129,6 +129,7 @@ public: // instance methods
     Q_INVOKABLE QString getTreeEntryKeyInParentPath(const QModelIndex& i_modelIdx) const;
     Q_INVOKABLE int getTreeEntryKeyIndexInParentPath(const QModelIndex& i_modelIdx) const;
 public: // instance methods
+    CIdxTreeEntry* getRootEntry() const;
     CIdxTreeEntry* findBranch(const QString& i_strPath) const;
     CIdxTreeEntry* findBranch(const QString& i_strParentPath, const QString& i_strBranchName) const;
     CIdxTreeEntry* findLeave(const QString& i_strPath) const;
@@ -161,14 +162,19 @@ public: // instance methods for editing data
 protected slots:
     void onIdxTreeAboutToBeDestroyed();
 protected slots: // overridables
-    virtual void onIdxTreeEntryAboutToBeAdded(const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName);
+    virtual void onIdxTreeEntryAboutToBeAdded(
+        CIdxTreeEntry::EEntryType i_entryType, const QString& i_strName,
+        const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
     virtual void onIdxTreeEntryAdded(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryChanged(const QString& i_strKeyInTree);
     virtual void onIdxTreeEntryAboutToBeRemoved(const QString& i_strKeyInTree, int i_idxInTree);
     virtual void onIdxTreeEntryRemoved();
-    virtual void onIdxTreeEntryAboutToBeMoved(const QString& i_strKeyInTreeOld, int i_idxInSourceBranch, const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
+    virtual void onIdxTreeEntryAboutToBeMoved(
+        const QString& i_strKeyInTreeOld, int i_idxInSourceBranch,
+        const QString& i_strTargetBranchPath, int i_idxInTargetBranch);
     virtual void onIdxTreeEntryMoved();
-    virtual void onIdxTreeEntryAboutToBeRenamed(const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
+    virtual void onIdxTreeEntryAboutToBeRenamed(
+        const QString& i_strKeyInTreeNew, const QString& i_strNameOld, const QString& i_strNameNew);
     virtual void onIdxTreeEntryRenamed();
 protected: // instance methods
     void clear(CIdxTreeEntry* i_pBranch = nullptr, bool i_bDestroyTreeEntries = true);

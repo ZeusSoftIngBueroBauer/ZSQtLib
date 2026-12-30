@@ -2103,12 +2103,13 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+        QAbstractItemModel* pTreeViewModel = pTreeViewIdxTree->model();
+        CIdxTreeModel* pIdxTreeModel = pTreeViewIdxTree->idxTreeModel();
         QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
         QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
         compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
         compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-        strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+        strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
         if (!strResultValue.isEmpty()) {
             strlstResultValues << strResultValue;
         }
@@ -2175,12 +2176,13 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
         CMainWindow* pMainWindow = CMainWindow::GetInstance();
         CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
         CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-        CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+        QAbstractItemModel* pTreeViewModel = pTreeViewIdxTree->model();
+        CIdxTreeModel* pIdxTreeModel = pTreeViewIdxTree->idxTreeModel();
         QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
         QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
         compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
         compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-        strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+        strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
         if (!strResultValue.isEmpty()) {
             strlstResultValues << strResultValue;
         }
@@ -2249,12 +2251,13 @@ void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+            QAbstractItemModel* pTreeViewModel = pTreeViewIdxTree->model();
+            CIdxTreeModel* pIdxTreeModel = pTreeViewIdxTree->idxTreeModel();
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
@@ -2331,12 +2334,13 @@ void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+            QAbstractItemModel* pTreeViewModel = pTreeViewIdxTree->model();
+            CIdxTreeModel* pIdxTreeModel = pTreeViewIdxTree->idxTreeModel();
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
@@ -2404,12 +2408,13 @@ void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
             CMainWindow* pMainWindow = CMainWindow::GetInstance();
             CWdgtIdxTree* pWdgtIdxTree = pMainWindow->idxTreeWidget();
             CTreeViewIdxTree* pTreeViewIdxTree = pWdgtIdxTree->treeView();
-            CIdxTreeModel* pIdxTreeModel = dynamic_cast<CIdxTreeModel*>(pTreeViewIdxTree->model());
+            QAbstractItemModel* pTreeViewModel = pTreeViewIdxTree->model();
+            CIdxTreeModel* pIdxTreeModel = pTreeViewIdxTree->idxTreeModel();
             QList<STreeEntryDscr> arTreeEntryDscrsResult = toTreeEntryDscrs(m_pIdxTree->treeEntriesVec());
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
+            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
@@ -2621,45 +2626,12 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     //int idxItStep;
 
     if (viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly) {
-        QStringList strlstTreeEntryKeysTreeView;
-        QModelIndexList modelIndexesTreeView = pTreeViewIdxTree->collectAllModelIndexes();
-        for (const QModelIndex& modelIdx : modelIndexesTreeView) {
-            CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
-            strlstTreeEntryKeysTreeView.append(QString(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree()));
-        }
-        QStringList strlstTreeEntryKeysTree;
-        QModelIndexList modelIndexesTree;
-        CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-        // The tree view must contain each entry of the index tree.
-        strlstTreeEntryKeysTree.append(m_pIdxTree->root()->keyInTree());
-        CIdxTree::iterator itIdxTree = m_pIdxTree->begin();
-        while (itIdxTree != m_pIdxTree->end()) {
-            CIdxTreeEntry* pTreeEntry = *itIdxTree;
-            if (pTreeEntry != nullptr) {
-                modelIndexesTree.append(pIdxTreeModel->index(pTreeEntry->keyInTree(), 0));
-                strlstTreeEntryKeysTree.append(pTreeEntry->keyInTree());
-            }
-            ++itIdxTree;
-        }
-        if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
-            strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
-                ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
-                ": not all entries are shown in the tree view";
-            strlstResultValues << strResultValue;
-        }
-        else {
-            for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
-                const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
-                const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
-                QString strNameInTreeView = modelIdxTreeView.data().toString();
-                QString strNameInTree = modelIdxTree.data().toString();
-                if (strNameInTreeView != strNameInTree) {
-                    strResultValue = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
-                        ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
-                        ": " + strNameInTree + " is not part of tree view model";
-                    strlstResultValues << strResultValue;
-                    break;
-                }
+        if (sortOrder == EIdxTreeSortOrder::ConfigAscending) {
+            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
+            if (!strResultValue.isEmpty()) {
+                strResultValue.insert(0, ", SortOrder: " + idxTreeSortOrder2Str(sortOrder));
+                strResultValue.insert(0, "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode));
+                strlstResultValues << strResultValue;
             }
         }
 
@@ -2686,16 +2658,6 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
         //    ++itModelIdxTree;
         //    ++idxItStep;
         //}
-
-        // Check PreOrder iterator:
-        if (sortOrder == EIdxTreeSortOrder::ConfigAscending) {
-            strResultValue = checkPreOrderIterators(m_pIdxTree, pIdxTreeModel);
-            if (!strResultValue.isEmpty()) {
-                strResultValue.insert(0, ", SortOrder: " + idxTreeSortOrder2Str(sortOrder));
-                strResultValue.insert(0, "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode));
-                strlstResultValues << strResultValue;
-            }
-        }
     }
     else if (viewMode == CWdgtIdxTree::EViewMode::NavPanelAndBranchContent) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
@@ -4603,32 +4565,69 @@ public: // auxiliary methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-QString CTest::checkPreOrderIterators(CIdxTree* i_pIdxTree, CIdxTreeModel* i_pModelIdxTree) const
+/*! @brief Checks whether all entries in the tree view are shown as expected.
+
+    Use this method only if no filter is applied and the default sorting is
+    used (ConfigAscending).
+
+    If sort order is ConfigAscending and no filter is applied, the iterator
+    used by the tree view and the index tree iterator must point to the same
+    index tree entry.
+
+    @note The tree view uses a sort filter proxy model to indicate the entries
+          of the index tree. "collectAllModelIndexes" returns the currently
+          visible source model entries in the applied sorting order.
+*/
+QString CTest::checkPreOrderIterators(
+    CTreeViewIdxTree* i_pTreeViewIdxTree, CIdxTreeModel* i_pIdxTreeModel) const
 //------------------------------------------------------------------------------
 {
     QString strResultValue;
 
-    // If sort order is Config the model iterator and the index tree iterator must point
-    // to the same index tree entry.
-#if 0
-    CIdxTree::iterator itIdxTree = i_pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
-    CIdxTreeModel::iterator itModelIdxTree = i_pModelIdxTree->begin(CIdxTreeModel::iterator::ETraversalOrder::PreOrder);
-    int idxItStep = 0;
-    while( itIdxTree != i_pIdxTree->end() && itModelIdxTree != i_pModelIdxTree->end() )
-    {
+    QStringList strlstTreeEntryKeysTreeView;
+    QModelIndexList modelIndexesTreeView = i_pTreeViewIdxTree->collectAllModelIndexes();
+    for (const QModelIndex& modelIdx : modelIndexesTreeView) {
+        CIdxTreeEntry* pTreeEntry = static_cast<CIdxTreeEntry*>(modelIdx.internalPointer());
+        strlstTreeEntryKeysTreeView.append(QString(pTreeEntry == nullptr ? "null" : pTreeEntry->keyInTree()));
+    }
+    QStringList strlstTreeEntryKeysTree;
+    QModelIndexList modelIndexesTree;
+    CIdxTreeLocker idxTreeLocker(m_pIdxTree);
+    // The tree view must contain each entry of the index tree.
+    // PreOrder got to be used for the index tree iterator as thats the default sorting the
+    // model is using (ConfigAscending). If PreOrder is used, the root entry is the first
+    // entry included when iterating through the tree. So no need to include the root explicitly.
+    //strlstTreeEntryKeysTree.append(m_pIdxTree->root()->keyInTree());
+    CIdxTree::iterator itIdxTree = m_pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+    while (itIdxTree != m_pIdxTree->end()) {
         CIdxTreeEntry* pTreeEntry = *itIdxTree;
-        CIdxTreeEntry* pTreeEntry = *itModelIdxTree;
-        if( pTreeEntry->keyInTree() != pTreeEntry->keyInTree() )
-        {
-            strResultValue = "Iterator.TraversalOrder: PreOrder";
-            strResultValue += ", IteratorStep: " + QString::number(idxItStep) + ":\n";
-            strResultValue += "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != ItModelIdxTree (" + pTreeEntry->keyInTree() + ")";
-            break;
+        if (pTreeEntry != nullptr) {
+            if (pTreeEntry->isRoot()) {
+                // The key of the root entry in the model may be different from the key
+                // in the original index tree as the model may use a cloned index tree.
+                modelIndexesTree.append(i_pIdxTreeModel->index(0, 0, QModelIndex()));
+            }
+            else {
+                modelIndexesTree.append(i_pIdxTreeModel->index(pTreeEntry->keyInTree(), 0));
+            }
+            strlstTreeEntryKeysTree.append(pTreeEntry->keyInTree());
         }
         ++itIdxTree;
-        ++itModelIdxTree;
-        ++idxItStep;
     }
-#endif
+    if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
+        strResultValue = "Not all entries are shown in the tree view";
+    }
+    else {
+        for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
+            const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
+            const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
+            QString strNameInTreeView = modelIdxTreeView.data().toString();
+            QString strNameInTree = modelIdxTree.data().toString();
+            if (strNameInTreeView != strNameInTree) {
+                strResultValue = strNameInTree + " is not at the expected position in the tree view model.";
+                break;
+            }
+        }
+    }
     return strResultValue;
 }

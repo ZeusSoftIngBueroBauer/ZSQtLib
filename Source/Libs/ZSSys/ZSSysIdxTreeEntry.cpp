@@ -308,6 +308,15 @@ public: // instance methods
 =============================================================================*/
 
 //-----------------------------------------------------------------------------
+/*! Returns the type of the entry.
+*/
+CIdxTreeEntry::EEntryType CIdxTreeEntry::type() const
+//-----------------------------------------------------------------------------
+{
+    return m_entryType;
+}
+
+//-----------------------------------------------------------------------------
 /*! Returns true if entry is the root entry, false otherwise.
 */
 bool CIdxTreeEntry::isRoot() const

@@ -680,6 +680,13 @@ public: // instance methods
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
+CIdxTreeEntry* CIdxTreeModel::getRootEntry() const
+//------------------------------------------------------------------------------
+{
+    return idxTree() == nullptr ? nullptr : idxTree()->root();
+}
+
+//------------------------------------------------------------------------------
 CIdxTreeEntry* CIdxTreeModel::findBranch(const QString& i_strPath) const
 //------------------------------------------------------------------------------
 {
@@ -1906,17 +1913,53 @@ protected slots:
 ==============================================================================*/
 
 //------------------------------------------------------------------------------
-/*! 
+/*! @brief This slot is called before an entry is added to the original index tree.
+
+    @note Adding an entry to the index tree must be split into two parts to fulfill
+          a requirement of Qt's abstract item model.
+          When inserting rows, "beginInsertRows" must be called BEFORE inserting data
+          into the model's underlying data store as this function emits the
+          "rowsAboutToBeInserted" signal which connected views (or proxies) must handle
+          before the data is inserted. Otherwise, the views may end up in an invalid state.
+          Proxies are calling "rowCount" if "rowsAboutToBeInserted" is emitted expecting
+          the OLD number of rows below the given parent's model index. If not so, the view
+          will show empty lines because invalid proxy states and the system may crash when
+          clicking into the view or further modifying the underlying data store.
+
+    @note If the underlying data (the index tree) may be concurrently modified by different
+          threads so that entries may also be removed during runtime, it may theoretically
+          happen that the entry already has been deleted again if one of the two slots
+          "onIdxTreeEntryAboutToBeAdded" or "onIdxTreeEntryAdded" is executed as those slots
+          have been queued. If "beginInserRows" has been called, also "endInsertRows" must
+          follow and the model (also the proxies) must be able to provide valid model indexes
+          for the added (but maybe already deleted) entry. For this, if entries may be removed
+          by different threads, an entry will be added to the cloned index tree on executing
+          the "aboutToBeAdded" slot. If the entry has not been deleted by executing the "added"
+          slot, the data from the original entry will be assigned to the already added entry
+          of the cloned index tree. If the entry is no longer existing, the model is still able
+          to provide an index for the temporarily added entry, but the indicated data is wrong.
+          But this is not a problem, as the entry will be removed anyway.
+
+    @param [in] i_entryType
+        Range [Branch, Leave]
+        Type of the new entry.
+    @param [in] i_strName
+        Name of the new entry.
+    @param [in] i_strTargetBranchPath
+        Path to the target branch the new entry will be added to.
+    @param [in] i_idxInTargetBranch
+        Index in the list of childs of the target branch the new entry will be added to.
 */
 void CIdxTreeModel::onIdxTreeEntryAboutToBeAdded(
-    const QString& i_strTargetBranchPath, int i_idxInTargetBranch, const QString& i_strName)
+    CIdxTreeEntry::EEntryType i_entryType, const QString& i_strName,
+    const QString& i_strTargetBranchPath, int i_idxInTargetBranch)
 //------------------------------------------------------------------------------
 {
     #ifdef ZS_TRACE_GUI_MODELS
     QString strMthInArgs;
     if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = "Name: " + i_strName + ", TargetBranch {" + i_strTargetBranchPath +
-            ", Idx: " + QString::number(i_idxInTargetBranch) + "}";
+        strMthInArgs = "Name: " + i_strName + ", Type: " + CIdxTreeEntry::entryType2Str(i_entryType) +
+            ", TargetBranch {" + i_strTargetBranchPath + ", Idx: " + QString::number(i_idxInTargetBranch) + "}";
     }
     CMethodTracer mthTracer(
         /* pTrcAdminObj       */ m_pTrcAdminObj,
@@ -1928,7 +1971,13 @@ void CIdxTreeModel::onIdxTreeEntryAboutToBeAdded(
     // It is not necessary to call beginInsert/endInsertRows if the model is reset.
     if (!m_bEndResetModelPending) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
-        CIdxTreeEntry* pTargetParentBranch = findBranch(i_strTargetBranchPath);
+        CIdxTreeEntry* pTargetParentBranch = nullptr;
+        if (i_strTargetBranchPath.isEmpty()) {
+            pTargetParentBranch = getRootEntry();
+        }
+        else {
+            pTargetParentBranch = findBranch(i_strTargetBranchPath);
+        }
         if (pTargetParentBranch != nullptr) {
             int indexInParentBranch = i_idxInTargetBranch;
             if ((indexInParentBranch < 0) || (indexInParentBranch > pTargetParentBranch->count())) {
@@ -1937,12 +1986,33 @@ void CIdxTreeModel::onIdxTreeEntryAboutToBeAdded(
             int indexInParentOfTargetParentBranch = pTargetParentBranch->isRoot() ? 0 : pTargetParentBranch->indexInParentBranch();
             QModelIndex modelIdxParent = _createIndex(indexInParentOfTargetParentBranch, 0, pTargetParentBranch);
             _beginInsertRows(modelIdxParent, indexInParentBranch, indexInParentBranch);
+            // See note in method description:
+            // To support concurrent, multi threaded access to the model where entries may be deleted
+            // at any time, an entry will be added to the cloned index tree which can be accessed if
+            // "onIdxTreeEntryAdded" is called.
+            if (m_pIdxTreeClone != nullptr) {
+                CIdxTreeEntry* pTreeEntry = nullptr;
+                if (i_entryType == CIdxTreeEntry::EEntryType::Branch) {
+                    pTreeEntry = m_pIdxTreeClone->createBranch(i_strName);
+                }
+                else if (i_entryType == CIdxTreeEntry::EEntryType::Leave) {
+                    pTreeEntry = m_pIdxTreeClone->createLeave(i_strName);
+                }
+                if (pTreeEntry != nullptr) {
+                    m_pIdxTreeClone->add(pTreeEntry, pTargetParentBranch);
+                }
+            }
         }
     }
 }
 
 //------------------------------------------------------------------------------
-/*! 
+/*! @brief This slot is called after an entry has been added to the original index tree.
+
+    @note See notes at method "onIdxTreeEntryAboutToBeAdded" why adding
+          an entry to the original index tree must be split into an
+          "aboutToBeAdded" and "added" signal to handle multithreaded and
+          concurrent access to the original index tree.
 */
 void CIdxTreeModel::onIdxTreeEntryAdded(const QString& i_strKeyInTree)
 //------------------------------------------------------------------------------
@@ -1965,10 +2035,16 @@ void CIdxTreeModel::onIdxTreeEntryAdded(const QString& i_strKeyInTree)
         pTreeEntryOrig = m_pIdxTreeOrig->findEntry(i_strKeyInTree);
     }
     if (pTreeEntryOrig != nullptr) {
-        CIdxTreeEntry* pTreeEntry = pTreeEntryOrig;
         if (m_pIdxTreeClone != nullptr) {
-            pTreeEntry = pTreeEntryOrig->clone();
-            m_pIdxTreeClone->add(pTreeEntry, pTreeEntryOrig->parentBranchPath());
+            // See note in method description:
+            // To support concurrent, multi threaded access to the model where entries may be deleted
+            // at any time, an entry has already been added to the cloned index tree if "aboutToBeAdded"
+            // was executed which can be accessed if "onIdxTreeEntryAdded" is called.
+            CIdxTreeEntry* pTreeEntry = m_pIdxTreeClone->findEntry(i_strKeyInTree);
+            if (pTreeEntry == nullptr) {
+                throw CException(__FILE__, __LINE__, EResultInternalProgramError, i_strKeyInTree);
+            }
+            pTreeEntry->assign(*pTreeEntryOrig);
         }
         if (m_bEndInsertRowsPending) {
             _endInsertRows();
@@ -1977,9 +2053,8 @@ void CIdxTreeModel::onIdxTreeEntryAdded(const QString& i_strKeyInTree)
             for (int idxEntry = 0; idxEntry < pTreeEntryOrig->size(); ++idxEntry) {
                 CIdxTreeEntry* pTreeEntryChild = pTreeEntryOrig->at(idxEntry);
                 onIdxTreeEntryAboutToBeAdded(
-                    pTreeEntryOrig->path(),
-                    pTreeEntryOrig->count(),
-                    pTreeEntryChild->name());
+                    pTreeEntryChild->type(), pTreeEntryChild->name(),
+                    pTreeEntryOrig->path(), pTreeEntryOrig->count());
                 onIdxTreeEntryAdded(pTreeEntryChild->keyInTree());
             }
         }
@@ -2008,6 +2083,7 @@ void CIdxTreeModel::onIdxTreeEntryChanged(const QString& i_strKeyInTree)
     // got to be taken over to the cloned tree entry. But here we don't know
     // which property has been changed. To update the cloned entries, this
     // method has to be implemented by derived classes.
+    CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
     CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
     if (pTreeEntry != nullptr) {
         if (m_pIdxTreeClone != nullptr) {
