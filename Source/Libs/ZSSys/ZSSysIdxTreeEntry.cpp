@@ -200,6 +200,7 @@ void CIdxTreeEntry::clearWithoutDelete()
     }
     m_mappTreeEntries.clear();
     m_arpTreeEntries.clear();
+    m_arpTreeEntriesNamesInDescendingOrder.clear();
 }
 
 /*=============================================================================
@@ -240,6 +241,7 @@ void CIdxTreeEntry::clear()
         }
         m_mappTreeEntries.clear();
         m_arpTreeEntries.clear();
+        m_arpTreeEntriesNamesInDescendingOrder.clear();
     }
 
     if (m_pIdxTree != nullptr) {
@@ -721,8 +723,8 @@ public: // instance methods (for branch entries)
 
 //-----------------------------------------------------------------------------
 /*! Returns true if the entry has no child entries. */
-//-----------------------------------------------------------------------------
 bool CIdxTreeEntry::empty() const
+//-----------------------------------------------------------------------------
 {
     return (m_arpTreeEntries.size() == 0);
 }
@@ -753,7 +755,7 @@ int CIdxTreeEntry::size() const
 
 //-----------------------------------------------------------------------------
 /*! Returns the child items. */
-QVector<CIdxTreeEntry*> CIdxTreeEntry::childs() const
+const QVector<CIdxTreeEntry*>& CIdxTreeEntry::childs() const
 //-----------------------------------------------------------------------------
 {
     return m_arpTreeEntries;
@@ -784,6 +786,56 @@ CIdxTreeEntry* CIdxTreeEntry::last() const
 //-----------------------------------------------------------------------------
 {
     return m_arpTreeEntries.empty() ? nullptr : m_arpTreeEntries.last();
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the childs sorted alphabetically by their name.
+
+    @param i_sortOrder [in]
+
+    @return Vector with the childs of the branch sorted by name.
+*/
+QVector<CIdxTreeEntry*> CIdxTreeEntry::getChildsSortedByName(Qt::SortOrder i_sortOrder) const
+//-----------------------------------------------------------------------------
+{
+    QVector<CIdxTreeEntry*> arpChilds = m_mappTreeEntries.values();
+    if (i_sortOrder == Qt::DescendingOrder) {
+        if (m_arpTreeEntriesNamesInDescendingOrder.isEmpty()) {
+            std::stable_sort(arpChilds.begin(), arpChilds.end(),
+                [i_sortOrder](CIdxTreeEntry* i_pEntry1, CIdxTreeEntry* i_pEntry2) -> bool
+                {
+                    int iCmp = QString::compare(i_pEntry1->name(), i_pEntry2->name(), Qt::CaseInsensitive);
+                    return i_sortOrder == Qt::AscendingOrder ? (iCmp < 0) : (iCmp > 0);
+                });
+            m_arpTreeEntriesNamesInDescendingOrder = arpChilds;
+        }
+        else {
+            arpChilds = m_arpTreeEntriesNamesInDescendingOrder;
+        }
+    }
+    return arpChilds;
+}
+
+//-----------------------------------------------------------------------------
+/*! Returns the index of the given child entry within the childs of its parent branch
+    sorted alphabetically by name.
+
+    @param i_pChildTreeEntry [in] Child entry whose index is desired.
+    @param i_sortOrder [in]
+
+    @return Index of the given child entry within the alphabetically sorted list of childs.
+*/
+int CIdxTreeEntry::indexOfChildSortedByName(
+    const CIdxTreeEntry* i_pChildTreeEntry, Qt::SortOrder i_sortOrder) const
+//-----------------------------------------------------------------------------
+{
+    int idxFound = -1;
+    CIdxTreeEntry* pBranchParent = i_pChildTreeEntry->parentBranch();
+    if (pBranchParent != nullptr) {
+        QVector<CIdxTreeEntry*> arpChilds = getChildsSortedByName(i_sortOrder);
+        idxFound = arpChilds.indexOf(const_cast<CIdxTreeEntry*>(i_pChildTreeEntry));
+    }
+    return idxFound;
 }
 
 /*=============================================================================
@@ -1069,6 +1121,7 @@ int CIdxTreeEntry::addChild( CIdxTreeEntry* i_pChildTreeEntry )
     int idxInParentBranch = m_arpTreeEntries.size();
     m_arpTreeEntries.append(i_pChildTreeEntry);
     m_mappTreeEntries.insert(strKeyInParentBranch, i_pChildTreeEntry);
+    m_arpTreeEntriesNamesInDescendingOrder.clear();
     i_pChildTreeEntry->setParentBranch(this);
     i_pChildTreeEntry->setKeyInParentBranch(strKeyInParentBranch);
     i_pChildTreeEntry->setIndexInParentBranch(idxInParentBranch);
@@ -1139,6 +1192,7 @@ int CIdxTreeEntry::insertChild( int i_iIdx, CIdxTreeEntry* i_pChildTreeEntry )
         m_arpTreeEntries.append(i_pChildTreeEntry);
     }
     m_mappTreeEntries.insert(strKeyInParentBranch, i_pChildTreeEntry);
+    m_arpTreeEntriesNamesInDescendingOrder.clear();
     i_pChildTreeEntry->setParentBranch(this);
     i_pChildTreeEntry->setKeyInParentBranch(strKeyInParentBranch);
     i_pChildTreeEntry->setIndexInParentBranch(idxInParentBranch);
@@ -1247,6 +1301,7 @@ void CIdxTreeEntry::removeChild( CIdxTreeEntry* i_pChildTreeEntry )
     }
     m_arpTreeEntries.remove(idxInParentBranch);
     m_mappTreeEntries.remove(strKeyInParentBranch);
+    m_arpTreeEntriesNamesInDescendingOrder.clear();
     i_pChildTreeEntry->setKeyInParentBranch("");
     i_pChildTreeEntry->setIndexInParentBranch(-1);
     // Call setParentBranch after setKeyInParentBranch and setIndexInParentBranch.
@@ -1316,6 +1371,7 @@ void CIdxTreeEntry::renameChild( CIdxTreeEntry* i_pChildTreeEntry, const QString
     i_pChildTreeEntry->setName(i_strNameNew);
     m_mappTreeEntries.remove(strKeyInParentBranchOrig);
     m_mappTreeEntries.insert(strKeyInParentBranchNew, i_pChildTreeEntry);
+    m_arpTreeEntriesNamesInDescendingOrder.clear();
     i_pChildTreeEntry->setKeyInParentBranch(strKeyInParentBranchNew);
 }
 
@@ -1392,6 +1448,7 @@ void CIdxTreeEntry::onChildRenamed(CIdxTreeEntry* i_pTreeEntry, const QString& i
         }
         m_mappTreeEntries.remove(strKeyInParentBranchPrev);
         m_mappTreeEntries.insert(strKeyInParentBranchNew, i_pTreeEntry);
+        m_arpTreeEntriesNamesInDescendingOrder.clear();
     }
 }
 

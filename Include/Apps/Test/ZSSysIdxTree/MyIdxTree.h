@@ -33,36 +33,34 @@ may result in using the software modules.
 namespace ZS::Apps::Test::IdxTree
 {
 //******************************************************************************
-class CTestTrcAdminObj : public ZS::System::CIdxTreeLeaveEntry
+class CMyIdxTreeLeaveEntry : public ZS::System::CIdxTreeLeaveEntry
 //******************************************************************************
 {
 public: // ctors and dtor
-    CTestTrcAdminObj(const QString& i_strTreeEntryName);
-    virtual ~CTestTrcAdminObj();
+    CMyIdxTreeLeaveEntry(const QString& i_strTreeEntryName);
+    virtual ~CMyIdxTreeLeaveEntry();
 public: // must overridables of base class CIdxTreeEntry
     CIdxTreeEntry* clone() const override;
     void assign(const CIdxTreeEntry& i_other) override;
-
-}; // class CTestTrcAdminObj
+};
 
 
 //******************************************************************************
-class CTrcAdminObjIdxTree : public ZS::System::CIdxTree
+class CMyIdxTree : public ZS::System::CIdxTree
 //******************************************************************************
 {
     Q_OBJECT
 public: // class methods
     static QString NameSpace() { return "ZS::Apps::Test::IdxTree"; }
-    static QString ClassName() { return "CTrcAdminObjIdxTree"; }
+    static QString ClassName() { return "CMyIdxTree"; }
 public: // ctors and dtor
-    CTrcAdminObjIdxTree(const QString& i_strName = CTest::c_strTrcAdmObjIdxTreeName);
-    virtual ~CTrcAdminObjIdxTree();
+    CMyIdxTree(const QString& i_strName = CTest::c_strTrcAdmObjIdxTreeName);
+    virtual ~CMyIdxTree();
 public: // must overridables of base class CIdxTree
     CIdxTree* clone(const QString& i_strObjName, bool i_bIncludeChilds = false) const override;
     ZS::System::CIdxTreeEntry* createBranch(const QString& i_strName) const override;
     ZS::System::CIdxTreeEntry* createLeave(const QString& i_strName) const override;
-
-}; // class CTrcAdminObjIdxTree
+};
 
 } // ZS::Apps::Test::IdxTree
 

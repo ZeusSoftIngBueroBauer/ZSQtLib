@@ -134,10 +134,12 @@ public: // instance methods (for branch entries)
     int count() const;
     int length() const;
     int size() const;
-    QVector<CIdxTreeEntry*> childs() const;
+    const QVector<CIdxTreeEntry*>& childs() const;
     CIdxTreeEntry* at(int i_idx) const;
     CIdxTreeEntry* first() const;
     CIdxTreeEntry* last() const;
+    QVector<CIdxTreeEntry*> getChildsSortedByName(Qt::SortOrder i_sortOrder = Qt::AscendingOrder) const;
+    int indexOfChildSortedByName(const CIdxTreeEntry* i_pChildTreeEntry, Qt::SortOrder i_sortOrder = Qt::AscendingOrder) const;
 public: // instance methods (for branch entries)
     int indexOf(const CIdxTreeEntry* i_pChildTreeEntry) const;
     int indexOf(const QString& i_strKeyInParentBranch) const;
@@ -200,6 +202,8 @@ protected: // instance members
     QMap<QString, CIdxTreeEntry*> m_mappTreeEntries;
     /*!< Vector with all child entries of the branch. */
     QVector<CIdxTreeEntry*> m_arpTreeEntries;
+    /*!< Vector with all child entries of the branch. */
+    mutable QVector<CIdxTreeEntry*> m_arpTreeEntriesNamesInDescendingOrder;
     /*!< For faster or easier access to the index tree entry
          unique names can be addes as shortcuts to the index tree.
          The shortcuts are stored in the tree entry so that they

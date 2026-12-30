@@ -26,7 +26,7 @@ may result in using the software modules.
 
 #include "Test.h"
 #include "MainWindow.h"
-#include "TrcAdminObjIdxTree.h"
+#include "MyIdxTree.h"
 
 #include "ZSTest/ZSTestStepIdxTreeEntry.h"
 #include "ZSTest/ZSTestStep.h"
@@ -171,7 +171,7 @@ class CTest
 public: // type definitions and constants
 ==============================================================================*/
 
-const QString CTest::c_strTrcAdmObjIdxTreeName = "Test-TrcAdmObjs";
+const QString CTest::c_strTrcAdmObjIdxTreeName = "MyIdxTree";
 
 /*==============================================================================
 public: // ctors and dtor
@@ -2006,7 +2006,7 @@ void CTest::doTestStepCreateTree( ZS::Test::CTestStep* i_pTestStep )
     catch (...) {
     }
     m_pIdxTree = nullptr;
-    m_pIdxTree = new CTrcAdminObjIdxTree();
+    m_pIdxTree = new CMyIdxTree();
     QObject::connect(
         m_pIdxTree, &QObject::destroyed,
         this, &CTest::onIdxTreeDestroyed);
@@ -2093,7 +2093,7 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
                     m_pIdxTree->add(pTreeEntry, strPath);
                 }
                 else if (strKeyInTreeToBeAdded.startsWith("L:")) {
-                    pTreeEntry = new CTestTrcAdminObj(strObjName);
+                    pTreeEntry = new CMyIdxTreeLeaveEntry(strObjName);
                     m_pIdxTree->add(pTreeEntry, strPath);
                 }
             }
@@ -2109,7 +2109,7 @@ void CTest::doTestStepAddEntry( ZS::Test::CTestStep* i_pTestStep )
         QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
         compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
         compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-        strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
+        strResultValue = compare(pTreeViewIdxTree, pIdxTreeModel);
         if (!strResultValue.isEmpty()) {
             strlstResultValues << strResultValue;
         }
@@ -2182,7 +2182,7 @@ void CTest::doTestStepRemoveEntry( ZS::Test::CTestStep* i_pTestStep )
         QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
         compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
         compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-        strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
+        strResultValue = compare(pTreeViewIdxTree, pIdxTreeModel);
         if (!strResultValue.isEmpty()) {
             strlstResultValues << strResultValue;
         }
@@ -2257,7 +2257,7 @@ void CTest::doTestStepMoveEntry( ZS::Test::CTestStep* i_pTestStep )
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
+            strResultValue = compare(pTreeViewIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
@@ -2340,7 +2340,7 @@ void CTest::doTestStepCopyEntry( ZS::Test::CTestStep* i_pTestStep )
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
+            strResultValue = compare(pTreeViewIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
@@ -2414,7 +2414,7 @@ void CTest::doTestStepRenameEntry( ZS::Test::CTestStep* i_pTestStep )
             QMap<int, int> mapFreeIdxsResult = m_pIdxTree->freeIdxsMap();
             compare(arTreeEntryDscrsExpected, arTreeEntryDscrsResult, strlstExpectedValues, strlstResultValues);
             compare(mapFreeIdxsExpected, mapFreeIdxsResult, strlstExpectedValues, strlstResultValues);
-            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
+            strResultValue = compare(pTreeViewIdxTree, pIdxTreeModel);
             if (!strResultValue.isEmpty()) {
                 strlstResultValues << strResultValue;
             }
@@ -2626,38 +2626,12 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     //int idxItStep;
 
     if (viewMode == CWdgtIdxTree::EViewMode::NavPanelOnly) {
-        if (sortOrder == EIdxTreeSortOrder::ConfigAscending) {
-            strResultValue = checkPreOrderIterators(pTreeViewIdxTree, pIdxTreeModel);
-            if (!strResultValue.isEmpty()) {
-                strResultValue.insert(0, ", SortOrder: " + idxTreeSortOrder2Str(sortOrder));
-                strResultValue.insert(0, "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode));
-                strlstResultValues << strResultValue;
-            }
+        strResultValue = compare(pTreeViewIdxTree, pIdxTreeModel, sortOrder);
+        if (!strResultValue.isEmpty()) {
+            strResultValue.insert(0, ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) + ": ");
+            strResultValue.insert(0, "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode));
+            strlstResultValues << strResultValue;
         }
-
-        //// Check Index iterator:
-        //// When iterating through the tree model using the Index Iterator
-        //// the index tree iterator and the model tree iterator must point to the
-        //// same index tree entry. No matter which sort order is used.
-        //itIdxTree = m_pIdxTree->begin();
-        //itModelIdxTree = pIdxTreeModel->begin();
-        //idxItStep = 0;
-        //while (itIdxTree != m_pIdxTree->end() && itModelIdxTree != pIdxTreeModel->end()) {
-        //    CIdxTreeEntry* pTreeEntry = *itIdxTree;
-        //    pTreeEntry = *itModelIdxTree;
-        //    if (pTreeEntry->keyInTree() != pTreeEntry->keyInTree()) {
-        //        strResultValue  = "ViewMode: " + CWdgtIdxTree::viewMode2Str(viewMode) +
-        //            ", SortOrder: " + idxTreeSortOrder2Str(sortOrder) +
-        //            ", Iterator.TraversalOrder: Index" +
-        //            ", IteratorStep: " + QString::number(idxItStep) + ":\n" +
-        //            "  ItIdxTree (" + pTreeEntry->keyInTree() + ") != ItModelIdxTree (" + pTreeEntry->keyInTree() + ")";
-        //        strlstResultValues << strResultValue;
-        //        break;
-        //    }
-        //    ++itIdxTree;
-        //    ++itModelIdxTree;
-        //    ++idxItStep;
-        //}
     }
     else if (viewMode == CWdgtIdxTree::EViewMode::NavPanelAndBranchContent) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
@@ -2766,7 +2740,7 @@ void CTest::doTestStepChangeViews( ZS::Test::CTestStep* i_pTestStep )
     if (sortOrder == EIdxTreeSortOrder::NameAscending) {
         CIdxTreeLocker idxTreeLocker(m_pIdxTree);
         // If sort order is Ascending the entries in the index tree model must be in aplphabetical order.
-        itModelIdxTree = pIdxTreeModel->begin(CIdxTreeModel::iterator::ETraversalOrder::PreOrder);
+        itModelIdxTree = pIdxTreeModel->begin(CIdxTreeModel::EIteratorTraversalOrder::PreOrder);
         idxItStep = 0;
         while (itModelIdxTree != pIdxTreeModel->end()) {
             pTreeEntry = *itModelIdxTree;
@@ -3972,9 +3946,9 @@ void CTest::removeEntry(
 
 //------------------------------------------------------------------------------
 void CTest::renameEntry(
-    const CIdxTree&        i_idxTree,
-    const QString&         i_strNameNew,
-    STreeEntryDscr&        i_treeEntry,
+    const CIdxTree& i_idxTree,
+    const QString& i_strNameNew,
+    STreeEntryDscr& i_treeEntry,
     QList<STreeEntryDscr>& i_arTreeEntries ) const
 //------------------------------------------------------------------------------
 {
@@ -4025,9 +3999,9 @@ void CTest::renameEntry(
 
 //------------------------------------------------------------------------------
 void CTest::moveEntry(
-    const CIdxTree&        i_idxTree,
-    const STreeEntryDscr&  i_treeEntryTrg,
-    STreeEntryDscr&        i_treeEntrySrc,
+    const CIdxTree& i_idxTree,
+    const STreeEntryDscr& i_treeEntryTrg,
+    STreeEntryDscr& i_treeEntrySrc,
     QList<STreeEntryDscr>& i_arTreeEntries ) const
 //------------------------------------------------------------------------------
 {
@@ -4096,11 +4070,11 @@ void CTest::moveEntry(
 
 //------------------------------------------------------------------------------
 void CTest::copyEntry(
-    const CIdxTree&        i_idxTree,
-    const STreeEntryDscr&  i_treeEntryTrg,
-    STreeEntryDscr&        i_treeEntrySrc,
+    const CIdxTree& i_idxTree,
+    const STreeEntryDscr& i_treeEntryTrg,
+    STreeEntryDscr& i_treeEntrySrc,
     QList<STreeEntryDscr>& i_arTreeEntries,
-    QMap<int, int>&        i_mapFreeIdxs ) const
+    QMap<int, int>& i_mapFreeIdxs ) const
 //------------------------------------------------------------------------------
 {
     if( i_treeEntryTrg.m_strEntryTypeSymbol == "B" )
@@ -4158,10 +4132,10 @@ void CTest::copyEntry(
 
 //------------------------------------------------------------------------------
 void CTest::onParentBranchRenamed(
-    const CIdxTree&        i_idxTree,
-    const QString&         i_strParentBranchPathNew,
-    const QString&         i_strParentBranchPathPrev,
-    STreeEntryDscr&        i_treeEntry,
+    const CIdxTree& i_idxTree,
+    const QString& i_strParentBranchPathNew,
+    const QString& i_strParentBranchPathPrev,
+    STreeEntryDscr& i_treeEntry,
     QList<STreeEntryDscr>& i_arTreeEntries ) const
 //------------------------------------------------------------------------------
 {
@@ -4199,10 +4173,10 @@ public: // auxiliary methods
 //------------------------------------------------------------------------------
 void CTest::splitKey(
     const CIdxTree& i_idxTree,
-    const QString&  i_strKey,
-    QString&        o_strNameSpace,
-    QString&        o_strClassName,
-    QString&        o_strObjName ) const
+    const QString& i_strKey,
+    QString& o_strNameSpace,
+    QString& o_strClassName,
+    QString& o_strObjName ) const
 //------------------------------------------------------------------------------
 {
     QString strKeyPath = i_strKey;
@@ -4258,11 +4232,11 @@ void CTest::splitKey(
 void CTest::splitKey(
     const CIdxTree& i_idxTree,
     const QString&  i_strKey,
-    QStringList&    o_strlstPathNodes,
-    QStringList&    o_strlstKeysDefined,
-    QStringList&    o_strlstNameSpacesDefined,
-    QStringList&    o_strlstClassNamesDefined,
-    QStringList&    o_strlstObjNamesDefined ) const
+    QStringList& o_strlstPathNodes,
+    QStringList& o_strlstKeysDefined,
+    QStringList& o_strlstNameSpacesDefined,
+    QStringList& o_strlstClassNamesDefined,
+    QStringList& o_strlstObjNamesDefined ) const
 //------------------------------------------------------------------------------
 {
     QString strKeyPath = i_strKey;
@@ -4373,18 +4347,22 @@ void CTest::splitKey(
 } // splitKey
 
 //------------------------------------------------------------------------------
+/*! @brief
+
+    @param [out] io_strlstDesiredValues
+        Compare results will be added
+    @param [out] io_strlstActualValues
+        Compare results will be added
+*/
 void CTest::compare(
-    QList<STreeEntryDscr>&       i_arTreeEntriesExpected,
+    QList<STreeEntryDscr>& i_arTreeEntriesExpected,
     const QList<STreeEntryDscr>& i_arTreeEntriesResult,
-    QStringList&                 io_strlstExpectedValues,
-    QStringList&                 io_strlstResultValues ) const
+    QStringList& io_strlstExpectedValues,
+    QStringList& io_strlstResultValues ) const
 //------------------------------------------------------------------------------
 {
     QString strExpectedValue;
     QString strResultValue;
-
-    QString strKeyInTree;
-    int     idxInTree;
 
     // Compare size of lists and add result to test step
     strExpectedValue = "TreeEntries [" + QString::number(i_arTreeEntriesExpected.size()) + "]";
@@ -4403,87 +4381,71 @@ void CTest::compare(
     // entries in the index tree.
 
     bool bEntryCorrected = true;
-
-    while( bEntryCorrected )
-    {
+    while (bEntryCorrected) {
         bEntryCorrected = false;
-
-        for( idxInTree = 0; idxInTree < i_arTreeEntriesExpected.size(); ++idxInTree )
+        for (int idxInTree = 0; idxInTree < i_arTreeEntriesExpected.size(); ++idxInTree)
         {
-            strKeyInTree = i_arTreeEntriesExpected[idxInTree].m_strKeyInTree;
+            QString strKeyInTree = i_arTreeEntriesExpected[idxInTree].m_strKeyInTree;
 
-            if( !strKeyInTree.isEmpty() )
-            {
+            if (!strKeyInTree.isEmpty()) {
                 int idxInTreeResult = indexOf(strKeyInTree, i_arTreeEntriesResult);
-
-                if( idxInTreeResult != idxInTree )
-                {
+                if (idxInTreeResult != idxInTree) {
                     swap(idxInTree, idxInTreeResult, i_arTreeEntriesExpected);
-
                     bEntryCorrected = true;
                 }
-                else // if( idxInTreeResult == idxInTree )
-                {
-                    if( i_arTreeEntriesExpected[idxInTree].m_idxInParentBranch != i_arTreeEntriesResult[idxInTree].m_idxInParentBranch )
-                    {
+                else {
+                    if (i_arTreeEntriesExpected[idxInTree].m_idxInParentBranch != i_arTreeEntriesResult[idxInTree].m_idxInParentBranch) {
                         i_arTreeEntriesExpected[idxInTree].m_idxInParentBranch = i_arTreeEntriesResult[idxInTree].m_idxInParentBranch;
                         bEntryCorrected = true;
                     }
                 }
             }
-            if( bEntryCorrected )
-            {
+            if (bEntryCorrected) {
                 break;
             }
         }
     }
 
     // Compare content of lists. Only the differences will be added to the test step result.
-    for( idxInTree = 0; idxInTree < i_arTreeEntriesExpected.size(); ++idxInTree )
-    {
-        strExpectedValue = QString::number(idxInTree) + ": {";
-        strExpectedValue += i_arTreeEntriesExpected[idxInTree].toString(true, true, true);
-        strExpectedValue += "}";
-
-        if( idxInTree >= i_arTreeEntriesResult.size() )
-        {
+    int idxInTree = 0;
+    for ( ; idxInTree < i_arTreeEntriesExpected.size(); ++idxInTree) {
+        strExpectedValue = QString::number(idxInTree) + ": {" +
+            i_arTreeEntriesExpected[idxInTree].toString(true, true, true) + "}";
+        if (idxInTree >= i_arTreeEntriesResult.size()) {
             strResultValue = QString::number(idxInTree) + ": {-}";
         }
-        else
-        {
-            strResultValue = QString::number(idxInTree) + ": {";
-            strResultValue += i_arTreeEntriesResult[idxInTree].toString(true, true, true);
-            strResultValue += "}";
+        else {
+            strResultValue = QString::number(idxInTree) + ": {" +
+                i_arTreeEntriesResult[idxInTree].toString(true, true, true) + "}";
         }
-
         if( strExpectedValue != strResultValue )
         {
             io_strlstExpectedValues.append(strExpectedValue);
             io_strlstResultValues.append(strResultValue);
         }
-    } // for( idxInTree = 0; idxInTree < i_arTreeEntriesExpected.size(); ++idxInTree )
-
-    for( ; idxInTree < i_arTreeEntriesResult.size(); ++idxInTree )
-    {
+    }
+    for ( ; idxInTree < i_arTreeEntriesResult.size(); ++idxInTree) {
         strExpectedValue = QString::number(idxInTree) + ": {-}";
-
-        strResultValue = QString::number(i_arTreeEntriesResult[idxInTree].m_idxInTree) + ": {";
-        strResultValue += i_arTreeEntriesResult[idxInTree].toString(true, true, true);
-        strResultValue += "}";
-
+        strResultValue = QString::number(i_arTreeEntriesResult[idxInTree].m_idxInTree) + ": {" +
+            i_arTreeEntriesResult[idxInTree].toString(true, true, true) + "}";
         io_strlstExpectedValues.append(strExpectedValue);
         io_strlstResultValues.append(strResultValue);
-
-    } // for( idxInTree = 0; idxInTree < i_arTreeEntriesResult.size(); ++idxInTree )
-
-} // compare
+    }
+}
 
 //------------------------------------------------------------------------------
+/*! @brief
+
+    @param [out] io_strlstDesiredValues
+        Compare results will be added
+    @param [out] io_strlstActualValues
+        Compare results will be added
+*/
 void CTest::compare(
     const QMap<int, int>& i_mapFreeIdxsExpected,
     const QMap<int, int>& i_mapFreeIdxsResult,
-    QStringList&          io_strlstExpectedValues,
-    QStringList&          io_strlstResultValues ) const
+    QStringList& io_strlstExpectedValues,
+    QStringList& io_strlstResultValues ) const
 //------------------------------------------------------------------------------
 {
     QString strExpectedValue;
@@ -4498,67 +4460,49 @@ void CTest::compare(
     bool bEqual = true;
 
     // Compare content of lists. If there are differences the content of the maps are added to the test step result.
-    for( auto& idxFreeEntry : i_mapFreeIdxsExpected )
-    {
+    for (auto& idxFreeEntry : i_mapFreeIdxsExpected) {
         strExpectedValue = QString::number(idxFreeEntry);
-
-        if( i_mapFreeIdxsResult.contains(idxFreeEntry) )
-        {
+        if (i_mapFreeIdxsResult.contains(idxFreeEntry)) {
             strResultValue = QString::number(idxFreeEntry);
         }
-        else
-        {
+        else {
             strResultValue = "";
         }
-        if( strExpectedValue != strResultValue )
-        {
+        if (strExpectedValue != strResultValue) {
             bEqual = false;
             break;
         }
-    } // for( auto& idxFreeEntry : i_mapFreeIdxsExpected )
-
-    for( auto& idxFreeEntry : i_mapFreeIdxsResult )
-    {
+    }
+    for (auto& idxFreeEntry : i_mapFreeIdxsResult) {
         strResultValue = QString::number(idxFreeEntry);
-
-        if( i_mapFreeIdxsExpected.contains(idxFreeEntry) )
-        {
+        if (i_mapFreeIdxsExpected.contains(idxFreeEntry)) {
             strExpectedValue = QString::number(idxFreeEntry);
         }
-        else
-        {
+        else {
             strExpectedValue = "";
         }
-        if( strExpectedValue != strResultValue )
-        {
+        if (strExpectedValue != strResultValue) {
             bEqual = false;
             break;
         }
-    } // for( auto& idxFreeEntry : i_mapFreeIdxsResult )
-
-    if( !bEqual )
-    {
+    }
+    if (!bEqual) {
         strExpectedValue = "{";
-        for( auto& idxFreeEntry : i_mapFreeIdxsExpected )
-        {
-            if( strExpectedValue != "{" ) strExpectedValue += ", ";
+        for (auto& idxFreeEntry : i_mapFreeIdxsExpected) {
+            if (strExpectedValue != "{") strExpectedValue += ", ";
             strExpectedValue += QString::number(idxFreeEntry);
         }
         strExpectedValue += "}";
         io_strlstExpectedValues.append(strExpectedValue);
-
         strResultValue = "{";
-        for( auto& idxFreeEntry : i_mapFreeIdxsResult )
-        {
-            if( strResultValue != "{" ) strResultValue += ", ";
+        for (auto& idxFreeEntry : i_mapFreeIdxsResult) {
+            if (strResultValue != "{") strResultValue += ", ";
             strResultValue += QString::number(idxFreeEntry);
         }
         strResultValue += "}";
         io_strlstResultValues.append(strResultValue);
-
-    } // if( !bEqual )
-
-} // compare
+    }
+}
 
 /*==============================================================================
 public: // auxiliary methods
@@ -4578,12 +4522,11 @@ public: // auxiliary methods
           of the index tree. "collectAllModelIndexes" returns the currently
           visible source model entries in the applied sorting order.
 */
-QString CTest::checkPreOrderIterators(
-    CTreeViewIdxTree* i_pTreeViewIdxTree, CIdxTreeModel* i_pIdxTreeModel) const
+QString CTest::compare(
+    CTreeViewIdxTree* i_pTreeViewIdxTree, CIdxTreeModel* i_pIdxTreeModel, EIdxTreeSortOrder i_sortOrder) const
 //------------------------------------------------------------------------------
 {
     QString strResultValue;
-
     QStringList strlstTreeEntryKeysTreeView;
     QModelIndexList modelIndexesTreeView = i_pTreeViewIdxTree->collectAllModelIndexes();
     for (const QModelIndex& modelIdx : modelIndexesTreeView) {
@@ -4593,12 +4536,11 @@ QString CTest::checkPreOrderIterators(
     QStringList strlstTreeEntryKeysTree;
     QModelIndexList modelIndexesTree;
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
-    // The tree view must contain each entry of the index tree.
-    // PreOrder got to be used for the index tree iterator as thats the default sorting the
-    // model is using (ConfigAscending). If PreOrder is used, the root entry is the first
-    // entry included when iterating through the tree. So no need to include the root explicitly.
-    //strlstTreeEntryKeysTree.append(m_pIdxTree->root()->keyInTree());
-    CIdxTree::iterator itIdxTree = m_pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+    CIdxTree::EIteratorTraversalOrder traversalOrder = CIdxTree::EIteratorTraversalOrder::PreOrder;
+    if (i_sortOrder == EIdxTreeSortOrder::ConfigDescending) {
+        traversalOrder = CIdxTree::EIteratorTraversalOrder::PostOrder;
+    }
+    CIdxTree::iterator itIdxTree = m_pIdxTree->begin(traversalOrder);
     while (itIdxTree != m_pIdxTree->end()) {
         CIdxTreeEntry* pTreeEntry = *itIdxTree;
         if (pTreeEntry != nullptr) {
@@ -4614,20 +4556,58 @@ QString CTest::checkPreOrderIterators(
         }
         ++itIdxTree;
     }
-    if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
-        strResultValue = "Not all entries are shown in the tree view";
-    }
-    else {
-        for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
-            const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
-            const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
-            QString strNameInTreeView = modelIdxTreeView.data().toString();
-            QString strNameInTree = modelIdxTree.data().toString();
-            if (strNameInTreeView != strNameInTree) {
-                strResultValue = strNameInTree + " is not at the expected position in the tree view model.";
-                break;
+    if ((i_sortOrder == EIdxTreeSortOrder::ConfigAscending) || (i_sortOrder == EIdxTreeSortOrder::ConfigDescending)) {
+        if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
+            strResultValue = "Not all entries are shown in the tree view";
+        }
+        else {
+            for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
+                const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
+                const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
+                QString strNameInTreeView = modelIdxTreeView.data().toString();
+                QString strNameInTree = modelIdxTree.data().toString();
+                if (strNameInTreeView != strNameInTree) {
+                    strResultValue = strNameInTree + " is not at the expected position in the tree view model.";
+                    break;
+                }
             }
         }
     }
+    else if (i_sortOrder == EIdxTreeSortOrder::NameAscending) {
+        if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
+            strResultValue = "Not all entries are shown in the tree view";
+        }
+        else {
+            for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
+                const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
+                const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
+                QString strNameInTreeView = modelIdxTreeView.data().toString();
+                QString strNameInTree = modelIdxTree.data().toString();
+                if (strNameInTreeView != strNameInTree) {
+                    strResultValue = strNameInTree + " is not at the expected position in the tree view model.";
+                    break;
+                }
+            }
+        }
+    }
+    else if (i_sortOrder == EIdxTreeSortOrder::NameDescending) {
+        if (modelIndexesTreeView.size() != modelIndexesTree.size()) {
+            strResultValue = "Not all entries are shown in the tree view";
+        }
+        else {
+            for (int iRow = 0; iRow < modelIndexesTreeView.size(); iRow++) {
+                const QModelIndex& modelIdxTreeView = modelIndexesTreeView[iRow];
+                const QModelIndex& modelIdxTree = modelIndexesTree[iRow];
+                QString strNameInTreeView = modelIdxTreeView.data().toString();
+                QString strNameInTree = modelIdxTree.data().toString();
+                if (strNameInTreeView != strNameInTree) {
+                    strResultValue = strNameInTree + " is not at the expected position in the tree view model.";
+                    break;
+                }
+            }
+        }
+    }
+    //delete pIdxTreeSortedClone;
+    //pIdxTreeSortedClone = nullptr;
     return strResultValue;
 }

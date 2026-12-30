@@ -73,18 +73,14 @@ CTreeViewIdxTree::CTreeViewIdxTree(CIdxTreeModel* i_pModel, QWidget* i_pWdgtPare
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-#if 1
     m_pProxyModel = new CSortFilterProxyIdxTreeModel(objectName());
-    //m_pProxyModel = new QSortFilterProxyModel();
     m_pProxyModel->setSourceModel(m_pModel);
     setModel(m_pProxyModel);
 
-    //QObject::connect(
-    //    m_pProxyModel, static_cast<void (CSortFilterProxyIdxTreeModel::*)(EIdxTreeSortOrder)>(&CSortFilterProxyIdxTreeModel::sortOrderChanged),
-    //    this, &CTreeViewIdxTree::onModelSortOrderChanged );
-#else
-    setModel(m_pModel);
-#endif
+    QObject::connect(
+        m_pProxyModel, &CSortFilterProxyIdxTreeModel::sortOrderChanged,
+        this, &CTreeViewIdxTree::onModelSortOrderChanged);
+
     m_pDelegate = new CDelegateIdxTree(this);
     setItemDelegate(m_pDelegate);
 
@@ -402,7 +398,7 @@ void CTreeViewIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
         throw CException(__FILE__, __LINE__, EResultArgOutOfRange, strAddErrInfo);
     }
 
-    //m_pProxyModel->setSortOrder(i_sortOrder);
+    m_pProxyModel->setSortOrder(i_sortOrder);
 
     // On changing the sort order the model will be changed.
     // The childs of the branches will be removed and inserted again
@@ -1190,7 +1186,6 @@ void CTreeViewIdxTree::onModelSortOrderChanged(EIdxTreeSortOrder i_sortOrder)
         /* strMethodInArgs    */ strMthInArgs );
 
     emit_sortOrderChanged(i_sortOrder);
-    emit_sortOrderChanged(idxTreeSortOrder2Str(i_sortOrder));
 }
 
 /*==============================================================================
@@ -1576,25 +1571,6 @@ void CTreeViewIdxTree::onActionLeavePasteTriggered( bool i_bChecked )
 /*==============================================================================
 protected: // to trace emitting signals for debugging purposes
 ==============================================================================*/
-
-//------------------------------------------------------------------------------
-void CTreeViewIdxTree::emit_sortOrderChanged(const QString& i_strSortOrder)
-//------------------------------------------------------------------------------
-{
-    #ifdef ZS_TRACE_GUI_MODELS
-    QString strMthInArgs;
-    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
-        strMthInArgs = i_strSortOrder;
-    }
-    CMethodTracer mthTracer(
-        /* pTrcAdminObj       */ m_pTrcAdminObj,
-        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
-        /* strMethod          */ "emit_sortOrderChanged",
-        /* strMethodInArgs    */ strMthInArgs );
-    #endif
-
-    emit sortOrderChanged(i_strSortOrder);
-}
 
 //------------------------------------------------------------------------------
 void CTreeViewIdxTree::emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder)

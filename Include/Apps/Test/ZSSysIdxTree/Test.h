@@ -29,16 +29,10 @@ may result in using the software modules.
 
 #include "ZSTest/ZSTest.h"
 #include "ZSTest/ZSTestStepIdxTreeEntry.h"
-#include "ZSSys/ZSSysDllMain.h"
+#include "ZSSysGUI/ZSSysIdxTreeSortFilterProxyModel.h"
 #include "ZSSys/ZSSysIdxTree.h"
 
 class QTimer;
-
-namespace ZS::System
-{
-class CIdxTree;
-class CIdxTreeEntry;
-}
 
 namespace ZS::System::GUI
 {
@@ -163,20 +157,21 @@ public: // auxiliary methods
         QStringList& o_strlstNameSpacesDefined,
         QStringList& o_strlstClassNamesDefined,
         QStringList& o_strlstObjNamesDefined ) const;
+public: // auxiliary methods
     void compare(
         QList<STreeEntryDscr>& i_arTreeEntriesDesired,
         const QList<STreeEntryDscr>& i_arTreeEntriesActual,
-        QStringList& io_strlstDesiredValues,          // Compare results will be added
-        QStringList& io_strlstActualValues ) const;   // Compare results will be added
+        QStringList& io_strlstDesiredValues,
+        QStringList& io_strlstActualValues ) const;
     void compare(
         const QMap<int, int>& i_mapFreeIdxsDesired,
         const QMap<int, int>& i_mapFreeIdxsActual,
-        QStringList& io_strlstDesiredValues,           // Compare results will be added
-        QStringList& io_strlstActualValues ) const;    // Compare results will be added
-public: // auxiliary methods
-    QString checkPreOrderIterators(
+        QStringList& io_strlstDesiredValues,
+        QStringList& io_strlstActualValues ) const;
+    QString compare(
         ZS::System::GUI::CTreeViewIdxTree* i_pTreeViewIdxTree,
-        ZS::System::GUI::CIdxTreeModel* i_pIdxTreeModel) const;
+        ZS::System::GUI::CIdxTreeModel* i_pIdxTreeModel,
+        ZS::System::GUI::EIdxTreeSortOrder i_sortOrder = ZS::System::GUI::EIdxTreeSortOrder::ConfigAscending) const;
 protected: // instance members
     ZS::System::CIdxTree* m_pIdxTree = nullptr;
 

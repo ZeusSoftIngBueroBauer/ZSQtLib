@@ -7298,7 +7298,7 @@ void CTest::doTestStepSaveLoadFile(ZS::Test::CTestStep* i_pTestStep)
         QMap<QString, CGraphObj*> mapGraphObjsByKeys;
         QStringList strlstExpectedValues;
         CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
-        CIdxTree::iterator itIdxTree = pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+        CIdxTree::iterator itIdxTree = pIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
         // Connection lines will be saved at the end of the XML file.
         while (itIdxTree != pIdxTree->end()) {
             CIdxTreeEntry* pTreeEntry = *itIdxTree;
@@ -7312,7 +7312,7 @@ void CTest::doTestStepSaveLoadFile(ZS::Test::CTestStep* i_pTestStep)
             strlstExpectedValues.append(resultValuesForGraphObj(elem.second, false, true, iResultValuesPrecision));
         }
         mapGraphObjsByKeys.clear();
-        itIdxTree = pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+        itIdxTree = pIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
         while (itIdxTree != pIdxTree->end()) {
             CIdxTreeEntry* pTreeEntry = *itIdxTree;
             CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
@@ -7337,7 +7337,7 @@ void CTest::doTestStepSaveLoadFile(ZS::Test::CTestStep* i_pTestStep)
             QMap<QString, CGraphObj*> mapGraphObjsByKeys;
             QStringList strlstResultValues;
             CIdxTree* pIdxTree = m_pDrawingScene->getGraphObjsIdxTree();
-            CIdxTree::iterator itIdxTree = pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+            CIdxTree::iterator itIdxTree = pIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
             while (itIdxTree != pIdxTree->end()) {
                 CIdxTreeEntry* pTreeEntry = *itIdxTree;
                 CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);
@@ -7350,7 +7350,7 @@ void CTest::doTestStepSaveLoadFile(ZS::Test::CTestStep* i_pTestStep)
                 strlstResultValues.append(resultValuesForGraphObj(elem.second, false, true, iResultValuesPrecision));
             }
             mapGraphObjsByKeys.clear();
-            itIdxTree = pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+            itIdxTree = pIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
             while (itIdxTree != pIdxTree->end()) {
                 CIdxTreeEntry* pTreeEntry = *itIdxTree;
                 CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(pTreeEntry);

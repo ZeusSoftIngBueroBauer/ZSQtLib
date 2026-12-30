@@ -928,7 +928,7 @@ SErrResultInfo CDrawingScene::save( const QString& i_strFileName )
         // Selection points, labels and anchored connection points are linked to other objects.
         // Not anchored connection points (stand alone connection points) will be saved as "normal" graphical objects.
         // Group members will be saved as child items of the groups.
-        CIdxTree::iterator itIdxTree = m_pGraphObjsIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+        CIdxTree::iterator itIdxTree = m_pGraphObjsIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
         while (itIdxTree != m_pGraphObjsIdxTree->end()) {
             CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(*itIdxTree);
             if (pGraphObj != nullptr && !pGraphObj->isConnectionLine()) {
@@ -942,7 +942,7 @@ SErrResultInfo CDrawingScene::save( const QString& i_strFileName )
             ++itIdxTree;
         }
         if (!errResultInfo.isErrorResult()) {
-            CIdxTree::iterator itIdxTree = m_pGraphObjsIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+            CIdxTree::iterator itIdxTree = m_pGraphObjsIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
             while (itIdxTree != m_pGraphObjsIdxTree->end()) {
                 CGraphObj* pGraphObj = dynamic_cast<CGraphObj*>(*itIdxTree);
                 if (pGraphObj != nullptr && pGraphObj->isConnectionLine()) {
@@ -1058,7 +1058,7 @@ void CDrawingScene::clear()
     //}
     // Clear internal clipboard.
     //CGraphObj* pGraphObj;
-    //CIdxTree::iterator itIdxTree = m_pGraphObjsIdxTreeClipboard->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+    //CIdxTree::iterator itIdxTree = m_pGraphObjsIdxTreeClipboard->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
     //while( itIdxTree != m_pGraphObjsIdxTreeClipboard->end() )
     //{
     //    pGraphObj = dynamic_cast<CGraphObj*>(*itIdxTree);

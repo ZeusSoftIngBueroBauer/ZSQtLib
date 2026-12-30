@@ -122,6 +122,24 @@ public: // type definitions and constants
             may be removed or moved within the tree triggered by different threads. */
         RemovingAndMovingEntries
     };
+    /*! Enumeration to define how to iterate through the tree. */
+    enum EIteratorTraversalOrder {
+        Index,          /*!< Iterate through the vector (following "treeEntry.indexInTree"). */
+        PreOrder,       /*!< Iterate through the tree from top to bottom, recursively starting with
+                             the first child of each entry following "treeEntry.indexInParentBranch" in
+                             ascending order. This corresponds to the ConfigAscending sort order in tree views. */
+        PostOrder,      /*!< Iterate through the tree from bottom to top, recursively starting with
+                             the last child of each entry following "treeEntry.indexInParentBranch" in
+                             descending order. This does not correspond to any sort order of a tree view. */
+        IndexInParentBranchAscending,  /*!< Same as PreOrder. */
+        IndexInParentBranchDescending, /*!< Iterate through the tree from top to bottom, recursively starting with
+                             the last child of each entry following "treeEntry.indexInParentBranch" in
+                             decending order. This corresponds to the ConfigDescending sort order in tree views. */
+        NameAscending,  /*!< All childs of parent branches are alphabetically sorted by their names in ascending order . */
+        NameDescending, /*!< All childs of parent branches are alphabetically sorted by their names in descending order. */
+        Count,          /*!< Number of different iteration methods. */
+        Undefined       /*!< To indicate that the iteration method is not defined. */
+    };
     /*! @brief Iterator for iterating through the tree entries.
         The iterator may be used either to iterate through the trees vector of entries by index or
         through the tree in preorder.
@@ -131,21 +149,13 @@ public: // type definitions and constants
     {
     friend class CIdxTree;
     public:
-        /*! Enumeration to define how to iterate through the tree. */
-        enum ETraversalOrder {
-            Index,      /*!< Iterate through the vector (following "treeEntry.indexInTree"). */
-            PreOrder,   /*!< Iterate through the tree using preorder (top to bottom, following "treeEntry.indexInParentBranch"). */
-            Count,      /*!< Number of different iteration methods. */
-            Undefined   /*!< To indicate that the iteration method is not defined. */
-        };
-    public:
         /*! Creates an iterator. */
         iterator() {}
     protected:
         /*! Creates an iterator.
             @param i_pIdxTree [in] Pointer to index tree.
             @param i_traversalOrder [in] Defines the iteration method. */
-        iterator( CIdxTree* i_pIdxTree, CIdxTree::iterator::ETraversalOrder i_traversalOrder ) :
+        iterator(CIdxTree* i_pIdxTree, CIdxTree::EIteratorTraversalOrder i_traversalOrder) :
             m_pIdxTree(i_pIdxTree),
             m_pTreeEntryCurr(nullptr),
             m_traversalOrder(i_traversalOrder)
@@ -164,7 +174,38 @@ public: // type definitions and constants
         /*!< Current position in the index tree. */
         CIdxTreeEntry* m_pTreeEntryCurr = nullptr;
         /*!< Iteration method. */
-        ETraversalOrder m_traversalOrder = ETraversalOrder::Index;
+        EIteratorTraversalOrder m_traversalOrder = EIteratorTraversalOrder::Index;
+    };
+    class ZSSYSDLL_API const_iterator
+    {
+    friend class CIdxTree;
+    public:
+        /*! Creates an iterator. */
+        const_iterator() {}
+    protected:
+        /*! Creates an iterator.
+            @param i_pIdxTree [in] Pointer to index tree.
+            @param i_traversalOrder [in] Defines the iteration method. */
+        const_iterator(const CIdxTree* i_pIdxTree, CIdxTree::EIteratorTraversalOrder i_traversalOrder) :
+            m_pIdxTree(i_pIdxTree),
+            m_pTreeEntryCurr(nullptr),
+            m_traversalOrder(i_traversalOrder)
+        {
+        }
+    public:
+        const CIdxTreeEntry* operator * () const;
+        bool operator == ( const const_iterator& i_other ) const;
+        bool operator == ( const_iterator& i_other ) const;
+        bool operator != ( const const_iterator& i_other ) const;
+        bool operator != ( const_iterator& i_other ) const;
+        const_iterator& operator ++ ();
+    private:
+        /*!< Pointer to the index tree. */
+        const CIdxTree* m_pIdxTree = nullptr;
+        /*!< Current position in the index tree. */
+        const CIdxTreeEntry* m_pTreeEntryCurr = nullptr;
+        /*!< Iteration method. */
+        EIteratorTraversalOrder m_traversalOrder = EIteratorTraversalOrder::Index;
     };
 public: // ctors and dtor
     CIdxTree(
@@ -334,8 +375,10 @@ public: // instance methods for testing
     QVector<CIdxTreeEntry*>& treeEntriesVec();
     QMap<int, int>& freeIdxsMap();
 public: // iterator methods
-    iterator begin(iterator::ETraversalOrder i_traversalOrder = iterator::ETraversalOrder::Index);
+    iterator begin(EIteratorTraversalOrder i_traversalOrder = EIteratorTraversalOrder::Index);
     iterator end();
+    const_iterator cbegin(EIteratorTraversalOrder i_traversalOrder = EIteratorTraversalOrder::Index) const;
+    const_iterator cend() const;
 public: // overridable instance methods
     virtual void onTreeEntryChanged(CIdxTreeEntry* i_pTreeEntry);
 protected: // instance methods (tracing of signals)

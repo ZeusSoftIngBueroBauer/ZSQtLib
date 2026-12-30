@@ -61,7 +61,6 @@ public: // ctors and dtor
     CTreeViewIdxTree(CIdxTreeModel* i_pModel, QWidget* i_pWdgtParent = nullptr);
     virtual ~CTreeViewIdxTree();
 signals:
-    void sortOrderChanged(const QString& i_strSortOrder);
     void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 public: // instance methods
     void setIdxTree(CIdxTree* i_pIdxTree);
@@ -129,13 +128,11 @@ protected slots:
     void onActionLeaveCopyTriggered(bool i_bChecked);
     void onActionLeavePasteTriggered(bool i_bChecked);
 protected: // to trace emitting signals for debugging purposes
-    void emit_sortOrderChanged(const QString& i_strSortOrder);
     void emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
 protected: // instance members
     CDelegateIdxTree* m_pDelegate = nullptr;
     CIdxTreeModel* m_pModel = nullptr;
-    //CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;
-    QSortFilterProxyModel* m_pProxyModel = nullptr;
+    CSortFilterProxyIdxTreeModel* m_pProxyModel = nullptr;
     QMenu* m_pMenuBranchContext = nullptr;
     QAction* m_pActionBranchTitle = nullptr;
     QAction* m_pActionBranchExpand = nullptr;

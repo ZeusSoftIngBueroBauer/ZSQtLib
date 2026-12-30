@@ -76,8 +76,8 @@ bool CIdxTree::iterator::operator ==  (const iterator& i_other) const
     else if (m_pTreeEntryCurr != i_other.m_pTreeEntryCurr) {
         bEqual = false;
     }
-    else if  (  (m_traversalOrder != ETraversalOrder::Undefined)
-            &&  (i_other.m_traversalOrder != ETraversalOrder::Undefined)
+    else if  (  (m_traversalOrder != EIteratorTraversalOrder::Undefined)
+            &&  (i_other.m_traversalOrder != EIteratorTraversalOrder::Undefined)
             &&  (m_traversalOrder != i_other.m_traversalOrder)) {
         bEqual = false;
     }
@@ -101,8 +101,8 @@ bool CIdxTree::iterator::operator ==  (iterator& i_other) const
     else if (m_pTreeEntryCurr != i_other.m_pTreeEntryCurr) {
         bEqual = false;
     }
-    else if  (  (m_traversalOrder != ETraversalOrder::Undefined)
-            &&  (i_other.m_traversalOrder != ETraversalOrder::Undefined)
+    else if  (  (m_traversalOrder != EIteratorTraversalOrder::Undefined)
+            &&  (i_other.m_traversalOrder != EIteratorTraversalOrder::Undefined)
             &&  (m_traversalOrder != i_other.m_traversalOrder)) {
         bEqual = false;
     }
@@ -150,7 +150,7 @@ CIdxTree::iterator& CIdxTree::iterator::operator ++ ()
     }
 
     CIdxTreeEntry* pTreeEntryNew = nullptr;
-    if (m_traversalOrder == ETraversalOrder::Index) {
+    if (m_traversalOrder == EIteratorTraversalOrder::Index) {
         int idxInTree = m_pTreeEntryCurr->indexInTree();
         for (++idxInTree; idxInTree < m_pIdxTree->treeEntriesVec().size(); ++idxInTree) {
             pTreeEntryNew = m_pIdxTree->treeEntriesVec()[idxInTree];
@@ -159,10 +159,12 @@ CIdxTree::iterator& CIdxTree::iterator::operator ++ ()
             }
         }
     }
-    else if (m_traversalOrder == ETraversalOrder::PreOrder) {
+    else if (   (m_traversalOrder == EIteratorTraversalOrder::PreOrder)
+            ||  (m_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchAscending))
+    {
         if (m_pTreeEntryCurr == m_pIdxTree->root()) {
             CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
-            if (pBranchCurr->count() > 0) {
+            if (!pBranchCurr->empty()) {
                 pTreeEntryNew = pBranchCurr->at(0);
             }
         }
@@ -197,6 +199,414 @@ CIdxTree::iterator& CIdxTree::iterator::operator ++ ()
                     }
                     if (pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1)) {
                         pTreeEntryNew = pBranchParent->at(idxInParentBranch+1);
+                    }
+                }
+            }
+        }
+    }
+    else if (m_traversalOrder == EIteratorTraversalOrder::PostOrder) {
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            // The root is always visited last in postorder traversal.
+            pTreeEntryNew = nullptr;
+        }
+        else {
+            CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+            int idxInParentBranch = m_pTreeEntryCurr->indexInParentBranch();
+            if (idxInParentBranch > 0) {
+                // Move to the rightmost deepest descendant of the previous sibling.
+                CIdxTreeEntry* pEntry = pBranchParent->at(idxInParentBranch-1);
+                while (!pEntry->isLeave() && pEntry->count() > 0) {
+                    pEntry = pEntry->last();
+                }
+                pTreeEntryNew = pEntry;
+            }
+            else {
+                // Current entry was the first child - the parent branch is visited next.
+                pTreeEntryNew = pBranchParent;
+            }
+        }
+    }
+    else if (m_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchDescending) {
+        // Top to bottom, recursively starting with the last child of each entry.
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
+            if (!pBranchCurr->empty()) {
+                pTreeEntryNew = pBranchCurr->last();
+            }
+        }
+        else {
+            if (m_pTreeEntryCurr->isLeave()) {
+                int idxInParentBranch = m_pTreeEntryCurr->indexInParentBranch();
+                CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+                if (idxInParentBranch <= 0) {
+                    idxInParentBranch = pBranchParent->indexInParentBranch();
+                    pBranchParent = pBranchParent->parentBranch();
+                    while (pBranchParent != nullptr && idxInParentBranch <= 0) {
+                        idxInParentBranch = pBranchParent->indexInParentBranch();
+                        pBranchParent = pBranchParent->parentBranch();
+                    }
+                }
+                if (pBranchParent != nullptr && idxInParentBranch > 0) {
+                    pTreeEntryNew = pBranchParent->at(idxInParentBranch-1);
+                }
+            }
+            else {
+                CIdxTreeEntry* pBranchCurr = m_pTreeEntryCurr;
+                if (pBranchCurr->count() > 0) {
+                    pTreeEntryNew = pBranchCurr->last();
+                }
+                else {
+                    int idxInParentBranch = pBranchCurr->indexInParentBranch();
+                    CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
+                    while (pBranchParent != nullptr && idxInParentBranch <= 0) {
+                        pBranchCurr = pBranchParent;
+                        idxInParentBranch = pBranchCurr->indexInParentBranch();
+                        pBranchParent = pBranchParent->parentBranch();
+                    }
+                    if (pBranchParent != nullptr && idxInParentBranch > 0) {
+                        pTreeEntryNew = pBranchParent->at(idxInParentBranch-1);
+                    }
+                }
+            }
+        }
+    }
+    else if (   (m_traversalOrder == EIteratorTraversalOrder::NameAscending)
+            ||  (m_traversalOrder == EIteratorTraversalOrder::NameDescending))
+    {
+        Qt::SortOrder sortOrder =
+            (m_traversalOrder == EIteratorTraversalOrder::NameAscending) ?
+                Qt::AscendingOrder : Qt::DescendingOrder;
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
+            if (!pBranchCurr->empty()) {
+                QVector<CIdxTreeEntry*> arpChilds = pBranchCurr->getChildsSortedByName(sortOrder);
+                pTreeEntryNew = arpChilds.first();
+            }
+        }
+        else {
+            if (m_pTreeEntryCurr->isLeave()) {
+                CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+                int idxInParentBranch = pBranchParent->indexOfChildSortedByName(m_pTreeEntryCurr, sortOrder);
+                QVector<CIdxTreeEntry*> arpChilds = pBranchParent->getChildsSortedByName(sortOrder);
+                while (pBranchParent != nullptr && idxInParentBranch >= (arpChilds.size()-1)) {
+                    CIdxTreeEntry* pBranchCurr = pBranchParent;
+                    pBranchParent = pBranchCurr->parentBranch();
+                    if (pBranchParent != nullptr) {
+                        idxInParentBranch = pBranchParent->indexOfChildSortedByName(pBranchCurr, sortOrder);
+                        arpChilds = pBranchParent->getChildsSortedByName(sortOrder);
+                    }
+                }
+                if (pBranchParent != nullptr && idxInParentBranch < (arpChilds.size()-1)) {
+                    pTreeEntryNew = arpChilds[idxInParentBranch+1];
+                }
+            }
+            else {
+                CIdxTreeEntry* pBranchCurr = m_pTreeEntryCurr;
+                if (pBranchCurr->count() > 0) {
+                    QVector<CIdxTreeEntry*> arpChilds = pBranchCurr->getChildsSortedByName(sortOrder);
+                    pTreeEntryNew = arpChilds.first();
+                }
+                else {
+                    CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
+                    int idxInParentBranch = pBranchParent->indexOfChildSortedByName(pBranchCurr, sortOrder);
+                    QVector<CIdxTreeEntry*> arpChilds = (pBranchParent != nullptr) ?
+                        pBranchParent->getChildsSortedByName(sortOrder) : QVector<CIdxTreeEntry*>();
+                    while (pBranchParent != nullptr && idxInParentBranch >= (arpChilds.size()-1)) {
+                        pBranchCurr = pBranchParent;
+                        pBranchParent = pBranchCurr->parentBranch();
+                        if (pBranchParent != nullptr) {
+                            idxInParentBranch = pBranchParent->indexOfChildSortedByName(pBranchCurr, sortOrder);
+                            arpChilds = pBranchParent->getChildsSortedByName(sortOrder);
+                        }
+                    }
+                    if (pBranchParent != nullptr && idxInParentBranch < (arpChilds.size()-1)) {
+                        pTreeEntryNew = arpChilds[idxInParentBranch+1];
+                    }
+                }
+            }
+        }
+    }
+    m_pTreeEntryCurr = pTreeEntryNew;
+    return *this;
+}
+
+/* class const_iterator
+==============================================================================*/
+
+//------------------------------------------------------------------------------
+/*! Returns the current tree entry the iterator points to.
+
+    @return Pointer to tree entry.
+*/
+const CIdxTreeEntry* CIdxTree::const_iterator::operator * () const
+//------------------------------------------------------------------------------
+{
+    return m_pTreeEntryCurr;
+}
+
+//------------------------------------------------------------------------------
+/*! Compares this iterator with other for equality.
+
+    @param i_other [in] Iterator to be compared with.
+
+    @return true if this and other iteratore points to the same element - false otherwise.
+*/
+bool CIdxTree::const_iterator::operator ==  (const const_iterator& i_other) const
+//------------------------------------------------------------------------------
+{
+    bool bEqual = true;
+    if (m_pIdxTree != i_other.m_pIdxTree) {
+        bEqual = false;
+    }
+    else if (m_pTreeEntryCurr != i_other.m_pTreeEntryCurr) {
+        bEqual = false;
+    }
+    else if  (  (m_traversalOrder != EIteratorTraversalOrder::Undefined)
+            &&  (i_other.m_traversalOrder != EIteratorTraversalOrder::Undefined)
+            &&  (m_traversalOrder != i_other.m_traversalOrder)) {
+        bEqual = false;
+    }
+    return bEqual;
+}
+
+//------------------------------------------------------------------------------
+/*! Compares this iterator with other for equality.
+
+    @param i_other [in] Iterator to be compared with.
+
+    @return true if this and other iteratore points to the same element - false otherwise.
+*/
+bool CIdxTree::const_iterator::operator ==  (const_iterator& i_other) const
+//------------------------------------------------------------------------------
+{
+    bool bEqual = true;
+    if (m_pIdxTree != i_other.m_pIdxTree) {
+        bEqual = false;
+    }
+    else if (m_pTreeEntryCurr != i_other.m_pTreeEntryCurr) {
+        bEqual = false;
+    }
+    else if  (  (m_traversalOrder != EIteratorTraversalOrder::Undefined)
+            &&  (i_other.m_traversalOrder != EIteratorTraversalOrder::Undefined)
+            &&  (m_traversalOrder != i_other.m_traversalOrder)) {
+        bEqual = false;
+    }
+    return bEqual;
+}
+
+//------------------------------------------------------------------------------
+/*! Compares this iterator with other for inequality.
+
+    @param i_other [in] Iterator to be compared with.
+
+    @return true if this and other iteratore are pointing to different elements - false otherwise.
+*/
+bool CIdxTree::const_iterator::operator !=  (const const_iterator& i_other) const
+//------------------------------------------------------------------------------
+{
+    return !(*this == i_other);
+}
+
+//------------------------------------------------------------------------------
+/*! Compares this iterator with other for inequality.
+
+    @param i_other [in] Iterator to be compared with.
+
+    @return true if this and other iteratore are pointing to different elements - false otherwise.
+*/
+bool CIdxTree::const_iterator::operator !=  (const_iterator& i_other) const
+//------------------------------------------------------------------------------
+{
+    return !(*this == i_other);
+}
+
+//------------------------------------------------------------------------------
+/*! Increment operator.
+
+    Depending on the traversal order the next element will be evaluated.
+
+    @return Pointer to next tree entry.
+*/
+CIdxTree::const_iterator& CIdxTree::const_iterator::operator ++ ()
+//------------------------------------------------------------------------------
+{
+    if (m_pTreeEntryCurr == nullptr) {
+        throw CException(__FILE__, __LINE__, EResultInternalProgramError, "m_pTreeEntryCurr == nullptr");
+    }
+
+    CIdxTreeEntry* pTreeEntryNew = nullptr;
+    if (m_traversalOrder == EIteratorTraversalOrder::Index) {
+        CIdxTree* pVIdxTree = const_cast<CIdxTree*>(m_pIdxTree);
+        int idxInTree = m_pTreeEntryCurr->indexInTree();
+        for (++idxInTree; idxInTree < pVIdxTree->treeEntriesVec().size(); ++idxInTree) {
+            pTreeEntryNew = pVIdxTree->treeEntriesVec()[idxInTree];
+            if (pTreeEntryNew != nullptr) {
+                break;
+            }
+        }
+    }
+    else if (   (m_traversalOrder == EIteratorTraversalOrder::PreOrder)
+            ||  (m_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchAscending))
+    {
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
+            if (pBranchCurr->count() > 0) {
+                pTreeEntryNew = pBranchCurr->at(0);
+            }
+        }
+        else {
+            if (m_pTreeEntryCurr->isLeave()) {
+                int idxInParentBranch = m_pTreeEntryCurr->indexInParentBranch();
+                CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+                if (idxInParentBranch >= (pBranchParent->count()-1)) {
+                    idxInParentBranch = pBranchParent->indexInParentBranch();
+                    pBranchParent = pBranchParent->parentBranch();
+                    while (pBranchParent != nullptr && idxInParentBranch >= (pBranchParent->count()-1)) {
+                        idxInParentBranch = pBranchParent->indexInParentBranch();
+                        pBranchParent = pBranchParent->parentBranch();
+                    }
+                }
+                if (pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1)) {
+                    pTreeEntryNew = pBranchParent->at(idxInParentBranch+1);
+                }
+            }
+            else {
+                const CIdxTreeEntry* pBranchCurr = m_pTreeEntryCurr;
+                if (pBranchCurr->count() > 0) {
+                    pTreeEntryNew = pBranchCurr->at(0);
+                }
+                else {
+                    int idxInParentBranch = pBranchCurr->indexInParentBranch();
+                    CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
+                    while (pBranchParent != nullptr && idxInParentBranch >= (pBranchParent->count()-1)) {
+                        pBranchCurr = pBranchParent;
+                        idxInParentBranch = pBranchCurr->indexInParentBranch();
+                        pBranchParent = pBranchParent->parentBranch();
+                    }
+                    if (pBranchParent != nullptr && idxInParentBranch < (pBranchParent->count()-1)) {
+                        pTreeEntryNew = pBranchParent->at(idxInParentBranch+1);
+                    }
+                }
+            }
+        }
+    }
+    else if (m_traversalOrder == EIteratorTraversalOrder::PostOrder) {
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            // The root is always visited last in postorder traversal.
+            pTreeEntryNew = nullptr;
+        }
+        else {
+            CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+            int idxInParentBranch = m_pTreeEntryCurr->indexInParentBranch();
+            if (idxInParentBranch > 0) {
+                // Move to the rightmost deepest descendant of the previous sibling.
+                CIdxTreeEntry* pEntry = pBranchParent->at(idxInParentBranch-1);
+                while (!pEntry->isLeave() && pEntry->count() > 0) {
+                    pEntry = pEntry->last();
+                }
+                pTreeEntryNew = pEntry;
+            }
+            else {
+                // Current entry was the first child - the parent branch is visited next.
+                pTreeEntryNew = pBranchParent;
+            }
+        }
+    }
+    else if (m_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchDescending) {
+        // Top to bottom, recursively starting with the last child of each entry.
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
+            if (!pBranchCurr->empty()) {
+                pTreeEntryNew = pBranchCurr->last();
+            }
+        }
+        else {
+            if (m_pTreeEntryCurr->isLeave()) {
+                int idxInParentBranch = m_pTreeEntryCurr->indexInParentBranch();
+                CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+                if (idxInParentBranch <= 0) {
+                    idxInParentBranch = pBranchParent->indexInParentBranch();
+                    pBranchParent = pBranchParent->parentBranch();
+                    while (pBranchParent != nullptr && idxInParentBranch <= 0) {
+                        idxInParentBranch = pBranchParent->indexInParentBranch();
+                        pBranchParent = pBranchParent->parentBranch();
+                    }
+                }
+                if (pBranchParent != nullptr && idxInParentBranch > 0) {
+                    pTreeEntryNew = pBranchParent->at(idxInParentBranch-1);
+                }
+            }
+            else {
+                const CIdxTreeEntry* pBranchCurr = m_pTreeEntryCurr;
+                if (pBranchCurr->count() > 0) {
+                    pTreeEntryNew = pBranchCurr->last();
+                }
+                else {
+                    int idxInParentBranch = pBranchCurr->indexInParentBranch();
+                    CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
+                    while (pBranchParent != nullptr && idxInParentBranch <= 0) {
+                        pBranchCurr = pBranchParent;
+                        idxInParentBranch = pBranchCurr->indexInParentBranch();
+                        pBranchParent = pBranchParent->parentBranch();
+                    }
+                    if (pBranchParent != nullptr && idxInParentBranch > 0) {
+                        pTreeEntryNew = pBranchParent->at(idxInParentBranch-1);
+                    }
+                }
+            }
+        }
+    }
+    else if (   (m_traversalOrder == EIteratorTraversalOrder::NameAscending)
+            ||  (m_traversalOrder == EIteratorTraversalOrder::NameDescending))
+    {
+        Qt::SortOrder sortOrder =
+            (m_traversalOrder == EIteratorTraversalOrder::NameAscending) ?
+                Qt::AscendingOrder : Qt::DescendingOrder;
+        if (m_pTreeEntryCurr == m_pIdxTree->root()) {
+            CIdxTreeEntry* pBranchCurr = m_pIdxTree->root();
+            if (!pBranchCurr->empty()) {
+                QVector<CIdxTreeEntry*> arpChilds = pBranchCurr->getChildsSortedByName(sortOrder);
+                pTreeEntryNew = arpChilds.first();
+            }
+        }
+        else {
+            if (m_pTreeEntryCurr->isLeave()) {
+                CIdxTreeEntry* pBranchParent = m_pTreeEntryCurr->parentBranch();
+                int idxInParentBranch = pBranchParent->indexOfChildSortedByName(m_pTreeEntryCurr, sortOrder);
+                QVector<CIdxTreeEntry*> arpChilds = pBranchParent->getChildsSortedByName(sortOrder);
+                while (pBranchParent != nullptr && idxInParentBranch >= (arpChilds.size()-1)) {
+                    CIdxTreeEntry* pBranchCurr = pBranchParent;
+                    pBranchParent = pBranchCurr->parentBranch();
+                    if (pBranchParent != nullptr) {
+                        idxInParentBranch = pBranchParent->indexOfChildSortedByName(pBranchCurr, sortOrder);
+                        arpChilds = pBranchParent->getChildsSortedByName(sortOrder);
+                    }
+                }
+                if (pBranchParent != nullptr && idxInParentBranch < (arpChilds.size()-1)) {
+                    pTreeEntryNew = arpChilds[idxInParentBranch+1];
+                }
+            }
+            else {
+                const CIdxTreeEntry* pBranchCurr = m_pTreeEntryCurr;
+                if (pBranchCurr->count() > 0) {
+                    QVector<CIdxTreeEntry*> arpChilds = pBranchCurr->getChildsSortedByName(sortOrder);
+                    pTreeEntryNew = arpChilds.first();
+                }
+                else {
+                    CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
+                    int idxInParentBranch = pBranchParent->indexOfChildSortedByName(pBranchCurr, sortOrder);
+                    QVector<CIdxTreeEntry*> arpChilds = (pBranchParent != nullptr) ?
+                        pBranchParent->getChildsSortedByName(sortOrder) : QVector<CIdxTreeEntry*>();
+                    while (pBranchParent != nullptr && idxInParentBranch >= (arpChilds.size()-1)) {
+                        pBranchCurr = pBranchParent;
+                        pBranchParent = pBranchCurr->parentBranch();
+                        if (pBranchParent != nullptr) {
+                            idxInParentBranch = pBranchParent->indexOfChildSortedByName(pBranchCurr, sortOrder);
+                            arpChilds = pBranchParent->getChildsSortedByName(sortOrder);
+                        }
+                    }
+                    if (pBranchParent != nullptr && idxInParentBranch < (arpChilds.size()-1)) {
+                        pTreeEntryNew = arpChilds[idxInParentBranch+1];
                     }
                 }
             }
@@ -4179,7 +4589,7 @@ public: // iterator methods
 
     @return Iterator pointing to the first item in the tree.
 */
-CIdxTree::iterator CIdxTree::begin(iterator::ETraversalOrder i_traversalOrder)
+CIdxTree::iterator CIdxTree::begin(EIteratorTraversalOrder i_traversalOrder)
 //------------------------------------------------------------------------------
 {
     // When the mutex creates trace output also this method should be traced.
@@ -4201,7 +4611,7 @@ CIdxTree::iterator CIdxTree::begin(iterator::ETraversalOrder i_traversalOrder)
     CMutexLocker mtxLocker(m_pMtx);
 
     CIdxTree::iterator itIdxTree(this, i_traversalOrder);
-    if (i_traversalOrder == iterator::ETraversalOrder::Index) {
+    if (i_traversalOrder == EIteratorTraversalOrder::Index) {
         for (int idxInTree = 0; idxInTree < m_arpTreeEntries.size(); ++idxInTree) {
             itIdxTree.m_pTreeEntryCurr = m_arpTreeEntries[idxInTree];
             if (itIdxTree.m_pTreeEntryCurr != nullptr) {
@@ -4209,8 +4619,20 @@ CIdxTree::iterator CIdxTree::begin(iterator::ETraversalOrder i_traversalOrder)
             }
         }
     }
-    else if (i_traversalOrder == iterator::ETraversalOrder::PreOrder) {
+    else if (   (i_traversalOrder == EIteratorTraversalOrder::PreOrder)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchDescending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::NameAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::NameDescending))
+    {
         itIdxTree.m_pTreeEntryCurr = m_pRoot;
+    }
+    else if (i_traversalOrder == EIteratorTraversalOrder::PostOrder) {
+        CIdxTreeEntry* pEntry = m_pRoot;
+        while (pEntry != nullptr && !pEntry->isLeave() && pEntry->count() > 0) {
+            pEntry = pEntry->last();
+        }
+        itIdxTree.m_pTreeEntryCurr = pEntry;
     }
     return itIdxTree;
 }
@@ -4241,7 +4663,83 @@ CIdxTree::iterator CIdxTree::end()
 
     CMutexLocker mtxLocker(m_pMtx);
 
-    CIdxTree::iterator itIdxTree(this, iterator::ETraversalOrder::Undefined);
+    CIdxTree::iterator itIdxTree(this, EIteratorTraversalOrder::Undefined);
+    itIdxTree.m_pTreeEntryCurr = nullptr;
+    return itIdxTree;
+}
+
+//------------------------------------------------------------------------------
+CIdxTree::const_iterator CIdxTree::cbegin(EIteratorTraversalOrder i_traversalOrder) const
+//------------------------------------------------------------------------------
+{
+    // When the mutex creates trace output also this method should be traced.
+    EMethodTraceDetailLevel eTrcDetailLevel =
+        m_pMtx == nullptr ? EMethodTraceDetailLevel::None : m_pMtx->getMethodTraceDetailLevel();
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ eTrcDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ nameSpace(),
+        /* strClassName       */ className(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "cbegin",
+        /* strMethodInArgs    */ "");
+
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
+    CIdxTree::const_iterator itIdxTree(this, i_traversalOrder);
+    if (i_traversalOrder == EIteratorTraversalOrder::Index) {
+        for (int idxInTree = 0; idxInTree < m_arpTreeEntries.size(); ++idxInTree) {
+            itIdxTree.m_pTreeEntryCurr = m_arpTreeEntries[idxInTree];
+            if (itIdxTree.m_pTreeEntryCurr != nullptr) {
+                break;
+            }
+        }
+    }
+    else if (   (i_traversalOrder == EIteratorTraversalOrder::PreOrder)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchDescending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::NameAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::NameDescending))
+    {
+        itIdxTree.m_pTreeEntryCurr = m_pRoot;
+    }
+    else if (i_traversalOrder == EIteratorTraversalOrder::PostOrder) {
+        CIdxTreeEntry* pEntry = m_pRoot;
+        while (pEntry != nullptr && !pEntry->isLeave() && pEntry->count() > 0) {
+            pEntry = pEntry->last();
+        }
+        itIdxTree.m_pTreeEntryCurr = pEntry;
+    }
+    return itIdxTree;
+}
+
+//------------------------------------------------------------------------------
+CIdxTree::const_iterator CIdxTree::cend() const
+//------------------------------------------------------------------------------
+{
+    // When the mutex creates trace output also this method should be traced.
+    EMethodTraceDetailLevel eTrcDetailLevel =
+        m_pMtx == nullptr ? EMethodTraceDetailLevel::None : m_pMtx->getMethodTraceDetailLevel();
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* pTrcMthFile        */ m_pTrcMthFile,
+        /* eTrcDetailLevel    */ eTrcDetailLevel,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strNameSpace       */ nameSpace(),
+        /* strClassName       */ className(),
+        /* strObjName         */ objectName(),
+        /* strMethod          */ "cend",
+        /* strMethodInArgs    */ "");
+
+    checkCorrectLockIfConcurrentAccess();
+
+    CMutexLocker mtxLocker(m_pMtx);
+
+    CIdxTree::const_iterator itIdxTree(this, EIteratorTraversalOrder::Undefined);
     itIdxTree.m_pTreeEntryCurr = nullptr;
     return itIdxTree;
 }
@@ -4589,7 +5087,7 @@ void CIdxTree::traceInternalStates(
         strRuntimeInfo += "Map [" + QString::number(m_mappTreeEntries.size()) + "]";
         i_mthTracer.trace(strRuntimeInfo);
         CIdxTree* pVThis = const_cast<CIdxTree*>(this);
-        CIdxTree::iterator itIdxTree = pVThis->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+        CIdxTree::iterator itIdxTree = pVThis->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
         while (itIdxTree != pVThis->end()) {
             if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
             else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";

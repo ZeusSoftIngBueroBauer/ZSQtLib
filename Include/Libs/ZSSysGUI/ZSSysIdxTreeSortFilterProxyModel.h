@@ -88,39 +88,37 @@ public: // class methods
     static QString NameSpace() { return "ZS::System::GUI"; }
     static QString ClassName() { return "CSortFilterProxyIdxTreeModel"; }
 public: // type definitions and constants
-    ///*! Used to indicate that no recursion depth limit should be applied
-    //    if filtering for a specific key in tree (all descendants pass the filter). */
-    //static const int c_iRecursionDepthUnlimited = -1;
-    ///*! Used to indicate that only the entry itself (no descendants) should
-    //    pass the filter if filtering for a specific key in tree. */
-    //static const int c_iRecursionDepthEntryOnly = 0;
+    /*! Used to indicate that no recursion depth limit should be applied
+        if filtering for a specific key in tree (all descendants pass the filter). */
+    static const int c_iRecursionDepthUnlimited = -1;
+    /*! Used to indicate that only the entry itself (no descendants) should
+        pass the filter if filtering for a specific key in tree. */
+    static const int c_iRecursionDepthEntryOnly = 0;
 public: // ctors and dtor
     CSortFilterProxyIdxTreeModel(const QString& i_strName, QObject* i_pObjParent = nullptr);
     virtual ~CSortFilterProxyIdxTreeModel();
 signals:
-    ///*! Signal which will be emitted if the sort order has been changed. */
-    //void sortOrderChanged(const QString& i_strSortOrder);
-    ///*! Signal which will be emitted if the sort order has been changed. */
-    //void sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
-    ///*! Signal which will be emitted if the filter for entry types has been changed. */
-    //void filterEntryTypesChanged(EIdxTreeFilterEntryTypes i_filterEntryTypes);
-    ///*! Signal which will be emitted if the filter for a specific key in tree has been changed. */
-    //void filterKeyInTreeChanged(const QString& i_strKeyInTree);
+    /*! Signal which will be emitted if the sort order has been changed. */
+    void sortOrderChanged(ZS::System::GUI::EIdxTreeSortOrder i_sortOrder);
+    /*! Signal which will be emitted if the filter for entry types has been changed. */
+    void filterEntryTypesChanged(ZS::System::GUI::EIdxTreeFilterEntryTypes i_filterEntryTypes);
+    /*! Signal which will be emitted if the filter for a specific key in tree has been changed. */
+    void filterKeyInTreeChanged(const QString& i_strKeyInTree);
 public: // instance methods (sorting)
-    //void setSortOrder(EIdxTreeSortOrder i_sortOrder);
-    //EIdxTreeSortOrder sortOrder() const { return m_sortOrder; }
+    void setSortOrder(EIdxTreeSortOrder i_sortOrder);
+    EIdxTreeSortOrder sortOrder() const;
 public: // instance methods (filtering by entry type)
-    //void setFilterEntryTypes(EIdxTreeFilterEntryTypes i_filterEntryTypes);
-    //EIdxTreeFilterEntryTypes filterEntryTypes() const { return m_filterEntryTypes; }
-    //void setExcludeLeaves(bool i_bExcludeLeaves);
-    //bool areLeavesExcluded() const { return m_filterEntryTypes == EIdxTreeFilterEntryTypes::BranchesOnly; }
-    //void setExcludeBranches(bool i_bExcludeBranches);
-    //bool areBranchesExcluded() const { return m_filterEntryTypes == EIdxTreeFilterEntryTypes::LeavesOnly; }
+    void setFilterEntryTypes(EIdxTreeFilterEntryTypes i_filterEntryTypes);
+    EIdxTreeFilterEntryTypes filterEntryTypes() const;
+    void setExcludeLeaves(bool i_bExcludeLeaves);
+    bool areLeavesExcluded() const;
+    void setExcludeBranches(bool i_bExcludeBranches);
+    bool areBranchesExcluded() const;
 public: // instance methods (filtering by key in tree)
-    //void setFilterKeyInTree(const QString& i_strKeyInTree, int i_iRecursionDepth = c_iRecursionDepthUnlimited);
-    //QString filterKeyInTree() const { return m_strFilterKeyInTree; }
-    //int filterKeyInTreeRecursionDepth() const { return m_iFilterKeyInTreeRecursionDepth; }
-    //void resetFilterKeyInTree();
+    void setFilterKeyInTree(const QString& i_strKeyInTree, int i_iRecursionDepth = c_iRecursionDepthUnlimited);
+    QString filterKeyInTree() const;
+    int filterKeyInTreeRecursionDepth() const;
+    void resetFilterKeyInTree();
 public: // overridables of base class QAbstractItemModel
     int rowCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
     int columnCount(const QModelIndex& i_modelIdxParent = QModelIndex()) const override;
@@ -133,24 +131,23 @@ public: // overridables of base class QAbstractItemModel
 protected: // overridables of base class QSortFilterProxyModel
     bool filterAcceptsRow(int i_iSourceRow, const QModelIndex& i_modelIdxSourceParent) const override;
     bool lessThan(const QModelIndex& i_modelIdxSourceLeft, const QModelIndex& i_modelIdxSourceRight) const override;
-//protected: // auxiliary instance methods
-//    bool entryTypeOfSourceRowPassesFilter(const QModelIndex& i_modelIdxSource) const;
-//    bool keyInTreePassesFilter(const QModelIndex& i_modelIdxSource) const;
-//protected: // to trace emitting signals for debugging purposes
-//    void emit_sortOrderChanged(const QString& i_strSortOrder);
-//    void emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
-//    void emit_filterEntryTypesChanged(EIdxTreeFilterEntryTypes i_filterEntryTypes);
-//    void emit_filterKeyInTreeChanged(const QString& i_strKeyInTree);
+protected: // auxiliary instance methods
+    bool entryTypeOfSourceRowPassesFilter(const QModelIndex& i_modelIdxSource) const;
+    bool keyInTreePassesFilter(const QModelIndex& i_modelIdxSource) const;
+protected: // to trace emitting signals for debugging purposes
+    void emit_sortOrderChanged(EIdxTreeSortOrder i_sortOrder);
+    void emit_filterEntryTypesChanged(EIdxTreeFilterEntryTypes i_filterEntryTypes);
+    void emit_filterKeyInTreeChanged(const QString& i_strKeyInTree);
 protected: // instance members
-    ///*!< Current sort order applied by the proxy model. */
-    //EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::ConfigAscending;
-    ///*!< Current filter for entry types (branches and/or leaves) applied by the proxy model. */
-    //EIdxTreeFilterEntryTypes m_filterEntryTypes = EIdxTreeFilterEntryTypes::BranchesAndLeaves;
-    ///*!< Key in tree of the entry to filter for (empty if filter is disabled). */
-    //QString m_strFilterKeyInTree;
-    ///*!< Recursion depth applied if filtering for a specific key in tree
-    //     and the filtered entry is a branch or the root entry. */
-    //int m_iFilterKeyInTreeRecursionDepth = c_iRecursionDepthUnlimited;
+    /*!< Current sort order applied by the proxy model. */
+    EIdxTreeSortOrder m_sortOrder = EIdxTreeSortOrder::ConfigAscending;
+    /*!< Current filter for entry types (branches and/or leaves) applied by the proxy model. */
+    EIdxTreeFilterEntryTypes m_filterEntryTypes = EIdxTreeFilterEntryTypes::BranchesAndLeaves;
+    /*!< Key in tree of the entry to filter for (empty if filter is disabled). */
+    QString m_strFilterKeyInTree;
+    /*!< Recursion depth applied if filtering for a specific key in tree
+         and the filtered entry is a branch or the root entry. */
+    int m_iFilterKeyInTreeRecursionDepth = c_iRecursionDepthUnlimited;
 protected: // instance members
     #ifdef ZS_TRACE_GUI_MODELS
     /*!< Trace admin object to control trace outputs of the class.

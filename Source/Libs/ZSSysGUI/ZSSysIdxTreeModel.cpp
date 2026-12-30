@@ -365,7 +365,7 @@ void CIdxTreeModel::setIdxTree(CIdxTree* i_pIdxTree)
         /* strMethodInArgs    */ strMthInArgs );
     if ((i_pIdxTree != nullptr) && mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsDetailed)) {
         CIdxTreeLocker idxTreeLocker(i_pIdxTree);
-        CIdxTree::iterator itIdxTree = i_pIdxTree->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+        CIdxTree::iterator itIdxTree = i_pIdxTree->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
         while (itIdxTree != i_pIdxTree->end()) {
             CIdxTreeEntry* pTreeEntry = *itIdxTree;
             if (pTreeEntry == nullptr) {
@@ -2958,7 +2958,7 @@ void CIdxTreeModel::traceInternalStates(
         else {
             strRuntimeInfo += " [" + QString::number(iNumberOfEntries) + "]";
             i_mthTracer.trace(strRuntimeInfo);
-            CIdxTree::iterator itIdxTree = m_pIdxTreeOrig->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+            CIdxTree::iterator itIdxTree = m_pIdxTreeOrig->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
             while (itIdxTree != m_pIdxTreeOrig->end()) {
                 if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
                 else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
@@ -2992,7 +2992,7 @@ void CIdxTreeModel::traceInternalStates(
         else {
             strRuntimeInfo += " [" + QString::number(iNumberOfEntries) + "]";
             i_mthTracer.trace(strRuntimeInfo);
-            CIdxTree::iterator itIdxTree = m_pIdxTreeClone->begin(CIdxTree::iterator::ETraversalOrder::PreOrder);
+            CIdxTree::iterator itIdxTree = m_pIdxTreeClone->begin(CIdxTree::EIteratorTraversalOrder::PreOrder);
             while (itIdxTree != m_pIdxTreeClone->end()) {
                 if (i_mthDir == EMethodDir::Enter) strRuntimeInfo = "-+ ";
                 else if (i_mthDir == EMethodDir::Leave) strRuntimeInfo = "+- ";
