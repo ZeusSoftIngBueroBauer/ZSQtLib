@@ -384,7 +384,9 @@ void CIdxTreeBranchContentModel::setKeyInTreeOfRootEntry( const QString& i_strKe
         // from the index tree to the model as only those entries will be added
         // whose parent node have this key.
         m_strKeyInTreeOfRootEntry = i_strKeyInTree;
-        m_pRootEntry = m_pIdxTree->findEntry(m_strKeyInTreeOfRootEntry);
+        if (m_pIdxTree != nullptr) {
+            m_pRootEntry = m_pIdxTree->findEntry(m_strKeyInTreeOfRootEntry);
+        }
         emit keyInTreeOfRootEntryChanged(m_strKeyInTreeOfRootEntry);
     }
 }
@@ -408,7 +410,7 @@ public: // instance methods
 CIdxTreeEntry* CIdxTreeBranchContentModel::findEntry(const QString& i_strKeyInTree) const
 //------------------------------------------------------------------------------
 {
-    return m_pIdxTree->findEntry(i_strKeyInTree);
+    return m_pIdxTree == nullptr ? nullptr : m_pIdxTree->findEntry(i_strKeyInTree);
 }
 
 /*==============================================================================
@@ -524,18 +526,20 @@ void CIdxTreeBranchContentModel::onIdxTreeEntryAboutToBeRemoved(
     #endif
 
     // If the root entry is going to be destroyed ...
-    if (m_strKeyInTreeOfRootEntry == i_strKeyInTree) {
-        setKeyInTreeOfRootEntry("");
-    }
-    // If it is not the root entry which is going to be destroyed ...
-    else {
-        CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
-        if (pTreeEntry != nullptr) {
-            QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
-            if (m_strKeyInTreeOfRootEntry == strKeyInTreeOfParentBranch) {
-                int idxInParentBranch = pTreeEntry->indexInParentBranch();
-                beginRemoveRows(QModelIndex(), idxInParentBranch, idxInParentBranch);
-                m_bEndRemoveRowsPending = true;
+    if (!m_strKeyInTreeOfRootEntry.isEmpty()) {
+        if (m_strKeyInTreeOfRootEntry == i_strKeyInTree) {
+            setKeyInTreeOfRootEntry("");
+        }
+        // If it is not the root entry which is going to be destroyed ...
+        else {
+            CIdxTreeEntry* pTreeEntry = findEntry(i_strKeyInTree);
+            if (pTreeEntry != nullptr) {
+                QString strKeyInTreeOfParentBranch = pTreeEntry->parentBranchKeyInTree();
+                if (m_strKeyInTreeOfRootEntry == strKeyInTreeOfParentBranch) {
+                    int idxInParentBranch = pTreeEntry->isRoot() ? 0 : pTreeEntry->indexInParentBranch();
+                    beginRemoveRows(QModelIndex(), idxInParentBranch, idxInParentBranch);
+                    m_bEndRemoveRowsPending = true;
+                }
             }
         }
     }
@@ -788,7 +792,7 @@ int CIdxTreeBranchContentModel::rowCount(const QModelIndex& i_modelIdxParent) co
     #endif
 
     int iRowCount = 0;
-    CIdxTreeEntry* pTreeEntry = m_pIdxTree->findBranch(m_strKeyInTreeOfRootEntry);
+    CIdxTreeEntry* pTreeEntry = m_pIdxTree == nullptr ? nullptr : m_pIdxTree->findBranch(m_strKeyInTreeOfRootEntry);
     if (pTreeEntry != nullptr) {
         iRowCount = pTreeEntry->count();
     }

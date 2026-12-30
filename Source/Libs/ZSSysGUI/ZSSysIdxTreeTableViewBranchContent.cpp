@@ -70,9 +70,9 @@ CTableViewIdxTreeBranchContent::CTableViewIdxTreeBranchContent(
         /* strMethod          */ "ctor",
         /* strMethodInArgs    */ strMthInArgs );
 
-    //m_pModel = new CIdxTreeBranchContentModel(nullptr, nullptr);
+    m_pModel = new CIdxTreeBranchContentModel(objectName(), nullptr);
 
-    //setModel(m_pModel);
+    setModel(m_pModel);
 
     //QObject::connect(
     //    m_pModel, static_cast<void (CIdxTreeBranchContentModel::*)(EIdxTreeSortOrder)>(&CModelIdxTreeBranchContent::sortOrderChanged),

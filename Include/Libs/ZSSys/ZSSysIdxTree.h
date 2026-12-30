@@ -207,6 +207,9 @@ public: // type definitions and constants
         /*!< Iteration method. */
         EIteratorTraversalOrder m_traversalOrder = EIteratorTraversalOrder::Index;
     };
+private: // class methods (shared implementation for iterator and const_iterator)
+    static CIdxTreeEntry* nextTreeEntry(
+        CIdxTree* i_pIdxTree, CIdxTreeEntry* i_pTreeEntryCurr, EIteratorTraversalOrder i_traversalOrder);
 public: // ctors and dtor
     CIdxTree(
         const QString& i_strObjName,
