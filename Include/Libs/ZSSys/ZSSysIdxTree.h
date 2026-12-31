@@ -134,9 +134,21 @@ public: // type definitions and constants
         IndexInParentBranchAscending,  /*!< Same as PreOrder. */
         IndexInParentBranchDescending, /*!< Iterate through the tree from top to bottom, recursively starting with
                              the last child of each entry following "treeEntry.indexInParentBranch" in
-                             decending order. This corresponds to the ConfigDescending sort order in tree views. */
-        NameAscending,  /*!< All childs of parent branches are alphabetically sorted by their names in ascending order . */
-        NameDescending, /*!< All childs of parent branches are alphabetically sorted by their names in descending order. */
+                             descending order. This corresponds to the ConfigDescending sort order in tree views. */
+        KeyInParentBranchAscending,  /*!< Iterate through the tree from top to bottom, recursively starting with
+                             the first child of each entry following "treeEntry.keyInParentBranch" in
+                             ascending order. This corresponds to the NameAscending sort order in tree views
+                             where branches should be listed together, sorted by names, and the leaves listed together,
+                             sorted by names. */
+        KeyInParentBranchDescending, /*!< Iterate through the tree from top to bottom, recursively starting with
+                             the last child of each entry following "treeEntry.keyInParentBranch" in
+                             descending order. This corresponds to the NameDescending sort order in tree views
+                             where branches should be listed together, sorted by names, and the leaves listed together,
+                             sorted by names. */
+        NameAscending,  /*!< All childs of parent branches are alphabetically sorted by their names in ascending order.
+                             This does not correspond to a view sort order as branches and leaves are mixed together. */
+        NameDescending, /*!< All childs of parent branches are alphabetically sorted by their names in descending order.
+                             This does not correspond to a view sort order as branches and leaves are mixed together. */
         Count,          /*!< Number of different iteration methods. */
         Undefined       /*!< To indicate that the iteration method is not defined. */
     };

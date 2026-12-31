@@ -748,11 +748,20 @@ bool CSortFilterProxyIdxTreeModel::lessThan(
                 break;
             }
             case EIdxTreeSortOrder::NameAscending: {
-                bLessThan = QString::compare(pTreeEntryLeft->name(), pTreeEntryRight->name(), Qt::CaseInsensitive) < 0;
+                bLessThan = QString::compare(pTreeEntryLeft->keyInParentBranch(), pTreeEntryRight->keyInParentBranch(), Qt::CaseInsensitive) < 0;
                 break;
             }
             case EIdxTreeSortOrder::NameDescending: {
-                bLessThan = QString::compare(pTreeEntryLeft->name(), pTreeEntryRight->name(), Qt::CaseInsensitive) > 0;
+                // Branches should still precede leaves.
+                if (pTreeEntryLeft->type() == pTreeEntryRight->type()) {
+                    bLessThan = QString::compare(pTreeEntryLeft->keyInParentBranch(), pTreeEntryRight->keyInParentBranch(), Qt::CaseInsensitive) > 0;
+                }
+                else if (pTreeEntryRight->isLeave()) {
+                    bLessThan = true;
+                }
+                else {
+                    bLessThan = false;
+                }
                 break;
             }
             default: {

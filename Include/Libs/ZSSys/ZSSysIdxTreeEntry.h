@@ -120,8 +120,6 @@ public: // instance methods
 public: // instance methods
     bool isChildOf(const CIdxTreeEntry* i_pBranch, bool i_bOnlyDirectParent = false) const;
     bool isParentOf(const CIdxTreeEntry* i_pChildTreeEntry, bool i_bOnlyDirectChild = false) const;
-public: // instance methods (applying filter)
-    int indexInParentBranchsChildListWithSameEntryTypes() const;
 public: // instance methods
     QString getCalculatedKeyInTree() const;
 public: // instance methods
@@ -140,12 +138,12 @@ public: // instance methods (for branch entries)
     CIdxTreeEntry* last() const;
     QVector<CIdxTreeEntry*> getChildsSortedByName(Qt::SortOrder i_sortOrder = Qt::AscendingOrder) const;
     int indexOfChildSortedByName(const CIdxTreeEntry* i_pChildTreeEntry, Qt::SortOrder i_sortOrder = Qt::AscendingOrder) const;
+    QVector<CIdxTreeEntry*> getChildsSortedByKey(Qt::SortOrder i_sortOrder = Qt::AscendingOrder) const;
+    int indexOfChildSortedByKey(const CIdxTreeEntry* i_pChildTreeEntry, Qt::SortOrder i_sortOrder = Qt::AscendingOrder) const;
 public: // instance methods (for branch entries)
     int indexOf(const CIdxTreeEntry* i_pChildTreeEntry) const;
     int indexOf(const QString& i_strKeyInParentBranch) const;
     int indexOf(const QString& i_strEntryTypeSymbol, const QString& i_strName) const;
-public: // instance methods  (for branch entries) (applying filter)
-    int indexOfChildInListWithSameEntryTypes(const CIdxTreeEntry* i_pChildTreeEntry) const;
 public: // instance methods
     CIdxTreeEntry* findBranch(const QString& i_strName) const;
     CIdxTreeEntry* findLeave(const QString& i_strName) const;
@@ -197,12 +195,23 @@ protected: // instance members
     int m_idxInParentBranch = -1;
     /*!< True if the destructor is active. */
     bool m_bIsAboutToBeDestroyed = false;
-    /*!< Map with all child entries of the branch.
-         Key is: "<EntryTypeSymbol>:<Name>" (e.g. "L:Customers") */
-    QMap<QString, CIdxTreeEntry*> m_mappTreeEntries;
     /*!< Vector with all child entries of the branch. */
     QVector<CIdxTreeEntry*> m_arpTreeEntries;
-    /*!< Vector with all child entries of the branch. */
+    /*!< Map with all child entries of the branch sorted by the keys in ascending order.
+         Key is: "<EntryTypeSymbol>:<Name>" (e.g. "L:Customers").
+         @note QMap automatically sorts the entries by their keys. */
+    QMap<QString, CIdxTreeEntry*> m_mappTreeEntriesKeysInAscendingOrder;
+    /*!< Vector with all child entries of the branch sorted by their keys in descending order.
+         This vector is only filled if needed and the result is cached. Invalidated (cleared)
+         if entries are added, removed or renamed. */
+    mutable QVector<CIdxTreeEntry*> m_arpTreeEntriesKeysInDescendingOrder;
+    /*!< Vector with all child entries of the branch sorted by their names in ascending order.
+         This vector is only filled if needed and the result is cached. Invalidated (cleared)
+         if entries are added, removed or renamed. */
+    mutable QVector<CIdxTreeEntry*> m_arpTreeEntriesNamesInAscendingOrder;
+    /*!< Vector with all child entries of the branch sorted by their names in descending order.
+         This vector is only filled if needed and the result is cached. Invalidated (cleared)
+         if entries are added, removed or renamed. */
     mutable QVector<CIdxTreeEntry*> m_arpTreeEntriesNamesInDescendingOrder;
     /*!< For faster or easier access to the index tree entry
          unique names can be addes as shortcuts to the index tree.

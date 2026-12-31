@@ -4537,8 +4537,18 @@ QString CTest::compare(
     QModelIndexList modelIndexesTree;
     CIdxTreeLocker idxTreeLocker(m_pIdxTree);
     CIdxTree::EIteratorTraversalOrder traversalOrder = CIdxTree::EIteratorTraversalOrder::PreOrder;
-    if (i_sortOrder == EIdxTreeSortOrder::ConfigDescending) {
-        traversalOrder = CIdxTree::EIteratorTraversalOrder::PostOrder;
+    if (i_sortOrder == EIdxTreeSortOrder::ConfigAscending) {
+        // Same as PreOrder
+        traversalOrder = CIdxTree::EIteratorTraversalOrder::IndexInParentBranchAscending;
+    }
+    else if (i_sortOrder == EIdxTreeSortOrder::ConfigDescending) {
+        traversalOrder = CIdxTree::EIteratorTraversalOrder::IndexInParentBranchDescending;
+    }
+    else if (i_sortOrder == EIdxTreeSortOrder::NameAscending) {
+        traversalOrder = CIdxTree::EIteratorTraversalOrder::KeyInParentBranchAscending;
+    }
+    else if (i_sortOrder == EIdxTreeSortOrder::NameDescending) {
+        traversalOrder = CIdxTree::EIteratorTraversalOrder::KeyInParentBranchDescending;
     }
     CIdxTree::iterator itIdxTree = m_pIdxTree->begin(traversalOrder);
     while (itIdxTree != m_pIdxTree->end()) {

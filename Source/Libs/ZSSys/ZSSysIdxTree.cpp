@@ -405,6 +405,62 @@ CIdxTreeEntry* CIdxTree::nextTreeEntry(
             }
         }
     }
+    else if (   (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchDescending))
+    {
+        Qt::SortOrder sortOrder =
+            (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchAscending) ?
+                Qt::AscendingOrder : Qt::DescendingOrder;
+        if (i_pTreeEntryCurr == i_pIdxTree->root()) {
+            CIdxTreeEntry* pBranchCurr = i_pIdxTree->root();
+            if (!pBranchCurr->empty()) {
+                QVector<CIdxTreeEntry*> arpChilds = pBranchCurr->getChildsSortedByKey(sortOrder);
+                pTreeEntryNew = arpChilds.first();
+            }
+        }
+        else {
+            if (i_pTreeEntryCurr->isLeave()) {
+                CIdxTreeEntry* pBranchParent = i_pTreeEntryCurr->parentBranch();
+                int idxInParentBranch = pBranchParent->indexOfChildSortedByKey(i_pTreeEntryCurr, sortOrder);
+                QVector<CIdxTreeEntry*> arpChilds = pBranchParent->getChildsSortedByKey(sortOrder);
+                while (pBranchParent != nullptr && idxInParentBranch >= (arpChilds.size()-1)) {
+                    CIdxTreeEntry* pBranchCurr = pBranchParent;
+                    pBranchParent = pBranchCurr->parentBranch();
+                    if (pBranchParent != nullptr) {
+                        idxInParentBranch = pBranchParent->indexOfChildSortedByKey(pBranchCurr, sortOrder);
+                        arpChilds = pBranchParent->getChildsSortedByKey(sortOrder);
+                    }
+                }
+                if (pBranchParent != nullptr && idxInParentBranch < (arpChilds.size()-1)) {
+                    pTreeEntryNew = arpChilds[idxInParentBranch+1];
+                }
+            }
+            else {
+                CIdxTreeEntry* pBranchCurr = i_pTreeEntryCurr;
+                if (pBranchCurr->count() > 0) {
+                    QVector<CIdxTreeEntry*> arpChilds = pBranchCurr->getChildsSortedByKey(sortOrder);
+                    pTreeEntryNew = arpChilds.first();
+                }
+                else {
+                    CIdxTreeEntry* pBranchParent = pBranchCurr->parentBranch();
+                    int idxInParentBranch = pBranchParent->indexOfChildSortedByKey(pBranchCurr, sortOrder);
+                    QVector<CIdxTreeEntry*> arpChilds = (pBranchParent != nullptr) ?
+                        pBranchParent->getChildsSortedByKey(sortOrder) : QVector<CIdxTreeEntry*>();
+                    while (pBranchParent != nullptr && idxInParentBranch >= (arpChilds.size()-1)) {
+                        pBranchCurr = pBranchParent;
+                        pBranchParent = pBranchCurr->parentBranch();
+                        if (pBranchParent != nullptr) {
+                            idxInParentBranch = pBranchParent->indexOfChildSortedByKey(pBranchCurr, sortOrder);
+                            arpChilds = pBranchParent->getChildsSortedByKey(sortOrder);
+                        }
+                    }
+                    if (pBranchParent != nullptr && idxInParentBranch < (arpChilds.size()-1)) {
+                        pTreeEntryNew = arpChilds[idxInParentBranch+1];
+                    }
+                }
+            }
+        }
+    }
     else if (   (i_traversalOrder == EIteratorTraversalOrder::NameAscending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::NameDescending))
     {
@@ -4471,6 +4527,8 @@ CIdxTree::iterator CIdxTree::begin(EIteratorTraversalOrder i_traversalOrder)
     else if (   (i_traversalOrder == EIteratorTraversalOrder::PreOrder)
             ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchAscending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchDescending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchDescending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::NameAscending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::NameDescending))
     {
@@ -4551,6 +4609,8 @@ CIdxTree::const_iterator CIdxTree::cbegin(EIteratorTraversalOrder i_traversalOrd
     else if (   (i_traversalOrder == EIteratorTraversalOrder::PreOrder)
             ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchAscending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::IndexInParentBranchDescending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchAscending)
+            ||  (i_traversalOrder == EIteratorTraversalOrder::KeyInParentBranchDescending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::NameAscending)
             ||  (i_traversalOrder == EIteratorTraversalOrder::NameDescending))
     {

@@ -399,31 +399,6 @@ void CTreeViewIdxTree::setSortOrder( EIdxTreeSortOrder i_sortOrder )
     }
 
     m_pProxyModel->setSortOrder(i_sortOrder);
-
-    // On changing the sort order the model will be changed.
-    // The childs of the branches will be removed and inserted again
-    // wherupon the tree view nodes will be collapsed.
-    // After sorting the model formerly expanded tree nodes may be collapsed.
-    // This is not what I want. To restore the tree view concerning the
-    // expanded states of the nodes the exanded state of the model nodes
-    // is saved. After the model has been sorted the expanded states are recalled.
-
-    //QMap<QString, CModelIdxTreeEntry*> mappTreeEntries = m_pModel->treeEntriesMap();
-    //QStringList strlstKeysOfExpandedModelEntries;
-    //for (auto pModelTreeEntry : mappTreeEntries) {
-    //    if (pModelTreeEntry->isRoot() || pModelTreeEntry->isBranch()) {
-    //        if (pModelTreeEntry->isExpanded() && m_pModel->areAllParentBranchesExpanded(pModelTreeEntry)) {
-    //            strlstKeysOfExpandedModelEntries << pModelTreeEntry->keyInTree();
-    //        }
-    //    }
-    //}
-    ////m_pModel->setSortOrder(i_sortOrder);
-
-    //QModelIndex modelIdx;
-    //for (auto strKey : strlstKeysOfExpandedModelEntries) {
-    //    modelIdx = m_pModel->index(strKey, 0);
-    //    expand(modelIdx);
-    //}
 }
 
 //------------------------------------------------------------------------------
