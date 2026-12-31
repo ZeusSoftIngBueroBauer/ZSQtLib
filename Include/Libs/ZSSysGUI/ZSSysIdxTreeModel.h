@@ -183,6 +183,7 @@ protected: // instance methods
     void connectWithIdxTreeSignals(CIdxTree* i_pIdxTree);
     void disconnectFromIdxTreeSignals(CIdxTree* i_pIdxTree);
 protected: // to trace emitting signals for debugging purposes
+    void emit_idxTreeChanged(CIdxTree* i_pIdxTree);
     void emit_dataChanged(const QModelIndex& i_modelIdxTL, const QModelIndex& i_modelIdxBR, const QVector<int>& i_ariRoles = QVector<int>());
     void emit_headerDataChanged(Qt::Orientation i_orientation, int i_iFirstSection, int i_iLastSection);
 protected: // reimplemented to trace emitting signals for debugging purposes

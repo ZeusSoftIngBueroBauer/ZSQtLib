@@ -295,7 +295,7 @@ CIdxTreeModel::~CIdxTreeModel()
     disconnectFromIdxTreeSignals(m_pIdxTreeOrig);
 
     if (m_pIdxTreeClone != nullptr) {
-        // The cloned index tree will be destroy.
+        // The cloned index tree will be destroyed.
         // If the tree is about to be destroyed, the tree may emit signals.
         // The model already disconnected from the signals of the original tree.
         // Setting the member to nullptr before deleting the clone also ensures
@@ -388,15 +388,11 @@ void CIdxTreeModel::setIdxTree(CIdxTree* i_pIdxTree)
         if (m_pIdxTreeOrig != nullptr) {
             CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
             disconnectFromIdxTreeSignals(m_pIdxTreeOrig);
-            //_beginResetModel();
             m_pIdxTreeOrig = nullptr;
             delete m_pIdxTreeClone;
             m_pIdxTreeClone = nullptr;
-            //_endResetModel();
         }
-
-        m_pIdxTreeOrig = dynamic_cast<CIdxTree*>(i_pIdxTree);
-
+        m_pIdxTreeOrig = i_pIdxTree;
         if (m_pIdxTreeOrig != nullptr) {
             CIdxTreeLocker idxTreeLocker(m_pIdxTreeOrig);
             // The index tree must be copied (cloned) to the GUI thread if it belongs to a
@@ -408,20 +404,17 @@ void CIdxTreeModel::setIdxTree(CIdxTree* i_pIdxTree)
                 // The cloned index tree is only accessed by the model:
                 m_pIdxTreeClone->setConcurrentAccess(CIdxTree::EConcurrentAccess::None);
             }
-            // Inform the model about the added tree nodes.
-            // Start with the root entry:
-            //_beginResetModel();
-            //_beginInsertRows(QModelIndex(), 0, 0);
-            //_endInsertRows();
-            // Recursively trigger begin/endInsertRows for each entry of the original tree.
+            // Add the tree nodes from the original tree to the cloned tree.
+            // Start with the root entry and recursively add the nodes.
             for (int idxEntry = 0; idxEntry < m_pIdxTreeOrig->root()->size(); ++idxEntry) {
                 CIdxTreeEntry* pTreeEntry = m_pIdxTreeOrig->root()->at(idxEntry);
+                #pragma message(__TODO__"is onIdxTreeEntryAboutToBeAdded not necessary??????")
                 onIdxTreeEntryAdded(pTreeEntry->keyInTree());
             }
             connectWithIdxTreeSignals(m_pIdxTreeOrig);
         }
         _endResetModel();
-        emit idxTreeChanged(idxTree());
+        emit_idxTreeChanged(idxTree());
     }
     #ifdef ZS_TRACE_GUI_MODELS
     if (mthTracer.areMethodCallsActive(EMethodTraceDetailLevel::ArgsNormal) && mthTracer.isRuntimeInfoActive(ELogDetailLevel::Debug)) {
@@ -2350,7 +2343,7 @@ void CIdxTreeModel::clear(CIdxTreeEntry* i_pBranch, bool i_bDestroyTreeEntries)
 }
 
 //------------------------------------------------------------------------------
-#pragma message(__TODO__"Check if this method really necessary or whether it is sufficient to disconnect the signals")
+#pragma message(__TODO__"Check if this method is really necessary or whether it is sufficient to disconnect the signals")
 void CIdxTreeModel::collectEntriesRecursive(
     CIdxTreeEntry* i_pBranch, QVector<CIdxTreeEntry*>& io_arEntries)
 //------------------------------------------------------------------------------
@@ -2523,6 +2516,25 @@ void CIdxTreeModel::disconnectFromIdxTreeSignals(CIdxTree* i_pIdxTree)
 /*==============================================================================
 protected: // to trace emitting signals for debugging purposes
 ==============================================================================*/
+
+//------------------------------------------------------------------------------
+void CIdxTreeModel::emit_idxTreeChanged(CIdxTree* i_pIdxTree)
+//------------------------------------------------------------------------------
+{
+    #ifdef ZS_TRACE_GUI_MODELS
+    QString strMthInArgs;
+    if (areMethodCallsActive(m_pTrcAdminObj, EMethodTraceDetailLevel::ArgsNormal)) {
+        strMthInArgs = QString(i_pIdxTree == nullptr ? "null" : i_pIdxTree->objectName());
+    }
+    CMethodTracer mthTracer(
+        /* pTrcAdminObj       */ m_pTrcAdminObj,
+        /* eFilterDetailLevel */ EMethodTraceDetailLevel::EnterLeave,
+        /* strMethod          */ "emit_idxTreeChanged",
+        /* strMethodInArgs    */ strMthInArgs );
+    #endif
+
+    emit idxTreeChanged(i_pIdxTree);
+}
 
 //------------------------------------------------------------------------------
 void CIdxTreeModel::emit_dataChanged(
